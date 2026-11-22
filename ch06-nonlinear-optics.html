@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 6 · Nonlinear Optics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="6" data-base="ch06-nonlinear-optics">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 6 · PART II</p>
+  <h1>Nonlinear Optics</h1>
+  <p class="topic">χ(2), birefringence, phase matching: turning 810 nm into 405 nm in a BBO crystal (SHG)</p>
+  <p class="lead">So far light has passed through glass without changing colour. Send a strong enough beam into the right crystal and a new colour comes out. In this chapter two 810 nm photons merge into one 405 nm photon inside a BBO crystal (second-harmonic generation, Lab 2.1). The trick that makes it work, phase matching, is the same one that makes the photon pairs of chapters 7–10. We use the Fall 2025 class measurements (2025-09-24).</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: nonlinear response, two photons into one, phase matching, birefringence angle, angle tuning, real data, SPDC preview, experiment" style="font-family: var(--sans);">
+      <defs><marker id="m6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M24 78Q46 40 70 78T116 78" fill="none" stroke="#a01818" stroke-width="2"/><path d="M24 92Q35 74 47 92T70 92T93 92T116 92" fill="none" stroke="#6b4fd8" stroke-width="1.8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① χ(2): new colours</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">P ∝ E² · §1–2</text></g></a>
+      <a href="#s3"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="42" cy="62" r="7" fill="#a01818"/><circle cx="42" cy="84" r="7" fill="#a01818"/><path d="M52 73H84" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m6-arrow)"/><circle cx="100" cy="73" r="9" fill="#6b4fd8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② 2 photons → 1</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">output ∝ P² · §3</text></g></a>
+      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M30 92L50 88L68 78L80 62L82 48" fill="none" stroke="var(--miss)" stroke-width="2"/><path d="M30 92H112" stroke="var(--ok)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Phase matching</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">Δk = 0 · §4</text></g></a>
+      <a href="#s5"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="70" cy="76" r="30" fill="none" stroke="#a01818" stroke-width="1.6" stroke-dasharray="4 3"/><ellipse cx="70" cy="76" rx="27" ry="33" fill="none" stroke="#6b4fd8" stroke-width="1.8"/><path d="M70 76L86 48" stroke="var(--ink)" stroke-width="1.4"/><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">θ = 28.8° · §5</text></g></a>
+      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 92Q40 92 50 80Q58 40 66 40Q74 40 82 80Q92 92 118 92" fill="none" stroke="#6b4fd8" stroke-width="2"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Tilt the crystal</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">0.1° wide · §6</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m6-arrow)"/><path d="M310 82H322" marker-end="url(#m6-arrow)"/><path d="M464 82H476" marker-end="url(#m6-arrow)"/><path d="M618 82H630" marker-end="url(#m6-arrow)"/></g>
+      <a href="#s7"><rect x="16" y="144" width="300" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="166" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Real 2025 data: slope 1.95 ≈ 2</text><text x="166" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">P² law and the photon budget · §7</text></a>
+      <a href="#s8"><rect x="330" y="144" width="200" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="430" y="170" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Run it backwards = SPDC</text><text x="430" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">preview of ch. 7 · §8</text></a>
+      <a href="#s9"><rect x="544" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="654" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 2.1</text><text x="654" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Lopsided electrons"><span class="no">1</span>From linear to nonlinear: a lopsided spring</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Glass never changes the colour of light. Why would any material make a new colour?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>P</dt><dd><b>polarization</b> (here: dipole moment per volume). How much the material's charges are pulled apart by the light field E.</dd>
+    <dt>χ</dt><dd><b>susceptibility</b>. How strongly P follows E. χ(1) gives the refractive index; χ(2), χ(3) are the nonlinear parts.</dd>
+    <dt>harmonic</dt><dd>An integer multiple of a frequency. 2ω is the second harmonic of ω.</dd>
+    <dt>anharmonic</dt><dd>A potential that is not a perfect parabola, so the restoring force is not exactly proportional to the displacement.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\ddot{x} + \omega_0^2 x + \Co{a}\,x^2 = -\frac{e}{m}E(t) \qquad\Rightarrow\qquad P = \varepsilon_0\big(\chi^{(1)}E + \Co{\chi^{(2)}}E^2 + \chi^{(3)}E^3 + \cdots\big)"></div>
+  <ul class="legend"><li><b>x</b> displacement of a bound electron</li><li><b class="c-miss">a</b> lopsidedness of the potential</li><li><b class="c-miss">χ<sup>(2)</sup></b> second-order susceptibility</li></ul>
+  <p class="say">In words: light shakes the electrons of a crystal. If their potential is a perfect parabola (a perfect spring) they follow exactly at the light's frequency, and all we get is refraction. If the potential is lopsided, a swing one way is easier than the other. The motion is no longer a pure sine: it gains a shift (DC) and a 2ω part. Electrons moving at 2ω radiate light at 2ω.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the lopsided spring V = x²/2 + a x³/3 (the potential drawn in ODE_2.m), a = 0.3</p>
+    <div class="eq" data-tex="x_0 = 0.2:\ \Cv{2\omega\ \text{part}} = 0.0021 \qquad x_0 = 0.4:\ \Cv{2\omega\ \text{part}} = 0.0088 \;(\times 4.2)"></div>
+    <div class="mean"><b>→ Meaning.</b> Double the swing and the 2ω part becomes about four times bigger: it grows as the square of the drive (theory for small a: a x₀²/6). This is why nonlinear optics needs lasers. Sunlight's field is far too weak to make the E² term visible.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>a = 0: a perfect parabola. The spectrum has only ω.</li><li>a = 0.3, swing 0.2 → 0.4: watch the violet 2ω bar grow about 4×.</li><li>Swing up to 0.9: the trace is clearly lopsided and 3ω appears too.</li></ol></div>
+    <div class="ctl">
+      <label>lopsidedness a <input type="range" id="i1a" min="0" max="0.6" step="0.01" value="0.3"><output id="o1a"></output></label>
+      <label>swing x₀ <input type="range" id="i1x" min="0.05" max="0.9" step="0.01" value="0.4"><output id="o1x"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="Potential, electron motion compared with a pure sine, and the spectrum of the motion"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> A lopsided potential turns a pure sine into ω + 2ω + DC. The 2ω part grows as (drive)².</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Sum, difference, harmonic"><span class="no">2</span>χ(2): which new colours come out?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Send two colours in at once. Which colours come out of a χ(2) crystal?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>SHG</dt><dd><b>second-harmonic generation</b>. ω + ω → 2ω (wavelength halves).</dd>
+    <dt>SFG</dt><dd><b>sum-frequency generation</b>. ω₁ + ω₂ → ω₃.</dd>
+    <dt>DFG</dt><dd><b>difference-frequency generation</b>. ω₁ − ω₂.</dd>
+    <dt>OR</dt><dd><b>optical rectification</b>. ω − ω → a DC field.</dd>
+    <dt>centrosymmetric</dt><dd>A material that looks the same after r → −r (glass, water, air, silicon). Its χ(2) is zero.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{aligned} E &amp;= E_1\cos\omega_1 t + E_2\cos\omega_2 t \\ E^2 &amp;= \tfrac12(E_1^2+E_2^2) + \tfrac12E_1^2\cos\Cv{2\omega_1}t + \tfrac12E_2^2\cos\Cv{2\omega_2}t \\ &amp;\quad + E_1E_2\cos(\Cb{\omega_1+\omega_2})t + E_1E_2\cos(\Cg{\omega_1-\omega_2})t \end{aligned}"></div>
+  <ul class="legend"><li><b class="c-vio">2ω</b> SHG</li><li><b class="c-sig">ω₁ + ω₂</b> SFG</li><li><b class="c-ok">ω₁ − ω₂</b> DFG</li><li>the constant term = OR</li></ul>
+  <p class="say">In words: squaring a sum of two cosines gives every pairwise sum and difference. Each term radiates its own colour. In a centrosymmetric material, flipping E must flip P, so the E² term has to vanish. BBO (β-barium borate) lacks that symmetry, so its χ(2) is not zero.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: wavelengths add as 1/λ (photon energy ∝ 1/λ)</p>
+    <div class="eq" data-tex="\frac{1}{\lambda_3} = \frac{1}{\lambda_1} + \frac{1}{\lambda_2}: \quad \frac{1}{810} + \frac{1}{810} = \frac{1}{\Cv{405}}\ \text{nm}^{-1}, \qquad \frac{1}{1064} + \frac{1}{532} = \frac{1}{\Cb{354.7}}\ \text{nm}^{-1}"></div>
+    <div class="mean"><b>→ Meaning.</b> You already met SHG in chapter 1: the green pointer is 1064 nm doubled to 532 nm in a KTP crystal. This chapter does the same with 810 → 405 nm in BBO.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>SHG 810</b>: one input. Only 405 nm (2ω) and DC come out.</li><li><b>DPSS</b>: 1064 → 532 nm, the green pointer of chapter 1.</li><li>Two different inputs: four new frequencies appear (2ω₁, 2ω₂, sum, difference).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g2"><span>preset</span><button type="button" data-v="shg" aria-pressed="true">SHG 810</button><button type="button" data-v="dpss" aria-pressed="false">DPSS 1064</button><button type="button" data-v="sfg" aria-pressed="false">SFG 1064 + 532</button></div>
+      <label>λ₁ <input type="range" id="i2l1" min="400" max="1600" step="1" value="810"><output id="o2l1"></output></label>
+      <label>λ₂ <input type="range" id="i2l2" min="400" max="1600" step="1" value="810"><output id="o2l2"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Input field and its square in time, and the output spectrum with the new frequencies"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> χ(2) makes sums, differences and doubles of the input frequencies. Only crystals without inversion symmetry have it.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Two photons → one"><span class="no">3</span>The photon picture: two 810 nm photons → one 405 nm photon</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What does SHG look like in photons? Why does twice the pump power give four times the output?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>η</dt><dd><b>conversion efficiency</b> P<sub>2ω</sub>/P<sub>ω</sub>. Tiny for a weak CW beam.</dd>
+    <dt>d<sub>eff</sub></dt><dd><b>effective nonlinear coefficient</b> (pm/V). About 2 pm/V for BBO in our geometry.</dd>
+    <dt>CW</dt><dd><b>continuous wave</b>. A laser that is on all the time (not pulsed), like our diodes.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\hbar\Cr{\omega} + \hbar\Cr{\omega} = \hbar\,\Cv{2\omega} \qquad\qquad \Cv{P_{2\omega}} \propto \Cr{P_\omega}^2 \;\Rightarrow\; \eta = \frac{\Cv{P_{2\omega}}}{\Cr{P_\omega}} \propto \Cr{P_\omega}"></div>
+  <ul class="legend"><li><b class="c-fa">ω, P<sub>ω</sub></b> pump (810 nm)</li><li><b class="c-vio">2ω, P<sub>2ω</sub></b> second harmonic (405 nm)</li></ul>
+  <p class="say">In words: two pump photons must meet in the same place at the same time to merge. The chance of finding a partner is proportional to how many photons are there, so the rate goes as (number)². Twice the power gives four times the output, and the efficiency itself grows with power.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: energy and numbers at 20 mW</p>
+    <div class="eq" data-tex="2\times\Cr{1.531\ \text{eV}} = \Cv{3.061\ \text{eV}} \;(405\ \text{nm}), \qquad \frac{20\ \text{mW}}{2.452\times10^{-19}\ \text{J}} = \Cr{8.2\times10^{16}}\ \text{photons/s}"></div>
+    <div class="mean"><b>→ Meaning.</b> The 2025 class counted 1.73×10⁵ SHG photons/s at 20 mW: about 2 for every 10¹² pump photons, counted after the filter, the fiber and the detector. Tiny, but the single-photon detector of chapter 3 sees it easily. §7 checks the P² law with those numbers.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pump 5 → 10 mW: the violet count about 4×.</li><li>Pump 20 mW: compare with the real 2025 point on the right.</li><li>The merging shown is exaggerated about 10⁷× (compared with the §7 estimate) so you can see it.</li></ol></div>
+    <div class="ctl">
+      <label>pump power <input type="range" id="i3p" min="1" max="30" step="0.5" value="10"><output id="o3p"></output></label>
+      <button type="button" id="b3run" aria-pressed="true">Run</button>
+    </div>
+    <canvas id="cv3" aria-label="Red pump photons flowing through a crystal, occasionally merging into violet photons; output rate versus pump power"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Two photons in, one photon out, with twice the energy. Output ∝ (pump power)².</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Phase matching"><span class="no">4</span>Phase matching: why most of it usually cancels</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The crystal is 3 mm long. Does every slice of it add to the 405 nm beam?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>k</dt><dd><b>wavenumber</b> in the crystal, k = 2πn/λ (phase per metre).</dd>
+    <dt>Δk</dt><dd><b>phase mismatch</b> = 2k<sub>ω</sub> − k<sub>2ω</sub>. Zero means "in step".</dd>
+    <dt>L<sub>c</sub></dt><dd><b>coherence length</b> π/|Δk|. After this distance new 405 nm light starts cancelling the old.</dd>
+    <dt>sinc</dt><dd>sin(x)/x.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Co{\Delta k} = 2k_\omega - k_{2\omega} = \frac{4\pi}{\lambda}\big(n_\omega - n_{2\omega}\big), \qquad E_{2\omega}(L) \propto \int_0^L e^{\,i\Co{\Delta k} z}\,dz \;\Rightarrow\; I_{2\omega} \propto L^2\,\mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k}L}{2}\Big)"></div>
+  <ul class="legend"><li><b class="c-miss">Δk</b> phase mismatch</li><li><b>n<sub>ω</sub>, n<sub>2ω</sub></b> index seen by the pump and by the second harmonic</li><li><b>L</b> crystal length</li></ul>
+  <p class="say">In words: every thin slice makes a little 405 nm wave. That wave travels at the speed set by n(405), while the pump that drives the next slice travels at the speed set by n(810). If the two indices differ, the little waves drift out of step: in the figure each arrow is turned a bit more than the last, and the arrows curl into a circle. With Δk = 0 all arrows point the same way and the field grows ∝ L (the power ∝ L²).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: BBO with both waves ordinary (no phase-matching trick)</p>
+    <div class="eq" data-tex="n_o(405) - n_o(810) = 1.6919 - 1.6603 = 0.0316 \;\Rightarrow\; L_c = \frac{\lambda}{4\,\Delta n} = \frac{810\ \text{nm}}{4\times0.0316} = 6.4\ \mu\text{m}"></div>
+    <div class="mean"><b>→ Meaning.</b> The 3 mm crystal is 469 coherence lengths long. Without a trick the output stops growing after 6.4 µm and just oscillates: almost all of the crystal is wasted. §5 shows the trick: make n<sub>ω</sub> = n<sub>2ω</sub>.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>No matching</b> (Δn = 0.0316): the arrows curl after a few µm.</li><li><b>Matched</b> (Δn = 0): a straight line. The output grows ∝ L².</li><li>Δn = 0.0001, L = 3 mm: nearly straight. How close is close enough?</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g4"><span>preset</span><button type="button" data-v="none" aria-pressed="true">No matching</button><button type="button" data-v="match" aria-pressed="false">Matched</button></div>
+      <label>Δn <input type="range" id="i4dn" min="0" max="0.035" step="0.0001" value="0.0316"><output id="o4dn"></output></label>
+      <label>length L <input type="range" id="i4L" min="0" max="1" step="0.001" value="0.425"><output id="o4L"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="Phasor walk: each crystal slice adds a small arrow; and second-harmonic power versus distance"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> I<sub>2ω</sub> ∝ L² sinc²(ΔkL/2). Without Δk = 0 the output stops growing after L<sub>c</sub> = λ/(4Δn) = 6.4 µm.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Birefringence: θ = 28.8°"><span class="no">5</span>Birefringence and the phase-matching angle</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The index always rises toward the blue (dispersion). How can 405 nm light see the same index as 810 nm light?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>birefringence</dt><dd>Two refractive indices, depending on the polarization.</dd>
+    <dt>optic axis</dt><dd>The one direction in a uniaxial crystal along which both polarizations see the same index.</dd>
+    <dt>o-ray</dt><dd><b>ordinary ray</b>. Polarized perpendicular to the plane of the optic axis and k. Always index n<sub>o</sub>.</dd>
+    <dt>e-ray</dt><dd><b>extraordinary ray</b>. Polarized in that plane. Its index n<sub>e</sub>(θ) slides from n<sub>o</sub> (θ = 0) to n<sub>e</sub> (θ = 90°).</dd>
+    <dt>Sellmeier</dt><dd>A fitted formula n(λ). The course file BBO_index.m uses n² = A + B/(λ² − C) − Dλ² (λ in µm).</dd>
+    <dt>Type I</dt><dd>Two pump photons with the same polarization (o) make one SH photon with the perpendicular polarization (e): "oo → e".</dd>
+  </dl></div>
+  <div class="eq" data-tex="\frac{1}{n_e(\theta)^2} = \frac{\cos^2\theta}{n_o^2} + \frac{\sin^2\theta}{n_e^2}, \qquad \Cv{n_e(\theta_{pm},\,405)} = \Cr{n_o(810)} \;\Rightarrow\; \sin^2\theta_{pm} = \frac{\Cr{n_o(810)}^{-2} - n_o(405)^{-2}}{n_e(405)^{-2} - n_o(405)^{-2}}"></div>
+  <ul class="legend"><li><b class="c-fa">n<sub>o</sub>(810)</b> index of the pump (o-ray)</li><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> index of the second harmonic (e-ray)</li><li><b>θ</b> angle between the optic axis and the beam</li></ul>
+  <p class="say">In words: the 810 nm pump goes in as an o-ray and always sees n<sub>o</sub>(810) = 1.660. The 405 nm light is born with the perpendicular polarization (e-ray). Its index depends on the angle: 1.692 along the optic axis, 1.567 at 90°. Somewhere in between it equals 1.660 exactly. Cut and tilt the crystal so the beam travels at that angle.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: BBO, 810 → 405 nm (indices from BBO_index.m)</p>
+    <div class="eq" data-tex="\sin^2\theta_{pm} = \frac{0.36278 - 0.34935}{0.40719 - 0.34935} = \frac{0.01344}{0.05784} = 0.2323 \;\Rightarrow\; \theta_{pm} = 28.8^\circ"></div>
+    <div class="mean"><b>→ Meaning.</b> The course slide (Phase_Match_BBO.m) gives the same ~29°. The crystal is cut near this angle, so the beam goes in almost perpendicular to the face (the reflection check of §10, 1 cm at 40 cm, means the face is tilted only about 0.7°). The small tilt knob does the fine tuning (§6).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>θ = 0: the 405 e-ray index is n<sub>o</sub>(405) = 1.692, too high. Δn = 0.0316 (§4).</li><li>Raise θ until the violet ellipse crosses the red circle on the beam line: 28.8°.</li><li>Right panel: the dashed violet curve n<sub>e</sub>(θ, λ) passes through the red point at 405 nm.</li></ol></div>
+    <div class="ctl">
+      <label>angle θ <input type="range" id="i5th" min="0" max="90" step="0.05" value="15"><output id="o5th"></output></label>
+      <button type="button" id="b5pm">Go to θ<sub>pm</sub></button>
+    </div>
+    <canvas id="cv5" aria-label="Index surfaces: circle for the 810 nm o-ray, ellipse for the 405 nm e-ray, beam direction; and BBO index versus wavelength"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="tbl"><table>
+    <caption>Three ways to phase-match (course slides)</caption>
+    <thead><tr><th>Type</th><th>Polarizations</th><th>How</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Type 0</td><td>all the same</td><td>periodic poling (flip the crystal every L<sub>c</sub>)</td><td>PPKTP, PPLN</td></tr>
+      <tr><td>Type I</td><td>pump o, SH e (oo → e)</td><td>birefringence, tilt angle</td><td>this lab, BBO 28.8°</td></tr>
+      <tr><td>Type II</td><td>pump has both o and e (oe → e)</td><td>birefringence</td><td>BBO about 42° (Phase_Match_BBO.m)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="key"><b>One line to remember.</b> Birefringence beats dispersion: at θ<sub>pm</sub> = 28.8°, n<sub>e</sub>(θ, 405) = n<sub>o</sub>(810), so Δk = 0.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Angle tuning"><span class="no">6</span>Angle tuning: how precisely must we tilt?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How far can the crystal be off before the signal drops by half? What happens when the laser warms up?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>internal / external angle</dt><dd>Tilt inside the crystal vs the tilt of the mount. Near normal incidence, Snell's law gives δ<sub>ext</sub> ≈ n δ<sub>int</sub> (n = 1.66).</dd>
+    <dt>FWHM</dt><dd><b>full width at half maximum</b>. The acceptance angle (or acceptance bandwidth).</dd>
+    <dt>tick</dt><dd>One division of the tilt knob. Lab 2.1: 0.3° per revolution, 50 ticks per revolution → 0.006° per tick.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I_{2\omega}(\theta) \propto \mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k(\theta)}\,L}{2}\Big), \qquad \delta\theta_{\text{ext}} \approx n_o\,\delta\theta_{\text{int}}, \qquad \frac{d\theta_{pm}}{d\lambda} = -0.036^\circ/\text{nm}\ (\text{inside})"></div>
+  <p class="say">In words: tilt the crystal and Δk changes fast, so the output follows a narrow sinc² peak. A longer crystal makes more light (L²) but a narrower peak (∝ 1/L). The diode's wavelength moves with temperature (about 0.24 nm/°C in the 2025 data), and the best angle moves with it.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: L = 3 mm, and the Fall 2025 temperature step 20 → 30 °C</p>
+    <div class="eq" data-tex="\text{FWHM} = 0.061^\circ\ \text{inside} = 0.10^\circ\ \text{outside} \approx 17\ \text{ticks}"></div>
+    <div class="eq" data-tex="\Delta\lambda = 2.4\ \text{nm} \;\Rightarrow\; \Delta\theta_{pm} = 0.085^\circ\ \text{inside} = 0.14^\circ\ \text{outside} = 24\ \text{ticks}"></div>
+    <div class="mean"><b>→ Meaning.</b> The whole peak is only 17 ticks wide: turn the knob gently. A 2.4 nm shift is wider than the 1.7 nm spectral acceptance, so without re-tilting only 2.8% of the signal is left. The class re-peaked after <b>32 ticks = 0.192°</b>, more than the predicted 24. That tilt would mean a 3.3 nm shift; either the spectrometer reading (2.4 nm) or the knob calibration (0.3°/rev) is off. Section 12 asks how you would tell.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>T 20 → 30 °C: the violet peak moves away from the knob position (dashed line).</li><li>L = 10 mm: the peak is 3.3× narrower. Harder to find, more light when found.</li><li>Drag the knob (dashed line) back onto the new peak and read the ticks.</li></ol></div>
+    <div class="ctl">
+      <label>laser T <input type="range" id="i6T" min="15" max="35" step="0.5" value="20"><output id="o6T"></output></label>
+      <label>crystal L <input type="range" id="i6L" min="1" max="10" step="0.5" value="3"><output id="o6L"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="SHG output versus external tilt angle at 20 °C and at the chosen temperature, with the knob position"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> For 3 mm BBO the peak is 0.10° (17 ticks) wide. A few nm of laser drift needs a re-tilt.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Real data: P² and photon budget"><span class="no">7</span>Real data: the P² law and the photon budget</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Did the 2025 class see the square law? Is 1.7×10⁵ counts/s a lot or a little?</p></div>
+  <div class="eq" data-tex="N = a\,P^{\Cg{k}} \;\Leftrightarrow\; \log N = \log a + \Cg{k}\log P, \qquad \Cv{P_{2\omega}} \approx \frac{2\omega^2 d_{\text{eff}}^2 L^2}{\varepsilon_0 c^3 n^3}\,\frac{\Cr{P_\omega}^2}{\pi w^2}"></div>
+  <ul class="legend"><li><b class="c-ok">k</b> slope on a log-log plot (theory 2)</li><li><b>w</b> pump beam radius in the crystal</li><li>d<sub>eff</sub> ≈ 2 pm/V, L = 3 mm, n = 1.66</li></ul>
+  <p class="say">In words: on log-log axes a power law is a straight line whose slope is the exponent. The second formula estimates how many 405 nm photons the crystal makes (weak conversion, beam much shorter than its Rayleigh length). The counter sees fewer: some are lost at the prism, filter and fiber, and the detector catches only part of the rest.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: Fall 2025 (2025-09-24), background 400 counts/s</p>
+    <div class="eq" data-tex="5,\ 10,\ 20\ \text{mW} \to 12,\ 45,\ 173\ \text{kcounts/s}: \quad \frac{45}{12} = 3.75,\ \ \frac{173}{45} = 3.84\ (\text{P}^2\text{ predicts } 4), \qquad \Cg{k} = 1.95"></div>
+    <div class="mean"><b>→ Meaning.</b> The square law holds within 3%. The estimate for 20 mW and w = 0.3 mm is 1.0×10⁹ photons/s made in the crystal, so only about 1.7×10⁻⁴ of them were counted. Losses are large, and w is not known well. The budget figure lets you test which combination is plausible. A slide from an earlier setup shows the counter at 1.23 MHz at about 30 mW.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>vs power</b> (log-log): the points lie on a slope-2 line, not slope 1.</li><li><b>vs current</b>: the same data curves upward. Above threshold P ∝ (I − I<sub>th</sub>), so counts ∝ (I − I<sub>th</sub>)².</li></ol></div>
+    <div class="ctl"><div class="seg" id="g7"><span>x axis</span><button type="button" data-v="p" aria-pressed="true">vs power (log-log)</button><button type="button" data-v="i" aria-pressed="false">vs current</button></div></div>
+    <canvas id="cv7" aria-label="Fall 2025 SHG counts versus pump power on log-log axes with slope-1 and slope-2 lines; or versus laser current"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+    <p class="src">Data: Fall 2025 Lab 2.1 report (Student-report/ENEE493 - Quantum Hardware lab/Module 2), tables 1 and 2. Fits: tools/ch06_numbers.py.</p>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Beam radius 0.1 → 1 mm: the photons made fall 100× (∝ 1/w²).</li><li>Find a set of losses that lands on the measured line. Which loss is the biggest?</li><li>SPD efficiency at 405 nm is only about 8% (chapter 3 curve).</li></ol></div>
+    <div class="ctl">
+      <label>beam radius w <input type="range" id="i7w" min="0.05" max="1.5" step="0.01" value="0.3"><output id="o7w"></output></label>
+      <label>prism + filter <input type="range" id="i7t" min="0.1" max="1" step="0.01" value="0.5"><output id="o7t"></output></label>
+      <label>fiber coupling <input type="range" id="i7c" min="0.001" max="0.8" step="0.001" value="0.05"><output id="o7c"></output></label>
+      <label>SPD efficiency <input type="range" id="i7d" min="0.02" max="0.3" step="0.01" value="0.08"><output id="o7d"></output></label>
+    </div>
+    <canvas id="cv7b" aria-label="Photon budget on a log scale: pump photons, SHG photons made, after prism and filter, after fiber, counted, and the measured 2025 count"></canvas>
+    <div class="read" id="r7b" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch06/counter-1M.jpg" alt="Photon counter reading 1.231 MHz"><figcaption>SHG on the photon counter: 1.231 MHz = 1.23×10⁶ counts/s (earlier setup, about 30 mW).<span class="src">Source: Lab 2.1 slide 26</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/power-30mW.jpg" alt="Power meter reading 33.4 mW in front of the 810 nm laser"><figcaption>Full pump power with the earlier driver: 33.4 mW. The 2026 instructions use about 85 mA → 20 mW.<span class="src">Source: Lab 2.1 slide 25</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Log-log slope 1.95 ≈ 2: SHG is a two-photon process. The counter sees only a small fraction of the photons the crystal makes.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Backwards: SPDC"><span class="no">8</span>Run it backwards: a preview of SPDC</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If two 810 nm photons can merge into one 405 nm photon, can one 405 nm photon split into two 810 nm photons?</p></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 190" role="img" aria-label="SHG: two 810 nm photons in, one 405 nm out. SPDC: one 405 nm in, two 810 nm out. Same crystal, same angle." style="font-family: var(--sans);">
+      <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="190" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SHG (this chapter)</text>
+      <path d="M30 70H130" stroke="#a01818" stroke-width="3"/><circle cx="60" cy="70" r="7" fill="#a01818"/><circle cx="96" cy="70" r="7" fill="#a01818"/><text x="78" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o)</text>
+      <rect x="140" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 180 70)"/><text x="180" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
+      <path d="M230 70H340" stroke="#6b4fd8" stroke-width="3" marker-end="url(#m8-arrow)"/><circle cx="280" cy="70" r="8" fill="#6b4fd8"/><text x="286" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
+      <text x="190" y="124" font-size="11" text-anchor="middle" fill="var(--muted)">ω + ω = 2ω,  k + k = k₂ω  (Δk = 0)</text>
+      <text x="590" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SPDC (chapter 7)</text>
+      <path d="M430 70H530" stroke="#6b4fd8" stroke-width="3"/><circle cx="480" cy="70" r="8" fill="#6b4fd8"/><text x="480" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
+      <rect x="540" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 580 70)"/><text x="580" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
+      <path d="M630 66L750 50" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><path d="M630 74L750 90" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><circle cx="690" cy="58" r="6" fill="#a01818"/><circle cx="690" cy="82" r="6" fill="#a01818"/><text x="700" y="112" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o), born together</text>
+      <text x="590" y="140" font-size="11" text-anchor="middle" fill="var(--muted)">ωp = ωs + ωi,  kp = ks + ki</text>
+      <rect x="16" y="152" width="748" height="30" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="390" y="172" font-size="11.5" text-anchor="middle" fill="var(--ink)">Same crystal, same ~29° cut, same phase-matching condition, read in the opposite direction.</text>
+    </svg>
+  </div>
+  <p class="say">In words: the time-reversed process is spontaneous parametric down-conversion (SPDC). Classical theory says nothing should come out unless a weak 810 nm "seed" is sent in with the pump. Quantum mechanics says the seed is always there: vacuum fluctuations (course slide 27: "amplified vacuum fluctuations"). The two 810 nm photons are born at the same instant. Chapter 7 counts them in coincidence.</p>
+  <p class="key"><b>One line to remember.</b> SHG: 2 → 1. SPDC: 1 → 2, same phase matching. The pairs are the light source for the rest of Part II.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 2.1)</h2>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 300" role="img" aria-label="Lab 2.1 layout: 405 nm alignment laser and 810 nm pump laser combined on a dichroic mirror, two irises with cameras, BBO crystal, fused silica prism, beam block, mirror M4, 405 nm bandpass filter, collimator, multimode fiber, single-photon detector and counter, inside a box" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="11" fill="var(--muted)">Dichroic mirror (DM): transmits ~800 nm, reflects ~400 nm. The 405 laser is only for alignment; it is switched off before the SPD is powered.</text>
+      <rect x="10" y="30" width="560" height="180" rx="10" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/><text x="560" y="46" font-size="10.5" text-anchor="end" fill="var(--fa)">enclosure: closed before the pump goes above ~1 mW</text>
+      <rect x="20" y="58" width="70" height="26" rx="3" fill="#6b4fd8"/><text x="55" y="75" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">405 align</text>
+      <path d="M90 71H220V100" fill="none" stroke="#6b4fd8" stroke-width="2.4"/><path d="M213 64L227 78" stroke="var(--ink)" stroke-width="3"/><text x="234" y="68" font-size="10" fill="var(--ink)">M1</text>
+      <rect x="20" y="150" width="70" height="26" rx="3" fill="#a01818"/><text x="55" y="167" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">810 pump</text>
+      <path d="M90 163H140V100H220" fill="none" stroke="#a01818" stroke-width="3"/><rect x="104" y="150" width="6" height="26" fill="var(--sig)" opacity="0.6"/><text x="107" y="190" font-size="9.5" text-anchor="middle" fill="var(--ink)">lens</text>
+      <path d="M133 170L147 156" stroke="var(--ink)" stroke-width="3"/><text x="154" y="176" font-size="10" fill="var(--ink)">M2</text>
+      <path d="M133 107L147 93" stroke="var(--ink)" stroke-width="3"/><text x="122" y="96" font-size="10" text-anchor="middle" fill="var(--ink)">M3</text>
+      <path d="M213 93L227 107" stroke="var(--sig)" stroke-width="4"/><text x="220" y="124" font-size="10" text-anchor="middle" fill="var(--sig)">DM</text>
+      <path d="M226 100H404" stroke="#a01818" stroke-width="3"/><path d="M226 104H404" stroke="#6b4fd8" stroke-width="2"/>
+      <circle cx="266" cy="102" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="266" y="128" font-size="10" text-anchor="middle" fill="var(--ink)">iris 1</text>
+      <circle cx="326" cy="102" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="326" y="128" font-size="10" text-anchor="middle" fill="var(--ink)">iris 2</text>
+      <rect x="252" y="62" width="28" height="14" rx="3" fill="var(--wash)" stroke="var(--muted)"/><rect x="312" y="62" width="28" height="14" rx="3" fill="var(--wash)" stroke="var(--muted)"/><text x="296" y="56" font-size="9.5" text-anchor="middle" fill="var(--muted)">USB microscope cameras</text>
+      <rect x="370" y="86" width="22" height="32" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-8 381 102)"/><text x="378" y="80" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text><text x="378" y="68" font-size="9" text-anchor="middle" fill="var(--muted)">tilt knob</text>
+      <path d="M404 122L424 82L444 122Z" fill="var(--wash)" stroke="var(--ink)"/><text x="436" y="76" font-size="9.5" fill="var(--ink)">prism</text>
+      <path d="M440 104L520 116" stroke="#a01818" stroke-width="3"/><rect x="520" y="104" width="12" height="24" fill="var(--ink)"/><text x="548" y="100" font-size="9.5" text-anchor="middle" fill="var(--ink)">beam block (810)</text>
+      <path d="M440 108L496 160H412" fill="none" stroke="#6b4fd8" stroke-width="2"/><path d="M500 152L492 168" stroke="var(--ink)" stroke-width="3"/><text x="508" y="170" font-size="10" fill="var(--ink)">M4</text>
+      <rect x="420" y="148" width="8" height="24" fill="#6b4fd8" opacity="0.45" stroke="var(--vio)"/><text x="434" y="190" font-size="9.5" fill="var(--ink)">405 BPF</text>
+      <rect x="380" y="150" width="30" height="20" rx="3" fill="var(--surface)" stroke="var(--ink)"/><text x="395" y="145" font-size="9.5" text-anchor="middle" fill="var(--ink)">collimator</text>
+      <path d="M380 160C350 160 350 240 420 240H600" fill="none" stroke="#e46c1a" stroke-width="2"/><text x="500" y="232" font-size="9.5" text-anchor="middle" fill="var(--muted)">multimode fiber</text>
+      <rect x="600" y="226" width="70" height="28" rx="4" fill="var(--fa)" opacity="0.85"/><text x="635" y="244" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">SPD</text>
+      <path d="M670 240H688" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/>
+      <rect x="690" y="226" width="80" height="28" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="730" y="244" font-size="10" text-anchor="middle" fill="var(--ink)">photon counter</text>
+      <text x="16" y="276" font-size="10.5" fill="var(--muted)">The prism bends 405 nm more than 810 nm: the pump goes to the beam block, the second harmonic to M4 and the fiber.</text>
+      <text x="16" y="292" font-size="10.5" fill="var(--muted)">A long-focal-length lens before M2 sets the pump spot size w in the crystal (§7). A magnetic mirror can send either beam to the spectrometer (chapter 5).</text>
+    </svg>
+  </div>
+  <div class="warn"><p class="tag">SAFETY (LAB 2.1 INSTRUCTIONS AND SLIDES)</p><p>810 nm is almost invisible: follow it with an IR card, never by eye. Align at about 1 mW with the box open. Before going to ~20 mW, put the covers on so the beam is fully enclosed (or everyone nearby wears laser goggles). The SPD stays <b>off and unplugged</b> during alignment. Before turning the SPD on: 405 nm laser off with its key and blocked, room lights dimmed. A laser hitting the SPD can destroy it.</p></div>
+  <div class="tbl"><table>
+    <caption>Equipment</caption>
+    <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>810 nm diode laser + Thorlabs Kinesis controller and TEC (20 °C)</td><td>Pump. ~85 mA → ~20 mW (2025: 84.3 mA → 20 mW)</td></tr>
+      <tr><td>405 nm diode laser + controller</td><td>Alignment beam only (the power meter at its 530 nm setting reads ~50% of the true 405 nm power)</td></tr>
+      <tr><td>Mirrors M1–M4, dichroic mirror DM, long-focal-length lens</td><td>Steer and overlap the two beams; set the pump spot size</td></tr>
+      <tr><td>Two irises + two USB digital microscopes</td><td>Define one beam line; watch both beams on the irises</td></tr>
+      <tr><td>BBO crystal (3 mm, Type I, cut near 29°) on a tilt mount</td><td>Makes the second harmonic; tilt knob 0.3°/rev, 50 ticks/rev</td></tr>
+      <tr><td>Fused-silica prism, beam block</td><td>Separate 405 from the much stronger 810; dump the 810</td></tr>
+      <tr><td>405 nm bandpass filter, collimator, multimode fiber, Fault Finder</td><td>Pass only 405 nm into the fiber; the Fault Finder's red light shows where the fiber "looks"</td></tr>
+      <tr><td>Excelitas SPCM + Thorlabs photon counter</td><td>Count the 405 nm photons (chapter 3)</td></tr>
+      <tr><td>Power meter (830 nm setting for the pump)</td><td>Pump power for the P² plot</td></tr>
+    </tbody>
+  </table></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch06/box-open.jpg" alt="Lab 2.1 table with the enclosure open"><figcaption>Low-power alignment (~1 mW): the top of the box is open.<span class="src">Source: Lab 2.1 slide 2</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/box-closed.jpg" alt="The enclosure closed with its lid"><figcaption>The lid goes on before the pump power is turned up.<span class="src">Source: Lab 2.1 slide 5</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/ld810-controller.jpg" alt="810 nm laser diode controller showing Iset 84.50 mA"><figcaption>810 nm controller: Iset 84.50 mA ≈ 20 mW.<span class="src">Source: Lab 2.1 slide 13</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/laser810-lens.jpg" alt="810 nm laser, turning mirror and lens"><figcaption>808/810 nm laser, turning mirror and a long-focal-length lens.<span class="src">Source: Lab 2.1 slide 14</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/dichroic-iris.jpg" alt="Dichroic mirror, iris and microscope camera"><figcaption>Turning mirror, dichroic mirror, iris and the camera that watches it.<span class="src">Source: Lab 2.1 slide 15</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bbo-prism.jpg" alt="BBO crystal on a tilt mount and the prism"><figcaption>BBO crystal on its tilt mount, then the fused-silica prism.<span class="src">Source: Lab 2.1 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/iris2-bbo.jpg" alt="Second iris, camera and BBO from above"><figcaption>Second iris, its camera and the BBO from above.<span class="src">Source: Lab 2.1 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/spd-counter.jpg" alt="Fiber coupler, SPD and photon counter"><figcaption>Fiber from the collimator → coupler → SPD → photon counter.<span class="src">Source: Lab 2.1 slide 21</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 2.1)</h2>
+  <p class="note">The Lab 2.1 instructions (2.1.1–2.1.9) and slides broken into steps.</p>
+  <ol class="steps">
+    <li class="danger"><label><input type="checkbox" data-key="1">SPD off</label><ul><li>Before anything else: SPD power off and its cable unplugged (slide 11).</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">405 nm laser on (~1 mW)</label><ul><li>Power meter in front. TEC to 20 °C → controller switch → key → enable. Light appears on a card near 20 mA.</li><li>Meter at 530 nm reads ~50% for 405 nm: set the reading to ~0.5 mW for a true ~1 mW.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Align the violet beam</label><ul><li>M1 centres it on iris 1, DM on iris 2; repeat until both are centred (watch the two cameras).</li><li>Check with a card that it goes through the BBO. The reflection from the BBO should land ~1 cm below the incident beam at ~40 cm (photo below).</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">Couple the violet beam into the fiber</label><ul><li>Remove the 405 BPF. Fault Finder on the fiber (pulsed mode). Overlap violet and red on a card with M4; centre red on violet near M4 with the collimator mount.</li><li>Disconnect the Fault Finder: violet light should come out of the fiber. Put the BPF back; tape the gap between filter and collimator.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">810 nm laser on (~1 mW)</label><ul><li>TEC 20 °C → switch → key → enable. Light on an IR card near 50 mA. Meter at 830 nm. Set ~1 mW.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">Align the 810 nm beam</label><ul><li>M2 → iris 1, M3 → iris 2; repeat. Both beams now share one line.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Wavelengths at 20 and 30 °C</label><ul><li>With the magnetic mirror, send each beam to the spectrometer (chapter 5) and record λ at both temperatures (slide 4).</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="8">Prepare to count</label><ul><li>405 laser off with its key and blocked. Fiber to the SPD with the LC/PC coupler; BNC-SMA cable to the counter; DC supplies connected.</li><li>Covers on. 810 laser to ~85 mA (~20 mW), 20 °C. Dim the lights. Then switch on the SPD power strip.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">Find the SHG</label><ul><li>Does the count change when the pump is turned on and off? Gently turn the BBO tilt knob to maximize it.</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">Counts vs pump power</label><ul><li>Record counts at several pump powers (table B, §11). Plot counts vs power on log-log axes.</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">Change the wavelength</label><ul><li>TEC to 30 °C. Re-maximize with the tilt knob and count the ticks (0.3°/rev, 50 ticks/rev) (table C).</li></ul></li>
+    <li><label><input type="checkbox" data-key="12">Photon statistics</label><ul><li>At one power, record 100 readings. Mean and variance (table D). Optionally add a beam splitter and two SPDs and look at coincidences (chapter 7).</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="13">Finish</label><ul><li>SPD off and unplugged; 405 nm laser off; 810 nm current to zero.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch06/iris-ir-off.jpg" alt="IR beam off-centre on the second iris"><figcaption>810 nm beam misaligned on iris 2 (camera view).<span class="src">Source: Lab 2.1 slide 18</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/iris-ir-on.jpg" alt="IR beam centred on the second iris"><figcaption>810 nm beam aligned on iris 2.<span class="src">Source: Lab 2.1 slide 18</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/iris-violet-on.jpg" alt="Violet beam centred on the second iris"><figcaption>405 nm beam aligned on iris 2.<span class="src">Source: Lab 2.1 slide 18</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bbo-reflection.jpg" alt="Card with the incident and reflected violet spots about 1 cm apart"><figcaption>~40 cm from the BBO: incident and reflected violet spots ~1 cm apart at the best tilt.<span class="src">Source: Lab 2.1 slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/fault-finder.jpg" alt="Fault Finder connected to the fiber"><figcaption>Fault Finder on the fiber: its red light shows where the collimator looks.<span class="src">Source: Lab 2.1 slide 20</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bpf-collimator.jpg" alt="405 nm bandpass filter before the collimator"><figcaption>405 nm bandpass filter in front of the collimator.<span class="src">Source: Lab 2.1 slide 22</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/black-tape.jpg" alt="Black tape between the filter and the collimator"><figcaption>Black tape closes the gap so room light cannot sneak in.<span class="src">Source: Lab 2.1 slide 23</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch06/spd-power-strip.jpg" alt="Power strip that switches the SPD supply"><figcaption>The SPD supply is on this strip: off during alignment.<span class="src">Source: Lab 2.1 slides 11, 24</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Tables A–C hold the real Fall 2025 values; table D holds simulated example values (Poisson, mean 1730 per 10 ms). Replace them with your own and everything recalculates.</p>
+  <div class="tbl datain"><table>
+    <caption>A. 810 nm laser L–I at 20 °C</caption>
+    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+    <tbody>
+      <tr><td>I (mA)</td><td><input type="number" id="a_i0" value="55.5" step="any"></td><td><input type="number" id="a_i1" value="64.7" step="any"></td><td><input type="number" id="a_i2" value="68.5" step="any"></td><td><input type="number" id="a_i3" value="73.7" step="any"></td><td><input type="number" id="a_i4" value="84.3" step="any"></td></tr>
+      <tr><td>P (mW)</td><td><input type="number" id="a_p0" value="0.98" step="any"></td><td><input type="number" id="a_p1" value="1.99" step="any"></td><td><input type="number" id="a_p2" value="5.03" step="any"></td><td><input type="number" id="a_p3" value="10" step="any"></td><td><input type="number" id="a_p4" value="20" step="any"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. SHG counts vs pump power (leave a cell empty to skip it)</caption>
+    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>background</th></tr></thead>
+    <tbody>
+      <tr><td>P (mW)</td><td><input type="number" id="b_p0" value="5" step="any"></td><td><input type="number" id="b_p1" value="10" step="any"></td><td><input type="number" id="b_p2" value="20" step="any"></td><td><input type="number" id="b_p3" value="" step="any"></td><td><input type="number" id="b_p4" value="" step="any"></td><td rowspan="2"><input type="number" id="b_bg" value="400" step="any"> /s</td></tr>
+      <tr><td>N (counts/s)</td><td><input type="number" id="b_n0" value="12000" step="any"></td><td><input type="number" id="b_n1" value="45000" step="any"></td><td><input type="number" id="b_n2" value="173000" step="any"></td><td><input type="number" id="b_n3" value="" step="any"></td><td><input type="number" id="b_n4" value="" step="any"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. Re-tilt after the temperature change</caption>
+    <thead><tr><th>ticks</th><th>°/rev</th><th>ticks/rev</th><th>λ shift (nm)</th><th>measured tilt</th><th>predicted tilt (outside)</th><th>λ shift the tilt implies</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_t" value="32" step="any"></td><td><input type="number" id="c_d" value="0.3" step="any"></td><td><input type="number" id="c_n" value="50" step="any"></td><td><input type="number" id="c_l" value="2.4" step="any"></td><td class="out" id="c_m"></td><td class="out" id="c_p"></td><td class="out" id="c_i"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>D. Photon statistics: 10 readings of counts per 10 ms (example values)</caption>
+    <thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+    <tbody><tr><td><input type="number" id="d_0" value="1734" step="any"></td><td><input type="number" id="d_1" value="1714" step="any"></td><td><input type="number" id="d_2" value="1751" step="any"></td><td><input type="number" id="d_3" value="1752" step="any"></td><td><input type="number" id="d_4" value="1774" step="any"></td><td><input type="number" id="d_5" value="1634" step="any"></td><td><input type="number" id="d_6" value="1779" step="any"></td><td><input type="number" id="d_7" value="1745" step="any"></td><td><input type="number" id="d_8" value="1688" step="any"></td><td><input type="number" id="d_9" value="1763" step="any"></td></tr></tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+    <canvas id="cv11" aria-label="Your SHG counts versus pump power on log-log axes with the fitted line"></canvas>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Report the threshold, the log-log slope (expect 2), the tilt change compared with theory, and the Fano factor (variance/mean, expect ≈ 1 for laser-like light).</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>Type I needs the pump to be an o-ray. If the pump polarization is rotated 45° from the right direction, by how much does the SHG drop? (Only the o-component counts, and SHG ∝ P².)</li>
+    <li>The measured ratios were 3.75 and 3.84 instead of 4. Name two effects that can pull the slope below 2.</li>
+    <li>A 10 mm crystal gives (10/3)² ≈ 11× more SHG when perfectly phase-matched. What does it cost? (Use the §6 figure: angle and wavelength acceptance.)</li>
+    <li>After warming the laser to 30 °C (+2.4 nm), how much signal is left if you do not re-tilt? Why is that so much less than at +0.5 nm?</li>
+    <li>The class needed 32 ticks where theory predicts 24 for 2.4 nm. Is the 2.4 nm or the 0.3°/rev more likely wrong? Design a quick test for each.</li>
+    <li>Why use a prism plus a 405 nm bandpass filter, not the filter alone? Compare 8×10¹⁶ pump photons/s with ~10⁹ SHG photons/s: what OD at 810 nm would a filter alone need?</li>
+    <li>The SPD counted 1.73×10⁵ /s with about 8% efficiency at 405 nm. How many 405 nm photons per second reached it? What does that say about the losses before it?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Nonlinear polarization</td><td>P = ε₀(χ⁽¹⁾E + χ⁽²⁾E² + …)</td><td>2ω part ∝ (drive)²: ×4.2 for 2× swing</td></tr>
+      <tr><td>New frequencies</td><td>2ω, ω₁ + ω₂, ω₁ − ω₂, DC</td><td>810 → 405 nm; 1064 → 532 nm</td></tr>
+      <tr><td>Photon energy</td><td>ħω + ħω = ħ(2ω)</td><td>2 × 1.531 eV = 3.061 eV</td></tr>
+      <tr><td>Phase mismatch</td><td>I ∝ L² sinc²(ΔkL/2), L<sub>c</sub> = λ/(4Δn)</td><td>L<sub>c</sub> = 6.4 µm without matching</td></tr>
+      <tr><td>Phase-matching angle</td><td>n<sub>e</sub>(θ, 405) = n<sub>o</sub>(810)</td><td>θ<sub>pm</sub> = 28.8°</td></tr>
+      <tr><td>Acceptance (L = 3 mm)</td><td>sinc² FWHM</td><td>0.10° outside (17 ticks), 1.7 nm</td></tr>
+      <tr><td>Power law</td><td>N ∝ P<sup>k</sup></td><td>k = 1.95 (2025 data)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>BBO</dt><dd>β-barium borate (β-BaB₂O₄). A uniaxial nonlinear crystal.</dd>
+    <dt>BPF</dt><dd>bandpass filter.</dd>
+    <dt>CW</dt><dd>continuous wave.</dd>
+    <dt>DFG</dt><dd>difference-frequency generation.</dd>
+    <dt>DM</dt><dd>dichroic mirror. Reflects one colour, transmits another.</dd>
+    <dt>FWHM</dt><dd>full width at half maximum.</dd>
+    <dt>OR</dt><dd>optical rectification.</dd>
+    <dt>PPKTP, PPLN</dt><dd>periodically poled KTP / lithium niobate (Type 0 phase matching).</dd>
+    <dt>SFG</dt><dd>sum-frequency generation.</dd>
+    <dt>SHG</dt><dd>second-harmonic generation.</dd>
+    <dt>SPD, SPCM</dt><dd>single-photon detector; single-photon counting module (chapter 3).</dd>
+    <dt>SPDC</dt><dd>spontaneous parametric down-conversion (chapter 7).</dd>
+    <dt>TEC</dt><dd>thermoelectric cooler. Sets the laser temperature (and so its wavelength).</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.1 Instructions - SHG.docx · Essential/Lab 2.1 ppt.pptx · Essential/Classical Nonlinear optics-V2.pptx · MATLAB/BBO_index.m, Phase_Match_BBO.m, ODE_2.m, SHG.m · Student-report/ENEE493 - Quantum Hardware lab/Module 2/2.1 Second harmonic generation in BBO Lab Report.docx (Fall 2025 data, used without names). Numbers: tools/ch06_numbers.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch06.js"></script>
+</body>
+</html>

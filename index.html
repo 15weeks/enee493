@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Quantum Lab · Contents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="0" data-base="index">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM HARDWARE LAB · CONTENTS</p>
+  <h1>Measuring light and quantum systems yourself</h1>
+  <p class="lead">ENEE 493 Quantum Hardware Laboratory as a 15-chapter book. Every chapter holds the theory and its experiment (in class: Monday lecture, Wednesday lab). We go from a 1 mW laser down to single photons, then on to entanglement, quantum communication, NV diamond, microwaves and the SQUID. The pages use the lab's own photos and real measurement data. Click 한국어 at the top of the left menu for the Korean version.</p>
+  <div class="stage mapstage" id="homeMap"></div>
+</header>
+
+<section id="plan">
+  <h2 data-short="The 15-chapter plan"><span class="no">§</span>The 15-chapter plan</h2>
+  <p class="note">Click a chapter name to see what it covers, its goal, the experiment, the sections and where the source material lives.</p>
+  <div class="ctl"><button id="toggleAll" type="button">Expand all</button></div>
+  <div class="plan" id="planList"></div>
+</section>
+
+<section id="howto">
+  <h2 data-short="Using these pages"><span class="no">§</span>Using these pages</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>To do this</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Open a page</td><td>English pages have the plain name; Korean pages end in <code>-KR.html</code>. Double-click to open in a browser. Formulas and figures work offline (only the font falls back).</td></tr>
+      <tr><td>Switch language</td><td>The English / 한국어 button at the top of the left menu.</td></tr>
+      <tr><td>Move between chapters and sections</td><td>The left menu. The current chapter's sections unfold, and the section you are reading turns blue. The ☰ button at the top left folds the menu.</td></tr>
+      <tr><td>Enlarge a photo</td><td>Click it. Esc or a click outside closes it.</td></tr>
+      <tr><td>Tick off procedure steps</td><td>The procedure check boxes are remembered in this browser only.</td></tr>
+      <tr><td>Change the plan</td><td>Chapter names, topics, sections and figure plans all live in <code>assets/plan.js</code>.</td></tr>
+      <tr><td>Check the numbers</td><td><code>python3 tools/ch01_numbers.py</code> recomputes chapter 1's numbers. <code>tools/ch01_data.py</code> builds the real measurement data from the original csv files.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

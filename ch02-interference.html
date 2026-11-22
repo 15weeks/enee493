@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 2 · Michelson - I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="2" data-base="ch02-interference">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 2 · PART I</p>
+  <h1>Michelson - I</h1>
+  <p class="topic">Interference of classical light: waves, the beam splitter, visibility, the PZT</p>
+  <p class="lead">A Michelson interferometer splits light in two and recombines it. Moving one mirror by a quarter of a wavelength (133 nm) turns bright into dark. In this chapter we build the interferometer, compute the visibility from real Digilent recordings, and get ready to repeat the experiment with single photons in chapter 3.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 236" role="img" aria-label="Chapter map: interference, beam splitter, fringes and alignment, visibility, PZT, several modes, and the experiment" style="font-family: var(--sans);">
+      <defs><marker id="m2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s2"><g transform="translate(16,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 70Q31 50 48 70T82 70T116 70" fill="none" stroke="var(--sig)" stroke-width="2"/><path d="M14 74Q31 94 48 74T82 74T116 74" fill="none" stroke="var(--miss)" stroke-width="2" stroke-dasharray="4 3"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Adding two waves</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">phase φ · §2</text></g></a>
+      <a href="#s3"><g transform="translate(168,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M50 84L86 48" stroke="var(--sig)" stroke-width="3"/><path d="M20 66H68M68 66V40M68 66H114" stroke="#3fbf3f" stroke-width="2"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Beam splitter</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">t, r, energy · §3</text></g></a>
+      <a href="#s1"><g transform="translate(320,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 72H70M70 72V44M70 72H120M70 72V96" stroke="#3fbf3f" stroke-width="2"/><rect x="56" y="40" width="28" height="4" fill="var(--muted)"/><rect x="120" y="58" width="4" height="28" fill="var(--miss)"/><path d="M56 86L84 58" stroke="var(--sig)" stroke-width="2.5"/><text x="70" y="114" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Michelson</text><text x="70" y="126" font-size="10.5" text-anchor="middle" fill="var(--sig)">§1 · fringes, alignment §4</text></g></a>
+      <a href="#s5"><g transform="translate(476,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M12 80Q22 48 32 80T52 80T72 80T92 80T112 80" fill="none" stroke="#3fbf3f" stroke-width="2"/><line x1="12" y1="50" x2="122" y2="50" stroke="var(--ok)" stroke-dasharray="4 3"/><line x1="12" y1="82" x2="122" y2="82" stroke="var(--fa)" stroke-dasharray="4 3"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Visibility</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">real data §5, PZT §6</text></g></a>
+      <a href="#s8"><g transform="translate(628,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M12 84Q24 40 36 84Q48 74 60 84Q72 40 84 84Q96 74 108 84Q118 50 124 84" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Several modes</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">fringe revivals · §8</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M152 82H166" marker-end="url(#m2-arrow)"/><path d="M304 82H318" marker-end="url(#m2-arrow)"/><path d="M460 82H474" marker-end="url(#m2-arrow)"/><path d="M612 82H626" marker-end="url(#m2-arrow)"/></g>
+      <a href="#s7"><rect x="16" y="146" width="444" height="76" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="238" y="172" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Set it dark, then block one arm → it gets brighter (25%)</text><text x="238" y="194" font-size="11" text-anchor="middle" fill="var(--muted)">real recording: 2.2 → 16.3 mV · §7</text><text x="238" y="212" font-size="11" text-anchor="middle" fill="var(--sig)">Chapter 3: does it still happen with one photon?</text></a>
+      <a href="#s9"><rect x="476" y="146" width="288" height="76" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="620" y="176" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 1.1</text><text x="620" y="196" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="The Michelson interferometer"><span class="no">1</span>The Michelson interferometer: a ruler marked in wavelengths</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Move one mirror by a few nm: how much does the output change? Where does the missing light go?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>MI</dt><dd><b>Michelson interferometer</b>. Built by Michelson in 1881; the Michelson–Morley experiment in 1887; Nobel Prize in Physics in 1907.</dd>
+    <dt>BS</dt><dd><b>beam splitter</b>. Transmits half the light and reflects half. §3.</dd>
+    <dt>ΔL</dt><dd>Difference in arm length. Light goes out and back, so the path difference is 2ΔL.</dd>
+    <dt>δ</dt><dd>(delta). Phase difference between the two beams.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cg{I_{\text{out}}} = \frac{I_0}{2}\big(1 + \cos\Cr{\delta}\big), \qquad \Cr{\delta} = \frac{2\pi}{\lambda}\,2\,\Cb{\Delta L}"></div>
+  <ul class="legend"><li><b class="c-ok">I<sub>out</sub></b> output toward the detector</li><li><b>I<sub>0</sub></b> input intensity</li><li><b class="c-fa">δ</b> phase difference</li><li><b class="c-sig">ΔL</b> arm-length difference</li></ul>
+  <p class="say">In words: a path difference of a whole number of wavelengths gives bright, half a wavelength off gives dark. The rest of the light leaves through the output toward the laser (the total is always 100%).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: bright → dark at 532 nm</p>
+    <div class="eq" data-tex="\Cr{\delta}: 0 \to \pi \quad\Leftrightarrow\quad 2\,\Cb{\Delta L} = \frac{\lambda}{2} \quad\Leftrightarrow\quad \Cb{\Delta L} = \frac{\lambda}{4} = 133\ \text{nm}"></div>
+    <div class="mean"><b>→ Meaning.</b> A move of 1/500 of a hair's width (about 70 µm) switches the output between zero and maximum. That makes an interferometer an excellent microphone too (tap the table and the output wobbles). LIGO, a Michelson with 4 km arms, uses this to detect gravitational waves.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>ΔL from 0 → 133 nm: the two waves become opposite and their sum (green) vanishes. The output goes dark.</li>
+        <li>266 nm: bright again. Path difference 532 nm = one λ.</li>
+        <li>When it is dark, check the "back to the laser" output: the light has not vanished; it went there.</li>
+      </ol>
+    </div>
+    <div class="ctl"><label>mirror 2 shift ΔL <input type="range" id="i1dl" min="0" max="800" step="1" value="0"><output id="o1dl"></output></label></div>
+    <canvas id="cv1" aria-label="Left: Michelson layout and output brightness. Right: the two waves meeting at the output, their sum, and the output versus ΔL"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/mi-closeup.jpg" alt="Beam-splitter cube, mirror on a PZT, mirror mounts"><figcaption>The real interferometer: beam-splitter cube, the mirror on the PZT (bottom right), mirror mounts.<span class="src">Source: Labs 1.1 &amp; 1.2 slides (ENEE493_Michelson interferometer_V2)</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/setup-full.jpg" alt="Whole Michelson setup with supplies, transformer and detectors"><figcaption>The whole setup: ND filters, transformer, DC supply, SPD, bandpass filter, collimator, Si detector.<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Mirror moves λ/4 = 133 nm → bright ↔ dark. Light does not vanish; it leaves through the other output.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Two-wave interference"><span class="no">2</span>Interference and phase</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>When two waves of different strength are combined, how different are the brightest and darkest results?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>E, I</dt><dd>Electric field (amplitude) and intensity. Intensity is amplitude squared, I ∝ |E|².</dd>
+    <dt>φ</dt><dd>(phi). Phase difference between the two waves.</dd>
+    <dt>V</dt><dd><b>visibility</b> (fringe contrast). 0 = no fringes, 1 = goes completely dark.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I = |\Cb{E_1} + \Co{E_2}|^2 = \Cb{I_1} + \Co{I_2} + 2\sqrt{\Cb{I_1}\Co{I_2}}\,\cos\Cr{\varphi} \qquad V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} = \frac{2\sqrt{\Cb{I_1}\Co{I_2}}}{\Cb{I_1} + \Co{I_2}}"></div>
+  <ul class="legend"><li><b class="c-sig">I<sub>1</sub></b>, <b class="c-miss">I<sub>2</sub></b> intensity of each wave</li><li><b class="c-fa">φ</b> phase difference</li><li><b>V</b> visibility</li></ul>
+  <p class="say">In words: we add amplitudes, then square, rather than adding intensities. The final cos term is the interference. V = 1 only when both intensities are equal.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: arm intensities in a 4 : 1 ratio</p>
+    <div class="eq" data-tex="V = \frac{2\sqrt{4\times1}}{4 + 1} = \frac{4}{5} = 0.8"></div>
+    <div class="mean"><b>→ Meaning.</b> Even with one arm four times brighter, V is still 0.8. In practice a low V comes mainly from beams that do not overlap or point in slightly different directions (§4), not from unequal intensities.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>φ from 0 → 180°: the sum (green) grows and then reaches 0.</li>
+        <li>Set I₂/I₁ to 0.25: at 180° it no longer reaches 0. V = 0.8.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>φ <input type="range" id="i2ph" min="0" max="360" step="1" value="0"><output id="o2ph"></output></label>
+      <label>I₂/I₁ <input type="range" id="i2r" min="0" max="1" step="0.01" value="1"><output id="o2r"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Left: two waves and their sum. Right: intensity versus phase difference"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Add amplitudes, then square. V = 2√(I₁I₂)/(I₁ + I₂).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Beam splitter"><span class="no">3</span>The classical beam splitter</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With light entering a beam splitter from both sides, how is it shared between the two outputs? What does energy conservation demand?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>t, r</dt><dd><b>transmission</b> and <b>reflection</b> amplitude coefficients (complex numbers).</dd>
+    <dt>phasor</dt><dd>A complex amplitude drawn as an arrow: length = size, angle = phase.</dd>
+    <dt>MZ</dt><dd><b>Mach–Zehnder</b> interferometer, with two beam splitters. A Michelson is an MZ that uses one splitter twice.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cg{E_3} = t\,\Cb{E_1} + r\,\Co{E_2}, \qquad \Cv{E_4} = r\,\Cb{E_1} + t\,\Co{E_2}, \qquad |t|^2 + |r|^2 = 1,\quad t\,r^* + r\,t^* = 0"></div>
+  <ul class="legend"><li><b class="c-sig">E<sub>1</sub></b>, <b class="c-miss">E<sub>2</sub></b> inputs</li><li><b class="c-ok">E<sub>3</sub></b>, <b class="c-vio">E<sub>4</sub></b> outputs</li><li><b>t, r</b> for 50:50, t = 1/√2, r = i/√2</li></ul>
+  <p class="say">In words: each output is a linear combination of the inputs. Energy conservation forces a 90° phase between t and r, so when one output is bright the other is dark.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: equal inputs with phase φ = 90° (E₂ = i·E₁)</p>
+    <div class="eq" data-tex="\Cg{E_3} = \tfrac{1}{\sqrt2}\big(1 + i\cdot i\big) = 0, \qquad \Cv{E_4} = \tfrac{1}{\sqrt2}\big(i + i\big) = \sqrt2\, i \;\Rightarrow\; |\Cv{E_4}|^2 = 2"></div>
+    <div class="mean"><b>→ Meaning.</b> The whole input, 1 + 1 = 2, leaves through E₄. Changing only the phase moves light from one output to the other. That is why the two Michelson outputs move in opposite directions (the "back to the laser" output in §1).</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>E₂ size 0: one input → 0.5 in each output. The E₄ arrow is turned by 90° (the i of reflection).</li>
+        <li>E₂ size 1, phase 0 → 360°: E₃ and E₄ see-saw. Their sum stays 2.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>E₂ size <input type="range" id="i3a" min="0" max="1" step="0.01" value="0"><output id="o3a"></output></label>
+      <label>E₂ phase <input type="range" id="i3ph" min="0" max="360" step="1" value="90"><output id="o3ph"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Two inputs and two outputs of a beam splitter, with the phasor of each complex amplitude"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> 50:50 beam splitter: t = 1/√2, r = i/√2. The two outputs always add up to the input.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Fringes and alignment"><span class="no">4</span>Tilted beams and fringes: a gauge for alignment</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What do the stripes on the card tell you? How misaligned is a pattern with N stripes?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>θ</dt><dd>(theta). Angle between the two overlapping output beams. Tilting a mirror by α deflects its beam by θ = 2α.</dd>
+    <dt>Λ</dt><dd>(capital lambda). Fringe period.</dd>
+    <dt>w</dt><dd>Beam radius, here 1 mm.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Lambda = \frac{\lambda}{\Cr{\theta}}, \qquad N_{\text{fringe}} \approx \frac{2w\,\Cr{\theta}}{\lambda}"></div>
+  <ul class="legend"><li><b class="c-fa">θ</b> angle between beams (rad)</li><li><b>Λ</b> fringe period</li><li><b>N</b> number of fringes across the beam</li></ul>
+  <p class="say">In words: if the two beams travel in slightly different directions, the path difference changes across the beam and stripes appear. The smaller the angle, the wider the stripes; at zero the whole beam brightens or darkens at once.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 3–4 fringes (the first goal of Lab 1.1)</p>
+    <div class="eq" data-tex="N = 4 \;\Rightarrow\; \Cr{\theta} = \frac{4\lambda}{2w} = \frac{4\times532\ \text{nm}}{2\ \text{mm}} = 1.06\ \text{mrad}, \qquad \text{mirror tilt } \alpha = \theta/2 = 0.53\ \text{mrad}"></div>
+    <div class="mean"><b>→ Meaning.</b> 0.5 mrad is 0.5 mm off at 1 m. The number of fringes is the alignment gauge. The goal is zero fringes: then the PZT or a vibration changes the brightness of the whole beam together.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>θ = 1000 µrad: about 4 fringes. Reduce to 0 and the stripes widen and disappear.</li>
+        <li>Turn the PZT phase: the stripes slide sideways. One stripe = 360° of phase = 266 nm of mirror motion.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>θ <input type="range" id="i4th" min="0" max="1500" step="10" value="1000"><output id="o4th"></output></label>
+      <label>PZT phase <input type="range" id="i4ph" min="0" max="360" step="5" value="0"><output id="o4ph"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="Fringe pattern of the output beam on a card and the intensity along the centre line"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/beams-overlap.jpg" alt="Overlapping the two output beams on a card"><figcaption>At first the output shows two beams. Tilt the mirrors to overlap them.<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/fringes-objective.jpg" alt="Fringes in the output beam expanded by a microscope objective"><figcaption>Expand the output with a microscope objective to see the stripes. Set 3–4 fringes, then zero.<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Number of fringes ≈ 2wθ/λ. Zero fringes = both beams in the same place and the same direction.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Real visibility"><span class="no">5</span>Visibility from real recordings</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do we turn the scope trace into a visibility number? How different are good and poor alignment?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>I<sub>dark</sub></dt><dd>Detector value with the laser blocked (offset). Chapter 1, §8.</dd>
+    <dt>PZT</dt><dd><b>lead zirconate titanate</b>. A piezoelectric ceramic that expands when a voltage is applied. §6.</dd>
+  </dl></div>
+  <div class="eq" data-tex="V = \frac{\Cg{I_{\max}} - \Cr{I_{\min}}}{\Cg{I_{\max}} + \Cr{I_{\min}} - 2\,I_{\text{dark}}}"></div>
+  <ul class="legend"><li><b class="c-ok">I<sub>max</sub></b>, <b class="c-fa">I<sub>min</sub></b> top and bottom of the signal while the PZT shakes</li><li><b>I<sub>dark</sub></b> offset</li></ul>
+  <p class="say">In words: divide the top-minus-bottom by their sum, after removing the offset from both.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the well-aligned recording of 2026-07-07</p>
+    <div class="eq" data-tex="V = \frac{\Cg{65.45} - \Cr{4.25}}{\Cg{65.45} + \Cr{4.25} - 2\times2.24} = \frac{61.20}{65.22} = 0.938"></div>
+    <div class="mean"><b>→ Meaning.</b> Above the 90% target of Lab 1.1. The poorly aligned recording from the same day gives 0.24. Its top (65.8 mV) is about the same, but the bottom sits at 41 mV: the misaligned part of the light never goes dark.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>Switch between "well aligned" and "poorly aligned": how far does the bottom (red dashed) rise?</li>
+        <li>The 06-25 recordings use a different gain (max about 1.1 V). V does not depend on gain.</li>
+      </ol>
+    </div>
+    <div class="ctl"><div class="seg" id="g5"><span>recording</span><button type="button" data-v="jul_good" aria-pressed="true">07-07 well aligned</button><button type="button" data-v="jul_poor" aria-pressed="false">07-07 poorly aligned</button><button type="button" data-v="jun_good" aria-pressed="false">06-25 recording 1</button><button type="button" data-v="jun_poor" aria-pressed="false">06-25 recording 2</button></div></div>
+    <canvas id="cv5" aria-label="Real Digilent recording: PZT drive and detector signal with max, min and laser-blocked lines"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">Recordings: csv files in 2026/1-1,2 Michelson interferometer/July7_2026 and June25_2026 (Digilent WaveForms). Max and min are the 0.5% extremes, so a single noisy point cannot move them.</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/scope-poor.jpg" alt="Scope screen of a poorly aligned interferometer: small modulation"><figcaption>Poorly aligned: yellow = PZT voltage, blue = detector. Small modulation.<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/scope-good.jpg" alt="Scope screen of a well aligned interferometer: large modulation"><figcaption>Better aligned: blue swings between the bottom (destructive) and the top (constructive interference).<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> V = (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>dark</sub>). Poor alignment lifts the bottom.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Shaking the phase with a PZT"><span class="no">6</span>Shaking the phase with a PZT: fitting a model to the data</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The PZT is driven with a sine wave, so why isn't the detector signal a sine? How many nm did the mirror actually move?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>β</dt><dd>(beta). Phase-modulation depth. A mirror shaking by ±d₀ gives β = 4πd₀/λ.</dd>
+    <dt>φ₀</dt><dd>Mean phase set by the DC voltage (the point we shake around).</dd>
+    <dt>V<sub>π</sub></dt><dd>PZT voltage that moves the output from minimum to maximum (mirror λ/4).</dd>
+    <dt>RMS</dt><dd><b>root mean square</b>. Square root of the mean squared difference between model and data.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I(t) = a + b\cos\!\big(\Cv{\varphi_0} + \Cb{\beta}\,\sin\omega t\big), \qquad \Cb{\beta} = \frac{4\pi\,d_0}{\lambda}"></div>
+  <ul class="legend"><li><b class="c-vio">φ<sub>0</sub></b> mean phase (DC bias)</li><li><b class="c-sig">β</b> modulation depth</li><li><b>d<sub>0</sub></b> mirror amplitude</li><li><b>a, b</b> mean and swing</li></ul>
+  <p class="say">In words: the mirror moves as a sine, but the output is the cos of that phase. If the swing 2β exceeds π, each shake passes through both bright and dark and the shape folds over.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: fitted values for the well-aligned 07-07 recording</p>
+    <div class="eq" data-tex="\Cb{\beta} = 2.81\ \text{rad} \;\Rightarrow\; d_0 = \frac{\Cb{\beta}\,\lambda}{4\pi} = \frac{2.81\times532\ \text{nm}}{4\pi} = 119\ \text{nm}"></div>
+    <div class="mean"><b>→ Meaning.</b> The PZT shook the mirror by ±119 nm. Model and data differ by 2.4 mV RMS (4% of the 61 mV swing). The 06-25 recording gives β = 2.4 (±102 nm).</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>Move β and φ₀ by hand to fit the blue model to the green data. Aim for a smaller RMS.</li>
+        <li>Press <b>Fit</b> to load the least-squares values.</li>
+        <li>Change φ₀ only: same β, very different shape. That is why the DC bias matters.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="g6"><span>recording</span><button type="button" data-v="jul_good" aria-pressed="true">07-07 well aligned</button><button type="button" data-v="jul_poor" aria-pressed="false">07-07 poorly aligned</button><button type="button" data-v="jun_good" aria-pressed="false">06-25 recording 1</button><button type="button" data-v="jun_poor" aria-pressed="false">06-25 recording 2</button></div>
+      <label>β <input type="range" id="i6b" min="0" max="4" step="0.01" value="1"><output id="o6b"></output></label>
+      <label>φ₀ <input type="range" id="i6p" min="-3.14" max="3.14" step="0.01" value="0"><output id="o6p"></output></label>
+      <button type="button" id="b6fit">Fit</button>
+    </div>
+    <canvas id="cv6" aria-label="Real detector signal (green) and the phase-modulation model (blue)"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch02/pzt-disk.jpg" alt="Mirror glued on a PZT disk"><figcaption>Mirror on a PZT disk.<span class="src">Source: PZT slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/pzt-washer.jpg" alt="Washer glued to the centre of the PZT disk"><figcaption>A washer is glued to the centre of the PZT disk with hard epoxy.<span class="src">Source: PZT slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/pzt-parts.jpg" alt="Washer, supporting mirror, front-surface mirror, PZT disk"><figcaption>Parts: washer, supporting mirror, front-surface mirror, PZT disk (a musical-instrument piezo pickup).<span class="src">Source: PZT slide, Labs 1.1 and 1.2 background</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Output = a + b cos(φ₀ + β sin ωt). The fitted β measures the mirror motion in nm.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Blocking one arm"><span class="no">7</span>Set it dark, then block one arm</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Set the output to its darkest and cover one mirror with your hand. What happens to the output?</p></div>
+  <div class="eq" data-tex="\text{one arm:}\quad I = |r\,t|^2\,I_0 = \tfrac{1}{2}\cdot\tfrac{1}{2}\,I_0 = \tfrac14\,I_0 \qquad \text{both arms, max:}\ I = I_0"></div>
+  <p class="say">In words: light passes the BS twice, losing half each time, so a quarter arrives. Before blocking, the two arms cancelled each other to zero, so blocking one makes it brighter.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 2026-07-07 DC recordings (2.24 mV offset subtracted)</p>
+    <div class="eq" data-tex="\frac{18.49 - 2.24}{65.61 - 2.24} = \frac{16.25}{63.37} = 0.256 \quad (\text{theory } 0.25)"></div>
+    <div class="mean"><b>→ Meaning.</b> Blocking a path made the light 7× stronger (2.2 → 16.3 mV). For classical waves that is natural. The question for chapter 3: does it still happen when photons arrive one at a time? If a photon took only one path, blocking the other could not increase anything.</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv7" aria-label="Real DC recordings: detector at max, at min, at min with one arm blocked, with the laser blocked, plus theory lines"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/scope-dcmin.jpg" alt="Scope screen with the DC voltage set for minimum output"><figcaption>Set the output to minimum with the DC voltage.<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/scope-blocked.jpg" alt="Scope screen after blocking mirror 1: output rises to 25% of maximum"><figcaption>Blocking mirror 1 raises the output to 25% of the maximum.<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> From the dark output, blocking one arm gives 0 → 25%. This is the reference for the "which way" experiment in chapter 3.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Modes and fringe revivals"><span class="no">8</span>Several laser modes: where the fringes fade and come back</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Lab 1.1 asks you to move the translation stage and find three positions of maximum fringe contrast. Why more than one?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>mode</dt><dd>A wavelength that forms a standing wave in the laser cavity. Several can lase at once (chapter 5).</dd>
+    <dt>Δν, Δλ</dt><dd>Frequency and wavelength spacing of neighbouring modes. Δν = cΔλ/λ².</dd>
+    <dt>nL</dt><dd>Optical length of the laser cavity (index × length).</dd>
+    <dt>white-light fringe</dt><dd>Many wavelengths all agree only where the two arms are equal → sharp fringes only there.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cr{\Delta\nu} = \frac{c}{2nL} \qquad\Rightarrow\qquad \Cg{\Delta z} = \frac{c}{2\,\Cr{\Delta\nu}} = nL = \frac{\lambda^2}{2\,\Delta\lambda}"></div>
+  <ul class="legend"><li><b class="c-fa">Δν</b> mode spacing</li><li><b class="c-ok">Δz</b> mirror travel between revivals</li></ul>
+  <p class="say">In words: each mode has a slightly different fringe period, so moving the mirror makes them drift apart (the fringes fade) and then line up again. The mirror travel between revivals equals the optical length of the laser cavity.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: a green pointer with about 0.2 nm mode spacing (spectrum in the Module 1 slides)</p>
+    <div class="eq" data-tex="\Cg{\Delta z} = \frac{(532\ \text{nm})^2}{2\times0.2\ \text{nm}} = 0.71\ \text{mm}, \qquad \Cr{\Delta\nu} = \frac{c\,\Delta\lambda}{\lambda^2} = 212\ \text{GHz}"></div>
+    <div class="mean"><b>→ Meaning.</b> Turn the micrometer about every 0.7 mm and the fringes sharpen again. For the violet diode (n ≈ 2.5, L ≈ 0.5 mm), Δz ≈ 1.2 mm (background document). In chapter 5 we measure Δλ directly with the spectrometer and compare.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>One mode: visibility 1 everywhere.</li>
+        <li>Three equally spaced modes: revivals every 0.71 mm. In between, the fringes fade (zoom on the right).</li>
+        <li>"Unequal": large only near z = 0 → a way to equalise the arm lengths (used in Module 2).</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="g8n"><span>modes</span><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="5" aria-pressed="false">5</button></div>
+      <div class="seg" id="g8eq"><button type="button" data-v="eq" aria-pressed="true">Equal</button><button type="button" data-v="neq" aria-pressed="false">Unequal</button></div>
+      <label>Δλ <input type="range" id="i8dl" min="0.05" max="0.4" step="0.01" value="0.2"><output id="o8dl"></output></label>
+      <label>z <input type="range" id="i8z" min="0" max="3" step="0.005" value="0"><output id="o8z"></output></label>
+    </div>
+    <canvas id="cv8" aria-label="Visibility versus mirror displacement, and a zoom on the actual fringes near the chosen position"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+    <p class="src">Method: the same as Michelson_interferometer.m in the background document (add a cos for each mode).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Mirror travel between fringe revivals = λ²/(2Δλ) = the optical length of the laser cavity.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 1.1)</h2>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 270" role="img" aria-label="Lab 1.1 layout: laser, iris, beam splitter, PZT mirror, translation-stage mirror, output to a card or to fiber and detector, Digilent, transformer, DC supply" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="16" y="104" width="64" height="24" rx="3" fill="var(--ink)"/><text x="48" y="120" font-size="10.5" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
+      <path d="M80 116H250" stroke="#3fbf3f" stroke-width="4"/>
+      <circle cx="120" cy="116" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="120" y="146" font-size="10.5" text-anchor="middle" fill="var(--ink)">iris</text>
+      <rect x="236" y="102" width="28" height="28" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M236 130L264 102" stroke="var(--sig)" stroke-width="2"/><text x="250" y="150" font-size="10.5" text-anchor="middle" fill="var(--sig)" font-weight="700">BS</text>
+      <path d="M250 102V44M264 116H330M250 130V200" stroke="#3fbf3f" stroke-width="4"/>
+      <rect x="230" y="36" width="40" height="8" fill="var(--muted)"/><rect x="232" y="24" width="36" height="12" fill="var(--miss)" opacity="0.6"/><text x="280" y="34" font-size="10.5" fill="var(--miss)" font-weight="700">mirror 1 + PZT</text>
+      <rect x="330" y="96" width="8" height="40" fill="var(--muted)"/><rect x="338" y="92" width="44" height="48" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/><text x="346" y="158" font-size="10.5" fill="var(--ink)">mirror 2 +</text><text x="346" y="172" font-size="10.5" fill="var(--ink)">translation stage</text>
+      <text x="262" y="196" font-size="10.5" fill="var(--ink)">output</text>
+      <path d="M250 200V228H420" stroke="#3fbf3f" stroke-width="3" stroke-dasharray="6 3"/>
+      <text x="300" y="248" font-size="10.5" fill="var(--muted)">(a) microscope objective → card: see fringes</text>
+      <rect x="420" y="218" width="40" height="20" rx="3" fill="var(--surface)" stroke="var(--ink)"/><text x="440" y="232" font-size="9.5" text-anchor="middle" fill="var(--ink)">collim.</text>
+      <path d="M460 228H520" stroke="#e46c1a" stroke-width="2"/><text x="490" y="222" font-size="9.5" text-anchor="middle" fill="var(--muted)">fiber</text>
+      <rect x="520" y="214" width="56" height="28" rx="4" fill="var(--fa)" opacity="0.85"/><text x="548" y="232" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">Si det.</text>
+      <text x="470" y="262" font-size="10.5" fill="var(--muted)">(b) fiber → detector: time signal</text>
+      <path d="M576 228H630V150" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/>
+      <rect x="590" y="78" width="170" height="70" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="675" y="100" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Digilent</text><text x="675" y="118" font-size="10" text-anchor="middle" fill="var(--muted)">CH1 = PZT voltage, CH2 = detector</text><text x="675" y="134" font-size="10" text-anchor="middle" fill="var(--muted)">Wavegen: sine 50 Hz, ~1 V</text>
+      <rect x="430" y="14" width="96" height="30" rx="4" fill="var(--surface)" stroke="var(--line)"/><text x="478" y="33" font-size="10" text-anchor="middle" fill="var(--ink)">1:10 transformer</text>
+      <rect x="430" y="54" width="96" height="26" rx="4" fill="var(--surface)" stroke="var(--line)"/><text x="478" y="71" font-size="10" text-anchor="middle" fill="var(--ink)">DC supply (bias)</text>
+      <path d="M590 100H560V29H526M526 67H300V36" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+      <path d="M430 29H300V36" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="16" y="24" font-size="11" fill="var(--muted)">Top view (not to scale). Mirrors about 1 cm from the BS, equal arm lengths.</text>
+    </svg>
+  </div>
+  <div class="tbl"><table>
+    <caption>Equipment (Lab 1.1 instructions, 2.1)</caption>
+    <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>532 nm laser + supply</td><td>Light source (&lt; 1 mW)</td></tr>
+      <tr><td>50:50 beam-splitter cube, silver mirrors and mounts</td><td>Split and return the light</td></tr>
+      <tr><td>Mirror on a PZT</td><td>Change the phase (DC bias + 50 Hz sine)</td></tr>
+      <tr><td>Translation stage + micrometer</td><td>Match the arm lengths (§8)</td></tr>
+      <tr><td>Microscope objective (5×), card</td><td>Magnify the fringes</td></tr>
+      <tr><td>Collimator, multimode fiber, fault finder</td><td>Send the output to the detector</td></tr>
+      <tr><td>Si PIN detector, power meter</td><td>Intensity</td></tr>
+      <tr><td>Digilent Analog Discovery, 1:10 transformer, DC supply</td><td>Drive the PZT and record</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 1.1)</h2>
+  <p class="note">The Lab 1.1 instructions broken into steps. Ticks are remembered in this browser only.</p>
+  <ol class="steps">
+    <li class="danger"><label><input type="checkbox" data-key="1">Laser on and checks (chapter 1, §10)</label><ul><li>Switch on in front of the power meter, confirm &lt; 1 mW, IR check with a 532 nm filter (change &lt; 5%).</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">Build the interferometer</label><ul><li>Iris, beam splitter, two mirrors about 1 cm from the BS at equal distances.</li><li>Tilt slightly so the returning beams don't go straight back into the laser (it destabilises the laser).</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Overlap the two output beams</label><ul><li>Tilt the mirrors until the two beams on the card (ignore the weak reflections from the cube walls) become one.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">3–4 fringes → maximum visibility</label><ul><li>Expand the output onto a card with the 5× microscope objective. Set 3–4 fringes.</li><li>Change the arm length with the micrometer to find the sharpest fringes. Take a phone photo.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">Estimate V<sub>π</sub></label><ul><li>Apply a DC voltage to the PZT and watch the fringes move. The voltage that takes one point from dark to bright is V<sub>π</sub>.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">Align to zero fringes</label><ul><li>Remove all fringes. Close the iris to its smallest; take out the objective.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Couple into the fiber</label><ul><li>Steer the output to the collimator with a mirror. Overlap the red fault-finder light with the green light.</li><li>Measure the power before the collimator and after the fiber. Below 50%, realign.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">Connect the Digilent and shake the PZT</label><ul><li>Detector → CH2, PZT voltage → CH1. Wavegen: sine 50 Hz, 1 V → transformer → PZT, with the DC bias.</li><li>Scope: 10 ms/div, trigger on CH1. Export the image and the data.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">Visibility &gt; 90%</label><ul><li>Record max, min and laser-blocked values and compute V (table A, §11).</li><li>Turn both mirror axes and the stage by tiny amounts, let go, then look. Patience is required.</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">Three revival positions</label><ul><li>Turn the micrometer and find at least three positions of maximum modulation; measure their spacing (table B, §11; compare with chapter 5).</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">Block one arm</label><ul><li>Switch off the AC drive and set the DC for minimum. Block one arm and measure the increase. Does it match theory (25%)? (table C, §11)</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="12">Clean up</label><ul><li>Save the data to a USB stick or your own drive. Switch off the laser and detector.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Tables A and C hold the real 2026-07-07 values; table B holds example values. Replace them with your own and everything recalculates.</p>
+  <div class="tbl datain"><table>
+    <caption>A. Visibility (mV)</caption>
+    <thead><tr><th>I<sub>max</sub></th><th>I<sub>min</sub></th><th>I<sub>dark</sub></th><th>V</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_hi" value="65.45" step="any"></td><td><input type="number" id="a_lo" value="4.25" step="any"></td><td><input type="number" id="a_dk" value="2.24" step="any"></td><td class="out" id="a_V"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. Revival positions → laser mode spacing (micrometer, mm)</caption>
+    <thead><tr><th>λ (nm)</th><th>position 1</th><th>position 2</th><th>position 3</th><th>mean spacing Δz</th><th>Δλ = λ²/(2Δz)</th><th>Δν = c/(2Δz)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_lam" value="532" step="any"></td><td><input type="number" id="b_x1" value="2.10" step="any"></td><td><input type="number" id="b_x2" value="2.81" step="any"></td><td><input type="number" id="b_x3" value="3.52" step="any"></td><td class="out" id="b_sp"></td><td class="out" id="b_dl"></td><td class="out" id="b_nu"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. Blocking one arm (mV)</caption>
+    <thead><tr><th>max (DC)</th><th>min (DC)</th><th>min + one arm blocked</th><th>laser blocked</th><th>blocked / max</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_mx" value="65.61" step="any"></td><td><input type="number" id="c_mn" value="4.44" step="any"></td><td><input type="number" id="c_bl" value="18.49" step="any"></td><td><input type="number" id="c_dk" value="2.24" step="any"></td><td class="out" id="c_fr"></td></tr></tbody>
+  </table></div>
+  <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+  <p class="key"><b>One line to remember.</b> Report V (target &gt; 0.9), the revival spacing and the Δλ it implies, and the blocked-arm ratio (theory 0.25), all with errors.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>In the V = 0.938 recording the bottom is not zero. Give at least two reasons (alignment, unequal arm intensities, laser modes, vibration…).</li>
+    <li>The 07-07 recording drives the PZT at 100 Hz, but a frequency analysis of the detector signal shows a large 300 Hz component too (about two thirds of the 100 Hz one). Explain this with the formula in §6.</li>
+    <li>The fitted β = 2.81 rad meant a mirror amplitude of 119 nm. What would the signal look like if you doubled the PZT voltage?</li>
+    <li>At maximum output, what is the second output (toward the laser) doing? Where is the energy?</li>
+    <li>If the revival spacing is 0.71 mm, what is the optical cavity length of this green laser? Compare with the Δλ you measure in chapter 5.</li>
+    <li>Blocking one arm gave 30% instead of 25%. What beam-splitter ratio (not 50:50) would explain this?</li>
+    <li>(Preview of chapter 3) If photons arrive at 10⁵ per second, what happens to the count rate when you block one arm? Which path did the photons take?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Michelson output</td><td>I = (I₀/2)(1 + cos δ), δ = 4πΔL/λ</td><td>bright → dark: ΔL = 133 nm</td></tr>
+      <tr><td>Two-wave interference</td><td>I = I₁ + I₂ + 2√(I₁I₂) cos φ</td><td>4 : 1 gives V = 0.8</td></tr>
+      <tr><td>Beam splitter</td><td>t = 1/√2, r = i/√2</td><td>outputs add up to the input</td></tr>
+      <tr><td>Fringe count</td><td>N ≈ 2wθ/λ</td><td>4 fringes ↔ θ = 1.06 mrad</td></tr>
+      <tr><td>Visibility</td><td>(I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>dark</sub>)</td><td>0.938 (well aligned), 0.242 (poorly aligned)</td></tr>
+      <tr><td>Phase modulation</td><td>a + b cos(φ₀ + β sin ωt), d₀ = βλ/4π</td><td>β = 2.81 → 119 nm</td></tr>
+      <tr><td>Blocking one arm</td><td>|rt|² = 1/4</td><td>0.256 (measured)</td></tr>
+      <tr><td>Revival spacing</td><td>Δz = λ²/(2Δλ) = nL</td><td>Δλ 0.2 nm → 0.71 mm</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>BS</dt><dd>beam splitter.</dd>
+    <dt>DC, AC</dt><dd>direct current (constant voltage), alternating current (changing voltage).</dd>
+    <dt>LIGO</dt><dd>Laser Interferometer Gravitational-Wave Observatory. A Michelson with 4 km arms.</dd>
+    <dt>MI</dt><dd>Michelson interferometer.</dd>
+    <dt>MZ</dt><dd>Mach–Zehnder interferometer.</dd>
+    <dt>PZT</dt><dd>lead zirconate titanate. Piezoelectric ceramic.</dd>
+    <dt>RMS</dt><dd>root mean square.</dd>
+    <dt>V</dt><dd>visibility.</dd>
+    <dt>V<sub>π</sub></dt><dd>PZT voltage that moves the output from minimum to maximum.</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum/2026/1-1,2 Michelson interferometer): Essential/Lab 1.1 Instructions_MI with classical light.docx · Essential/Labs 1.1 and 1.2 - Background information.docx · Essential/ENEE493_Michelson interferometer_V2.pptx · Essential/PZT.pptx · csv files in June25_2026 and July7_2026. Numbers: tools/ch02_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch02_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch02.js"></script>
+</body>
+</html>

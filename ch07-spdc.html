@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 7 · SPDC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="7" data-base="ch07-spdc">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 7 · PART II</p>
+  <h1>SPDC</h1>
+  <p class="topic">Spontaneous parametric down-conversion: photon pairs, coincidences, accidental coincidences, g(2)</p>
+  <p class="lead">Run chapter 6 backwards: send 405 nm into the same BBO crystal and, now and then, one violet photon splits into two 810 nm photons born at the same instant. Two detectors behind a beam splitter click together far more often than chance allows. In this chapter we count those coincidences (Lab 2.2), measure the chance level with a 14 ns delay, and show why this light cannot be an attenuated laser. We use the Fall 2025 class recordings (2025-10-15).</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: pairs and energy, phase matching, pump polarization, coincidences, accidentals, real data, g(2), pump power, experiment" style="font-family: var(--sans);">
+      <defs><marker id="m7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="40" cy="73" r="9" fill="#6b4fd8"/><path d="M50 73L74 73" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m7-arrow)"/><circle cx="96" cy="60" r="7" fill="#a01818"/><circle cx="96" cy="86" r="7" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 1 photon → 2</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">energy, filters · §1</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 92Q50 92 60 70Q70 44 80 70Q90 92 118 92" fill="none" stroke="#6b4fd8" stroke-width="2"/><rect x="64" y="44" width="12" height="48" fill="var(--sig)" opacity="0.25"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Angle, polarization</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§2–3</text></g></a>
+      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M20 60H120M20 86H120" stroke="var(--muted)"/><path d="M40 54V66M40 80V92M96 80V92M70 54V66" stroke="var(--ink)" stroke-width="2"/><path d="M40 66V80" stroke="var(--ok)" stroke-width="2" stroke-dasharray="3 2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Coincidences</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">window, delay · §4–5</text></g></a>
+      <a href="#s6"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 52H118" stroke="var(--ok)" stroke-width="2"/><path d="M22 90H118" stroke="var(--miss)" stroke-width="2"/><text x="70" y="74" font-size="11" text-anchor="middle" fill="var(--ink)">483 vs 3.95 /s</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Real 2025 data</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§6</text></g></a>
+      <a href="#s7"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="24" y="84" width="20" height="8" fill="var(--muted)"/><rect x="56" y="80" width="20" height="12" fill="var(--muted)"/><rect x="88" y="44" width="20" height="48" fill="var(--vio)"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ g(2): 1 vs 119</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">laser vs pairs · §7</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m7-arrow)"/><path d="M310 82H322" marker-end="url(#m7-arrow)"/><path d="M464 82H476" marker-end="url(#m7-arrow)"/><path d="M618 82H630" marker-end="url(#m7-arrow)"/></g>
+      <a href="#s8"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Pairs ∝ pump power (linear), accidentals ∝ power²</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">real current steps 50 → 25 mA · §8</text></a>
+      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 2.2</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="One photon → two"><span class="no">1</span>SPDC: one photon becomes two</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A 405 nm photon splits in two. Must both halves be 810 nm? Which pairs get through our two filters?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>SPDC</dt><dd><b>spontaneous parametric down-conversion</b>. One pump photon → a signal and an idler photon, seeded by vacuum fluctuations.</dd>
+    <dt>p, s, i</dt><dd><b>pump, signal, idler</b>. In the degenerate case signal and idler have the same wavelength (2λ<sub>p</sub>).</dd>
+    <dt>BPF</dt><dd><b>bandpass filter</b>. Here about 10 nm wide. Tilting it moves its centre to shorter wavelengths.</dd>
+    <dt>singles</dt><dd>Count rate of one detector (R₁, R₂). <b>coincidences</b> (C): both detectors click within the time window.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cv{\omega_p} = \Cr{\omega_s} + \Cr{\omega_i}\ \Leftrightarrow\ \frac{1}{\Cv{\lambda_p}} = \frac{1}{\Cr{\lambda_s}} + \frac{1}{\Cr{\lambda_i}}, \qquad \vec k_p = \vec k_s + \vec k_i, \qquad \text{pair rate} \propto \Cv{P_{\text{pump}}}"></div>
+  <ul class="legend"><li><b class="c-vio">p</b> pump (405 nm)</li><li><b class="c-fa">s, i</b> signal and idler (near 810 nm)</li></ul>
+  <p class="say">In words: energy is shared, not split evenly. A signal photon a little shorter than 810 nm comes with an idler a little longer. Each pump photon decays on its own, so the pair rate grows linearly with pump power (SHG needed two photons to meet and grew as P²). A coincidence needs <b>both</b> partners to pass <b>their</b> filters.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the pump is not exactly 405 nm</p>
+    <div class="eq" data-tex="\lambda_p = 402\ \text{nm}:\ \ \text{degenerate at } 804\ \text{nm}; \qquad \lambda_s = 810\ \text{nm} \Rightarrow \lambda_i = \Big(\frac{1}{402} - \frac{1}{810}\Big)^{-1} = 797.9\ \text{nm}"></div>
+    <div class="mean"><b>→ Meaning.</b> The course notes report that the "405 nm" laser actually runs at 401.5–403 nm. With two 10 nm filters centred at 810 nm, a photon passing filter 1 has a partner near 798 nm that filter 2 blocks: lots of singles, almost no coincidences. Tilting both filters about 13° moves them to ~804 nm and brings the coincidences back (model: 0% → 99%).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pump 405 nm, both tilts 0°: the green overlap (coincidences) is full.</li><li>Pump 402 nm: singles stay, coincidences vanish.</li><li>Tilt both filters to ~13°: coincidences return. Tilt only one: partial.</li></ol></div>
+    <div class="ctl">
+      <label>pump λ <input type="range" id="i1p" min="401" max="406" step="0.1" value="405"><output id="o1p"></output></label>
+      <label>filter 1 tilt <input type="range" id="i1t1" min="0" max="25" step="0.5" value="0"><output id="o1t1"></output></label>
+      <label>filter 2 tilt <input type="range" id="i1t2" min="0" max="25" step="0.5" value="0"><output id="o1t2"></output></label>
+      <div class="seg" id="g1f"><span>filters</span><button type="button" data-v="810" aria-pressed="true">810/10</button><button type="button" data-v="802" aria-pressed="false">FBH800-10</button></div>
+    </div>
+    <canvas id="cv1" aria-label="SPDC pair spectrum, the two filter bands, where a partner must be for filter 2 to pass it, and the overlap that gives coincidences"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+    <p class="src">Model: collinear Type I SPDC spectrum from the BBO_index.m Sellmeier equations (L = 3 mm, crystal at the degenerate angle). Filters: flat-top, 10 nm wide; tilt shift λ(θ) = λ₀√(1 − sin²θ/1.9²), with n* = 1.9 fitted (within 1 nm) to the Thorlabs FBH800-10 plot in the course notes (centre ≈ 802 nm at 0°). Numbers: tools/ch07_data.py §8.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> 1/λ<sub>p</sub> = 1/λ<sub>s</sub> + 1/λ<sub>i</sub>. Singles need one filter; coincidences need both partners to pass.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Spectrum and crystal angle"><span class="no">2</span>Phase matching for SPDC: spectrum and crystal angle</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How wide is the SPDC spectrum? What happens when the crystal is tilted a little?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>degenerate</dt><dd>λ<sub>s</sub> = λ<sub>i</sub> = 2λ<sub>p</sub>.</dd>
+    <dt>collinear</dt><dd>Signal and idler travel along the pump direction (this lab). Lab 2.3 uses non-collinear pairs (chapter 8).</dd>
+    <dt>Δθ</dt><dd>Crystal tilt from the degenerate collinear angle (outside angle; inside = outside/1.66).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Co{\Delta k}(\lambda_s,\theta) = k_p^{(e)}(\theta) - k_s^{(o)} - k_i^{(o)}, \qquad S(\lambda_s) \propto \mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k}\,L}{2}\Big)"></div>
+  <p class="say">In words: the same phase matching as chapter 6, now with three waves. Near 810 nm, k<sub>s</sub> + k<sub>i</sub> changes only slowly with how the energy is shared, so a wide range of pairs is phase-matched at once: the collinear spectrum is broad. Tilt the crystal one way and the spectrum splits into two lobes (non-degenerate pairs); tilt it the other way and nothing is phase-matched.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: BBO, L = 3 mm, pump 405 nm, θ = 28.82°</p>
+    <div class="eq" data-tex="\text{spectrum FWHM} = 78.5\ \text{nm}\ (772.6\text{–}851.2\ \text{nm}) \gg 10\ \text{nm filter}"></div>
+    <div class="mean"><b>→ Meaning.</b> The filter keeps only a slice of the pairs. Through a narrow filter, the collinear count falls to half within about ±0.03° (inside), much like the SHG peak of chapter 6. Real fiber collimators also collect slightly non-collinear light, so the measured angular range is wider: treat this as the narrowest case.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Δθ = 0: one broad hump centred on 810 nm.</li><li>Δθ = +0.2°: two lobes move apart (non-degenerate pairs) and leave the filter.</li><li>Δθ = −0.2°: the hump shrinks to nothing (no phase matching).</li></ol></div>
+    <div class="ctl">
+      <label>tilt Δθ (outside) <input type="range" id="i2d" min="-0.5" max="0.5" step="0.005" value="0"><output id="o2d"></output></label>
+      <label>crystal L <input type="range" id="i2L" min="1" max="10" step="0.5" value="3"><output id="o2L"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Collinear SPDC spectrum at the chosen tilt with the 810 nm filter band, and counts through the filter versus tilt"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> SPDC near degeneracy is broad (~80 nm for 3 mm). The crystal tilt decides which pairs exist; the filters decide which ones you count.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Pump polarization (λ/2)"><span class="no">3</span>Pump polarization: turning SPDC off with a half-wave plate</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Rotate the λ/2 plate in front of the pump. How fast do the pairs disappear?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>λ/2</dt><dd><b>half-wave plate</b>. Turning it by φ turns linear polarization by 2φ (chapter 4).</dd>
+    <dt>e-pump</dt><dd>Type I SPDC needs the pump to be the extraordinary wave (e → oo). In Lab 2.2 that is vertical: λ/2 fast axis vertical.</dd>
+    <dt>extinction</dt><dd>Max rate / min rate.</dd>
+  </dl></div>
+  <div class="eq" data-tex="E_e = E_p\cos 2\varphi \;\Rightarrow\; \text{pair rate} \propto \cos^2(2\varphi)"></div>
+  <p class="say">In words: only the part of the pump polarized along the extraordinary direction makes pairs. Turn the plate 22.5° and the pump polarization turns 45°: half the pairs. Turn it 45° and the pump is ordinary: no pairs at all. The singles do not go to zero, because background light and dark counts stay.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: Fall 2025, plate turned by hand while recording</p>
+    <div class="eq" data-tex="C:\ 663 \to 5\ \text{per second} \;(\text{extinction} \approx 130), \qquad \text{max and min } 49^\circ \text{ apart on the dial (theory } 45^\circ)"></div>
+    <div class="mean"><b>→ Meaning.</b> The coincidences almost vanish, as cos²(2φ) predicts. Channel 1 only falls from 110k to 26k per second: most of what is left is background. That is why coincidences, not singles, are the clean SPDC signal.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Plate angle 0 → 45°: the pump arrow turns 90° and the pair bar drops to 0.</li><li>Right: the real trace, starting at 45° (low) and turned to the maximum.</li></ol></div>
+    <div class="ctl">
+      <label>λ/2 angle φ <input type="range" id="i3a" min="0" max="90" step="0.5" value="10"><output id="o3a"></output></label>
+      <div class="seg" id="g3"><span>2025 trace</span><button type="button" data-v="hwp45" aria-pressed="true">start at 45°</button><button type="button" data-v="hwp0" aria-pressed="false">start at 0°</button></div>
+    </div>
+    <canvas id="cv3" aria-label="Pump polarization arrow and the extraordinary axis with the pair-rate bar; real 2025 coincidence trace while the plate was turned"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="src">Recordings: Student-report/.../Module 2/2.2 Images and Data/CC Tuning half wave plate with 0 ns delay starting at 45 degrees.csv and … starting at 0 degrees.csv (1 s per point).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Pair rate ∝ cos²(2φ). Coincidences go almost to zero; singles keep their background.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Coincidences: window, delay"><span class="no">4</span>Coincidences: two clicks inside one window</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How does the counter decide that two clicks belong together? What does the "delay" setting do?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>CC</dt><dd><b>coincidence counter</b> (Qubitekk). Counts R₁, R₂ and C every dwell time (1 s).</dd>
+    <dt>τ</dt><dd><b>coincidence window</b>. Set to 1 ns: clicks within ±1 ns count as a coincidence.</dd>
+    <dt>d</dt><dd><b>Ch1 delay</b>. Shifts channel 1's clicks in time before comparing (0 or 14 ns in the lab).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\text{coincidence if } \big|\,(t_1 + d) - t_2\,\big| < \tau"></div>
+  <p class="say">In words: each click gets a time stamp. Partners from one pair arrive together (up to the cable and fiber lengths), so with the right delay they fall in the window. Unrelated clicks fall in it only by chance. A delay of 14 ns pulls the partners apart, leaving only chance coincidences.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>SPDC</b>, delay 0: most paired clicks (linked by a thin line) are green coincidences.</li><li>Delay 14 ns: partners miss the window; only rare chance coincidences stay.</li><li><b>Laser</b>: there are no partners; coincidences are rare at every delay.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g4"><span>source</span><button type="button" data-v="spdc" aria-pressed="true">SPDC</button><button type="button" data-v="laser" aria-pressed="false">Attenuated laser</button></div>
+      <label>delay d <input type="range" id="i4d" min="0" max="30" step="1" value="0"><output id="o4d"></output></label>
+      <button type="button" id="b4new">New sample</button>
+    </div>
+    <canvas id="cv4" aria-label="Two detector time lines with clicks; pairs linked; coincidence windows; the channel-1 line shifted by the delay"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+    <p class="src">Cartoon: rates exaggerated about 10⁴× and the window drawn wider so a 1 µs strip shows several clicks.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Coincidence = two clicks within ±τ after shifting one channel by d. The delay scan separates partners from chance.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Accidental coincidences"><span class="no">5</span>Accidental coincidences: the chance level</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Two detectors clicking at random: how many coincidences per second happen by chance?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>R<sub>acc</sub></dt><dd><b>accidental coincidence rate</b>. Coincidences between unrelated clicks.</dd>
+    <dt>CAR</dt><dd><b>coincidence-to-accidental ratio</b> = C(d = 0)/C(d far from 0).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Co{R_{\text{acc}}} = R_1 \times \big(R_2 \cdot 2\tau\big) = 2\tau R_1 R_2"></div>
+  <p class="say">In words: every click on channel 1 opens a window 2τ wide (±τ). The chance that channel 2 clicks inside it is R₂ · 2τ. Multiply by how many windows open per second, R₁. Laser light gives exactly this, whatever the delay. Pairs add a narrow peak on top at the delay where partners line up.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: Fall 2025, delay 14 ns, window τ = 1 ns</p>
+    <div class="eq" data-tex="2\times(1\ \text{ns})\times 82{,}516\ \text{s}^{-1}\times 24{,}675\ \text{s}^{-1} = \Co{4.07\ \text{s}^{-1}} \quad\text{vs measured } 3.95 \pm 0.2\ \text{s}^{-1}"></div>
+    <div class="mean"><b>→ Meaning.</b> The 14 ns measurement sits right on the chance level, so the "1 ns window" means ±1 ns (2 ns total). At delay 0 the same singles gave 483 per second: 119 times the chance level.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Log scale: the SPDC peak at d = 0 towers over the flat accidental floor.</li><li>Window 1 → 5 ns: the floor rises 5×; the peak hardly changes (it already fits in 1 ns).</li><li><b>Laser</b>: flat at every delay.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>source</span><button type="button" data-v="spdc" aria-pressed="true">SPDC</button><button type="button" data-v="laser" aria-pressed="false">Attenuated laser</button></div>
+      <label>window τ <input type="range" id="i5t" min="0.5" max="5" step="0.5" value="1"><output id="o5t"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="Coincidence rate versus delay on a log scale with the 2025 points at 0 and 14 ns"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> R<sub>acc</sub> = 2τR₁R₂. Measure it with a large delay; anything above it at d = 0 is real pairs.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Real data 2025-10-15"><span class="no">6</span>Real data: 2025-10-15</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How steady are the counts from second to second? Are the coincidences Poisson?</p></div>
+  <div class="eq" data-tex="\sigma_{\text{Poisson}} = \sqrt{\bar N}: \quad C:\ \sigma = 22.96 \text{ vs } \sqrt{482.8} = 21.97; \qquad R_1:\ \sigma = 891 \text{ vs } \sqrt{82{,}428} = 287"></div>
+  <p class="say">In words: counted events that happen independently scatter by √N (chapter 3). The coincidences do. The singles scatter three times more: their rate itself drifts (the report mentions a dip at the start and an unstable monitor), and drift adds to the √N noise.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>Delay 0</b>: C ≈ 483 ± 23 every second. The histogram matches the Poisson curve.</li><li><b>Delay 14 ns</b>: C ≈ 4: mostly 2–6 per second, still Poisson.</li><li>Look at channel 1: the dip at the start.</li></ol></div>
+    <div class="ctl"><div class="seg" id="g6"><span>recording</span><button type="button" data-v="d0" aria-pressed="true">delay 0 ns</button><button type="button" data-v="d14" aria-pressed="false">delay 14 ns</button></div></div>
+    <canvas id="cv6" aria-label="Real 2025 counts per second for both channels and coincidences, and a histogram of the coincidence counts with the Poisson curve"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+    <p class="src">Recordings: …/2.2 Images and Data/CC with 0 ns delay SPDC no atten.csv (71 s), CC with 14 ns delay SPDC no atten.csv (82 s). Qubitekk CC, window 1 ns, dwell 1 s. Numbers: tools/ch07_data.py.</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch07/cc-settings.jpg" alt="Qubitekk software settings: window 1 ns, dwell 1 s, Ch1 delay 0 ns"><figcaption>Qubitekk settings: window 1 ns, dwell 1 s, Ch1 delay 0 ns. Change the delay to 14 ns here and press Save to CC.<span class="src">Source: Operation of Qubitekk CC slides</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch07/cc-measure.jpg" alt="Qubitekk measurement page with channel and coincidence plots"><figcaption>Measurement page: Channel 1, Channel 2 and Coincidence every second.<span class="src">Source: Operation of Qubitekk CC slides</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Coincidences scatter like √C (Poisson). Report mean ± standard deviation and compare with √mean.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="g(2): laser vs pairs"><span class="no">7</span>Classical or quantum? g(2) and the CAR</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Could a dim laser have produced the 2025 data? What number settles it?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>g<sup>(2)</sup></dt><dd><b>second-order correlation</b>: measured coincidences divided by the chance level. 1 for laser light, 2 for thermal light (at zero delay), ≫ 1 for photon pairs.</dd>
+    <dt>η₁, η₂</dt><dd>Overall detection efficiency of each arm (collection × filter × fiber × detector).</dd>
+    <dt>Klyshko method</dt><dd>Estimating η from ratios of coincidences to singles, without a calibrated source.</dd>
+  </dl></div>
+  <div class="eq" data-tex="g^{(2)}_{12} = \frac{C}{2\tau R_1R_2}, \qquad \eta_1 \approx \frac{2C}{R_2},\ \ \eta_2 \approx \frac{2C}{R_1},\ \ N_{\text{pairs}} \approx \frac{R_1R_2}{2C}"></div>
+  <p class="say">In words: for a laser the photons are independent, so coincidences equal the chance level: g<sup>(2)</sup> = 1. For pairs, a click in one arm tells you a partner is coming: g<sup>(2)</sup> ≫ 1. The factor 2 in η comes from the 50:50 beam splitter: only half of the pairs split to the two detectors. The true pair count grows ∝ P but accidentals grow ∝ P², so the CAR falls as the pump goes up.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: Fall 2025 at delay 0 (C − accidentals = 478.7 /s)</p>
+    <div class="eq" data-tex="g^{(2)} = \frac{482.8}{4.06} = 119, \qquad \eta_1 \approx \frac{2\times478.7}{24{,}603} = 3.9\%, \quad \eta_2 \approx 1.2\%, \quad N \approx 2.1\times10^6\ \text{pairs/s}"></div>
+    <div class="mean"><b>→ Meaning.</b> No attenuated laser can give g<sup>(2)</sup> = 119 between two detectors behind a beam splitter. Only a few percent of each pair are detected, so only about 1 in 4000 pairs gives a coincidence. These estimates treat all singles as SPDC light; background in the singles makes η look smaller.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pump × 10: true pairs ×10, accidentals ×100, CAR from 120 to ~13.</li><li>Pump × 0.1: CAR above 1000, but only ~48 coincidences per second.</li><li>The bars compare g<sup>(2)</sup> for a laser (1), thermal light (2) and these pairs.</li></ol></div>
+    <div class="ctl">
+      <label>pump power × <input type="range" id="i7p" min="-1.5" max="2" step="0.05" value="0"><output id="o7p"></output></label>
+      <label>window τ <input type="range" id="i7t" min="0.5" max="5" step="0.5" value="1"><output id="o7t"></output></label>
+    </div>
+    <canvas id="cv7" aria-label="True and accidental coincidence rates versus pump power on log axes, and g(2) bars for laser, thermal light and SPDC"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> g<sup>(2)</sup> = C/(2τR₁R₂): 1 for a laser, 119 for the 2025 pairs. Lower pump power → higher CAR, fewer counts.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Pump power: linear"><span class="no">8</span>Pump-power dependence: one pump photon, one pair</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The class lowered the pump current from 50 to 25 mA in 5 mA steps. Do the coincidences follow P or P²?</p></div>
+  <div class="eq" data-tex="C \propto P_{\text{pump}} \propto (I - I_{\text{th}}), \qquad R_{1,2} = \text{(pair photons} \propto P) + \text{background}"></div>
+  <p class="say">In words: subtract the background (the singles at 25 mA, below the laser threshold, where coincidences are ~2/s) and the coincidences stay a fixed fraction of the singles: linear, as expected for one photon → one pair. Plotted against current they bend near threshold, because the pump power itself does (chapter 5). The 405 nm L–I curve from step 2.2d turns current into power.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: Fall 2025 current steps (means of each step)</p>
+    <div class="eq" data-tex="\frac{C}{R_2 - R_2^{\text{bg}}}:\ 50\ \text{mA}\ 2.67\%,\ 45\ \text{mA}\ 2.63\%,\ 40\ \text{mA}\ 2.52\%,\ 35\ \text{mA}\ 2.31\%"></div>
+    <div class="mean"><b>→ Meaning.</b> Nearly constant from 40 to 50 mA: coincidences ∝ singles ∝ pump power. Closer to threshold the ratio drops, as more of the light near threshold is broadband spontaneous emission rather than laser light. Channel 1 has a large background (~45k/s even at 25 mA): check the shielding of that collimator.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Left: the six current steps in the recording.</li><li><b>C vs R₂ − background</b>: points on a straight line through 0.</li><li><b>vs current</b>: the same data bend near the ~31 mA threshold.</li></ol></div>
+    <div class="ctl"><div class="seg" id="g8"><span>right panel</span><button type="button" data-v="r2" aria-pressed="true">C vs R₂ − background</button><button type="button" data-v="i" aria-pressed="false">vs current</button></div></div>
+    <canvas id="cv8" aria-label="Real 2025 recording while the pump current was stepped from 50 to 25 mA, and coincidences versus background-subtracted singles or current"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+    <p class="src">Recording: …/2.2 Images and Data/CC Varying Laser Power.csv. Step boundaries as in the class's analyze.m.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> SPDC: C ∝ P (one photon → one pair). SHG: ∝ P². Subtract background before comparing.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 2.2)</h2>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 300" role="img" aria-label="Lab 2.2 layout: 405 nm pump with half-wave plate and 810 nm alignment laser combined on a dichroic mirror, irises, BBO, prism, 405 beam block, mirror, 50:50 beam splitter, two 810 nm bandpass filters and collimators, fibers to two single-photon detectors and the coincidence counter" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="11" fill="var(--muted)">Same table as Lab 2.1, with the roles swapped: 405 nm is now the pump, 810 nm only aligns. A 50:50 beam splitter feeds two detectors.</text>
+      <rect x="10" y="30" width="560" height="180" rx="10" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/><text x="560" y="46" font-size="10.5" text-anchor="end" fill="var(--fa)">box closed while the pump is on</text>
+      <rect x="20" y="58" width="70" height="26" rx="3" fill="#6b4fd8"/><text x="55" y="75" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">405 pump</text>
+      <rect x="112" y="60" width="8" height="22" fill="var(--sig)" opacity="0.5"/><text x="116" y="54" font-size="9.5" text-anchor="middle" fill="var(--ink)">λ/2</text>
+      <path d="M90 71H220V100" fill="none" stroke="#6b4fd8" stroke-width="3"/><path d="M213 64L227 78" stroke="var(--ink)" stroke-width="3"/><text x="234" y="68" font-size="10" fill="var(--ink)">M1</text>
+      <rect x="20" y="150" width="70" height="26" rx="3" fill="#a01818"/><text x="55" y="167" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">810 align</text>
+      <path d="M90 163H140V100H220" fill="none" stroke="#a01818" stroke-width="2" stroke-dasharray="5 3"/><path d="M133 170L147 156" stroke="var(--ink)" stroke-width="3"/><text x="154" y="176" font-size="10" fill="var(--ink)">M2</text><path d="M133 107L147 93" stroke="var(--ink)" stroke-width="3"/><text x="122" y="96" font-size="10" text-anchor="middle" fill="var(--ink)">M3</text>
+      <path d="M213 93L227 107" stroke="var(--sig)" stroke-width="4"/><text x="220" y="124" font-size="10" text-anchor="middle" fill="var(--sig)">DM</text>
+      <path d="M226 100H404" stroke="#6b4fd8" stroke-width="3"/>
+      <circle cx="266" cy="100" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="266" y="128" font-size="10" text-anchor="middle" fill="var(--ink)">iris 1</text><circle cx="326" cy="100" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="326" y="128" font-size="10" text-anchor="middle" fill="var(--ink)">iris 2</text>
+      <rect x="370" y="86" width="22" height="32" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-8 381 102)"/><text x="378" y="80" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text><text x="378" y="68" font-size="9" text-anchor="middle" fill="var(--muted)">tilt knob</text>
+      <path d="M404 122L424 82L444 122Z" fill="var(--wash)" stroke="var(--ink)"/><text x="436" y="76" font-size="9.5" fill="var(--ink)">prism</text>
+      <path d="M440 110L520 150" stroke="#6b4fd8" stroke-width="3"/><rect x="520" y="138" width="12" height="24" fill="var(--ink)"/><text x="526" y="176" font-size="9.5" text-anchor="middle" fill="var(--ink)">block (405)</text>
+      <path d="M440 104L592 120" stroke="#a01818" stroke-width="2.4"/><text x="500" y="98" font-size="9.5" text-anchor="middle" fill="var(--muted)">810 pairs (bent less)</text>
+      <rect x="592" y="110" width="20" height="20" fill="var(--wash)" stroke="var(--ink)" transform="rotate(45 602 120)"/><text x="602" y="100" font-size="10" text-anchor="middle" fill="var(--ink)">50:50 BS</text>
+      <path d="M612 120H680" stroke="#a01818" stroke-width="2"/><rect x="664" y="110" width="6" height="20" fill="#a01818" opacity="0.5"/><rect x="680" y="112" width="24" height="16" rx="3" fill="var(--surface)" stroke="var(--ink)"/><text x="692" y="146" font-size="9" text-anchor="middle" fill="var(--ink)">BPF + coll. 1</text>
+      <path d="M602 130V170" stroke="#a01818" stroke-width="2"/><rect x="592" y="150" width="20" height="6" fill="#a01818" opacity="0.5"/><rect x="594" y="170" width="16" height="22" rx="3" fill="var(--surface)" stroke="var(--ink)"/><text x="618" y="186" font-size="9" fill="var(--ink)">BPF + coll. 2</text>
+      <path d="M704 120C750 120 750 230 700 236" fill="none" stroke="#e46c1a" stroke-width="2"/><path d="M602 192C602 230 560 236 520 236" fill="none" stroke="#e46c1a" stroke-width="2"/>
+      <rect x="640" y="226" width="60" height="24" rx="4" fill="var(--fa)" opacity="0.85"/><text x="670" y="242" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">SPD 1</text>
+      <rect x="460" y="226" width="60" height="24" rx="4" fill="var(--fa)" opacity="0.85"/><text x="490" y="242" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">SPD 2</text>
+      <path d="M640 238H612M520 238H548" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/>
+      <rect x="550" y="224" width="60" height="28" rx="5" fill="var(--wash)" stroke="var(--line)"/><text x="580" y="242" font-size="10" text-anchor="middle" fill="var(--ink)">CC → PC</text>
+      <text x="16" y="276" font-size="10.5" fill="var(--muted)">λ/2 with its fast axis vertical keeps the pump vertical (extraordinary in the crystal). Turning it 45° turns the pump horizontal and SPDC stops (§3).</text>
+      <text x="16" y="292" font-size="10.5" fill="var(--muted)">For the laser test, the 810 nm laser itself is sent to the detectors through ND4 + ND5 filters (OD 9), keeping each channel below about 10⁶ counts/s.</text>
+    </svg>
+  </div>
+  <div class="warn"><p class="tag">SAFETY (LAB 2.2 INSTRUCTIONS)</p><p>SPD power off and unplugged during alignment. The 405 nm pump runs at ~50 mA with the box covered; check with an IR card and a business card that no beam leaves the enclosure. Before switching the SPDs on: room dark, laser at zero current or blocked. For the attenuated-laser test use ND4 + ND5 and raise the current very slowly; never exceed ~10⁶ counts/s.</p></div>
+  <div class="tbl"><table>
+    <caption>Equipment (added to the Lab 2.1 table)</caption>
+    <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>405 nm laser + λ/2 plate</td><td>Pump; the plate sets its polarization (vertical = extraordinary)</td></tr>
+      <tr><td>810 nm laser + ND4 + ND5</td><td>Alignment; strongly attenuated it is the "classical" test light</td></tr>
+      <tr><td>50:50 beam splitter, two 810 nm bandpass filters (~10 nm), two collimators</td><td>Split the light into two arms; select near-810 nm photons</td></tr>
+      <tr><td>Two Excelitas SPCMs</td><td>Channel 1 and channel 2</td></tr>
+      <tr><td>Qubitekk coincidence counter + software</td><td>R₁, R₂, C every second; window 1 ns; Ch1 delay 0 or 14 ns</td></tr>
+      <tr><td>Fault Finder, LC–LC couplers</td><td>Align each collimator by sending red light backwards</td></tr>
+    </tbody>
+  </table></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch07/card-violet.jpg" alt="Violet pump spot on a card in a dark room lit red"><figcaption>Following the 405 nm pump with a card under red room light.<span class="src">Source: Fall 2025 Module 2 student folder (IMG_5366, cropped)</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bbo-prism.jpg" alt="BBO crystal and prism"><figcaption>Same BBO and prism as Lab 2.1 (chapter 6).<span class="src">Source: Lab 2.1 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/spd-counter.jpg" alt="Fiber coupler and SPD"><figcaption>Fiber → coupler → SPD. Lab 2.2 uses two, wired to the coincidence counter.<span class="src">Source: Lab 2.1 slide 21</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/fault-finder.jpg" alt="Fault Finder on a fiber"><figcaption>Fault Finder: aligns each collimator backwards along the IR beam.<span class="src">Source: Lab 2.1 slide 20</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 2.2)</h2>
+  <p class="note">The Lab 2.2 instructions (2.2a–2.2d) broken into steps. Steps 2–3 may be skipped if the system is already aligned (check with the instructor).</p>
+  <ol class="steps">
+    <li class="danger"><label><input type="checkbox" data-key="1">SPDs off</label><ul><li>SPD power off and cables unplugged.</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">Two lasers collinear (2.2a)</label><ul><li>Both lasers at 1 mW. Check both spots on iris 1 and iris 2 with the cameras.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Collimators on the 810 beam (2.2b)</label><ul><li>Remove the bandpass filters. Fault Finder on each collimator's fiber: make its red beam run back along the IR beam (an extra iris on the IR beam helps).</li><li>Remove the Fault Finder; measure and maximize the 810 nm power out of each fiber.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">Set up the counter (2.2c)</label><ul><li>ND4 + ND5 at the 810 laser; its current to zero. Bandpass filters back. Fibers to the SPDs; SPD cables to Ch1, Ch2.</li><li>Qubitekk software: dwell 1 s, delay 0 ns, Save to CC. Measurement → Scan: all zeros (SPDs off).</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="5">Dark counts</label><ul><li>Room dark, SPDs on. If the background is above ~2 kHz, cover the setup with dark cloth (not the collimator inputs).</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">Attenuated laser, delay 0 (2.2d)</label><ul><li>Raise the 810 current very slowly. At several intensities record ~50 samples of R₁, R₂, C. Stay below ~10⁶ counts/s (table C).</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Attenuated laser, delay 14 ns</label><ul><li>Settings → delay 14 ns → Save. Repeat. Does the delay change C?</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">405 nm L–I</label><ul><li>810 off and blocked. Power meter after the 405 laser: current for 1, 2, 5, 10, 20 mW (or reuse Lab 2.1 data). Remove the meter.</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="9">Pump on</label><ul><li>λ/2 fast axis vertical. Box covered. 405 to 50 mA. IR card: no beams leaving the box. Dark room, SPDs on.</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">Find SPDC</label><ul><li>Compare with the dark rate. Tilt the BBO gently in the sensitive direction to maximize.</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">SPDC at delay 0 and 14 ns</label><ul><li>~50 samples each (table A). What does the delay do now?</li></ul></li>
+    <li><label><input type="checkbox" data-key="12">Pump polarization</label><ul><li>Laser off, open the cover at the λ/2. Turn it 45°: pump vertical → horizontal. Record the change; turn it back; close the box.</li></ul></li>
+    <li><label><input type="checkbox" data-key="13">Crystal tilt and filter tilt</label><ul><li>How much tilt halves the singles? the coincidences? Tilt one bandpass filter: what happens to R and C?</li></ul></li>
+    <li><label><input type="checkbox" data-key="14">Pump power</label><ul><li>At the best setting, step the 405 current and record R₁, R₂, C (table B).</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="15">Finish</label><ul><li>SPDs off and unplugged; 405 nm laser off.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Tables A and B hold the real Fall 2025 SPDC values; table C holds a real attenuated-laser recording (2025-12-04, MATLAB/Att_LSR.mat, mean of each intensity step). Replace them with your own and everything recalculates.</p>
+  <div class="tbl datain"><table>
+    <caption>A. SPDC at delay 0 and at a large delay</caption>
+    <thead><tr><th>R₁ (/s)</th><th>R₂ (/s)</th><th>C, delay 0</th><th>C, delay 14 ns</th><th>window τ (ns)</th><th>2τR₁R₂</th><th>g⁽²⁾</th><th>CAR</th><th>η₁, η₂</th><th>pairs/s</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_r1" value="82428" step="any"></td><td><input type="number" id="a_r2" value="24603" step="any"></td><td><input type="number" id="a_c0" value="482.8" step="any"></td><td><input type="number" id="a_c14" value="3.95" step="any"></td><td><input type="number" id="a_tau" value="1" step="any"></td><td class="out" id="a_acc"></td><td class="out" id="a_g"></td><td class="out" id="a_car"></td><td class="out" id="a_eta"></td><td class="out" id="a_n"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. Pump-current steps (means of each step); the last row is used as background</caption>
+    <thead><tr><th>I (mA)</th><th>R₁ (/s)</th><th>R₂ (/s)</th><th>C (/s)</th><th>C/(R₂ − bg)</th></tr></thead>
+    <tbody>
+      <tr><td><input type="number" id="b_i0" value="50" step="any"></td><td><input type="number" id="b_r10" value="115688" step="any"></td><td><input type="number" id="b_r20" value="26477" step="any"></td><td><input type="number" id="b_c0" value="612.2" step="any"></td><td class="out" id="b_q0"></td></tr>
+      <tr><td><input type="number" id="b_i1" value="45" step="any"></td><td><input type="number" id="b_r11" value="92631" step="any"></td><td><input type="number" id="b_r21" value="19021" step="any"></td><td><input type="number" id="b_c1" value="408.0" step="any"></td><td class="out" id="b_q1"></td></tr>
+      <tr><td><input type="number" id="b_i2" value="40" step="any"></td><td><input type="number" id="b_r12" value="69046" step="any"></td><td><input type="number" id="b_r22" value="11356" step="any"></td><td><input type="number" id="b_c2" value="197.7" step="any"></td><td class="out" id="b_q2"></td></tr>
+      <tr><td><input type="number" id="b_i3" value="35" step="any"></td><td><input type="number" id="b_r13" value="54041" step="any"></td><td><input type="number" id="b_r23" value="6487" step="any"></td><td><input type="number" id="b_c3" value="68.8" step="any"></td><td class="out" id="b_q3"></td></tr>
+      <tr><td><input type="number" id="b_i4" value="30" step="any"></td><td><input type="number" id="b_r14" value="46120" step="any"></td><td><input type="number" id="b_r24" value="3920" step="any"></td><td><input type="number" id="b_c4" value="7.9" step="any"></td><td class="out" id="b_q4"></td></tr>
+      <tr><td><input type="number" id="b_i5" value="25" step="any"></td><td><input type="number" id="b_r15" value="44698" step="any"></td><td><input type="number" id="b_r25" value="3516" step="any"></td><td><input type="number" id="b_c5" value="2.2" step="any"></td><td class="out" id="b_q5">bg</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. Attenuated laser, delay 0 (real recording, 2025-12-04)</caption>
+    <thead><tr><th>R₁ (/s)</th><th>R₂ (/s)</th><th>C (/s)</th><th>2τR₁R₂</th><th>g⁽²⁾</th></tr></thead>
+    <tbody>
+      <tr><td><input type="number" id="c_r10" value="101840" step="any"></td><td><input type="number" id="c_r20" value="45127" step="any"></td><td><input type="number" id="c_c0" value="9.86" step="any"></td><td class="out" id="c_a0"></td><td class="out" id="c_g0"></td></tr>
+      <tr><td><input type="number" id="c_r11" value="239636" step="any"></td><td><input type="number" id="c_r21" value="106346" step="any"></td><td><input type="number" id="c_c1" value="50.80" step="any"></td><td class="out" id="c_a1"></td><td class="out" id="c_g1"></td></tr>
+      <tr><td><input type="number" id="c_r12" value="424149" step="any"></td><td><input type="number" id="c_r22" value="188267" step="any"></td><td><input type="number" id="c_c2" value="168.20" step="any"></td><td class="out" id="c_a2"></td><td class="out" id="c_g2"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+    <canvas id="cv11" aria-label="Coincidences versus the product R1 R2 for the laser rows and versus background-subtracted singles for the SPDC rows"></canvas>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Laser: C = 2τR₁R₂ (g⁽²⁾ ≈ 1, C grows as the product of the singles). SPDC: C ≫ 2τR₁R₂ and C ∝ singles.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>The instructions plot C against R₁R₂ for the attenuated laser. Why is that a straight line, and what is its slope?</li>
+    <li>With a 1 ns window, the 14 ns delay gave 3.95/s while τR₁R₂ = 2.0 and 2τR₁R₂ = 4.1. What does that tell you about how the counter defines its window?</li>
+    <li>Half of the collinear pairs leave the beam splitter through the same port. Why are those pairs still counted in R₁ and R₂ but never in C?</li>
+    <li>Channel 1 counted 82k/s and channel 2 25k/s, yet both see the same pairs. Name two reasons the arms differ.</li>
+    <li>Why do the coincidences almost vanish when the λ/2 plate is turned 45°, while channel 1 keeps ~26k/s?</li>
+    <li>The pump turns out to be 402 nm. With two 810/10 filters, which filter angles give the most coincidences? Show that the two transmitted photon energies add up to the pump photon energy.</li>
+    <li>If you need CAR ≥ 1000, by how much must you lower the pump power from the 2025 setting? What happens to the coincidence rate?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Energy</td><td>1/λ<sub>p</sub> = 1/λ<sub>s</sub> + 1/λ<sub>i</sub></td><td>402 nm pump: 810 ↔ 797.9 nm</td></tr>
+      <tr><td>SPDC spectrum</td><td>sinc²(ΔkL/2)</td><td>FWHM 78.5 nm (L = 3 mm)</td></tr>
+      <tr><td>Pump polarization</td><td>∝ cos²(2φ)</td><td>C 663 → 5 (2025)</td></tr>
+      <tr><td>Accidentals</td><td>2τR₁R₂</td><td>4.07/s vs 3.95 measured</td></tr>
+      <tr><td>Correlation</td><td>g⁽²⁾ = C/(2τR₁R₂)</td><td>laser 1, 2025 pairs 119</td></tr>
+      <tr><td>Efficiencies</td><td>η ≈ 2C/R</td><td>3.9%, 1.2%; ~2.1×10⁶ pairs/s</td></tr>
+      <tr><td>Pump power</td><td>C ∝ P</td><td>C/(R₂ − bg) ≈ 2.6% at 40–50 mA</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>BPF</dt><dd>bandpass filter.</dd>
+    <dt>BS</dt><dd>beam splitter.</dd>
+    <dt>CAR</dt><dd>coincidence-to-accidental ratio.</dd>
+    <dt>CC</dt><dd>coincidence counter.</dd>
+    <dt>FBH800-10</dt><dd>Thorlabs bandpass filter, ~800 nm centre, 10 nm wide.</dd>
+    <dt>g⁽²⁾</dt><dd>second-order (intensity) correlation function.</dd>
+    <dt>ND</dt><dd>neutral density (filter).</dd>
+    <dt>SPCM, SPD</dt><dd>single-photon counting module; single-photon detector.</dd>
+    <dt>SPDC</dt><dd>spontaneous parametric down-conversion.</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.2 Instructions - Collinear SPDC.docx · Essential/Module 2 - Quantum Optics_v2.docx (sections 2.2–2.3, filter plot) · Essential/Quantum optics_V2.pptx · Essential/Operation of Qubitekk CC.pptx · Student-report/ENEE493 - Quantum Hardware lab/Module 2/2.2 Images and Data/*.csv and the Lab 2.2 report (Fall 2025, 2025-10-15, used without names). Numbers: tools/ch07_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch07_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch07.js"></script>
+</body>
+</html>

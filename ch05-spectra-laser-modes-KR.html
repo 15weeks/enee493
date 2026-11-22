@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 5장 · Spectrometer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="5" data-base="ch05-spectra-laser-modes">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 5장 · PART I</p>
+  <h1>Spectrometer</h1>
+  <p class="topic">spectrum과 laser mode: diffraction grating, monochromator, 보정, longitudinal mode, coherence</p>
+  <p class="lead">laser는 한 색이 아니다. 아주 가까운 파장 여러 개(longitudinal mode)가 같이 나온다. 이 장에서는 오래된 Jarrell-Ash monochromator와 digital microscope로 초록 pointer와 보라 diode의 spectrum을 재고(Lab 1.4), 그 mode 간격이 2장 Michelson에서 무늬가 되살아나는 간격과 같은지 확인한다. 2026년 6–8월에 실제로 기록한 spectrum을 그대로 쓴다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: grating, monochromator, pixel 보정, laser mode, threshold 위와 아래, spectrum과 간섭" style="font-family: var(--sans);">
+      <defs><marker id="m5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 86H110" stroke="var(--muted)" stroke-width="4"/><path d="M70 86L40 44" stroke="var(--ink)" stroke-width="1.5"/><path d="M70 86L96 48" stroke="#3fbf3f" stroke-width="2"/><path d="M70 86L104 56" stroke="#4f6fe0" stroke-width="2"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① grating</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">d sin θ = mλ · 1절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="34" y="46" width="72" height="40" rx="4" fill="var(--wash)" stroke="var(--muted)"/><path d="M42 66H62M80 58L98 66" stroke="#3fbf3f" stroke-width="2"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② monochromator</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">2절</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 84H120" stroke="var(--muted)"/><path d="M40 84V58M58 84V50M70 84V62M96 84V54" stroke="#3fbf3f" stroke-width="3"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ pixel → nm 보정</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">실제 data · 3절</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M20 84Q70 30 120 84" fill="none" stroke="var(--vio)" stroke-dasharray="4 3"/><path d="M50 84V62M60 84V50M70 84V46M80 84V50M90 84V62" stroke="#6b4fd8" stroke-width="2.5"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ laser mode</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">Δλ = λ²/2nL · 4–5절</text></g></a>
+      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 84Q24 42 34 84Q46 76 58 84Q68 42 78 84Q90 76 102 84Q112 42 122 84" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="66" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 2장과 연결</text><text x="66" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">되살아나는 무늬 · 6절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m5-arrow)"/><path d="M310 82H322" marker-end="url(#m5-arrow)"/><path d="M464 82H476" marker-end="url(#m5-arrow)"/><path d="M618 82H630" marker-end="url(#m5-arrow)"/></g>
+      <a href="#s7"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">같은 laser를 세 방법으로 잰 mode 간격 비교</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">보정이 날마다 다르다 · 7절 · L–I와 threshold 8절</text></a>
+      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 1.4</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9 · 절차 10 · 분석 11절</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="grating 방정식"><span class="no">1</span>diffraction grating: 색을 각도로 바꾸기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>CD 표면이 무지개색으로 보이는 이유는? 같은 원리로 1 nm 차이를 어떻게 가르나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>d</dt><dd>홈(groove) 사이 간격. 1200줄/mm면 d = 833 nm.</dd>
+    <dt>m</dt><dd>회절 차수(order). m = 0은 거울 반사, m = ±1, ±2…는 색에 따라 다른 방향.</dd>
+    <dt>Littrow</dt><dd>회절된 빛이 들어온 방향으로 되돌아가는 배치. 2d sin θ = mλ.</dd>
+    <dt>blaze</dt><dd>홈 모양을 비스듬히 깎아 한 차수에 빛을 모으는 것.</dd>
+  </dl></div>
+  <div class="eq" data-tex="d\big(\sin\theta_{\text{in}} - \sin\Cg{\theta_m}\big) = \Cr{m}\,\Cb{\lambda} \qquad\Rightarrow\qquad \frac{d\theta_m}{d\lambda} = \frac{\Cr{m}}{d\cos\theta_m}"></div>
+  <ul class="legend"><li><b class="c-ok">θ<sub>m</sub></b> m차 빛의 각도</li><li><b class="c-fa">m</b> 차수</li><li><b class="c-sig">λ</b> 파장</li></ul>
+  <p class="say">말로: 이웃 홈에서 반사된 빛의 경로 차가 파장의 정수배인 방향에서만 밝다. 파장마다 방향이 달라서 색이 펼쳐진다. 차수 m이 클수록 더 크게 펼쳐진다.</p>
+  <div class="calc">
+    <p class="h">예제: 1200줄/mm, 532 nm, Littrow</p>
+    <div class="eq" data-tex="\sin\theta = \frac{\lambda}{2d} = \frac{532}{2\times833} = 0.319 \;\Rightarrow\; \theta = 18.6^\circ"></div>
+    <div class="mean"><b>→ 뜻.</b> 405 nm를 2차(m = 2)로 보면 810 nm를 1차로 볼 때와 같은 각도다. 그래서 Lab 1.4에서 보라 laser는 readout 808 근처(= 2 × 404)에서 보인다(slide 18).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>λ를 400 → 700 nm: m = 1 빛의 각도가 바뀐다. m = 0(거울 반사)은 그대로.</li><li><b>백색광</b>: m = ±1, ±2에서 무지개가 펼쳐진다. CD와 같다.</li><li>300줄/mm로: 홈이 넓으면 덜 펼쳐진다.</li></ol></div>
+    <div class="ctl">
+      <label>λ <input type="range" id="i1lam" min="380" max="900" step="1" value="532"><output id="o1lam"></output></label>
+      <label>입사각 <input type="range" id="i1inc" min="0" max="60" step="1" value="20"><output id="o1inc"></output></label>
+      <div class="seg" id="g1N"><span>홈/mm</span><button type="button" data-v="300" aria-pressed="false">300</button><button type="button" data-v="600" aria-pressed="false">600</button><button type="button" data-v="1200" aria-pressed="true">1200</button></div>
+      <button type="button" id="b1white" aria-pressed="false">백색광</button>
+    </div>
+    <canvas id="cv1" aria-label="반사 grating에 들어온 빛과 차수마다 나가는 빛의 방향"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch05/cd.jpg" alt="빛을 무지개색으로 반사하는 CD"><figcaption>CD의 나선 홈 간격은 약 1.6 µm: 반사 grating이다.<span class="src">출처: Lab 1.4 slide 2</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch05/gain-modes.jpg" alt="gain 곡선 아래의 laser mode들"><figcaption>미리 보기: laser spectrum = gain 곡선 안의 등간격 mode (4절).<span class="src">출처: Lab 1.4 slide 21</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> d(sin θ<sub>in</sub> − sin θ<sub>m</sub>) = mλ. 2차에서는 λ가 2λ의 1차 자리에 온다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="monochromator"><span class="no">2</span>monochromator에서 spectrometer로</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>grating을 돌리면 한 파장만 출구로 나온다. 출구에 slit 대신 camera를 두면 무엇을 볼 수 있나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>monochromator</dt><dd>grating을 돌려 한 파장만 내보내는 장치 = 아주 좁은 bandpass filter. readout이 nm로 나온다.</dd>
+    <dt>backlash</dt><dd>(되돌림 오차) 나사를 반대로 돌릴 때 생기는 헛돎. 늘 같은 방향으로 다가간다.</dd>
+    <dt>X0</dt><dd>zeroth order(m = 0, readout 000)의 slit 상이 맺히는 pixel.</dd>
+  </dl></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 200" role="img" aria-label="monochromator 속: 입구 slit, 오목 거울, 회전하는 grating, 오목 거울, 출구의 digital microscope" style="font-family: var(--sans);">
+      <defs><marker id="m2s-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="150" y="20" width="470" height="160" rx="10" fill="var(--wash)" stroke="var(--muted)"/>
+      <path d="M30 150H160" stroke="#3fbf3f" stroke-width="3"/><text x="30" y="140" font-size="11" fill="var(--ink)">laser</text>
+      <rect x="158" y="138" width="6" height="24" fill="var(--ink)"/><text x="160" y="176" font-size="10.5" text-anchor="middle" fill="var(--ink)">입구 slit</text>
+      <path d="M164 150L300 50" stroke="#3fbf3f" stroke-width="2"/><path d="M290 36Q306 50 296 66" fill="none" stroke="var(--sig)" stroke-width="3"/><text x="316" y="40" font-size="10.5" fill="var(--sig)">오목 거울</text>
+      <path d="M300 52L400 130" stroke="#3fbf3f" stroke-width="2"/><rect x="384" y="124" width="40" height="10" fill="var(--muted)" transform="rotate(-15 404 129)"/><text x="404" y="160" font-size="10.5" text-anchor="middle" fill="var(--ink)">grating (돌린다)</text>
+      <path d="M404 126L506 52" stroke="#3fbf3f" stroke-width="2"/><path d="M404 126L512 60" stroke="#4f6fe0" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M500 38Q516 52 506 68" fill="none" stroke="var(--sig)" stroke-width="3"/>
+      <path d="M506 54L606 148" stroke="#3fbf3f" stroke-width="2"/>
+      <rect x="610" y="136" width="70" height="26" rx="4" fill="var(--fa)" opacity="0.85"/><text x="645" y="153" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">microscope</text>
+      <text x="700" y="140" font-size="10.5" fill="var(--muted)">→ PC</text>
+      <text x="16" y="196" font-size="11" fill="var(--muted)">grating 각도가 readout(nm)을 정한다. 출구에 slit 대신 camera를 두면 readout 주변 몇 nm가 pixel 위에 펼쳐진다 = spectrometer.</text>
+    </svg>
+  </div>
+  <div class="photos">
+    <figure class="photo fit"><img src="assets/img/ch05/jarrell-ash.jpg" alt="Jarrell-Ash monochromator"><figcaption>Jarrell-Ash monochromator (오래된 장비를 고쳐 씀).<span class="src">출처: Lab 1.4 slide 11</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/mono-top.jpg" alt="monochromator 속과 파장 readout"><figcaption>위에서 본 속: 파장 readout. 작은 이동에는 backlash가 있으니 늘 같은 방향으로.<span class="src">출처: Lab 1.4 slide 12</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/slit-ndwheel.jpg" alt="입구 slit과 ND filter wheel"><figcaption>입구 slit과 ND filter wheel.<span class="src">출처: Lab 1.4 slide 13</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/digital-microscope.jpg" alt="출구의 digital microscope"><figcaption>출구의 digital microscope.<span class="src">출처: Lab 1.4 slide 14</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> grating 각도 = readout. 출구의 camera가 그 주변 spectrum을 pixel로 보여 준다. pixel을 nm로 바꾸는 것이 보정이다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="pixel → nm 보정"><span class="no">3</span>보정: pixel을 파장으로</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>화면의 peak가 pixel 745에 있다. 몇 nm인가? 1 nm는 몇 pixel인가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>D</dt><dd>pixel per nm (화면 위 분산). readout을 1 nm 돌릴 때 상이 움직이는 pixel 수.</dd>
+    <dt>X<sub>ref</sub>, λ<sub>ref</sub></dt><dd>파장을 아는 기준점의 pixel과 파장.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cb{\lambda}(X) = \lambda_{\text{ref}} - \frac{X - X_{\text{ref}}}{\Cr{D}}, \qquad \Cr{D} = \frac{\Delta X}{\Delta(\text{readout})}"></div>
+  <ul class="legend"><li><b class="c-sig">λ(X)</b> pixel X의 파장</li><li><b class="c-fa">D</b> px/nm</li></ul>
+  <p class="say">말로: readout을 1 nm 돌려 상이 움직인 pixel 수가 D. 기준점 하나와 D로 모든 pixel의 파장을 안다. pixel이 커질수록 파장이 작아지는 배치다.</p>
+  <div class="calc">
+    <p class="h">예제: 6월 10일 초록 spectrum (Spectrometer.m의 보정)</p>
+    <div class="eq" data-tex="\lambda = 531.2 - \frac{X - 755}{81.5}: \quad X = 745 \Rightarrow 531.32\ \text{nm}, \qquad X = 756 \Rightarrow 531.19\ \text{nm}"></div>
+    <div class="mean"><b>→ 뜻.</b> 이웃 peak 간격 11 pixel = 0.135 nm. peak 6개(빈 mode 포함)를 mode 번호로 맞추면 평균 간격 0.143 nm (Spectrometer.m). 8월 26일에는 zeroth order를 readout 000 → 001로 옮겼을 때 상이 506.8 → 629.6 pixel로, D = 122.8 px/nm였다. microscope 배율이 날마다 달라서 보정도 날마다 다시 한다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>D를 81.5 → 163으로: 같은 pixel 간격이 절반의 nm가 된다. 보정이 결과를 2배 바꾼다.</li><li>기준 λ를 움직인다: 모든 파장이 함께 움직이지만 간격은 그대로.</li></ol></div>
+    <div class="ctl">
+      <label>D <input type="range" id="i3D" min="50" max="200" step="0.5" value="81.5"><output id="o3D"></output></label>
+      <label>λ(755 px) <input type="range" id="i3ref" min="530" max="533" step="0.01" value="531.2"><output id="o3ref"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="2026년 6월 10일 초록 laser spectrum: pixel 축, 파장 눈금, peak마다 파장"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="src">기록: 2026/1-4 Spectrometer/June _10/File4__532.csv. 보정과 peak: 같은 폴더의 Spectrometer.m. peak 찾기: tools/ch05_data.py (Spectrometer.m의 값과 0.006 nm 안에서 같다).</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch05/green-screen.jpg" alt="digital microscope 화면의 초록 laser spectrum: 여러 줄"><figcaption>화면에 보이는 초록 pointer: 세로줄 여러 개 = mode 여러 개.<span class="src">출처: Lab 1.4 slide 15</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/software-screen.jpg" alt="camera program: 상과 pixel별 세기 graph"><figcaption>camera program: 위 = 상, 오른쪽 = pixel별 세기 (csv로 저장).<span class="src">출처: 2026/1-4 Spectrometer/IMG_4150</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D. 같은 날 readout 000과 001의 zeroth order로 D를 잰다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="laser mode와 gain"><span class="no">4</span>longitudinal mode: 왜 여러 색이 나오나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>laser cavity 안에는 어떤 파장이 살 수 있나? 그중 몇 개가 실제로 나오나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>longitudinal mode</dt><dd>거울 사이 왕복 길이가 파장의 정수배인 정상파. 2nL = qλ.</dd>
+    <dt>FSR</dt><dd><b>free spectral range</b>. 이웃 mode의 간격 Δν = c/(2nL).</dd>
+    <dt>gain bandwidth</dt><dd>gain medium이 빛을 키울 수 있는 파장 폭.</dd>
+    <dt>TEM₀₀</dt><dd>가장 단순한 가로 모양(Gaussian). 가로 mode는 이 과목에서 하나라고 본다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="2nL = q\,\lambda_q \qquad\Rightarrow\qquad \Cr{\Delta\nu} = \frac{c}{2nL}, \qquad \Cb{\Delta\lambda} = \frac{\lambda^2}{2nL}"></div>
+  <ul class="legend"><li><b>q</b> 큰 정수</li><li><b>n, L</b> 굴절률, cavity 길이</li><li><b class="c-fa">Δν</b> mode 주파수 간격</li><li><b class="c-sig">Δλ</b> mode 파장 간격</li></ul>
+  <p class="say">말로: cavity가 짧을수록 mode 사이가 넓다. gain 곡선 안에 들어오는 mode만 살아남고, threshold 위에서는 그중 가장 센 몇 개만 laser가 된다.</p>
+  <div class="calc">
+    <p class="h">예제: 보라 GaN diode (Lab 1.4 slide 19, 22)</p>
+    <div class="eq" data-tex="\Cb{\Delta\lambda} = 0.065\ \text{nm},\ n = 2.53 \;\Rightarrow\; L = \frac{\lambda^2}{2n\,\Delta\lambda} = \frac{(405\ \text{nm})^2}{2\times2.53\times0.065\ \text{nm}} = 0.50\ \text{mm}"></div>
+    <div class="mean"><b>→ 뜻.</b> 0.5 mm짜리 반도체 조각이 cavity다. 보통 GaN 405 nm diode는 400–600 µm (slide 22). 같은 diode의 mode 간격은 2장에서 무늬가 되살아나는 거울 간격 nL ≈ 1.25 mm와 이어진다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>pump를 threshold 아래로: gain 곡선 전체에 약한 빗 (5절의 24 mA data와 같은 모양).</li><li>pump를 1.2 → 2로: 가운데 몇 개만 강해진다.</li><li>nL을 0.25 mm로: mode 사이가 넓어져 gain 안에 몇 개만 남는다.</li></ol></div>
+    <div class="ctl">
+      <label>nL <input type="range" id="i4nL" min="0.2" max="3" step="0.05" value="1.25"><output id="o4nL"></output></label>
+      <label>gain 폭 <input type="range" id="i4gw" min="0.2" max="3" step="0.1" value="1.0"><output id="o4gw"></output></label>
+      <label>pump <input type="range" id="i4p" min="0.3" max="2" step="0.05" value="1.2"><output id="o4p"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="cavity mode 빗, gain 곡선, threshold 선"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> Δλ = λ²/(2nL). threshold 아래: 넓은 빗, 위: 가운데 몇 개.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="보라 diode 실제 spectrum"><span class="no">5</span>실제 data: 보라 diode의 threshold 아래와 위</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>전류를 24 mA에서 30 mA로 올리면 spectrum은 어떻게 바뀌나? mode 간격으로 cavity 길이를 구할 수 있나?</p></div>
+  <div class="eq" data-tex="\Delta\lambda = \frac{\Delta X}{m\,D}, \qquad L = \frac{\lambda^2}{2n\,\Delta\lambda}"></div>
+  <ul class="legend"><li><b>ΔX</b> 빗의 pixel 간격</li><li><b>m</b> 차수 (보라는 2차)</li><li><b>D</b> 그날의 1차 px/nm</li></ul>
+  <p class="say">말로: 2차로 보면 분산이 2배라 1 nm가 2D pixel이다.</p>
+  <div class="calc">
+    <p class="h">예제: 2026-08-26 기록 (D = 122.8 px/nm, 같은 날 zeroth order로 보정)</p>
+    <div class="eq" data-tex="\Delta X = 19\ \text{px} \;\Rightarrow\; \Delta\lambda = \frac{19}{2\times122.8} = 0.077\ \text{nm} \;\Rightarrow\; L = \frac{(404.4)^2}{2\times2.53\times0.077}\ \text{nm} = 0.42\ \text{mm}"></div>
+    <div class="mean"><b>→ 뜻.</b> 24 mA에서는 44개쯤의 mode가 고르게 보이고(자발 방출이 cavity에 걸러진 빗), 30 mA에서는 몇 개가 크게 솟는다. 그 사이 어딘가가 threshold다(1장 그림의 예시 30 mA와 비슷). cavity 0.42 mm는 slide의 400–600 µm 안이다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>"둘 다": 24 mA의 고른 빗과 30 mA의 뾰족한 몇 줄을 비교.</li><li>D를 바꾸면 cavity 길이가 바뀐다. 보정이 결과를 정한다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>보기</span><button type="button" data-v="both" aria-pressed="true">둘 다</button><button type="button" data-v="24" aria-pressed="false">24 mA</button><button type="button" data-v="30" aria-pressed="false">30 mA</button></div>
+      <label>1차 D <input type="range" id="i5D" min="60" max="200" step="0.1" value="122.8"><output id="o5D"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="2026년 8월 26일 보라 diode spectrum: 24 mA(threshold 아래)와 30 mA(위)"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">기록: 2026/1-4 Spectrometer/August 26 2026/V9 808 24mA.csv, V10 808 30mA.csv (readout 808 = 2차의 404 nm). 보정: 같은 폴더의 Green5 000 T=20 (506.8 px), Green6 001 T=20 (629.6 px).</p>
+  </div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch05/violet-below.jpg" alt="threshold 아래 보라 diode: 넓게 퍼진 줄무늬"><figcaption>threshold 아래: 넓게 퍼진 여러 줄.<span class="src">출처: Lab 1.4 slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/violet-above.jpg" alt="threshold 위 보라 diode: 좁은 몇 줄"><figcaption>threshold 위: 좁게 모인 몇 줄.<span class="src">출처: Lab 1.4 slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/ld-controller.jpg" alt="405 nm laser diode controller"><figcaption>405 nm laser 전류 controller: 전원, interlock key, enable.<span class="src">출처: Lab 1.4 slide 17</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> threshold 아래 = 고른 mode 빗, 위 = 몇 개. 빗 간격으로 cavity 길이 L = λ²/(2nΔλ).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="spectrum과 간섭"><span class="no">6</span>spectrum에서 Michelson 무늬로</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>잰 spectrum만으로 2장의 간섭계에서 무늬가 언제 흐려지고 언제 되살아날지 예측할 수 있나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>coherence length</dt><dd>(결맞음 길이) 무늬가 흐려지기 시작하는 경로 차. 대략 c/(전체 spectrum 폭).</dd>
+    <dt>Wiener–Khinchin</dt><dd>간섭 무늬의 visibility = spectrum의 Fourier 변환의 크기.</dd>
+  </dl></div>
+  <div class="eq" data-tex="V(z) = \frac{\Big|\sum_k I(\lambda_k)\,e^{\,i4\pi z/\lambda_k}\Big|}{\sum_k I(\lambda_k)}"></div>
+  <p class="say">말로: 각 파장의 무늬(cos)를 그 세기만큼 더한다. 2장 8절의 계산을 실제 spectrum으로 한 것이다. 화면의 peak 폭은 대부분 spectrometer의 분해능(약 0.1 nm) 때문이라서, peak의 위치와 높이만 쓴다.</p>
+  <div class="calc">
+    <p class="h">예제: 6월 10일 초록 spectrum, mode 간격 0.143 nm</p>
+    <div class="eq" data-tex="\Delta z = \frac{\lambda^2}{2\,\Delta\lambda} = \frac{(531.5\ \text{nm})^2}{2\times0.143\ \text{nm}} = 0.99\ \text{mm}"></div>
+    <div class="mean"><b>→ 뜻.</b> micrometer를 약 1 mm마다 돌리면 무늬가 되살아난다. 그림에서 보정 D를 바꾸면 이 거리가 바뀐다. 거꾸로, Lab 1.1에서 잰 되살아나는 간격으로 spectrometer의 보정을 확인할 수 있다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>D = 81.5: 약 1 mm에서 되살아난다.</li><li>D = 163: 약 2 mm. 어느 쪽이 Lab 1.1의 측정과 맞나?</li></ol></div>
+    <div class="ctl"><label>보정 D <input type="range" id="i6D" min="50" max="200" step="0.5" value="81.5"><output id="o6D"></output></label></div>
+    <canvas id="cv6" aria-label="실제 초록 spectrum으로 계산한, 거울 이동에 따른 visibility"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> spectrum의 Fourier 변환 = 간섭 무늬의 visibility. mode 간격 Δλ ↔ 되살아나는 간격 λ²/(2Δλ).</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="세 측정 비교"><span class="no">7</span>같은 laser, 세 가지 측정</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>무엇으로</th><th>초록 mode 간격</th><th>되살아나는 거울 간격</th><th>출처</th></tr></thead>
+    <tbody>
+      <tr><td>Module 1 setup slide의 spectrum</td><td>약 0.2 nm</td><td>0.71 mm</td><td>2장 8절의 예제</td></tr>
+      <tr><td>6월 10일 spectrum + Spectrometer.m (81.5 px/nm)</td><td>0.143 nm</td><td>0.99 mm</td><td>3절, 6절</td></tr>
+      <tr><td>Lab 1.1 micrometer (되살아나는 위치 3곳)</td><td>Δλ = λ²/(2Δz)</td><td>직접 잰다</td><td>2장 11절 표 B</td></tr>
+    </tbody>
+  </table></div>
+  <div class="mean"><b>→ 뜻.</b> 값이 다르다. pointer마다, 날마다 mode 모양이 달라지고(같은 초록 pointer라도 6월 10일, 8월 13일, 8월 26일 기록의 peak 배치가 다르다), spectrometer 보정도 날마다 다르다. 보고서에서는 같은 laser, 같은 날의 두 측정을 비교하고 차이를 설명한다(Lab 1.1, 1.4 instruction의 요구).</div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="L–I와 threshold"><span class="no">8</span>L–I 곡선과 threshold 재기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>1장에서 예시 모형으로 본 threshold를 실제로 어떻게 재나?</p></div>
+  <div class="eq" data-tex="P = \eta_s\,(I - I_{\text{th}}) \quad (I > I_{\text{th}}) \qquad\Rightarrow\qquad I_{\text{th}} = I\text{-절편}"></div>
+  <p class="say">말로: 전류를 올리며 power를 잰다. threshold 위 점들로 직선을 긋고, power = 0이 되는 전류가 I<sub>th</sub>다.</p>
+  <div class="warn"><p class="tag">안전 (Lab 1.4 instruction)</p><p>보라 laser는 power meter를 앞에 두고 전류 0에서 켠다(전원 스위치 → interlock key → enable). 온도 20°C. 약 1 mW까지만 올리며 power를 기록한다. spectrometer로 보낼 때는 1 mW 조금 아래로.</p></div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch05/violet-power.jpg" alt="보라 laser 앞의 power meter head"><figcaption>보라 laser 앞의 power meter head.<span class="src">출처: Lab 1.4 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/second-order-setup.jpg" alt="보라 beam을 spectrometer로 보내는 배치"><figcaption>거울로 보라 beam을 slit에 보낸다. 2차로 본다.<span class="src">출처: Lab 1.4 slide 18</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> I<sub>th</sub> = threshold 위 직선의 전류 절편. spectrum으로도 확인: 아래는 넓은 빗, 위는 몇 줄.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 1.4)</h2>
+  <div class="tbl"><table>
+    <caption>장비</caption>
+    <thead><tr><th>장비</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td>초록 DPSS pointer, 보라 GaN diode (405 nm) + 전류·온도 controller</td><td>잴 광원</td></tr>
+      <tr><td>Jarrell-Ash monochromator (readout nm)</td><td>grating으로 파장 고르기</td></tr>
+      <tr><td>입구 slit, ND filter wheel</td><td>빛 넣기, 세기 맞추기 (포화 방지)</td></tr>
+      <tr><td>digital microscope + singlecam program</td><td>출구 상을 pixel로, csv 저장</td></tr>
+      <tr><td>power meter</td><td>L–I 곡선</td></tr>
+      <tr><td>MATLAB (Spectrometer.m)</td><td>pixel → nm, peak 간격</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 1.4)</h2>
+  <p class="note">Lab 1.4 instruction (V3)을 단계로 나눈 것이다.</p>
+  <ol class="steps">
+    <li><label><input type="checkbox" data-key="1">초록 beam을 slit에</label><ul><li>beam이 table과 나란하고 slit에 수직이 되게. table 구멍을 기준으로.</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">zeroth order와 X0</label><ul><li>readout 000. Singlecam을 열고 slit 상이 밝게 보이도록 맞춘다. 상이 가운데 오게 microscope stage를 옮긴다.</li><li>ND wheel로 포화하지 않게, 초점을 가장 날카롭게. 커서로 X0를 기록.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">1차 spectrum</label><ul><li>wheel을 돌려 1차 무늬를 찾는다. readout을 소수 넷째 자리까지 기록(λ0). 그림과 csv 저장.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">보정 D</label><ul><li>강한 peak의 위치를 커서로 재고, wheel을 1 nm 돌려 다시 잰다(backlash 주의: 같은 방향). ΔX = D.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">초록 mode 간격</label><ul><li>MATLAB으로 세기 대 파장을 그리고 peak마다 파장, 간격을 구한다. 등간격인가? (11절 표 B)</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="6">보라 laser 켜기와 L–I</label><ul><li>전류 0에서 켠다. 온도 20°C, power meter로 출력을 막고, 1 mW까지 전류마다 power 기록 (11절 표 C).</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">보라 spectrum (2차)</label><ul><li>전류 0 → power meter를 치우고 1 mW 조금 아래로. business card로 경로를 따라가며 거울로 slit에. 0차와 2차 상을 저장.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">threshold 아래</label><ul><li>전류를 천천히 낮추며 spectrum을 본다(OD를 줄여야 한다). threshold 바로 아래 spectrum을 저장.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">비교</label><ul><li>mode 간격을 Lab 1.1의 되살아나는 간격과 비교 (6–7절).</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
+  <p class="note">표 A, B는 2026-08-26 실제 값이고, 표 C는 예시다. 자기 값으로 바꾸면 바로 계산된다.</p>
+  <div class="tbl datain"><table>
+    <caption>A. 보정: readout 000과 001에서 zeroth order의 pixel</caption>
+    <thead><tr><th>X (000)</th><th>X (001)</th><th>D</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_x0" value="506.8" step="any"></td><td><input type="number" id="a_x1" value="629.6" step="any"></td><td class="out" id="a_D"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. mode 간격 → cavity 길이, 되살아나는 간격</caption>
+    <thead><tr><th>λ (nm)</th><th>빗 간격 ΔX (px)</th><th>D (px/nm)</th><th>차수 m</th><th>n</th><th>Δλ</th><th>L</th><th>λ²/(2Δλ)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_lam" value="404.4" step="any"></td><td><input type="number" id="b_dp" value="19" step="any"></td><td><input type="number" id="b_D" value="122.8" step="any"></td><td><input type="number" id="b_m" value="2" step="any"></td><td><input type="number" id="b_n" value="2.53" step="any"></td><td class="out" id="b_dl"></td><td class="out" id="b_L"></td><td class="out" id="b_z"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. 보라 diode L–I (예시 값)</caption>
+    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+    <tbody>
+      <tr><td>I (mA)</td><td><input type="number" id="c_i0" value="0" step="any"></td><td><input type="number" id="c_i1" value="10" step="any"></td><td><input type="number" id="c_i2" value="20" step="any"></td><td><input type="number" id="c_i3" value="25" step="any"></td><td><input type="number" id="c_i4" value="28" step="any"></td><td><input type="number" id="c_i5" value="32" step="any"></td><td><input type="number" id="c_i6" value="36" step="any"></td><td><input type="number" id="c_i7" value="40" step="any"></td></tr>
+      <tr><td>P (mW)</td><td><input type="number" id="c_p0" value="0" step="any"></td><td><input type="number" id="c_p1" value="0.01" step="any"></td><td><input type="number" id="c_p2" value="0.03" step="any"></td><td><input type="number" id="c_p3" value="0.05" step="any"></td><td><input type="number" id="c_p4" value="0.30" step="any"></td><td><input type="number" id="c_p5" value="2.1" step="any"></td><td><input type="number" id="c_p6" value="4.0" step="any"></td><td><input type="number" id="c_p7" value="6.0" step="any"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">처음 값으로 되돌리기</button></div>
+    <canvas id="cv11" aria-label="보라 diode의 전류에 따른 power와 threshold 직선"></canvas>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 보정 D(같은 날), mode 간격 Δλ, cavity 길이 L, threshold I<sub>th</sub>를 오차와 함께. 2장의 되살아나는 간격과 비교한다.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>보라 laser를 2차로 보는 이유는? 1차로 보면 무엇이 불리한가?</li>
+    <li>backlash를 무시하고 wheel을 앞뒤로 돌려 D를 재면 어떤 오차가 생기나?</li>
+    <li>초록 spectrum의 peak 간격이 0.135, 0.146, 0.435, 0.145, 0.573 nm였다. 이것이 등간격 mode라는 것을 어떻게 보이나? (빈 mode)</li>
+    <li>24 mA에서는 mode가 44개쯤 보이는데 30 mA에서는 몇 개만 크다. gain과 손실로 설명하라.</li>
+    <li>초록 DPSS의 mode 간격 0.143 nm에서 cavity 광학 길이 nL은? DPSS 속 결정(Nd:YVO₄ + KTP)의 크기와 맞나?</li>
+    <li>Lab 1.1에서 잰 되살아나는 간격이 1.9 mm였다면 spectrometer 보정 D는 얼마여야 하나?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="정리와 약자 사전"><span class="no">13</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
+    <tbody>
+      <tr><td>grating</td><td>d(sin θ<sub>in</sub> − sin θ<sub>m</sub>) = mλ</td><td>1200/mm, 532 nm Littrow 18.6°</td></tr>
+      <tr><td>보정</td><td>λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D</td><td>81.5 (6/10), 122.8 px/nm (8/26)</td></tr>
+      <tr><td>mode 간격</td><td>Δλ = λ²/(2nL)</td><td>초록 0.143 nm, 보라 0.077 nm</td></tr>
+      <tr><td>cavity 길이</td><td>L = λ²/(2nΔλ)</td><td>보라 0.42 mm (slide: 0.50 mm)</td></tr>
+      <tr><td>되살아나는 간격</td><td>Δz = λ²/(2Δλ)</td><td>초록 0.99 mm</td></tr>
+      <tr><td>threshold</td><td>P = η<sub>s</sub>(I − I<sub>th</sub>)</td><td>24 mA 아래, 30 mA 위 (8/26 spectrum)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>D</dt><dd>pixel per nm (보정).</dd>
+    <dt>FSR</dt><dd>free spectral range. mode 간격.</dd>
+    <dt>GaN</dt><dd>gallium nitride. 보라 diode의 반도체.</dd>
+    <dt>OD</dt><dd>optical density (ND filter).</dd>
+    <dt>TEM₀₀</dt><dd>transverse electromagnetic mode 00. 가장 단순한 beam 모양.</dd>
+  </dl></div>
+  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum/2026/1-4 Spectrometer): Essential/Lab 1.4 Instructions - Spectrometer_ V3.docx · Essential/Lab 1.4 Spectrometer V3.pptx · June _10/File4__532.csv, Spectrometer.m · August 26 2026/*.csv · IMG_4150.jpeg. 숫자: tools/ch05_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch05_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch05.js"></script>
+</body>
+</html>

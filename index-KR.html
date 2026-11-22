@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Quantum Lab · 차례</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="0" data-base="index">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM HARDWARE LAB · 차례</p>
+  <h1>빛과 양자를 직접 재 보기</h1>
+  <p class="lead">ENEE 493 Quantum Hardware Laboratory를 15장짜리 책으로 묶었다. 장마다 이론과 그 실험이 함께 있다(수업에서는 월요일 강의, 수요일 실험). 1 mW laser에서 photon 하나까지, 그리고 얽힘, 양자 통신, NV diamond, microwave, SQUID까지 간다. 실험실 사진과 실제 측정 자료를 그대로 쓴다. 왼쪽 메뉴 맨 위의 English를 누르면 영어판으로 바뀐다.</p>
+  <div class="stage mapstage" id="homeMap"></div>
+</header>
+
+<section id="plan">
+  <h2 data-short="15장 계획"><span class="no">§</span>15장 계획</h2>
+  <p class="note">장 이름을 누르면 다루는 것, 목표, 실험, 절 목록, 원본 자료 위치가 펼쳐진다.</p>
+  <div class="ctl"><button id="toggleAll" type="button">모두 펼치기</button></div>
+  <div class="plan" id="planList"></div>
+</section>
+
+<section id="howto">
+  <h2 data-short="이 page들 쓰는 법"><span class="no">§</span>이 page들 쓰는 법</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>하고 싶은 것</th><th>방법</th></tr></thead>
+    <tbody>
+      <tr><td>열기</td><td>한글판은 이름 끝이 <code>-KR.html</code>, 영어판은 <code>-KR</code>이 없는 이름이다. 두 번 누르면 browser에서 열린다. 인터넷이 없어도 수식과 그림이 나온다(글꼴만 기본 글꼴로 바뀐다).</td></tr>
+      <tr><td>언어 바꾸기</td><td>왼쪽 메뉴 맨 위의 English / 한국어 단추.</td></tr>
+      <tr><td>장과 절 이동</td><td>왼쪽 메뉴. 지금 장의 절 목록이 펼쳐지고, 읽는 절이 파랗게 표시된다. 왼쪽 위 ☰ 버튼으로 메뉴를 접고 편다.</td></tr>
+      <tr><td>사진 크게 보기</td><td>사진을 누른다. Esc나 바깥을 누르면 닫힌다.</td></tr>
+      <tr><td>실험 절차 체크</td><td>실험 절차의 check box는 이 browser에만 기억된다.</td></tr>
+      <tr><td>계획 고치기</td><td>장 이름, 다루는 것, 절, 그림 계획은 모두 <code>assets/plan.js</code> 한 곳에 있다.</td></tr>
+      <tr><td>예제 숫자 확인</td><td><code>python3 tools/ch01_numbers.py</code>가 1장의 숫자를 다시 계산한다. 실제 측정 자료는 <code>tools/ch01_data.py</code>가 원본 csv에서 만든다.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

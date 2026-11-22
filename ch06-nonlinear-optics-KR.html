@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 6장 · Nonlinear Optics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="6" data-base="ch06-nonlinear-optics">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 6장 · PART II</p>
+  <h1>Nonlinear Optics</h1>
+  <p class="topic">χ(2), birefringence, phase matching: BBO 결정에서 810 nm를 405 nm로 바꾸기 (SHG)</p>
+  <p class="lead">지금까지 빛은 유리를 지나도 색이 바뀌지 않았다. 충분히 센 빛을 알맞은 결정에 넣으면 새 색이 나온다. 이 장에서는 BBO 결정 안에서 810 nm photon 두 개가 405 nm photon 하나로 합쳐진다(second-harmonic generation, Lab 2.1). 이것을 가능하게 하는 요령인 phase matching은 7–10장의 photon pair를 만드는 요령과 같다. 2025년 가을 수업의 실제 측정값(2025-09-24)을 쓴다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 비선형 반응, photon 두 개가 하나로, phase matching, 복굴절 각, 각도 맞추기, 실제 data, SPDC 미리 보기, 실험" style="font-family: var(--sans);">
+      <defs><marker id="m6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M24 78Q46 40 70 78T116 78" fill="none" stroke="#a01818" stroke-width="2"/><path d="M24 92Q35 74 47 92T70 92T93 92T116 92" fill="none" stroke="#6b4fd8" stroke-width="1.8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① χ(2): 새 색</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">P ∝ E² · 1–2절</text></g></a>
+      <a href="#s3"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="42" cy="62" r="7" fill="#a01818"/><circle cx="42" cy="84" r="7" fill="#a01818"/><path d="M52 73H84" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m6-arrow)"/><circle cx="100" cy="73" r="9" fill="#6b4fd8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② photon 2 → 1</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">출력 ∝ P² · 3절</text></g></a>
+      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M30 92L50 88L68 78L80 62L82 48" fill="none" stroke="var(--miss)" stroke-width="2"/><path d="M30 92H112" stroke="var(--ok)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ phase matching</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">Δk = 0 · 4절</text></g></a>
+      <a href="#s5"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="70" cy="76" r="30" fill="none" stroke="#a01818" stroke-width="1.6" stroke-dasharray="4 3"/><ellipse cx="70" cy="76" rx="27" ry="33" fill="none" stroke="#6b4fd8" stroke-width="1.8"/><path d="M70 76L86 48" stroke="var(--ink)" stroke-width="1.4"/><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">θ = 28.8° · 5절</text></g></a>
+      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 92Q40 92 50 80Q58 40 66 40Q74 40 82 80Q92 92 118 92" fill="none" stroke="#6b4fd8" stroke-width="2"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 결정 기울이기</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">폭 0.1° · 6절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m6-arrow)"/><path d="M310 82H322" marker-end="url(#m6-arrow)"/><path d="M464 82H476" marker-end="url(#m6-arrow)"/><path d="M618 82H630" marker-end="url(#m6-arrow)"/></g>
+      <a href="#s7"><rect x="16" y="144" width="300" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="166" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">2025 실제 data: 기울기 1.95 ≈ 2</text><text x="166" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">P² 법칙과 photon 예산 · 7절</text></a>
+      <a href="#s8"><rect x="330" y="144" width="200" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="430" y="170" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">거꾸로 = SPDC</text><text x="430" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">7장 미리 보기 · 8절</text></a>
+      <a href="#s9"><rect x="544" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="654" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 2.1</text><text x="654" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9 · 절차 10 · 분석 11절</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="비대칭 용수철"><span class="no">1</span>선형에서 비선형으로: 비대칭 용수철</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>유리는 빛의 색을 바꾸지 않는다. 그런데 어떤 물질은 왜 새 색을 만들까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>P</dt><dd><b>polarization</b>(여기서는 부피당 dipole moment). 빛의 전기장 E가 물질의 전하를 얼마나 벌려 놓는지.</dd>
+    <dt>χ</dt><dd><b>susceptibility</b>. P가 E를 얼마나 세게 따라가는지. χ(1)이 굴절률을 정하고, χ(2), χ(3)이 비선형 부분이다.</dd>
+    <dt>harmonic</dt><dd>주파수의 정수배. 2ω는 ω의 second harmonic.</dd>
+    <dt>anharmonic</dt><dd>완벽한 포물선이 아닌 potential. 되돌리는 힘이 변위에 정확히 비례하지 않는다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\ddot{x} + \omega_0^2 x + \Co{a}\,x^2 = -\frac{e}{m}E(t) \qquad\Rightarrow\qquad P = \varepsilon_0\big(\chi^{(1)}E + \Co{\chi^{(2)}}E^2 + \chi^{(3)}E^3 + \cdots\big)"></div>
+  <ul class="legend"><li><b>x</b> 묶인 전자의 변위</li><li><b class="c-miss">a</b> potential이 한쪽으로 기운 정도</li><li><b class="c-miss">χ<sup>(2)</sup></b> 2차 susceptibility</li></ul>
+  <p class="say">말로: 빛은 결정 속 전자를 흔든다. 전자의 potential이 완벽한 포물선(완벽한 용수철)이면 전자는 빛의 주파수 그대로 따라 움직이고, 굴절만 생긴다. potential이 한쪽으로 기울어 있으면 한쪽으로 흔들리기가 반대쪽보다 쉽다. 그러면 움직임이 순수한 sine이 아니게 되어 치우침(DC)과 2ω 성분이 생긴다. 2ω로 움직이는 전자는 2ω의 빛을 낸다.</p>
+  <div class="calc">
+    <p class="h">예제: 비대칭 용수철 V = x²/2 + a x³/3 (ODE_2.m이 그리는 potential), a = 0.3</p>
+    <div class="eq" data-tex="x_0 = 0.2:\ \Cv{2\omega\ \text{성분}} = 0.0021 \qquad x_0 = 0.4:\ \Cv{2\omega\ \text{성분}} = 0.0088 \;(\times 4.2)"></div>
+    <div class="mean"><b>→ 뜻.</b> 흔들림을 두 배로 하면 2ω 성분은 약 네 배가 된다. 흔드는 세기의 제곱으로 자란다(작은 a의 이론값: a x₀²/6). 그래서 비선형 광학에는 laser가 필요하다. 햇빛의 전기장은 너무 약해서 E² 항이 보이지 않는다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>a = 0: 완벽한 포물선. spectrum에 ω만 있다.</li><li>a = 0.3에서 흔들림 0.2 → 0.4: 보라색 2ω 막대가 약 4배로 커진다.</li><li>흔들림을 0.9까지: 움직임이 눈에 띄게 한쪽으로 치우치고 3ω도 나온다.</li></ol></div>
+    <div class="ctl">
+      <label>기운 정도 a <input type="range" id="i1a" min="0" max="0.6" step="0.01" value="0.3"><output id="o1a"></output></label>
+      <label>흔들림 x₀ <input type="range" id="i1x" min="0.05" max="0.9" step="0.01" value="0.4"><output id="o1x"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="potential, 순수 sine과 비교한 전자의 움직임, 움직임의 spectrum"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 기운 potential은 순수한 sine을 ω + 2ω + DC로 바꾼다. 2ω 성분은 (흔드는 세기)²로 자란다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="합, 차, 배음"><span class="no">2</span>χ(2): 어떤 새 색이 나오나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>두 색을 한꺼번에 넣으면 χ(2) 결정에서 어떤 색이 나올까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>SHG</dt><dd><b>second-harmonic generation</b>. ω + ω → 2ω (파장이 반으로).</dd>
+    <dt>SFG</dt><dd><b>sum-frequency generation</b>. ω₁ + ω₂ → ω₃.</dd>
+    <dt>DFG</dt><dd><b>difference-frequency generation</b>. ω₁ − ω₂.</dd>
+    <dt>OR</dt><dd><b>optical rectification</b>. ω − ω → DC 전기장.</dd>
+    <dt>centrosymmetric</dt><dd>r → −r로 뒤집어도 같아 보이는 물질(유리, 물, 공기, silicon). χ(2)가 0이다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{aligned} E &amp;= E_1\cos\omega_1 t + E_2\cos\omega_2 t \\ E^2 &amp;= \tfrac12(E_1^2+E_2^2) + \tfrac12E_1^2\cos\Cv{2\omega_1}t + \tfrac12E_2^2\cos\Cv{2\omega_2}t \\ &amp;\quad + E_1E_2\cos(\Cb{\omega_1+\omega_2})t + E_1E_2\cos(\Cg{\omega_1-\omega_2})t \end{aligned}"></div>
+  <ul class="legend"><li><b class="c-vio">2ω</b> SHG</li><li><b class="c-sig">ω₁ + ω₂</b> SFG</li><li><b class="c-ok">ω₁ − ω₂</b> DFG</li><li>상수 항 = OR</li></ul>
+  <p class="say">말로: cos 두 개의 합을 제곱하면 둘씩 짝지은 합과 차가 모두 나온다. 항마다 자기 색의 빛을 낸다. centrosymmetric 물질에서는 E를 뒤집으면 P도 뒤집혀야 하므로 E² 항이 사라져야 한다. BBO(β-barium borate)에는 그 대칭이 없어서 χ(2)가 0이 아니다.</p>
+  <div class="calc">
+    <p class="h">예제: 파장은 1/λ로 더한다 (photon 에너지 ∝ 1/λ)</p>
+    <div class="eq" data-tex="\frac{1}{\lambda_3} = \frac{1}{\lambda_1} + \frac{1}{\lambda_2}: \quad \frac{1}{810} + \frac{1}{810} = \frac{1}{\Cv{405}}\ \text{nm}^{-1}, \qquad \frac{1}{1064} + \frac{1}{532} = \frac{1}{\Cb{354.7}}\ \text{nm}^{-1}"></div>
+    <div class="mean"><b>→ 뜻.</b> SHG는 1장에서 이미 만났다. 초록 pointer는 KTP 결정에서 1064 nm를 532 nm로 두 배 한 것이다. 이 장은 BBO에서 810 → 405 nm로 같은 일을 한다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>SHG 810</b>: 입력 하나. 405 nm(2ω)와 DC만 나온다.</li><li><b>DPSS</b>: 1064 → 532 nm, 1장의 초록 pointer.</li><li>서로 다른 두 입력: 새 주파수 네 개(2ω₁, 2ω₂, 합, 차)가 나온다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g2"><span>미리 설정</span><button type="button" data-v="shg" aria-pressed="true">SHG 810</button><button type="button" data-v="dpss" aria-pressed="false">DPSS 1064</button><button type="button" data-v="sfg" aria-pressed="false">SFG 1064 + 532</button></div>
+      <label>λ₁ <input type="range" id="i2l1" min="400" max="1600" step="1" value="810"><output id="o2l1"></output></label>
+      <label>λ₂ <input type="range" id="i2l2" min="400" max="1600" step="1" value="810"><output id="o2l2"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="시간에 따른 입력 전기장과 그 제곱, 새 주파수가 보이는 출력 spectrum"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> χ(2)는 입력 주파수의 합, 차, 두 배를 만든다. 반전 대칭이 없는 결정에만 있다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="photon 두 개 → 하나"><span class="no">3</span>photon 그림: 810 nm 두 개 → 405 nm 하나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>SHG를 photon으로 보면 어떤 모습일까? pump power를 두 배로 하면 왜 출력은 네 배가 될까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>η</dt><dd><b>conversion efficiency</b>(변환 효율) P<sub>2ω</sub>/P<sub>ω</sub>. 약한 CW beam에서는 아주 작다.</dd>
+    <dt>d<sub>eff</sub></dt><dd><b>effective nonlinear coefficient</b>(pm/V). 우리 배치의 BBO는 약 2 pm/V.</dd>
+    <dt>CW</dt><dd><b>continuous wave</b>. pulse가 아니라 계속 켜져 있는 laser. 우리 diode가 그렇다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\hbar\Cr{\omega} + \hbar\Cr{\omega} = \hbar\,\Cv{2\omega} \qquad\qquad \Cv{P_{2\omega}} \propto \Cr{P_\omega}^2 \;\Rightarrow\; \eta = \frac{\Cv{P_{2\omega}}}{\Cr{P_\omega}} \propto \Cr{P_\omega}"></div>
+  <ul class="legend"><li><b class="c-fa">ω, P<sub>ω</sub></b> pump (810 nm)</li><li><b class="c-vio">2ω, P<sub>2ω</sub></b> second harmonic (405 nm)</li></ul>
+  <p class="say">말로: pump photon 두 개가 같은 곳에서 같은 때에 만나야 합쳐진다. 짝을 찾을 확률은 photon이 얼마나 많은지에 비례하므로 비율은 (개수)²로 간다. power가 두 배면 출력은 네 배이고, 효율 자체도 power와 함께 커진다.</p>
+  <div class="calc">
+    <p class="h">예제: 20 mW에서의 에너지와 개수</p>
+    <div class="eq" data-tex="2\times\Cr{1.531\ \text{eV}} = \Cv{3.061\ \text{eV}} \;(405\ \text{nm}), \qquad \frac{20\ \text{mW}}{2.452\times10^{-19}\ \text{J}} = \Cr{8.2\times10^{16}}\ \text{photon/s}"></div>
+    <div class="mean"><b>→ 뜻.</b> 2025년 수업은 20 mW에서 SHG photon을 초당 1.73×10⁵개 셌다. filter, fiber, detector를 지난 뒤에 센 값으로, pump photon 10¹²개에 약 2개꼴이다. 아주 적지만 3장의 single-photon detector에는 쉽게 보인다. 7절에서 이 숫자로 P² 법칙을 확인한다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>pump 5 → 10 mW: 보라 photon 수가 약 4배.</li><li>pump 20 mW: 오른쪽의 2025년 실제 점과 비교.</li><li>보이게 하려고 합쳐지는 비율을 약 10⁷배 과장했다 (7절 추정과 비교).</li></ol></div>
+    <div class="ctl">
+      <label>pump power <input type="range" id="i3p" min="1" max="30" step="0.5" value="10"><output id="o3p"></output></label>
+      <button type="button" id="b3run" aria-pressed="true">재생</button>
+    </div>
+    <canvas id="cv3" aria-label="결정을 지나는 빨간 pump photon이 가끔 합쳐져 보라 photon이 되는 animation, pump power에 따른 출력"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> photon 두 개가 들어가 에너지가 두 배인 photon 하나가 나온다. 출력 ∝ (pump power)².</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="phase matching"><span class="no">4</span>phase matching: 왜 대부분 상쇄되나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>결정 길이는 3 mm다. 결정의 모든 조각이 405 nm beam에 보탬이 될까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>k</dt><dd>결정 안의 <b>wavenumber</b>, k = 2πn/λ (1 m당 위상).</dd>
+    <dt>Δk</dt><dd><b>phase mismatch</b> = 2k<sub>ω</sub> − k<sub>2ω</sub>. 0이면 "발이 맞는다".</dd>
+    <dt>L<sub>c</sub></dt><dd><b>coherence length</b> π/|Δk|. 이 거리를 지나면 새로 생긴 405 nm 빛이 먼저 생긴 빛을 지우기 시작한다.</dd>
+    <dt>sinc</dt><dd>sin(x)/x.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Co{\Delta k} = 2k_\omega - k_{2\omega} = \frac{4\pi}{\lambda}\big(n_\omega - n_{2\omega}\big), \qquad E_{2\omega}(L) \propto \int_0^L e^{\,i\Co{\Delta k} z}\,dz \;\Rightarrow\; I_{2\omega} \propto L^2\,\mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k}L}{2}\Big)"></div>
+  <ul class="legend"><li><b class="c-miss">Δk</b> phase mismatch</li><li><b>n<sub>ω</sub>, n<sub>2ω</sub></b> pump와 second harmonic이 느끼는 굴절률</li><li><b>L</b> 결정 길이</li></ul>
+  <p class="say">말로: 얇은 조각마다 작은 405 nm 파동을 만든다. 그 파동은 n(405)가 정하는 속도로 가고, 다음 조각을 흔드는 pump는 n(810)이 정하는 속도로 간다. 두 굴절률이 다르면 작은 파동들의 발이 점점 어긋난다. 그림에서 화살표가 하나씩 조금 더 돌아가서 원을 그린다. Δk = 0이면 화살표가 모두 같은 방향이라 전기장은 L에 비례해 자란다(power는 L²).</p>
+  <div class="calc">
+    <p class="h">예제: 두 파동이 모두 ordinary인 BBO (위상 정합 요령 없이)</p>
+    <div class="eq" data-tex="n_o(405) - n_o(810) = 1.6919 - 1.6603 = 0.0316 \;\Rightarrow\; L_c = \frac{\lambda}{4\,\Delta n} = \frac{810\ \text{nm}}{4\times0.0316} = 6.4\ \mu\text{m}"></div>
+    <div class="mean"><b>→ 뜻.</b> 3 mm 결정은 coherence length의 469배다. 요령이 없으면 출력은 6.4 µm 뒤로 더 자라지 않고 오르내리기만 한다. 결정 대부분이 쓸모없어진다. 5절이 요령을 보여 준다: n<sub>ω</sub> = n<sub>2ω</sub>로 만든다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>정합 없음</b>(Δn = 0.0316): 몇 µm만에 화살표가 말려 원이 된다.</li><li><b>정합</b>(Δn = 0): 직선. 출력이 L²로 자란다.</li><li>Δn = 0.0001, L = 3 mm: 거의 직선. 얼마나 가까워야 충분할까?</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g4"><span>미리 설정</span><button type="button" data-v="none" aria-pressed="true">정합 없음</button><button type="button" data-v="match" aria-pressed="false">정합</button></div>
+      <label>Δn <input type="range" id="i4dn" min="0" max="0.035" step="0.0001" value="0.0316"><output id="o4dn"></output></label>
+      <label>길이 L <input type="range" id="i4L" min="0" max="1" step="0.001" value="0.425"><output id="o4L"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="화살표 걷기: 결정 조각마다 작은 화살표 하나, 거리에 따른 second harmonic 세기"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> I<sub>2ω</sub> ∝ L² sinc²(ΔkL/2). Δk = 0이 아니면 출력은 L<sub>c</sub> = λ/(4Δn) = 6.4 µm 뒤로 자라지 않는다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="birefringence: θ = 28.8°"><span class="no">5</span>birefringence와 위상 정합 각</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>굴절률은 늘 파란 쪽으로 갈수록 커진다(분산). 405 nm 빛이 어떻게 810 nm 빛과 같은 굴절률을 느낄 수 있을까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>birefringence</dt><dd>복굴절. 편광에 따라 굴절률이 두 개.</dd>
+    <dt>optic axis</dt><dd>광축. 일축 결정에서 두 편광이 같은 굴절률을 느끼는 유일한 방향.</dd>
+    <dt>o-ray</dt><dd><b>ordinary ray</b>. 광축과 k가 이루는 면에 수직으로 편광. 굴절률은 언제나 n<sub>o</sub>.</dd>
+    <dt>e-ray</dt><dd><b>extraordinary ray</b>. 그 면 안에서 편광. 굴절률 n<sub>e</sub>(θ)가 n<sub>o</sub>(θ = 0)에서 n<sub>e</sub>(θ = 90°)까지 바뀐다.</dd>
+    <dt>Sellmeier</dt><dd>n(λ)를 맞춘 식. 수업 file BBO_index.m은 n² = A + B/(λ² − C) − Dλ² (λ는 µm)를 쓴다.</dd>
+    <dt>Type I</dt><dd>같은 편광(o)의 pump photon 두 개가 수직 편광(e)의 SH photon 하나를 만든다: "oo → e".</dd>
+  </dl></div>
+  <div class="eq" data-tex="\frac{1}{n_e(\theta)^2} = \frac{\cos^2\theta}{n_o^2} + \frac{\sin^2\theta}{n_e^2}, \qquad \Cv{n_e(\theta_{pm},\,405)} = \Cr{n_o(810)} \;\Rightarrow\; \sin^2\theta_{pm} = \frac{\Cr{n_o(810)}^{-2} - n_o(405)^{-2}}{n_e(405)^{-2} - n_o(405)^{-2}}"></div>
+  <ul class="legend"><li><b class="c-fa">n<sub>o</sub>(810)</b> pump(o-ray)의 굴절률</li><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> second harmonic(e-ray)의 굴절률</li><li><b>θ</b> 광축과 beam 사이 각</li></ul>
+  <p class="say">말로: 810 nm pump는 o-ray로 들어가서 언제나 n<sub>o</sub>(810) = 1.660을 느낀다. 405 nm 빛은 수직 편광(e-ray)으로 태어난다. 그 굴절률은 각도에 따라 광축 방향에서 1.692, 90°에서 1.567이다. 그 사이 어딘가에서 정확히 1.660이 된다. beam이 그 각도로 가도록 결정을 자르고 기울인다.</p>
+  <div class="calc">
+    <p class="h">예제: BBO, 810 → 405 nm (굴절률은 BBO_index.m)</p>
+    <div class="eq" data-tex="\sin^2\theta_{pm} = \frac{0.36278 - 0.34935}{0.40719 - 0.34935} = \frac{0.01344}{0.05784} = 0.2323 \;\Rightarrow\; \theta_{pm} = 28.8^\circ"></div>
+    <div class="mean"><b>→ 뜻.</b> 수업 slide(Phase_Match_BBO.m)도 약 29°로 같다. 결정을 이 각도 가까이로 잘라 두어서 beam은 결정 면에 거의 수직으로 들어간다(10절의 반사 확인, 40 cm에서 1 cm는 면이 약 0.7°만 기울었다는 뜻). 작은 기울기 손잡이로 미세 조정한다(6절).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>θ = 0: 405 e-ray 굴절률은 n<sub>o</sub>(405) = 1.692, 너무 크다. Δn = 0.0316 (4절).</li><li>beam 선 위에서 보라 타원이 빨간 원과 만날 때까지 θ를 올린다: 28.8°.</li><li>오른쪽: 보라 점선 곡선 n<sub>e</sub>(θ, λ)가 405 nm에서 빨간 점 높이를 지난다.</li></ol></div>
+    <div class="ctl">
+      <label>각 θ <input type="range" id="i5th" min="0" max="90" step="0.05" value="15"><output id="o5th"></output></label>
+      <button type="button" id="b5pm">θ<sub>pm</sub>으로</button>
+    </div>
+    <canvas id="cv5" aria-label="굴절률 면: 810 nm o-ray의 원, 405 nm e-ray의 타원, beam 방향; 파장에 따른 BBO 굴절률"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="tbl"><table>
+    <caption>위상 정합의 세 가지 방법 (수업 slide)</caption>
+    <thead><tr><th>Type</th><th>편광</th><th>방법</th><th>예</th></tr></thead>
+    <tbody>
+      <tr><td>Type 0</td><td>모두 같다</td><td>periodic poling (L<sub>c</sub>마다 결정을 뒤집는다)</td><td>PPKTP, PPLN</td></tr>
+      <tr><td>Type I</td><td>pump o, SH e (oo → e)</td><td>복굴절, 기울기 각</td><td>이 실험, BBO 28.8°</td></tr>
+      <tr><td>Type II</td><td>pump에 o와 e가 모두 (oe → e)</td><td>복굴절</td><td>BBO 약 42° (Phase_Match_BBO.m)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="key"><b>기억할 한 줄.</b> 복굴절이 분산을 이긴다: θ<sub>pm</sub> = 28.8°에서 n<sub>e</sub>(θ, 405) = n<sub>o</sub>(810)이므로 Δk = 0.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="각도 맞추기"><span class="no">6</span>각도 맞추기: 얼마나 정확해야 하나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>결정이 얼마나 어긋나면 신호가 반으로 줄까? laser가 데워지면 어떻게 될까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>결정 안 / 밖 각도</dt><dd>결정 안의 기울기와 mount의 기울기. 거의 수직 입사면 Snell 법칙으로 δ<sub>밖</sub> ≈ n δ<sub>안</sub> (n = 1.66).</dd>
+    <dt>FWHM</dt><dd><b>full width at half maximum</b>(반치폭). acceptance angle(또는 acceptance bandwidth).</dd>
+    <dt>tick</dt><dd>기울기 손잡이의 한 눈금. Lab 2.1: 한 바퀴 0.3°, 한 바퀴 50눈금 → 한 눈금 0.006°.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I_{2\omega}(\theta) \propto \mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k(\theta)}\,L}{2}\Big), \qquad \delta\theta_{\text{밖}} \approx n_o\,\delta\theta_{\text{안}}, \qquad \frac{d\theta_{pm}}{d\lambda} = -0.036^\circ/\text{nm}\ (\text{결정 안})"></div>
+  <p class="say">말로: 결정을 기울이면 Δk가 빨리 바뀌어서 출력은 좁은 sinc² 봉우리를 따른다. 결정이 길면 빛은 더 많이(L²) 나오지만 봉우리가 좁아진다(∝ 1/L). diode 파장은 온도에 따라 움직이고(2025 data에서 약 0.24 nm/°C), 최적 각도도 함께 움직인다.</p>
+  <div class="calc">
+    <p class="h">예제: L = 3 mm, 그리고 2025년 가을의 온도 변화 20 → 30 °C</p>
+    <div class="eq" data-tex="\text{FWHM} = 0.061^\circ\ \text{안} = 0.10^\circ\ \text{밖} \approx 17\ \text{ticks}"></div>
+    <div class="eq" data-tex="\Delta\lambda = 2.4\ \text{nm} \;\Rightarrow\; \Delta\theta_{pm} = 0.085^\circ\ \text{안} = 0.14^\circ\ \text{밖} = 24\ \text{ticks}"></div>
+    <div class="mean"><b>→ 뜻.</b> 봉우리 전체 폭이 17눈금뿐이다. 손잡이를 살살 돌리자. 2.4 nm 이동은 spectral acceptance 1.7 nm보다 커서, 다시 기울이지 않으면 신호가 2.8%만 남는다. 수업에서는 <b>32눈금 = 0.192°</b>에서 다시 최대가 되었다. 예상 24눈금보다 크다. 이 기울기는 3.3 nm 이동을 뜻한다. spectrometer 값(2.4 nm)이나 손잡이 보정(0.3°/바퀴) 중 하나가 어긋났다. 12절에서 어떻게 가려낼지 묻는다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>T 20 → 30 °C: 보라 봉우리가 손잡이 위치(점선)에서 멀어진다.</li><li>L = 10 mm: 봉우리가 3.3배 좁다. 찾기는 어렵고 찾으면 빛이 많다.</li><li>손잡이(점선)를 끌어 새 봉우리에 다시 맞추고 눈금을 읽는다.</li></ol></div>
+    <div class="ctl">
+      <label>laser T <input type="range" id="i6T" min="15" max="35" step="0.5" value="20"><output id="o6T"></output></label>
+      <label>결정 L <input type="range" id="i6L" min="1" max="10" step="0.5" value="3"><output id="o6L"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="결정 밖 기울기에 따른 SHG 출력: 20 °C와 고른 온도, 손잡이 위치"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 3 mm BBO의 봉우리 폭은 0.10°(17눈금)다. laser가 몇 nm 움직이면 다시 기울여야 한다.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="실제 data: P²와 photon 예산"><span class="no">7</span>실제 data: P² 법칙과 photon 예산</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>2025년 수업은 제곱 법칙을 보았나? 초당 1.7×10⁵ count는 많은 걸까, 적은 걸까?</p></div>
+  <div class="eq" data-tex="N = a\,P^{\Cg{k}} \;\Leftrightarrow\; \log N = \log a + \Cg{k}\log P, \qquad \Cv{P_{2\omega}} \approx \frac{2\omega^2 d_{\text{eff}}^2 L^2}{\varepsilon_0 c^3 n^3}\,\frac{\Cr{P_\omega}^2}{\pi w^2}"></div>
+  <ul class="legend"><li><b class="c-ok">k</b> log-log 그래프의 기울기 (이론 2)</li><li><b>w</b> 결정 안 pump beam의 반지름</li><li>d<sub>eff</sub> ≈ 2 pm/V, L = 3 mm, n = 1.66</li></ul>
+  <p class="say">말로: log-log 축에서 거듭제곱 법칙은 직선이고 그 기울기가 지수다. 둘째 식은 결정이 만드는 405 nm photon 수를 어림한다(약한 변환, 결정이 beam의 Rayleigh length보다 훨씬 짧을 때). counter는 그보다 적게 본다. prism, filter, fiber에서 잃고, detector는 남은 것의 일부만 잡는다.</p>
+  <div class="calc">
+    <p class="h">예제: 2025년 가을 (2025-09-24), 배경 400 counts/s</p>
+    <div class="eq" data-tex="5,\ 10,\ 20\ \text{mW} \to 12,\ 45,\ 173\ \text{kcounts/s}: \quad \frac{45}{12} = 3.75,\ \ \frac{173}{45} = 3.84\ (\text{P}^2\text{이면 } 4), \qquad \Cg{k} = 1.95"></div>
+    <div class="mean"><b>→ 뜻.</b> 제곱 법칙이 3% 안에서 맞는다. 20 mW, w = 0.3 mm로 어림하면 결정이 초당 1.0×10⁹개를 만들므로, 그중 약 1.7×10⁻⁴만 세어진 셈이다. 손실이 크고 w도 잘 모른다. 예산 그림으로 어떤 조합이 그럴듯한지 시험해 보자. 예전 장치의 slide에는 약 30 mW에서 counter가 1.23 MHz를 보인다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>power 축</b>(log-log): 점들이 기울기 1이 아니라 기울기 2 직선 위에 있다.</li><li><b>전류 축</b>: 같은 data가 위로 휜다. threshold 위에서 P ∝ (I − I<sub>th</sub>)이므로 count ∝ (I − I<sub>th</sub>)².</li></ol></div>
+    <div class="ctl"><div class="seg" id="g7"><span>x축</span><button type="button" data-v="p" aria-pressed="true">power (log-log)</button><button type="button" data-v="i" aria-pressed="false">전류</button></div></div>
+    <canvas id="cv7" aria-label="2025년 가을 SHG count를 pump power에 대해 log-log로, 기울기 1과 2 직선; 또는 laser 전류에 대해"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+    <p class="src">Data: 2025년 가을 Lab 2.1 보고서 (Student-report/ENEE493 - Quantum Hardware lab/Module 2) 표 1, 2. 맞춤: tools/ch06_numbers.py.</p>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>beam 반지름 0.1 → 1 mm: 만들어지는 photon이 100배 준다(∝ 1/w²).</li><li>측정선에 닿는 손실 조합을 찾아보자. 어느 손실이 가장 클까?</li><li>405 nm에서 SPD 효율은 약 8%뿐이다(3장 곡선).</li></ol></div>
+    <div class="ctl">
+      <label>beam 반지름 w <input type="range" id="i7w" min="0.05" max="1.5" step="0.01" value="0.3"><output id="o7w"></output></label>
+      <label>prism + filter <input type="range" id="i7t" min="0.1" max="1" step="0.01" value="0.5"><output id="o7t"></output></label>
+      <label>fiber 결합 <input type="range" id="i7c" min="0.001" max="0.8" step="0.001" value="0.05"><output id="o7c"></output></label>
+      <label>SPD 효율 <input type="range" id="i7d" min="0.02" max="0.3" step="0.01" value="0.08"><output id="o7d"></output></label>
+    </div>
+    <canvas id="cv7b" aria-label="log 축의 photon 예산: pump photon, 만들어진 SHG photon, prism과 filter 뒤, fiber 뒤, 센 수, 2025년 측정값"></canvas>
+    <div class="read" id="r7b" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch06/counter-1M.jpg" alt="1.231 MHz를 보이는 photon counter"><figcaption>photon counter의 SHG: 1.231 MHz = 초당 1.23×10⁶ count (예전 장치, 약 30 mW).<span class="src">출처: Lab 2.1 slide 26</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/power-30mW.jpg" alt="810 nm laser 앞에서 33.4 mW를 보이는 power meter"><figcaption>예전 driver의 최대 pump power: 33.4 mW. 2026 instruction은 약 85 mA → 20 mW.<span class="src">출처: Lab 2.1 slide 25</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> log-log 기울기 1.95 ≈ 2: SHG는 photon 두 개 과정이다. counter는 결정이 만든 photon의 작은 일부만 본다.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="거꾸로: SPDC"><span class="no">8</span>거꾸로 돌리면: SPDC 미리 보기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>810 nm photon 두 개가 405 nm 하나로 합쳐질 수 있다면, 405 nm photon 하나가 810 nm 두 개로 쪼개질 수도 있을까?</p></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 190" role="img" aria-label="SHG: 810 nm photon 두 개가 들어가 405 nm 하나가 나온다. SPDC: 405 nm 하나가 들어가 810 nm 두 개가 나온다. 같은 결정, 같은 각도." style="font-family: var(--sans);">
+      <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="190" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SHG (이 장)</text>
+      <path d="M30 70H130" stroke="#a01818" stroke-width="3"/><circle cx="60" cy="70" r="7" fill="#a01818"/><circle cx="96" cy="70" r="7" fill="#a01818"/><text x="78" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o)</text>
+      <rect x="140" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 180 70)"/><text x="180" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
+      <path d="M230 70H340" stroke="#6b4fd8" stroke-width="3" marker-end="url(#m8-arrow)"/><circle cx="280" cy="70" r="8" fill="#6b4fd8"/><text x="286" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
+      <text x="190" y="124" font-size="11" text-anchor="middle" fill="var(--muted)">ω + ω = 2ω,  k + k = k₂ω  (Δk = 0)</text>
+      <text x="590" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SPDC (7장)</text>
+      <path d="M430 70H530" stroke="#6b4fd8" stroke-width="3"/><circle cx="480" cy="70" r="8" fill="#6b4fd8"/><text x="480" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
+      <rect x="540" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 580 70)"/><text x="580" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
+      <path d="M630 66L750 50" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><path d="M630 74L750 90" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><circle cx="690" cy="58" r="6" fill="#a01818"/><circle cx="690" cy="82" r="6" fill="#a01818"/><text x="700" y="112" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o), 함께 태어난다</text>
+      <text x="590" y="140" font-size="11" text-anchor="middle" fill="var(--muted)">ωp = ωs + ωi,  kp = ks + ki</text>
+      <rect x="16" y="152" width="748" height="30" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="390" y="172" font-size="11.5" text-anchor="middle" fill="var(--ink)">같은 결정, 같은 약 29° 자름, 같은 위상 정합 조건을 반대 방향으로 읽는다.</text>
+    </svg>
+  </div>
+  <p class="say">말로: 시간을 거꾸로 돌린 과정이 spontaneous parametric down-conversion(SPDC)이다. 고전 이론으로는 pump와 함께 약한 810 nm "씨앗"을 넣지 않으면 아무것도 나오지 않는다. 양자역학에서는 씨앗이 늘 있다: vacuum fluctuation(수업 slide 27: "amplified vacuum fluctuations"). 두 810 nm photon은 같은 순간에 태어난다. 7장에서 coincidence로 센다.</p>
+  <p class="key"><b>기억할 한 줄.</b> SHG: 2 → 1. SPDC: 1 → 2, 위상 정합은 같다. 이 pair가 Part II 나머지의 광원이다.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 2.1)</h2>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 300" role="img" aria-label="Lab 2.1 배치: 405 nm 정렬 laser와 810 nm pump laser를 dichroic mirror에서 합친다, 두 iris와 camera, BBO 결정, fused silica prism, beam block, 거울 M4, 405 nm bandpass filter, collimator, multimode fiber, single-photon detector와 counter, 모두 상자 안" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="11" fill="var(--muted)">dichroic mirror(DM): ~800 nm는 통과, ~400 nm는 반사. 405 laser는 정렬용이고, SPD를 켜기 전에 끈다.</text>
+      <rect x="10" y="30" width="560" height="180" rx="10" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/><text x="560" y="46" font-size="10.5" text-anchor="end" fill="var(--fa)">상자: pump를 ~1 mW 위로 올리기 전에 닫는다</text>
+      <rect x="20" y="58" width="70" height="26" rx="3" fill="#6b4fd8"/><text x="55" y="75" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">405 정렬</text>
+      <path d="M90 71H220V100" fill="none" stroke="#6b4fd8" stroke-width="2.4"/><path d="M213 64L227 78" stroke="var(--ink)" stroke-width="3"/><text x="234" y="68" font-size="10" fill="var(--ink)">M1</text>
+      <rect x="20" y="150" width="70" height="26" rx="3" fill="#a01818"/><text x="55" y="167" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">810 pump</text>
+      <path d="M90 163H140V100H220" fill="none" stroke="#a01818" stroke-width="3"/><rect x="104" y="150" width="6" height="26" fill="var(--sig)" opacity="0.6"/><text x="107" y="190" font-size="9.5" text-anchor="middle" fill="var(--ink)">lens</text>
+      <path d="M133 170L147 156" stroke="var(--ink)" stroke-width="3"/><text x="154" y="176" font-size="10" fill="var(--ink)">M2</text>
+      <path d="M133 107L147 93" stroke="var(--ink)" stroke-width="3"/><text x="122" y="96" font-size="10" text-anchor="middle" fill="var(--ink)">M3</text>
+      <path d="M213 93L227 107" stroke="var(--sig)" stroke-width="4"/><text x="220" y="124" font-size="10" text-anchor="middle" fill="var(--sig)">DM</text>
+      <path d="M226 100H404" stroke="#a01818" stroke-width="3"/><path d="M226 104H404" stroke="#6b4fd8" stroke-width="2"/>
+      <circle cx="266" cy="102" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="266" y="128" font-size="10" text-anchor="middle" fill="var(--ink)">iris 1</text>
+      <circle cx="326" cy="102" r="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="326" y="128" font-size="10" text-anchor="middle" fill="var(--ink)">iris 2</text>
+      <rect x="252" y="62" width="28" height="14" rx="3" fill="var(--wash)" stroke="var(--muted)"/><rect x="312" y="62" width="28" height="14" rx="3" fill="var(--wash)" stroke="var(--muted)"/><text x="296" y="56" font-size="9.5" text-anchor="middle" fill="var(--muted)">USB microscope camera</text>
+      <rect x="370" y="86" width="22" height="32" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-8 381 102)"/><text x="378" y="80" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text><text x="378" y="68" font-size="9" text-anchor="middle" fill="var(--muted)">기울기 손잡이</text>
+      <path d="M404 122L424 82L444 122Z" fill="var(--wash)" stroke="var(--ink)"/><text x="436" y="76" font-size="9.5" fill="var(--ink)">prism</text>
+      <path d="M440 104L520 116" stroke="#a01818" stroke-width="3"/><rect x="520" y="104" width="12" height="24" fill="var(--ink)"/><text x="548" y="100" font-size="9.5" text-anchor="middle" fill="var(--ink)">beam block (810)</text>
+      <path d="M440 108L496 160H412" fill="none" stroke="#6b4fd8" stroke-width="2"/><path d="M500 152L492 168" stroke="var(--ink)" stroke-width="3"/><text x="508" y="170" font-size="10" fill="var(--ink)">M4</text>
+      <rect x="420" y="148" width="8" height="24" fill="#6b4fd8" opacity="0.45" stroke="var(--vio)"/><text x="434" y="190" font-size="9.5" fill="var(--ink)">405 BPF</text>
+      <rect x="380" y="150" width="30" height="20" rx="3" fill="var(--surface)" stroke="var(--ink)"/><text x="395" y="145" font-size="9.5" text-anchor="middle" fill="var(--ink)">collimator</text>
+      <path d="M380 160C350 160 350 240 420 240H600" fill="none" stroke="#e46c1a" stroke-width="2"/><text x="500" y="232" font-size="9.5" text-anchor="middle" fill="var(--muted)">multimode fiber</text>
+      <rect x="600" y="226" width="70" height="28" rx="4" fill="var(--fa)" opacity="0.85"/><text x="635" y="244" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">SPD</text>
+      <path d="M670 240H688" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/>
+      <rect x="690" y="226" width="80" height="28" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="730" y="244" font-size="10" text-anchor="middle" fill="var(--ink)">photon counter</text>
+      <text x="16" y="276" font-size="10.5" fill="var(--muted)">prism은 405 nm를 810 nm보다 더 꺾는다: pump는 beam block으로, second harmonic은 M4와 fiber로 간다.</text>
+      <text x="16" y="292" font-size="10.5" fill="var(--muted)">M2 앞의 긴 초점 lens가 결정 안 pump spot 크기 w를 정한다(7절). 자석 거울로 어느 beam이든 spectrometer(5장)로 보낼 수 있다.</text>
+    </svg>
+  </div>
+  <div class="warn"><p class="tag">안전 (LAB 2.1 INSTRUCTION과 SLIDE)</p><p>810 nm는 거의 보이지 않는다. 눈이 아니라 IR card로 따라간다. 약 1 mW에서 상자를 연 채 정렬한다. ~20 mW로 올리기 전에 덮개를 덮어 beam을 완전히 가린다(아니면 주변 사람 모두 laser 보안경). 정렬하는 동안 SPD는 <b>꺼 두고 plug도 뽑아 둔다</b>. SPD를 켜기 전에: 405 nm laser를 열쇠로 끄고 막는다, 방 불을 어둡게. laser가 SPD에 들어가면 망가질 수 있다.</p></div>
+  <div class="tbl"><table>
+    <caption>장비</caption>
+    <thead><tr><th>장비</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td>810 nm diode laser + Thorlabs Kinesis controller와 TEC (20 °C)</td><td>pump. ~85 mA → ~20 mW (2025: 84.3 mA → 20 mW)</td></tr>
+      <tr><td>405 nm diode laser + controller</td><td>정렬 beam 전용 (power meter를 530 nm에 두면 실제 405 nm power의 ~50%로 읽힌다)</td></tr>
+      <tr><td>거울 M1–M4, dichroic mirror DM, 긴 초점 lens</td><td>두 beam을 보내고 겹친다; pump spot 크기를 정한다</td></tr>
+      <tr><td>iris 두 개 + USB digital microscope 두 대</td><td>beam 선 하나를 정한다; 두 beam이 iris에 오는지 본다</td></tr>
+      <tr><td>BBO 결정 (3 mm, Type I, 약 29°로 자름), 기울기 mount</td><td>second harmonic을 만든다; 손잡이 한 바퀴 0.3°, 50눈금</td></tr>
+      <tr><td>fused-silica prism, beam block</td><td>훨씬 센 810에서 405를 떼어 낸다; 810은 막는다</td></tr>
+      <tr><td>405 nm bandpass filter, collimator, multimode fiber, Fault Finder</td><td>405 nm만 fiber로; Fault Finder의 빨간 빛이 fiber가 "보는" 곳을 보여 준다</td></tr>
+      <tr><td>Excelitas SPCM + Thorlabs photon counter</td><td>405 nm photon을 센다 (3장)</td></tr>
+      <tr><td>power meter (pump는 830 nm 설정)</td><td>P² 그래프용 pump power</td></tr>
+    </tbody>
+  </table></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch06/box-open.jpg" alt="상자를 연 Lab 2.1 table"><figcaption>낮은 power(~1 mW) 정렬: 상자 위가 열려 있다.<span class="src">출처: Lab 2.1 slide 2</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/box-closed.jpg" alt="뚜껑을 덮은 상자"><figcaption>pump power를 올리기 전에 뚜껑을 덮는다.<span class="src">출처: Lab 2.1 slide 5</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/ld810-controller.jpg" alt="Iset 84.50 mA를 보이는 810 nm laser diode controller"><figcaption>810 nm controller: Iset 84.50 mA ≈ 20 mW.<span class="src">출처: Lab 2.1 slide 13</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/laser810-lens.jpg" alt="810 nm laser, 꺾는 거울, lens"><figcaption>808/810 nm laser, 꺾는 거울, 긴 초점 lens.<span class="src">출처: Lab 2.1 slide 14</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/dichroic-iris.jpg" alt="dichroic mirror, iris, microscope camera"><figcaption>꺾는 거울, dichroic mirror, iris와 그것을 보는 camera.<span class="src">출처: Lab 2.1 slide 15</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bbo-prism.jpg" alt="기울기 mount 위의 BBO 결정과 prism"><figcaption>기울기 mount 위의 BBO 결정, 그 뒤 fused-silica prism.<span class="src">출처: Lab 2.1 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/iris2-bbo.jpg" alt="위에서 본 둘째 iris, camera, BBO"><figcaption>위에서 본 둘째 iris, 그 camera, BBO.<span class="src">출처: Lab 2.1 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/spd-counter.jpg" alt="fiber coupler, SPD, photon counter"><figcaption>collimator의 fiber → coupler → SPD → photon counter.<span class="src">출처: Lab 2.1 slide 21</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 2.1)</h2>
+  <p class="note">Lab 2.1 instruction(2.1.1–2.1.9)과 slide를 단계로 나눈 것이다.</p>
+  <ol class="steps">
+    <li class="danger"><label><input type="checkbox" data-key="1">SPD 끄기</label><ul><li>무엇보다 먼저: SPD 전원을 끄고 cable을 뽑는다(slide 11).</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">405 nm laser 켜기 (~1 mW)</label><ul><li>앞에 power meter. TEC 20 °C → controller 스위치 → 열쇠 → enable. 20 mA 근처에서 card에 빛이 보인다.</li><li>meter를 530 nm에 두면 405 nm는 ~50%로 읽힌다: 실제 ~1 mW가 되게 읽음을 ~0.5 mW로.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">보라 beam 정렬</label><ul><li>M1로 iris 1 가운데, DM으로 iris 2 가운데. 둘 다 맞을 때까지 되풀이(camera 두 대로 본다).</li><li>card로 BBO를 지나는지 확인. ~40 cm에서 BBO 반사가 들어오는 beam보다 ~1 cm 아래(아래 사진).</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">보라 beam을 fiber에 넣기</label><ul><li>405 BPF를 뺀다. fiber에 Fault Finder(pulse mode). card 위에서 M4로 보라와 빨강을 겹친다; M4 근처에서 collimator mount로 빨강을 보라에 맞춘다.</li><li>Fault Finder를 빼면 fiber 끝에서 보라 빛이 나와야 한다. BPF를 다시 끼우고 filter와 collimator 틈을 tape로 막는다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">810 nm laser 켜기 (~1 mW)</label><ul><li>TEC 20 °C → 스위치 → 열쇠 → enable. 50 mA 근처에서 IR card에 빛. meter는 830 nm. ~1 mW로.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">810 nm beam 정렬</label><ul><li>M2 → iris 1, M3 → iris 2; 되풀이. 이제 두 beam이 한 선을 지난다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">20 °C와 30 °C의 파장</label><ul><li>자석 거울로 각 beam을 spectrometer(5장)에 보내 두 온도에서 λ를 기록(slide 4).</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="8">셀 준비</label><ul><li>405 laser를 열쇠로 끄고 막는다. LC/PC coupler로 fiber를 SPD에; BNC-SMA cable로 counter에; DC 전원 연결.</li><li>덮개를 덮는다. 810 laser를 ~85 mA(~20 mW), 20 °C. 불을 어둡게. 그다음 SPD 전원 strip을 켠다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">SHG 찾기</label><ul><li>pump를 켰다 끄면 count가 바뀌는가? BBO 기울기 손잡이를 살살 돌려 최대로.</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">pump power에 따른 count</label><ul><li>여러 pump power에서 count 기록(11절 표 B). log-log 축에 그린다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">파장 바꾸기</label><ul><li>TEC를 30 °C로. 기울기 손잡이로 다시 최대, 눈금을 센다(한 바퀴 0.3°, 50눈금)(표 C).</li></ul></li>
+    <li><label><input type="checkbox" data-key="12">photon 통계</label><ul><li>한 power에서 100번 읽는다. 평균과 분산(표 D). 원하면 beam splitter와 SPD 두 대로 coincidence를 본다(7장).</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="13">마무리</label><ul><li>SPD 끄고 plug 뽑기; 405 nm laser 끄기; 810 nm 전류 0.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch06/iris-ir-off.jpg" alt="둘째 iris에서 가운데를 벗어난 IR beam"><figcaption>iris 2에서 어긋난 810 nm beam (camera 화면).<span class="src">출처: Lab 2.1 slide 18</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/iris-ir-on.jpg" alt="둘째 iris 가운데의 IR beam"><figcaption>iris 2에 맞춘 810 nm beam.<span class="src">출처: Lab 2.1 slide 18</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/iris-violet-on.jpg" alt="둘째 iris 가운데의 보라 beam"><figcaption>iris 2에 맞춘 405 nm beam.<span class="src">출처: Lab 2.1 slide 18</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bbo-reflection.jpg" alt="약 1 cm 떨어진 입사와 반사 보라 점이 보이는 card"><figcaption>BBO에서 ~40 cm: 최적 기울기에서 입사점과 반사점이 ~1 cm 떨어져 있다.<span class="src">출처: Lab 2.1 slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/fault-finder.jpg" alt="fiber에 연결한 Fault Finder"><figcaption>fiber에 연결한 Fault Finder: 빨간 빛이 collimator가 보는 곳을 보여 준다.<span class="src">출처: Lab 2.1 slide 20</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bpf-collimator.jpg" alt="collimator 앞의 405 nm bandpass filter"><figcaption>collimator 앞의 405 nm bandpass filter.<span class="src">출처: Lab 2.1 slide 22</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/black-tape.jpg" alt="filter와 collimator 사이의 검은 tape"><figcaption>검은 tape로 틈을 막아 방 빛이 새어 들지 않게 한다.<span class="src">출처: Lab 2.1 slide 23</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch06/spd-power-strip.jpg" alt="SPD 전원을 켜고 끄는 멀티탭"><figcaption>SPD 전원은 이 멀티탭에 있다: 정렬하는 동안 끈다.<span class="src">출처: Lab 2.1 slide 11, 24</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
+  <p class="note">표 A–C는 2025년 가을 실제 값이고, 표 D는 모의로 만든 예시 값이다(Poisson, 10 ms당 평균 1730). 자기 값으로 바꾸면 바로 계산된다.</p>
+  <div class="tbl datain"><table>
+    <caption>A. 20 °C에서 810 nm laser의 L–I</caption>
+    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+    <tbody>
+      <tr><td>I (mA)</td><td><input type="number" id="a_i0" value="55.5" step="any"></td><td><input type="number" id="a_i1" value="64.7" step="any"></td><td><input type="number" id="a_i2" value="68.5" step="any"></td><td><input type="number" id="a_i3" value="73.7" step="any"></td><td><input type="number" id="a_i4" value="84.3" step="any"></td></tr>
+      <tr><td>P (mW)</td><td><input type="number" id="a_p0" value="0.98" step="any"></td><td><input type="number" id="a_p1" value="1.99" step="any"></td><td><input type="number" id="a_p2" value="5.03" step="any"></td><td><input type="number" id="a_p3" value="10" step="any"></td><td><input type="number" id="a_p4" value="20" step="any"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. pump power에 따른 SHG count (빈칸은 건너뛴다)</caption>
+    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>배경</th></tr></thead>
+    <tbody>
+      <tr><td>P (mW)</td><td><input type="number" id="b_p0" value="5" step="any"></td><td><input type="number" id="b_p1" value="10" step="any"></td><td><input type="number" id="b_p2" value="20" step="any"></td><td><input type="number" id="b_p3" value="" step="any"></td><td><input type="number" id="b_p4" value="" step="any"></td><td rowspan="2"><input type="number" id="b_bg" value="400" step="any"> /s</td></tr>
+      <tr><td>N (counts/s)</td><td><input type="number" id="b_n0" value="12000" step="any"></td><td><input type="number" id="b_n1" value="45000" step="any"></td><td><input type="number" id="b_n2" value="173000" step="any"></td><td><input type="number" id="b_n3" value="" step="any"></td><td><input type="number" id="b_n4" value="" step="any"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. 온도를 바꾼 뒤 다시 기울이기</caption>
+    <thead><tr><th>눈금</th><th>°/바퀴</th><th>눈금/바퀴</th><th>λ 이동 (nm)</th><th>잰 기울기</th><th>예상 기울기 (밖)</th><th>기울기가 뜻하는 λ 이동</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_t" value="32" step="any"></td><td><input type="number" id="c_d" value="0.3" step="any"></td><td><input type="number" id="c_n" value="50" step="any"></td><td><input type="number" id="c_l" value="2.4" step="any"></td><td class="out" id="c_m"></td><td class="out" id="c_p"></td><td class="out" id="c_i"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>D. photon 통계: 10 ms당 count 10번 (예시 값)</caption>
+    <thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+    <tbody><tr><td><input type="number" id="d_0" value="1734" step="any"></td><td><input type="number" id="d_1" value="1714" step="any"></td><td><input type="number" id="d_2" value="1751" step="any"></td><td><input type="number" id="d_3" value="1752" step="any"></td><td><input type="number" id="d_4" value="1774" step="any"></td><td><input type="number" id="d_5" value="1634" step="any"></td><td><input type="number" id="d_6" value="1779" step="any"></td><td><input type="number" id="d_7" value="1745" step="any"></td><td><input type="number" id="d_8" value="1688" step="any"></td><td><input type="number" id="d_9" value="1763" step="any"></td></tr></tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">처음 값으로 되돌리기</button></div>
+    <canvas id="cv11" aria-label="내 SHG count를 pump power에 대해 log-log로, 맞춘 직선"></canvas>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> threshold, log-log 기울기(2를 기대), 이론과 비교한 기울기 변화, Fano factor(분산/평균, laser 같은 빛이면 ≈ 1)를 보고서에 쓴다.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>Type I에서는 pump가 o-ray여야 한다. pump 편광이 맞는 방향에서 45° 돌아가 있으면 SHG는 얼마로 줄까? (o 성분만 쓰이고, SHG ∝ P².)</li>
+    <li>잰 비가 4가 아니라 3.75와 3.84였다. 기울기를 2보다 작게 만드는 효과 두 가지를 들어 보자.</li>
+    <li>10 mm 결정은 완벽히 위상 정합되면 SHG가 (10/3)² ≈ 11배다. 대신 무엇을 잃나? (6절 그림: 각도와 파장 허용 폭.)</li>
+    <li>laser를 30 °C로 데운 뒤(+2.4 nm) 다시 기울이지 않으면 신호가 얼마나 남나? +0.5 nm일 때보다 왜 훨씬 적은가?</li>
+    <li>2.4 nm면 이론은 24눈금인데 수업에서는 32눈금이 필요했다. 2.4 nm와 0.3°/바퀴 중 어느 쪽이 틀렸을 가능성이 클까? 각각을 빨리 확인할 방법을 생각해 보자.</li>
+    <li>filter 하나만이 아니라 prism과 405 nm bandpass filter를 함께 쓰는 이유는? 초당 pump photon 8×10¹⁶개와 SHG photon ~10⁹개를 비교하자. filter만 쓰면 810 nm에서 OD가 얼마나 필요할까?</li>
+    <li>SPD는 405 nm에서 효율 약 8%로 초당 1.73×10⁵개를 셌다. 초당 몇 개의 405 nm photon이 SPD에 닿았나? 그 앞의 손실에 대해 무엇을 알 수 있나?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="정리와 약자 사전"><span class="no">13</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
+    <tbody>
+      <tr><td>비선형 polarization</td><td>P = ε₀(χ⁽¹⁾E + χ⁽²⁾E² + …)</td><td>2ω 성분 ∝ (흔드는 세기)²: 흔들림 2배에 ×4.2</td></tr>
+      <tr><td>새 주파수</td><td>2ω, ω₁ + ω₂, ω₁ − ω₂, DC</td><td>810 → 405 nm; 1064 → 532 nm</td></tr>
+      <tr><td>photon 에너지</td><td>ħω + ħω = ħ(2ω)</td><td>2 × 1.531 eV = 3.061 eV</td></tr>
+      <tr><td>phase mismatch</td><td>I ∝ L² sinc²(ΔkL/2), L<sub>c</sub> = λ/(4Δn)</td><td>정합 없으면 L<sub>c</sub> = 6.4 µm</td></tr>
+      <tr><td>위상 정합 각</td><td>n<sub>e</sub>(θ, 405) = n<sub>o</sub>(810)</td><td>θ<sub>pm</sub> = 28.8°</td></tr>
+      <tr><td>허용 폭 (L = 3 mm)</td><td>sinc² FWHM</td><td>밖 0.10° (17눈금), 1.7 nm</td></tr>
+      <tr><td>거듭제곱 법칙</td><td>N ∝ P<sup>k</sup></td><td>k = 1.95 (2025 data)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>BBO</dt><dd>β-barium borate (β-BaB₂O₄). 일축성 비선형 결정.</dd>
+    <dt>BPF</dt><dd>bandpass filter.</dd>
+    <dt>CW</dt><dd>continuous wave.</dd>
+    <dt>DFG</dt><dd>difference-frequency generation.</dd>
+    <dt>DM</dt><dd>dichroic mirror. 한 색은 반사하고 다른 색은 통과시킨다.</dd>
+    <dt>FWHM</dt><dd>full width at half maximum (반치폭).</dd>
+    <dt>OR</dt><dd>optical rectification.</dd>
+    <dt>PPKTP, PPLN</dt><dd>periodically poled KTP / lithium niobate (Type 0 위상 정합).</dd>
+    <dt>SFG</dt><dd>sum-frequency generation.</dd>
+    <dt>SHG</dt><dd>second-harmonic generation.</dd>
+    <dt>SPD, SPCM</dt><dd>single-photon detector; single-photon counting module (3장).</dd>
+    <dt>SPDC</dt><dd>spontaneous parametric down-conversion (7장).</dd>
+    <dt>TEC</dt><dd>thermoelectric cooler. laser 온도(따라서 파장)를 정한다.</dd>
+  </dl></div>
+  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.1 Instructions - SHG.docx · Essential/Lab 2.1 ppt.pptx · Essential/Classical Nonlinear optics-V2.pptx · MATLAB/BBO_index.m, Phase_Match_BBO.m, ODE_2.m, SHG.m · Student-report/ENEE493 - Quantum Hardware lab/Module 2/2.1 Second harmonic generation in BBO Lab Report.docx (2025년 가을 data, 이름 없이 사용). 숫자: tools/ch06_numbers.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch06.js"></script>
+</body>
+</html>

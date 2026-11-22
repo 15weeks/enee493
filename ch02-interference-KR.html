@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 2장 · Michelson - I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="2" data-base="ch02-interference">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 2장 · PART I</p>
+  <h1>Michelson - I</h1>
+  <p class="topic">고전적인 빛의 간섭: 파동 간섭, beam splitter, visibility, PZT</p>
+  <p class="lead">Michelson interferometer는 빛을 둘로 나눴다가 다시 합친다. 거울을 빛 파장의 4분의 1(133 nm)만 움직여도 밝음이 어둠으로 바뀐다. 이 장에서는 이 간섭계를 직접 세우고, 실제 Digilent 기록으로 visibility를 계산하고, 3장에서 photon 하나로 같은 실험을 할 준비를 한다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 236" role="img" aria-label="이 장의 지도: 간섭, beam splitter, 무늬와 정렬, visibility, PZT, 여러 mode, 그리고 실험" style="font-family: var(--sans);">
+      <defs><marker id="m2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s2"><g transform="translate(16,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 70Q31 50 48 70T82 70T116 70" fill="none" stroke="var(--sig)" stroke-width="2"/><path d="M14 74Q31 94 48 74T82 74T116 74" fill="none" stroke="var(--miss)" stroke-width="2" stroke-dasharray="4 3"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 두 파동의 합</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">위상 φ · 2절</text></g></a>
+      <a href="#s3"><g transform="translate(168,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M50 84L86 48" stroke="var(--sig)" stroke-width="3"/><path d="M20 66H68M68 66V40M68 66H114" stroke="#3fbf3f" stroke-width="2"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② beam splitter</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">t, r, 에너지 보존 · 3절</text></g></a>
+      <a href="#s1"><g transform="translate(320,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 72H70M70 72V44M70 72H120M70 72V96" stroke="#3fbf3f" stroke-width="2"/><rect x="56" y="40" width="28" height="4" fill="var(--muted)"/><rect x="120" y="58" width="4" height="28" fill="var(--miss)"/><path d="M56 86L84 58" stroke="var(--sig)" stroke-width="2.5"/><text x="70" y="114" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Michelson</text><text x="70" y="126" font-size="10.5" text-anchor="middle" fill="var(--sig)">1절 · 무늬와 정렬 4절</text></g></a>
+      <a href="#s5"><g transform="translate(476,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M12 80Q22 48 32 80T52 80T72 80T92 80T112 80" fill="none" stroke="#3fbf3f" stroke-width="2"/><line x1="12" y1="50" x2="122" y2="50" stroke="var(--ok)" stroke-dasharray="4 3"/><line x1="12" y1="82" x2="122" y2="82" stroke="var(--fa)" stroke-dasharray="4 3"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ visibility</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">실제 기록 · 5절, PZT 6절</text></g></a>
+      <a href="#s8"><g transform="translate(628,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M12 84Q24 40 36 84Q48 74 60 84Q72 40 84 84Q96 74 108 84Q118 50 124 84" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 여러 mode</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">되살아나는 무늬 · 8절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M152 82H166" marker-end="url(#m2-arrow)"/><path d="M304 82H318" marker-end="url(#m2-arrow)"/><path d="M460 82H474" marker-end="url(#m2-arrow)"/><path d="M612 82H626" marker-end="url(#m2-arrow)"/></g>
+      <a href="#s7"><rect x="16" y="146" width="444" height="76" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="238" y="172" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">어둡게 맞춘 뒤 한 팔을 막으면 → 더 밝아진다 (25%)</text><text x="238" y="194" font-size="11" text-anchor="middle" fill="var(--muted)">실제 기록: 2.2 → 16.3 mV · 7절</text><text x="238" y="212" font-size="11" text-anchor="middle" fill="var(--sig)">3장: photon 하나로 해도 그럴까?</text></a>
+      <a href="#s9"><rect x="476" y="146" width="288" height="76" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="620" y="176" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 1.1</text><text x="620" y="196" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9절 · 절차 10절 · 분석 11절</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Michelson 간섭계"><span class="no">1</span>Michelson 간섭계: 빛의 파장으로 재는 자</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>거울 하나를 몇 nm 움직이면 출력이 얼마나 바뀌나? 사라진 빛은 어디로 가나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>MI</dt><dd><b>Michelson interferometer</b>. 1881년 Michelson이 만든 간섭계. 1887년 Michelson–Morley 실험, 1907년 Nobel 물리학상.</dd>
+    <dt>BS</dt><dd><b>beam splitter</b>. 빛을 반은 통과, 반은 반사시키는 부품. 3절.</dd>
+    <dt>ΔL</dt><dd>두 팔의 길이 차. 빛은 갔다가 돌아오므로 경로 차는 2ΔL.</dd>
+    <dt>δ</dt><dd>(delta). 두 빛의 위상 차.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cg{I_{\text{out}}} = \frac{I_0}{2}\big(1 + \cos\Cr{\delta}\big), \qquad \Cr{\delta} = \frac{2\pi}{\lambda}\,2\,\Cb{\Delta L}"></div>
+  <ul class="legend"><li><b class="c-ok">I<sub>out</sub></b> detector 쪽 출력</li><li><b>I<sub>0</sub></b> 들어온 세기</li><li><b class="c-fa">δ</b> 위상 차</li><li><b class="c-sig">ΔL</b> 팔 길이 차</li></ul>
+  <p class="say">말로: 경로 차가 파장의 정수배면 밝고, 반 파장 어긋나면 어둡다. 나머지 빛은 laser 쪽 출력으로 나간다(합은 늘 100%).</p>
+  <div class="calc">
+    <p class="h">예제: 532 nm에서 밝음 → 어둠</p>
+    <div class="eq" data-tex="\Cr{\delta}: 0 \to \pi \quad\Leftrightarrow\quad 2\,\Cb{\Delta L} = \frac{\lambda}{2} \quad\Leftrightarrow\quad \Cb{\Delta L} = \frac{\lambda}{4} = 133\ \text{nm}"></div>
+    <div class="mean"><b>→ 뜻.</b> 머리카락 굵기(약 70 µm)의 500분의 1만 움직여도 출력이 0 ↔ 최대로 바뀐다. 그래서 간섭계는 아주 좋은 microphone이기도 하다(책상만 두드려도 출력이 흔들린다). 4 km짜리 Michelson인 LIGO는 이것으로 중력파를 잰다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">해 볼 것</p>
+      <ol class="try">
+        <li>ΔL을 0 → 133 nm: 두 파동이 반대가 되고 합(초록)이 사라진다. 출력이 어두워진다.</li>
+        <li>266 nm: 다시 밝다. 경로 차 532 nm = λ 하나.</li>
+        <li>어두울 때 "laser 쪽" 출력을 본다: 빛은 사라지지 않고 그쪽으로 간다.</li>
+      </ol>
+    </div>
+    <div class="ctl"><label>거울 2 이동 ΔL <input type="range" id="i1dl" min="0" max="800" step="1" value="0"><output id="o1dl"></output></label></div>
+    <canvas id="cv1" aria-label="왼쪽: Michelson 간섭계 배치와 출력 밝기. 오른쪽: 출력에서 만나는 두 파동과 그 합, 그리고 ΔL에 따른 출력"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/mi-closeup.jpg" alt="beam splitter cube와 PZT가 붙은 거울, 거울 mount"><figcaption>실제 간섭계: beam splitter cube, PZT 위의 거울(오른쪽 아래), 거울 mount.<span class="src">출처: Labs 1.1 &amp; 1.2 slide (ENEE493_Michelson interferometer_V2)</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/setup-full.jpg" alt="Michelson 간섭계 전체 setup: 전원, transformer, detector"><figcaption>전체 setup: ND filter, transformer, DC 전원, SPD, bandpass filter, collimator, Si detector.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 거울 λ/4 = 133 nm → 밝음 ↔ 어둠. 빛은 사라지지 않고 다른 출력으로 간다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="두 파동의 간섭"><span class="no">2</span>파동 간섭과 위상</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>세기가 다른 두 파동을 합치면 가장 밝을 때와 가장 어두울 때가 얼마나 다른가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>E, I</dt><dd>전기장(진폭)과 세기. 세기는 진폭의 제곱 I ∝ |E|².</dd>
+    <dt>φ</dt><dd>(phi). 두 파동의 위상 차.</dd>
+    <dt>V</dt><dd><b>visibility</b> (무늬의 또렷함). 0 = 무늬 없음, 1 = 완전히 어두워진다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I = |\Cb{E_1} + \Co{E_2}|^2 = \Cb{I_1} + \Co{I_2} + 2\sqrt{\Cb{I_1}\Co{I_2}}\,\cos\Cr{\varphi} \qquad V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} = \frac{2\sqrt{\Cb{I_1}\Co{I_2}}}{\Cb{I_1} + \Co{I_2}}"></div>
+  <ul class="legend"><li><b class="c-sig">I<sub>1</sub></b>, <b class="c-miss">I<sub>2</sub></b> 각 파동의 세기</li><li><b class="c-fa">φ</b> 위상 차</li><li><b>V</b> visibility</li></ul>
+  <p class="say">말로: 세기를 더하는 것이 아니라 진폭을 더한 뒤 제곱한다. 마지막 cos 항이 간섭이다. 두 세기가 같을 때만 V = 1.</p>
+  <div class="calc">
+    <p class="h">예제: 두 팔의 세기가 4 : 1로 다르면</p>
+    <div class="eq" data-tex="V = \frac{2\sqrt{4\times1}}{4 + 1} = \frac{4}{5} = 0.8"></div>
+    <div class="mean"><b>→ 뜻.</b> 한 팔이 4배 밝아도 V는 0.8로 꽤 높다. 실제로 V가 낮게 나오는 주된 이유는 세기 차이보다 두 beam이 겹치지 않거나 방향이 어긋난 것이다(4절).</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">해 볼 것</p>
+      <ol class="try">
+        <li>φ를 0 → 180°: 합(초록)이 커졌다가 0이 된다.</li>
+        <li>I₂/I₁을 0.25로: 180°에서도 완전히 0이 되지 않는다. V = 0.8.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>φ <input type="range" id="i2ph" min="0" max="360" step="1" value="0"><output id="o2ph"></output></label>
+      <label>I₂/I₁ <input type="range" id="i2r" min="0" max="1" step="0.01" value="1"><output id="o2r"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="왼쪽: 두 파동과 그 합. 오른쪽: 위상 차에 따른 세기"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 진폭을 더하고 제곱한다. V = 2√(I₁I₂)/(I₁ + I₂).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="beam splitter"><span class="no">3</span>classical beam splitter</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>beam splitter에 빛이 양쪽에서 들어오면 두 출력은 어떻게 나뉘나? 에너지 보존은 무엇을 요구하나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>t, r</dt><dd><b>transmission</b>, <b>reflection</b> 진폭 계수 (복소수).</dd>
+    <dt>phasor</dt><dd>복소 진폭을 화살표로 그린 것. 길이 = 크기, 각도 = 위상.</dd>
+    <dt>MZ</dt><dd><b>Mach–Zehnder</b> 간섭계. beam splitter 두 개. Michelson은 한 개를 두 번 쓰는 MZ와 같다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cg{E_3} = t\,\Cb{E_1} + r\,\Co{E_2}, \qquad \Cv{E_4} = r\,\Cb{E_1} + t\,\Co{E_2}, \qquad |t|^2 + |r|^2 = 1,\quad t\,r^* + r\,t^* = 0"></div>
+  <ul class="legend"><li><b class="c-sig">E<sub>1</sub></b>, <b class="c-miss">E<sub>2</sub></b> 입력</li><li><b class="c-ok">E<sub>3</sub></b>, <b class="c-vio">E<sub>4</sub></b> 출력</li><li><b>t, r</b> 50:50이면 t = 1/√2, r = i/√2</li></ul>
+  <p class="say">말로: 출력은 입력의 선형 결합이다. 에너지 보존 때문에 t와 r 사이에 90° 위상 차가 생긴다. 그래서 한 출력이 밝으면 다른 출력은 어둡다.</p>
+  <div class="calc">
+    <p class="h">예제: 같은 세기, 위상 φ = 90°로 두 입력 (E₂ = i·E₁)</p>
+    <div class="eq" data-tex="\Cg{E_3} = \tfrac{1}{\sqrt2}\big(1 + i\cdot i\big) = 0, \qquad \Cv{E_4} = \tfrac{1}{\sqrt2}\big(i + i\big) = \sqrt2\, i \;\Rightarrow\; |\Cv{E_4}|^2 = 2"></div>
+    <div class="mean"><b>→ 뜻.</b> 들어온 세기 1 + 1 = 2가 모두 E₄로 간다. 위상만 바꾸면 빛이 한 출력에서 다른 출력으로 옮겨 간다. Michelson의 두 출력이 서로 반대로 움직이는 이유다(1절 그림의 "laser 쪽").</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">해 볼 것</p>
+      <ol class="try">
+        <li>E₂ 크기 0: 입력 하나 → 두 출력이 0.5씩. E₄ 화살표가 90° 돌아 있다(반사의 i).</li>
+        <li>E₂ 크기 1, 위상을 0 → 360°: E₃와 E₄의 세기가 시소처럼 움직인다. 합은 늘 2.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>E₂ 크기 <input type="range" id="i3a" min="0" max="1" step="0.01" value="0"><output id="o3a"></output></label>
+      <label>E₂ 위상 <input type="range" id="i3ph" min="0" max="360" step="1" value="90"><output id="o3ph"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="beam splitter의 두 입력과 두 출력, 그리고 각 복소 진폭의 phasor"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 50:50 beam splitter: t = 1/√2, r = i/√2. 두 출력의 합은 늘 입력과 같다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="무늬와 정렬"><span class="no">4</span>기울어진 beam과 간섭 무늬: 정렬의 눈금</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>card에 보이는 줄무늬는 무엇을 말해 주나? 무늬가 몇 줄이면 얼마나 어긋난 것인가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>θ</dt><dd>(theta). 출력에서 겹치는 두 beam 사이의 각도. 거울을 α만큼 기울이면 반사 beam은 θ = 2α만큼 꺾인다.</dd>
+    <dt>Λ</dt><dd>(lambda 대문자). 무늬 한 줄의 간격.</dd>
+    <dt>w</dt><dd>beam 반지름. 여기서는 1 mm.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Lambda = \frac{\lambda}{\Cr{\theta}}, \qquad N_{\text{fringe}} \approx \frac{2w\,\Cr{\theta}}{\lambda}"></div>
+  <ul class="legend"><li><b class="c-fa">θ</b> 두 beam 사이 각도 (rad)</li><li><b>Λ</b> 무늬 간격</li><li><b>N</b> beam 안의 무늬 수</li></ul>
+  <p class="say">말로: 두 beam이 조금 다른 방향이면 옆으로 갈수록 경로 차가 바뀌어 줄무늬가 생긴다. 각도가 작을수록 줄이 넓어지고, 0이면 beam 전체가 한꺼번에 밝아지거나 어두워진다.</p>
+  <div class="calc">
+    <p class="h">예제: 무늬 3–4줄 (Lab 1.1의 첫 목표)</p>
+    <div class="eq" data-tex="N = 4 \;\Rightarrow\; \Cr{\theta} = \frac{4\lambda}{2w} = \frac{4\times532\ \text{nm}}{2\ \text{mm}} = 1.06\ \text{mrad}, \qquad \text{거울 기울기 } \alpha = \theta/2 = 0.53\ \text{mrad}"></div>
+    <div class="mean"><b>→ 뜻.</b> 0.5 mrad는 1 m 앞에서 0.5 mm 어긋나는 각도다. 무늬 수가 곧 정렬의 눈금이다. 목표는 "무늬 0개": 그때 PZT나 진동이 beam 전체의 밝기를 함께 바꾼다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">해 볼 것</p>
+      <ol class="try">
+        <li>θ = 1000 µrad: 약 4줄. 0으로 줄이면 줄이 넓어지다 사라진다.</li>
+        <li>PZT 위상을 돌린다: 줄무늬가 옆으로 흐른다. 한 줄 = 위상 360° = 거울 266 nm.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>θ <input type="range" id="i4th" min="0" max="1500" step="10" value="1000"><output id="o4th"></output></label>
+      <label>PZT 위상 <input type="range" id="i4ph" min="0" max="360" step="5" value="0"><output id="o4ph"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="card에 비친 출력 beam의 간섭 무늬와 가운데 줄의 세기"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/beams-overlap.jpg" alt="card 위에서 두 출력 beam을 겹치는 모습"><figcaption>처음에는 출력에 beam이 두 개 보인다. 거울을 기울여 하나로 겹친다.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/fringes-objective.jpg" alt="microscope objective로 키운 출력 beam의 간섭 무늬"><figcaption>microscope objective로 출력을 키우면 줄무늬가 보인다. 3–4줄로 맞춘 뒤 0줄로.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 무늬 수 ≈ 2wθ/λ. 무늬 0개 = 두 beam이 같은 곳, 같은 방향.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="실제 visibility"><span class="no">5</span>visibility: 실제 기록으로 계산하기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>scope 화면의 신호에서 visibility를 어떻게 숫자로 뽑나? 정렬이 좋을 때와 나쁠 때는 얼마나 다른가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>I<sub>dark</sub></dt><dd>laser를 막았을 때의 detector 값 (offset). 1장 8절.</dd>
+    <dt>PZT</dt><dd><b>lead zirconate titanate</b> (지르콘 티탄산 납). 전압을 걸면 늘어나는 압전 세라믹. 6절.</dd>
+  </dl></div>
+  <div class="eq" data-tex="V = \frac{\Cg{I_{\max}} - \Cr{I_{\min}}}{\Cg{I_{\max}} + \Cr{I_{\min}} - 2\,I_{\text{dark}}}"></div>
+  <ul class="legend"><li><b class="c-ok">I<sub>max</sub></b>, <b class="c-fa">I<sub>min</sub></b> PZT가 흔들 때 신호의 꼭대기와 바닥</li><li><b>I<sub>dark</sub></b> offset</li></ul>
+  <p class="say">말로: 꼭대기와 바닥의 차를 합으로 나눈다. 단, 둘 다 offset을 빼고 나서.</p>
+  <div class="calc">
+    <p class="h">예제: 2026-07-07 잘 정렬된 기록</p>
+    <div class="eq" data-tex="V = \frac{\Cg{65.45} - \Cr{4.25}}{\Cg{65.45} + \Cr{4.25} - 2\times2.24} = \frac{61.20}{65.22} = 0.938"></div>
+    <div class="mean"><b>→ 뜻.</b> Lab 1.1의 목표 90%를 넘었다. 같은 날 덜 정렬된 기록은 0.24. 꼭대기(65.8 mV)는 거의 같은데 바닥이 41 mV로 높다: 어긋난 부분의 빛은 어두워지지 않는다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">해 볼 것</p>
+      <ol class="try">
+        <li>"잘 정렬"과 "덜 정렬"을 번갈아 본다: 바닥(빨간 점선)이 얼마나 올라오나?</li>
+        <li>06-25 기록은 다른 gain으로 쟀다(최대 약 1.1 V). V는 gain과 상관없다.</li>
+      </ol>
+    </div>
+    <div class="ctl"><div class="seg" id="g5"><span>기록</span><button type="button" data-v="jul_good" aria-pressed="true">07-07 잘 정렬</button><button type="button" data-v="jul_poor" aria-pressed="false">07-07 덜 정렬</button><button type="button" data-v="jun_good" aria-pressed="false">06-25 기록 1</button><button type="button" data-v="jun_poor" aria-pressed="false">06-25 기록 2</button></div></div>
+    <canvas id="cv5" aria-label="실제 Digilent 기록: PZT 구동 전압과 detector 신호, 최대, 최소, laser 막음 선"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">기록: 2026/1-1,2 Michelson interferometer/July7_2026, June25_2026 의 csv (Digilent WaveForms). 최대·최소는 꼭대기와 바닥의 0.5% 값 (잡음 한 점에 흔들리지 않게).</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/scope-poor.jpg" alt="덜 정렬된 간섭계의 scope 화면: 작은 흔들림"><figcaption>덜 정렬: 노랑 = PZT 전압, 파랑 = detector. 흔들림이 작다.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/scope-good.jpg" alt="잘 정렬된 간섭계의 scope 화면: 큰 흔들림"><figcaption>더 잘 정렬: 파랑이 바닥(상쇄 간섭)과 꼭대기(보강 간섭)를 오간다.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> V = (I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>dark</sub>). 정렬이 나쁘면 바닥이 올라온다.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="PZT로 위상 흔들기"><span class="no">6</span>PZT로 위상 흔들기: 모형을 data에 맞추기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>PZT를 사인파로 흔드는데 detector 신호는 왜 사인파가 아닌가? 거울은 실제로 몇 nm 움직였나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>β</dt><dd>(beta). 위상 변조 깊이. 거울이 ±d₀ 흔들리면 β = 4πd₀/λ.</dd>
+    <dt>φ₀</dt><dd>DC 전압이 정하는 평균 위상 (어디를 중심으로 흔드나).</dd>
+    <dt>V<sub>π</sub></dt><dd>출력을 최소 → 최대로 바꾸는 PZT 전압 (거울 λ/4).</dd>
+    <dt>RMS</dt><dd><b>root mean square</b>. 모형과 data 차이의 제곱 평균의 제곱근.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I(t) = a + b\cos\!\big(\Cv{\varphi_0} + \Cb{\beta}\,\sin\omega t\big), \qquad \Cb{\beta} = \frac{4\pi\,d_0}{\lambda}"></div>
+  <ul class="legend"><li><b class="c-vio">φ<sub>0</sub></b> 평균 위상 (DC bias)</li><li><b class="c-sig">β</b> 변조 깊이</li><li><b>d<sub>0</sub></b> 거울 진폭</li><li><b>a, b</b> 평균과 흔들림 크기</li></ul>
+  <p class="say">말로: 거울은 사인파로 움직이지만, 출력은 그 위상의 cos이다. 흔드는 폭 2β가 π보다 크면 한 번 흔들 때 밝음과 어둠을 모두 지나서 모양이 꺾인다.</p>
+  <div class="calc">
+    <p class="h">예제: 07-07 잘 정렬된 기록에 맞춘 값</p>
+    <div class="eq" data-tex="\Cb{\beta} = 2.81\ \text{rad} \;\Rightarrow\; d_0 = \frac{\Cb{\beta}\,\lambda}{4\pi} = \frac{2.81\times532\ \text{nm}}{4\pi} = 119\ \text{nm}"></div>
+    <div class="mean"><b>→ 뜻.</b> PZT가 거울을 ±119 nm 흔들었다. 모형과 data의 어긋남은 2.4 mV (신호 폭 61 mV의 4%). 06-25 기록은 β = 2.4 (±102 nm).</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">해 볼 것</p>
+      <ol class="try">
+        <li>β와 φ₀를 손으로 움직여 파란 모형을 초록 data에 맞춰 본다. RMS가 작아지는 쪽으로.</li>
+        <li><b>맞추기</b>를 누르면 최소제곱으로 구한 값이 들어간다.</li>
+        <li>φ₀만 바꿔 본다: 같은 β인데 모양이 크게 바뀐다. 그래서 DC bias가 중요하다.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="g6"><span>기록</span><button type="button" data-v="jul_good" aria-pressed="true">07-07 잘 정렬</button><button type="button" data-v="jul_poor" aria-pressed="false">07-07 덜 정렬</button><button type="button" data-v="jun_good" aria-pressed="false">06-25 기록 1</button><button type="button" data-v="jun_poor" aria-pressed="false">06-25 기록 2</button></div>
+      <label>β <input type="range" id="i6b" min="0" max="4" step="0.01" value="1"><output id="o6b"></output></label>
+      <label>φ₀ <input type="range" id="i6p" min="-3.14" max="3.14" step="0.01" value="0"><output id="o6p"></output></label>
+      <button type="button" id="b6fit">맞추기</button>
+    </div>
+    <canvas id="cv6" aria-label="실제 detector 신호(초록)와 위상 변조 모형(파랑)"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch02/pzt-disk.jpg" alt="PZT disk 위에 거울을 붙인 모습"><figcaption>PZT disk 위의 거울.<span class="src">출처: PZT slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/pzt-washer.jpg" alt="PZT disk 가운데에 washer를 붙인 모습"><figcaption>PZT disk 가운데에 washer를 hard epoxy로 붙인다.<span class="src">출처: PZT slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/pzt-parts.jpg" alt="washer, 받침 거울, 앞면 거울, PZT disk"><figcaption>부품: washer, 받침 거울, 앞면 거울, PZT disk(악기용 piezo pickup).<span class="src">출처: PZT slide, Labs 1.1 and 1.2 background</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 출력 = a + b cos(φ₀ + β sin ωt). 맞춘 β로 거울이 움직인 거리를 nm 단위로 잰다.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="한 팔을 막으면"><span class="no">7</span>어둡게 맞춘 뒤 한 팔을 막으면</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>출력을 가장 어둡게 맞춰 놓고 한쪽 거울을 손으로 가리면 출력은 어떻게 되나?</p></div>
+  <div class="eq" data-tex="\text{한 팔만:}\quad I = |r\,t|^2\,I_0 = \tfrac{1}{2}\cdot\tfrac{1}{2}\,I_0 = \tfrac14\,I_0 \qquad \text{두 팔, 최대:}\ I = I_0"></div>
+  <p class="say">말로: 빛이 BS를 두 번 지나며 반씩 두 번 줄어 4분의 1이 온다. 막기 전에는 두 팔의 빛이 서로 지워 0이었으니, 막으면 오히려 밝아진다.</p>
+  <div class="calc">
+    <p class="h">예제: 2026-07-07 DC 기록 (offset 2.24 mV를 뺌)</p>
+    <div class="eq" data-tex="\frac{18.49 - 2.24}{65.61 - 2.24} = \frac{16.25}{63.37} = 0.256 \quad (\text{이론 } 0.25)"></div>
+    <div class="mean"><b>→ 뜻.</b> 길을 하나 막았는데 빛이 7배 늘었다(2.2 → 16.3 mV). 고전 파동으로는 당연하다. 3장의 질문: photon이 하나씩 올 때도 이렇게 될까? photon이 한쪽 길만 간다면 막는다고 늘어날 리 없다.</div>
+  </div>
+  <div class="stage">
+    <canvas id="cv7" aria-label="실제 DC 기록: 최대, 최소, 최소에서 한 팔을 막았을 때, laser를 막았을 때의 detector 값과 이론 선"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch02/scope-dcmin.jpg" alt="DC 전압으로 최소 출력에 맞춘 scope 화면"><figcaption>DC 전압으로 출력을 최소에 맞춘다.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch02/scope-blocked.jpg" alt="거울 1을 막아 출력이 최대의 25%로 오른 scope 화면"><figcaption>거울 1을 막으면 출력이 최대의 25%로 오른다.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 어두운 출력에서 한 팔을 막으면 0 → 25%. 이것이 3장 "which way" 실험의 기준값이다.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="여러 mode와 되살아나는 무늬"><span class="no">8</span>laser mode가 여럿이면: 무늬가 사라졌다 되살아나는 거리</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Lab 1.1은 translation stage를 움직이며 무늬가 가장 또렷한 위치를 3곳 찾으라고 한다. 왜 여러 곳인가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>mode</dt><dd>laser cavity 안에서 정상파가 되는 파장. 여러 개가 동시에 나올 수 있다(5장).</dd>
+    <dt>Δν, Δλ</dt><dd>이웃한 mode의 주파수 간격, 파장 간격. Δν = cΔλ/λ².</dd>
+    <dt>nL</dt><dd>laser cavity의 광학 길이 (굴절률 × 길이).</dd>
+    <dt>white-light fringe</dt><dd>여러 파장이 다 같이 맞는 곳은 두 팔 길이가 같은 곳뿐 → 그곳에서만 또렷한 무늬.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cr{\Delta\nu} = \frac{c}{2nL} \qquad\Rightarrow\qquad \Cg{\Delta z} = \frac{c}{2\,\Cr{\Delta\nu}} = nL = \frac{\lambda^2}{2\,\Delta\lambda}"></div>
+  <ul class="legend"><li><b class="c-fa">Δν</b> mode 간격</li><li><b class="c-ok">Δz</b> 무늬가 되살아나는 거울 이동 간격</li></ul>
+  <p class="say">말로: mode마다 무늬 간격이 조금씩 달라서 거울을 움직이면 서로 어긋났다가(무늬가 흐려짐) 다시 맞는다. 다시 맞는 거울 간격이 laser cavity의 광학 길이와 같다.</p>
+  <div class="calc">
+    <p class="h">예제: 초록 pointer의 mode 간격 약 0.2 nm (Module 1 slide의 spectrum)</p>
+    <div class="eq" data-tex="\Cg{\Delta z} = \frac{(532\ \text{nm})^2}{2\times0.2\ \text{nm}} = 0.71\ \text{mm}, \qquad \Cr{\Delta\nu} = \frac{c\,\Delta\lambda}{\lambda^2} = 212\ \text{GHz}"></div>
+    <div class="mean"><b>→ 뜻.</b> micrometer를 약 0.7 mm마다 돌리면 무늬가 다시 또렷해진다. 보라 diode (n ≈ 2.5, L ≈ 0.5 mm)는 Δz ≈ 1.2 mm (background 문서). 5장에서 spectrometer로 Δλ를 직접 재고 이 값과 비교한다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">해 볼 것</p>
+      <ol class="try">
+        <li>mode 1개: visibility가 어디서나 1.</li>
+        <li>mode 3개, 같은 간격: 0.71 mm마다 되살아난다. 그 사이에서는 무늬가 흐려진다(오른쪽 확대).</li>
+        <li>"고르지 않음": z = 0 근처에서만 크다 → 두 팔 길이를 맞추는 방법 (Module 2에서 씀).</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="g8n"><span>mode 수</span><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="5" aria-pressed="false">5</button></div>
+      <div class="seg" id="g8eq"><button type="button" data-v="eq" aria-pressed="true">같은 간격</button><button type="button" data-v="neq" aria-pressed="false">고르지 않음</button></div>
+      <label>Δλ <input type="range" id="i8dl" min="0.05" max="0.4" step="0.01" value="0.2"><output id="o8dl"></output></label>
+      <label>z <input type="range" id="i8z" min="0" max="3" step="0.005" value="0"><output id="o8z"></output></label>
+    </div>
+    <canvas id="cv8" aria-label="거울 이동에 따른 visibility와, 고른 위치 근처의 실제 무늬 확대"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+    <p class="src">계산 방법: background 문서의 Michelson_interferometer.m과 같은 방식 (mode마다 cos를 더함).</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 무늬가 되살아나는 거울 간격 = λ²/(2Δλ) = laser cavity의 광학 길이.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 1.1)</h2>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 270" role="img" aria-label="Lab 1.1 배치: laser, iris, beam splitter, PZT 거울, translation stage 거울, 출력은 card 또는 fiber와 detector, Digilent와 transformer, DC 전원" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="16" y="104" width="64" height="24" rx="3" fill="var(--ink)"/><text x="48" y="120" font-size="10.5" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
+      <path d="M80 116H250" stroke="#3fbf3f" stroke-width="4"/>
+      <circle cx="120" cy="116" r="12" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="120" y="146" font-size="10.5" text-anchor="middle" fill="var(--ink)">iris</text>
+      <rect x="236" y="102" width="28" height="28" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M236 130L264 102" stroke="var(--sig)" stroke-width="2"/><text x="250" y="150" font-size="10.5" text-anchor="middle" fill="var(--sig)" font-weight="700">BS</text>
+      <path d="M250 102V44M264 116H330M250 130V200" stroke="#3fbf3f" stroke-width="4"/>
+      <rect x="230" y="36" width="40" height="8" fill="var(--muted)"/><rect x="232" y="24" width="36" height="12" fill="var(--miss)" opacity="0.6"/><text x="280" y="34" font-size="10.5" fill="var(--miss)" font-weight="700">거울 1 + PZT</text>
+      <rect x="330" y="96" width="8" height="40" fill="var(--muted)"/><rect x="338" y="92" width="44" height="48" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/><text x="346" y="158" font-size="10.5" fill="var(--ink)">거울 2 +</text><text x="346" y="172" font-size="10.5" fill="var(--ink)">translation stage</text>
+      <text x="262" y="196" font-size="10.5" fill="var(--ink)">출력</text>
+      <path d="M250 200V228H420" stroke="#3fbf3f" stroke-width="3" stroke-dasharray="6 3"/>
+      <text x="300" y="248" font-size="10.5" fill="var(--muted)">(a) microscope objective → card: 무늬 보기</text>
+      <rect x="420" y="218" width="40" height="20" rx="3" fill="var(--surface)" stroke="var(--ink)"/><text x="440" y="232" font-size="9.5" text-anchor="middle" fill="var(--ink)">collim.</text>
+      <path d="M460 228H520" stroke="#e46c1a" stroke-width="2"/><text x="490" y="222" font-size="9.5" text-anchor="middle" fill="var(--muted)">fiber</text>
+      <rect x="520" y="214" width="56" height="28" rx="4" fill="var(--fa)" opacity="0.85"/><text x="548" y="232" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">Si det.</text>
+      <text x="470" y="262" font-size="10.5" fill="var(--muted)">(b) fiber → detector: 시간 신호</text>
+      <path d="M576 228H630V150" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/>
+      <rect x="590" y="78" width="170" height="70" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="675" y="100" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">Digilent</text><text x="675" y="118" font-size="10" text-anchor="middle" fill="var(--muted)">CH1 = PZT 전압, CH2 = detector</text><text x="675" y="134" font-size="10" text-anchor="middle" fill="var(--muted)">Wavegen: sine 50 Hz, ~1 V</text>
+      <rect x="430" y="14" width="96" height="30" rx="4" fill="var(--surface)" stroke="var(--line)"/><text x="478" y="33" font-size="10" text-anchor="middle" fill="var(--ink)">1:10 transformer</text>
+      <rect x="430" y="54" width="96" height="26" rx="4" fill="var(--surface)" stroke="var(--line)"/><text x="478" y="71" font-size="10" text-anchor="middle" fill="var(--ink)">DC 전원 (bias)</text>
+      <path d="M590 100H560V29H526M526 67H300V36" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+      <path d="M430 29H300V36" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="16" y="24" font-size="11" fill="var(--muted)">위에서 본 그림 (크기는 실제와 다름). 거울은 BS에서 약 1 cm, 두 팔 길이를 같게.</text>
+    </svg>
+  </div>
+  <div class="tbl"><table>
+    <caption>장비 (Lab 1.1 instruction 2.1)</caption>
+    <thead><tr><th>장비</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td>532 nm laser + 전원</td><td>광원 (&lt; 1 mW)</td></tr>
+      <tr><td>50:50 beam splitter cube, 은 거울과 mount</td><td>빛 나누기, 되돌리기</td></tr>
+      <tr><td>PZT 위의 거울</td><td>위상 바꾸기 (DC bias + 50 Hz 사인파)</td></tr>
+      <tr><td>translation stage + micrometer</td><td>팔 길이 맞추기 (8절)</td></tr>
+      <tr><td>microscope objective (5×), card</td><td>무늬 키워 보기</td></tr>
+      <tr><td>collimator, multimode fiber, fault finder</td><td>출력을 detector로</td></tr>
+      <tr><td>Si PIN detector, power meter</td><td>세기</td></tr>
+      <tr><td>Digilent Analog Discovery, 1:10 transformer, DC 전원</td><td>PZT 구동과 기록</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 1.1)</h2>
+  <p class="note">Lab 1.1 instruction을 단계로 나눈 것이다. check는 이 browser에만 기억된다.</p>
+  <ol class="steps">
+    <li class="danger"><label><input type="checkbox" data-key="1">laser 켜기와 검사 (1장 10절)</label><ul><li>power meter 앞에서 켜고 &lt; 1 mW 확인, 532 nm filter로 IR 검사(변화 &lt; 5%).</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">간섭계 세우기</label><ul><li>iris, beam splitter, 거울 두 개를 BS에서 약 1 cm, 같은 거리에 둔다.</li><li>되돌아오는 beam이 laser로 바로 들어가지 않게 조금 기울인다(laser가 불안정해진다).</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">두 출력 beam 겹치기</label><ul><li>card에 보이는 두 beam(BS 벽의 약한 반사는 무시)을 거울을 기울여 하나로 겹친다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">무늬 3–4줄 → visibility 최대</label><ul><li>5× microscope objective로 출력을 card에 키운다. 무늬를 3–4줄로 맞춘다.</li><li>micrometer로 팔 길이를 바꿔 무늬가 가장 또렷한 곳을 찾는다. 휴대폰으로 사진.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">V<sub>π</sub> 어림</label><ul><li>PZT에 DC 전압을 걸며 무늬가 움직이는 것을 본다. 한 점이 어둠 → 밝음이 되는 전압이 V<sub>π</sub>.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">무늬 0줄로 정렬</label><ul><li>무늬가 하나도 없게 맞춘다. iris를 가장 작게, objective를 뺀다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">fiber에 넣기</label><ul><li>거울로 출력을 collimator로 보낸다. fault finder의 빨간 빛과 초록 빛을 서로 겹친다.</li><li>collimator 앞 power와 fiber 뒤 power를 잰다. 50% 미만이면 다시 정렬.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">Digilent 연결과 PZT 흔들기</label><ul><li>detector → CH2, PZT 전압 → CH1. Wavegen: sine 50 Hz, 1 V → transformer → PZT, DC bias 함께.</li><li>Scope: 10 ms/div, CH1에 trigger. Export로 그림과 data 저장.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">visibility &gt; 90%</label><ul><li>최대, 최소, laser 막음 값을 기록하고 V를 계산(11절 표 A).</li><li>거울 두 축과 stage를 아주 조금씩 돌리고 손을 뗀 뒤 본다. 인내가 필요하다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">되살아나는 위치 3곳</label><ul><li>micrometer를 돌리며 흔들림이 최대인 위치를 3곳 이상 찾아 간격을 잰다(11절 표 B, 5장과 비교).</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">한 팔 막기</label><ul><li>AC를 끄고 DC로 최소에 맞춘다. 한 팔을 막고 증가를 잰다. 이론(25%)과 맞나? (11절 표 C)</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="12">정리</label><ul><li>data를 USB나 개인 drive에 저장. laser, detector 전원 끄기.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
+  <p class="note">표의 숫자는 2026-07-07 실제 기록(표 A, C)과 예시(표 B)다. 자기 값으로 바꾸면 바로 계산된다.</p>
+  <div class="tbl datain"><table>
+    <caption>A. visibility (mV)</caption>
+    <thead><tr><th>I<sub>max</sub></th><th>I<sub>min</sub></th><th>I<sub>dark</sub></th><th>V</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_hi" value="65.45" step="any"></td><td><input type="number" id="a_lo" value="4.25" step="any"></td><td><input type="number" id="a_dk" value="2.24" step="any"></td><td class="out" id="a_V"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. 되살아나는 위치 → laser mode 간격 (micrometer, mm)</caption>
+    <thead><tr><th>λ (nm)</th><th>위치 1</th><th>위치 2</th><th>위치 3</th><th>평균 간격 Δz</th><th>Δλ = λ²/(2Δz)</th><th>Δν = c/(2Δz)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_lam" value="532" step="any"></td><td><input type="number" id="b_x1" value="2.10" step="any"></td><td><input type="number" id="b_x2" value="2.81" step="any"></td><td><input type="number" id="b_x3" value="3.52" step="any"></td><td class="out" id="b_sp"></td><td class="out" id="b_dl"></td><td class="out" id="b_nu"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. 한 팔을 막았을 때 (mV)</caption>
+    <thead><tr><th>최대 (DC)</th><th>최소 (DC)</th><th>최소 + 한 팔 막음</th><th>laser 막음</th><th>막은 값 / 최대</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_mx" value="65.61" step="any"></td><td><input type="number" id="c_mn" value="4.44" step="any"></td><td><input type="number" id="c_bl" value="18.49" step="any"></td><td><input type="number" id="c_dk" value="2.24" step="any"></td><td class="out" id="c_fr"></td></tr></tbody>
+  </table></div>
+  <div class="ctl"><button type="button" id="b11reset">처음 값으로 되돌리기</button></div>
+  <p class="key"><b>기억할 한 줄.</b> 보고서에는 V(목표 &gt; 0.9), 되살아나는 간격과 그로부터 구한 Δλ, 한 팔을 막았을 때의 비율(이론 0.25)을 오차와 함께.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>V = 0.938인 기록에서 바닥이 0이 아닌 이유를 두 가지 이상 들어 보라(정렬, 두 팔의 세기 차, laser mode, 진동…).</li>
+    <li>07-07 기록은 PZT를 100 Hz로 흔들었는데, detector 신호를 주파수로 나눠 보면 300 Hz 성분도 크다(100 Hz의 약 3분의 2). 6절의 식으로 설명하라.</li>
+    <li>맞춘 β = 2.81 rad에서 거울 진폭은 119 nm였다. 같은 PZT에 전압을 2배 걸면 신호 모양은 어떻게 바뀔까?</li>
+    <li>최대 출력일 때 두 번째 출력(laser 쪽)은 어떤 상태인가? 에너지는 어디에 있나?</li>
+    <li>되살아나는 간격이 0.71 mm라면 이 초록 laser의 광학 cavity 길이는? 5장에서 잰 Δλ와 비교하라.</li>
+    <li>한 팔을 막았을 때 25%가 아니라 30%가 나왔다. BS가 50:50이 아니라면 어떤 비율이 이를 설명하나?</li>
+    <li>(3장 미리 보기) photon이 1초에 10⁵개씩 온다면 한 팔을 막았을 때 count rate는 어떻게 될까? photon은 어느 길로 갔나?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="정리와 약자 사전"><span class="no">13</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
+    <tbody>
+      <tr><td>Michelson 출력</td><td>I = (I₀/2)(1 + cos δ), δ = 4πΔL/λ</td><td>밝음 → 어둠: ΔL = 133 nm</td></tr>
+      <tr><td>두 파동의 간섭</td><td>I = I₁ + I₂ + 2√(I₁I₂) cos φ</td><td>4 : 1이면 V = 0.8</td></tr>
+      <tr><td>beam splitter</td><td>t = 1/√2, r = i/√2</td><td>두 출력의 합 = 입력</td></tr>
+      <tr><td>무늬 수</td><td>N ≈ 2wθ/λ</td><td>4줄 ↔ θ = 1.06 mrad</td></tr>
+      <tr><td>visibility</td><td>(I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>dark</sub>)</td><td>0.938 (잘 정렬), 0.242 (덜 정렬)</td></tr>
+      <tr><td>위상 변조</td><td>a + b cos(φ₀ + β sin ωt), d₀ = βλ/4π</td><td>β = 2.81 → 119 nm</td></tr>
+      <tr><td>한 팔 막기</td><td>|rt|² = 1/4</td><td>0.256 (실제)</td></tr>
+      <tr><td>되살아나는 간격</td><td>Δz = λ²/(2Δλ) = nL</td><td>Δλ 0.2 nm → 0.71 mm</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>BS</dt><dd>beam splitter.</dd>
+    <dt>DC, AC</dt><dd>direct current (일정한 전압), alternating current (바뀌는 전압).</dd>
+    <dt>LIGO</dt><dd>Laser Interferometer Gravitational-Wave Observatory. 팔 4 km의 Michelson.</dd>
+    <dt>MI</dt><dd>Michelson interferometer.</dd>
+    <dt>MZ</dt><dd>Mach–Zehnder interferometer.</dd>
+    <dt>PZT</dt><dd>lead zirconate titanate. 압전 세라믹.</dd>
+    <dt>RMS</dt><dd>root mean square.</dd>
+    <dt>V</dt><dd>visibility.</dd>
+    <dt>V<sub>π</sub></dt><dd>출력을 최소에서 최대로 바꾸는 PZT 전압.</dd>
+  </dl></div>
+  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum/2026/1-1,2 Michelson interferometer): Essential/Lab 1.1 Instructions_MI with classical light.docx · Essential/Labs 1.1 and 1.2 - Background information.docx · Essential/ENEE493_Michelson interferometer_V2.pptx · Essential/PZT.pptx · June25_2026, July7_2026 의 csv. 숫자: tools/ch02_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch02_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch02.js"></script>
+</body>
+</html>

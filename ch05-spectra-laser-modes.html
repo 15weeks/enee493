@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 5 · Spectrometer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="5" data-base="ch05-spectra-laser-modes">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 5 · PART I</p>
+  <h1>Spectrometer</h1>
+  <p class="topic">Spectra and laser modes: diffraction gratings, the monochromator, calibration, longitudinal modes, coherence</p>
+  <p class="lead">A laser is not a single colour. Several very close wavelengths (longitudinal modes) come out together. In this chapter we measure the spectra of the green pointer and the violet diode with a vintage Jarrell-Ash monochromator and a digital microscope (Lab 1.4), and check whether the mode spacing matches the fringe-revival spacing of the chapter 2 Michelson. We use the spectra actually recorded in June–August 2026.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: grating, monochromator, pixel calibration, laser modes, below and above threshold, spectrum and interference" style="font-family: var(--sans);">
+      <defs><marker id="m5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 86H110" stroke="var(--muted)" stroke-width="4"/><path d="M70 86L40 44" stroke="var(--ink)" stroke-width="1.5"/><path d="M70 86L96 48" stroke="#3fbf3f" stroke-width="2"/><path d="M70 86L104 56" stroke="#4f6fe0" stroke-width="2"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Grating</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">d sin θ = mλ · §1</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="34" y="46" width="72" height="40" rx="4" fill="var(--wash)" stroke="var(--muted)"/><path d="M42 66H62M80 58L98 66" stroke="#3fbf3f" stroke-width="2"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Monochromator</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">§2</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 84H120" stroke="var(--muted)"/><path d="M40 84V58M58 84V50M70 84V62M96 84V54" stroke="#3fbf3f" stroke-width="3"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Pixel → nm</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">real data · §3</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M20 84Q70 30 120 84" fill="none" stroke="var(--vio)" stroke-dasharray="4 3"/><path d="M50 84V62M60 84V50M70 84V46M80 84V50M90 84V62" stroke="#6b4fd8" stroke-width="2.5"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Laser modes</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">Δλ = λ²/2nL · §4–5</text></g></a>
+      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 84Q24 42 34 84Q46 76 58 84Q68 42 78 84Q90 76 102 84Q112 42 122 84" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="66" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Back to ch. 2</text><text x="66" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">fringe revivals · §6</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m5-arrow)"/><path d="M310 82H322" marker-end="url(#m5-arrow)"/><path d="M464 82H476" marker-end="url(#m5-arrow)"/><path d="M618 82H630" marker-end="url(#m5-arrow)"/></g>
+      <a href="#s7"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">One laser, mode spacing measured three ways</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">calibration changes from day to day · §7 · L–I and threshold §8</text></a>
+      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 1.4</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="The grating equation"><span class="no">1</span>Diffraction gratings: turning colour into angle</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why does a CD look rainbow-coloured? How does the same idea resolve 1 nm differences?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>d</dt><dd>Groove spacing. 1200 grooves/mm gives d = 833 nm.</dd>
+    <dt>m</dt><dd>Diffraction order. m = 0 is the mirror reflection; m = ±1, ±2… go in directions that depend on colour.</dd>
+    <dt>Littrow</dt><dd>The arrangement in which diffracted light returns along the incoming direction. 2d sin θ = mλ.</dd>
+    <dt>blaze</dt><dd>Grooves cut at an angle to concentrate light into one order.</dd>
+  </dl></div>
+  <div class="eq" data-tex="d\big(\sin\theta_{\text{in}} - \sin\Cg{\theta_m}\big) = \Cr{m}\,\Cb{\lambda} \qquad\Rightarrow\qquad \frac{d\theta_m}{d\lambda} = \frac{\Cr{m}}{d\cos\theta_m}"></div>
+  <ul class="legend"><li><b class="c-ok">θ<sub>m</sub></b> angle of order m</li><li><b class="c-fa">m</b> order</li><li><b class="c-sig">λ</b> wavelength</li></ul>
+  <p class="say">In words: light from neighbouring grooves is bright only where their path difference is a whole number of wavelengths. Each wavelength has its own direction, so colours spread out. Higher orders spread more.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 1200 grooves/mm, 532 nm, Littrow</p>
+    <div class="eq" data-tex="\sin\theta = \frac{\lambda}{2d} = \frac{532}{2\times833} = 0.319 \;\Rightarrow\; \theta = 18.6^\circ"></div>
+    <div class="mean"><b>→ Meaning.</b> 405 nm in second order (m = 2) sits at the same angle as 810 nm in first order. That is why the violet laser appears near readout 808 (= 2 × 404) in Lab 1.4 (slide 18).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>λ from 400 → 700 nm: the m = 1 angle changes; m = 0 (mirror reflection) does not.</li><li><b>White light</b>: rainbows fan out in m = ±1, ±2, like a CD.</li><li>300 grooves/mm: wider grooves spread colours less.</li></ol></div>
+    <div class="ctl">
+      <label>λ <input type="range" id="i1lam" min="380" max="900" step="1" value="532"><output id="o1lam"></output></label>
+      <label>incidence <input type="range" id="i1inc" min="0" max="60" step="1" value="20"><output id="o1inc"></output></label>
+      <div class="seg" id="g1N"><span>grooves/mm</span><button type="button" data-v="300" aria-pressed="false">300</button><button type="button" data-v="600" aria-pressed="false">600</button><button type="button" data-v="1200" aria-pressed="true">1200</button></div>
+      <button type="button" id="b1white" aria-pressed="false">White light</button>
+    </div>
+    <canvas id="cv1" aria-label="Light hitting a reflection grating and the outgoing direction of each order"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch05/cd.jpg" alt="CD reflecting rainbow colours"><figcaption>A CD's spiral track pitch is about 1.6 µm: a reflection grating.<span class="src">Source: Lab 1.4 slide 2</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch05/gain-modes.jpg" alt="Laser modes under a gain curve"><figcaption>Preview: a laser spectrum = equally spaced modes inside the gain curve (§4).<span class="src">Source: Lab 1.4 slide 21</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> d(sin θ<sub>in</sub> − sin θ<sub>m</sub>) = mλ. In second order, λ lands where 2λ would be in first order.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Monochromator"><span class="no">2</span>From monochromator to spectrometer</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Turning the grating lets only one wavelength out of the exit. Put a camera at the exit instead of a slit: what do you see?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>monochromator</dt><dd>A device that turns a grating to pass one wavelength = a very narrow bandpass filter. Its readout is in nm.</dd>
+    <dt>backlash</dt><dd>Lost motion when a screw reverses direction. Always approach from the same side.</dd>
+    <dt>X0</dt><dd>Pixel where the zeroth-order (m = 0, readout 000) slit image falls.</dd>
+  </dl></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 200" role="img" aria-label="Inside the monochromator: entrance slit, concave mirror, rotating grating, concave mirror, digital microscope at the exit" style="font-family: var(--sans);">
+      <defs><marker id="m2s-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="150" y="20" width="470" height="160" rx="10" fill="var(--wash)" stroke="var(--muted)"/>
+      <path d="M30 150H160" stroke="#3fbf3f" stroke-width="3"/><text x="30" y="140" font-size="11" fill="var(--ink)">laser</text>
+      <rect x="158" y="138" width="6" height="24" fill="var(--ink)"/><text x="160" y="176" font-size="10.5" text-anchor="middle" fill="var(--ink)">entrance slit</text>
+      <path d="M164 150L300 50" stroke="#3fbf3f" stroke-width="2"/><path d="M290 36Q306 50 296 66" fill="none" stroke="var(--sig)" stroke-width="3"/><text x="316" y="40" font-size="10.5" fill="var(--sig)">concave mirror</text>
+      <path d="M300 52L400 130" stroke="#3fbf3f" stroke-width="2"/><rect x="384" y="124" width="40" height="10" fill="var(--muted)" transform="rotate(-15 404 129)"/><text x="404" y="160" font-size="10.5" text-anchor="middle" fill="var(--ink)">grating (rotates)</text>
+      <path d="M404 126L506 52" stroke="#3fbf3f" stroke-width="2"/><path d="M404 126L512 60" stroke="#4f6fe0" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M500 38Q516 52 506 68" fill="none" stroke="var(--sig)" stroke-width="3"/>
+      <path d="M506 54L606 148" stroke="#3fbf3f" stroke-width="2"/>
+      <rect x="610" y="136" width="70" height="26" rx="4" fill="var(--fa)" opacity="0.85"/><text x="645" y="153" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">microscope</text>
+      <text x="700" y="140" font-size="10.5" fill="var(--muted)">→ PC</text>
+      <text x="16" y="196" font-size="11" fill="var(--muted)">The grating angle sets the readout (nm). A camera at the exit spreads a few nm around the readout across the pixels = a spectrometer.</text>
+    </svg>
+  </div>
+  <div class="photos">
+    <figure class="photo fit"><img src="assets/img/ch05/jarrell-ash.jpg" alt="Jarrell-Ash monochromator"><figcaption>Jarrell-Ash monochromator (a refurbished vintage instrument).<span class="src">Source: Lab 1.4 slide 11</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/mono-top.jpg" alt="Inside the monochromator and its wavelength readout"><figcaption>Top view: the wavelength readout. Small moves suffer from backlash, so always turn in the same direction.<span class="src">Source: Lab 1.4 slide 12</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/slit-ndwheel.jpg" alt="Entrance slit and ND filter wheel"><figcaption>Entrance slit and ND filter wheel.<span class="src">Source: Lab 1.4 slide 13</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/digital-microscope.jpg" alt="Digital microscope at the exit"><figcaption>Digital microscope at the exit.<span class="src">Source: Lab 1.4 slide 14</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Grating angle = readout. The exit camera shows the nearby spectrum in pixels. Turning pixels into nm is the calibration.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Pixel → nm calibration"><span class="no">3</span>Calibration: pixels to wavelength</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A peak sits at pixel 745. What wavelength is that? How many pixels is 1 nm?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>D</dt><dd>Pixels per nm (dispersion on the screen): how many pixels the image moves when the readout turns 1 nm.</dd>
+    <dt>X<sub>ref</sub>, λ<sub>ref</sub></dt><dd>Pixel and wavelength of a reference point of known wavelength.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cb{\lambda}(X) = \lambda_{\text{ref}} - \frac{X - X_{\text{ref}}}{\Cr{D}}, \qquad \Cr{D} = \frac{\Delta X}{\Delta(\text{readout})}"></div>
+  <ul class="legend"><li><b class="c-sig">λ(X)</b> wavelength of pixel X</li><li><b class="c-fa">D</b> px/nm</li></ul>
+  <p class="say">In words: turn the readout by 1 nm and count how many pixels the image moved: that is D. One reference point plus D gives every pixel's wavelength. In this setup, larger pixel numbers mean shorter wavelengths.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the June 10 green spectrum (calibration from Spectrometer.m)</p>
+    <div class="eq" data-tex="\lambda = 531.2 - \frac{X - 755}{81.5}: \quad X = 745 \Rightarrow 531.32\ \text{nm}, \qquad X = 756 \Rightarrow 531.19\ \text{nm}"></div>
+    <div class="mean"><b>→ Meaning.</b> An 11-pixel gap between neighbouring peaks = 0.135 nm. Fitting the six peaks (with missing modes) to mode numbers gives a mean spacing of 0.143 nm (Spectrometer.m). On August 26, moving the readout from 000 to 001 shifted the zeroth-order image from 506.8 to 629.6 pixels: D = 122.8 px/nm. The microscope magnification differs from day to day, so calibrate every day.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>D from 81.5 → 163: the same pixel gap becomes half as many nm. Calibration changes the result by 2×.</li><li>Move the reference λ: all wavelengths shift together, but the gaps stay the same.</li></ol></div>
+    <div class="ctl">
+      <label>D <input type="range" id="i3D" min="50" max="200" step="0.5" value="81.5"><output id="o3D"></output></label>
+      <label>λ(755 px) <input type="range" id="i3ref" min="530" max="533" step="0.01" value="531.2"><output id="o3ref"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Green laser spectrum of 10 June 2026: pixel axis, wavelength ticks, wavelength of each peak"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="src">Recording: 2026/1-4 Spectrometer/June _10/File4__532.csv. Calibration and peaks: Spectrometer.m in the same folder. Peak finding: tools/ch05_data.py (agrees with Spectrometer.m within 0.006 nm).</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch05/green-screen.jpg" alt="Green laser spectrum on the digital-microscope screen: several lines"><figcaption>The green pointer on screen: several vertical lines = several modes.<span class="src">Source: Lab 1.4 slide 15</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/software-screen.jpg" alt="Camera program: image and intensity per pixel"><figcaption>Camera program: top = image, right = intensity per pixel (saved as csv).<span class="src">Source: 2026/1-4 Spectrometer/IMG_4150</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D. Measure D the same day from the zeroth order at readouts 000 and 001.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Laser modes and gain"><span class="no">4</span>Longitudinal modes: why several colours come out</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Which wavelengths can live in a laser cavity? How many of them actually come out?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>longitudinal mode</dt><dd>A standing wave whose round trip between the mirrors is a whole number of wavelengths. 2nL = qλ.</dd>
+    <dt>FSR</dt><dd><b>free spectral range</b>. Spacing of neighbouring modes, Δν = c/(2nL).</dd>
+    <dt>gain bandwidth</dt><dd>The range of wavelengths the gain medium can amplify.</dd>
+    <dt>TEM₀₀</dt><dd>The simplest transverse shape (Gaussian). In this course we assume a single transverse mode.</dd>
+  </dl></div>
+  <div class="eq" data-tex="2nL = q\,\lambda_q \qquad\Rightarrow\qquad \Cr{\Delta\nu} = \frac{c}{2nL}, \qquad \Cb{\Delta\lambda} = \frac{\lambda^2}{2nL}"></div>
+  <ul class="legend"><li><b>q</b> a large integer</li><li><b>n, L</b> index, cavity length</li><li><b class="c-fa">Δν</b> mode frequency spacing</li><li><b class="c-sig">Δλ</b> mode wavelength spacing</li></ul>
+  <p class="say">In words: the shorter the cavity, the wider the mode spacing. Only modes inside the gain curve survive, and above threshold only the strongest few lase.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the violet GaN diode (Lab 1.4 slides 19, 22)</p>
+    <div class="eq" data-tex="\Cb{\Delta\lambda} = 0.065\ \text{nm},\ n = 2.53 \;\Rightarrow\; L = \frac{\lambda^2}{2n\,\Delta\lambda} = \frac{(405\ \text{nm})^2}{2\times2.53\times0.065\ \text{nm}} = 0.50\ \text{mm}"></div>
+    <div class="mean"><b>→ Meaning.</b> A 0.5 mm piece of semiconductor is the cavity. Typical GaN 405 nm diodes are 400–600 µm (slide 22). The same diode's mode spacing ties to the chapter 2 revival spacing nL ≈ 1.25 mm.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pump below threshold: a weak comb over the whole gain curve (same shape as the 24 mA data in §5).</li><li>Pump from 1.2 → 2: only a few central modes grow strong.</li><li>nL = 0.25 mm: wider spacing, only a few modes fit inside the gain.</li></ol></div>
+    <div class="ctl">
+      <label>nL <input type="range" id="i4nL" min="0.2" max="3" step="0.05" value="1.25"><output id="o4nL"></output></label>
+      <label>gain width <input type="range" id="i4gw" min="0.2" max="3" step="0.1" value="1.0"><output id="o4gw"></output></label>
+      <label>pump <input type="range" id="i4p" min="0.3" max="2" step="0.05" value="1.2"><output id="o4p"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="Comb of cavity modes, gain curve, threshold line"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Δλ = λ²/(2nL). Below threshold: a broad comb; above: a few.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Real violet-diode spectra"><span class="no">5</span>Real data: the violet diode below and above threshold</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How does the spectrum change from 24 mA to 30 mA? Can the mode spacing give the cavity length?</p></div>
+  <div class="eq" data-tex="\Delta\lambda = \frac{\Delta X}{m\,D}, \qquad L = \frac{\lambda^2}{2n\,\Delta\lambda}"></div>
+  <ul class="legend"><li><b>ΔX</b> comb spacing in pixels</li><li><b>m</b> order (violet is seen in second order)</li><li><b>D</b> first-order px/nm on that day</li></ul>
+  <p class="say">In words: in second order the dispersion doubles, so 1 nm spans 2D pixels.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the 2026-08-26 recording (D = 122.8 px/nm, calibrated with the zeroth order the same day)</p>
+    <div class="eq" data-tex="\Delta X = 19\ \text{px} \;\Rightarrow\; \Delta\lambda = \frac{19}{2\times122.8} = 0.077\ \text{nm} \;\Rightarrow\; L = \frac{(404.4)^2}{2\times2.53\times0.077}\ \text{nm} = 0.42\ \text{mm}"></div>
+    <div class="mean"><b>→ Meaning.</b> At 24 mA about 44 modes appear evenly (a comb of spontaneous emission filtered by the cavity); at 30 mA a few stand out. The threshold lies between them (close to the illustrative 30 mA of chapter 1). A 0.42 mm cavity falls within the 400–600 µm on the slide.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>"Both": compare the even comb at 24 mA with the few sharp lines at 30 mA.</li><li>Change D and the cavity length changes. Calibration decides the answer.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>view</span><button type="button" data-v="both" aria-pressed="true">Both</button><button type="button" data-v="24" aria-pressed="false">24 mA</button><button type="button" data-v="30" aria-pressed="false">30 mA</button></div>
+      <label>first-order D <input type="range" id="i5D" min="60" max="200" step="0.1" value="122.8"><output id="o5D"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="Violet diode spectra of 26 August 2026: 24 mA (below threshold) and 30 mA (above)"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">Recordings: 2026/1-4 Spectrometer/August 26 2026/V9 808 24mA.csv, V10 808 30mA.csv (readout 808 = 404 nm in second order). Calibration: Green5 000 T=20 (506.8 px) and Green6 001 T=20 (629.6 px) in the same folder.</p>
+  </div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch05/violet-below.jpg" alt="Violet diode below threshold: broad set of lines"><figcaption>Below threshold: many lines spread wide.<span class="src">Source: Lab 1.4 slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/violet-above.jpg" alt="Violet diode above threshold: a few narrow lines"><figcaption>Above threshold: a few lines bunched together.<span class="src">Source: Lab 1.4 slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/ld-controller.jpg" alt="405 nm laser-diode controller"><figcaption>405 nm laser current controller: power switch, interlock key, enable.<span class="src">Source: Lab 1.4 slide 17</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Below threshold = an even comb; above = a few lines. The comb spacing gives the cavity length L = λ²/(2nΔλ).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Spectrum and interference"><span class="no">6</span>From spectrum to Michelson fringes</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can the measured spectrum alone predict where the chapter 2 fringes fade and revive?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>coherence length</dt><dd>The path difference at which fringes start to fade. Roughly c/(total spectral width).</dd>
+    <dt>Wiener–Khinchin</dt><dd>Fringe visibility = magnitude of the Fourier transform of the spectrum.</dd>
+  </dl></div>
+  <div class="eq" data-tex="V(z) = \frac{\Big|\sum_k I(\lambda_k)\,e^{\,i4\pi z/\lambda_k}\Big|}{\sum_k I(\lambda_k)}"></div>
+  <p class="say">In words: add each wavelength's fringe (a cos) weighted by its intensity. This is the chapter 2 §8 calculation done with a real spectrum. The peak width on the screen comes mostly from the spectrometer's resolution (about 0.1 nm), so only peak positions and heights are used.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the June 10 green spectrum, mode spacing 0.143 nm</p>
+    <div class="eq" data-tex="\Delta z = \frac{\lambda^2}{2\,\Delta\lambda} = \frac{(531.5\ \text{nm})^2}{2\times0.143\ \text{nm}} = 0.99\ \text{mm}"></div>
+    <div class="mean"><b>→ Meaning.</b> Turn the micrometer about every 1 mm and the fringes revive. Changing the calibration D in the figure moves this distance. Conversely, the revival spacing measured in Lab 1.1 can check the spectrometer calibration.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>D = 81.5: revival near 1 mm.</li><li>D = 163: near 2 mm. Which one matches your Lab 1.1 measurement?</li></ol></div>
+    <div class="ctl"><label>calibration D <input type="range" id="i6D" min="50" max="200" step="0.5" value="81.5"><output id="o6D"></output></label></div>
+    <canvas id="cv6" aria-label="Visibility versus mirror displacement computed from the real green spectrum"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Fourier transform of the spectrum = fringe visibility. Mode spacing Δλ ↔ revival spacing λ²/(2Δλ).</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Three measurements"><span class="no">7</span>One laser, three measurements</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Measured with</th><th>Green mode spacing</th><th>Mirror revival spacing</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Spectrum in the Module 1 setup slides</td><td>about 0.2 nm</td><td>0.71 mm</td><td>chapter 2 §8 example</td></tr>
+      <tr><td>June 10 spectrum + Spectrometer.m (81.5 px/nm)</td><td>0.143 nm</td><td>0.99 mm</td><td>§3, §6</td></tr>
+      <tr><td>Lab 1.1 micrometer (three revival positions)</td><td>Δλ = λ²/(2Δz)</td><td>measured directly</td><td>chapter 2 §11 table B</td></tr>
+    </tbody>
+  </table></div>
+  <div class="mean"><b>→ Meaning.</b> The values differ. Mode patterns change from pointer to pointer and day to day (even the same green pointer shows different peak patterns on June 10, August 13 and August 26), and the spectrometer calibration changes daily too. In the report, compare two measurements of the same laser on the same day and explain the difference (as the Lab 1.1 and 1.4 instructions ask).</div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="L–I and threshold"><span class="no">8</span>Measuring the L–I curve and threshold</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do we actually measure the threshold we saw as an illustrative model in chapter 1?</p></div>
+  <div class="eq" data-tex="P = \eta_s\,(I - I_{\text{th}}) \quad (I > I_{\text{th}}) \qquad\Rightarrow\qquad I_{\text{th}} = I\text{-intercept}"></div>
+  <p class="say">In words: raise the current and record the power. Draw a line through the points above threshold; the current where it reaches zero power is I<sub>th</sub>.</p>
+  <div class="warn"><p class="tag">SAFETY (LAB 1.4 INSTRUCTIONS)</p><p>Switch the violet laser on at zero current with a power meter in front (power switch → interlock key → enable). Temperature 20°C. Record power only up to about 1 mW. Send it to the spectrometer slightly below 1 mW.</p></div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch05/violet-power.jpg" alt="Power-meter head in front of the violet laser"><figcaption>Power-meter head in front of the violet laser.<span class="src">Source: Lab 1.4 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch05/second-order-setup.jpg" alt="Sending the violet beam to the spectrometer"><figcaption>A mirror steers the violet beam to the slit; it is viewed in second order.<span class="src">Source: Lab 1.4 slide 18</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> I<sub>th</sub> = current intercept of the line above threshold. The spectrum confirms it: a broad comb below, a few lines above.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 1.4)</h2>
+  <div class="tbl"><table>
+    <caption>Equipment</caption>
+    <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Green DPSS pointer, violet GaN diode (405 nm) + current and temperature controller</td><td>Sources to measure</td></tr>
+      <tr><td>Jarrell-Ash monochromator (readout in nm)</td><td>Select wavelength with a grating</td></tr>
+      <tr><td>Entrance slit, ND filter wheel</td><td>Let light in; set the level (avoid saturation)</td></tr>
+      <tr><td>Digital microscope + singlecam program</td><td>Exit image in pixels; csv files</td></tr>
+      <tr><td>Power meter</td><td>L–I curve</td></tr>
+      <tr><td>MATLAB (Spectrometer.m)</td><td>Pixels → nm, peak spacing</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 1.4)</h2>
+  <p class="note">The Lab 1.4 instructions (V3) broken into steps.</p>
+  <ol class="steps">
+    <li><label><input type="checkbox" data-key="1">Green beam onto the slit</label><ul><li>Keep the beam parallel to the table and perpendicular to the slit, using the table holes as a reference.</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">Zeroth order and X0</label><ul><li>Readout 000. Open Singlecam and get a bright slit image. Centre it by moving the microscope stage.</li><li>Use the ND wheel to avoid saturation; focus sharply. Record X0 with the cursor.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">First-order spectrum</label><ul><li>Turn the wheel to find the first-order pattern. Record the readout to four decimals (λ0). Save the image and csv.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">Calibration D</label><ul><li>Mark a strong peak with the cursor, turn the wheel 1 nm, measure again (beware backlash: same direction). ΔX = D.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">Green mode spacing</label><ul><li>Plot intensity versus wavelength in MATLAB, find each peak's wavelength and the spacings. Are they evenly spaced? (table B, §11)</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="6">Violet laser on and L–I</label><ul><li>Start at zero current. 20°C; the power meter blocks the output; record the power at each current up to 1 mW (table C, §11).</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Violet spectrum (second order)</label><ul><li>Current to zero → remove the power meter → set slightly below 1 mW. Follow the beam with a card and steer it to the slit with a mirror. Save the zeroth- and second-order images.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">Below threshold</label><ul><li>Lower the current slowly while watching the spectrum (reduce the OD). Save the spectrum just below threshold.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">Compare</label><ul><li>Compare the mode spacing with the Lab 1.1 revival spacing (§6–7).</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Tables A and B hold real values from 2026-08-26; table C holds examples. Replace them with your own and everything recalculates.</p>
+  <div class="tbl datain"><table>
+    <caption>A. Calibration: zeroth-order pixel at readouts 000 and 001</caption>
+    <thead><tr><th>X (000)</th><th>X (001)</th><th>D</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_x0" value="506.8" step="any"></td><td><input type="number" id="a_x1" value="629.6" step="any"></td><td class="out" id="a_D"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. Mode spacing → cavity length and revival spacing</caption>
+    <thead><tr><th>λ (nm)</th><th>comb spacing ΔX (px)</th><th>D (px/nm)</th><th>order m</th><th>n</th><th>Δλ</th><th>L</th><th>λ²/(2Δλ)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_lam" value="404.4" step="any"></td><td><input type="number" id="b_dp" value="19" step="any"></td><td><input type="number" id="b_D" value="122.8" step="any"></td><td><input type="number" id="b_m" value="2" step="any"></td><td><input type="number" id="b_n" value="2.53" step="any"></td><td class="out" id="b_dl"></td><td class="out" id="b_L"></td><td class="out" id="b_z"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. Violet diode L–I (example values)</caption>
+    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+    <tbody>
+      <tr><td>I (mA)</td><td><input type="number" id="c_i0" value="0" step="any"></td><td><input type="number" id="c_i1" value="10" step="any"></td><td><input type="number" id="c_i2" value="20" step="any"></td><td><input type="number" id="c_i3" value="25" step="any"></td><td><input type="number" id="c_i4" value="28" step="any"></td><td><input type="number" id="c_i5" value="32" step="any"></td><td><input type="number" id="c_i6" value="36" step="any"></td><td><input type="number" id="c_i7" value="40" step="any"></td></tr>
+      <tr><td>P (mW)</td><td><input type="number" id="c_p0" value="0" step="any"></td><td><input type="number" id="c_p1" value="0.01" step="any"></td><td><input type="number" id="c_p2" value="0.03" step="any"></td><td><input type="number" id="c_p3" value="0.05" step="any"></td><td><input type="number" id="c_p4" value="0.30" step="any"></td><td><input type="number" id="c_p5" value="2.1" step="any"></td><td><input type="number" id="c_p6" value="4.0" step="any"></td><td><input type="number" id="c_p7" value="6.0" step="any"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+    <canvas id="cv11" aria-label="Violet diode power versus current and the threshold line"></canvas>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Report the calibration D (same day), mode spacing Δλ, cavity length L and threshold I<sub>th</sub> with errors, and compare with the chapter 2 revival spacing.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>Why is the violet laser viewed in second order? What would be worse in first order?</li>
+    <li>What error appears if you ignore backlash and turn the wheel back and forth to measure D?</li>
+    <li>The green peak gaps were 0.135, 0.146, 0.435, 0.145, 0.573 nm. How do you show these are evenly spaced modes? (Missing modes.)</li>
+    <li>At 24 mA about 44 modes appear, at 30 mA only a few are large. Explain with gain and loss.</li>
+    <li>From the green DPSS mode spacing of 0.143 nm, what is the cavity's optical length nL? Does it match the size of the crystals inside a DPSS (Nd:YVO₄ + KTP)?</li>
+    <li>If the revival spacing measured in Lab 1.1 were 1.9 mm, what must the spectrometer calibration D be?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Grating</td><td>d(sin θ<sub>in</sub> − sin θ<sub>m</sub>) = mλ</td><td>1200/mm, 532 nm Littrow 18.6°</td></tr>
+      <tr><td>Calibration</td><td>λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D</td><td>81.5 (6/10), 122.8 px/nm (8/26)</td></tr>
+      <tr><td>Mode spacing</td><td>Δλ = λ²/(2nL)</td><td>green 0.143 nm, violet 0.077 nm</td></tr>
+      <tr><td>Cavity length</td><td>L = λ²/(2nΔλ)</td><td>violet 0.42 mm (slide: 0.50 mm)</td></tr>
+      <tr><td>Revival spacing</td><td>Δz = λ²/(2Δλ)</td><td>green 0.99 mm</td></tr>
+      <tr><td>Threshold</td><td>P = η<sub>s</sub>(I − I<sub>th</sub>)</td><td>below at 24 mA, above at 30 mA (8/26 spectra)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>D</dt><dd>pixels per nm (calibration).</dd>
+    <dt>FSR</dt><dd>free spectral range. Mode spacing.</dd>
+    <dt>GaN</dt><dd>gallium nitride. The semiconductor of the violet diode.</dd>
+    <dt>OD</dt><dd>optical density (ND filter).</dd>
+    <dt>TEM₀₀</dt><dd>transverse electromagnetic mode 00. The simplest beam shape.</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum/2026/1-4 Spectrometer): Essential/Lab 1.4 Instructions - Spectrometer_ V3.docx · Essential/Lab 1.4 Spectrometer V3.pptx · June _10/File4__532.csv, Spectrometer.m · August 26 2026/*.csv · IMG_4150.jpeg. Numbers: tools/ch05_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch05_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch05.js"></script>
+</body>
+</html>

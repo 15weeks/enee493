@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 14 · VNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="14" data-base="ch14-vna">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 14 · PART IV</p>
+  <h1>VNA</h1>
+  <p class="topic">Microwave readout: transmission lines, S-parameters, calibration, 3D cavity resonances, Q and coupling, tuning, dispersive readout</p>
+  <p class="lead">Superconducting qubits are read out with microwaves: the qubit shifts the frequency of a cavity, and a measurement of the cavity's amplitude and phase tells the qubit state. The tool for amplitude and phase at GHz frequencies is the vector network analyzer (VNA). In Lab 6 you assemble a kit VNA (Mini-Circuits UVNA-63), calibrate it, and measure 4 GHz aluminum cavities at room temperature. This chapter analyzes the class data of 3 December 2025: every resonance is fitted with a complex Lorentzian, and the three measured S-parameters separate the cavity's own loss from the coupling to each port.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: qubit readout, transmission lines, S-parameters, calibration, resonance and Q, coupling, tuning, dispersive readout, experiment" style="font-family: var(--sans);">
+      <defs><marker id="m14a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 80Q50 80 56 56Q62 80 80 80M60 80Q80 80 86 56Q92 80 110 80" fill="none" stroke="var(--vio)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Qubit readout</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">±χ shift · §1</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M26 72Q40 52 54 72T82 72T110 72" fill="none" stroke="var(--sig)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Lines, S-params</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">Γ, b = S a · §2–3</text></g></a>
+      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="70" font-size="13" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">SOLT</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Calibration</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">−13 dB removed · §4</text></g></a>
+      <a href="#s5"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><circle cx="70" cy="68" r="18" fill="none" stroke="var(--fa)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Resonance, Q</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">circle in IQ · §5</text></g></a>
+      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="66" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">Q_i ≈ 1500</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Coupling</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§6</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m14a)"/><path d="M310 82H322" marker-end="url(#m14a)"/><path d="M464 82H476" marker-end="url(#m14a)"/><path d="M618 82H630" marker-end="url(#m14a)"/></g>
+      <a href="#s7"><rect x="16" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="126" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Tuning: rods, screw</text><text x="126" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">−28 to −214 MHz · §7</text></a>
+      <a href="#s8"><rect x="250" y="144" width="214" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="357" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Dispersive readout</text><text x="357" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">our cavity + a qubit · §8</text></a>
+      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 6</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Why microwaves"><span class="no">1</span>Why microwaves: reading a superconducting qubit</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A superconducting qubit emits no light we can detect. How is its state read out?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>circuit QED</dt><dd>A qubit (a nonlinear circuit with a Josephson junction) coupled to a microwave resonator.</dd>
+    <dt>χ</dt><dd><b>dispersive shift</b>: the resonator frequency moves by +χ or −χ depending on the qubit state, χ = g²/Δ.</dd>
+    <dt>κ</dt><dd>Resonator linewidth, κ = f<sub>0</sub>/Q.</dd>
+  </dl></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 200" role="img" aria-label="Readout chain: VNA source sends a microwave tone into a cavity holding a qubit; the transmitted wave returns with an amplitude and phase that depend on the qubit state" style="font-family: var(--sans);">
+      <rect x="20" y="70" width="120" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="80" y="96" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="700">VNA source</text><text x="80" y="114" font-size="10.5" text-anchor="middle" fill="var(--muted)">tone at f</text>
+      <path d="M140 100H280" stroke="var(--sig)" stroke-width="2"/><path d="M160 100Q170 88 180 100T200 100T220 100T240 100T260 100" fill="none" stroke="var(--sig)" stroke-width="1.5"/>
+      <rect x="280" y="50" width="200" height="100" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="380" y="72" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">3D cavity, f₀ ≈ 4 GHz</text>
+      <rect x="360" y="90" width="40" height="30" rx="4" fill="var(--vio)" opacity="0.85"/><text x="380" y="110" font-size="10.5" text-anchor="middle" fill="#fff">qubit</text><text x="380" y="140" font-size="10" text-anchor="middle" fill="var(--muted)">f₀ → f₀ ± χ</text>
+      <path d="M480 100H620" stroke="var(--fa)" stroke-width="2"/><text x="550" y="90" font-size="10.5" text-anchor="middle" fill="var(--fa)">amplitude + phase</text>
+      <rect x="620" y="70" width="140" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="690" y="96" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="700">VNA receiver</text><text x="690" y="114" font-size="10.5" text-anchor="middle" fill="var(--muted)">|S21|, ∠S21</text>
+      <text x="20" y="186" font-size="10.5" fill="var(--muted)">In this lab: the same chain at room temperature, without the qubit. A plastic rod or a screw plays the role of the frequency shift.</text>
+    </svg>
+  </div>
+  <p class="say">In words: a qubit's transitions are at a few GHz, far too low in energy for a photodetector. Instead the qubit sits in a microwave cavity, and the cavity's resonance moves up or down by χ depending on the qubit state. At a fixed probe frequency the transmitted wave then differs in both amplitude and phase. Measuring both is what a VNA does. Lab 6 builds and calibrates the VNA and characterizes the cavities with plastic rods, sheets and a screw as stand-ins for the frequency shift.</p>
+  <p class="key"><b>One line to remember.</b> Qubit state → cavity frequency ±χ → amplitude and phase of the transmitted microwave.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Transmission lines"><span class="no">2</span>When wires become transmission lines</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why can't we just use an oscilloscope and ordinary circuit rules at 4 GHz?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>Z<sub>0</sub></dt><dd>Characteristic impedance of a line (50 Ω for our coax): the ratio of voltage to current in a wave traveling one way.</dd>
+    <dt>Γ</dt><dd>Reflection coefficient at a load Z<sub>L</sub>.</dd>
+    <dt>VSWR</dt><dd>voltage standing-wave ratio, V<sub>max</sub>/V<sub>min</sub>.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\lambda = \frac{c}{f\sqrt{\varepsilon_r}}, \qquad \Cr{\Gamma} = \frac{Z_L - Z_0}{Z_L + Z_0}, \qquad |V(z)| = |V^+|\,\bigl|1 + \Cr{\Gamma}\, e^{-2i\beta z}\bigr|"></div>
+  <p class="say">In words: Kirchhoff's rules assume the circuit is much smaller than the wavelength. At 4 GHz the wavelength is 75 mm in air and about 52 mm in PTFE-filled coax, so a 10 cm cable is two wavelengths long and every millimeter changes the phase. Signals are then waves on a line of impedance Z<sub>0</sub>. A load that differs from Z<sub>0</sub> reflects part of the wave; the incoming and reflected waves add to a standing wave.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: open, short and matched ends</p>
+    <div class="eq" data-tex="Z_L = \infty:\ \Gamma = +1, \qquad Z_L = 0:\ \Gamma = -1, \qquad Z_L = 50\ \Omega:\ \Gamma = 0"></div>
+    <div class="mean"><b>→ Meaning.</b> These are exactly the open, short and load standards of the calibration kit (§4): three known reflections that tell the VNA what its own cables and couplers do.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Open and short: full standing wave, nodes λ/2 apart, shifted by λ/4 between the two.</li><li>50 Ω: no reflection, flat envelope.</li><li>Move the load resistance: Γ and the VSWR change.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g2"><span>load</span><button type="button" data-v="open" aria-pressed="true">open</button><button type="button" data-v="short" aria-pressed="false">short</button><button type="button" data-v="load" aria-pressed="false">50 Ω</button><button type="button" data-v="r" aria-pressed="false">R</button></div>
+      <label>R <input type="range" id="i2r" min="0" max="2.5" step="0.01" value="2"><output id="o2r"></output></label>
+      <label>time ωt <input type="range" id="i2t" min="0" max="360" step="5" value="0"><output id="o2t"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Voltage along the line: envelope of the standing wave and the instantaneous voltage for the chosen load"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> At GHz, size ≳ λ: think in waves. Γ = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>); open +1, short −1, 50 Ω 0.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="S-parameters"><span class="no">3</span>S-parameters: what a VNA measures</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do we describe a two-port device by what goes in and what comes out?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>a<sub>i</sub>, b<sub>i</sub></dt><dd>Incoming and outgoing wave amplitudes at port i.</dd>
+    <dt>S<sub>ij</sub></dt><dd>Wave out of port i per wave into port j: S<sub>11</sub> reflection, S<sub>21</sub> transmission.</dd>
+    <dt>dB</dt><dd>20 log<sub>10</sub>|S|: −3 dB = half the power, −20 dB = 1% of the power.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{pmatrix} b_1 \\ b_2 \end{pmatrix} = \begin{pmatrix} S_{11} & S_{12} \\ S_{21} & S_{22} \end{pmatrix} \begin{pmatrix} a_1 \\ a_2 \end{pmatrix}, \qquad |S_{11}|^2 + |S_{21}|^2 = 1 - \Cr{\text{loss}}"></div>
+  <p class="say">In words: the VNA sends a known wave into one port and measures, with directional couplers, both the wave reflected back and the wave transmitted to the other port, as complex numbers (amplitude and phase). Repeating from the other port gives all four S-parameters. Power that is neither reflected nor transmitted was absorbed or radiated in the device.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the no-screw cavity, 1–6 GHz, at resonance (3985 MHz)</p>
+    <div class="eq" data-tex="|S_{21}| = 0.82\ (-1.7 \text{ dB}),\ |S_{11}| = 0.45\ (-6.8 \text{ dB}) \;\Rightarrow\; \text{loss} = 1 - 0.21 - 0.68 = 0.12"></div>
+    <div class="mean"><b>→ Meaning.</b> Off resonance the cavity reflects almost everything (S<sub>11</sub> ≈ −0.1 to −0.3 dB, S<sub>21</sub> ≈ −30 to −60 dB). On resonance most of the power goes through, and about 12% is lost in the aluminum walls.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Find the one strong resonance between 1 and 6 GHz.</li><li>Right panel: the lost fraction peaks at the resonance.</li></ol></div>
+    <canvas id="cv3" aria-label="Calibrated S21 and S11 of the no-screw cavity from 1 to 6 GHz, and the lost power fraction"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="src">Data: Student-report/…/Module 6/Data/NoScrews_1000.0_6000.0 (3 December 2025, no names), 1001 points, calibrated. Analysis: tools/ch14_data.py.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> b = S a. S<sub>11</sub> reflection, S<sub>21</sub> transmission, both complex; |S<sub>11</sub>|² + |S<sub>21</sub>|² ≤ 1.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Calibration"><span class="no">4</span>Inside the VNA and why it must be calibrated</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The VNA also measures its own cables and couplers. How do we remove them?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>SOLT</dt><dd><b>short–open–load–thru</b> calibration with known standards.</dd>
+    <dt>error box</dt><dd>Everything between the VNA's receivers and the device (cables, couplers, connectors), described by its own S-matrix.</dd>
+    <dt>12-term model</dt><dd>The standard error model: six terms per direction (directivity, source match, reflection tracking, load match, transmission tracking, isolation).</dd>
+  </dl></div>
+  <div class="eq" data-tex="S_{\text{measured}} = \text{(error box A)} \cdot S_{\text{DUT}} \cdot \text{(error box B)} \;\;\Rightarrow\;\; \text{open, short, load at each port + thru} \to S_{\text{DUT}}"></div>
+  <p class="say">In words: the kit VNA has a source, four receivers and four directional couplers (two per port) joined by cables. All of these add loss, delay and leakage. Connecting three known reflections (open Γ = +1, short −1, load 0) at each port, then a thru between the ports, gives enough equations to solve for both error boxes. After that the program divides them out of every measurement.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the no-screw cavity before and after calibration</p>
+    <div class="eq" data-tex="\begin{gathered}|S_{21}|_{\text{peak}}: -15.0 \text{ dB (raw)} \to -1.7 \text{ dB (calibrated)} \\ \text{raw phase slope } 1.49^\circ/\text{MHz} \Rightarrow \tau = 4.1 \text{ ns}\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> 13 dB of the raw signal was the instrument, not the cavity. The raw phase also runs through −360° every 240 MHz: a 4.1 ns delay, about 0.85 m of cable at 0.69c (cables and couplers together). Calibration removes both.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Compare raw and calibrated magnitude: a near-constant offset.</li><li>Phase: raw wraps many times; calibrated turns by only ~180° through the resonance.</li><li>Switch to S11: calibration also fixes the reflection level.</li></ol></div>
+    <div class="ctl"><div class="seg" id="g4"><span>show</span><button type="button" data-v="21" aria-pressed="true">S21</button><button type="button" data-v="11" aria-pressed="false">S11</button></div></div>
+    <canvas id="cv4" aria-label="Raw and calibrated magnitude and phase of the no-screw cavity between 3.7 and 4.3 GHz"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+    <p class="src">Data: …/Module 6/Data/NoScrewsNarrow_3700.0_4300.0 (calibrated and uncalibrated columns of the same file).</p>
+  </div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch14/vna-board.jpg" alt="UVNA-63 board with four directional couplers"><figcaption>The UVNA-63 kit: the VNA board and four directional couplers.<span class="src">Source: VNA slides, slide 23</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch14/signal-flow.jpg" alt="Signal flow diagram of the Mini-Circuits VNA"><figcaption>Signal flow: reference paths (red) and reflected paths (blue) through the couplers.<span class="src">Source: VNA slides, slide 11 (UVNA-63 documentation)</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch14/cal-kit.jpg" alt="Open, short and load calibration standards"><figcaption>Calibration standards: open, short, load.<span class="src">Source: slide 30</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch14/thru.jpg" alt="Thru standard between the two ports"><figcaption>The thru between port 1 and port 2.<span class="src">Source: slide 31</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> SOLT: three known reflections per port + a thru → error boxes → true S. Here it removed 13 dB and 4.1 ns.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Resonance and Q"><span class="no">5</span>A cavity resonance: Lorentzian, Q and the circle</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What shape does a resonance have in amplitude, phase and the complex plane?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>Q<sub>L</sub></dt><dd>Loaded quality factor: f<sub>0</sub> / FWHM of |S<sub>21</sub>|²; also 2π × stored energy / energy lost per cycle.</dd>
+    <dt>IQ plane</dt><dd>Real part (I) and imaginary part (Q) of S<sub>21</sub>.</dd>
+    <dt>λ/4 cavity</dt><dd>A coaxial post a quarter wavelength long, shorted at the bottom: f<sub>0</sub> ≈ c/4L.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}S_{21}(f) = \frac{\Co{A}\, e^{i\phi}}{1 + 2i\,\Cb{Q_L}\,\dfrac{f - \Cg{f_0}}{\Cg{f_0}}} \\ \text{FWHM} = \frac{f_0}{Q_L}, \qquad \text{phase: } +90^\circ \to -90^\circ\end{gathered}"></div>
+  <p class="say">In words: a driven resonator responds most strongly at f<sub>0</sub> and falls off as a Lorentzian. Its phase turns by 180° across the resonance, fastest at f<sub>0</sub>. Plotted as I versus Q, every point lies on a circle through the origin, with the resonance on the far side. A good fit must match all three views at once. The fit below allows a small leftover delay τ.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the two cavities</p>
+    <div class="eq" data-tex="\begin{gathered}\text{no screw: } f_0 = 3985.6 \text{ MHz},\ Q_L = 109\ (\text{FWHM } 36 \text{ MHz}) \\ \text{screw out: } f_0 = 4105.3,\ Q_L = 909\ (4.5 \text{ MHz})\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The residuals are below 0.1% of the signal: these cavities are textbook resonators. Their Q values differ by 8×, but §6 shows this comes from coupling, not from the walls. A λ/4 post for 3986 MHz would be c/4f = 18.8 mm long.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Each cavity: dots (data) on the fit in all three panels.</li><li>Screw in: the resonance moves 176 MHz down and gets wider.</li><li>Move the marker: follow one frequency around the circle.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>cavity</span><button type="button" data-v="open" aria-pressed="true">no screw</button><button type="button" data-v="sout" aria-pressed="false">screw out</button><button type="button" data-v="sin" aria-pressed="false">screw in</button></div>
+      <label>marker (× linewidth) <input type="range" id="i5m" min="-3" max="3" step="0.05" value="0.5"><output id="o5m"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="Magnitude, phase and IQ circle of S21 for the chosen cavity with the Lorentzian fit"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">Data: …/Module 6/Data/NoScrewsNarrow, ScrewOut, Screw (3.7–4.3 GHz, 1001 points; every 2nd point shown for the no-screw cavity). Fit: S21 model with complex amplitude, f0, Q_L and a delay τ (tools/ch14_data.py).</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch14/cavities.jpg" alt="The two aluminum cavities"><figcaption>The two cavities: without and with a tuning screw.<span class="src">Source: VNA slides, slide 32</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch14/cavity-connected.jpg" alt="Cavity connected between the two VNA ports"><figcaption>A cavity connected between port 1 and port 2.<span class="src">Source: slide 34</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Lorentzian magnitude, 180° phase turn, circle in IQ: Q<sub>L</sub> = f<sub>0</sub>/FWHM = 109 and 909 here.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Q and coupling"><span class="no">6</span>Internal loss versus coupling</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Is the no-screw cavity really 8 times lossier, or is something else widening its line?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>Q<sub>i</sub></dt><dd>Internal Q: loss in the walls and materials inside.</dd>
+    <dt>Q<sub>e1</sub>, Q<sub>e2</sub></dt><dd>External Q of each port: energy leaking out through the connectors.</dd>
+    <dt>κ</dt><dd>Decay rates, κ ∝ 1/Q; they add.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}\frac{1}{Q_L} = \frac{1}{\Cr{Q_i}} + \frac{1}{\Cb{Q_{e1}}} + \frac{1}{\Cg{Q_{e2}}} \\ \text{at } f_0:\ |S_{21}| = \frac{2\sqrt{\kappa_1\kappa_2}}{\kappa},\ \ |S_{11}| = \frac{|\kappa - 2\kappa_1|}{\kappa},\ \ |S_{22}| = \frac{|\kappa - 2\kappa_2|}{\kappa}\end{gathered}"></div>
+  <p class="say">In words: energy leaves the cavity three ways: absorbed inside, or escaping through port 1 or port 2. The linewidth counts all three. Three measured magnitudes at resonance (S<sub>21</sub>, S<sub>11</sub>, S<sub>22</sub>) give the three shares κ<sub>1</sub>, κ<sub>2</sub>, κ<sub>i</sub>; the fourth relation checks them. "Overcoupled" means the ports dominate (high transmission, wide line); "undercoupled" means internal loss dominates (low transmission, narrow line).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the two cavities</p>
+    <div class="eq" data-tex="\begin{gathered}\text{no screw: } \kappa_1 : \kappa_2 : \kappa_i = 0.27 : 0.66 : 0.07 \Rightarrow Q_i \approx 1590,\ Q_{e1} \approx 400,\ Q_{e2} \approx 170 \\ \text{screw out: } 0.19 : 0.15 : 0.66 \Rightarrow Q_i \approx 1390,\ Q_{e1} \approx 4700,\ Q_{e2} \approx 6100\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Both aluminum cavities lose energy internally at about the same rate (Q<sub>i</sub> ≈ 1400–1600 at room temperature). The no-screw cavity is strongly overcoupled (its ports are 10–30× "leakier"), which is why its line is 8× wider and its transmission is high. For the 18 scans the fourth relation agrees within 0.03.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pick a cavity: the model (lines) uses the fitted Q<sub>i</sub>, Q<sub>e1</sub>, Q<sub>e2</sub> and passes through the data (dots).</li><li>Change Q<sub>e</sub> (both ports): from undercoupled to overcoupled, watch S<sub>21</sub> rise and S<sub>11</sub> dip.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g6"><span>cavity</span><button type="button" data-v="open" aria-pressed="true">no screw</button><button type="button" data-v="sout" aria-pressed="false">screw out</button></div>
+      <label>scale both Q<sub>e</sub> <input type="range" id="i6e" min="-1.5" max="1.5" step="0.05" value="0"><output id="o6e"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="Measured S21, S11 and S22 around the resonance with the coupling model, and the shares of the decay rate"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+    <p class="src">Data: …/Module 6/Data/NoScrewsNarrow and ScrewOut (S11, S21, S22). Separation: tools/ch14_data.py (averages of 3 points at the fitted f0).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Q<sub>L</sub> mixes wall loss and port leakage; S11, S21 and S22 at resonance separate them: Q<sub>i</sub> ≈ 1500 for both cavities.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Tuning"><span class="no">7</span>Tuning the cavity: dielectrics and a screw</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why does a plastic rod or a screw lower the resonance, and what does it do to Q?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>ε<sub>r</sub></dt><dd>Relative permittivity of the inserted material (plastics: about 2.5–3).</dd>
+    <dt>η</dt><dd>Filling factor: fraction of the cavity's electric-field energy inside the sample.</dd>
+    <dt>tan δ</dt><dd>Loss tangent: how much field energy a material absorbs per cycle.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}\frac{\Delta f}{f_0} \approx -\frac{\varepsilon_r - 1}{2}\,\Cb{\eta} \\ \frac{1}{Q_i'} \approx \frac{1}{Q_i} + \Cb{\eta}\,\varepsilon_r \tan\delta \quad (\text{small sample in the } E\text{-field})\end{gathered}"></div>
+  <p class="say">In words: a dielectric where the electric field is strong stores extra energy, which acts like more capacitance and lowers the frequency. The shift tells how much of the field the sample sits in. If the material absorbs, the internal Q drops too. A metal screw pushed toward the post concentrates the field in a small gap: also more capacitance, a large frequency drop, and some extra loss.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: no-screw cavity, 3985.6 MHz empty</p>
+    <div class="eq" data-tex="\begin{gathered}\text{PLA rods: } -53 \text{ to } -142 \text{ MHz},\ Q_i\ 1590 \to 650\text{–}1080 \\ \text{ABS rod: } -28 \text{ MHz},\ Q_i\ 1480; \quad \text{PET 0.2 mm: } -52 \text{ MHz},\ Q_i\ 1410\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> For a similar frequency shift the PLA rods cut the internal Q far more than ABS or PET: PLA is a lossy dielectric at GHz. The rods differ (size or position was not recorded), so compare shift and loss together: the ratio of the Q drop to the shift is a material property (tan δ). The screw cavity drops 176 MHz with the screw in, and its Q<sub>i</sub> falls from 1390 to 820.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pick a sample: the resonance shifts left and (for PLA) gets lower and wider.</li><li>Right: shift versus added internal loss. For a similar shift, PLA adds far more loss than ABS or PET.</li></ol></div>
+    <div class="ctl"><div class="seg" id="g7"><span>sample</span><button type="button" data-v="r1" aria-pressed="true">rod 1</button><button type="button" data-v="r2" aria-pressed="false">rod 2</button><button type="button" data-v="r3" aria-pressed="false">rod 3</button><button type="button" data-v="r4" aria-pressed="false">rod 4</button><button type="button" data-v="r5" aria-pressed="false">rod 5</button><button type="button" data-v="r6" aria-pressed="false">rod 6 ABS</button><button type="button" data-v="pet" aria-pressed="false">PET</button><button type="button" data-v="sin" aria-pressed="false">screw in</button><button type="button" data-v="s5" aria-pressed="false">screw cav. + rod 5</button></div></div>
+    <canvas id="cv7" aria-label="S21 with and without the chosen sample, and frequency shift versus added internal loss for all samples"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+    <p class="src">Data: …/Module 6/Data/ (NoScrewsRod1–6, NoScrewPETPlastic, Screw…). Materials from the Lab 6 instructions: rods 1–5 PLA, 6 ABS (pen), 7 PET sheet 0.2 mm.</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch14/rods.jpg" alt="Plastic rods used to tune the cavity"><figcaption>The plastic rods (called shims on the slides).<span class="src">Source: VNA slides, slide 33</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch14/shim-insert.jpg" alt="Sample inserted into the cavity cover"><figcaption>Inserting a sample into the cover before closing the cavity.<span class="src">Source: slide 37</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Dielectric or metal in the E-field → more capacitance → lower f; lossy material → lower Q<sub>i</sub>. PLA: big shift, big loss.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Dispersive readout"><span class="no">8</span>Back to qubits: dispersive readout with our cavity</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If a qubit shifted our cavity by ±χ, which probe frequency would tell the two states apart best?</p></div>
+  <div class="eq" data-tex="\begin{gathered}S_{21}^{g,e}(f) = \frac{A}{1 + 2iQ_L\,(f - f_0 \pm \Cv{\chi})/f_0} \\ \text{signal} = |S_{21}^{e} - S_{21}^{g}| \;\text{ largest near } \chi \approx \kappa/2\end{gathered}"></div>
+  <p class="say">In words: at a fixed probe frequency the two qubit states give two points in the IQ plane. Their distance is the readout signal. If χ is much smaller than the linewidth κ the points nearly coincide; if χ is comparable to κ they sit on opposite sides of the circle. Probing at the middle (f<sub>0</sub>) the difference is all in phase, which is why a phase-sensitive instrument is needed.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the screw cavity (κ = f<sub>0</sub>/Q<sub>L</sub> = 4.5 MHz)</p>
+    <div class="eq" data-tex="\chi = 2.25 \text{ MHz} = \kappa/2 \;\Rightarrow\; \text{at } f_0:\ S^{g,e} = \frac{A}{1 \mp i} \;\Rightarrow\; |S^e - S^g| = A,\ \text{all in phase } (\pm 45^\circ)"></div>
+    <div class="mean"><b>→ Meaning.</b> The same magnitude, opposite phases. With the no-screw cavity (κ = 36 MHz) the same χ moves the points only a quarter as far relative to its peak (0.25 A instead of A); its higher peak transmission (0.82 vs 0.34) makes the absolute separation 0.20 versus 0.34. A narrow line helps, as long as enough signal gets out.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>χ = 0: the two curves coincide, no signal.</li><li>Raise χ to about κ/2, probe at f<sub>0</sub>: the points move to opposite sides of the circle.</li><li>Switch to the no-screw cavity: the same χ gives a smaller separation relative to its peak.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g8"><span>cavity</span><button type="button" data-v="sout" aria-pressed="true">screw out (κ 4.5 MHz)</button><button type="button" data-v="open" aria-pressed="false">no screw (κ 36 MHz)</button></div>
+      <label>χ <input type="range" id="i8c" min="0" max="10" step="0.05" value="2.25"><output id="o8c"></output></label>
+      <label>probe f − f<sub>0</sub> <input type="range" id="i8p" min="-15" max="15" step="0.1" value="0"><output id="o8p"></output></label>
+    </div>
+    <canvas id="cv8" aria-label="Transmission for the two qubit states versus frequency, and their two points in the IQ plane at the probe frequency"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+    <p class="src">Model with the fitted f0, Q_L and A of the real cavities (§5). χ is a model value; no qubit was in the cavity.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Qubit readout = distance between two IQ points; best for χ ≈ κ/2, probing at f<sub>0</sub> (pure phase).</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 6)</h2>
+  <div class="warn"><p class="tag">CARE (LAB 6 SLIDES)</p><p>Use the torque wrench for every SMA connection: over-tightening damages connectors, loose ones break the calibration. Do not move or bend cables between calibration and measurement. Keep the output power at or below 0 dBm.</p></div>
+  <div class="tbl"><table>
+    <caption>Equipment and settings</caption>
+    <thead><tr><th>Item</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>Mini-Circuits UVNA-63 board + 4 directional couplers, cables</td><td>Two-port VNA (500 MHz–6 GHz on the slides)</td></tr>
+      <tr><td>Calibration kit: open, short, load (50 Ω), thru</td><td>SOLT calibration</td></tr>
+      <tr><td>Two 4 GHz aluminum cavities (with and without a screw), rods (PLA, ABS), PET sheet</td><td>Devices under test</td></tr>
+      <tr><td>Laptop: Python 3.7 (Spyder), pyvisa, scikit-rf, VNA_data_collection_3.py</td><td>Calibration, sweep, csv + plots</td></tr>
+      <tr><td>Torque wrench</td><td>Repeatable SMA connections</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Allowed resolution bandwidth (RBW) by number of points (UVNA-63)</caption>
+    <thead><tr><th>points</th><th>minimum RBW</th></tr></thead>
+    <tbody><tr><td>2–51</td><td>1 Hz</td></tr><tr><td>52–100</td><td>20 Hz</td></tr><tr><td>101–400</td><td>80 Hz</td></tr><tr><td>401–800</td><td>170 Hz</td></tr><tr><td>801–1001</td><td>2 kHz</td></tr></tbody>
+  </table></div>
+  <p class="note">Smaller RBW: less noise, slower sweep. The class used 1001 points with 50 kHz (1–6 GHz) and 25 kHz (3.7–4.3 GHz), 0 dBm.</p>
+  <div class="photos two"><figure class="photo fit"><img src="assets/img/ch14/bench.jpg" alt="VNA bench with laptop, kit and cavities"><figcaption>The bench: VNA kit, calibration standards and devices, laptop.<span class="src">Source: VNA slides, slide 22</span></figcaption></figure></div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 6)</h2>
+  <p class="note">From the Lab 6 instructions and slides. Keep cables still from step 3 on.</p>
+  <ol class="steps">
+    <li><label><input type="checkbox" data-key="1">Software</label><ul><li>Anaconda: create the Python 3.7 environment with pandas, matplotlib, pyvisa, scipy, scikit-rf; open Spyder; run VNA_data_collection_3.py. Connect the board by USB.</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">Settings</label><ul><li>Start/stop frequency, points (≤ 1001), power (0 dBm), RBW (check the table in §9).</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Calibrate</label><ul><li>Port 1: open, short, load; port 2: open, short, load; then thru. Torque wrench each time; wait for "Done."</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">Wide scan</label><ul><li>Connect the no-screw cavity; 1–6 GHz. Find the resonance.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">Narrow scan</label><ul><li>Recalibrate for a window of 200–600 MHz around the resonance (3.7–4.3 GHz in 2025). Measure the empty cavity.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">Samples</label><ul><li>Insert each rod / sheet in the cover, close the cavity, measure. Name each file by sample.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Screw cavity</label><ul><li>Repeat with the screw cavity; for one sample, measure several screw positions (out, halfway, in).</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">Save</label><ul><li>Each run: folder [name]_[start]_[stop] with csv (all four S, calibrated and raw) and plots.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Starting values: the 3 December 2025 no-screw cavity. Replace them with your own.</p>
+  <div class="tbl datain"><table>
+    <caption>A. Q and coupling from the resonance</caption>
+    <thead><tr><th>f₀ (MHz)</th><th>FWHM (MHz)</th><th>|S21| (dB)</th><th>|S11| (dB)</th><th>|S22| (dB)</th><th>Q_L</th><th>Q_i, Q_e1, Q_e2</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_f" value="3985.6" step="any"></td><td><input type="number" id="a_w" value="36.4" step="any"></td><td><input type="number" id="a_21" value="-1.69" step="any"></td><td><input type="number" id="a_11" value="-6.86" step="any"></td><td><input type="number" id="a_22" value="-9.98" step="any"></td><td class="out" id="a_q"></td><td class="out" id="a_k"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. Delay from a phase slope (raw data)</caption>
+    <thead><tr><th>f₁ (MHz)</th><th>phase₁ (°, unwrapped)</th><th>f₂ (MHz)</th><th>phase₂ (°)</th><th>τ</th><th>cable length (v = 0.69c)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_f1" value="3700" step="any"></td><td><input type="number" id="b_p1" value="0" step="any"></td><td><input type="number" id="b_f2" value="4300" step="any"></td><td><input type="number" id="b_p2" value="-892" step="any"></td><td class="out" id="b_t"></td><td class="out" id="b_l"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. Dielectric shift → filling factor</caption>
+    <thead><tr><th>f empty (MHz)</th><th>f with sample</th><th>ε_r (assumed)</th><th>Δf/f</th><th>η</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_f0" value="3985.6" step="any"></td><td><input type="number" id="c_f1" value="3844.1" step="any"></td><td><input type="number" id="c_e" value="2.7" step="any"></td><td class="out" id="c_d"></td><td class="out" id="c_h"></td></tr></tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Report f<sub>0</sub>, Q<sub>L</sub>, the split into Q<sub>i</sub>, Q<sub>e1</sub>, Q<sub>e2</sub>, and the shift and Q change for every sample.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>Why must the calibration be repeated when you change the frequency range or move a cable?</li>
+    <li>The raw S21 phase falls by 892° over 600 MHz. What delay is that, and how long a cable?</li>
+    <li>Plot your S21 in the IQ plane. Is it a circle? What does the leftover rotation (τ) mean?</li>
+    <li>The two cavities have Q<sub>L</sub> = 109 and 909 but similar Q<sub>i</sub>. What is different about them, and which would you choose for qubit readout?</li>
+    <li>Using ε<sub>r</sub> ≈ 2.7 for PLA, estimate the filling factor of rod 2. Why do the PLA rods shift so differently?</li>
+    <li>For χ = 1 MHz, which of our cavities gives the larger readout signal, and by how much?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Reflection</td><td>Γ = (Z<sub>L</sub> − Z<sub>0</sub>)/(Z<sub>L</sub> + Z<sub>0</sub>)</td><td>open +1, short −1, 50 Ω 0</td></tr>
+      <tr><td>S-parameters</td><td>b = S a</td><td>on resonance |S21| 0.82, |S11| 0.45</td></tr>
+      <tr><td>Calibration</td><td>SOLT, error boxes</td><td>13 dB and 4.1 ns removed</td></tr>
+      <tr><td>Resonance</td><td>Lorentzian, Q<sub>L</sub> = f<sub>0</sub>/FWHM</td><td>3985.6 MHz, Q<sub>L</sub> 109; 4105.3 MHz, 909</td></tr>
+      <tr><td>Coupling</td><td>1/Q<sub>L</sub> = 1/Q<sub>i</sub> + 1/Q<sub>e1</sub> + 1/Q<sub>e2</sub></td><td>Q<sub>i</sub> ≈ 1590 and 1390</td></tr>
+      <tr><td>Tuning</td><td>Δf/f ≈ −(ε<sub>r</sub> − 1)η/2</td><td>−28 to −142 MHz (rods), −176 (screw)</td></tr>
+      <tr><td>Readout</td><td>|S<sup>e</sup> − S<sup>g</sup>|, best χ ≈ κ/2</td><td>κ = 4.5 and 36 MHz</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>DUT</dt><dd>device under test.</dd>
+    <dt>FWHM</dt><dd>full width at half maximum (of |S21|²).</dd>
+    <dt>IQ</dt><dd>in-phase and quadrature: real and imaginary parts.</dd>
+    <dt>QED</dt><dd>quantum electrodynamics (circuit QED).</dd>
+    <dt>RBW</dt><dd>resolution bandwidth.</dd>
+    <dt>SMA</dt><dd>SubMiniature version A (coax connector).</dd>
+    <dt>SOLT</dt><dd>short, open, load, thru.</dd>
+    <dt>VNA</dt><dd>vector network analyzer.</dd>
+    <dt>VSWR</dt><dd>voltage standing-wave ratio.</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): Student-report/…/Module 6/Lab 6 - VNA Instructions.docx, Data/ (3 December 2025, no names), Module 6 - Vector Network Analyzer Lab Report.docx · VNA/VNA.pptx and Reference/ (Introduction to 3D Microwave Cavities for Superconducting Qubits, Vector Network Analyzer Theory, UVNA-63 guides) · Module6-VNA/Vector Network Analyzer 2026fall.pptx · Module6-VNA/VNA_Lab_Intro.pdf. Background: D. M. Pozar, Microwave Engineering; A. Blais et al., Rev. Mod. Phys. 93, 025005 (2021). Numbers: tools/ch14_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch14_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch14.js"></script>
+</body>
+</html>

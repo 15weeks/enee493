@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 13 · NV Diamond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="13" data-base="ch13-nv-diamond">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 13 · PART IV</p>
+  <h1>NV Diamond</h1>
+  <p class="topic">A spin in a diamond: zero-field splitting, optical readout (ODMR), Zeeman shifts, four NV orientations, coil fields</p>
+  <p class="lead">A nitrogen atom next to a missing carbon atom in diamond holds a single electron spin that works at room temperature. Green light puts the spin into one state and makes it glow red; microwaves at the right frequency flip it and the glow dims by about 2%. A magnetic field moves that frequency by 28 MHz per millitesla. Lab 4 turns this into a magnetometer. This chapter fits a four-orientation spin model to the class spectra of 22 October 2025 and checks the fitted fields against the coil formulas.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: NV center, spin levels, optical readout, one pair gives one field, four orientations, fitting real spectra, coils, sensitivity, experiment" style="font-family: var(--sans);">
+      <defs><marker id="m13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="56" cy="66" r="9" fill="var(--sig)"/><text x="56" y="70" font-size="10" text-anchor="middle" fill="#fff">N</text><circle cx="86" cy="66" r="9" fill="none" stroke="var(--ink)" stroke-dasharray="3 2"/><text x="86" y="70" font-size="10" text-anchor="middle" fill="var(--ink)">V</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① NV center</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§1</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M40 88H100M40 54H62M78 48H100M78 60H100" stroke="var(--ink)" stroke-width="2"/><text x="70" y="78" font-size="10" text-anchor="middle" fill="var(--muted)">D = 2.87 GHz</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Spin levels</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">f = D ± γB · §2</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 60H58Q64 60 66 78Q70 90 74 78Q76 60 82 60H110" fill="none" stroke="var(--fa)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ ODMR dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">green in, red out · §3</text></g></a>
+      <a href="#s5"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><g stroke="var(--vio)" stroke-width="2"><path d="M70 72L70 46"/><path d="M70 72L94 82"/><path d="M70 72L50 88"/><path d="M70 72L58 64"/></g><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Four orientations</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§4–5</text></g></a>
+      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="70" font-size="13" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">R² 0.97</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Fit real data</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§6</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m13a)"/><path d="M310 82H322" marker-end="url(#m13a)"/><path d="M464 82H476" marker-end="url(#m13a)"/><path d="M618 82H630" marker-end="url(#m13a)"/></g>
+      <a href="#s7"><rect x="16" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="126" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Coils: 4.23 mT/A</text><text x="126" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">fit vs solenoid formula · §7</text></a>
+      <a href="#s8"><rect x="250" y="144" width="214" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="357" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Hyperfine, sensitivity</text><text x="357" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">2.16 MHz · ~3 µT per point · §8</text></a>
+      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 4</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="The NV center"><span class="no">1</span>The NV center: a spin trapped in diamond</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is an NV center, and why can it sense magnetic fields at room temperature?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>NV⁻</dt><dd><b>nitrogen-vacancy</b> center, negatively charged: a nitrogen atom next to an empty lattice site, holding two unpaired electrons.</dd>
+    <dt>[111]</dt><dd>A cube-diagonal direction of the diamond crystal; each NV axis lies along one of four such directions.</dd>
+    <dt>ppm</dt><dd>parts per million: our ensemble diamond has roughly 1–4 NV per million carbon atoms.</dd>
+  </dl></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 220" role="img" aria-label="Left: carbon lattice with one nitrogen and one vacancy, the NV axis between them. Right: the four possible NV axis directions in the crystal, about 109.5 degrees apart" style="font-family: var(--sans);">
+      <g stroke="var(--line)" stroke-width="2" fill="none">
+        <path d="M60 60L110 90L160 60L210 90L260 60M110 90L110 150L160 180L210 150L210 90M160 180L160 120M60 60L60 120L110 150M260 60L260 120L210 150"/>
+      </g>
+      <g fill="var(--muted)"><circle cx="60" cy="60" r="8"/><circle cx="160" cy="60" r="8"/><circle cx="260" cy="60" r="8"/><circle cx="210" cy="90" r="8"/><circle cx="60" cy="120" r="8"/><circle cx="110" cy="150" r="8"/><circle cx="210" cy="150" r="8"/><circle cx="260" cy="120" r="8"/><circle cx="160" cy="180" r="8"/></g>
+      <circle cx="110" cy="90" r="11" fill="var(--sig)"/><text x="110" y="94" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">N</text>
+      <circle cx="160" cy="120" r="11" fill="var(--surface)" stroke="var(--ink)" stroke-dasharray="3 2"/><text x="160" y="124" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">V</text>
+      <path d="M118 96L152 115" stroke="var(--vio)" stroke-width="3"/><text x="150" y="102" font-size="10.5" fill="var(--vio)">NV axis</text>
+      <text x="40" y="208" font-size="10.5" fill="var(--muted)">grey = carbon, N = nitrogen, V = vacancy (empty site)</text>
+      <g transform="translate(540,110)">
+        <g stroke="var(--vio)" stroke-width="3" fill="none"><path d="M0 0L0 -80"/><path d="M0 0L75 27"/><path d="M0 0L-38 -27" opacity="0.55"/><path d="M0 0L-37 54"/></g>
+        <text x="6" y="-82" font-size="11" fill="var(--ink)">NV1 [111] (along the laser)</text><text x="80" y="32" font-size="11" fill="var(--ink)">NV2</text><text x="-90" y="-28" font-size="11" fill="var(--ink)">NV3</text><text x="-58" y="72" font-size="11" fill="var(--ink)">NV4</text>
+        <path d="M0 -30A30 30 0 0 1 28 10" fill="none" stroke="var(--muted)"/><text x="18" y="-22" font-size="10.5" fill="var(--muted)">109.5°</text>
+      </g>
+      <text x="420" y="208" font-size="10.5" fill="var(--muted)">four NV directions; in a [111] slice one points along the beam</text>
+    </svg>
+  </div>
+  <p class="say">In words: diamond is a rigid, clean crystal, so an electron spin locked to a defect keeps its quantum state for a long time even at room temperature. The NV⁻ center has two unpaired electrons whose spins add to S = 1. The N–V line sets the spin's quantization axis, and in the crystal this axis can point along four directions. Our sample is an ensemble: millions of NVs, about a quarter in each orientation, all lit by one green spot.</p>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch13/red-glow.jpg" alt="Diamond glowing red under green light, seen through a red filter"><figcaption>The diamond glows red under green light (camera behind a red filter).<span class="src">Source: NVD Magnetometry slides, slide 14</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch13/top-green.jpg" alt="Green laser spot on the diamond between coils"><figcaption>Green spot on the diamond, seen from above, with the coils around it.<span class="src">Source: same slides, slide 11</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> NV⁻ = nitrogen + vacancy with an S = 1 electron spin; its axis points along one of four crystal directions.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Spin levels"><span class="no">2</span>Spin 1: zero-field splitting and the Zeeman shift</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why are there resonances near 2.87 GHz even with no magnet, and how does a field move them?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>m<sub>s</sub></dt><dd>Spin projection on the NV axis: −1, 0 or +1.</dd>
+    <dt>D</dt><dd><b>zero-field splitting</b>: m<sub>s</sub> = ±1 lie 2.87 GHz above m<sub>s</sub> = 0 even at B = 0 (spin–spin interaction of the two electrons).</dd>
+    <dt>E</dt><dd>Strain splitting: small crystal distortions split ±1 by 2E at B = 0.</dd>
+    <dt>γ</dt><dd>Electron gyromagnetic ratio, 28.024 MHz per mT.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}\frac{H}{h} = \Cb{D}\,S_z^2 + \Cg{E}\,(S_x^2 - S_y^2) + \Co{\gamma}\,\mathbf B\cdot\mathbf S  \\ \;\;\Rightarrow\;\; f_\pm \approx \Cb{D} \pm \Co{\gamma} B_\parallel \quad (B_\perp \text{ small})\end{gathered}"></div>
+  <p class="say">In words: without a field, m<sub>s</sub> = 0 is the lowest level and the ±1 pair sits D above it, so the spin absorbs microwaves near 2.87 GHz. A field along the NV axis pushes +1 up and −1 down by γB<sub>∥</sub>, splitting one resonance into two. A field across the axis mixes the levels instead; then both lines shift up and the simple ± rule fails, so the figures below solve the full 3×3 matrix.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 1 mT along the NV axis</p>
+    <div class="eq" data-tex="f_\pm = 2870.6 \pm 28.0 \;\Rightarrow\; 2842.6 \text{ and } 2898.6 \text{ MHz}, \qquad \Delta f = 56.0 \text{ MHz}"></div>
+    <div class="mean"><b>→ Meaning.</b> The Earth's field (~0.05 mT) moves the lines only ±1.4 MHz. The lab coils give 1–6 mT, tens of MHz.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>α = 0 (field along the axis): two straight lines D ± γB.</li><li>α = 90° (field across the axis): both lines rise and barely split at small B.</li><li>Compare the dashed linear rule with the exact curves.</li></ol></div>
+    <div class="ctl">
+      <label>angle α between B and the NV axis <input type="range" id="i2a" min="0" max="90" step="1" value="0"><output id="o2a"></output></label>
+      <label>B <input type="range" id="i2b" min="0" max="6" step="0.05" value="1"><output id="o2b"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Energy levels of the three spin states and the two transition frequencies versus field, for the chosen angle"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> D = 2.87 GHz at zero field; a field along the axis splits it into D ± γB<sub>∥</sub>, 28 MHz per mT.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="ODMR: light reads the spin"><span class="no">3</span>Light reads the spin: the ODMR dip</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A photodiode cannot see a 2.87 GHz spin flip. How does the red glow report it?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>ODMR</dt><dd><b>optically detected magnetic resonance</b>: sweep the microwave frequency, watch the red light.</dd>
+    <dt>ISC</dt><dd><b>intersystem crossing</b>: the excited m<sub>s</sub> = ±1 states often detour through dark singlet states and return to m<sub>s</sub> = 0.</dd>
+    <dt>PL</dt><dd>photoluminescence: the red glow (650–800 nm).</dd>
+    <dt>C, w</dt><dd>contrast (dip depth) and FWHM linewidth of the dip.</dd>
+  </dl></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 210" role="img" aria-label="Level diagram: green light excites the triplet ground state to the excited triplet, red light comes back; from the plus or minus one states a dark path through singlet states returns to m s equal zero; microwaves drive zero to plus or minus one" style="font-family: var(--sans);">
+      <g stroke="var(--ink)" stroke-width="2.5"><path d="M60 170H200"/><path d="M60 150H200"/><path d="M60 40H200"/><path d="M60 24H200"/><path d="M300 100H380"/><path d="M300 130H380"/></g>
+      <text x="30" y="174" font-size="11" fill="var(--ink)">m=0</text><text x="24" y="154" font-size="11" fill="var(--ink)">m=±1</text><text x="210" y="168" font-size="11" fill="var(--muted)">³A₂ ground</text><text x="210" y="36" font-size="11" fill="var(--muted)">³E excited</text><text x="390" y="118" font-size="11" fill="var(--muted)">singlets (dark)</text>
+      <path d="M90 170V44" stroke="#3aa055" stroke-width="3"/><text x="96" y="110" font-size="10.5" fill="#3aa055">520 nm</text>
+      <path d="M140 40C150 80 130 120 145 168" fill="none" stroke="var(--fa)" stroke-width="3"/><text x="150" y="110" font-size="10.5" fill="var(--fa)">red PL</text>
+      <path d="M200 26L300 98" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/><path d="M300 132L200 168" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="236" y="72" font-size="10" fill="var(--muted)">ISC (from ±1)</text><text x="230" y="168" font-size="10" fill="var(--muted)">back to 0</text>
+      <path d="M180 168V152" stroke="var(--vio)" stroke-width="2.5"/><text x="168" y="196" font-size="10.5" fill="var(--vio)">microwaves 0 ↔ ±1</text>
+      <g transform="translate(520,30)"><path d="M0 40H70Q80 40 84 90Q90 120 96 90Q100 40 110 40H220" fill="none" stroke="var(--fa)" stroke-width="2.5"/><text x="0" y="24" font-size="11" fill="var(--ink)">red light vs microwave frequency</text><text x="96" y="140" font-size="10.5" fill="var(--muted)" text-anchor="middle">resonance: ~2% darker</text></g>
+    </svg>
+  </div>
+  <p class="say">In words: green light lifts the spin to the excited state and red light comes back. From m<sub>s</sub> = 0 this cycle is almost always bright. From ±1 the spin often takes the dark detour (ISC) and lands back in 0. So the light both prepares m<sub>s</sub> = 0 and reads it out: when the microwaves hit a resonance they move population into ±1 and the glow dims. More microwave power deepens the dip but also broadens it.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the class zero-field scan (22 October 2025)</p>
+    <div class="eq" data-tex="\begin{gathered}\text{two dips at } D \pm E = 2868.1,\ 2873.1 \text{ MHz} \\ D = 2870.6 \text{ MHz},\ E = 2.5 \text{ MHz},\ C = 2.1\%,\ w = 4.0 \text{ MHz}\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Matches the slides' "~2%" RF on/off change. The 5 MHz splitting at zero field is strain (or a small stray field), not the Earth's field alone. The fit (R² 0.97) gives D and E for all later fits.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Raise microwave power: the dip deepens, then saturates while it keeps broadening.</li><li>Change E: the two lines move apart; E = 2.5 MHz fits the data.</li></ol></div>
+    <div class="ctl">
+      <label>microwave power (× saturation) <input type="range" id="i3p" min="-1.5" max="1.5" step="0.05" value="0.3"><output id="o3p"></output></label>
+      <label>strain E <input type="range" id="i3e" min="0" max="5" step="0.1" value="2.5"><output id="o3e"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Real zero-field ODMR scan with the model dip pair for the chosen microwave power and strain"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="src">Data: Student-report/…/Module 4/csv/-A_-_0deg_20251022_142231.csv (no names), normalized to its baseline. Fit: tools/ch13_data.py. Power model: C = C∞ s/(1+s), w = w₀√(1+s), set to match the data at the default.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Green light prepares and reads m<sub>s</sub> = 0; resonant microwaves dim the red glow by ~2%.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="One pair, one field"><span class="no">4</span>One pair of dips gives one field component</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Given two dips, how much field is there?</p></div>
+  <div class="eq" data-tex="\Cb{B_\parallel} = \frac{\Co{\Delta f}}{2\gamma} = \frac{f_+ - f_-}{2 \times 28.024\ \text{MHz/mT}}"></div>
+  <p class="say">In words: each line moves by γB<sub>∥</sub> in opposite directions, so their distance is 2γB<sub>∥</sub>. Using the distance (not the shift from 2870) cancels anything that moves both lines together, such as temperature changing D. One NV orientation reports only the field component along its own axis.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: axial coil at 0.25 A, the outer pair</p>
+    <div class="eq" data-tex="\Delta f = 2899.0 - 2839.5 = 59.5 \text{ MHz} \;\Rightarrow\; B_\parallel = \frac{59.5}{56.05} = 1.06 \text{ mT}"></div>
+    <div class="mean"><b>→ Meaning.</b> The full fit (§6) gives |B| = 1.11 mT at 9.5° from one NV axis, so B<sub>∥</sub> = 1.10 mT. The small outer dips belong to the one orientation nearly parallel to the field.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Drag the two cursors onto the outer dips: read B<sub>∥</sub>.</li><li>Put them on the inner pair instead: a smaller projection (another orientation).</li></ol></div>
+    <div class="ctl"><div class="seg" id="g4"><span>scan</span><button type="button" data-v="a1" aria-pressed="true">axial 0.25 A</button><button type="button" data-v="t2" aria-pressed="false">transverse 1 A</button></div></div>
+    <canvas id="cv4" aria-label="Real ODMR scan with two draggable frequency cursors"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+    <p class="src">Data: …/Module 4/csv/0.25A_T_0deg_20251022_153819.csv and 1A_L_30deg_20251022_151634.csv. The file letters L/T are swapped (§7).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> B<sub>∥</sub> = Δf / 2γ: 56 MHz of splitting per mT along that NV axis.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Four orientations"><span class="no">5</span>Four orientations: one field, up to eight dips</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why does one magnet give two, four or eight dips depending on its direction?</p></div>
+  <div class="eq" data-tex="\begin{gathered}B_{\parallel,i} = \mathbf B \cdot \hat n_i, \quad i = 1..4 \\ \mathbf B \parallel \hat n_1:\ \{1, \tfrac13, \tfrac13, \tfrac13\}\,B \\ \mathbf B \perp \hat n_1:\ \{0,\ 0.943\cos(\varphi - \varphi_i)\}\,B\end{gathered}"></div>
+  <p class="say">In words: each of the four orientations sees its own projection. With the field along one NV (our axial coil, along the beam), that NV gives the outer pair and the other three, all at 109.5°, share one third of the field: an inner pair three times closer. With the field across the beam, the beam-axis NV sees nothing (a central dip) and the other three depend on the field's angle φ in the plane: rotating the diamond moves them. Along a cube axis [100], all four see 1/√3 and merge into one pair.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 1 mT along NV1</p>
+    <div class="eq" data-tex="\text{outer: } \approx 2870.6 \pm 28, \qquad \text{inner (3 orientations): } \approx 2870.6 \pm 9.3 \text{ MHz}"></div>
+    <div class="mean"><b>→ Meaning.</b> The inner dips are three times deeper (three orientations overlap). This is the pattern in the course PDF (Figure 2) and in the instructor's 0.4 A slide below. The inner lines are electronic lines of other NVs, not hyperfine lines.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Presets: along NV1, across NV1, along [100].</li><li>Across NV1, turn φ: the three outer pairs move; at some φ two coincide.</li><li>Raise B: the transverse-field lines bend upward (not ±).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>preset</span><button type="button" data-v="ax" aria-pressed="true">along NV1</button><button type="button" data-v="tr" aria-pressed="false">across NV1</button><button type="button" data-v="c" aria-pressed="false">along [100]</button></div>
+      <label>|B| <input type="range" id="i5b" min="0" max="5" step="0.05" value="1"><output id="o5b"></output></label>
+      <label>θ from NV1 <input type="range" id="i5t" min="0" max="90" step="0.5" value="0"><output id="o5t"></output></label>
+      <label>φ <input type="range" id="i5p" min="0" max="120" step="1" value="0"><output id="o5p"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="The four NV axes and the field direction, and the resulting eight resonance lines and model spectrum"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch13/slide-axial.jpg" alt="Instructor ODMR plot at 0.4 A on the longitudinal coil"><figcaption>Instructor's example, 0.4 A on the longitudinal (axial) coil: the inner pair at about 2.855 and 2.888 GHz; the outer pair lies outside this window.<span class="src">Source: NVD Magnetometry slides, slide 52</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch13/slide-transverse.jpg" alt="Instructor ODMR plot at 1.2 A on the transverse coils"><figcaption>Instructor's example, 1.2 A on the transverse coils: several pairs and a central dip.<span class="src">Source: same slides, slide 45</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Four orientations → four projections → up to four pairs; along NV1: outer pair + 3× inner pair at B/3.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Fitting the real spectra"><span class="no">6</span>Fitting the real spectra</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>From a measured spectrum, can we recover the field's size and direction?</p></div>
+  <div class="eq" data-tex="y(f) = 1 - \sum_{i=1}^{4} \Cv{a_i} \sum_{\pm} \frac{1}{1 + \left[\dfrac{f - f_{\pm,i}(\Cb{B}, \Cb{\theta}, \Cb{\varphi})}{w/2}\right]^2}"></div>
+  <p class="say">In words: for each trial field (size B, direction θ, φ), compute the eight exact line positions, put a Lorentzian dip of width w on each, and let each orientation have its own depth a<sub>i</sub> (microwave and light polarization make some orientations dimmer). The best field minimizes the squared difference to the data. The program searched a grid of B, θ, φ and refined it; D and E come from the zero-field scan.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: transverse coil, 1 A, rotation 90°</p>
+    <div class="eq" data-tex="\begin{gathered}|\mathbf B| = 1.81 \text{ mT}, \quad \text{angles to the four NV axes } 31^\circ, 40^\circ, 85^\circ, 90^\circ \\ R^2 = 0.97\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Two orientations sit almost perpendicular to the field: they make the deep central doublet. The other two give the outer dips. Only the angles to the four axes are determined; which crystal axis points along the beam is not (the slides say [111]).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pick a scan and press <b>best fit</b>: the model lines sit on the dips.</li><li>Move B by ±10%: R² drops quickly. That is the fit's precision.</li><li>Axial 1 A: a wide, noisy scan; the fit is weaker (R² 0.70).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g6"><span>scan</span><button type="button" data-v="a1" aria-pressed="true">axial 0.25 A</button><button type="button" data-v="a2" aria-pressed="false">axial 0.5 A</button><button type="button" data-v="a3" aria-pressed="false">axial 1 A</button><button type="button" data-v="t1" aria-pressed="false">trans. 0.5 A</button><button type="button" data-v="t2" aria-pressed="false">trans. 1 A, 30°</button><button type="button" data-v="t3" aria-pressed="false">trans. 1 A, 90°</button><button type="button" data-v="t4" aria-pressed="false">trans. 1.5 A</button></div>
+      <label>|B| <input type="range" id="i6b" min="0" max="5" step="0.01" value="1.11"><output id="o6b"></output></label>
+      <label>θ <input type="range" id="i6t" min="0" max="90" step="0.5" value="9.5"><output id="o6t"></output></label>
+      <label>φ <input type="range" id="i6p" min="0" max="120" step="0.5" value="35.5"><output id="o6p"></output></label>
+      <label>w <input type="range" id="i6w" min="2" max="12" step="0.5" value="5"><output id="o6w"></output></label>
+      <button type="button" id="b6fit">Best fit</button>
+    </div>
+    <canvas id="cv6" aria-label="Real ODMR scan with the model spectrum and the eight line positions for the chosen field"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+    <p class="src">Data: …/Module 4/csv/ (22 October 2025, no names): 0.25A_T_0deg_153819, 0.5A_T_0deg_153944, 1A_T_0deg_154423, 0.5A_L_-deg_144920, 1A_L_30deg_151634, 1A_L_90deg_152644, 1.5A_L_-deg_150217. Axial 0.5 and 1 A use the 0.25 A direction (same coil) and fit only |B|. Fits: tools/ch13_data.py.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Exact 8-line model + Lorentzians + per-orientation depth → |B| and its angles to the four NV axes.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Coil fields"><span class="no">7</span>Coil fields: fits against the solenoid formula</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How much field should 1 A give, and do the fits agree?</p></div>
+  <div class="eq" data-tex="B = \frac{\mu_0 n I}{2}\left[\frac{r + l}{\sqrt{(r+l)^2 + a^2}} - \frac{r - l}{\sqrt{(r-l)^2 + a^2}}\right] \quad (n = \text{turns}/2l,\ a = \text{radius},\ r = \text{distance})"></div>
+  <p class="say">In words: this is the course's integral over the windings of a short solenoid, done in closed form. For the axial coil the diamond is at the center (r = 0). For each transverse coil the diamond is 13.75 mm from the coil center. The fitted |B| should be proportional to the current, with the slope given by the formula.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: slopes</p>
+    <div class="eq" data-tex="\begin{gathered}\text{axial: fit } 4.23 \text{ mT/A vs formula } 4.31 \ (92 \text{ turns}),\ 4.68 \ (100) \\ \text{transverse: fit } 1.82 \text{ vs } 4.02 \text{ (pair)},\ 2.01 \text{ (one coil)}\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The axial coil agrees within 2% with the 92-turn setup. The transverse field is about half the pair formula, as if only one coil acted or the coils sat farther away. The instructor's 0.4 A axial slide (inner pair ~33 MHz apart → B ≈ 1.77 mT) gives 4.4 mT/A, a third check. Note: in the class files the letters L and T are swapped; the report itself says the axes were mixed up, and the fits show the "T" files carry the axial pattern.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Left: fitted points on straight lines through zero.</li><li>Right: move the transverse coils (distance r). Where would the pair give the measured 1.82 mT/A?</li></ol></div>
+    <div class="ctl"><label>transverse coil distance r <input type="range" id="i7r" min="6" max="30" step="0.25" value="13.75"><output id="o7r"></output></label></div>
+    <canvas id="cv7" aria-label="Fitted field versus coil current for the axial and transverse coils with formula lines, and transverse field per ampere versus coil distance"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+    <p class="src">Coil data: course_files_ORIGINAL/Module 4 NVD magnetometer/Setup specifications for magnetic field calculation.pdf (axial 92 or 100 turns, radius 12 mm, length 12 mm; transverse 150 turns, radius 8 mm, length 15 mm, 13.75 mm). Fits: §6.</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch13/axial-coil.jpg" alt="Diamond inside the axial coil"><figcaption>The diamond at the center of the axial (longitudinal) coil.<span class="src">Source: NVD Magnetometry slides, slide 49</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch13/transverse-coils.jpg" alt="Transverse coils near the diamond"><figcaption>Transverse coils brought close to the diamond.<span class="src">Source: same slides, slide 37</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Axial: 4.23 mT/A measured vs 4.31 predicted. Transverse: 1.82 vs 4.02, an open question.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Hyperfine and sensitivity"><span class="no">8</span>Hyperfine lines and sensitivity</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What sets the smallest field change we can see, and why don't we see the ¹⁴N triplets of the course PDF?</p></div>
+  <div class="eq" data-tex="\begin{gathered}\delta B \approx \frac{\sigma}{\gamma \cdot \max|dy/df|} = \frac{\sigma\, w}{1.3\, \gamma\, C} \\ \text{hyperfine: each line} \to 3 \text{ lines } 2.16 \text{ MHz apart}\end{gathered}"></div>
+  <p class="say">In words: we sense a field by watching the signal on the steep side of a dip. A deeper (C) and narrower (w) dip, and less noise per point (σ), give a smaller detectable field. The ¹⁴N nucleus (spin 1) splits every line into three, 2.16 MHz apart; they are visible only when w is below about 2.5 MHz (a dip between them appears at w ≈ 2.7 MHz), which needs low microwave and laser power.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the zero-field scan</p>
+    <div class="eq" data-tex="\sigma = 0.059\%,\ w = 4.0 \text{ MHz},\ C = 2.1\% \;\Rightarrow\; \delta f = 87 \text{ kHz} \;\Rightarrow\; \delta B \approx 3 \ \mu\text{T per point}"></div>
+    <div class="mean"><b>→ Meaning.</b> About 1/20 of the Earth's field per frequency point, with a simple photodiode and oscilloscope. Our 4–9 MHz lines hide the 2.16 MHz triplets. The newer automated sweep of 14 August 2026 (1 MHz steps, 3 dBm) shows a 0.55% dip: a different spot and power, and steps too coarse for hyperfine lines.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Lower the linewidth: below ~2.7 MHz the triplet starts to appear.</li><li>Watch δB: narrower lines give better sensitivity.</li></ol></div>
+    <div class="ctl"><label>linewidth w <input type="range" id="i8w" min="0.5" max="8" step="0.1" value="4"><output id="o8w"></output></label></div>
+    <canvas id="cv8" aria-label="Hyperfine triplet for the chosen linewidth, and the real automated sweep of 14 August 2026"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+    <p class="src">Right panel data: Y:/Programming/02-UMD/ENEE493/NVD/NVD_measure-1/NVD_measure/measurements/20260814_162440_high_sensitivity_3dbm (processed csv).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> δB ≈ σw / (1.3 γ C): ~3 µT per point here. Hyperfine triplets need w ≲ 2.5 MHz.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 4)</h2>
+  <div class="warn"><p class="tag">SAFETY (LAB 4 INSTRUCTIONS AND SLIDES)</p><p>520 nm laser (~2.6 mW measured in 2025): keep the beam inside the cage, never look into it, block stray reflections. The coils heat up at higher current (reported in 2025): use constant-current mode, stay within the planned currents (the slides go to 1.4 A), and switch off between runs. Tape crocodile clips so they cannot short.</p></div>
+  <div class="tbl"><table>
+    <caption>Equipment</caption>
+    <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>520 nm laser, two mirrors, Thorlabs cage and alignment plate</td><td>Green excitation along the cage axis</td></tr>
+      <tr><td>NV diamond ([111] slice) on XYZ + rotation stage, lens</td><td>The sensor; focus and rotation</td></tr>
+      <tr><td>Dichroic mirror, long-pass/band-pass filter, photodiode (2025: PDA36A2)</td><td>Separate and detect the red PL</td></tr>
+      <tr><td>Plugable digital microscope with a red filter</td><td>See the spot on the diamond</td></tr>
+      <tr><td>Rigol DSG830 signal generator, coax, microwave loop</td><td>Microwaves at 2.7–3.0 GHz, 0 dBm</td></tr>
+      <tr><td>Agilent DSO-X 2014A oscilloscope</td><td>Reads the PL voltage (scale and offset needed by the program)</td></tr>
+      <tr><td>Korad KA3005P supply, axial coil (blue wires), transverse coils (yellow wires)</td><td>Bias fields, constant current</td></tr>
+      <tr><td>Python (Spyder): NVD_InsOp_Dec2024_v3.py</td><td>Sweeps the generator, reads the scope, saves csv + plot</td></tr>
+      <tr><td>Thorlabs power meter</td><td>Laser power</td></tr>
+    </tbody>
+  </table></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch13/bench.jpg" alt="NV magnetometry bench"><figcaption>The bench: setup, generator, oscilloscope, supply.<span class="src">Source: NVD Magnetometry slides, slide 2</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch13/given.jpg" alt="NV setup on the breadboard"><figcaption>What you are given: the cage system on the breadboard.<span class="src">Source: slide 3</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch13/detector.jpg" alt="Detector after the dichroic mirror"><figcaption>Photodiode after the dichroic mirror.<span class="src">Source: slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch13/mw-loop.jpg" alt="Microwave loop centered on the diamond"><figcaption>Microwave loop centered on the diamond.<span class="src">Source: slide 24</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch13/camera.jpg" alt="Camera behind the diamond mount"><figcaption>Digital microscope behind the diamond mount.<span class="src">Source: slide 12</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch13/odmr-software.jpg" alt="Python program output with an ODMR plot"><figcaption>The acquisition program and its ODMR plot.<span class="src">Source: slide 36</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 4)</h2>
+  <p class="note">Lab 4 instructions (4.1–4.8) with details from the slides. Record every file name with the coil you really used.</p>
+  <ol class="steps">
+    <li><label><input type="checkbox" data-key="1">Laser on (4.1)</label><ul><li>Power the 520 nm laser; measure the power with the power meter (centered on the head).</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">Align (4.2)</label><ul><li>Mirror 1 → alignment plate at position 1, mirror 2 → position 2; alternate until both are centered. Look for the red spot through a red filter.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Microscope (4.3)</label><ul><li>Plugable viewer: center the spot on the diamond (X, Y); add an ND filter against saturation; move Z for the smallest spot.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">Detector (4.4)</label><ul><li>Find the red spot after the dichroic with a white card; place the detector; maximize the signal on the scope; record scale and offset.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">Microwaves (4.5)</label><ul><li>Center the loop on the diamond. 0 dBm, 2.873 GHz, RF on/off: ~2% change. Bring a small magnet close and watch the level change.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">Sweep (4.6)</label><ul><li>Spyder → NVD_InsOp_Dec2024_v3.py. Enter start/stop/step (kHz), angle, coil (L/T), scope scale and offset, remarks. csv saved per sweep.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Axial coil (4.7)</label><ul><li>Slide the longitudinal coil until the diamond is at its center; blue wires; constant current. Sweep at 0, 0.5, 1 A (slides: 0–1.4 A in 0.2 A steps); at 1 A rotate the diamond.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">Transverse coils (4.8)</label><ul><li>Move the axial coil back, bring the transverse coils in (axes through the diamond); yellow wires. 0.25, 0.5, 1, 1.5 A; at one current rotate in 30° steps (0–120°).</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">Widen the window (suggestion)</label><ul><li>At ≥ 1 A the outer lines leave 2.82–2.92 GHz: sweep 2.70–3.04 GHz so every pair is inside.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Starting values: the 22 October 2025 scans. Replace them with your own.</p>
+  <div class="tbl datain"><table>
+    <caption>A. One pair → B along that NV axis</caption>
+    <thead><tr><th>f₋ (MHz)</th><th>f₊ (MHz)</th><th>midpoint</th><th>Δf</th><th>B∥ = Δf/2γ</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_l" value="2839.5" step="any"></td><td><input type="number" id="a_h" value="2899.0" step="any"></td><td class="out" id="a_m"></td><td class="out" id="a_d"></td><td class="out" id="a_b"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. Coil formula</caption>
+    <thead><tr><th>turns</th><th>radius a (mm)</th><th>length 2l (mm)</th><th>distance r (mm)</th><th>current (A)</th><th>B per coil</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_n" value="92" step="any"></td><td><input type="number" id="b_a" value="12" step="any"></td><td><input type="number" id="b_l" value="12" step="any"></td><td><input type="number" id="b_r" value="0" step="any"></td><td><input type="number" id="b_i" value="1" step="any"></td><td class="out" id="b_b"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. Sensitivity</caption>
+    <thead><tr><th>dip depth C (%)</th><th>FWHM w (MHz)</th><th>noise σ (% of baseline)</th><th>δf</th><th>δB</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_c" value="2.09" step="any"></td><td><input type="number" id="c_w" value="4" step="any"></td><td><input type="number" id="c_s" value="0.059" step="any"></td><td class="out" id="c_f"></td><td class="out" id="c_b"></td></tr></tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Report Δf → B∥ for each pair, |B| vs current with the coil formula, and δB from C, w and the noise.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>Why are there resonances near 2.87 GHz with no field? Why does the zero-field scan show two dips 5 MHz apart?</li>
+    <li>Why does the PL get darker, not brighter, on resonance?</li>
+    <li>With 1 mT along NV1, predict all line positions. Why are the inner dips about three times deeper?</li>
+    <li>With the field across NV1, why is there always a central dip? What happens to the other lines as you rotate the diamond?</li>
+    <li>Your transverse fit gives 1.82 mT/A but the formula gives 4.02 mT/A for the pair. List three possible reasons and how to test each.</li>
+    <li>How would you change the setup to resolve the 2.16 MHz hyperfine lines, and what would it cost in signal?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Zero-field splitting, strain</td><td>D, E</td><td>D = 2870.6 MHz, E = 2.5 MHz</td></tr>
+      <tr><td>Zeeman shift</td><td>f± ≈ D ± γB∥</td><td>γ = 28.024 MHz/mT</td></tr>
+      <tr><td>Field from a pair</td><td>B∥ = Δf/2γ</td><td>59.5 MHz → 1.06 mT</td></tr>
+      <tr><td>Along NV1</td><td>projections 1, ⅓, ⅓, ⅓</td><td>outer + 3× inner pair</td></tr>
+      <tr><td>ODMR contrast, width</td><td>C, w</td><td>2.1%, 4.0 MHz (zero field)</td></tr>
+      <tr><td>Coil slope</td><td>solenoid formula</td><td>axial 4.23 (4.31) mT/A; transverse 1.82 (4.02)</td></tr>
+      <tr><td>Sensitivity</td><td>σw / 1.3γC</td><td>~3 µT per point</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>CW-ODMR</dt><dd>continuous-wave optically detected magnetic resonance.</dd>
+    <dt>FWHM</dt><dd>full width at half maximum.</dd>
+    <dt>ISC</dt><dd>intersystem crossing.</dd>
+    <dt>NV⁻</dt><dd>negatively charged nitrogen-vacancy center.</dd>
+    <dt>PL</dt><dd>photoluminescence.</dd>
+    <dt>ZFS</dt><dd>zero-field splitting (D).</dd>
+    <dt>³A₂, ³E</dt><dd>symmetry labels of the triplet ground and excited states (3 = spin multiplicity 2S + 1).</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): Module_4_NVD_magnetometer_export/Lab 4 NVD_magnetometry.docx · NVD Magnetometry.pptx · Lab 4 - Introduction.pptx · NV_Teaching_Module_Intro_revised (1).pdf · NV_Diamond_Theory_English.md · Four_ODMR_Peaks_Axial_Field_English.md · MATLAB/NVPeaksMz_allNVs_misaligned.m · course_files_ORIGINAL/Module 4 NVD magnetometer/Setup specifications for magnetic field calculation.pdf · Student-report/…/Module 4/csv and lab 4 report.docx (Fall 2025, no names) · Y:/Programming/02-UMD/ENEE493/NVD/NVD_measure-1 (2026-08-14 sweep). Review: M. W. Doherty et al., Physics Reports 528, 1 (2013). Numbers: tools/ch13_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch13_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch13.js"></script>
+</body>
+</html>

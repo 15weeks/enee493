@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 15 · SQUID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="15" data-base="ch15-squid">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 15 · PART IV</p>
+  <h1>SQUID</h1>
+  <p class="topic">Superconductivity, Josephson junctions, flux quantization, the dc SQUID, V–Φ curves, the flux-locked loop, and the road to qubits</p>
+  <p class="lead">A superconducting ring with two weak links turns a magnetic flux into a voltage that repeats every flux quantum, h/2e = 2.07 × 10⁻¹⁵ Wb. Lab 5 uses Mr. SQUID, a YBCO high-temperature SQUID that works in liquid nitrogen (77 K). Part 1 watches the device become superconducting while it cools and measures its Josephson junctions; Part 2 measures the periodic V–Φ curve and linearizes it with a flux-locked loop. The class data of 29 October and 12 November 2025 give every number below. The same Josephson junction, made much smaller and cooled to millikelvin, is the heart of the superconducting qubits of chapter 14.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: superconductivity, R versus T, Josephson junction, dc SQUID, V-Phi, beta L, flux-locked loop, qubits, experiment" style="font-family: var(--sans);">
+      <defs><marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 50Q60 54 80 60L86 84H112" fill="none" stroke="var(--fa)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① R → 0 at T_c</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">YBCO, 77 K · §1–2</text></g></a>
+      <a href="#s3"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 92L56 70H84L110 48" fill="none" stroke="var(--sig)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Josephson junction</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">I_c = 18.5 µA · §3</text></g></a>
+      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><rect x="44" y="48" width="52" height="38" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M44 62H96" stroke="var(--fa)" stroke-width="5" stroke-dasharray="4 40"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ dc SQUID</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">period Φ₀ · §4–5</text></g></a>
+      <a href="#s7"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 86L110 50" stroke="var(--ok)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Flux-locked loop</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">linear field meter · §7</text></g></a>
+      <a href="#s8"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="68" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">|0⟩ |1⟩</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ To qubits</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§8</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m15a)"/><path d="M310 82H322" marker-end="url(#m15a)"/><path d="M464 82H476" marker-end="url(#m15a)"/><path d="M618 82H630" marker-end="url(#m15a)"/></g>
+      <a href="#s6"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="240" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Real device: I_cR_N = 43 µV, ΔV = 7 µV, β_L three ways</text><text x="240" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">thermal noise at 77 K matters · §6</text></a>
+      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 5</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Superconductivity"><span class="no">1</span>Superconductivity and YBCO</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What changes when a material becomes superconducting, and why can we study it with liquid nitrogen?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>T<sub>c</sub></dt><dd>Critical temperature: below it the material is superconducting.</dd>
+    <dt>YBCO</dt><dd>YBa<sub>2</sub>Cu<sub>3</sub>O<sub>7−δ</sub>, a copper-oxide superconductor with T<sub>c</sub> ≈ 90 K (discovered 1987).</dd>
+    <dt>Cooper pair</dt><dd>Two electrons bound together; all pairs share one quantum phase.</dd>
+    <dt>LN<sub>2</sub></dt><dd>Liquid nitrogen, boiling at 77 K.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}R = 0 \;(T < T_c), \qquad \Psi = \sqrt{n_s}\, e^{i\theta} \;\;(\text{one macroscopic wavefunction}) \\ \text{charge } 2e\end{gathered}"></div>
+  <p class="say">In words: below T<sub>c</sub> electrons pair up and condense into a single quantum state described by one wavefunction with a phase θ. A current then flows with no resistance, and magnetic fields are pushed out (the Meissner effect). Because the carriers have charge 2e and the phase must be single-valued around a ring, the flux through a superconducting ring comes in units of h/2e. Old superconductors needed liquid helium (4 K); YBCO works in liquid nitrogen, which is cheap and safe enough for a teaching lab.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the flux quantum</p>
+    <div class="eq" data-tex="\Phi_0 = \frac{h}{2e} = \frac{6.626 \times 10^{-34}}{2 \times 1.602 \times 10^{-19}} = 2.07 \times 10^{-15} \text{ Wb} = 2.07 \text{ mT} \cdot \mu\text{m}^2"></div>
+    <div class="mean"><b>→ Meaning.</b> A field of 2 mT through a 1 µm² loop is one flux quantum. The Earth's field (50 µT) through a 24 µm hole is already 14 Φ<sub>0</sub>, and with the washer's flux focusing about 100 Φ<sub>0</sub>: the SQUID needs a magnetic shield.</div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch15/probe-tip.jpg" alt="Mr SQUID probe tip with the SQUID chip"><figcaption>The end of the Mr. SQUID probe that holds the YBCO SQUID chip and coils.<span class="src">Source: Mr SQUID part 1 instructions, slide 4</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch15/dewar.jpg" alt="Liquid nitrogen in the dewar"><figcaption>Liquid nitrogen in the dewar (77 K).<span class="src">Source: same slides, slide 20</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Below T<sub>c</sub>: zero resistance, one phase, charge 2e → flux quantum Φ<sub>0</sub> = h/2e = 2.07 × 10⁻¹⁵ Wb.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="R(T) while cooling"><span class="no">2</span>Watching the transition: R(T) while cooling</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do we see the superconducting transition with a thermometer that is only a diode?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>diode thermometer</dt><dd>A silicon diode at constant current (~10 µA): its forward voltage rises as it cools.</dd>
+    <dt>R(0)</dt><dd>Slope dV/dI of the V–I curve near zero current.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}T \approx T_1 + (V_d - V_1)\,\frac{T_2 - T_1}{V_2 - V_1} = 294.45 \text{ K} - 793.6 \tfrac{\text{K}}{\text{V}}\,(V_d - 0.706 \text{ V}) \\ R(0) = \left.\frac{dV}{dI}\right|_{I \approx 0}\end{gathered}"></div>
+  <p class="say">In words: the diode is calibrated at two points, room temperature and the bottom of the dewar (77 K), with a straight line in between. Then the probe is lowered a few millimeters at a time. At each step, once the diode voltage is stable, the slope of the SQUID's V–I curve near zero is its resistance. A real silicon diode is not exactly linear, so temperatures between the two points are approximate.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the class run of 29 October 2025</p>
+    <div class="eq" data-tex="38.4\ \Omega\ (294 \text{ K}) \to 18.4\ \Omega\ (85.7 \text{ K}) \to 2.4\ \Omega\ (79.4 \text{ K}) \to 0\ \Omega\ (77 \text{ K})"></div>
+    <div class="mean"><b>→ Meaning.</b> The resistance falls slowly like a metal, then collapses between about 86 and 79 K by this calibration (YBCO films are usually quoted near 90 K; the linear diode scale is the weak point). At 77 K the diode reads the same for steps 7–10, yet the zero-voltage region keeps growing: the students were still tuning the flux bias, which changes the critical current (§4).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Step through the probe positions: the V–I line gets less steep, then bends, then grows a flat zero-voltage part.</li><li>Warm traces are clipped at ±1000 µV by the display range; only the central slope is used.</li></ol></div>
+    <div class="ctl"><label>probe step <input type="range" id="i2s" min="0" max="12" step="1" value="0"><output id="o2s"></output></label></div>
+    <canvas id="cv2" aria-label="V-I curve of the chosen probe step, and resistance versus temperature for all steps"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+    <p class="src">Data: Student-report/…/Module 5/Part 1 Data/Slide45V706M0 … Slide45V980M10 (29 October 2025, no names); diode voltages from the lab report table. Numbers: tools/ch15_data.py.</p>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch15/diode-mount.jpg" alt="Diode sensor taped to the probe above the liquid nitrogen"><figcaption>The diode sensor on the probe, lowered step by step toward the liquid.<span class="src">Source: Mr SQUID part 1 instructions</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch15/diode-meter.jpg" alt="Diode with constant current source and meter"><figcaption>Diode thermometer: constant current and a voltmeter.<span class="src">Source: same slides</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> R(0) from the V–I slope, T from a two-point diode line: 38 Ω at room temperature → 0 Ω at 77 K, drop near 80 K.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Josephson junction"><span class="no">3</span>The Josephson junction</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why does the cold V–I curve have a flat part, and what sets its width?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>φ</dt><dd>Phase difference of the superconducting wavefunction across the junction.</dd>
+    <dt>I<sub>c</sub>, R<sub>N</sub></dt><dd>Critical current and normal-state resistance of one junction.</dd>
+    <dt>RSJ</dt><dd><b>resistively shunted junction</b> model: an ideal junction in parallel with a resistor (YBCO grain-boundary junctions behave this way).</dd>
+  </dl></div>
+  <div class="eq" data-tex="I_s = \Cb{I_c} \sin\varphi, \qquad V = \frac{\hbar}{2e}\frac{d\varphi}{dt}, \qquad \langle V \rangle = \Cr{R_N}\sqrt{I^2 - I_c^2}\ \ (|I| > I_c)"></div>
+  <p class="say">In words: a Josephson junction is a weak link between two superconductors. Up to I<sub>c</sub> a supercurrent flows with no voltage: the phase difference simply adjusts (the flat part). Above I<sub>c</sub> the phase must run, which means a voltage (and an oscillation at 483.6 MHz per µV, the ac Josephson effect); in the RSJ model the average voltage grows as √(I² − I<sub>c</sub>²) and approaches R<sub>N</sub>I. The SQUID has two junctions in parallel, so its flat part is 2I<sub>c</sub> wide on each side and its slope is R<sub>N</sub>/2. At 77 K thermal noise rounds the corners.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: step 10 (77 K, flux tuned for the widest flat part)</p>
+    <div class="eq" data-tex="\begin{gathered}\text{flat from } -37.6 \text{ to } +36.6\ \mu\text{A} \Rightarrow I_c = \tfrac14 \times 74.2 = 18.5\ \mu\text{A} \\ \text{slope } 1.15\ \Omega = R_N/2 \Rightarrow R_N = 2.3\ \Omega; \quad I_cR_N = 43\ \mu\text{V}\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The flat width is 4 I<sub>c</sub> (two junctions, swept to both signs), as the Mr. SQUID guide explains. I<sub>c</sub>R<sub>N</sub> = 43 µV is inside the 10–100 µV range the guide expects at 77 K; it sets how large the SQUID's voltage response can be (§5–6).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The model (red) with the fitted I<sub>c</sub> and R matches the data's flat part and slopes.</li><li>Add thermal rounding: the sharp corners soften like the measurement.</li><li>Lower I<sub>c</sub>: the flat part shrinks, like the warmer steps 7–9.</li></ol></div>
+    <div class="ctl">
+      <label>SQUID I<sub>c</sub> (2I<sub>c</sub>) <input type="range" id="i3i" min="0" max="60" step="0.5" value="37"><output id="o3i"></output></label>
+      <label>slope R<sub>N</sub>/2 <input type="range" id="i3r" min="0.5" max="2" step="0.01" value="1.15"><output id="o3r"></output></label>
+      <label>thermal rounding <input type="range" id="i3n" min="0" max="20" step="0.5" value="6"><output id="o3n"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Measured V-I curve at 77 K with the RSJ model for the chosen critical current, resistance and rounding"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="src">Data: …/Part 1 Data/Slide45V980M10MoreCurving.csv (offset of 3.5 µV removed). Model: RSJ average voltage, smoothed with a Gaussian in current for thermal rounding (a simple stand-in for the full thermal theory).</p>
+  </div>
+  <div class="photos two"><figure class="photo fit"><img src="assets/img/ch15/vi-screen.jpg" alt="Mr SQUID software showing the V-I curve with a flat zero-voltage part"><figcaption>The class V–I curve on the Mr. SQUID software (29 October 2025): the flat supercurrent part in the middle.<span class="src">Source: Student-report/…/Part 1 Data/GraphImages (no names)</span></figcaption></figure></div>
+  <p class="key"><b>One line to remember.</b> Junction: zero voltage up to I<sub>c</sub>, then √(I² − I<sub>c</sub>²) R<sub>N</sub>. Here I<sub>c</sub> = 18.5 µA, R<sub>N</sub> = 2.3 Ω, I<sub>c</sub>R<sub>N</sub> = 43 µV.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="The dc SQUID"><span class="no">4</span>Two junctions in a ring: the dc SQUID</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why does the critical current of the ring depend on the magnetic flux through it, with period Φ<sub>0</sub>?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>SQUID</dt><dd><b>superconducting quantum interference device</b>.</dd>
+    <dt>β<sub>L</sub></dt><dd>Screening parameter 2LI<sub>c</sub>/Φ<sub>0</sub>: how strongly the ring's own current pushes back on applied flux.</dd>
+    <dt>L</dt><dd>Inductance of the SQUID loop (Mr. SQUID: about 60 pH).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\varphi_1 - \varphi_2 = 2\pi \frac{\Phi}{\Phi_0} \;\Rightarrow\; I_c^{\text{SQUID}}(\Phi) = 2I_c \left|\cos\frac{\pi\Phi}{\Phi_0}\right| \quad (\beta_L \to 0)"></div>
+  <p class="say">In words: the two junctions are two paths for the same superconducting wave, like the two slits of an interferometer. Flux through the ring shifts the phase of one path relative to the other by 2πΦ/Φ<sub>0</sub>. When the paths are in phase the supercurrents add (2I<sub>c</sub>); at Φ = Φ<sub>0</sub>/2 they cancel. A real ring has inductance, so its circulating current screens part of the flux and the dip is not complete: the modulation is reduced roughly by 1/(1 + β<sub>L</sub>).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: Mr. SQUID's screening parameter</p>
+    <div class="eq" data-tex="\beta_L = \frac{2 L I_c}{\Phi_0} = \frac{2 \times 60\ \text{pH} \times 18.5\ \mu\text{A}}{2.07 \times 10^{-15}\ \text{Wb}} = 1.08"></div>
+    <div class="mean"><b>→ Meaning.</b> β<sub>L</sub> ≈ 1 is the design value for low noise. The critical current should then swing between 2I<sub>c</sub> and about half of that as the flux goes from 0 to Φ<sub>0</sub>/2.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move the flux: the flat part of the V–I curve widens and narrows with period Φ<sub>0</sub>.</li><li>Raise β<sub>L</sub>: the modulation of I<sub>c</sub> gets shallower.</li><li>Watch the bias line: at fixed current the voltage changes with flux. That is the next section.</li></ol></div>
+    <div class="ctl">
+      <label>flux Φ/Φ<sub>0</sub> <input type="range" id="i4f" min="0" max="2" step="0.01" value="0.25"><output id="o4f"></output></label>
+      <label>β<sub>L</sub> <input type="range" id="i4b" min="0" max="4" step="0.01" value="1.08"><output id="o4b"></output></label>
+      <label>bias current <input type="range" id="i4i" min="0" max="80" step="1" value="40"><output id="o4i"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="SQUID critical current versus flux, and V-I curves at the chosen flux with the bias line"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+    <p class="src">Model with the measured junction values (I_c = 18.5 µA, R_N = 2.3 Ω). The β_L reduction uses the simple 1/(1 + β_L) depth, not a full simulation.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Two junctions = interferometer for Cooper pairs: I<sub>c</sub>(Φ) ∝ |cos πΦ/Φ<sub>0</sub>|, period Φ<sub>0</sub>, depth ≈ 1/(1 + β<sub>L</sub>).</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="V–Φ measured"><span class="no">5</span>The V–Φ curve, measured</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What does the real V–Φ curve tell us about the coil and the SQUID's response?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>M</dt><dd>Mutual inductance between the modulation coil and the SQUID: flux per coil current.</dd>
+    <dt>ΔV</dt><dd>Peak-to-peak voltage modulation.</dd>
+    <dt>V<sub>Φ</sub></dt><dd>Transfer coefficient ∂V/∂Φ: volts per flux at the steepest point.</dd>
+  </dl></div>
+  <div class="eq" data-tex="M = \frac{\Phi_0}{\Delta I_{\text{period}}}, \qquad V_\Phi^{\max} \approx \frac{\pi\,\Delta V}{\Phi_0} \;\;(\text{sine})"></div>
+  <p class="say">In words: with the bias set just above the knee of the V–I curve, the program sweeps the current in the gold modulation coil. One period of the voltage is one flux quantum, so the period in coil current gives the coupling M. The steepest slope of the curve is where the SQUID is most sensitive; the flux-locked loop (§7) works there.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 12 November 2025</p>
+    <div class="eq" data-tex="\begin{gathered}\Delta I = 94.5\ \mu\text{A per } \Phi_0 \Rightarrow M = \frac{2.07 \times 10^{-15}}{94.5 \times 10^{-6}} = 21.9 \text{ pH} \\ \Delta V = 7.0\ \mu\text{V (sine fit)} \Rightarrow V_\Phi \approx 22\ \mu\text{V}/\Phi_0\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Six periods are visible across 580 µA of coil current. M = 22 pH is below the 37 pH nominal of the guide, so this probe's coil couples more weakly. ΔV = 7 µV (9 µV peak to peak with noise) is at the low end of the guide's 10–30 µV, which §6 explains with thermal noise.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Read the period between two maxima: 94.5 µA.</li><li>The steepest points (marked) are the best operating points for the flux-locked loop.</li></ol></div>
+    <div class="ctl"><label>marker Φ/Φ<sub>0</sub> <input type="range" id="i5m" min="-3" max="3" step="0.01" value="0.25"><output id="o5m"></output></label></div>
+    <canvas id="cv5" aria-label="Measured V-Phi curve with the sine fit and a marker"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">Data: …/Module 5/part 2 data/11_12_2025-13_43_26_slide14.csv (two traces, no names). Fit: sine with free period (tools/ch15_data.py, R² 0.95).</p>
+  </div>
+  <div class="photos two"><figure class="photo fit"><img src="assets/img/ch15/vphi-screen.jpg" alt="Mr SQUID software showing the V-Phi curve"><figcaption>A V–Φ capture on the Mr. SQUID software (12 November 2025): voltage in µV versus coil current in µA.<span class="src">Source: Student-report/…/part 2 data (no names)</span></figcaption></figure></div>
+  <p class="key"><b>One line to remember.</b> One V–Φ period = Φ<sub>0</sub>: 94.5 µA of coil current → M = 22 pH; ΔV ≈ 7 µV → V<sub>Φ</sub> ≈ 22 µV/Φ<sub>0</sub>.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="β_L three ways"><span class="no">6</span>β<sub>L</sub> three ways: thermal noise at 77 K</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Two textbook formulas for β<sub>L</sub> disagree on our device by a factor of six. Why?</p></div>
+  <div class="eq" data-tex="\begin{gathered}\text{(3-1)}\ \beta_L = \frac{2LI_c}{\Phi_0}, \qquad \text{(3-2)}\ \beta_L = \frac{4I_cR_N}{\pi\,\Delta V} - 1 \\ \text{(3-5)}\ \beta_L = \frac{4I_cR_N}{\pi\,\Delta V}\left(1 - 3.57\frac{\sqrt{k_BTL}}{\Phi_0}\right) - 1\end{gathered}"></div>
+  <p class="say">In words: (3-1) uses the loop inductance and the critical current. (3-2) infers β<sub>L</sub> from how much voltage modulation the junctions could give (I<sub>c</sub>R<sub>N</sub>) versus how much we see (ΔV); it assumes no thermal noise. At 77 K the thermal energy k<sub>B</sub>T is no longer tiny compared with the flux energy Φ<sub>0</sub>²/2L, noise washes out part of the modulation, and (3-2) overestimates β<sub>L</sub>. (3-5) adds the thermal correction given in the Mr. SQUID guide (a 1993 result it cites).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: our device (L = 60 pH, I<sub>c</sub> = 18.5 µA, I<sub>c</sub>R<sub>N</sub> = 42.6 µV, ΔV = 7.0 µV, T = 77 K)</p>
+    <div class="eq" data-tex="\begin{gathered}\text{(3-1)}\ 1.08, \qquad \text{(3-2)}\ \frac{4 \times 42.6}{\pi \times 7.0} - 1 = 6.7 \\ \text{(3-5)}\ 7.7 \times 0.564 - 1 = 3.4\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The thermal correction brings (3-2) a long way toward (3-1), as the guide's 44-device comparison shows. The remaining gap is within the uncertainties: L is a nominal value, the two junctions are not identical, and ΔV = 9 µV (raw peak to peak) would give 2.3.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Lower T toward 4 K: the thermal factor approaches 1 (0.90 at 4 K) and (3-5) moves toward (3-2). Low-T<sub>c</sub> SQUIDs had little of this problem.</li><li>Change ΔV: (3-2) and (3-5) move, (3-1) does not.</li></ol></div>
+    <div class="ctl">
+      <label>ΔV <input type="range" id="i6v" min="3" max="30" step="0.1" value="7"><output id="o6v"></output></label>
+      <label>L <input type="range" id="i6l" min="20" max="120" step="1" value="60"><output id="o6l"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="Screening parameter from the three formulas versus temperature"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> At 77 K thermal noise shrinks ΔV; correct for it (3-5) before comparing β<sub>L</sub> from modulation with 2LI<sub>c</sub>/Φ<sub>0</sub>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Flux-locked loop"><span class="no">7</span>The flux-locked loop: a linear magnetometer</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The V–Φ curve repeats every Φ<sub>0</sub>. How do we measure a field change of many flux quanta, linearly?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>FLL</dt><dd><b>flux-locked loop</b>: feedback that keeps the flux in the SQUID constant.</dd>
+    <dt>B<sub>Φ</sub></dt><dd>Field per flux quantum at the SQUID (Mr. SQUID: about 0.5 µT/Φ<sub>0</sub>).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Phi_{\text{ext}} + \Phi_{\text{fb}} \approx 0 \;\Rightarrow\; V_{\text{out}} = R_f I_{\text{fb}} \propto \Phi_{\text{ext}}, \qquad B = V_{\text{out}} \cdot \frac{B_\Phi}{(V/\Phi_0)}"></div>
+  <p class="say">In words: the SQUID is held at its steepest point. When outside flux moves it off that point, an integrator drives current into a feedback coil until the flux is back. The feedback current, read as a voltage across a 10 kΩ resistor, is then proportional to the outside flux, with no periodicity and over many Φ<sub>0</sub>. One measured number, volts per Φ<sub>0</sub>, calibrates it; B<sub>Φ</sub> turns it into tesla.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the MS-FLL manual's power-line measurement</p>
+    <div class="eq" data-tex="\begin{gathered}0.62\ \tfrac{\text{V}}{\Phi_0} \text{ and } 0.5\ \tfrac{\mu\text{T}}{\Phi_0} \Rightarrow 0.806\ \tfrac{\mu\text{T}}{\text{V}} \\ 0.28\ \text{V}_{\text{pp}} \times 0.806 = 226\ \text{nT}_{\text{pp}} \text{ at } 60 \text{ Hz}\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> With the shield removed, the locked SQUID sees the lab's 60 Hz mains field, about 0.2 µT. Note: the course's Part 2 manual prints B<sub>Φ</sub> as "0.5 T/Φ<sub>0</sub>" (the µ is lost) and the 2025 report used 0.5 mT/Φ<sub>0</sub>; the MS-FLL manual says 0.5 µT/Φ<sub>0</sub> and the user guide 0.7 µT/Φ<sub>0</sub> nominal. No locked-loop recording was saved in 2025, so this example uses the manual's numbers.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Open loop (grey): for a field swing of several Φ<sub>0</sub> the SQUID voltage folds back; you cannot tell 0.2 Φ<sub>0</sub> from 1.2 Φ<sub>0</sub>.</li><li>Locked (green): the output follows the field as a straight scaled copy.</li><li>Lower the loop gain: the lock lags and finally slips by whole flux quanta.</li></ol></div>
+    <div class="ctl">
+      <label>field swing (Φ<sub>0</sub>) <input type="range" id="i7a" min="0.2" max="5" step="0.05" value="2.5"><output id="o7a"></output></label>
+      <label>loop gain <input type="range" id="i7g" min="-1" max="2" step="0.05" value="1"><output id="o7g"></output></label>
+    </div>
+    <canvas id="cv7" aria-label="Applied flux versus time, the open-loop SQUID voltage, and the flux-locked loop output"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+    <p class="src">Simulation with the measured V–Φ shape (§5). Calibration example: Y:/Teaching/UMD/ENEE493 - Quantum/2026/6-1,2 SQUID/Module 5 High Tc SQUID/MS-FLL-Manual.pdf (power-mains example).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> FLL: feedback cancels the flux; the feedback voltage is a linear, unwrapped field signal. Calibrate in V/Φ<sub>0</sub>, convert with B<sub>Φ</sub> ≈ 0.5 µT/Φ<sub>0</sub>.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="From SQUIDs to qubits"><span class="no">8</span>From SQUIDs to qubits</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The same Josephson junction is the heart of a transmon qubit. What has to change?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>E<sub>J</sub>, E<sub>C</sub></dt><dd>Josephson energy Φ<sub>0</sub>I<sub>c</sub>/2π and charging energy e²/2C.</dd>
+    <dt>transmon</dt><dd>A Josephson junction shunted by a large capacitor: a nonlinear LC oscillator whose two lowest levels form a qubit.</dd>
+  </dl></div>
+  <div class="eq" data-tex="L_J = \frac{\Phi_0}{2\pi I_c}, \qquad f_{01} \approx \frac{\sqrt{8E_JE_C} - E_C}{h}, \qquad \text{needs } h f_{01} \gg k_B T"></div>
+  <p class="say">In words: a junction below I<sub>c</sub> acts as a nonlinear inductor L<sub>J</sub>. With a capacitor it forms an oscillator whose levels are not equally spaced, so the lowest two can be addressed alone: a qubit. For a 5 GHz qubit the junction must be tiny (I<sub>c</sub> of tens of nA), and the temperature must be far below hf/k<sub>B</sub> ≈ 0.24 K, so qubits run at about 10–20 mK. They are read out by a microwave cavity exactly like the ones measured with the VNA in chapter 14.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: our junction versus a transmon junction</p>
+    <div class="eq" data-tex="\begin{gathered}I_c = 18.5\ \mu\text{A}: L_J = 18 \text{ pH} \\ I_c = 30 \text{ nA},\ C = 80 \text{ fF}: E_J/h = 14.9 \text{ GHz},\ E_C/h = 0.24 \text{ GHz} \Rightarrow f_{01} \approx 5.1 \text{ GHz}\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The qubit junction carries 600 times less current. At 77 K, k<sub>B</sub>T/h = 1.6 THz: any GHz qubit would be completely thermal. At 15 mK, k<sub>B</sub>T/h = 0.31 GHz, well below 5 GHz.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move I<sub>c</sub>: the qubit frequency rises as √I<sub>c</sub>.</li><li>Find the range for a 4–8 GHz qubit; compare with our 18.5 µA SQUID junction (far right, off the qubit range).</li><li>Move the temperature: the shaded thermal band covers the qubit unless T is in the millikelvin range.</li></ol></div>
+    <div class="ctl">
+      <label>I<sub>c</sub> <input type="range" id="i8i" min="0" max="5" step="0.01" value="1.477"><output id="o8i"></output></label>
+      <label>C <input type="range" id="i8c" min="20" max="200" step="1" value="80"><output id="o8c"></output></label>
+      <label>T <input type="range" id="i8t" min="-2" max="2" step="0.01" value="-1.82"><output id="o8t"></output></label>
+    </div>
+    <canvas id="cv8" aria-label="Qubit frequency versus junction critical current for the chosen capacitance, with the thermal frequency band"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Same junction physics; a qubit needs nA junctions, a shunt capacitor and millikelvin temperatures, and is read out by a microwave cavity.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 5)</h2>
+  <div class="warn"><p class="tag">SAFETY (LAB 5 SLIDES AND REPORTS)</p><p>Liquid nitrogen (77 K) causes cold burns: wear safety glasses and cryogenic gloves, pour slowly, never seal the dewar. Ventilate the room (nitrogen displaces oxygen). Lower the probe slowly to avoid violent boiling. Power off the electronics box before changing its internal jumpers (Part 2).</p></div>
+  <div class="tbl"><table>
+    <caption>Equipment</caption>
+    <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Mr. SQUID probe (YBCO dc SQUID, modulation and feedback coils, mu-metal shield)</td><td>The device</td></tr>
+      <tr><td>Electronics box MS-EB03 (X: current via 10 kΩ, Y: voltage ×10,000)</td><td>Bias, sweep, flux bias, preamplifier</td></tr>
+      <tr><td>Mr. SQUID software or 2-channel oscilloscope (XY mode)</td><td>V–I and V–Φ display and csv</td></tr>
+      <tr><td>Dewar, liquid nitrogen (12–15 cm)</td><td>77 K bath</td></tr>
+      <tr><td>Silicon diode, 10 µA source (class: 4.80 V across 533.5 kΩ = 9.0 µA), DVM</td><td>Thermometer for R(T)</td></tr>
+      <tr><td>MS-FLL flux-locked loop (feedback resistor 10 kΩ)</td><td>Part 2: linear readout</td></tr>
+    </tbody>
+  </table></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch15/bench.jpg" alt="Mr SQUID bench"><figcaption>The bench: electronics box, oscilloscope, laptop, dewar.<span class="src">Source: Mr SQUID part 1 instructions, slide 2</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch15/eb03.jpg" alt="Mr SQUID electronics box"><figcaption>Electronics box EB-03.<span class="src">Source: slide 5</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch15/eb03-knobs.jpg" alt="Front panel knobs: flux offset, bias offset, sweep"><figcaption>Front panel: FLUX OFFSET, BIAS OFFSET, SWEEP.<span class="src">Source: slide 15</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch15/probe-in-dewar.jpg" alt="Probe in the dewar"><figcaption>The probe in the dewar.<span class="src">Source: slide 24</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 5.1 and 5.2)</h2>
+  <p class="note">From the Mr. SQUID lab manual sections 1 and 2 (Fall 2026 version). Record the diode voltage and save a csv at every step.</p>
+  <ol class="steps">
+    <li><label><input type="checkbox" data-key="1">Connect (5.1)</label><ul><li>Power off. EB-03 in V–I mode; shield on the probe; X = CURRENT, Y = VOLTAGE; scope XY, DC coupling; SWEEP minimum; offsets at 12 o'clock. Then power on.</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">Diode calibration</label><ul><li>10 µA through the diode; read the voltage at room temperature and at the bottom of the dewar (77 K).</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Cool and record R(T)</label><ul><li>Fill 12–15 cm of LN₂. Lower the probe a few mm at a time; at each step wait for the diode voltage, then save the V–I curve.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">V–I at 77 K</label><ul><li>Increase SWEEP; center with BIAS OFFSET; turn FLUX OFFSET for the widest flat part. Measure the flat width and the end slopes.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">V–Φ (5.2)</label><ul><li>SWEEP to minimum (a dot); BIAS OFFSET to just above the knee; switch to V–Φ; increase SWEEP; tune the bias for the largest modulation. Save the curve.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">Prepare the FLL</label><ul><li>Power off. Inside EB-03: external feedback to DIR, preamplifier jumper BAL → FB, gain ×10,000. Close and wire EB-03, MS-FLL and scope as in the manual.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Lock</label><ul><li>FLL in TUNE; BAL ADJ to center the curve on zero; one period on screen; then LOCK (RESET if needed). The trace becomes a straight line.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">Calibrate and measure</label><ul><li>Read V/Φ₀ (vertical length of one period in locked mode; or reset jumps). Remove the shield briefly and record the 60 Hz mains field; move a small magnet.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Starting values: the 2025 class data. Replace them with your own.</p>
+  <div class="tbl datain"><table>
+    <caption>A. Diode → temperature</caption>
+    <thead><tr><th>V₁ (V)</th><th>T₁ (K)</th><th>V₂ (V)</th><th>T₂ (K)</th><th>your diode V</th><th>T</th></tr></thead>
+    <tbody><tr><td><input type="number" id="a_v1" value="0.706" step="any"></td><td><input type="number" id="a_t1" value="294.45" step="any"></td><td><input type="number" id="a_v2" value="0.980" step="any"></td><td><input type="number" id="a_t2" value="77" step="any"></td><td><input type="number" id="a_v" value="0.969" step="any"></td><td class="out" id="a_t"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. Junction parameters from the V–I curve</caption>
+    <thead><tr><th>flat width (µA)</th><th>end slope (Ω)</th><th>I_c (junction)</th><th>R_N</th><th>I_cR_N</th><th>β_L = 2LI_c/Φ₀ (L = 60 pH)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_w" value="74.2" step="any"></td><td><input type="number" id="b_s" value="1.149" step="any"></td><td class="out" id="b_i"></td><td class="out" id="b_r"></td><td class="out" id="b_p"></td><td class="out" id="b_b"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. V–Φ and the flux-locked loop</caption>
+    <thead><tr><th>period ΔI (µA)</th><th>ΔV p-p (µV)</th><th>FLL V/Φ₀</th><th>B_Φ (µT/Φ₀)</th><th>M</th><th>β_L (3-2), (3-5)</th><th>µT per V</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_p" value="94.5" step="any"></td><td><input type="number" id="c_v" value="7.03" step="any"></td><td><input type="number" id="c_f" value="0.62" step="any"></td><td><input type="number" id="c_b" value="0.5" step="any"></td><td class="out" id="c_m"></td><td class="out" id="c_l"></td><td class="out" id="c_t"></td></tr></tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Report T<sub>c</sub> (with the calibration caveat), I<sub>c</sub>, R<sub>N</sub>, I<sub>c</sub>R<sub>N</sub>, the V–Φ period and ΔV, β<sub>L</sub> three ways, and the FLL calibration in µT/V.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>Why is the flat part of the SQUID V–I curve four times the junction critical current?</li>
+    <li>The diode reads the same at steps 7–10, but the flat part keeps growing. Give two possible reasons.</li>
+    <li>The R(T) drop appears near 80 K by the linear diode scale. How would a real silicon-diode calibration curve change this?</li>
+    <li>From the V–Φ period, what coil current changes the flux by Φ<sub>0</sub>/2? What would the period be with the nominal M = 37 pH?</li>
+    <li>Why does thermal noise reduce ΔV at 77 K but hardly at 4 K? Estimate k<sub>B</sub>TL/Φ<sub>0</sub>² for both.</li>
+    <li>With B<sub>Φ</sub> = 0.5 µT/Φ<sub>0</sub>, how many flux quanta does the Earth's field put through the SQUID? Why must the shield be on while cooling?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Flux quantum</td><td>Φ<sub>0</sub> = h/2e</td><td>2.07 × 10⁻¹⁵ Wb</td></tr>
+      <tr><td>Transition</td><td>R(0) = dV/dI</td><td>38 Ω (294 K) → 0 Ω (77 K), drop near 80 K</td></tr>
+      <tr><td>Junction</td><td>I<sub>s</sub> = I<sub>c</sub> sin φ, RSJ</td><td>I<sub>c</sub> 18.5 µA, R<sub>N</sub> 2.3 Ω, I<sub>c</sub>R<sub>N</sub> 43 µV</td></tr>
+      <tr><td>dc SQUID</td><td>I<sub>c</sub>(Φ) ∝ |cos πΦ/Φ<sub>0</sub>|</td><td>β<sub>L</sub> = 2LI<sub>c</sub>/Φ<sub>0</sub> = 1.08</td></tr>
+      <tr><td>V–Φ</td><td>M = Φ<sub>0</sub>/ΔI</td><td>94.5 µA → 22 pH; ΔV 7 µV</td></tr>
+      <tr><td>Thermal correction</td><td>(3-5)</td><td>β<sub>L</sub> 6.7 → 3.4</td></tr>
+      <tr><td>FLL</td><td>B = V<sub>out</sub> B<sub>Φ</sub>/(V/Φ<sub>0</sub>)</td><td>0.806 µT/V (manual example)</td></tr>
+      <tr><td>Transmon</td><td>f ≈ √(8E<sub>J</sub>E<sub>C</sub>) − E<sub>C</sub></td><td>30 nA, 80 fF → 5.1 GHz</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>DVM</dt><dd>digital voltmeter.</dd>
+    <dt>FLL</dt><dd>flux-locked loop.</dd>
+    <dt>LN₂</dt><dd>liquid nitrogen.</dd>
+    <dt>RSJ</dt><dd>resistively shunted junction.</dd>
+    <dt>SQUID</dt><dd>superconducting quantum interference device.</dd>
+    <dt>YBCO</dt><dd>yttrium barium copper oxide.</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/6-1,2 SQUID/Module 5 High Tc SQUID/ (Mr.SQUID_Lab_Manual_section_01_F2026.pdf, section_02.pdf, squidman 6.1.1.pdf, MS-FLL-Manual.pdf, Mr SQUID_part_1/2_Instructions.pptx, Lab 5 Introduction to SQUID_V2.pptx) · Module 5 High Tc SQUID/Mr_SQUID_Lab_Summary_KR.md · Student-report/…/Module 5/Part 1 Data, part 2 data and the Lab 5.1/5.2 reports (Fall 2025, no names). Numbers: tools/ch15_data.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch15_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch15.js"></script>
+</body>
+</html>

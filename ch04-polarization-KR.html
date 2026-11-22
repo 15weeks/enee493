@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 4장 · Polarization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="4" data-base="ch04-polarization">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 4장 · PART I</p>
+  <h1>Polarization</h1>
+  <p class="topic">편광: Jones vector, polarizer, waveplate, Stokes vector, Poincaré sphere, qubit</p>
+  <p class="lead">빛의 전기장이 어느 방향으로 흔들리나가 편광이다. photon 하나에도 편광이 있어서 가장 간단한 qubit이 된다. waveplate는 그 qubit을 돌리는 gate다. 이 장은 polarimeter(Thorlabs PAX1000)로 편광을 재고, waveplate를 돌리며 Poincaré sphere 위의 궤적을 본다(Lab 1.3). 10장의 얽힘과 11–12장의 QKD가 모두 이 위에 선다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 편광 상태, polarizer, waveplate, Poincaré sphere, polarimeter, qubit" style="font-family: var(--sans);">
+      <defs><marker id="m4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><ellipse cx="70" cy="66" rx="34" ry="16" fill="none" stroke="var(--sig)" stroke-width="2" transform="rotate(-25 70 66)"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 편광 = Jones</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">(a, b e^{iφ}) · 1절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="58" y="44" width="24" height="46" rx="4" fill="var(--wash)" stroke="var(--muted)"/><path d="M70 48V86" stroke="var(--sig)" stroke-width="2.5"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② polarizer</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">cos²θ · 2절</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="52" y="46" width="36" height="42" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M56 82L84 52" stroke="var(--fa)" stroke-width="2.5"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ waveplate = gate</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">λ/4, λ/2 · 3절</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><circle cx="70" cy="66" r="24" fill="var(--wash)" stroke="var(--muted)"/><ellipse cx="70" cy="66" rx="24" ry="8" fill="none" stroke="var(--muted)"/><circle cx="70" cy="42" r="4" fill="var(--ok)"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Poincaré sphere</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">Stokes · 4절</text></g></a>
+      <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="48" width="52" height="34" rx="6" fill="var(--fa)" opacity="0.85"/><text x="66" y="70" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">PAX</text><text x="66" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ polarimeter</text><text x="66" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">5–6절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m4-arrow)"/><path d="M310 82H322" marker-end="url(#m4-arrow)"/><path d="M464 82H476" marker-end="url(#m4-arrow)"/><path d="M618 82H630" marker-end="url(#m4-arrow)"/></g>
+      <a href="#s8"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">photon 편광 = qubit, 다른 기준으로 재면 50/50</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">8절 → 10장 얽힘, 11장 QKD · fiber와 3D 안경 7절</text></a>
+      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 1.3</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9 · 절차 10 · 분석 11절</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="편광과 Jones vector"><span class="no">1</span>편광과 Jones vector</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>전기장의 x, y 성분이 같은 위상이면 선형, 90° 어긋나면 원. 그 사이는? 숫자 두 개로 편광을 어떻게 쓰나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>Jones vector</dt><dd>x, y 성분의 복소 진폭 (a, b). 크기를 1로 맞춘다.</dd>
+    <dt>H, V, D, A</dt><dd><b>horizontal</b>, <b>vertical</b>, <b>diagonal</b> (45°), <b>anti-diagonal</b> (−45°) 선형 편광.</dd>
+    <dt>R, L</dt><dd><b>right</b>, <b>left</b> circular (원 편광). 이 page의 약속: R = (1, −i)/√2.</dd>
+    <dt>ψ, φ</dt><dd>(psi) 두 성분의 크기 비 tan ψ = |b|/|a|, (phi) 두 성분의 위상 차.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\mathbf{E}(t) = \mathrm{Re}\!\left[\begin{pmatrix} \Cb{a} \\ \Co{b} \end{pmatrix} e^{-i\omega t}\right], \qquad \begin{pmatrix} \Cb{a} \\ \Co{b} \end{pmatrix} = \begin{pmatrix} \cos\psi \\ \sin\psi\, e^{i\Cr{\varphi}} \end{pmatrix}"></div>
+  <ul class="legend"><li><b class="c-sig">a</b> x 성분</li><li><b class="c-miss">b</b> y 성분</li><li><b class="c-fa">φ</b> 위상 차</li></ul>
+  <p class="say">말로: φ = 0이나 180°면 x, y가 같이 흔들려 선이 된다(선형). φ = ±90°이고 크기가 같으면 원. 나머지는 타원.</p>
+  <div class="calc">
+    <p class="h">예제: 대표 상태</p>
+    <div class="eq" data-tex="H = \begin{pmatrix}1\\0\end{pmatrix},\ V = \begin{pmatrix}0\\1\end{pmatrix},\ D = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\ A = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix},\ R = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix},\ L = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}"></div>
+    <div class="mean"><b>→ 뜻.</b> 전체에 같은 위상을 곱해도 편광은 같다(상대 위상만 중요). R과 L 중 어느 쪽을 "오른쪽"이라 부를지는 책마다 다르니, 식으로 확인한다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>H → D → R 단추: 선이 45° 돌고, 원이 된다.</li><li>ψ = 45°에서 φ를 0 → 90°: 선 → 타원 → 원.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g1"><span>상태</span><button type="button" data-v="H" aria-pressed="true">H</button><button type="button" data-v="V" aria-pressed="false">V</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="A" aria-pressed="false">A</button><button type="button" data-v="R" aria-pressed="false">R</button><button type="button" data-v="L" aria-pressed="false">L</button></div>
+      <label>ψ <input type="range" id="i1psi" min="0" max="90" step="1" value="0"><output id="o1psi"></output></label>
+      <label>φ <input type="range" id="i1phi" min="-180" max="180" step="1" value="0"><output id="o1phi"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="전기장 끝이 그리는 편광 타원과 x, y 성분의 시간 변화"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 편광 = 두 복소수 (a, b). 상대 위상 0 → 선형, ±90° → 원(같은 크기), 나머지 → 타원.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="polarizer와 Malus"><span class="no">2</span>polarizer와 Malus 법칙</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>H 빛을 θ만큼 기운 polarizer에 보내면 얼마가 통과하나? 서로 직각인 두 polarizer 사이에 하나를 더 넣으면?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>polarizer</dt><dd>한 방향 편광만 통과시키는 부품 (얇은 film, 편광 beam splitter).</dd>
+    <dt>PBS</dt><dd><b>polarizing beam splitter</b>. H는 통과, V는 반사. QKD 수신기에 쓴다.</dd>
+    <dt>extinction ratio</dt><dd>(소광비) 막아야 할 편광이 새는 비율.</dd>
+  </dl></div>
+  <div class="eq" data-tex="P_\theta = \begin{pmatrix} \cos^2\theta & \sin\theta\cos\theta \\ \sin\theta\cos\theta & \sin^2\theta \end{pmatrix}, \qquad \frac{I}{I_0} = \cos^2\Cr{\theta}"></div>
+  <ul class="legend"><li><b>P<sub>θ</sub></b> θ 방향 polarizer의 Jones 행렬</li><li><b class="c-fa">θ</b> 편광과 polarizer 축 사이 각도</li></ul>
+  <p class="say">말로: 통과 비율은 각도의 cos². photon 하나에게는 "통과할 확률"이다.</p>
+  <div class="calc">
+    <p class="h">예제: 서로 직각인 H, V 사이에 45° polarizer</p>
+    <div class="eq" data-tex="H \xrightarrow{45^\circ} \cos^2 45^\circ = \tfrac12 \xrightarrow{V} \tfrac12\cdot\cos^2 45^\circ = \tfrac14"></div>
+    <div class="mean"><b>→ 뜻.</b> 아무것도 통과하지 않던 H–V 사이에 polarizer를 하나 "더" 넣으면 25%가 나온다. polarizer는 걸러 내기만 하는 것이 아니라 편광 상태를 새로 정한다(측정).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>θ = 0, 45, 90°: 100, 50, 0%.</li><li><b>V 분석기 추가</b>: θ = 0과 90°에서는 0, 45°에서 25%.</li></ol></div>
+    <div class="ctl"><label>θ <input type="range" id="i2th" min="0" max="180" step="1" value="30"><output id="o2th"></output></label><button type="button" id="b2mid" aria-pressed="false">V 분석기 추가</button></div>
+    <canvas id="cv2" aria-label="H 빛, 각도 θ의 polarizer, 그리고 V 분석기를 통과한 세기"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch04/pbs-cube.jpg" alt="편광 beam splitter cube"><figcaption>편광 beam splitter: H는 통과, V는 반사.<span class="src">출처: Lab 1.3 slide</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/pax-antidiagonal.jpg" alt="polarimeter 화면: A 방향 polarizer 뒤의 빛"><figcaption>polarizer를 A(−45°)로 둔 뒤의 polarimeter 화면: 기운 선, 구 위의 한 점.<span class="src">출처: 2025 Fall 실험 기록 (Module 7)</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> I/I₀ = cos²θ. 직각인 두 polarizer 사이의 45° polarizer → 25%.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="waveplate"><span class="no">3</span>waveplate: 편광을 돌리는 gate</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>λ/4 판은 H를 원으로, λ/2 판은 H를 V로 바꾼다. 어떻게? 판을 돌리면 출력은 어떻게 바뀌나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>birefringence</dt><dd>(복굴절) 편광 방향에 따라 굴절률이 다른 성질. 빠른 축과 느린 축이 있다.</dd>
+    <dt>Γ</dt><dd>(Gamma). 두 축 사이에 생기는 위상 지연. λ/4 판 = 90°, λ/2 판 = 180°.</dd>
+    <dt>θ</dt><dd>빠른 축의 각도.</dd>
+    <dt>HWP, QWP</dt><dd><b>half-wave plate</b> (λ/2), <b>quarter-wave plate</b> (λ/4).</dd>
+  </dl></div>
+  <div class="eq" data-tex="W(\Cv{\Gamma},\Cr{\theta}) = \cos\tfrac{\Cv{\Gamma}}{2}\,\mathbb{1} - i\sin\tfrac{\Cv{\Gamma}}{2}\begin{pmatrix} \cos 2\Cr{\theta} & \sin 2\Cr{\theta} \\ \sin 2\Cr{\theta} & -\cos 2\Cr{\theta} \end{pmatrix}"></div>
+  <ul class="legend"><li><b class="c-vio">Γ</b> 위상 지연</li><li><b class="c-fa">θ</b> 빠른 축 각도</li></ul>
+  <p class="say">말로: waveplate = 2×2 unitary 행렬 = 1-qubit gate. λ/2 판은 선형 편광을 빠른 축에 대해 거울처럼 뒤집어 2θ만큼 돌린다.</p>
+  <div class="calc">
+    <p class="h">예제: 45°의 λ/4, λ/2에 H 입력</p>
+    <div class="eq" data-tex="W(\tfrac{\pi}{2}, 45^\circ)\begin{pmatrix}1\\0\end{pmatrix} = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix} = R, \qquad W(\pi, 45^\circ)\begin{pmatrix}1\\0\end{pmatrix} = -i\begin{pmatrix}0\\1\end{pmatrix} \sim V"></div>
+    <div class="mean"><b>→ 뜻.</b> λ/4 @ 45°: 선형 → 원. λ/2 @ 45°: H → V (전체 위상 −i는 상관없다). λ/2 @ 22.5°는 H → D: QKD의 기준을 바꾸는 gate(11장).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>λ/4, 45°, 입력 H: 출력 R(원).</li><li>λ/2로 바꾸고 θ를 0 → 90°: 출력 선이 2배 빨리 돈다.</li><li>λ/4, θ = 0: H는 그대로. 빠른 축과 나란한 편광은 바뀌지 않는다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g3plate"><span>판</span><button type="button" data-v="q" aria-pressed="true">λ/4</button><button type="button" data-v="h" aria-pressed="false">λ/2</button></div>
+      <div class="seg" id="g3in"><span>입력</span><button type="button" data-v="H" aria-pressed="true">H</button><button type="button" data-v="V" aria-pressed="false">V</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="R" aria-pressed="false">R</button></div>
+      <label>θ <input type="range" id="i3th" min="0" max="180" step="1" value="45"><output id="o3th"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="입력 편광, waveplate와 빠른 축, 출력 편광"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> λ/4 @ 45°: 선형 ↔ 원. λ/2 @ θ: 선형 편광을 2θ 돌린다. 둘 다 1-qubit gate.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Stokes와 Poincaré sphere"><span class="no">4</span>Stokes vector와 Poincaré sphere</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>모든 편광을 지구본 위의 한 점으로 그릴 수 있을까? 그러면 waveplate는 무엇이 되나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>S0–S3</dt><dd><b>Stokes</b> 변수. S0 = 전체 세기, S1 = H − V, S2 = D − A, S3 = R − L (세기의 차).</dd>
+    <dt>DOP</dt><dd><b>degree of polarization</b> (편광도) = √(S1² + S2² + S3²)/S0. 1이면 완전 편광, 0이면 무편광.</dd>
+    <dt>Bloch sphere</dt><dd>qubit 상태를 나타내는 구. Poincaré sphere와 같은 것이다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="S_1 = \frac{I_H - I_V}{S_0},\quad S_2 = \frac{I_D - I_A}{S_0},\quad S_3 = \frac{I_R - I_L}{S_0}, \qquad \text{DOP} = \sqrt{S_1^2 + S_2^2 + S_3^2}"></div>
+  <p class="say">말로: 세 축의 세기 차가 구 위의 좌표다. 선형 편광은 적도, 원 편광은 극. waveplate는 적도 위 2θ 방향의 축 둘레로 구를 Γ만큼 돌린다.</p>
+  <div class="calc">
+    <p class="h">예제: H를 λ/4로 돌릴 때의 궤적</p>
+    <div class="eq" data-tex="\theta: 0 \to 180^\circ \;\Rightarrow\; \text{축 } 2\theta: 0 \to 360^\circ \;\Rightarrow\; \text{점이 8자를 그린다}"></div>
+    <div class="mean"><b>→ 뜻.</b> 2025년 실험의 polarimeter 화면(6절)에 이 8자가 그대로 찍혔다. λ/2로 바꾸면 점은 적도를 두 바퀴 돈다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>구를 끌어서 돌려 본다. 파란 궤적 = θ를 0 → 180° 돌릴 때.</li><li>λ/4, 입력 H: 8자. λ/2: 적도.</li><li>입력 R + λ/4: 다른 8자. 입력이 축 위에 있으면(θ와 맞으면) 점이 움직이지 않는다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g4plate"><span>판</span><button type="button" data-v="q" aria-pressed="true">λ/4</button><button type="button" data-v="h" aria-pressed="false">λ/2</button></div>
+      <div class="seg" id="g4in"><span>입력</span><button type="button" data-v="H" aria-pressed="true">H</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="R" aria-pressed="false">R</button></div>
+      <label>θ <input type="range" id="i4th" min="0" max="180" step="1" value="20"><output id="o4th"></output></label>
+      <button type="button" id="b4trace" aria-pressed="false">궤적 숨기기</button>
+    </div>
+    <canvas id="cv4" aria-label="Poincaré sphere: 입력과 출력 편광, waveplate 축, 판을 돌릴 때의 궤적"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch04/poincare-diagram.jpg" alt="Poincaré sphere: 적도에 선형 편광, 극에 원 편광"><figcaption>Poincaré sphere: 적도 = 선형, 극 = 원.<span class="src">출처: Lab 1.3 slide</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch04/waveplate-vector.jpg" alt="waveplate의 빠른 축 방향이 구 위의 vector가 된다"><figcaption>waveplate의 빠른 축 = 구 위의 vector. 편광은 그 둘레를 돈다.<span class="src">출처: Lab 1.3 slide</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 편광 = 구 위의 점 (S1, S2, S3). waveplate = 적도 축 둘레의 회전.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="polarimeter의 원리"><span class="no">5</span>polarimeter는 어떻게 재나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>PAX1000은 detector 하나로 어떻게 S1, S2, S3를 다 재나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>PAX1000</dt><dd>Thorlabs의 polarimeter. 안에서 λ/4 판이 계속 돌고, 그 뒤에 polarizer와 photodiode가 있다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I(\theta) = \tfrac12\Big[S_0 + \tfrac{S_1}{2} + \tfrac{\Cb{S_1}}{2}\cos 4\theta + \tfrac{\Cg{S_2}}{2}\sin 4\theta \pm \Cr{S_3}\sin 2\theta\Big]"></div>
+  <ul class="legend"><li><b class="c-sig">S1</b>, <b class="c-ok">S2</b> 4θ로 흔들리는 성분</li><li><b class="c-fa">S3</b> 2θ로 흔들리는 성분 (부호는 회전 방향 약속에 따라)</li></ul>
+  <p class="say">말로: 판이 한 바퀴 도는 동안의 신호를 주파수로 나누면(Fourier) 각 성분의 크기가 곧 Stokes 변수다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>H와 D: 둘 다 4θ로만 흔들리는데 위상이 다르다(cos vs sin).</li><li>R: 2θ 성분만. 선형 편광과 모양이 확 다르다.</li><li>DOP를 줄인다: 흔들림이 작아진다 → 방 조명(2025년 기록: DOP 10–30%).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>입력</span><button type="button" data-v="H" aria-pressed="false">H</button><button type="button" data-v="D" aria-pressed="false">D</button><button type="button" data-v="R" aria-pressed="false">R</button><button type="button" data-v="E" aria-pressed="true">타원</button></div>
+      <label>DOP <input type="range" id="i5dop" min="0" max="1" step="0.01" value="1"><output id="o5dop"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="회전하는 λ/4 판 뒤 detector 신호"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">원리: Lab 1.3 background 그림 9 (회전 λ/4 + polarizer + photodiode, 가장 잘 맞는 편광을 찾는다).</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 회전 λ/4 + polarizer + detector. 4θ 성분 → 선형(S1, S2), 2θ 성분 → 원(S3).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="실제 polarimeter 화면"><span class="no">6</span>실제 측정: 2025년 Lab 1.3 화면</h2>
+  <p class="note">왼쪽 원 = 편광 타원 (H가 가로), 오른쪽 구 = Poincaré sphere. 아래 숫자(DOP, 방위각, 타원율)도 함께 기록한다.</p>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch04/pax-room-light.jpg" alt="방 조명: 편광도가 낮다"><figcaption>방 조명(polarizer 없음): DOP 10–30%로 흔들린다(학생 기록). 거의 무편광.<span class="src">출처: 2025 Fall 실험 기록 (Module 7)</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/pax-horizontal.jpg" alt="H polarizer 뒤: 가로 선"><figcaption>polarizer를 H로: 가로 선, 구의 H 점.<span class="src">출처: 2025 Fall 실험 기록</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/pax-green-laser.jpg" alt="초록 laser pointer: 기운 타원"><figcaption>초록 laser pointer 그대로: 기운 타원(완전한 선형이 아니다).<span class="src">출처: 2025 Fall 실험 기록</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/pax-qwp38.jpg" alt="λ/4 판 38°: 타원"><figcaption>H 뒤에 λ/4를 38°로: 둥근 타원 (구의 위쪽).<span class="src">출처: 2025 Fall 실험 기록</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/pax-qwp-trace.jpg" alt="λ/4를 돌릴 때 구 위의 8자 궤적"><figcaption>λ/4를 돌리며 trace를 남긴 화면: 4절 그림의 8자와 같다. 이 화면은 파장 설정이 980 nm였다. instruction은 600 nm(532에 가장 가까운 설정)로 맞추라고 한다.<span class="src">출처: 2025 Fall 실험 기록</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/pax-hwp-trace.jpg" alt="λ/2를 돌릴 때 적도 위 궤적"><figcaption>λ/2를 돌릴 때: 선이 돌고, 점은 적도 위를 움직인다.<span class="src">출처: 2025 Fall 실험 기록</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="fiber와 3D 안경"><span class="no">7</span>fiber 속 편광과 3D 안경</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>single mode fiber를 만지면 편광이 왜 바뀌나? 3D 영화 안경은 왜 선형 polarizer가 아닌가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>SMF</dt><dd><b>single mode fiber</b>. 굽힘과 압력으로 약한 복굴절이 생겨 편광이 바뀐다.</dd>
+    <dt>paddle controller</dt><dd>fiber를 감은 판 세 개(λ/4, λ/2, λ/4 역할). 돌려서 편광을 맞춘다. QKD에서 쓴다.</dd>
+    <dt>squeezer</dt><dd>fiber를 눌러 세기를 바꿀 수 있는 waveplate를 만드는 장치.</dd>
+  </dl></div>
+  <div class="idea"><ul>
+    <li><b>fiber</b>: fiber 전체가 여러 waveplate를 이은 것과 같다. 움직이면 그 waveplate들이 바뀌어 출력 점이 구 위를 떠돈다(아래 사진). paddle이나 squeezer로 다시 원하는 점에 맞춘다(Lab 3의 calibration).</li>
+    <li><b>3D 안경</b>: 렌즈마다 λ/4 판 + 선형 polarizer(원 편광 filter). 화면은 왼쪽 눈과 오른쪽 눈 영상을 R과 L로 보낸다. 원 편광은 머리를 기울여도 바뀌지 않아서 선형보다 좋다. laser를 반대 방향으로 보내면 결과가 다르다(직접 확인).</li>
+  </ul></div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch04/pax-fiber-coil.jpg" alt="감은 fiber를 움직일 때 구 위를 마구 떠도는 궤적"><figcaption>감은 fiber를 움직일 때: 점이 구 전체를 떠돈다.<span class="src">출처: 2025 Fall 실험 기록</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/paddles.jpg" alt="세 개의 paddle로 된 fiber 편광 조절기"><figcaption>paddle 편광 조절기 (λ/4, λ/2, λ/4).<span class="src">출처: Lab 1.3 slide 41</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/squeezer.jpg" alt="fiber squeezer"><figcaption>squeezer: 누르는 세기와 방향으로 waveplate를 만든다.<span class="src">출처: Lab 1.3 slide 41</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/3d-glasses.jpg" alt="3D 영화 안경"><figcaption>3D 영화 안경: 원 편광 filter.<span class="src">출처: Lab 1.3 slide 39</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/pax-3d-glasses.jpg" alt="3D 안경을 통과한 빛의 polarimeter 화면"><figcaption>안경 한쪽을 통과한 빛: 원에 가까운 타원.<span class="src">출처: 2025 Fall 실험 기록</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch04/fiber-setup.jpg" alt="laser를 single mode fiber에 넣고 polarimeter로 보는 setup"><figcaption>laser → single mode fiber → polarimeter.<span class="src">출처: Lab 1.3 slide 40</span></figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> fiber = 바뀌는 waveplate 모음. 그래서 QKD는 편광을 calibration하고, fiber를 건드리지 않는다.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="편광 qubit"><span class="no">8</span>photon 편광 = qubit</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>D 편광 photon 하나를 H/V로 재면? 같은 photon을 D/A로 재면?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>|H⟩, |V⟩</dt><dd>qubit의 두 기준 상태 (|0⟩, |1⟩와 같은 역할).</dd>
+    <dt>basis</dt><dd>(기준) 재는 방향의 짝: H/V, D/A, R/L.</dd>
+    <dt>Born rule</dt><dd>결과 m이 나올 확률 = |⟨m|ψ⟩|².</dd>
+  </dl></div>
+  <div class="eq" data-tex="|D\rangle = \tfrac{1}{\sqrt2}\big(|H\rangle + |V\rangle\big), \qquad P(H) = |\langle H|D\rangle|^2 = \tfrac12, \qquad P(D) = |\langle D|D\rangle|^2 = 1"></div>
+  <p class="say">말로: 같은 기준으로 재면 결과가 확실하다. 다른 기준으로 재면 매번 50/50이고, 잰 뒤의 photon은 잰 결과의 상태가 된다. photon 하나로는 원래 편광을 알아낼 수 없다.</p>
+  <div class="calc">
+    <p class="h">예제: Stokes = 양자 기댓값</p>
+    <div class="eq" data-tex="S_1 = \langle\sigma_z\rangle = P(H) - P(V), \quad S_2 = \langle\sigma_x\rangle = P(D) - P(A), \quad S_3 = \langle\sigma_y\rangle = P(R) - P(L)"></div>
+    <div class="mean"><b>→ 뜻.</b> Poincaré sphere = qubit의 Bloch sphere. 고전 빛에서는 photon이 많으니 나눠서 세 축을 다 잴 수 있지만, photon 하나는 한 번만 잴 수 있다. 이것이 BB84 QKD(11장)의 안전성의 근거다(background 문서).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>photon D, 기준 H/V, <b>photon 20개 보내기</b>: H와 V가 무작위로 반씩.</li><li>기준을 D/A로: 20개 모두 D.</li><li>photon R을 H/V와 D/A로: 둘 다 50/50.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g6st"><span>photon</span><button type="button" data-v="H" aria-pressed="false">H</button><button type="button" data-v="V" aria-pressed="false">V</button><button type="button" data-v="D" aria-pressed="true">D</button><button type="button" data-v="R" aria-pressed="false">R</button></div>
+      <div class="seg" id="g6b"><span>기준</span><button type="button" data-v="HV" aria-pressed="true">H/V</button><button type="button" data-v="DA" aria-pressed="false">D/A</button><button type="button" data-v="RL" aria-pressed="false">R/L</button></div>
+      <button type="button" id="b6send">photon 20개 보내기</button>
+    </div>
+    <canvas id="cv6" aria-label="편광 photon을 한 기준으로 쟀을 때의 확률과 20번의 결과"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 같은 기준 → 확실, 다른 기준 → 50/50. Stokes 변수 = Pauli 행렬의 기댓값.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 1.3)</h2>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 170" role="img" aria-label="Lab 1.3 배치: 초록 laser, polarizer, waveplate, 3D 안경, single mode fiber, polarimeter, PC" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="16" y="64" width="64" height="26" rx="3" fill="var(--ink)"/><text x="48" y="81" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
+      <path d="M80 77H560" stroke="#3fbf3f" stroke-width="3"/>
+      <rect x="130" y="50" width="16" height="54" rx="3" fill="var(--wash)" stroke="var(--muted)"/><path d="M138 54V100" stroke="var(--sig)" stroke-width="2"/><text x="138" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">polarizer</text>
+      <rect x="220" y="50" width="20" height="54" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M222 98L238 56" stroke="var(--fa)" stroke-width="2"/><text x="230" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">λ/4 or λ/2</text>
+      <rect x="310" y="56" width="44" height="42" rx="8" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="332" y="122" font-size="10.5" text-anchor="middle" fill="var(--muted)">3D 안경 / fiber</text>
+      <rect x="560" y="56" width="70" height="42" rx="8" fill="var(--fa)" opacity="0.85"/><text x="595" y="81" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">PAX1000</text>
+      <path d="M630 77H690" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/><text x="660" y="70" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
+      <rect x="694" y="58" width="70" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="729" y="82" font-size="10.5" text-anchor="middle" fill="var(--ink)">PC</text>
+      <text x="16" y="24" font-size="11" fill="var(--muted)">부품을 하나씩 넣고 빼며 polarimeter 화면을 기록한다. 파장 설정 600 nm, trace length 1000–10000.</text>
+      <text x="16" y="156" font-size="11" fill="var(--fa)">laser &lt; 1 mW: 켤 때 power meter로 확인, beam은 실험 영역 안에, 직접 보지 않는다.</text>
+    </svg>
+  </div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch04/setup-polarimeter.jpg" alt="laser, polarizer, polarimeter가 놓인 breadboard"><figcaption>laser와 polarimeter(오른쪽 빨간 상자).<span class="src">출처: Lab 1.3 slide 37</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch04/pax1000.jpg" alt="Thorlabs PAX1000 polarimeter"><figcaption>Thorlabs PAX1000IR1.<span class="src">출처: Lab 1.3 slide 30</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 1.3)</h2>
+  <p class="note">Lab 1.3 instruction (v2)을 단계로 나눈 것이다.</p>
+  <ol class="steps">
+    <li><label><input type="checkbox" data-key="1">polarimeter 켜기</label><ul><li>USB 연결, PAX1000 program 실행. 파장 600 nm (532에 가장 가까운 설정). 보기: 편광 타원 + Poincaré sphere, trace length 1000.</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">방 조명</label><ul><li>power, DOP, S 변수를 기록. 무엇을 뜻하나, 서로 맞나?</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">film polarizer 네 방향</label><ul><li>H, V, D, A로 두고 각각 변수와 화면을 기록.</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="4">초록 laser</label><ul><li>power meter로 &lt; 1 mW 확인 후 polarimeter로 바로 보낸다. 기록.</li><li>선형이 아니면 polarizer를 넣고 최대 투과로 돌린 뒤 기록.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">λ/4 판 돌리기</label><ul><li>polarizer를 H로. 그 뒤에 λ/4를 넣고 각도마다 기록. 구 위의 궤적을 설명하라(4절).</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">λ/2 판 돌리기</label><ul><li>같은 방법으로 λ/2. 선이 2θ로 도는가?</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">3D 안경</label><ul><li>선형 편광 초록 beam 앞에 둔다. 양쪽 방향으로 보내고, 돌려 본다. 어떤 부품이 들어 있나? 왜 선형 polarizer를 쓰지 않나?</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">single mode fiber</label><ul><li>laser를 SMF에 넣고 출력 편광을 본다. fiber를 움직이면? squeezer를 돌려 H로 만든다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">저장</label><ul><li>모든 data를 USB나 개인 drive에. 보고서에 data와 설명.</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
+  <p class="note">표의 숫자는 예시다. 자기 값으로 바꾸면 바로 계산된다.</p>
+  <div class="tbl datain"><table>
+    <caption>A. Malus 법칙: polarizer 각도와 power (µW)</caption>
+    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+    <tbody>
+      <tr><td>θ (°)</td><td><input type="number" id="m_a0" value="0" step="any"></td><td><input type="number" id="m_a1" value="30" step="any"></td><td><input type="number" id="m_a2" value="45" step="any"></td><td><input type="number" id="m_a3" value="60" step="any"></td><td><input type="number" id="m_a4" value="90" step="any"></td><td><input type="number" id="m_a5" value="120" step="any"></td><td><input type="number" id="m_a6" value="150" step="any"></td></tr>
+      <tr><td>P</td><td><input type="number" id="m_p0" value="402" step="any"></td><td><input type="number" id="m_p1" value="318" step="any"></td><td><input type="number" id="m_p2" value="226" step="any"></td><td><input type="number" id="m_p3" value="125" step="any"></td><td><input type="number" id="m_p4" value="22" step="any"></td><td><input type="number" id="m_p5" value="73" step="any"></td><td><input type="number" id="m_p6" value="276" step="any"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="stage">
+    <canvas id="cv11" aria-label="polarizer 각도에 따른 power와 맞춘 cos² 곡선"></canvas>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <div class="tbl datain"><table>
+    <caption>B. 여섯 방향의 power로 Stokes (같은 단위)</caption>
+    <thead><tr><th>I<sub>H</sub></th><th>I<sub>V</sub></th><th>I<sub>D</sub></th><th>I<sub>A</sub></th><th>I<sub>R</sub></th><th>I<sub>L</sub></th><th>결과</th></tr></thead>
+    <tbody><tr><td><input type="number" id="s_h" value="0.82" step="any"></td><td><input type="number" id="s_v" value="0.18" step="any"></td><td><input type="number" id="s_d" value="0.61" step="any"></td><td><input type="number" id="s_a" value="0.39" step="any"></td><td><input type="number" id="s_r" value="0.55" step="any"></td><td><input type="number" id="s_l" value="0.45" step="any"></td><td class="out" id="s_out"></td></tr></tbody>
+  </table></div>
+  <div class="ctl"><button type="button" id="b11reset">예시 값으로 되돌리기</button></div>
+  <p class="note">R, L 세기는 λ/4 @ 45° 뒤에 H, V polarizer로 잰다(3절). 방위각 = ½ atan2(S2, S1), 타원율각 = ½ asin(S3/DOP).</p>
+  <p class="key"><b>기억할 한 줄.</b> Malus 맞춤으로 polarizer의 소광비를, 여섯 세기로 Stokes와 DOP를 구해 polarimeter 값과 비교한다.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>방 조명의 DOP가 0이 아니라 10–30%로 나온다. 무엇 때문일까?</li>
+    <li>초록 laser pointer의 편광이 완전한 선형이 아닌 이유는? (1장의 DPSS 구조를 떠올려 보라)</li>
+    <li>λ/4를 돌릴 때 구 위의 궤적이 왜 8자인지, 축이 2θ로 돈다는 사실로 설명하라.</li>
+    <li>3D 안경을 laser가 들어오는 방향과 반대로 돌려 놓으면 결과가 왜 달라지나?</li>
+    <li>QKD 장비는 fiber를 쓰는데, 왜 실험 중에 fiber를 건드리면 안 되나? 건드렸다면 무엇을 다시 해야 하나?</li>
+    <li>photon 하나의 편광을 알아내려고 H/V로 한 번, D/A로 한 번 재면 안 되는 이유는?</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="정리와 약자 사전"><span class="no">13</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
+    <tbody>
+      <tr><td>Jones vector</td><td>(cos ψ, sin ψ e^{iφ})</td><td>R = (1, −i)/√2</td></tr>
+      <tr><td>Malus</td><td>I/I₀ = cos²θ</td><td>H–45°–V: 25%</td></tr>
+      <tr><td>waveplate</td><td>W(Γ, θ)</td><td>λ/4 @ 45°: H → R, λ/2 @ θ: 2θ 회전</td></tr>
+      <tr><td>Stokes</td><td>S1 = H − V, S2 = D − A, S3 = R − L</td><td>DOP = |S|</td></tr>
+      <tr><td>Poincaré</td><td>waveplate = 축 2θ 둘레 Γ 회전</td><td>λ/4 회전: 8자 궤적</td></tr>
+      <tr><td>polarimeter</td><td>회전 λ/4: 4θ → S1, S2, 2θ → S3</td><td>방 조명 DOP 10–30%</td></tr>
+      <tr><td>qubit</td><td>P(m) = |⟨m|ψ⟩|²</td><td>D를 H/V로: 50/50</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>DOP</dt><dd>degree of polarization.</dd>
+    <dt>H, V, D, A, R, L</dt><dd>horizontal, vertical, diagonal, anti-diagonal, right, left.</dd>
+    <dt>HWP, QWP</dt><dd>half-wave plate, quarter-wave plate.</dd>
+    <dt>PAX</dt><dd>Thorlabs polarimeter 이름 (PAX1000IR1).</dd>
+    <dt>PBS</dt><dd>polarizing beam splitter.</dd>
+    <dt>SMF</dt><dd>single mode fiber.</dd>
+  </dl></div>
+  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/1-3 Polarimeter/Essential/Lab 1.3 Background information -Polarization.docx · Lab 1.3 Instructions - Polarization-v2.docx · Lab 1.3- Polarization of light-V2.pptx · Polarimeter slides.pptx · Student-report/…/Module 7 (2025 기록과 화면).</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch04.js"></script>
+</body>
+</html>

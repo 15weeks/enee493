@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 8 · HOM - I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="8" data-base="ch08-noncollinear-spdc">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 8 · PART II</p>
+  <h1>HOM - I</h1>
+  <p class="topic">Non-collinear SPDC, the emission cone, and aligning a two-photon interferometer</p>
+  <p class="lead">Chapter 9 will show two photons that always leave a beam splitter together: the Hong-Ou-Mandel (HOM) dip. It only works if the two photons are indistinguishable in every way: polarization, arrival time, direction and colour. This chapter is about getting there (Lab 2.3, part 1). Tilt the crystal so the pairs leave at ±2.8°, mark those directions with a diffraction grating, overlap the two beams until no fringes remain, and match the two path lengths to a few micrometres.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: emission cone, Ronchi grating, indistinguishability, near and far field, path length, stage, coupling, HOM preview, experiment" style="font-family: var(--sans);">
+      <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 74H70" stroke="#6b4fd8" stroke-width="3"/><path d="M70 74L118 54M70 74L118 94" stroke="#a01818" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Emission cone</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">±2.8° · §1</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="40" cy="74" r="4" fill="#6b4fd8"/><circle cx="56" cy="74" r="6" fill="#6b4fd8"/><circle cx="70" cy="74" r="8" fill="#6b4fd8"/><circle cx="84" cy="74" r="6" fill="#6b4fd8"/><circle cx="100" cy="74" r="4" fill="#6b4fd8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Ronchi grating</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">order ±3 · §2</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="64" font-size="11" text-anchor="middle" fill="var(--ink)">polarization · time</text><text x="70" y="82" font-size="11" text-anchor="middle" fill="var(--ink)">direction · colour</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Indistinguishable</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§3</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><ellipse cx="70" cy="72" rx="34" ry="24" fill="#6b4fd8" opacity="0.5"/><path d="M50 52V92M60 50V94M70 48V96M80 50V94M90 52V92" stroke="var(--ink)" stroke-width="1" opacity="0.5"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Zero fringe</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">NF and FF · §4</text></g></a>
+      <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 92Q24 48 34 92Q66 92 76 48Q86 92 118 92" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Equal paths</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§5–6</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m8-arrow)"/><path d="M310 82H322" marker-end="url(#m8-arrow)"/><path d="M464 82H476" marker-end="url(#m8-arrow)"/><path d="M618 82H630" marker-end="url(#m8-arrow)"/></g>
+      <a href="#s7"><rect x="16" y="144" width="300" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="166" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Real 2025: ~22% into each fiber</text><text x="166" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">coupling and balance · §7</text></a>
+      <a href="#s8"><rect x="330" y="144" width="200" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="430" y="170" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Why it matters: r² + t² = 0</text><text x="430" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">HOM preview · §8</text></a>
+      <a href="#s9"><rect x="544" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="654" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 2.3 part 1</text><text x="654" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Emission cone"><span class="no">1</span>Non-collinear SPDC: the emission cone</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>In chapter 7 the pairs left along the pump. How do we make them leave at ±2.8° so they can be sent to different mirrors?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>non-collinear</dt><dd>Signal and idler leave at angles ±α to the pump, on a cone around it.</dd>
+    <dt>α</dt><dd>Half-angle of the cone. Inside the crystal α<sub>in</sub>; outside sin α<sub>out</sub> = n<sub>o</sub> sin α<sub>in</sub>.</dd>
+    <dt>Δθ</dt><dd>Crystal tilt beyond the collinear angle (28.82°, inside).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\vec k_p = \vec k_s + \vec k_i \;\Rightarrow\; \frac{\Cv{n_e(\theta,405)}}{405} = 2\,\frac{\Cr{n_o(810)}}{810}\cos\alpha_{\text{in}} \;\Rightarrow\; \cos\alpha_{\text{in}} = \frac{\Cv{n_e(\theta,405)}}{\Cr{n_o(810)}}"></div>
+  <ul class="legend"><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> pump index (falls as θ grows)</li><li><b class="c-fa">n<sub>o</sub>(810)</b> signal/idler index</li></ul>
+  <p class="say">In words: momentum must add up like arrows. At the collinear angle the two 810 nm arrows lie along the pump. Tilt the crystal a little more and the pump's k becomes shorter than 2k<sub>810</sub>, so the two arrows must open up to fit: the photons leave on a cone. Tilting the other way, nothing fits (chapter 7 §2).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the course setup, α = 2.8° outside</p>
+    <div class="eq" data-tex="\Delta\theta = +0.363^\circ\ (\text{inside}) \;\Rightarrow\; \alpha_{\text{in}} = 1.68^\circ,\ \ \alpha_{\text{out}} = 2.79^\circ"></div>
+    <div class="mean"><b>→ Meaning.</b> A third of a degree of crystal tilt opens a 2.8° cone. The pairs come out on opposite sides of the cone: if one photon goes to the upper mirror, its partner goes to the lower one. The course crystal is a 3.0 mm Type I BBO cut for 405/810 nm (photo).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Δθ = 0: the cone closes (collinear, chapter 7).</li><li>Raise Δθ until α<sub>out</sub> reaches the dashed 2.8° line: about +0.36°.</li><li>Δθ &lt; 0: no degenerate pairs at all.</li></ol></div>
+    <div class="ctl"><label>crystal tilt Δθ (inside) <input type="range" id="i1d" min="-0.1" max="1" step="0.005" value="0.2"><output id="o1d"></output></label></div>
+    <canvas id="cv1" aria-label="Momentum arrows of pump, signal and idler with the cone half-angle; and outside cone angle versus crystal tilt"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit"><img src="assets/img/ch08/bbo-nlcq3.jpg" alt="Thorlabs NLCQ3 BBO crystal, 405/810 nm, 3.0 mm thick, Type I"><figcaption>The crystal: Type I BBO for 405 → 810 nm, 3.0 mm thick (the L = 3 mm used since chapter 6).<span class="src">Source: Lab 2.3 slide 13</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/hom-setup.jpg" alt="HOM table seen from one end"><figcaption>The HOM table (photo turned on its side): the two SPDC paths run toward the beam splitter and detectors.<span class="src">Source: Lab 2.3 slide 22</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> cos α<sub>in</sub> = n<sub>e</sub>(θ, 405)/n<sub>o</sub>(810). +0.36° of tilt opens the 2.8° cone.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Ronchi grating"><span class="no">2</span>A Ronchi grating marks where the photons go</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>SPDC photons are invisible to the eye. How do we aim mirrors and collimators at a direction we cannot see?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>Ronchi grating</dt><dd>An on/off (black/clear) line grating with 50% duty. Ours: 40 lines/mm, d = 25 µm.</dd>
+    <dt>order n</dt><dd>Diffracted beams at sin θ<sub>n</sub> = nλ/d (chapter 5). For a 50% on/off grating the even orders vanish.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\sin\theta_n = \frac{n\,\lambda}{d}: \quad n = 3,\ \lambda = 405\ \text{nm},\ d = 25\ \mu\text{m} \;\Rightarrow\; \theta_3 = 2.79^\circ, \qquad \frac{I_n}{I_0} = \mathrm{sinc}^2\!\Big(\frac{n}{2}\Big)"></div>
+  <p class="say">In words: put the grating right after the BBO and the pump itself splits into a fan of visible violet beams. The ±3rd orders leave at 2.79°, the same angle as the SPDC cone. Align every mirror, the beam splitter and both collimators on those two violet beams; then remove the grating, and the invisible 810 nm pairs follow the same paths.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: how bright are the reference beams?</p>
+    <div class="eq" data-tex="\frac{I_{\pm1}}{I_0} = 0.405, \qquad \frac{I_{\pm2}}{I_0} = 0, \qquad \frac{I_{\pm3}}{I_0} = 0.045"></div>
+    <div class="mean"><b>→ Meaning.</b> The ±3rd orders carry 4.5% of the zero order: dim but easy to follow on a card at ~1 mW. At 1 m they are 9.7 cm apart. Align the grating perpendicular to the pump first (its back-reflection returns on the pump).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>40 lines/mm, 405 nm: the ±3 beams land on the dashed 2.8° SPDC lines.</li><li>20 lines/mm: they fall short; you would need the ±6th order (much too weak).</li><li>Switch to 810 nm: the same grating sends 810 nm to different angles. Only the pump is used.</li></ol></div>
+    <div class="ctl">
+      <label>grating <input type="range" id="i2N" min="20" max="80" step="1" value="40"><output id="o2N"></output></label>
+      <div class="seg" id="g2"><span>λ</span><button type="button" data-v="405" aria-pressed="true">405 nm</button><button type="button" data-v="810" aria-pressed="false">810 nm</button></div>
+    </div>
+    <canvas id="cv2" aria-label="Diffraction orders of the Ronchi grating fanning out, the SPDC cone lines at 2.8 degrees, and the intensity of each order"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo"><img src="assets/img/ch08/ronchi-orders.jpg" alt="Row of violet diffraction spots on a card"><figcaption>The fan of orders n = −3 … 3 on a card.<span class="src">Source: Lab 2.3 slide 24</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> 3 × 405 nm / 25 µm = 2.79°: the grating's ±3rd orders trace the SPDC directions.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="What must match"><span class="no">3</span>What makes two photons indistinguishable?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The HOM effect needs the two photons to be identical at the beam splitter. In which ways could they still be told apart, and which knob fixes each?</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Could be told apart by…</th><th>Knob in Lab 2.3</th><th>How tight</th></tr></thead>
+    <tbody>
+      <tr><td><b>Polarization</b></td><td>all λ/2 plates with fast axis vertical; polarizers at horizontal (SPDC photons are H)</td><td>a 90° difference kills the effect completely</td></tr>
+      <tr><td><b>Arrival time</b> (path length)</td><td>translation stage under M2 (§5–6)</td><td>a few µm, compared with the ~33 µm coherence length</td></tr>
+      <tr><td><b>Direction and position</b></td><td>M2, M3 (position, near field), M4, M5 (angle, far field) (§4)</td><td>zero fringes across the beam</td></tr>
+      <tr><td><b>Colour</b> (spectrum)</td><td>20 nm bandpass filters at 810 nm in both arms</td><td>same filter in both arms</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">In words: if any property tells you which input a photon came from, the two ways of getting a coincidence stop interfering (§8). Each row needs its own adjustment, and the alignment of §4 and §5 is done with laser light that is much brighter than the pairs.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: a polarizer that hurt one arm (Fall 2025)</p>
+    <div class="eq" data-tex="\text{right arm} \approx 20\text{k/s} \quad\text{vs}\quad \text{left arm} \approx 100\text{k/s} \;\xrightarrow{\text{polarizer removed}}\; \text{counts rise sharply}"></div>
+    <div class="mean"><b>→ Meaning.</b> The class found one arm's polarizer was costing most of its photons. Unequal arms do not make the photons distinguishable, but they waste coincidences and make the dip harder to see.</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Same polarization, same arrival time, same direction, same spectrum. One knob for each.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Near field, far field, zero fringe"><span class="no">4</span>Two beams on a camera: near field, far field, zero fringe</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>After the beam splitter the two beams should be one beam. How can a camera tell whether they overlap in position and in direction?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>NF</dt><dd><b>near field</b>. The beam right after the beam splitter: shows <b>position</b> (offset).</dd>
+    <dt>FF</dt><dd><b>far field</b>. At the focus of a lens: shows <b>direction</b> (angle). A tilt θ moves the spot by fθ.</dd>
+    <dt>zero fringe</dt><dd>The two beams exactly parallel: no stripes, the whole spot brightens and darkens together.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I(x) = I_1 + I_2 + 2\sqrt{I_1I_2}\cos\Big(\frac{2\pi}{\lambda}\,\Cr{\theta}\,x + \phi\Big) \;\Rightarrow\; \Lambda = \frac{\lambda}{\Cr{\theta}}"></div>
+  <ul class="legend"><li><b class="c-fa">θ</b> angle between the two beams</li><li><b>Λ</b> fringe spacing</li><li><b>φ</b> path phase (drifts with temperature)</li></ul>
+  <p class="say">In words: two beams crossing at a small angle θ make straight fringes with spacing λ/θ. The smaller the angle, the wider the fringes; at θ = 0 one fringe fills the whole spot. Use M2 and M3 to overlap the spots on the near-field camera (position), and M4 and M5 near the beam splitter to remove the fringes (angle). When it is right, a drift of φ makes the whole spot blink rather than making stripes slide sideways.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: how parallel is "zero fringe"? (405 nm alignment beams)</p>
+    <div class="eq" data-tex="\theta = 1\ \text{mrad} \Rightarrow \Lambda = 0.41\ \text{mm}; \qquad \theta = 0.1\ \text{mrad} \Rightarrow \Lambda = 4.1\ \text{mm}\ (\text{wider than the beam})"></div>
+    <div class="mean"><b>→ Meaning.</b> Getting below one fringe across a ~2 mm spot means the beams are parallel to about 0.2 mrad (0.01°). That is why the instructions repeat near-field and zero-fringe steps several times.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Tilt x = 1 mrad: vertical stripes in the near field, two spots in the far field.</li><li>Bring the tilts to 0: the far-field spots merge and the stripes open into one.</li><li>Offset x = 0.8 mm: the near field shows two spots; fringes stay only where they overlap.</li><li><b>Drift</b>: tilted → stripes slide; parallel → the spot blinks.</li></ol></div>
+    <div class="ctl">
+      <label>tilt x <input type="range" id="i4tx" min="-2" max="2" step="0.05" value="1"><output id="o4tx"></output></label>
+      <label>tilt y <input type="range" id="i4ty" min="-2" max="2" step="0.05" value="0"><output id="o4ty"></output></label>
+      <label>offset x <input type="range" id="i4ox" min="-1.5" max="1.5" step="0.05" value="0"><output id="o4ox"></output></label>
+      <button type="button" id="b4drift" aria-pressed="false">Drift</button>
+    </div>
+    <canvas id="cv4" aria-label="Simulated near-field camera image of the two overlapping beams and far-field image with two spots"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="photos">
+    <figure class="photo"><img src="assets/img/ch08/nf-beam1.jpg" alt="Near field, beam 1 centred on the bull's eye"><figcaption>Near field, beam 1 alone on the bull's eye.<span class="src">Source: Lab 2.3 slide 34</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/nf-beam2.jpg" alt="Near field, beam 2 centred on the bull's eye"><figcaption>Near field, beam 2 alone: same centre.<span class="src">Source: Lab 2.3 slide 34</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/ff-beam1.jpg" alt="Far field, beam 1"><figcaption>Far field, beam 1.<span class="src">Source: Lab 2.3 slide 34</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/ff-beam2.jpg" alt="Far field, beam 2"><figcaption>Far field, beam 2: same spot = same direction.<span class="src">Source: Lab 2.3 slide 34</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/camera-fringes.jpg" alt="Laptop showing vertical fringes from the camera"><figcaption>Fringes on the Thorlabs Zelux camera before the final zero-fringe adjustment.<span class="src">Source: Lab 2.3 slide 25</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/student-zero-fringe.jpg" alt="Nearly fringe-free overlapped spot"><figcaption>Fall 2025, "zero fringe attempt 1": only faint ring patterns from dust remain.<span class="src">Source: Fall 2025 Module 2 student folder</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Near field = position (M2, M3). Far field / fringes = angle (M4, M5). Zero fringe: Λ = λ/θ wider than the beam.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Equal paths: above/below threshold"><span class="no">5</span>Equal path lengths: the laser above and below threshold</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The two paths from the crystal to the beam splitter are each tens of cm long. How do we make them equal to a few µm?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>coherence length</dt><dd>Path difference over which fringes survive: l<sub>c</sub> ≈ λ²/Δλ (chapter 5 §6).</dd>
+    <dt>revival</dt><dd>Fringes coming back at path differences of 2nL when the laser has several equally spaced modes.</dd>
+  </dl></div>
+  <div class="eq" data-tex="V(\Delta) = \frac{\big|\sum_k I_k\,e^{\,i2\pi\Delta/\lambda_k}\big|}{\sum_k I_k}, \qquad \text{multimode: revivals every } \Delta = 2nL, \qquad \text{broadband: } l_c = \frac{\lambda^2}{\Delta\lambda}"></div>
+  <p class="say">In words: the same idea as chapters 2 and 5. Above threshold the violet diode has a few modes spaced Δλ = λ²/(2nL), so fringes come back every 2nL of path: they cannot tell you which revival is the true zero. Below threshold the light is broadband, so fringes appear at only one stage position: the one where both paths are equal. Use that to find zero, then switch to SPDC.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the violet diode of chapter 5 (nL ≈ 1.2 mm)</p>
+    <div class="eq" data-tex="\Delta\lambda = \frac{(405\ \text{nm})^2}{2\times1.2\ \text{mm}} = 0.068\ \text{nm}, \qquad \text{revival: } 2nL = 2.4\ \text{mm path} = 1.2\ \text{mm of stage}"></div>
+    <div class="mean"><b>→ Meaning.</b> The slides show fringes returning every ~1.2 mm of stage travel, which fits if moving the stage by x changes the path by 2x (the mirror folds the beam back) and nL ≈ 1.2 mm, the same cavity as in chapter 5 (0.42–0.5 mm × n = 2.53). Below threshold a ~2 nm wide spectrum gives l<sub>c</sub> ≈ 80 µm: one position only.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>Above threshold</b>: move the stage; high visibility at 0, ±1.2 mm, …</li><li><b>Below threshold</b>: only one peak. That is the equal-path position.</li><li><b>SPDC, 20 nm filter</b>: an even narrower peak (~33 µm): the region where the HOM dip will appear (chapter 9).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>light</span><button type="button" data-v="above" aria-pressed="true">Laser above threshold</button><button type="button" data-v="below" aria-pressed="false">Below threshold</button><button type="button" data-v="spdc" aria-pressed="false">SPDC, 20 nm</button></div>
+      <label>stage x <input type="range" id="i5x" min="-1.5" max="1.5" step="0.002" value="0.2"><output id="o5x"></output></label>
+      <div class="seg" id="g5z"><span>zoom</span><button type="button" data-v="wide" aria-pressed="true">±1.5 mm</button><button type="button" data-v="near" aria-pressed="false">±0.1 mm</button></div>
+    </div>
+    <canvas id="cv5" aria-label="Fringe visibility versus stage position for the chosen light, with the camera fringe pattern at the current position"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="photos two">
+    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/above-threshold-strip.jpg" alt="Nine camera frames at 0.2 mm stage steps; fringes strong in the second and eighth"><figcaption>Laser above threshold, stage steps of 0.2 mm: strong fringes at 0.2 mm and again at 1.4 mm (1.2 mm apart).<span class="src">Source: Lab 2.3 slide 30</span></figcaption></figure>
+    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/below-threshold-strip.jpg" alt="Eight camera frames; only frame 7 shows strong fringes"><figcaption>Laser below threshold, frames at different stage positions: strong fringes in one frame only (7).<span class="src">Source: Lab 2.3 slide 32</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Multimode laser: fringes every 2nL, useless for finding zero. Broadband light: fringes only at equal paths.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Translation stage"><span class="no">6</span>The translation stage: steps of 2 µm</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Once zero is found, how finely must the stage move to map a feature only ~33 µm wide?</p></div>
+  <div class="eq" data-tex="\text{step } 0.002\ \text{mm} = 2\ \mu\text{m stage} \;(\approx 4\ \mu\text{m path}) \;\Rightarrow\; \frac{33\ \mu\text{m}}{4\ \mu\text{m}} \approx 8 \text{ points across the feature}"></div>
+  <p class="say">In words: the Thorlabs stage (KST201 controller, Kinesis software) carries mirror M2. Home it, move to 6.57 mm (just below the HOM position), set the jog step to 0.002 mm, and step through. The Fall 2025 class found the HOM minimum at 6.57 mm; the instructions say "close to 6.58 mm". Small daily changes are normal.</p>
+  <div class="photos">
+    <figure class="photo fit"><img src="assets/img/ch08/stage.jpg" alt="Motorized translation stage"><figcaption>Motorized translation stage.<span class="src">Source: Lab 2.3 slide 26</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch08/stage-controller.jpg" alt="KST201 stepper-motor controller"><figcaption>KST201 stepper-motor controller.<span class="src">Source: Lab 2.3 slide 26</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch08/kinesis-move.jpg" alt="Kinesis window with position 6.59 mm"><figcaption>Kinesis: Move to an absolute position (6.57 mm).<span class="src">Source: Lab 2.3 slide 28</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch08/kinesis-jog.jpg" alt="Kinesis jog settings"><figcaption>Jog step 0.002 mm, single step: one press = one step.<span class="src">Source: Lab 2.3 slide 29</span></figcaption></figure>
+  </div>
+  <p class="key"><b>One line to remember.</b> Home → 6.57 mm → jog 0.002 mm. About eight points across a 33 µm feature.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Real data: fiber coupling"><span class="no">7</span>Real data: how much light reaches each fiber? (Fall 2025)</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With the grating beams as a test, what fraction gets into each multimode fiber, and are the two arms balanced?</p></div>
+  <div class="eq" data-tex="\eta_{\text{coupling}} = \frac{P_{\text{after fiber}} - P_{\text{ambient}}}{P_{\text{before collimator}} - P_{\text{ambient}}}"></div>
+  <p class="say">In words: measure the violet power just before each collimator and at the far end of its fiber, and subtract what the meter reads with the beam blocked (room light). The ratio is the coupling efficiency of that arm.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: Lab 2.3 report, table 1 (µW)</p>
+    <div class="eq" data-tex="\text{right: } \frac{6.8 - 1.3}{30 - 4} = 21\%, \qquad \text{left: } \frac{10.5 - 0.6}{48 - 4} = 22.5\%"></div>
+    <div class="mean"><b>→ Meaning.</b> Both arms couple about a fifth of the light: fine for multimode fibers with an alignment beam. The class's simple ratios (22.7% and 21.9%) without ambient subtraction are close. The left arm simply had more light before the collimator.</div>
+  </div>
+  <div class="stage">
+    <div class="ctl"><div class="seg" id="g7"><span>view</span><button type="button" data-v="raw" aria-pressed="true">as measured</button><button type="button" data-v="sub" aria-pressed="false">ambient subtracted</button></div></div>
+    <canvas id="cv7" aria-label="Bar chart of the 2025 power readings before the collimator and after the fiber for both arms"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+    <p class="src">Data: Student-report/…/Module 2/Lab 2.3 Non-collinear SPDC Lab Report.docx, table 1 (experiment 2025-10-08). Numbers: tools/ch08_numbers.py §5.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Subtract the ambient reading; ~21–22% into each multimode fiber in 2025.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Why: r² + t² = 0"><span class="no">8</span>Why all this care: a preview of the HOM dip</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Two identical photons hit a 50:50 beam splitter from opposite sides. How can they end up in different outputs?</p></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 190" role="img" aria-label="The four ways two photons can leave a beam splitter; the two ways that give a coincidence cancel" style="font-family: var(--sans);">
+      <g transform="translate(20,20)"><rect width="170" height="130" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 25L140 105" stroke="var(--muted)" stroke-width="3"/><path d="M85 10V60M85 60H160" stroke="#a01818" stroke-width="2"/><path d="M10 65H85M85 65V120" stroke="#a01818" stroke-width="2" stroke-dasharray="5 3"/><text x="85" y="145" font-size="11" text-anchor="middle" fill="var(--ink)">both reflect: r·r</text></g>
+      <g transform="translate(210,20)"><rect width="170" height="130" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 25L140 105" stroke="var(--muted)" stroke-width="3"/><path d="M85 10V120" stroke="#a01818" stroke-width="2"/><path d="M10 65H160" stroke="#a01818" stroke-width="2" stroke-dasharray="5 3"/><text x="85" y="145" font-size="11" text-anchor="middle" fill="var(--ink)">both transmit: t·t</text></g>
+      <text x="395" y="90" font-size="22" text-anchor="middle" fill="var(--ink)">→</text>
+      <g transform="translate(420,30)"><rect width="340" height="110" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="170" y="34" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="700">coincidence amplitude = r² + t²</text><text x="170" y="60" font-size="12" text-anchor="middle" fill="var(--ink)">r = i/√2, t = 1/√2 ⇒ −½ + ½ = 0</text><text x="170" y="86" font-size="11" text-anchor="middle" fill="var(--muted)">only if the two pictures are truly the same event</text></g>
+    </svg>
+  </div>
+  <p class="say">In words: a coincidence can happen in two ways, both photons reflected or both transmitted. For identical photons these two pictures are the same final state, so their amplitudes add, and with the 90° phase of a beam-splitter reflection (chapter 3) they cancel. If anything in §3 labels the photons, the two pictures become different events, their probabilities add instead, and the coincidences come back. Chapter 9 measures this.</p>
+  <p class="key"><b>One line to remember.</b> r² + t² = 0 only for indistinguishable photons. Every alignment step in this chapter protects that zero.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 2.3)</h2>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 310" role="img" aria-label="Lab 2.3 layout: 405 laser, half-wave plate, dichroic mirror M1, BBO, removable Ronchi grating, two SPDC paths via M2 on the translation stage and M4, and M3 and M5, to a 50:50 beam splitter; each output through half-wave plate, polarizer, bandpass filter, collimator and fiber to a single-photon detector and the coincidence counter; removable mirror to cameras" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="20" y="138" width="70" height="26" rx="3" fill="#6b4fd8"/><text x="55" y="155" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">405 laser</text>
+      <rect x="104" y="140" width="8" height="22" fill="var(--sig)" opacity="0.5"/><text x="108" y="132" font-size="9.5" text-anchor="middle" fill="var(--ink)">λ/2</text>
+      <path d="M90 151H150" stroke="#6b4fd8" stroke-width="3"/><path d="M144 144L156 158" stroke="var(--sig)" stroke-width="4"/><text x="150" y="178" font-size="10" text-anchor="middle" fill="var(--sig)">M1</text>
+      <path d="M150 151H230" stroke="#6b4fd8" stroke-width="3"/><rect x="230" y="138" width="16" height="26" fill="var(--sigwash)" stroke="var(--sig)"/><text x="238" y="184" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
+      <rect x="254" y="134" width="4" height="34" fill="var(--muted)"/><text x="256" y="128" font-size="9" text-anchor="middle" fill="var(--muted)">grating (removable)</text>
+      <path d="M258 151H300" stroke="#6b4fd8" stroke-width="3"/><rect x="300" y="140" width="10" height="22" fill="var(--ink)"/><text x="315" y="155" font-size="9.5" fill="var(--ink)">block</text>
+      <path d="M258 149L380 60" stroke="#a01818" stroke-width="2"/><path d="M258 153L380 242" stroke="#a01818" stroke-width="2"/><text x="336" y="124" font-size="10" fill="var(--muted)">+2.8°</text><text x="336" y="186" font-size="10" fill="var(--muted)">−2.8°</text>
+      <rect x="368" y="44" width="30" height="10" fill="var(--wash)" stroke="var(--fa)"/><path d="M374 60L386 52" stroke="var(--ink)" stroke-width="3"/><text x="383" y="36" font-size="10" text-anchor="middle" fill="var(--ink)">M2 on stage ↔</text>
+      <path d="M380 60H480" stroke="#a01818" stroke-width="2"/><path d="M474 66L486 54" stroke="var(--ink)" stroke-width="3"/><text x="480" y="46" font-size="10" text-anchor="middle" fill="var(--ink)">M4</text>
+      <path d="M380 242H480" stroke="#a01818" stroke-width="2"/><path d="M474 236L486 248" stroke="var(--ink)" stroke-width="3"/><text x="380" y="262" font-size="10" text-anchor="middle" fill="var(--ink)">M3</text><text x="480" y="264" font-size="10" text-anchor="middle" fill="var(--ink)">M5</text>
+      <path d="M480 60L540 151M480 242L540 151" stroke="#a01818" stroke-width="2"/>
+      <rect x="530" y="141" width="20" height="20" fill="var(--wash)" stroke="var(--ink)" transform="rotate(45 540 151)"/><text x="562" y="155" font-size="10" fill="var(--ink)">50:50 BS</text>
+      <path d="M550 140L640 90M550 162L640 212" stroke="#a01818" stroke-width="2"/>
+      <g font-size="9" fill="var(--ink)"><rect x="600" y="100" width="6" height="16" fill="var(--sig)" opacity="0.5" transform="rotate(-29 603 108)"/><text x="556" y="86">λ/2 · pol · BPF</text><rect x="600" y="186" width="6" height="16" fill="var(--sig)" opacity="0.5" transform="rotate(29 603 194)"/><text x="556" y="232">λ/2 · pol · BPF</text></g>
+      <rect x="640" y="80" width="26" height="16" rx="3" fill="var(--surface)" stroke="var(--ink)"/><rect x="640" y="206" width="26" height="16" rx="3" fill="var(--surface)" stroke="var(--ink)"/>
+      <path d="M666 88C700 88 700 60 720 60M666 214C700 214 700 240 720 240" fill="none" stroke="#e46c1a" stroke-width="2"/>
+      <rect x="720" y="48" width="48" height="24" rx="4" fill="var(--fa)" opacity="0.85"/><text x="744" y="64" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">SPD 1</text>
+      <rect x="720" y="228" width="48" height="24" rx="4" fill="var(--fa)" opacity="0.85"/><text x="744" y="244" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">SPD 2</text>
+      <rect x="720" y="138" width="48" height="26" rx="5" fill="var(--wash)" stroke="var(--line)"/><text x="744" y="155" font-size="10" text-anchor="middle" fill="var(--ink)">CC</text>
+      <path d="M744 72V136M744 228V166" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#m9-arrow)"/>
+      <path d="M580 118L620 140" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="616" y="136" width="36" height="16" rx="3" fill="var(--wash)" stroke="var(--muted)"/><text x="634" y="148" font-size="8.5" text-anchor="middle" fill="var(--ink)">camera</text><text x="586" y="112" font-size="8.5" fill="var(--muted)">RM</text>
+      <text x="16" y="20" font-size="11" fill="var(--muted)">Pump V, SPDC photons H. For HOM all λ/2 fast axes are vertical and both polarizers pass H: they do nothing yet (chapter 10).</text>
+      <text x="16" y="288" font-size="10.5" fill="var(--muted)">RM = removable mirror: one output to the camera (ND2) for near-field and zero-fringe checks; a lens + camera 2 give the far field.</text>
+      <text x="16" y="304" font-size="10.5" fill="var(--muted)">Ronchi grating (40 lines/mm) only during alignment: its ±3rd orders follow the two SPDC paths.</text>
+    </svg>
+  </div>
+  <div class="warn"><p class="tag">SAFETY (LAB 2.3 INSTRUCTIONS)</p><p>SPD power off and unplugged from the start of alignment. Align with the box top open and the violet laser just below 1 mW. For the HOM measurement: top covered, laser at 50 mA, check with a card that no beam leaves the box, then the room dark, then SPDs on. If background is above ~1 kHz with the laser off, add a dark cloth (not over the collimator inputs).</p></div>
+  <div class="tbl"><table>
+    <caption>Equipment</caption>
+    <thead><tr><th>Item</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>405 nm diode laser (~20 mW max), λ/2, dichroic mirror M1</td><td>Vertical pump into the BBO</td></tr>
+      <tr><td>BBO, Type I, 3.0 mm (Thorlabs NLCQ3)</td><td>Non-collinear SPDC on a 2.8° cone</td></tr>
+      <tr><td>Ronchi grating 40 lines/mm (removable)</td><td>±3rd orders trace the SPDC paths</td></tr>
+      <tr><td>M2 on a motorized stage (KST201, Kinesis), M3, M4, M5</td><td>Path length; position and angle of each beam</td></tr>
+      <tr><td>50:50 beam splitter</td><td>Where the two photons meet</td></tr>
+      <tr><td>λ/2 + polarizer + 20 nm bandpass (810 nm) + collimator, each output</td><td>Select H polarization and the same spectrum</td></tr>
+      <tr><td>Removable mirror, ND2, Zelux camera (+ lens for far field)</td><td>Near-field / far-field / zero-fringe checks</td></tr>
+      <tr><td>Two SPCMs, Qubitekk CC, HOMScanPlot program</td><td>Counts and coincidences while the stage scans</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 2.3, part 1)</h2>
+  <p class="note">The Lab 2.3 instructions (2.3a–2.3c and the start of 2.3d) broken into steps. 2.3b and 2.3c may be skipped if the system is already aligned (check with the instructor).</p>
+  <ol class="steps">
+    <li class="danger"><label><input type="checkbox" data-key="1">SPD power off</label><ul><li>SPD power off and cables unplugged before anything else.</li></ul></li>
+    <li><label><input type="checkbox" data-key="2">Waveplates and laser (2.3a)</label><ul><li>Box top open. All λ/2 plates with fast axis vertical. Violet laser on with the power meter in front; raise to just below 1 mW.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Ronchi grating (2.3b)</label><ul><li>Grating right after the BBO, perpendicular to the beam (back-reflection onto the pump).</li><li>Follow the ±3rd orders with a card along the schematic: to the beam splitter and on to both collimators.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">Collimators</label><ul><li>Fault Finder on each collimator fiber; aim its red beam back along the incoming violet beam. Remove it, measure the violet power out of each fiber and maximize with the steering mirrors (table A).</li><li>Reconnect each collimator fiber to its SPD fiber.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">Camera and fringes (2.3c)</label><ul><li>Insert the removable mirror and ND2; look at one beam-splitter output on the camera.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">Near field</label><ul><li>Block one beam at a time. With M2 and M3 centre both on the bull's eye.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Zero fringe</label><ul><li>With M4 and M5 near the beam splitter, open the fringes until there are none. Re-check the near field; repeat.</li><li>Done when both beams are centred and the pattern only brightens and darkens, without sliding.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">Equal paths</label><ul><li>With the laser below threshold, scan the stage for the single position with strong fringes (§5). Note it.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">Remove the grating</label><ul><li>Remove the Ronchi grating and the removable mirror. Cover the box top.</li></ul></li>
+    <li class="danger"><label><input type="checkbox" data-key="10">Ready for HOM (2.3d)</label><ul><li>Laser to 50 mA; card check for leaks. CC software: dwell 0.5 s, delay 0 ns. Room dark, SPDs on. Optimize the BBO tilt in the sensitive direction (chapter 9 continues).</li></ul></li>
+  </ol>
+  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+  <p class="note">Table A holds the real Fall 2025 readings; tables B–D are calculators for the alignment numbers. Replace the values with your own.</p>
+  <div class="tbl datain"><table>
+    <caption>A. Fiber coupling (µW)</caption>
+    <thead><tr><th>arm</th><th>ambient (meter)</th><th>before collimator</th><th>ambient after fiber</th><th>after fiber</th><th>coupling</th></tr></thead>
+    <tbody>
+      <tr><td>right</td><td><input type="number" id="a_a0" value="4" step="any"></td><td><input type="number" id="a_b0" value="30" step="any"></td><td><input type="number" id="a_c0" value="1.3" step="any"></td><td><input type="number" id="a_d0" value="6.8" step="any"></td><td class="out" id="a_e0"></td></tr>
+      <tr><td>left</td><td><input type="number" id="a_a1" value="4" step="any"></td><td><input type="number" id="a_b1" value="48" step="any"></td><td><input type="number" id="a_c1" value="0.6" step="any"></td><td><input type="number" id="a_d1" value="10.5" step="any"></td><td class="out" id="a_e1"></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>B. Grating and cone</caption>
+    <thead><tr><th>lines/mm</th><th>λ (nm)</th><th>order n</th><th>θ<sub>n</sub></th><th>distance to card (m)</th><th>spot separation (±n)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="b_N" value="40" step="any"></td><td><input type="number" id="b_l" value="405" step="any"></td><td><input type="number" id="b_n" value="3" step="any"></td><td class="out" id="b_t"></td><td><input type="number" id="b_z" value="1" step="any"></td><td class="out" id="b_s"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>C. Fringes → angle between the beams</caption>
+    <thead><tr><th>λ (nm)</th><th>fringes across the spot</th><th>spot size (mm)</th><th>beam angle</th></tr></thead>
+    <tbody><tr><td><input type="number" id="c_l" value="405" step="any"></td><td><input type="number" id="c_f" value="5" step="any"></td><td><input type="number" id="c_w" value="2" step="any"></td><td class="out" id="c_a"></td></tr></tbody>
+  </table></div>
+  <div class="tbl datain"><table>
+    <caption>D. Coherence length and stage steps</caption>
+    <thead><tr><th>λ (nm)</th><th>spectral width Δλ (nm)</th><th>coherence length</th><th>stage step (µm)</th><th>points across l<sub>c</sub> (path = 2 × step)</th></tr></thead>
+    <tbody><tr><td><input type="number" id="d_l" value="810" step="any"></td><td><input type="number" id="d_dl" value="20" step="any"></td><td class="out" id="d_lc"></td><td><input type="number" id="d_st" value="2" step="any"></td><td class="out" id="d_np"></td></tr></tbody>
+  </table></div>
+  <div class="stage">
+    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
+    <div class="read" id="r11" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Report the coupling of each arm, the grating geometry, how parallel the beams were (fringes → angle), and the equal-path stage position.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+  <ol class="plain">
+    <li>Why are the even orders of a Ronchi grating missing? What would a grating with 25% duty do?</li>
+    <li>The SPDC photons are 810 nm but the grating is aligned with 405 nm light. Why does the ±3rd order of 405 nm, not the ±1st order of 810 nm, mark the photon paths?</li>
+    <li>You see 5 fringes across a 2 mm spot with violet light. What is the angle between the beams? Which mirrors do you adjust?</li>
+    <li>Why can a laser above threshold not tell you where the equal-path position is? What would happen if you aligned at the wrong revival?</li>
+    <li>If the λ/2 plate in one arm is turned by 45°, what happens to the indistinguishability (and to the dip in chapter 9)?</li>
+    <li>The instructions say the dip is near 6.58 mm; the 2025 class found 6.57 mm. Is 10 µm a lot? Compare with the coherence length of the SPDC through 20 nm filters.</li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Cone</td><td>cos α<sub>in</sub> = n<sub>e</sub>(θ, 405)/n<sub>o</sub>(810)</td><td>+0.36° tilt → 2.8° outside</td></tr>
+      <tr><td>Grating</td><td>sin θ<sub>n</sub> = nλ/d</td><td>3 × 405 nm / 25 µm → 2.79°</td></tr>
+      <tr><td>Order brightness</td><td>sinc²(n/2)</td><td>±3: 4.5% of zero order</td></tr>
+      <tr><td>Fringes</td><td>Λ = λ/θ</td><td>1 mrad → 0.41 mm</td></tr>
+      <tr><td>Revivals</td><td>every 2nL of path</td><td>~1.2 mm of stage</td></tr>
+      <tr><td>Coherence</td><td>l<sub>c</sub> = λ²/Δλ</td><td>SPDC + 20 nm filter: 33 µm</td></tr>
+      <tr><td>Fiber coupling</td><td>(out − amb)/(in − amb)</td><td>21%, 22.5% (2025)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>BPF</dt><dd>bandpass filter.</dd>
+    <dt>BS</dt><dd>beam splitter.</dd>
+    <dt>CC</dt><dd>coincidence counter.</dd>
+    <dt>FF, NF</dt><dd>far field, near field.</dd>
+    <dt>HOM</dt><dd>Hong-Ou-Mandel (two-photon interference, 1987).</dd>
+    <dt>KST201</dt><dd>Thorlabs stepper-motor controller for the stage.</dd>
+    <dt>ND2</dt><dd>neutral-density filter, OD 2.</dd>
+    <dt>RM</dt><dd>removable (magnetic) mirror.</dd>
+    <dt>SPDC</dt><dd>spontaneous parametric down-conversion.</dd>
+  </dl></div>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.3 Instructions - HOM.docx · Essential/Lab 2.3 HOM interferometer.pptx · Essential/Operation of Thorlabs Trans Stage.pptx · Essential/Module 2 - Quantum Optics_v2.docx (2.3) · Student-report/ENEE493 - Quantum Hardware lab/Module 2/Lab 2.3 Non-collinear SPDC Lab Report.docx and 2.3 Images (Fall 2025, used without names). Numbers: tools/ch08_numbers.py.</p>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch08.js"></script>
+</body>
+</html>
