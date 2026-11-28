@@ -5,7 +5,7 @@ import csv, json, math, pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-M = ROOT.parent / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 5"
+M = ROOT.parents[2] / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 5"
 PHI0, KB = 2.067833848e-15, 1.380649e-23
 
 def load(path):

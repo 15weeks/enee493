@@ -5,7 +5,7 @@ import csv, json, math, pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT.parent / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 2/2.2 Images and Data"
+SRC = ROOT.parents[2] / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 2/2.2 Images and Data"
 FILES = {"d0": "CC with 0 ns delay SPDC no atten.csv", "d14": "CC with 14 ns delay SPDC no atten.csv",
          "pow": "CC Varying Laser Power.csv", "hwp0": "CC Tuning half wave plate with 0 ns delay starting at 0 degrees.csv",
          "hwp45": "CC Tuning half wave plate with 0 ns delay starting at 45 degrees.csv", "bpf": "CC Misaligning the BPFs.csv"}
@@ -153,7 +153,7 @@ print("\n=== 9. 실제 약한 laser 기록 (MATLAB/Att_LSR.mat, 2025-12-04) / re
 import sys as _sys
 _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import matv5
-A = matv5.load(str(ROOT.parent / "UMD/ENEE493 - Quantum/2026/2 SPDC/MATLAB/Att_LSR.mat"))["M"]
+A = matv5.load(str(ROOT.parents[2] / "UMD/ENEE493 - Quantum/2026/2 SPDC/MATLAB/Att_LSR.mat"))["M"]
 # 세기가 같은 구간 (R1이 3% 안) 을 묶고 첫 줄(바뀌는 중)은 뺀다 / group rows of equal intensity (R1 within 3%), dropping each group's first (transition) row
 groups, cur = [], [A[0]]
 for r in A[1:]:

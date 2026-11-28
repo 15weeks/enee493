@@ -9,7 +9,7 @@ from scipy.optimize import curve_fit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets", "data", "ch02_data.js")
-SRC = os.path.join(HERE, "..", "..", "UMD", "ENEE493 - Quantum", "2026", "1-1,2 Michelson interferometer")
+SRC = os.path.join(HERE, "..", "..", "..", "..", "UMD", "ENEE493 - Quantum", "2026", "1-1,2 Michelson interferometer")
 
 
 def load(rel):

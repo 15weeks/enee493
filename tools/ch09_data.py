@@ -7,7 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import matv5
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MAT = ROOT.parent / "UMD/ENEE493 - Quantum/2026/2 SPDC/MATLAB"
+MAT = ROOT.parents[2] / "UMD/ENEE493 - Quantum/2026/2 SPDC/MATLAB"
 m = matv5.load(str(MAT / "S8.mat"))   # S1–S8 모두 들어 있다 (2026-01-04 저장) / holds S1–S8 (saved 2026-01-04)
 
 # 열: step, Ch1, Ch2, CC. step 하나 = stage 2 µm (EP_Dec1_2025_data.m이 2*step을 µm로 그린다)

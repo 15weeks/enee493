@@ -5,7 +5,7 @@ import csv, json, math, pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DD = ROOT.parent / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 6/Data"
+DD = ROOT.parents[2] / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 6/Data"
 
 def load(name):
     d = DD / name; f = next(d.glob("*sparams.csv"))

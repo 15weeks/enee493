@@ -7,7 +7,7 @@ from scipy.signal import find_peaks
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets", "data", "ch05_data.js")
-SRC = os.path.join(HERE, "..", "..", "UMD", "ENEE493 - Quantum", "2026", "1-4 Spectrometer")
+SRC = os.path.join(HERE, "..", "..", "..", "..", "UMD", "ENEE493 - Quantum", "2026", "1-4 Spectrometer")
 
 
 def load(rel):

@@ -9,7 +9,7 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "assets", "data", "ch01_data.js")
-SRC = os.path.join(HERE, "..", "..", "UMD", "ENEE493 - Quantum", "2026", "1-1,2 Michelson interferometer", "July7_2026")
+SRC = os.path.join(HERE, "..", "..", "..", "..", "UMD", "ENEE493 - Quantum", "2026", "1-1,2 Michelson interferometer", "July7_2026")
 
 # 그림에서 읽은 값 (nm, A/W). 350 nm는 그림의 시작점 0.045로 둔다
 # Values read from the plot (nm, A/W). 350 nm uses the curve start, 0.045

@@ -7,7 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import matv5
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MAT = ROOT.parent / "UMD/ENEE493 - Quantum/2026/2 SPDC/MATLAB"
+MAT = ROOT.parents[2] / "UMD/ENEE493 - Quantum/2026/2 SPDC/MATLAB"
 
 print("=== 1. 최적 CHSH 각 / optimal CHSH angles ===")
 # 수업 slide의 CHSH 조합: S = E(θ,φ) + E(θ,φ') + E(θ',φ) − E(θ',φ')  (slide 17: XY + XY' + X'Y − X'Y')

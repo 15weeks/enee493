@@ -5,7 +5,7 @@ import csv, json, math, pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-Q = ROOT.parent / "UMD/ENEE493 - Quantum/2026/3-1,2 QKD/Module 3 QKD"
+Q = ROOT.parents[2] / "UMD/ENEE493 - Quantum/2026/3-1,2 QKD/Module 3 QKD"
 POL = {1: "H", 2: "V", 3: "D", 4: "A"}
 
 # Alice의 512 pattern: 짝수 줄 값 17/18/20/24 → H/V/D/A (Step3_AliceBasisCompare.py와 같다)

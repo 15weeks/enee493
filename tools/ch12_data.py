@@ -5,7 +5,7 @@ import csv, json, math, pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-Q = ROOT.parent / "UMD/ENEE493 - Quantum/2026/3-1,2 QKD/Module 3 QKD"
+Q = ROOT.parents[2] / "UMD/ENEE493 - Quantum/2026/3-1,2 QKD/Module 3 QKD"
 R = Q / "Sample results"
 col = lambda f, k=0: np.array([int(float(r[k])) for r in list(csv.reader(open(R / f)))[1:]])
 

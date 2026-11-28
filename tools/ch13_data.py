@@ -5,7 +5,7 @@ import csv, json, math, pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-C = ROOT.parent / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 4/csv"
+C = ROOT.parents[2] / "UMD/ENEE493 - Quantum/Student-report/ENEE493 - Quantum Hardware lab/Module 4/csv"
 M26 = ROOT.parent.parent / "Programming/02-UMD/ENEE493/NVD/NVD_measure-1/NVD_measure/measurements"
 G, D0, E0 = 28.024, 2870.55, 2.50        # MHz/mT, zero-field splitting D, strain E (MHz): 아래 0 A scan 맞춤 값 / from the 0 A fit below
 
