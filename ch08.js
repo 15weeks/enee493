@@ -2,7 +2,7 @@
    Chapter 8 HOM - I figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 
-/* BBO 굴절률 (BBO_index.m과 같은 계수) / BBO indices (same coefficients as BBO_index.m) */
+/* BBO refractive index (BBO_index.m과 같은 coefficient) / BBO indices (same coefficients as BBO_index.m) */
 function bbo(lam) { const l2 = lam * lam; return [Math.sqrt(2.7359 + 0.01878 / (l2 - 0.01822) - 0.01354 * l2), Math.sqrt(2.3753 + 0.01224 / (l2 - 0.01667) - 0.01516 * l2)]; }
 const neTheta = (no, ne, th) => 1 / Math.sqrt(Math.cos(th) ** 2 / (no * no) + Math.sin(th) ** 2 / (ne * ne));
 const DEG = 180 / Math.PI, [NOP, NEP] = bbo(0.405), NOS = bbo(0.810)[0];
@@ -25,7 +25,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
       } else txt(ctx, tr("맞는 화살표 짝이 없다", "no pair of arrows fits"), x0 + L / 2, y0 - 30, { color: c.fa, size: 11.5, align: "center", w: "600" });
       txt(ctx, tr("운동량 화살표 (각도 ×10으로 과장)", "momentum arrows (angles exaggerated ×10)"), p.x + 6, p.y + 14, { color: c.muted, size: 10.5 }); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 22, w: p.w - 54, h: p.h - 60 };
-      const { X, Y } = axes(ctx, c, box, [-0.1, 1], [0, 5], { xt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1) + "°"]), yt: [0, 1, 2, 3, 4, 5].map(v => [v, v + "°"]), xlabel: tr("결정 기울기 Δθ (안)", "crystal tilt Δθ (inside)"), ylabel: tr("원뿔 반각 α (밖)", "cone half-angle α (outside)") });
+      const { X, Y } = axes(ctx, c, box, [-0.1, 1], [0, 5], { xt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1) + "°"]), yt: [0, 1, 2, 3, 4, 5].map(v => [v, v + "°"]), xlabel: tr("crystal 기울기 Δθ (안)", "crystal tilt Δθ (inside)"), ylabel: tr("원뿔 반각 α (밖)", "cone half-angle α (outside)") });
       const pts = []; for (let i = 0; i <= 220; i++) { const d = -0.1 + i / 200; const q = cone(d); if (q) pts.push([X(d), Y(q[1])]); }
       line(ctx, pts, c.fa, 2.2);
       line(ctx, [[box.l, Y(2.786)], [box.l + box.w, Y(2.786)]], c.ok, 1.2, [5, 4]); txt(ctx, "2.8° (Ronchi ±3)", box.l + box.w - 4, Y(2.786) - 5, { color: c.ok, size: 10.5, align: "right" });
@@ -102,7 +102,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   });
   function upd() {
     const th = Math.hypot(S.tx, S.ty), L = th > 1e-6 ? LAM / (th * 1e-3) : Infinity, n = th > 1e-6 ? 2 / L : 0;
-    $("r4").textContent = `${tr("두 beam 사이 각", "angle between the beams")} ${th.toFixed(2)} mrad → ${tr("무늬 간격", "fringe spacing")} Λ = λ/θ = ${isFinite(L) ? L.toFixed(2) + " mm" : "∞"} · ${tr("2 mm spot을 가로지르는 무늬", "fringes across a 2 mm spot")} ${n.toFixed(1)}` +
+    $("r4").textContent = `${tr("두 beam 사이 각", "angle between the beams")} ${th.toFixed(2)} mrad → ${tr("fringe 간격", "fringe spacing")} Λ = λ/θ = ${isFinite(L) ? L.toFixed(2) + " mm" : "∞"} · ${tr("2 mm spot을 가로지르는 fringe", "fringes across a 2 mm spot")} ${n.toFixed(1)}` +
       `\n${tr("위치 어긋남", "offset")} ${S.ox.toFixed(2)} mm · ` + (n < 1 && Math.abs(S.ox) < 0.15 ? tr("zero fringe: 겹치고 나란하다", "zero fringe: overlapped and parallel") : n >= 1 ? tr("M4, M5로 각도를 줄인다", "reduce the angle with M4, M5") : tr("M2, M3로 위치를 맞춘다", "match positions with M2, M3"));
     paint(f);
   }
@@ -127,19 +127,19 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   }
   const f = fig("cv5", w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
     const half = S.zoom === "wide" ? 1.5 : 0.1, box = { l: 48, t: 22, w: w - 64, h: h - 120 };
-    const { X, Y } = axes(ctx, c, box, [-half, half], [0, 1.08], { xt: niceTicks(-half, half, 6, v => (Math.abs(v) < 1e-9 ? "0" : v.toFixed(half < 1 ? 2 : 1))), yt: [0, 0.5, 1], xlabel: tr("stage 위치 x − x₀ (mm)", "stage position x − x₀ (mm)"), ylabel: S.src === "spdc" ? tr("HOM dip 깊이 (미리 보기)", "HOM dip depth (preview)") : tr("무늬 가시도", "fringe visibility") });
+    const { X, Y } = axes(ctx, c, box, [-half, half], [0, 1.08], { xt: niceTicks(-half, half, 6, v => (Math.abs(v) < 1e-9 ? "0" : v.toFixed(half < 1 ? 2 : 1))), yt: [0, 0.5, 1], xlabel: tr("stage 위치 x − x₀ (mm)", "stage position x − x₀ (mm)"), ylabel: S.src === "spdc" ? tr("HOM dip 깊이 (미리 보기)", "HOM dip depth (preview)") : tr("fringe 가시도", "fringe visibility") });
     const pts = []; for (let i = 0; i <= 1200; i++) { const x = -half + i / 1200 * 2 * half; pts.push([X(x), Y(vis(x))]); }
     clipBox(ctx, box); line(ctx, pts, S.src === "spdc" ? c.fa : c.vio, 1.8); ctx.restore();
     if (Math.abs(S.x) <= half) { line(ctx, [[X(S.x), box.t], [X(S.x), box.t + box.h]], c.ink, 1, [3, 3]); dot(ctx, X(S.x), Y(vis(S.x)), 5.5, c.miss, c.ink); }
     const sy = box.t + box.h + 42, sh = 40, sx = box.l, sw = box.w, V = vis(S.x);
-    if (S.src === "spdc") txt(ctx, tr("한 photon 무늬는 없다: coincidence를 본다 (9장)", "no single-photon fringes: watch the coincidences (chapter 9)"), sx + sw / 2, sy + sh / 2, { color: c.muted, size: 11, align: "center" });
+    if (S.src === "spdc") txt(ctx, tr("한 photon fringe는 없다: coincidence를 본다 (9장)", "no single-photon fringes: watch the coincidences (chapter 9)"), sx + sw / 2, sy + sh / 2, { color: c.muted, size: 11, align: "center" });
     else for (let i = 0; i < sw; i += 2) { const u = (i / sw - 0.5) * 6, env = Math.exp(-u * u / 2), I = env * (1 + V * Math.cos(2 * Math.PI * u / 0.6)) / 2; ctx.fillStyle = `rgba(${Math.round(60 + 190 * I)},${Math.round(20 + 90 * I)},${Math.round(120 + 135 * I)},1)`; ctx.fillRect(sx + i, sy, 2, sh); }
-    txt(ctx, tr("camera에서 본 무늬 (지금 위치)", "fringes on the camera (current position)"), sx, sy - 6, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("camera에서 본 fringe (지금 위치)", "fringes on the camera (current position)"), sx, sy - 6, { color: c.muted, size: 10.5 });
   });
   function upd() {
     const v = vis(S.x);
     $("r5").textContent = `x − x₀ = ${S.x >= 0 ? "+" : ""}${S.x.toFixed(3)} mm (${tr("경로 차", "path difference")} ${(2 * S.x).toFixed(3)} mm) · ${S.src === "spdc" ? tr("dip 깊이", "dip depth") : tr("가시도", "visibility")} ${v.toFixed(2)}\n` +
-      (S.src === "above" ? tr("mode 간격 0.068 nm (nL = 1.2 mm) → 1.2 mm마다 되살아남", "mode spacing 0.068 nm (nL = 1.2 mm) → revival every 1.2 mm") : S.src === "below" ? tr("폭 2 nm → l_c ≈ 82 µm (경로) = 41 µm (stage): 한 곳뿐", "2 nm wide → l_c ≈ 82 µm (path) = 41 µm (stage): one place only") : tr("20 nm 필터 → l_c ≈ 33 µm (경로) ≈ 16 µm (stage)", "20 nm filter → l_c ≈ 33 µm (path) ≈ 16 µm (stage)"));
+      (S.src === "above" ? tr("mode 간격 0.068 nm (nL = 1.2 mm) → 1.2 mm마다 되살아남", "mode spacing 0.068 nm (nL = 1.2 mm) → revival every 1.2 mm") : S.src === "below" ? tr("폭 2 nm → l_c ≈ 82 µm (경로) = 41 µm (stage): 한 곳뿐", "2 nm wide → l_c ≈ 82 µm (path) = 41 µm (stage): one place only") : tr("20 nm filter → l_c ≈ 33 µm (경로) ≈ 16 µm (stage)", "20 nm filter → l_c ≈ 33 µm (path) ≈ 16 µm (stage)"));
     paint(f);
   }
   bindSeg("g5", v => { S.src = v; upd(); });
@@ -148,7 +148,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   S.x = +$("i5x").value; upd();
 })();
 
-/* ───────────── 7절: fiber 결합 (2025) / §7 fiber coupling (2025) ───────────── */
+/* ───────────── 7절: fiber coupling (2025) / §7 fiber coupling (2025) ───────────── */
 (function () {
   const S = { view: "raw" }, D = { right: { amb: 4, in: 30, ambOut: 1.3, out: 6.8 }, left: { amb: 4, in: 48, ambOut: 0.6, out: 10.5 } };
   const f = fig("cv7", w => (w >= 640 ? 250 : 270), (ctx, w, h, c) => {
@@ -161,7 +161,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   });
   function upd() {
     const e = k => { const d = D[k]; return S.view === "sub" ? (d.out - d.ambOut) / (d.in - d.amb) : d.out / d.in; };
-    $("r7").textContent = `${tr("결합 효율", "coupling")}: ${tr("오른쪽", "right")} ${(e("right") * 100).toFixed(1)}%, ${tr("왼쪽", "left")} ${(e("left") * 100).toFixed(1)}% (${S.view === "sub" ? tr("주변 빛을 뺌", "ambient subtracted") : tr("측정값 그대로의 비", "plain ratio of the readings")})`;
+    $("r7").textContent = `${tr("coupling 효율", "coupling")}: ${tr("오른쪽", "right")} ${(e("right") * 100).toFixed(1)}%, ${tr("왼쪽", "left")} ${(e("left") * 100).toFixed(1)}% (${S.view === "sub" ? tr("주변 빛을 뺌", "ambient subtracted") : tr("측정값 그대로의 비", "plain ratio of the readings")})`;
     paint(f);
   }
   bindSeg("g7", v => { S.view = v; upd(); });
@@ -178,7 +178,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
     const N = num("b_N"), l = num("b_l"), n = num("b_n"), z = num("b_z");
     if ([N, l, n].every(isFinite)) { const s = n * l * 1e-6 * N; if (Math.abs(s) < 1) { const t = Math.asin(s); $("b_t").textContent = (t * DEG).toFixed(3) + "°"; $("b_s").textContent = isFinite(z) ? (2 * z * Math.tan(t) * 100).toFixed(1) + " cm" : "–"; out.push(`B. θ${n} = ${(t * DEG).toFixed(3)}° ${tr("(SPDC 원뿔 2.79°와 비교)", "(compare with the 2.79° SPDC cone)")}`); } else { $("b_t").textContent = "–"; $("b_s").textContent = "–"; } }
     const cl = num("c_l"), fr = num("c_f"), sw = num("c_w");
-    if ([cl, fr, sw].every(isFinite) && sw > 0) { const th = fr * cl * 1e-6 / sw; $("c_a").textContent = (th * 1e3).toFixed(2) + " mrad"; out.push(`C. ${fr} ${tr("무늬 / ", "fringes / ")}${sw} mm → θ = ${(th * 1e3).toFixed(2)} mrad = ${(th * DEG).toFixed(4)}°`); } else $("c_a").textContent = "–";
+    if ([cl, fr, sw].every(isFinite) && sw > 0) { const th = fr * cl * 1e-6 / sw; $("c_a").textContent = (th * 1e3).toFixed(2) + " mrad"; out.push(`C. ${fr} ${tr("fringe / ", "fringes / ")}${sw} mm → θ = ${(th * 1e3).toFixed(2)} mrad = ${(th * DEG).toFixed(4)}°`); } else $("c_a").textContent = "–";
     const dl0 = num("d_l"), dw = num("d_dl"), st = num("d_st");
     if ([dl0, dw].every(isFinite) && dw > 0) { const lc = dl0 * dl0 / dw / 1000; $("d_lc").textContent = lc.toFixed(1) + " µm"; $("d_np").textContent = isFinite(st) && st > 0 ? (lc / (2 * st)).toFixed(0) : "–"; out.push(`D. l_c = λ²/Δλ = ${lc.toFixed(1)} µm · ${tr("stage 한 걸음 = 경로", "one stage step = path")} ${isFinite(st) ? (2 * st).toFixed(1) : "–"} µm`); } else { $("d_lc").textContent = "–"; $("d_np").textContent = "–"; }
     $("r11").textContent = out.join("\n");

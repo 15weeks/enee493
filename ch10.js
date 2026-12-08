@@ -2,13 +2,13 @@
    Chapter 10 Entanglement figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 const D10 = CH10_DATA, R2 = Math.SQRT2, rad = d => d * Math.PI / 180;
-/* 모형 상관: E = −[V0 cos2θ cos2φ + V45 sin2θ sin2φ] / model correlation */
+/* model 상관: E = −[V0 cos2θ cos2φ + V45 sin2θ sin2φ] / model correlation */
 const Emod = (t, f, V0, V45) => -(V0 * Math.cos(2 * rad(t)) * Math.cos(2 * rad(f)) + V45 * Math.sin(2 * rad(t)) * Math.sin(2 * rad(f)));
 
 /* ───────────── 1절: 두 qubit 상태 탐색 / §1 two-qubit state explorer ───────────── */
 (function () {
   const S = { st: "psim", t: 0, f: 0 };
-  // 기저 순서 HH, HV, VH, VV (photon 1, photon 2) / basis order HH, HV, VH, VV
+  // basis 순서 HH, HV, VH, VV (photon 1, photon 2) / basis order HH, HV, VH, VV
   const ST = { psim: [[0, 1 / R2, -1 / R2, 0]], psip: [[0, 1 / R2, 1 / R2, 0]], phip: [[1 / R2, 0, 0, 1 / R2]], hv: [[0, 1, 0, 0]], mix: [[0, 1, 0, 0], [0, 0, 1, 0]] };
   function P(t, f) { const a = Math.cos(rad(t)), b = Math.sin(rad(t)), c = Math.cos(rad(f)), d = Math.sin(rad(f)), proj = [a * c, a * d, b * c, b * d], comps = ST[S.st];
     return comps.reduce((s, v) => s + (v[0] * proj[0] + v[1] * proj[1] + v[2] * proj[2] + v[3] * proj[3]) ** 2, 0) / comps.length; }
@@ -37,7 +37,7 @@ const Emod = (t, f, V0, V45) => -(V0 * Math.cos(2 * rad(t)) * Math.cos(2 * rad(f
   S.t = +$("i1t").value; S.f = +$("i1f").value; upd();
 })();
 
-/* ───────────── 3절: 편광 상관 무늬 (2025-10-24) / §3 polarization correlation fringes ───────────── */
+/* ───────────── 3절: polarization 상관 fringe (2025-10-24) / §3 polarization correlation fringes ───────────── */
 (function () {
   const S = { V0: 1, V45: 0.79 }, O = D10.oct24, CM = 480;
   const f = fig("cv3", w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
@@ -54,7 +54,7 @@ const Emod = (t, f, V0, V45) => -(V0 * Math.cos(2 * rad(t)) * Math.cos(2 * rad(f
   S.V0 = +$("i3a").value; S.V45 = +$("i3b").value; upd();
 })();
 
-/* ───────────── 4절: delay scan, D-D dip과 A-D 봉우리 / §4 delay scans, D-D dip and A-D bump ───────────── */
+/* ───────────── 4절: delay scan, D-D dip과 A-D peak / §4 delay scans, D-D dip and A-D bump ───────────── */
 (function () {
   const S = { set: "a" }, sets = { a: ["S2", "S3", "S4"], b: ["S6", "S7", "S8"] };
   const g = (F, x) => F.B + F.amp * Math.exp(-4 * Math.LN2 * (x - F.x0) ** 2 / F.w ** 2);
@@ -74,7 +74,7 @@ const Emod = (t, f, V0, V45) => -(V0 * Math.cos(2 * rad(t)) * Math.cos(2 * rad(f
   upd();
 })();
 
-/* ───────────── 5절: 숨은 변수 vs 양자역학 / §5 hidden variables vs quantum mechanics ───────────── */
+/* ───────────── 5절: 숨은 변수 vs quantum mechanics / §5 hidden variables vs quantum mechanics ───────────── */
 (function () {
   const S = { a: 22.5 };
   const fold = d => { let x = Math.abs(d) % 180; return x > 90 ? 180 - x : x; };

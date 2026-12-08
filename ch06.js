@@ -2,14 +2,14 @@
    Chapter 6 Nonlinear Optics figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 
-/* BBO 굴절률: 수업 자료 BBO_index.m과 같은 Sellmeier 계수 (λ는 µm)
+/* BBO refractive index: 수업 자료 BBO_index.m과 같은 Sellmeier coefficient (λ는 µm)
    BBO indices: same Sellmeier coefficients as the course file BBO_index.m (λ in µm) */
 function bbo(lam) {
   const l2 = lam * lam;
   return [Math.sqrt(2.7359 + 0.01878 / (l2 - 0.01822) - 0.01354 * l2), Math.sqrt(2.3753 + 0.01224 / (l2 - 0.01667) - 0.01516 * l2)];
 }
 const neTheta = (no, ne, th) => 1 / Math.sqrt(Math.cos(th) ** 2 / (no * no) + Math.sin(th) ** 2 / (ne * ne));
-/* Type I 위상 정합 각 (rad): ne(θ, λ/2) = no(λ)
+/* Type I phase matching 각 (rad): ne(θ, λ/2) = no(λ)
    Type I phase-matching angle (rad): ne(θ, λ/2) = no(λ) */
 function thetaPM(lam) {
   const [no1] = bbo(lam), [no2, ne2] = bbo(lam / 2);
@@ -29,7 +29,7 @@ const DEG = 180 / Math.PI, TICK = 0.3 / 50; // 손잡이 한 눈금 = 0.006° / 
    Real values from the Fall 2025 Lab 2.1 report (2025-09-24) */
 const D25 = { P: [5, 10, 20], N: [12e3, 45e3, 173e3], bg: 400, LI: { I: [55.5, 64.7, 68.5, 73.7, 84.3], P: [0.98, 1.99, 5.03, 10, 20] }, a2: 432.5, slope: 0.927, ith: 62.8 };
 
-/* 선 맞춤 (최소 제곱) / least-squares line */
+/* 선 맞춤 (least squares) / least-squares line */
 function fitLine(xs, ys) {
   const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
   let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
@@ -42,7 +42,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
 (function () {
   const S = { a: 0.3, x0: 0.4, ph: 0 };
   let R = null;
-  // ẍ = −x − a x² 를 RK4로 한 주기 풀고 Fourier 계수를 구한다 (tools/ch06_numbers.py 10번과 같은 방법)
+  // ẍ = −x − a x² 를 RK4로 한 주기 풀고 Fourier coefficient를 구한다 (tools/ch06_numbers.py 10번과 같은 방법)
   // Solve ẍ = −x − a x² over one period with RK4 and take Fourier coefficients (same as section 10 of tools/ch06_numbers.py)
   function solve(a, x0) {
     if (a > 0 && x0 * x0 / 2 + a * x0 ** 3 / 3 >= 1 / (6 * a * a)) return { esc: true };
@@ -86,7 +86,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
       } }
     // 오른쪽: spectrum (log) / right: spectrum (log)
     { const p = P[2], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 62 };
-      const { X, Y } = axes(ctx, c, box, [-0.5, 3.5], [-4, 0.3], { xt: [[0, "DC"], [1, "ω"], [2, "2ω"], [3, "3ω"]], yt: decades(-4, 0), grid: true, ylabel: tr("진폭 |c|", "amplitude |c|") });
+      const { X, Y } = axes(ctx, c, box, [-0.5, 3.5], [-4, 0.3], { xt: [[0, "DC"], [1, "ω"], [2, "2ω"], [3, "3ω"]], yt: decades(-4, 0), grid: true, ylabel: tr("amplitude |c|", "amplitude |c|") });
       if (!R.esc) [c.muted, c.fa, c.vio, c.sig].forEach((col, n) => {
         const v = Math.abs(R.c[n]); if (v < 1e-5) return;
         const y = Math.max(-4, LOG10(v)); ctx.fillStyle = col; ctx.fillRect(X(n) - 12, Y(y), 24, Y(-4) - Y(y));
@@ -107,7 +107,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   S.a = +$("i1a").value; S.x0 = +$("i1x").value; upd();
 })();
 
-/* ───────────── 2절: χ(2)로 생기는 새 주파수 / §2 new frequencies from χ(2) ───────────── */
+/* ───────────── 2절: χ(2)로 생기는 새 frequency / §2 new frequencies from χ(2) ───────────── */
 (function () {
   const S = { l1: 810, l2: 810 };
   const nu = l => 299792.458 / l; // THz
@@ -127,9 +127,9 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
       const a2 = axes(ctx, c, b2, [0, T], [-0.05, 1.1], { xt: [0, 5, 10, 15, 20].map(v => [v, v + ""]), yt: [[0, "0"], [1, "1"]], xlabel: tr("시간 (fs)", "time (fs)"), ylabel: tr("E² (χ(2) 반응)", "E² (χ(2) response)") });
       const p1 = [], p2 = []; for (let i = 0; i <= 900; i++) { const t = i / 900 * T, e = E(t); p1.push([a1.X(t), a1.Y(e)]); p2.push([a2.X(t), a2.Y(e * e)]); }
       line(ctx, p1, c.fa, 1.5); line(ctx, p2, c.vio, 1.5); }
-    // 오른쪽: 주파수 막대 / right: frequency bars
+    // 오른쪽: frequency 막대 / right: frequency bars
     { const p = P[1], box = { l: p.x + 34, t: p.y + 40, w: p.w - 44, h: p.h - 78 }, vmax = 1600;
-      const { X, Y } = axes(ctx, c, box, [0, vmax], [0, 1.25], { xt: [0, 400, 800, 1200].map(v => [v, v + ""]), yt: [], xlabel: tr("주파수 ν (THz)", "frequency ν (THz)"), ylabel: tr("세기 (상대)", "strength (relative)") });
+      const { X, Y } = axes(ctx, c, box, [0, vmax], [0, 1.25], { xt: [0, 400, 800, 1200].map(v => [v, v + ""]), yt: [], xlabel: tr("frequency ν (THz)", "frequency ν (THz)"), ylabel: tr("세기 (상대)", "strength (relative)") });
       [[n1, S.l1], [n2, S.l2]].forEach(([v]) => { ctx.save(); ctx.strokeStyle = c.muted; ctx.setLineDash([3, 3]); ctx.strokeRect(X(v) - 4, Y(1.0), 8, Y(0) - Y(1.0)); ctx.restore(); });
       txt(ctx, tr("점선 = 입력", "dashed = input"), box.l + box.w, box.t - 24, { color: c.muted, size: 10.5, align: "right" });
       O.list.forEach((o, i) => {
@@ -161,7 +161,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
     S.t += dt; S.acc += 6 * S.P * dt;
     while (S.acc >= 1) { S.acc -= 1; S.ph.push({ x: -rng.u() * 0.03, y: 0.15 + 0.7 * rng.u(), k: "r" }); }
     S.ph.forEach(p => { p.x += SPEED * dt; });
-    // 결정 안의 빨간 photon이 확률 Q·P·dt로 가장 가까운 짝과 합쳐진다 → 비율 ∝ P²
+    // crystal 안의 빨간 photon이 확률 Q·P·dt로 가장 가까운 짝과 합쳐진다 → 비율 ∝ P²
     // A red photon inside the crystal merges with its nearest partner with probability Q·P·dt → rate ∝ P²
     const inside = S.ph.filter(p => p.k === "r" && p.x > CX0 && p.x < CX1);
     for (const p of inside) {
@@ -204,7 +204,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   S.P = +$("i3p").value; upd();
 })();
 
-/* ───────────── 4절: 위상 정합, 화살표 걷기 / §4 phase matching, phasor walk ───────────── */
+/* ───────────── 4절: phase matching, 화살표 걷기 / §4 phase matching, phasor walk ───────────── */
 (function () {
   const S = { dn: 0, t: 0.6 };
   const Lum = () => Math.pow(10, S.t * LOG10(3000)); // 1 µm … 3 mm
@@ -221,12 +221,12 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
       arrow(ctx, P2[0][0], P2[0][1], P2[P2.length - 1][0], P2[P2.length - 1][1], c.vio, 2.4);
       dot(ctx, P2[0][0], P2[0][1], 3.5, c.ink);
       txt(ctx, tr("작은 화살표 = 조각 하나가 만든 405 nm 파동", "small arrows = the 405 nm wave from one slice"), p.x + 8, p.y + 14, { color: c.muted, size: 10.5 });
-      txt(ctx, tr("보라 = 합 (출력 진폭)", "violet = sum (output amplitude)"), p.x + 8, p.y + p.h - 8, { color: c.vio, size: 10.5, w: "600" }); }
+      txt(ctx, tr("보라 = 합 (출력 amplitude)", "violet = sum (output amplitude)"), p.x + 8, p.y + p.h - 8, { color: c.vio, size: 10.5, w: "600" }); }
     // 오른쪽: 거리에 따른 세기 / right: power versus distance
     { const p = P[1], box = { l: p.x + 46, t: p.y + 24, w: p.w - 58, h: p.h - 62 };
       const I = z => (Math.abs(dk) < 1e-12 ? z * z : (2 * Math.sin(dk * z / 2) / dk) ** 2);
       let ymax = 0; for (let i = 0; i <= 400; i++) ymax = Math.max(ymax, I(i / 400 * L)); ymax *= 1.15;
-      const { X, Y } = axes(ctx, c, box, [0, L], [0, ymax], { xt: niceTicks(0, L, 4, v => fmtLen(v)), yt: [], xlabel: tr("결정 안 거리 z", "distance z in the crystal"), ylabel: tr("405 nm 세기 (상대)", "405 nm power (relative)") });
+      const { X, Y } = axes(ctx, c, box, [0, L], [0, ymax], { xt: niceTicks(0, L, 4, v => fmtLen(v)), yt: [], xlabel: tr("crystal 안 거리 z", "distance z in the crystal"), ylabel: tr("405 nm 세기 (상대)", "405 nm power (relative)") });
       clipBox(ctx, box);
       const m = [], cur = []; for (let i = 0; i <= 400; i++) { const z = i / 400 * L; m.push([X(z), Y(z * z)]); cur.push([X(z), Y(I(z))]); }
       line(ctx, m, c.ok, 1.4, [5, 4]); line(ctx, cur, c.vio, 2.2); ctx.restore();
@@ -234,8 +234,8 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   });
   function upd() {
     const L = Lum(), dk = 4 * Math.PI * S.dn / 0.81, Lc = S.dn > 0 ? 0.81 / (4 * S.dn) : Infinity, r = sinc2(dk * L / 2);
-    $("r4").textContent = `L = ${fmtLen(L)} · Δn = ${S.dn.toFixed(4)} → ` + (isFinite(Lc) ? `L_c = λ/(4Δn) = ${fmtLen(Lc)}, L/L_c = ${(L / Lc).toFixed(1)}` : tr("L_c = ∞ (위상 정합)", "L_c = ∞ (phase matched)")) +
-      `\n${tr("출력 / 위상 정합일 때", "output / phase-matched output")} = sinc²(ΔkL/2) = ${r < 1e-3 ? r.toExponential(1) : (r * 100).toFixed(1) + "%"}`;
+    $("r4").textContent = `L = ${fmtLen(L)} · Δn = ${S.dn.toFixed(4)} → ` + (isFinite(Lc) ? `L_c = λ/(4Δn) = ${fmtLen(Lc)}, L/L_c = ${(L / Lc).toFixed(1)}` : tr("L_c = ∞ (phase matching)", "L_c = ∞ (phase matched)")) +
+      `\n${tr("출력 / phase matching일 때", "output / phase-matched output")} = sinc²(ΔkL/2) = ${r < 1e-3 ? r.toExponential(1) : (r * 100).toFixed(1) + "%"}`;
     paint(f);
   }
   const setR = (id, v) => { const el = $(id); el.value = v; el.dispatchEvent(new Event("input")); };
@@ -245,13 +245,13 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   S.dn = +$("i4dn").value; S.t = +$("i4L").value; upd();
 })();
 
-/* ───────────── 5절: 복굴절과 위상 정합 각 / §5 birefringence and the phase-matching angle ───────────── */
+/* ───────────── 5절: birefringence와 phase matching 각 / §5 birefringence and the phase-matching angle ───────────── */
 (function () {
   const S = { th: 15 };
   const [no2, ne2] = bbo(0.405);
   const f = fig("cv5", w => (stacked(w, 260, 2, 20) ? 600 : 300), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 20, 260), th = S.th / DEG;
-    // 왼쪽: 굴절률 면 (반지름 = n − 1.50, 과장) / left: index surfaces (radius = n − 1.50, exaggerated)
+    // 왼쪽: refractive index 면 (반지름 = n − 1.50, 과장) / left: index surfaces (radius = n − 1.50, exaggerated)
     { const p = P[0], cx = p.x + p.w / 2, cy = p.y + p.h / 2 + 8, R = Math.min(p.w, p.h - 60) / 2 / 1.12, rr = n => R * (1 + 3.5 * (n / NO810 - 1));
       line(ctx, [[cx, cy - rr(1.72)], [cx, cy + rr(1.72)]], c.line, 1, [2, 3]);
       txt(ctx, tr("광축", "optic axis"), cx + 4, cy + rr(1.72) - 2, { color: c.muted, size: 10.5 });
@@ -265,9 +265,9 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
       txt(ctx, `θ = ${S.th.toFixed(2)}°`, cx + (L + 8) * Math.sin(th), cy - (L + 8) * Math.cos(th), { color: c.ink, size: 11, w: "700", align: "left" });
       txt(ctx, tr("빨강 원 = 810 o-ray, 보라 타원 = 405 e-ray", "red circle = 810 o-ray, violet ellipse = 405 e-ray"), p.x + 6, p.y + 12, { color: c.muted, size: 10.5 });
       txt(ctx, tr("빨간 원과의 차이를 3.5배 확대", "differences from the red circle magnified 3.5×"), p.x + 6, p.y + p.h - 6, { color: c.muted, size: 10 }); }
-    // 오른쪽: 굴절률 대 파장 / right: index versus wavelength
+    // 오른쪽: refractive index 대 wavelength / right: index versus wavelength
     { const p = P[1], box = { l: p.x + 48, t: p.y + 24, w: p.w - 60, h: p.h - 62 };
-      const { X, Y } = axes(ctx, c, box, [300, 900], [1.50, 1.73], { xt: [300, 405, 500, 600, 700, 810, 900].map(v => [v, v + ""]), yt: [1.5, 1.55, 1.6, 1.65, 1.7].map(v => [v, v.toFixed(2)]), xlabel: tr("파장 λ (nm)", "wavelength λ (nm)"), ylabel: tr("굴절률 n", "index n") });
+      const { X, Y } = axes(ctx, c, box, [300, 900], [1.50, 1.73], { xt: [300, 405, 500, 600, 700, 810, 900].map(v => [v, v + ""]), yt: [1.5, 1.55, 1.6, 1.65, 1.7].map(v => [v, v.toFixed(2)]), xlabel: tr("wavelength λ (nm)", "wavelength λ (nm)"), ylabel: tr("refractive index n", "index n") });
       const po = [], pe = [], pt = []; for (let l = 300; l <= 900; l += 5) { const [o, e] = bbo(l / 1000); po.push([X(l), Y(o)]); pe.push([X(l), Y(e)]); pt.push([X(l), Y(neTheta(o, e, th))]); }
       line(ctx, po, c.ink, 1.8); line(ctx, pe, c.muted, 1.6); line(ctx, pt, c.vio, 2, [6, 4]);
       line(ctx, [[box.l, Y(NO810)], [box.l + box.w, Y(NO810)]], c.fa, 1, [3, 3]);
@@ -279,7 +279,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   function upd() {
     const nE = neTheta(no2, ne2, S.th / DEG), dn = nE - NO810, Lc = Math.abs(dn) > 1e-7 ? 0.81 / (4 * Math.abs(dn)) : Infinity;
     $("r5").textContent = `n_o(810) = ${NO810.toFixed(4)} · n_e(θ, 405) = ${nE.toFixed(4)} · Δn = ${dn >= 0 ? "+" : ""}${dn.toFixed(4)} → L_c = ` + (isFinite(Lc) ? (Lc >= 1000 ? (Lc / 1000).toFixed(2) + " mm" : Lc.toFixed(1) + " µm") : "∞") +
-      `\n${tr("위상 정합 각", "phase-matching angle")} θ_pm = ${(TH0 * DEG).toFixed(2)}° · ` + (Math.abs(S.th - TH0 * DEG) < 0.06 ? tr("지금 맞았다: 두 점이 같은 높이", "matched now: both points at the same height") : tr("보라 점을 빨간 점선 높이로", "bring the violet point to the red dashed level"));
+      `\n${tr("phase matching 각", "phase-matching angle")} θ_pm = ${(TH0 * DEG).toFixed(2)}° · ` + (Math.abs(S.th - TH0 * DEG) < 0.06 ? tr("지금 맞았다: 두 점이 같은 높이", "matched now: both points at the same height") : tr("보라 점을 빨간 점선 높이로", "bring the violet point to the red dashed level"));
     paint(f);
   }
   bindRange("i5th", "o5th", v => v.toFixed(2) + "°", v => { S.th = v; upd(); });
@@ -298,7 +298,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   let box = null, Xs = null;
   const f = fig("cv6", w => (w >= 640 ? 290 : 300), (ctx, w, h, c) => {
     box = { l: 50, t: 40, w: w - 66, h: h - 80 };
-    const { X, Y } = axes(ctx, c, box, XR, [0, 1.1], { xt: niceTicks(XR[0], XR[1], 6, v => (Math.abs(v) < 1e-9 ? "0" : (v > 0 ? "+" : "") + v.toFixed(1)) + "°"), yt: [0, 0.5, 1], xlabel: tr("손잡이 기울기 (결정 밖 각도, 20 °C 최적점 기준)", "knob tilt (external angle, from the 20 °C best point)") });
+    const { X, Y } = axes(ctx, c, box, XR, [0, 1.1], { xt: niceTicks(XR[0], XR[1], 6, v => (Math.abs(v) < 1e-9 ? "0" : (v > 0 ? "+" : "") + v.toFixed(1)) + "°"), yt: [0, 0.5, 1], xlabel: tr("손잡이 기울기 (crystal 밖 각도, 20 °C 최적점 기준)", "knob tilt (external angle, from the 20 °C best point)") });
     txt(ctx, tr("SHG (상대)", "SHG (relative)"), box.l + 6, box.t + 12, { color: c.muted, size: 10.5 });
     Xs = X;
     // 위쪽 눈금: 손잡이 tick / top scale: knob ticks
@@ -365,7 +365,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   const S = { w: 0.3, t: 0.5, c: 0.05, d: 0.08, P: 20 };
   const K = 2 * (2 * Math.PI * PL_C / 810e-9) ** 2 * (2e-12) ** 2 * (3e-3) ** 2 / (8.8541878128e-12 * PL_C ** 3 * NO810 ** 3);
   const stages = () => { const pump = S.P * 1e-3 / E810, made = K * (S.P * 1e-3) ** 2 / (Math.PI * (S.w * 1e-3) ** 2) / E405; return [
-    [tr("pump photon (810)", "pump photons (810)"), pump, c => c.fa], [tr("결정이 만든 405", "405 made in crystal"), made, c => c.vio],
+    [tr("pump photon (810)", "pump photons (810)"), pump, c => c.fa], [tr("crystal이 만든 405", "405 made in crystal"), made, c => c.vio],
     [tr("prism + filter 뒤", "after prism + filter"), made * S.t, c => c.vio], [tr("fiber 뒤", "after the fiber"), made * S.t * S.c, c => c.vio], [tr("SPD가 셈", "counted by the SPD"), made * S.t * S.c * S.d, c => c.ok]]; };
   const f = fig("cv7b", w => (w >= 640 ? 250 : 290), (ctx, w, h, c) => {
     const lw = Math.min(170, w * 0.34), box = { l: lw, t: 34, w: w - lw - 18, h: h - 68 }, st = stages();
@@ -379,8 +379,8 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
     txt(ctx, tr("2025 측정 1.73×10⁵", "2025 measured 1.73×10⁵"), xm, box.t - 10, { color: c.miss, size: 10.5, w: "600", align: "center" });
   });
   function upd() { const st = stages(), pred = st[4][1];
-    $("r7b").textContent = `${tr("20 mW에서", "At 20 mW")}: ${tr("결정이 만든 405 nm", "405 nm made in the crystal")} ${sci(st[1][1])}/s (w = ${S.w.toFixed(2)} mm, d_eff 2 pm/V, L 3 mm) · ${tr("예상 count", "predicted counts")} ${sci(pred)}/s\n` +
-      `${tr("측정 / 예상", "measured / predicted")} = ${(1.73e5 / pred).toFixed(2)} · ${tr("전체 수집 × 검출 효율", "overall collection × detection")} = ${sci(S.t * S.c * S.d)}`;
+    $("r7b").textContent = `${tr("20 mW에서", "At 20 mW")}: ${tr("crystal이 만든 405 nm", "405 nm made in the crystal")} ${sci(st[1][1])}/s (w = ${S.w.toFixed(2)} mm, d_eff 2 pm/V, L 3 mm) · ${tr("예상 count", "predicted counts")} ${sci(pred)}/s\n` +
+      `${tr("측정 / 예상", "measured / predicted")} = ${(1.73e5 / pred).toFixed(2)} · ${tr("전체 수집 × detection efficiency", "overall collection × detection")} = ${sci(S.t * S.c * S.d)}`;
     paint(f); }
   bindRange("i7w", "o7w", v => v.toFixed(2) + " mm", v => { S.w = v; upd(); });
   bindRange("i7t", "o7t", v => (v * 100).toFixed(0) + "%", v => { S.t = v; upd(); });
@@ -423,7 +423,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
     // D. Poisson 확인 / Poisson check
     const D = []; for (let i = 0; i < 10; i++) { const v = num("d_" + i); if (isFinite(v)) D.push(v); }
     if (D.length >= 2) { const m = D.reduce((a, b) => a + b, 0) / D.length, v = D.reduce((a, b) => a + (b - m) ** 2, 0) / (D.length - 1);
-      out.push(`D. ${tr("평균", "mean")} ${m.toFixed(1)}, ${tr("분산", "variance")} ${v.toFixed(1)}, Fano = ${(v / m).toFixed(2)} (Poisson 1; ${tr("10개면 ±0.45 정도 흔들린다", "with 10 values expect about ±0.45 scatter")})`); }
+      out.push(`D. ${tr("평균", "mean")} ${m.toFixed(1)}, ${tr("variance", "variance")} ${v.toFixed(1)}, Fano = ${(v / m).toFixed(2)} (Poisson 1; ${tr("10개면 ±0.45 정도 흔들린다", "with 10 values expect about ±0.45 scatter")})`); }
     $("r11").textContent = out.join("\n");
     paint(f);
   }

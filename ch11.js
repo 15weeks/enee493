@@ -2,10 +2,10 @@
    Chapter 11 QKD - I figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 const D11 = CH11_DATA, rad = d => d * Math.PI / 180, pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
-/* 편광 기호: H 0°, V 90°, D 45°, A −45° / polarization glyphs */
+/* polarization 기호: H 0°, V 90°, D 45°, A −45° / polarization glyphs */
 const ANG = { H: 0, V: 90, D: 45, A: -45 };
 function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x - r * Math.cos(a), y + r * Math.sin(a)], [x + r * Math.cos(a), y - r * Math.sin(a)]], color, 2.4); }
-/* 같은 기저 오류 (실제 data) / same-basis errors from the real data */
+/* 같은 basis 오류 (실제 data) / same-basis errors from the real data */
 const C = D11.conf, HV = { ok: C[0][0] + C[1][1], bad: C[0][1] + C[1][0] }, DA = { ok: C[2][2] + C[3][3], bad: C[2][3] + C[3][2] };
 HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
 
@@ -27,8 +27,8 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
   }
   const ncol = w => (w < 560 ? 10 : 16), LW = 104, RH = 26;
   const rowsOf = () => (S.eve ? ["ab", "aB", "ap", "eB", "ph", "bB", "bp", "bb", "keep"] : ["ab", "aB", "ap", "bB", "bp", "bb", "keep"]);
-  const LAB = () => ({ ab: tr("Alice bit", "Alice bit"), aB: tr("Alice 기저", "Alice basis"), ap: tr("보낸 photon", "photon sent"), eB: tr("Eve 기저", "Eve basis"), ph: tr("Eve가 다시 보냄", "Eve resends"),
-    bB: tr("Bob 기저", "Bob basis"), bp: tr("Bob 결과", "Bob result"), bb: tr("Bob bit", "Bob bit"), keep: tr("남김?", "kept?") });
+  const LAB = () => ({ ab: tr("Alice bit", "Alice bit"), aB: tr("Alice basis", "Alice basis"), ap: tr("보낸 photon", "photon sent"), eB: tr("Eve basis", "Eve basis"), ph: tr("Eve가 다시 보냄", "Eve resends"),
+    bB: tr("Bob basis", "Bob basis"), bp: tr("Bob 결과", "Bob result"), bb: tr("Bob bit", "Bob bit"), keep: tr("남김?", "kept?") });
   const f = fig("cv2", () => rowsOf().length * RH + 34, (ctx, w, h, c) => {
     const n = ncol(w), rows = run(n, S.seed, S.eve), R = rowsOf(), L = LAB(), cw = (w - LW) / n;
     rows.forEach((d, j) => { const x = LW + j * cw;
@@ -42,7 +42,7 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
         else if (k === "ap" || k === "ph" || k === "bp") polGlyph(ctx, x, y, d[k], Math.min(9, cw * 0.3), k === "ph" ? c.fa : c.ink);
         else if (k === "keep") txt(ctx, d.keep ? (d.err ? "✗" : "✓") : "–", x, y + 5, { color: d.err ? c.fa : d.keep ? c.ok : c.muted, size: 13, align: "center", w: "700" }); });
     });
-    txt(ctx, tr("+ = H/V 기저, × = D/A 기저 · 초록 = 기저가 같아 남김, 빨강 = 남겼는데 틀림", "+ = H/V basis, × = D/A basis · green = same basis, kept; red = kept but wrong"), 4, h - 8, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("+ = H/V basis, × = D/A basis · 초록 = basis가 같아 남김, 빨강 = 남겼는데 틀림", "+ = H/V basis, × = D/A basis · green = same basis, kept; red = kept but wrong"), 4, h - 8, { color: c.muted, size: 10.5 });
   });
   function upd() {
     const n = ncol(f.w || 800), rows = run(n, S.seed, S.eve), k = rows.filter(d => d.keep).length, e = rows.filter(d => d.err).length;
@@ -76,7 +76,7 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
       line(ctx, [[box.l, Y(0.47)], [box.l + box.w, Y(0.47)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("2025 가을 polarizer run 47%", "Fall 2025 polarizer run 47%"), box.l + 6, Y(0.47) - 5, { color: c.fa, size: 10 });
       const q = []; for (let i = 0; i <= 90; i++) q.push([X(i), Y(Q(i))]); line(ctx, q, c.vio, 2.2);
       line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.fa, 1, [2, 3]); txt(ctx, tr("경보 13%", "alarm 13%"), box.l + box.w - 4, Y(0.13) - 5, { color: c.fa, size: 10, align: "right" });
-      line(ctx, [[box.l, Y(0.25)], [box.l + box.w, Y(0.25)]], c.muted, 1, [2, 3]); txt(ctx, tr("25%: Alice 상태가 직선 편광일 때", "25%: Alice's states linear"), box.l + box.w - 4, Y(0.25) + 13, { color: c.muted, size: 10, align: "right" });
+      line(ctx, [[box.l, Y(0.25)], [box.l + box.w, Y(0.25)]], c.muted, 1, [2, 3]); txt(ctx, tr("25%: Alice 상태가 linear polarization일 때", "25%: Alice's states linear"), box.l + box.w - 4, Y(0.25) + 13, { color: c.muted, size: 10, align: "right" });
       dot(ctx, X(S.p), Y(Q(S.p)), 6, c.vio, c.ink); }
   });
   function upd() {
@@ -100,14 +100,14 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
   const f = fig("cv4", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 24, 240), r = R();
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 3], [0, 1], { xt: [[0.5, tr("0개", "none")], [1.5, tr("1개", "one")], [2.5, tr("2개 이상", "two or more")]], yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), grid: true, xlabel: tr("한 clock의 검출 수", "detections in one clock"), ylabel: tr("clock 비율", "fraction of clocks") });
+      const { X, Y } = axes(ctx, c, box, [0, 3], [0, 1], { xt: [[0.5, tr("0개", "none")], [1.5, tr("1개", "one")], [2.5, tr("2개 이상", "two or more")]], yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), grid: true, xlabel: tr("한 clock의 detection 수", "detections in one clock"), ylabel: tr("clock 비율", "fraction of clocks") });
       [[r.p0, P0(r.mu), c.muted], [r.p1, P1(r.mu), c.sig], [r.p2, P2(r.mu), c.fa]].forEach(([m, th, col], i) => {
         const bw = box.w / 3 * 0.5, x0 = X(i + 0.5) - bw / 2; ctx.fillStyle = col; ctx.globalAlpha = 0.75; ctx.fillRect(x0, Y(m), bw, Y(0) - Y(m)); ctx.globalAlpha = 1;
         txt(ctx, pct(m), X(i + 0.5), Y(m) - 6, { color: c.ink, size: 10.5, align: "center", mono: true });
         dot(ctx, X(i + 0.5) + bw / 2 + 8, Y(th), 5, c.bg, c.ink); });
       txt(ctx, `μ = ${r.mu.toFixed(2)} · ${tr("막대 측정, ○ Poisson", "bars measured, ○ Poisson")}`, box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" }); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 2], [0, 1], { xt: [0, 0.5, 1, 1.5, 2].map(v => [v, v.toFixed(1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), xlabel: tr("평균 검출 수 μ", "mean detections μ"), ylabel: tr("clock 비율", "fraction of clocks") });
+      const { X, Y } = axes(ctx, c, box, [0, 2], [0, 1], { xt: [0, 0.5, 1, 1.5, 2].map(v => [v, v.toFixed(1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), xlabel: tr("평균 detection 수 μ", "mean detections μ"), ylabel: tr("clock 비율", "fraction of clocks") });
       [[P0, c.muted], [P1, c.sig], [P2, c.fa]].forEach(([fn, col]) => { const q = []; for (let i = 0; i <= 200; i++) { const m = i / 100; q.push([X(m), Y(fn(m))]); } line(ctx, q, col, 2); });
       line(ctx, [[X(S.mu), box.t], [X(S.mu), box.t + box.h]], c.vio, 1.2, [4, 3]);
       [P0, P1, P2].forEach(fn => dot(ctx, X(S.mu), Y(fn(S.mu)), 4.5, c.vio));
@@ -117,7 +117,7 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
   function upd() {
     const r = R();
     $("r4").textContent = `${r.nm}: ${r.c.toLocaleString("en-US")} clocks · ${tr("측정", "measured")} ${pct(r.p0)} / ${pct(r.p1)} / ${pct(r.p2)} · μ = −ln P0 = ${r.mu.toFixed(3)} → Poisson ${pct(P1(r.mu))} / ${pct(P2(r.mu))}` +
-      `\n${tr("모형", "model")} μ = ${S.mu.toFixed(2)}: ${tr("0개", "none")} ${pct(P0(S.mu))}, ${tr("1개", "one")} ${pct(P1(S.mu))}, ${tr("2개 이상", "two or more")} ${pct(P2(S.mu))} · ${tr("검출된 clock 중 여러 개", "multiples among clocks with a detection")} ${pct(P2(S.mu) / (1 - P0(S.mu)))}`;
+      `\n${tr("model", "model")} μ = ${S.mu.toFixed(2)}: ${tr("0개", "none")} ${pct(P0(S.mu))}, ${tr("1개", "one")} ${pct(P1(S.mu))}, ${tr("2개 이상", "two or more")} ${pct(P2(S.mu))} · ${tr("검출된 clock 중 여러 개", "multiples among clocks with a detection")} ${pct(P2(S.mu) / (1 - P0(S.mu)))}`;
     paint(f);
   }
   bindSeg("g4", v => { S.run = +v; upd(); });
@@ -125,13 +125,13 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
   S.mu = +$("i4m").value; upd();
 })();
 
-/* ───────────── 7절: 보낸 × 잰 편광 표 / §7 sent × detected table ───────────── */
+/* ───────────── 7절: 보낸 × 측정한 polarization 표 / §7 sent × detected table ───────────── */
 (function () {
   const S = { mode: "n", d: 10 }, L = ["H", "V", "D", "A"];
   const f = fig("cv7", w => (stacked(w, 260, 2, 24) ? 600 : 300), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 24, 260);
     { const p = P[0], cell = Math.min((p.w - 70) / 4, (p.h - 70) / 4), x0 = p.x + 54, y0 = p.y + 42;
-      txt(ctx, tr("잰 편광 (Bob)", "detected (Bob)"), x0 + 2 * cell, y0 - 26, { color: c.muted, size: 10.5, align: "center" });
+      txt(ctx, tr("측정한 polarization (Bob)", "detected (Bob)"), x0 + 2 * cell, y0 - 26, { color: c.muted, size: 10.5, align: "center" });
       txt(ctx, tr("보냄", "sent"), p.x + 4, y0 - 8, { color: c.muted, size: 10.5 });
       for (let i = 0; i < 4; i++) {
         txt(ctx, L[i], x0 + (i + 0.5) * cell, y0 - 8, { color: c.ink, size: 12, align: "center", w: "700" });
@@ -142,9 +142,9 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
           txt(ctx, S.mode === "n" ? v.toLocaleString("en-US") : pct(fr), x + cell / 2, y + cell / 2 + 4, { color: c.ink, size: cell > 60 ? 12 : 10.5, align: "center", mono: true, w: "600" }); }
       }
       ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x0 + 1, y0 + 1, 2 * cell - 2, 2 * cell - 2); ctx.strokeRect(x0 + 2 * cell + 1, y0 + 2 * cell + 1, 2 * cell - 2, 2 * cell - 2);
-      txt(ctx, tr("굵은 칸 = 같은 기저 (남김) · 초록 맞음, 빨강 오류, 회색 버림", "bold boxes = same basis (kept) · green right, red error, grey discarded"), p.x + 4, y0 + 4 * cell + 22, { color: c.muted, size: 10 }); }
+      txt(ctx, tr("굵은 칸 = 같은 basis (남김) · 초록 맞음, 빨강 오류, 회색 버림", "bold boxes = same basis (kept) · green right, red error, grey discarded"), p.x + 4, y0 + 4 * cell + 22, { color: c.muted, size: 10 }); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 20], [0, 0.12], { xt: [0, 5, 10, 15, 20].map(v => [v, v + "°"]), yt: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12].map(v => [v, pct(v, 0)]), xlabel: tr("남은 회전 δ", "residual rotation δ"), ylabel: tr("같은 기저 오류", "same-basis error") });
+      const { X, Y } = axes(ctx, c, box, [0, 20], [0, 0.12], { xt: [0, 5, 10, 15, 20].map(v => [v, v + "°"]), yt: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12].map(v => [v, pct(v, 0)]), xlabel: tr("남은 회전 δ", "residual rotation δ"), ylabel: tr("같은 basis 오류", "same-basis error") });
       const q = []; for (let i = 0; i <= 200; i++) { const d = i / 10; q.push([X(d), Y(Math.sin(rad(d)) ** 2)]); } line(ctx, q, c.vio, 2.2);
       [[HV.q, "H/V", c.sig], [DA.q, "D/A", c.ok]].forEach(([e, nm, col]) => { const d = Math.asin(Math.sqrt(e)) * 180 / Math.PI;
         line(ctx, [[box.l, Y(e)], [X(d), Y(e)], [X(d), Y(0)]], col, 1.3, [4, 3]); dot(ctx, X(d), Y(e), 5, col, c.ink); txt(ctx, `${nm} ${pct(e)} → δ ≈ ${d.toFixed(1)}°`, box.l + 6, Y(e) - 5, { color: col, size: 10.5, w: "600" }); });
@@ -152,7 +152,7 @@ HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
   });
   function upd() {
     const e = Math.sin(rad(S.d)) ** 2, dHV = Math.asin(Math.sqrt(HV.q)) * 180 / Math.PI, dDA = Math.asin(Math.sqrt(DA.q)) * 180 / Math.PI;
-    $("r7").textContent = `${tr("모형", "model")} δ = ${S.d}° → sin²δ = ${pct(e, 2)} · ${tr("측정", "measured")} (2025-10-27): H/V ${HV.bad}/${HV.ok + HV.bad} = ${pct(HV.q, 2)} → δ ≈ ${dHV.toFixed(1)}°, D/A ${DA.bad}/${DA.ok + DA.bad} = ${pct(DA.q, 2)} → δ ≈ ${dDA.toFixed(1)}° · ${tr("전체", "all")} QBER ${pct(D11.qberAll, 2)}`;
+    $("r7").textContent = `${tr("model", "model")} δ = ${S.d}° → sin²δ = ${pct(e, 2)} · ${tr("측정", "measured")} (2025-10-27): H/V ${HV.bad}/${HV.ok + HV.bad} = ${pct(HV.q, 2)} → δ ≈ ${dHV.toFixed(1)}°, D/A ${DA.bad}/${DA.ok + DA.bad} = ${pct(DA.q, 2)} → δ ≈ ${dDA.toFixed(1)}° · ${tr("전체", "all")} QBER ${pct(D11.qberAll, 2)}`;
     paint(f);
   }
   bindSeg("g7", v => { S.mode = v; upd(); });

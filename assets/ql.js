@@ -11,7 +11,7 @@ const pageFile = (base, lang = LANG) => base + (lang === "en" ? ".html" : "-KR.h
 /* 다른 사이트 (QL_PLAN의 장 목록은 assets/plan.js에 있다)
    Other sites (the chapter list QL_PLAN lives in assets/plan.js) */
 const QL_LINKS = [
-  { href: "../DL-Edu/index-KR.html", hrefEn: "../DL-Edu/index.html", ko: "DL-Edu: 딥러닝 공부 page", en: "DL-Edu: deep-learning study pages" }
+  { href: "../DL-Edu/index-KR.html", hrefEn: "../DL-Edu/index.html", ko: "DL-Edu: deep learning 공부 page", en: "DL-Edu: deep-learning study pages" }
 ];
 
 function qlStore(key, val) {
@@ -25,7 +25,7 @@ function buildSide() {
   const cur = +(document.body.dataset.chapter || 0);
   const base = document.body.dataset.base || "index";
   const side = document.createElement("nav"); side.id = "side"; side.setAttribute("aria-label", tr("장과 절 목록", "Chapters and sections"));
-  let h = `<a class="site" href="${pageFile("index")}">ENEE493 Quantum Lab<small>${tr("빛과 양자를 직접 재 보기", "Measuring light and quantum systems yourself")}</small></a>`;
+  let h = `<a class="site" href="${pageFile("index")}">ENEE493 Quantum Lab<small>${tr("빛과 quantum을 직접 재 보기", "Measuring light and quantum systems yourself")}</small></a>`;
   h += `<a class="lang" href="${pageFile(base, LANG === "en" ? "ko" : "en")}" hreflang="${LANG === "en" ? "ko" : "en"}">${tr("English", "한국어")}</a>`;
   h += `<h4>${tr("장 (CHAPTERS)", "CHAPTERS")}</h4><ol>`;
   QL_PLAN.forEach(c => {
@@ -102,7 +102,7 @@ function addCopyButtons() {
 }
 function selectText(el) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 
-/* 난수
+/* random number
    Random numbers */
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function makeRng(seed) {

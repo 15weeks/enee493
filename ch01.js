@@ -27,7 +27,7 @@ const fmtT = s => scaled(s, [[1, "s"], [1e-3, "ms"], [1e-6, "µs"], [1e-9, "ns"]
 const fmtL = m => scaled(m, [[1e3, "km"], [1, "m"], [1e-2, "cm"], [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"]]);
 const fmtF = hz => scaled(hz, [[1e9, "GHz"], [1e6, "MHz"], [1e3, "kHz"], [1, "Hz"]]);
 
-/* 파장 → 화면 색 (보이는 빛은 근사 색, IR은 어두운 빨강, UV는 보라)
+/* wavelength → 화면 색 (보이는 빛은 근사 색, IR은 어두운 빨강, UV는 보라)
    Wavelength → screen colour (approximate for visible light, dark red for IR, violet for UV) */
 function wlColor(nm, a = 1) {
   let r = 0, g = 0, b = 0;
@@ -89,7 +89,7 @@ const LOG10 = Math.log10;
     while (S.run >= S.gap) { S.run -= S.gap; S.xs.push(S.run); S.gap = expGap(dz); }
   }
   const zones = () => [
-    { a: 10, b: 16.5, c: "--sigwash", t: tr("고전 detector: power meter, photodiode (대략 nW 이상)", "Classical detectors: power meter, photodiode (roughly nW and up)") },
+    { a: 10, b: 16.5, c: "--sigwash", t: tr("classical detector: power meter, photodiode (대략 nW 이상)", "Classical detectors: power meter, photodiode (roughly nW and up)") },
     { a: LOG10(3e6), b: 10, c: "fa", t: tr("SPD에 너무 많음: 3×10⁶/s 넘으면 즉시 끈다", "Too much for the SPD: switch off above 3×10⁶/s") },
     { a: 6, b: LOG10(3e6), c: "miss", t: tr("SPD 한계 근처", "Near the SPD limit") },
     { a: 3, b: 6, c: "--okwash", t: tr("SPD로 photon 하나씩 센다 (10³–10⁶/s)", "SPD counts photons one by one (10³–10⁶/s)") },
@@ -130,10 +130,10 @@ const LOG10 = Math.log10;
         if (!visible(S.lam)) { dot(ctx, px, mid, 6, null, wlColor(S.lam)); ctx.save(); ctx.setLineDash([2, 2]); dot(ctx, px, mid, 9, null, wlColor(S.lam)); ctx.restore(); }
         else { const g = ctx.createRadialGradient(px, mid, 0, px, mid, 11); g.addColorStop(0, wlColor(S.lam, 1)); g.addColorStop(1, wlColor(S.lam, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, mid, 11, 0, 7); ctx.fill(); dot(ctx, px, mid, 3.5, wlColor(S.lam)); }
       });
-      // 0.2 m 간섭계 크기 / 0.2 m interferometer size
+      // 0.2 m interferometer 크기 / 0.2 m interferometer size
       const wI = Math.max(3, Math.min(0.2 / S.Lw * sb.w, sb.w - 4));
       ctx.save(); ctx.fillStyle = c.vio; ctx.globalAlpha = 0.12; ctx.fillRect(sb.l + 2, sb.t + 6, wI, sb.h - 12); ctx.globalAlpha = 1; ctx.strokeStyle = c.vio; ctx.lineWidth = 1.5; ctx.strokeRect(sb.l + 2, sb.t + 6, wI, sb.h - 12); ctx.restore();
-      txt(ctx, tr("← 간섭계 0.2 m", "← 0.2 m interferometer") + (0.2 / S.Lw * sb.w < 6 ? tr(" (이 축척에서는 얇은 선)", " (a thin line at this scale)") : ""), sb.l + wI + 8, sb.t + sb.h - 10, { color: c.vio, size: 10.5, w: "600" });
+      txt(ctx, tr("← interferometer 0.2 m", "← 0.2 m interferometer") + (0.2 / S.Lw * sb.w < 6 ? tr(" (이 축척에서는 얇은 선)", " (a thin line at this scale)") : ""), sb.l + wI + 8, sb.t + sb.h - 10, { color: c.vio, size: 10.5, w: "600" });
     }
     // 자 / ruler
     const ry = sb.t + sb.h + 18; line(ctx, [[sb.l, ry], [sb.l + sb.w, ry]], c.muted, 1.2);
@@ -144,8 +144,8 @@ const LOG10 = Math.log10;
   function upd() {
     const N = rate(), P = 1e-3 * Math.pow(10, -S.od), dz = PL_C / N;
     let st;
-    if (N > 1e10) st = tr("→ power meter나 photodiode로 잰다", "→ measure with a power meter or photodiode");
-    else if (N > 3e6) st = tr("→ 고전 detector에는 너무 약하고 SPD에는 너무 많다. SPD를 켜면 안 된다 (3×10⁶/s 넘음)", "→ too weak for classical detectors, too much for the SPD. Do not switch the SPD on (above 3×10⁶/s)");
+    if (N > 1e10) st = tr("→ power meter나 photodiode로 측정한다", "→ measure with a power meter or photodiode");
+    else if (N > 3e6) st = tr("→ classical detector에는 너무 약하고 SPD에는 너무 많다. SPD를 켜면 안 된다 (3×10⁶/s 넘음)", "→ too weak for classical detectors, too much for the SPD. Do not switch the SPD on (above 3×10⁶/s)");
     else if (N > 1e6) st = tr("→ SPD 한계 근처: 더 줄이는 것이 안전", "→ near the SPD limit: dim further to be safe");
     else if (N > 1e3) st = tr("→ SPD로 photon을 하나씩 센다", "→ the SPD counts photons one by one");
     else st = tr("→ 배경(dark count, 새는 빛)과 비슷하다", "→ comparable to the background (dark counts, stray light)");
@@ -162,7 +162,7 @@ const LOG10 = Math.log10;
 
 /* ───────────── 2절: laser cavity와 L–I 곡선 / §2 laser cavity and L–I curve ───────────── */
 (function () {
-  // 예시 모형: threshold 30 mA, slope 1 mW/mA, threshold 아래 자발 방출 0.0015 mW/mA
+  // 예시 model: threshold 30 mA, slope 1 mW/mA, threshold 아래 자발 방출 0.0015 mW/mA
   // Illustrative model: threshold 30 mA, slope 1 mW/mA, spontaneous emission 0.0015 mW/mA below threshold
   const ITH = 30, SLOPE = 1.0, SP = 0.0015, LAM = 405;
   const S = { I: 20, ph: [], sp: [], atoms: [], t: 0 };
@@ -199,7 +199,7 @@ const LOG10 = Math.log10;
     txt(ctx, above ? tr("유도 방출 → 한 방향, 한 색의 beam", "Stimulated emission → one direction, one colour") : tr("자발 방출 → 사방으로 조금 (LED처럼)", "Spontaneous emission → a little, in all directions (like an LED)"), A.x + 4, A.y + A.h - 8, { color: above ? c.ok : c.muted, w: "600", size: 11.3 });
     // L–I
     const box = { l: B.x + 44, t: B.y + 24, w: B.w - 60, h: B.h - 64 };
-    const { X, Y } = axes(ctx, c, box, [0, 60], [0, 30], { xt: [0, 10, 20, 30, 40, 50, 60], yt: [0, 10, 20, 30], xlabel: tr("전류 I (mA)", "current I (mA)"), ylabel: tr("출력 P (mW)", "output P (mW)"), title: tr("L–I 곡선 (예시 모형)", "L–I curve (illustrative model)") });
+    const { X, Y } = axes(ctx, c, box, [0, 60], [0, 30], { xt: [0, 10, 20, 30, 40, 50, 60], yt: [0, 10, 20, 30], xlabel: tr("전류 I (mA)", "current I (mA)"), ylabel: tr("출력 P (mW)", "output P (mW)"), title: tr("L–I 곡선 (예시 model)", "L–I curve (illustrative model)") });
     const pts = []; for (let i = 0; i <= 120; i++) { const I = i / 2; pts.push([X(I), Y(P(I))]); }
     line(ctx, pts, c.sig, 2.2);
     line(ctx, [[X(ITH), Y(0)], [X(ITH), Y(30)]], c.fa, 1, [4, 4]);
@@ -235,7 +235,7 @@ const LOG10 = Math.log10;
     S.ph.forEach(p => { p.x += dt * 0.22; });
     S.ph = S.ph.filter(p => p.x < 1.02);
   }
-  // 위치 x(0–1)에서 photon의 파장: pump → crystal → KTP → filter
+  // 위치 x(0–1)에서 photon의 wavelength: pump → crystal → KTP → filter
   // Wavelength of a photon at position x (0–1): pump → crystal → KTP → filter
   function nmAt(p) {
     if (p.x < 0.27) return 808;
@@ -279,7 +279,7 @@ const LOG10 = Math.log10;
     $("r3").textContent = `${tr("meter 읽음", "meter reads")} ${rd.toFixed(3)} mW  (${tr("532 nm filter", "532 nm filter")} ${S.bp ? tr("있음", "in") : tr("없음", "out")})\n` +
       `${tr("filter를 넣으면 읽음이", "Adding the filter changes the reading by")} ${ch.toFixed(0)} %${tr(" 바뀐다", "")} → ` +
       (ch < 5 ? tr("5% 미만: 순수한 532 nm. 써도 된다", "under 5%: pure 532 nm. OK to use") : tr("5% 넘음: 안 보이는 IR이 섞였다. 이 laser는 쓰지 않는다", "over 5%: invisible IR is mixed in. Do not use this laser")) +
-      `\n${tr("(예시 값: 초록 0.884 mW, 새는 IR 1.6 mW, filter 투과 97%. meter가 모든 파장을 같게 잰다고 단순화)", "(Example values: green 0.884 mW, leaking IR 1.6 mW, filter transmission 97%. Simplified: the meter reads all wavelengths equally)")}`;
+      `\n${tr("(예시 값: 초록 0.884 mW, 새는 IR 1.6 mW, filter 투과 97%. meter가 모든 wavelength를 같게 잰다고 단순화)", "(Example values: green 0.884 mW, leaking IR 1.6 mW, filter transmission 97%. Simplified: the meter reads all wavelengths equally)")}`;
     paint(f); an.kick();
   }
   $("b3ir").addEventListener("click", e => { S.ir = !S.ir; setPressed(e.currentTarget, !S.ir); upd(); });
@@ -346,7 +346,7 @@ const LOG10 = Math.log10;
     MARK.forEach(nm => { line(ctx, [[X(nm), 34], [X(nm), 40]], c.ink, 1); txt(ctx, String(nm), X(nm), 50, { color: c.muted, size: 9.8, align: "center", mono: true }); });
     // 에너지 곡선 / energy curve
     const box = { l, t: 72, w: r - l, h: h - 112 };
-    const { X: XX, Y } = axes(ctx, c, box, [350, 1600], [0, 3.6], { xt: [400, 600, 800, 1000, 1200, 1400, 1600], yt: [0, 1, 2, 3], xlabel: tr("파장 λ (nm)", "wavelength λ (nm)"), ylabel: tr("photon 에너지 (eV)", "photon energy (eV)") });
+    const { X: XX, Y } = axes(ctx, c, box, [350, 1600], [0, 3.6], { xt: [400, 600, 800, 1000, 1200, 1400, 1600], yt: [0, 1, 2, 3], xlabel: tr("wavelength λ (nm)", "wavelength λ (nm)"), ylabel: tr("photon 에너지 (eV)", "photon energy (eV)") });
     const pts = []; for (let nm = 350; nm <= 1600; nm += 5) pts.push([XX(nm), Y(1239.84 / nm)]);
     line(ctx, pts, c.sig, 2.2);
     const E = 1239.84 / S.lam;
@@ -374,7 +374,7 @@ const LOG10 = Math.log10;
   const S = { lam: 405, set: 532 };
   const f = fig("cv6", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
     const box = { l: 52, t: 26, w: w - 72, h: h - 66 };
-    const { X, Y } = axes(ctx, c, box, [350, 1100], [0, 0.9], { xt: [400, 500, 600, 700, 800, 900, 1000, 1100], yt: [0, 0.2, 0.4, 0.6, 0.8], xlabel: tr("파장 λ (nm)", "wavelength λ (nm)"), ylabel: "R (A/W)" });
+    const { X, Y } = axes(ctx, c, box, [350, 1100], [0, 0.9], { xt: [400, 500, 600, 700, 800, 900, 1000, 1100], yt: [0, 0.2, 0.4, 0.6, 0.8], xlabel: tr("wavelength λ (nm)", "wavelength λ (nm)"), ylabel: "R (A/W)" });
     const ideal = []; for (let nm = 350; nm <= 1100; nm += 10) ideal.push([X(nm), Y(nm / 1239.84)]);
     line(ctx, ideal, c.muted, 1.4, [5, 4]);
     txt(ctx, tr("이상적 (η = 1)", "ideal (η = 1)"), X(1000), Y(1000 / 1239.84) - 8, { color: c.muted, size: 10.8, align: "right" });
@@ -388,8 +388,8 @@ const LOG10 = Math.log10;
   });
   function upd() {
     const st = S.set === 0 ? S.lam : S.set, r = R(S.lam), eta = r * 1239.84 / S.lam, rd = r / R(st) * 100;
-    $("r6").textContent = `λ = ${S.lam} nm: R = ${r.toFixed(3)} A/W → 1 mW ${tr("이면 전류", "gives")} ${r.toFixed(3)} mA, ${tr("양자 효율", "quantum efficiency")} η = ${eta.toFixed(2)} (${tr("photon 100개 중", "of 100 photons,")} ${Math.round(eta * 100)}${tr("개가 전자 하나씩", " each give one electron")})\n` +
-      tr(`meter를 ${st} nm에 맞추면 읽음 = 실제 power의 ${rd.toFixed(0)}%`, `Meter set to ${st} nm → reading = ${rd.toFixed(0)}% of the true power`) + (Math.abs(rd - 100) > 5 ? tr("  ← 파장 설정이 틀렸다!", "  ← wrong wavelength setting!") : "");
+    $("r6").textContent = `λ = ${S.lam} nm: R = ${r.toFixed(3)} A/W → 1 mW ${tr("이면 전류", "gives")} ${r.toFixed(3)} mA, ${tr("quantum efficiency", "quantum efficiency")} η = ${eta.toFixed(2)} (${tr("photon 100개 중", "of 100 photons,")} ${Math.round(eta * 100)}${tr("개가 전자 하나씩", " each give one electron")})\n` +
+      tr(`meter를 ${st} nm에 맞추면 읽음 = 실제 power의 ${rd.toFixed(0)}%`, `Meter set to ${st} nm → reading = ${rd.toFixed(0)}% of the true power`) + (Math.abs(rd - 100) > 5 ? tr("  ← wavelength 설정이 틀렸다!", "  ← wrong wavelength setting!") : "");
     paint(f);
   }
   bindRange("i6lam", "o6lam", v => v.toFixed(0) + " nm", v => { S.lam = v; upd(); });
@@ -424,13 +424,13 @@ const LOG10 = Math.log10;
     }
     ctx.save(); ctx.fillStyle = c.fa; ctx.globalAlpha = 0.85; ctx.fillRect(mx, mid - 22, 56, 44); ctx.restore();
     txt(ctx, tr("detector", "detector"), mx + 28, mid + 4, { color: "#fff", w: "700", size: 10.5, align: "center" });
-    txt(ctx, tr("OD는 더하고, 투과율은 곱한다", "ODs add; transmissions multiply"), l, h - 12, { color: c.muted, size: 11 });
+    txt(ctx, tr("OD는 더하고, transmittance는 곱한다", "ODs add; transmissions multiply"), l, h - 12, { color: c.muted, size: 11 });
   });
   function upd() {
     let od = 0; FIL.forEach(F => { if (S.on.has(F.id)) od += F.od; });
     const T = Math.pow(10, -od), P = 1e-3 * T, N = P / photonJ(532);
     let st = N > 3e6 ? tr("SPD 금지 (> 3×10⁶/s)", "SPD not allowed (> 3×10⁶/s)") : N > 1e3 ? tr("SPD로 셀 수 있음", "countable with the SPD") : tr("배경 수준", "background level");
-    if (N > 1e10) st = tr("power meter로 잴 수 있음", "measurable with a power meter");
+    if (N > 1e10) st = tr("power meter로 측정할 수 있음", "measurable with a power meter");
     $("r7").textContent = `${tr("넣은 filter", "Filters in")}: ${FIL.filter(F => S.on.has(F.id)).map(F => "ND" + F.od).join(" + ") || tr("없음", "none")}\n` +
       `OD ${od} → T = 10^-OD = ${sci(T)} (${(10 * od).toFixed(0)} dB) → P = ${fmtP(P)} → ${sci(N)} photon/s → ${st}`;
     paint(f);
@@ -578,12 +578,12 @@ const LOG10 = Math.log10;
       txt(ctx, tr("laser 막음: 평균 ", "laser blocked: mean ") + B.mean + " mV", X(-9.8), Y(B.mean) - 10, { color: c.muted, w: "600", size: 11.5 });
     } else {
       line(ctx, [[box.l, Y(B.mean)], [box.l + box.w, Y(B.mean)]], c.fa, 1.2, [5, 3]);
-      txt(ctx, tr("평균 ", "mean ") + B.mean + tr(" mV, 흔들림(표준편차) ", " mV, spread (SD) ") + B.sd + " mV", box.l + 6, box.t + 12, { color: c.fa, w: "600", size: 11.5 });
+      txt(ctx, tr("평균 ", "mean ") + B.mean + tr(" mV, 흔들림(standard deviation) ", " mV, spread (SD) ") + B.sd + " mV", box.l + 6, box.t + 12, { color: c.fa, w: "600", size: 11.5 });
     }
   });
   function upd() {
     $("r10").textContent = `${tr("기록: Digilent WaveForms, 2026-07-07, 400 kHz로 8192점 (20.5 ms). 1장에서는 detector channel만 그림", "Recording: Digilent WaveForms, 2026-07-07, 8192 samples at 400 kHz (20.5 ms). Only the detector channel is shown")}\n` +
-      `${tr("빛 신호", "light signal")} = ${Lg.mean} − ${B.mean} = ${(Lg.mean - B.mean).toFixed(2)} mV · ${tr("잡음", "noise")} ≈ ${B.sd} mV → ${tr("신호 대 잡음", "signal-to-noise")} ≈ ${Math.round((Lg.mean - B.mean) / B.sd)}`;
+      `${tr("빛 신호", "light signal")} = ${Lg.mean} − ${B.mean} = ${(Lg.mean - B.mean).toFixed(2)} mV · ${tr("noise", "noise")} ≈ ${B.sd} mV → ${tr("신호 대 noise", "signal-to-noise")} ≈ ${Math.round((Lg.mean - B.mean) / B.sd)}`;
     paint(f);
   }
   bindSeg("g10", v => { S.view = v; upd(); });

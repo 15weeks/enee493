@@ -15,19 +15,19 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 15장 · PART IV</p>
   <h1>SQUID</h1>
-  <p class="topic">초전도, Josephson junction, 자속 양자화, dc SQUID, V–Φ 곡선, flux-locked loop, 그리고 qubit으로 가는 길</p>
-  <p class="lead">약한 연결 두 개가 있는 초전도 고리는 자속을 전압으로 바꾸고, 그 전압은 자속 양자 h/2e = 2.07 × 10⁻¹⁵ Wb마다 되풀이된다. Lab 5는 액체질소(77 K)에서 작동하는 YBCO 고온 초전도 SQUID인 Mr. SQUID를 쓴다. Part 1에서는 소자가 식으며 초전도가 되는 모습을 보고 Josephson junction을 재고, Part 2에서는 주기적인 V–Φ 곡선을 재고 flux-locked loop로 직선으로 만든다. 아래 숫자는 모두 2025년 10월 29일과 11월 12일 수업 data에서 나왔다. 같은 Josephson junction을 훨씬 작게 만들어 millikelvin까지 식히면 14장의 초전도 qubit의 심장이 된다.</p>
+  <p class="topic">superconductivity, Josephson junction, magnetic flux quantization, dc SQUID, V–Φ 곡선, flux-locked loop, 그리고 qubit으로 가는 길</p>
+  <p class="lead">약한 연결 두 개가 있는 superconducting 고리는 magnetic flux를 전압으로 바꾸고, 그 전압은 magnetic flux quantum h/2e = 2.07 × 10⁻¹⁵ Wb마다 되풀이된다. Lab 5는 액체질소(77 K)에서 작동하는 YBCO 고온 superconducting SQUID인 Mr. SQUID를 쓴다. Part 1에서는 device가 식으며 superconductivity가 되는 모습을 보고 Josephson junction을 측정하고, Part 2에서는 주기적인 V–Φ 곡선을 측정하고 flux-locked loop로 직선으로 만든다. 아래 숫자는 모두 2025년 10월 29일과 11월 12일 수업 data에서 나왔다. 같은 Josephson junction을 훨씬 작게 만들어 millikelvin까지 식히면 14장의 superconducting qubit의 심장이 된다.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 초전도, R 대 T, Josephson junction, dc SQUID, V–Φ, β_L, flux-locked loop, qubit, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: superconductivity, R 대 T, Josephson junction, dc SQUID, V–Φ, β_L, flux-locked loop, qubit, 실험" style="font-family: var(--sans);">
       <defs><marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 50Q60 54 80 60L86 84H112" fill="none" stroke="var(--fa)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① R → 0 at T_c</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">YBCO, 77 K · 1–2절</text></g></a>
       <a href="#s3"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 92L56 70H84L110 48" fill="none" stroke="var(--sig)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Josephson junction</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">I_c = 18.5 µA · 3절</text></g></a>
       <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><rect x="44" y="48" width="52" height="38" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M44 62H96" stroke="var(--fa)" stroke-width="5" stroke-dasharray="4 40"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ dc SQUID</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">주기 Φ₀ · 4–5절</text></g></a>
-      <a href="#s7"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 86L110 50" stroke="var(--ok)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Flux-locked loop</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">선형 자기장 측정기 · 7절</text></g></a>
+      <a href="#s7"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 86L110 50" stroke="var(--ok)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Flux-locked loop</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">선형 magnetometer · 7절</text></g></a>
       <a href="#s8"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="68" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">|0⟩ |1⟩</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Qubit으로</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">8절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m15a)"/><path d="M310 82H322" marker-end="url(#m15a)"/><path d="M464 82H476" marker-end="url(#m15a)"/><path d="M618 82H630" marker-end="url(#m15a)"/></g>
-      <a href="#s6"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="240" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실제 소자: I_cR_N = 43 µV, ΔV = 7 µV, β_L 세 가지</text><text x="240" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">77 K에서는 열 noise가 중요 · 6절</text></a>
+      <a href="#s6"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="240" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실제 device: I_cR_N = 43 µV, ΔV = 7 µV, β_L 세 가지</text><text x="240" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">77 K에서는 열 noise가 중요 · 6절</text></a>
       <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 5</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9절 · 절차 10절 · 분석 11절</text></a>
     </svg>
   </div>
@@ -35,38 +35,38 @@
 
 <!-- 1 -->
 <section id="s1">
-  <h2 data-short="초전도"><span class="no">1</span>초전도와 YBCO</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>물질이 초전도가 되면 무엇이 바뀌고, 왜 액체질소로 그것을 연구할 수 있나?</p></div>
+  <h2 data-short="Superconductivity"><span class="no">1</span>Superconductivity와 YBCO</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>물질이 superconductivity가 되면 무엇이 바뀌고, 왜 액체질소로 그것을 연구할 수 있나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>T<sub>c</sub></dt><dd>임계 온도: 이보다 낮으면 초전도.</dd>
-    <dt>YBCO</dt><dd>YBa<sub>2</sub>Cu<sub>3</sub>O<sub>7−δ</sub>, T<sub>c</sub> ≈ 90 K인 구리 산화물 초전도체 (1987년 발견).</dd>
-    <dt>Cooper pair</dt><dd>묶인 전자 둘; 모든 짝이 하나의 양자 위상을 공유한다.</dd>
+    <dt>T<sub>c</sub></dt><dd>임계 온도: 이보다 낮으면 superconductivity.</dd>
+    <dt>YBCO</dt><dd>YBa<sub>2</sub>Cu<sub>3</sub>O<sub>7−δ</sub>, T<sub>c</sub> ≈ 90 K인 구리 산화물 superconductor (1987년 발견).</dd>
+    <dt>Cooper pair</dt><dd>묶인 전자 둘; 모든 짝이 하나의 quantum phase를 공유한다.</dd>
     <dt>LN<sub>2</sub></dt><dd>액체질소, 77 K에서 끓는다.</dd>
   </dl></div>
   <div class="eq" data-tex="R = 0 \;(T < T_c), \qquad \Psi = \sqrt{n_s}\, e^{i\theta} \;\;(\text{거시적 파동함수 하나}), \qquad \text{전하 } 2e"></div>
-  <p class="say">말로: T<sub>c</sub> 아래에서 전자가 짝을 지어 위상 θ를 가진 파동함수 하나로 기술되는 양자 상태에 모인다. 그러면 전류가 저항 없이 흐르고 자기장은 밀려난다(Meissner effect). 운반자의 전하가 2e이고 고리를 한 바퀴 돌면 위상이 한 값이어야 하므로, 초전도 고리를 지나는 자속은 h/2e 단위로 온다. 옛 초전도체는 액체 helium(4 K)이 필요했지만, YBCO는 싸고 교육 실험실에 충분히 안전한 액체질소에서 작동한다.</p>
+  <p class="say">쉽게 말하면: T<sub>c</sub> 아래에서 전자가 짝을 지어 phase θ를 가진 파동함수 하나로 기술되는 quantum state에 모인다. 그러면 전류가 저항 없이 흐르고 magnetic field는 밀려난다(Meissner effect). 운반자의 전하가 2e이고 고리를 한 바퀴 돌면 phase가 한 값이어야 하므로, superconducting 고리를 지나는 magnetic flux는 h/2e 단위로 온다. 옛 superconductor는 액체 helium(4 K)이 필요했지만, YBCO는 싸고 교육 실험실에 충분히 안전한 액체질소에서 작동한다.</p>
   <div class="calc">
-    <p class="h">예제: 자속 양자</p>
+    <p class="h">예제: magnetic flux quantum</p>
     <div class="eq" data-tex="\Phi_0 = \frac{h}{2e} = \frac{6.626 \times 10^{-34}}{2 \times 1.602 \times 10^{-19}} = 2.07 \times 10^{-15} \text{ Wb} = 2.07 \text{ mT} \cdot \mu\text{m}^2"></div>
-    <div class="mean"><b>→ 뜻.</b> 1 µm² 고리를 지나는 2 mT가 자속 양자 하나다. 지구 자기장(50 µT)은 24 µm 구멍만으로도 이미 14 Φ<sub>0</sub>, washer의 자속 집중까지 치면 약 100 Φ<sub>0</sub>다: SQUID에는 자기 차폐가 필요하다.</div>
+    <div class="mean"><b>→ 뜻.</b> 1 µm² 고리를 지나는 2 mT가 magnetic flux quantum 하나다. 지구 magnetic field(50 µT)는 24 µm 구멍만으로도 이미 14 Φ<sub>0</sub>, washer의 magnetic flux 집중까지 치면 약 100 Φ<sub>0</sub>다: SQUID에는 자기 차폐가 필요하다.</div>
   </div>
   <div class="photos two">
     <figure class="photo fit"><img src="assets/img/ch15/probe-tip.jpg" alt="SQUID chip이 있는 Mr SQUID probe 끝"><figcaption>YBCO SQUID chip과 coil을 담은 Mr. SQUID probe 끝.<span class="src">출처: Mr SQUID part 1 instructions, slide 4</span></figcaption></figure>
     <figure class="photo fit"><img src="assets/img/ch15/dewar.jpg" alt="dewar 안의 액체질소"><figcaption>dewar 안의 액체질소 (77 K).<span class="src">출처: 같은 slide, slide 20</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> T<sub>c</sub> 아래: 저항 0, 위상 하나, 전하 2e → 자속 양자 Φ<sub>0</sub> = h/2e = 2.07 × 10⁻¹⁵ Wb.</p>
+  <p class="key"><b>기억할 한 줄.</b> T<sub>c</sub> 아래: 저항 0, phase 하나, 전하 2e → magnetic flux quantum Φ<sub>0</sub> = h/2e = 2.07 × 10⁻¹⁵ Wb.</p>
 </section>
 
 <!-- 2 -->
 <section id="s2">
   <h2 data-short="식히며 본 R(T)"><span class="no">2</span>전이 지켜보기: 식히며 본 R(T)</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>diode뿐인 온도계로 초전도 전이를 어떻게 보나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>diode뿐인 온도계로 superconducting 전이를 어떻게 보나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>diode thermometer</dt><dd>일정 전류(~10 µA)의 silicon diode: 식을수록 순방향 전압이 오른다.</dd>
     <dt>R(0)</dt><dd>전류 0 근처 V–I 곡선의 기울기 dV/dI.</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered}T \approx T_1 + (V_d - V_1)\,\frac{T_2 - T_1}{V_2 - V_1} = 294.45 \text{ K} - 793.6 \tfrac{\text{K}}{\text{V}}\,(V_d - 0.706 \text{ V}) \\ R(0) = \left.\frac{dV}{dI}\right|_{I \approx 0}\end{gathered}"></div>
-  <p class="say">말로: diode는 두 점, 실온과 dewar 바닥(77 K)에서 보정하고 그 사이는 직선으로 둔다. 그다음 probe를 몇 mm씩 내린다. 단계마다 diode 전압이 안정되면, 0 근처 SQUID V–I 곡선의 기울기가 그 저항이다. 실제 silicon diode는 정확히 직선이 아니어서 두 점 사이 온도는 어림값이다.</p>
+  <p class="say">쉽게 말하면: diode는 두 점, 실온과 dewar 바닥(77 K)에서 보정하고 그 사이는 직선으로 둔다. 그다음 probe를 몇 mm씩 내린다. 단계마다 diode 전압이 안정되면, 0 근처 SQUID V–I 곡선의 기울기가 그 저항이다. 실제 silicon diode는 정확히 직선이 아니어서 두 점 사이 온도는 estimate이다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 10월 29일 수업 run</p>
     <div class="eq" data-tex="38.4\ \Omega\ (294 \text{ K}) \to 18.4\ \Omega\ (85.7 \text{ K}) \to 2.4\ \Omega\ (79.4 \text{ K}) \to 0\ \Omega\ (77 \text{ K})"></div>
@@ -91,27 +91,27 @@
   <h2 data-short="Josephson junction"><span class="no">3</span>Josephson junction</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>차가운 V–I 곡선에는 왜 평평한 부분이 있고, 그 폭은 무엇이 정하나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>φ</dt><dd>junction 양쪽 초전도 파동함수의 위상 차.</dd>
+    <dt>φ</dt><dd>junction 양쪽 superconducting 파동함수의 phase difference.</dd>
     <dt>I<sub>c</sub>, R<sub>N</sub></dt><dd>junction 하나의 임계 전류와 정상 상태 저항.</dd>
-    <dt>RSJ</dt><dd><b>resistively shunted junction</b> 모형: 이상적 junction에 저항을 병렬로 단 것 (YBCO grain-boundary junction이 이렇게 행동한다).</dd>
+    <dt>RSJ</dt><dd><b>resistively shunted junction</b> model: 이상적 junction에 저항을 병렬로 단 것 (YBCO grain-boundary junction이 이렇게 행동한다).</dd>
   </dl></div>
   <div class="eq" data-tex="I_s = \Cb{I_c} \sin\varphi, \qquad V = \frac{\hbar}{2e}\frac{d\varphi}{dt}, \qquad \langle V \rangle = \Cr{R_N}\sqrt{I^2 - I_c^2}\ \ (|I| > I_c)"></div>
-  <p class="say">말로: Josephson junction은 두 초전도체 사이의 약한 연결이다. I<sub>c</sub>까지는 전압 없이 초전류가 흐르고 위상 차만 맞춰진다(평평한 부분). I<sub>c</sub>를 넘으면 위상이 돌아야 하고, 그것은 전압을 뜻한다(µV당 483.6 MHz로 진동하는 ac Josephson effect). RSJ 모형에서 평균 전압은 √(I² − I<sub>c</sub>²)로 자라 R<sub>N</sub>I에 다가간다. SQUID에는 junction 둘이 병렬로 있으므로 평평한 부분은 양쪽으로 2I<sub>c</sub>이고 기울기는 R<sub>N</sub>/2다. 77 K에서는 열 noise가 모서리를 둥글게 한다.</p>
+  <p class="say">쉽게 말하면: Josephson junction은 두 superconductor 사이의 약한 연결이다. I<sub>c</sub>까지는 전압 없이 초전류가 흐르고 phase difference만 맞춰진다(평평한 부분). I<sub>c</sub>를 넘으면 phase가 돌아야 하고, 그것은 전압을 뜻한다(µV당 483.6 MHz로 진동하는 ac Josephson effect). RSJ model에서 평균 전압은 √(I² − I<sub>c</sub>²)로 자라 R<sub>N</sub>I에 다가간다. SQUID에는 junction 둘이 병렬로 있으므로 평평한 부분은 양쪽으로 2I<sub>c</sub>이고 기울기는 R<sub>N</sub>/2다. 77 K에서는 열 noise가 모서리를 둥글게 한다.</p>
   <div class="calc">
     <p class="h">예제: step 10 (77 K, 평평한 부분이 가장 넓게 flux를 맞춤)</p>
     <div class="eq" data-tex="\begin{gathered}\text{평평한 구간 } -37.6 \sim +36.6\ \mu\text{A} \Rightarrow I_c = \tfrac14 \times 74.2 = 18.5\ \mu\text{A} \\ \text{기울기 } 1.15\ \Omega = R_N/2 \Rightarrow R_N = 2.3\ \Omega; \quad I_cR_N = 43\ \mu\text{V}\end{gathered}"></div>
     <div class="mean"><b>→ 뜻.</b> Mr. SQUID 안내서가 설명하듯 평평한 폭은 4 I<sub>c</sub>다(junction 둘, 양 방향 sweep). I<sub>c</sub>R<sub>N</sub> = 43 µV는 안내서가 77 K에서 기대하는 10–100 µV 안에 있고, SQUID 전압 응답이 얼마나 클 수 있는지 정한다(5–6절).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>맞춘 I<sub>c</sub>와 R의 모형(빨강)이 data의 평평한 부분과 기울기에 맞는다.</li><li>열 둥글림을 더하면: 날카로운 모서리가 측정처럼 부드러워진다.</li><li>I<sub>c</sub>를 낮추면: 더 따뜻한 step 7–9처럼 평평한 부분이 줄어든다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>맞춘 I<sub>c</sub>와 R의 model(빨강)이 data의 평평한 부분과 기울기에 맞는다.</li><li>열 둥글림을 더하면: 날카로운 모서리가 측정처럼 부드러워진다.</li><li>I<sub>c</sub>를 낮추면: 더 따뜻한 step 7–9처럼 평평한 부분이 줄어든다.</li></ol></div>
     <div class="ctl">
       <label>SQUID I<sub>c</sub> (2I<sub>c</sub>) <input type="range" id="i3i" min="0" max="60" step="0.5" value="37"><output id="o3i"></output></label>
       <label>slope R<sub>N</sub>/2 <input type="range" id="i3r" min="0.5" max="2" step="0.01" value="1.15"><output id="o3r"></output></label>
       <label>열 둥글림 <input type="range" id="i3n" min="0" max="20" step="0.5" value="6"><output id="o3n"></output></label>
     </div>
-    <canvas id="cv3" aria-label="77 K에서 잰 V–I 곡선과 고른 임계 전류·저항·둥글림의 RSJ 모형"></canvas>
+    <canvas id="cv3" aria-label="77 K에서 측정한 V–I 곡선과 고른 임계 전류·저항·둥글림의 RSJ model"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
-    <p class="src">Data: …/Part 1 Data/Slide45V980M10MoreCurving.csv (offset 3.5 µV 뺌). 모형: RSJ 평균 전압을 전류 방향 Gaussian으로 다듬어 열 둥글림을 흉내 냄 (완전한 열 이론 대신 쓰는 간단한 방법).</p>
+    <p class="src">Data: …/Part 1 Data/Slide45V980M10MoreCurving.csv (offset 3.5 µV 뺌). model: RSJ 평균 전압을 전류 방향 Gaussian으로 다듬어 열 둥글림을 흉내 냄 (완전한 열 이론 대신 쓰는 간단한 방법).</p>
   </div>
   <div class="photos two"><figure class="photo fit"><img src="assets/img/ch15/vi-screen.jpg" alt="전압 0인 평평한 부분이 있는 V–I 곡선의 Mr SQUID software 화면"><figcaption>Mr. SQUID software의 수업 V–I 곡선 (2025년 10월 29일): 가운데 평평한 초전류 부분.<span class="src">출처: Student-report/…/Part 1 Data/GraphImages (이름 없음)</span></figcaption></figure></div>
   <p class="key"><b>기억할 한 줄.</b> junction: I<sub>c</sub>까지 전압 0, 그다음 √(I² − I<sub>c</sub>²) R<sub>N</sub>. 여기서 I<sub>c</sub> = 18.5 µA, R<sub>N</sub> = 2.3 Ω, I<sub>c</sub>R<sub>N</sub> = 43 µV.</p>
@@ -120,53 +120,53 @@
 <!-- 4 -->
 <section id="s4">
   <h2 data-short="dc SQUID"><span class="no">4</span>고리 속 junction 둘: dc SQUID</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>고리의 임계 전류는 왜 고리를 지나는 자속에 따라, 주기 Φ<sub>0</sub>로 바뀌나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>고리의 임계 전류는 왜 고리를 지나는 magnetic flux에 따라, 주기 Φ<sub>0</sub>로 바뀌나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>SQUID</dt><dd><b>superconducting quantum interference device</b>.</dd>
-    <dt>β<sub>L</sub></dt><dd>screening parameter 2LI<sub>c</sub>/Φ<sub>0</sub>: 고리 자신의 전류가 가한 자속을 얼마나 세게 밀어내는지.</dd>
+    <dt>β<sub>L</sub></dt><dd>screening parameter 2LI<sub>c</sub>/Φ<sub>0</sub>: 고리 자신의 전류가 가한 magnetic flux를 얼마나 세게 밀어내는지.</dd>
     <dt>L</dt><dd>SQUID 고리의 inductance (Mr. SQUID: 약 60 pH).</dd>
   </dl></div>
   <div class="eq" data-tex="\varphi_1 - \varphi_2 = 2\pi \frac{\Phi}{\Phi_0} \;\Rightarrow\; I_c^{\text{SQUID}}(\Phi) = 2I_c \left|\cos\frac{\pi\Phi}{\Phi_0}\right| \quad (\beta_L \to 0)"></div>
-  <p class="say">말로: 두 junction은 같은 초전도 파동의 두 길로, 간섭계의 두 slit과 같다. 고리를 지나는 자속은 한 길의 위상을 다른 길에 비해 2πΦ/Φ<sub>0</sub>만큼 옮긴다. 두 길이 같은 위상이면 초전류가 더해지고(2I<sub>c</sub>), Φ = Φ<sub>0</sub>/2에서는 상쇄된다. 실제 고리에는 inductance가 있어 순환 전류가 자속 일부를 가리므로 골이 완전하지 않다: 변조가 대략 1/(1 + β<sub>L</sub>)로 줄어든다.</p>
+  <p class="say">쉽게 말하면: 두 junction은 같은 superconducting 파동의 두 길로, interferometer의 두 slit과 같다. 고리를 지나는 magnetic flux는 한 길의 phase를 다른 길에 비해 2πΦ/Φ<sub>0</sub>만큼 옮긴다. 두 길이 같은 phase이면 초전류가 더해지고(2I<sub>c</sub>), Φ = Φ<sub>0</sub>/2에서는 상쇄된다. 실제 고리에는 inductance가 있어 순환 전류가 magnetic flux 일부를 가리므로 골이 완전하지 않다: modulation이 대략 1/(1 + β<sub>L</sub>)로 줄어든다.</p>
   <div class="calc">
     <p class="h">예제: Mr. SQUID의 screening parameter</p>
     <div class="eq" data-tex="\beta_L = \frac{2 L I_c}{\Phi_0} = \frac{2 \times 60\ \text{pH} \times 18.5\ \mu\text{A}}{2.07 \times 10^{-15}\ \text{Wb}} = 1.08"></div>
-    <div class="mean"><b>→ 뜻.</b> β<sub>L</sub> ≈ 1은 낮은 noise를 위한 설계값이다. 자속이 0에서 Φ<sub>0</sub>/2로 갈 때 임계 전류는 2I<sub>c</sub>와 그 절반쯤 사이를 오가야 한다.</div>
+    <div class="mean"><b>→ 뜻.</b> β<sub>L</sub> ≈ 1은 낮은 noise를 위한 설계값이다. magnetic flux가 0에서 Φ<sub>0</sub>/2로 갈 때 임계 전류는 2I<sub>c</sub>와 그 절반쯤 사이를 오가야 한다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>자속을 움직여 보라: V–I 곡선의 평평한 부분이 주기 Φ<sub>0</sub>로 넓어졌다 좁아진다.</li><li>β<sub>L</sub>를 올리면: I<sub>c</sub> 변조가 얕아진다.</li><li>bias 선을 보라: 고정 전류에서 전압이 자속에 따라 바뀐다. 그것이 다음 절이다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>magnetic flux를 움직여 보라: V–I 곡선의 평평한 부분이 주기 Φ<sub>0</sub>로 넓어졌다 좁아진다.</li><li>β<sub>L</sub>를 올리면: I<sub>c</sub> modulation이 얕아진다.</li><li>bias 선을 보라: 고정 전류에서 전압이 magnetic flux에 따라 바뀐다. 그것이 다음 절이다.</li></ol></div>
     <div class="ctl">
-      <label>자속 Φ/Φ<sub>0</sub> <input type="range" id="i4f" min="0" max="2" step="0.01" value="0.25"><output id="o4f"></output></label>
+      <label>magnetic flux Φ/Φ<sub>0</sub> <input type="range" id="i4f" min="0" max="2" step="0.01" value="0.25"><output id="o4f"></output></label>
       <label>β<sub>L</sub> <input type="range" id="i4b" min="0" max="4" step="0.01" value="1.08"><output id="o4b"></output></label>
       <label>bias 전류 <input type="range" id="i4i" min="0" max="80" step="1" value="40"><output id="o4i"></output></label>
     </div>
-    <canvas id="cv4" aria-label="자속에 따른 SQUID 임계 전류, 고른 자속의 V–I 곡선과 bias 선"></canvas>
+    <canvas id="cv4" aria-label="magnetic flux에 따른 SQUID 임계 전류, 고른 magnetic flux의 V–I 곡선과 bias 선"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
-    <p class="src">잰 junction 값(I_c = 18.5 µA, R_N = 2.3 Ω)의 모형. β_L에 따른 감소는 완전한 모의가 아니라 간단한 1/(1 + β_L) 깊이를 쓴다.</p>
+    <p class="src">측정한 junction 값(I_c = 18.5 µA, R_N = 2.3 Ω)의 model. β_L에 따른 감소는 완전한 모의가 아니라 간단한 1/(1 + β_L) 깊이를 쓴다.</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> junction 둘 = Cooper pair의 간섭계: I<sub>c</sub>(Φ) ∝ |cos πΦ/Φ<sub>0</sub>|, 주기 Φ<sub>0</sub>, 깊이 ≈ 1/(1 + β<sub>L</sub>).</p>
+  <p class="key"><b>기억할 한 줄.</b> junction 둘 = Cooper pair의 interferometer: I<sub>c</sub>(Φ) ∝ |cos πΦ/Φ<sub>0</sub>|, 주기 Φ<sub>0</sub>, 깊이 ≈ 1/(1 + β<sub>L</sub>).</p>
 </section>
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="잰 V–Φ"><span class="no">5</span>잰 V–Φ 곡선</h2>
+  <h2 data-short="측정한 V–Φ"><span class="no">5</span>측정한 V–Φ 곡선</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>실제 V–Φ 곡선은 coil과 SQUID의 응답에 대해 무엇을 알려 주나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>M</dt><dd>변조 coil과 SQUID 사이의 mutual inductance: coil 전류당 자속.</dd>
-    <dt>ΔV</dt><dd>봉우리–골 전압 변조.</dd>
-    <dt>V<sub>Φ</sub></dt><dd>transfer coefficient ∂V/∂Φ: 가장 가파른 점에서 자속당 전압.</dd>
+    <dt>M</dt><dd>modulation coil과 SQUID 사이의 mutual inductance: coil 전류당 magnetic flux.</dd>
+    <dt>ΔV</dt><dd>peak–골 전압 modulation.</dd>
+    <dt>V<sub>Φ</sub></dt><dd>transfer coefficient ∂V/∂Φ: 가장 가파른 점에서 magnetic flux당 전압.</dd>
   </dl></div>
   <div class="eq" data-tex="M = \frac{\Phi_0}{\Delta I_{\text{period}}}, \qquad V_\Phi^{\max} \approx \frac{\pi\,\Delta V}{\Phi_0} \;\;(\text{sine})"></div>
-  <p class="say">말로: bias를 V–I 곡선의 꺾이는 곳 바로 위에 두고, program이 금 변조 coil의 전류를 훑는다. 전압의 한 주기가 자속 양자 하나이므로, coil 전류의 주기가 결합 M을 준다. 곡선의 가장 가파른 기울기가 SQUID가 가장 민감한 곳이고, flux-locked loop(7절)가 거기서 작동한다.</p>
+  <p class="say">쉽게 말하면: bias를 V–I 곡선의 꺾이는 곳 바로 위에 두고, program이 금 modulation coil의 전류를 훑는다. 전압의 한 주기가 magnetic flux quantum 하나이므로, coil 전류의 주기가 coupling M을 준다. 곡선의 가장 가파른 기울기가 SQUID가 가장 민감한 곳이고, flux-locked loop(7절)가 거기서 작동한다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 11월 12일</p>
     <div class="eq" data-tex="\begin{gathered}\Delta I = \Phi_0\text{당 } 94.5\ \mu\text{A} \Rightarrow M = \frac{2.07 \times 10^{-15}}{94.5 \times 10^{-6}} = 21.9 \text{ pH} \\ \Delta V = 7.0\ \mu\text{V (sine 맞춤)} \Rightarrow V_\Phi \approx 22\ \mu\text{V}/\Phi_0\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> coil 전류 580 µA에 걸쳐 여섯 주기가 보인다. M = 22 pH는 안내서의 명목값 37 pH보다 작아서, 이 probe의 coil은 더 약하게 결합한다. ΔV = 7 µV (noise까지 봉우리–골 9 µV)는 안내서의 10–30 µV 중 낮은 쪽이고, 6절이 열 noise로 설명한다.</div>
+    <div class="mean"><b>→ 뜻.</b> coil 전류 580 µA에 걸쳐 여섯 주기가 보인다. M = 22 pH는 안내서의 명목값 37 pH보다 작아서, 이 probe의 coil은 더 약하게 결합한다. ΔV = 7 µV (noise까지 peak–골 9 µV)는 안내서의 10–30 µV 중 낮은 쪽이고, 6절이 열 noise로 설명한다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>두 봉우리 사이 주기를 읽어 보라: 94.5 µA.</li><li>가장 가파른 점이 flux-locked loop의 가장 좋은 동작점이다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>두 peak 사이 주기를 읽어 보라: 94.5 µA.</li><li>가장 가파른 점이 flux-locked loop의 가장 좋은 동작점이다.</li></ol></div>
     <div class="ctl"><label>표시 Φ/Φ<sub>0</sub> <input type="range" id="i5m" min="-3" max="3" step="0.01" value="0.25"><output id="o5m"></output></label></div>
-    <canvas id="cv5" aria-label="sine 맞춤과 표시가 있는 잰 V–Φ 곡선"></canvas>
+    <canvas id="cv5" aria-label="sine 맞춤과 표시가 있는 측정한 V–Φ 곡선"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
     <p class="src">Data: …/Module 5/part 2 data/11_12_2025-13_43_26_slide14.csv (곡선 둘, 이름 없음). 맞춤: 주기를 풀어 둔 sine (tools/ch15_data.py, R² 0.95).</p>
   </div>
@@ -177,16 +177,16 @@
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="β_L 세 가지"><span class="no">6</span>β<sub>L</sub> 세 가지: 77 K의 열 noise</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>β<sub>L</sub>의 교과서 공식 둘이 우리 소자에서 여섯 배나 어긋난다. 왜?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>β<sub>L</sub>의 교과서 공식 둘이 우리 device에서 여섯 배나 어긋난다. 왜?</p></div>
   <div class="eq" data-tex="\begin{gathered}\text{(3-1)}\ \beta_L = \frac{2LI_c}{\Phi_0}, \qquad \text{(3-2)}\ \beta_L = \frac{4I_cR_N}{\pi\,\Delta V} - 1 \\ \text{(3-5)}\ \beta_L = \frac{4I_cR_N}{\pi\,\Delta V}\left(1 - 3.57\frac{\sqrt{k_BTL}}{\Phi_0}\right) - 1\end{gathered}"></div>
-  <p class="say">말로: (3-1)은 고리 inductance와 임계 전류를 쓴다. (3-2)는 junction이 줄 수 있는 전압 변조(I<sub>c</sub>R<sub>N</sub>)와 보이는 변조(ΔV)를 비교해 β<sub>L</sub>를 추정하며, 열 noise가 없다고 가정한다. 77 K에서는 열 에너지 k<sub>B</sub>T가 자속 에너지 Φ<sub>0</sub>²/2L에 비해 더는 작지 않아 noise가 변조 일부를 씻어 내고, (3-2)는 β<sub>L</sub>를 너무 크게 낸다. (3-5)는 Mr. SQUID 안내서의 열 보정(안내서가 인용한 1993년 결과)을 더한다.</p>
+  <p class="say">쉽게 말하면: (3-1)은 고리 inductance와 임계 전류를 쓴다. (3-2)는 junction이 줄 수 있는 전압 modulation(I<sub>c</sub>R<sub>N</sub>)과 보이는 modulation(ΔV)을 비교해 β<sub>L</sub>를 추정하며, 열 noise가 없다고 가정한다. 77 K에서는 열 에너지 k<sub>B</sub>T가 magnetic flux 에너지 Φ<sub>0</sub>²/2L에 비해 더는 작지 않아 noise가 modulation 일부를 씻어 내고, (3-2)는 β<sub>L</sub>를 너무 크게 낸다. (3-5)는 Mr. SQUID 안내서의 열 보정(안내서가 인용한 1993년 결과)을 더한다.</p>
   <div class="calc">
-    <p class="h">예제: 우리 소자 (L = 60 pH, I<sub>c</sub> = 18.5 µA, I<sub>c</sub>R<sub>N</sub> = 42.6 µV, ΔV = 7.0 µV, T = 77 K)</p>
+    <p class="h">예제: 우리 device (L = 60 pH, I<sub>c</sub> = 18.5 µA, I<sub>c</sub>R<sub>N</sub> = 42.6 µV, ΔV = 7.0 µV, T = 77 K)</p>
     <div class="eq" data-tex="\begin{gathered}\text{(3-1)}\ 1.08, \qquad \text{(3-2)}\ \frac{4 \times 42.6}{\pi \times 7.0} - 1 = 6.7 \\ \text{(3-5)}\ 7.7 \times 0.564 - 1 = 3.4\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 안내서의 소자 44개 비교처럼, 열 보정이 (3-2)를 (3-1) 쪽으로 크게 끌어온다. 남은 차이는 불확실성 안이다: L은 명목값이고, 두 junction이 같지 않고, ΔV = 9 µV(잡음 포함 봉우리–골)를 쓰면 2.3이 된다.</div>
+    <div class="mean"><b>→ 뜻.</b> 안내서의 device 44개 비교처럼, 열 보정이 (3-2)를 (3-1) 쪽으로 크게 끌어온다. 남은 차이는 불확실성 안이다: L은 명목값이고, 두 junction이 같지 않고, ΔV = 9 µV(noise 포함 peak–골)를 쓰면 2.3이 된다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>T를 4 K 쪽으로 낮춰 보라: 열 인자가 1에 다가가고(4 K에서 0.90) (3-5)가 (3-2) 쪽으로 간다. 저온 초전도 SQUID에는 이 문제가 거의 없었다.</li><li>ΔV를 바꾸면: (3-2)와 (3-5)는 움직이고 (3-1)은 그대로다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>T를 4 K 쪽으로 낮춰 보라: 열 인자가 1에 다가가고(4 K에서 0.90) (3-5)가 (3-2) 쪽으로 간다. 저온 superconducting SQUID에는 이 문제가 거의 없었다.</li><li>ΔV를 바꾸면: (3-2)와 (3-5)는 움직이고 (3-1)은 그대로다.</li></ol></div>
     <div class="ctl">
       <label>ΔV <input type="range" id="i6v" min="3" max="30" step="0.1" value="7"><output id="o6v"></output></label>
       <label>L <input type="range" id="i6l" min="20" max="120" step="1" value="60"><output id="o6l"></output></label>
@@ -194,35 +194,35 @@
     <canvas id="cv6" aria-label="온도에 따른 세 공식의 screening parameter"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 77 K에서는 열 noise가 ΔV를 줄인다; 변조로 얻은 β<sub>L</sub>를 2LI<sub>c</sub>/Φ<sub>0</sub>와 비교하기 전에 (3-5)로 보정한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 77 K에서는 열 noise가 ΔV를 줄인다; modulation으로 얻은 β<sub>L</sub>를 2LI<sub>c</sub>/Φ<sub>0</sub>와 비교하기 전에 (3-5)로 보정한다.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="Flux-locked loop"><span class="no">7</span>Flux-locked loop: 선형 magnetometer</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>V–Φ 곡선은 Φ<sub>0</sub>마다 되풀이된다. 자속 양자 여러 개의 자기장 변화를 어떻게 직선으로 재나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>V–Φ 곡선은 Φ<sub>0</sub>마다 되풀이된다. magnetic flux quantum 여러 개의 magnetic field 변화를 어떻게 직선으로 측정하나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>FLL</dt><dd><b>flux-locked loop</b>: SQUID 안의 자속을 일정하게 지키는 feedback.</dd>
-    <dt>B<sub>Φ</sub></dt><dd>SQUID에서 자속 양자당 자기장 (Mr. SQUID: 약 0.5 µT/Φ<sub>0</sub>).</dd>
+    <dt>FLL</dt><dd><b>flux-locked loop</b>: SQUID 안의 magnetic flux를 일정하게 지키는 feedback.</dd>
+    <dt>B<sub>Φ</sub></dt><dd>SQUID에서 magnetic flux quantum당 magnetic field (Mr. SQUID: 약 0.5 µT/Φ<sub>0</sub>).</dd>
   </dl></div>
   <div class="eq" data-tex="\Phi_{\text{ext}} + \Phi_{\text{fb}} \approx 0 \;\Rightarrow\; V_{\text{out}} = R_f I_{\text{fb}} \propto \Phi_{\text{ext}}, \qquad B = V_{\text{out}} \cdot \frac{B_\Phi}{(V/\Phi_0)}"></div>
-  <p class="say">말로: SQUID를 가장 가파른 점에 붙잡아 둔다. 바깥 자속이 그 점에서 벗어나게 하면, 적분기가 feedback coil에 전류를 흘려 자속을 되돌린다. 10 kΩ 저항의 전압으로 읽은 feedback 전류는 바깥 자속에 비례하고, 주기성 없이 여러 Φ<sub>0</sub>에 걸쳐 그렇다. 잰 숫자 하나, Φ<sub>0</sub>당 volt로 보정하고, B<sub>Φ</sub>로 tesla로 바꾼다.</p>
+  <p class="say">쉽게 말하면: SQUID를 가장 가파른 점에 붙잡아 둔다. 바깥 magnetic flux가 그 점에서 벗어나게 하면, integrator가 feedback coil에 전류를 흘려 magnetic flux를 되돌린다. 10 kΩ 저항의 전압으로 읽은 feedback 전류는 바깥 magnetic flux에 비례하고, 주기성 없이 여러 Φ<sub>0</sub>에 걸쳐 그렇다. 측정한 숫자 하나, Φ<sub>0</sub>당 volt로 보정하고, B<sub>Φ</sub>로 tesla로 바꾼다.</p>
   <div class="calc">
     <p class="h">예제: MS-FLL manual의 전력선 측정</p>
     <div class="eq" data-tex="\begin{gathered}0.62\ \tfrac{\text{V}}{\Phi_0},\ 0.5\ \tfrac{\mu\text{T}}{\Phi_0} \Rightarrow 0.806\ \tfrac{\mu\text{T}}{\text{V}} \\ 0.28\ \text{V}_{\text{pp}} \times 0.806 = 226\ \text{nT}_{\text{pp}} \ (60 \text{ Hz})\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 차폐를 빼면 잠긴 SQUID가 실험실의 60 Hz 전력선 자기장, 약 0.2 µT를 본다. 주의: 수업 Part 2 manual은 B<sub>Φ</sub>를 "0.5 T/Φ<sub>0</sub>"로 적었고(µ가 빠짐) 2025년 report는 0.5 mT/Φ<sub>0</sub>를 썼다; MS-FLL manual은 0.5 µT/Φ<sub>0</sub>, user guide는 명목 0.7 µT/Φ<sub>0</sub>다. 2025년에는 잠긴 고리 기록이 저장되지 않아 이 예는 manual의 숫자를 쓴다.</div>
+    <div class="mean"><b>→ 뜻.</b> 차폐를 빼면 잠긴 SQUID가 실험실의 60 Hz 전력선 magnetic field, 약 0.2 µT를 본다. 주의: 수업 Part 2 manual은 B<sub>Φ</sub>를 "0.5 T/Φ<sub>0</sub>"로 적었고(µ가 빠짐) 2025년 report는 0.5 mT/Φ<sub>0</sub>를 썼다; MS-FLL manual은 0.5 µT/Φ<sub>0</sub>, user guide는 명목 0.7 µT/Φ<sub>0</sub>다. 2025년에는 잠긴 고리 기록이 저장되지 않아 이 예는 manual의 숫자를 쓴다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>열린 고리(회색): 자기장이 여러 Φ<sub>0</sub> 흔들리면 SQUID 전압이 접혀서 0.2 Φ<sub>0</sub>와 1.2 Φ<sub>0</sub>를 구별할 수 없다.</li><li>잠김(초록): 출력이 자기장을 그대로 비례해서 따라간다.</li><li>loop 이득을 낮추면: 잠금이 늦어지다가 결국 자속 양자 단위로 미끄러진다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>열린 고리(회색): magnetic field가 여러 Φ<sub>0</sub> 흔들리면 SQUID 전압이 접혀서 0.2 Φ<sub>0</sub>와 1.2 Φ<sub>0</sub>를 구별할 수 없다.</li><li>잠김(초록): 출력이 magnetic field를 그대로 비례해서 따라간다.</li><li>loop gain을 낮추면: 잠금이 늦어지다가 결국 magnetic flux quantum 단위로 미끄러진다.</li></ol></div>
     <div class="ctl">
-      <label>자기장 흔들림 (Φ<sub>0</sub>) <input type="range" id="i7a" min="0.2" max="5" step="0.05" value="2.5"><output id="o7a"></output></label>
-      <label>loop 이득 <input type="range" id="i7g" min="-1" max="2" step="0.05" value="1"><output id="o7g"></output></label>
+      <label>magnetic field 흔들림 (Φ<sub>0</sub>) <input type="range" id="i7a" min="0.2" max="5" step="0.05" value="2.5"><output id="o7a"></output></label>
+      <label>loop gain <input type="range" id="i7g" min="-1" max="2" step="0.05" value="1"><output id="o7g"></output></label>
     </div>
-    <canvas id="cv7" aria-label="시간에 따른 가한 자속, 열린 고리 SQUID 전압, flux-locked loop 출력"></canvas>
+    <canvas id="cv7" aria-label="시간에 따른 가한 magnetic flux, 열린 고리 SQUID 전압, flux-locked loop 출력"></canvas>
     <div class="read" id="r7" aria-live="polite"></div>
-    <p class="src">잰 V–Φ 모양(5절)으로 한 모의. 보정 예: Y:/Teaching/UMD/ENEE493 - Quantum/2026/6-1,2 SQUID/Module 5 High Tc SQUID/MS-FLL-Manual.pdf (전력선 예).</p>
+    <p class="src">측정한 V–Φ 모양(5절)으로 한 모의. 보정 예: Y:/Teaching/UMD/ENEE493 - Quantum/2026/6-1,2 SQUID/Module 5 High Tc SQUID/MS-FLL-Manual.pdf (전력선 예).</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> FLL: feedback이 자속을 지운다; feedback 전압은 접히지 않은 선형 자기장 신호다. V/Φ<sub>0</sub>로 보정하고 B<sub>Φ</sub> ≈ 0.5 µT/Φ<sub>0</sub>로 바꾼다.</p>
+  <p class="key"><b>기억할 한 줄.</b> FLL: feedback이 magnetic flux를 지운다; feedback 전압은 접히지 않은 선형 magnetic field 신호다. V/Φ<sub>0</sub>로 보정하고 B<sub>Φ</sub> ≈ 0.5 µT/Φ<sub>0</sub>로 바꾼다.</p>
 </section>
 
 <!-- 8 -->
@@ -231,23 +231,23 @@
   <div class="ask"><p class="tag">알고 싶은 것</p><p>같은 Josephson junction이 transmon qubit의 심장이다. 무엇이 바뀌어야 하나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>E<sub>J</sub>, E<sub>C</sub></dt><dd>Josephson 에너지 Φ<sub>0</sub>I<sub>c</sub>/2π와 charging 에너지 e²/2C.</dd>
-    <dt>transmon</dt><dd>큰 capacitor를 병렬로 단 Josephson junction: 가장 낮은 두 준위가 qubit이 되는 비선형 LC 진동자.</dd>
+    <dt>transmon</dt><dd>큰 capacitor를 병렬로 단 Josephson junction: 가장 낮은 두 level이 qubit이 되는 nonlinear LC 진동자.</dd>
   </dl></div>
   <div class="eq" data-tex="L_J = \frac{\Phi_0}{2\pi I_c}, \qquad f_{01} \approx \frac{\sqrt{8E_JE_C} - E_C}{h}, \qquad h f_{01} \gg k_B T \text{ 필요}"></div>
-  <p class="say">말로: I<sub>c</sub> 아래의 junction은 비선형 inductor L<sub>J</sub>처럼 작용한다. capacitor와 함께 준위 간격이 같지 않은 진동자를 만들어, 가장 낮은 두 준위만 따로 다룰 수 있다: qubit이다. 5 GHz qubit이 되려면 junction이 아주 작아야 하고(I<sub>c</sub> 수십 nA), 온도는 hf/k<sub>B</sub> ≈ 0.24 K보다 훨씬 낮아야 해서 qubit은 약 10–20 mK에서 돌린다. 읽기는 14장에서 VNA로 잰 것과 똑같은 microwave cavity로 한다.</p>
+  <p class="say">쉽게 말하면: I<sub>c</sub> 아래의 junction은 nonlinear inductor L<sub>J</sub>처럼 작용한다. capacitor와 함께 level 간격이 같지 않은 진동자를 만들어, 가장 낮은 두 level만 따로 다룰 수 있다: qubit이다. 5 GHz qubit이 되려면 junction이 아주 작아야 하고(I<sub>c</sub> 수십 nA), 온도는 hf/k<sub>B</sub> ≈ 0.24 K보다 훨씬 낮아야 해서 qubit은 약 10–20 mK에서 돌린다. 읽기는 14장에서 VNA로 측정한 것과 똑같은 microwave cavity로 한다.</p>
   <div class="calc">
     <p class="h">예제: 우리 junction 대 transmon junction</p>
     <div class="eq" data-tex="\begin{gathered}I_c = 18.5\ \mu\text{A}: L_J = 18 \text{ pH} \\ I_c = 30 \text{ nA},\ C = 80 \text{ fF}: E_J/h = 14.9 \text{ GHz},\ E_C/h = 0.24 \text{ GHz} \Rightarrow f_{01} \approx 5.1 \text{ GHz}\end{gathered}"></div>
     <div class="mean"><b>→ 뜻.</b> qubit junction은 600배 적은 전류를 나른다. 77 K에서 k<sub>B</sub>T/h = 1.6 THz: GHz qubit은 완전히 열에 묻힌다. 15 mK에서 k<sub>B</sub>T/h = 0.31 GHz로 5 GHz보다 훨씬 낮다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>I<sub>c</sub>를 움직여 보라: qubit 주파수가 √I<sub>c</sub>로 오른다.</li><li>4–8 GHz qubit 범위를 찾고 우리 18.5 µA SQUID junction(오른쪽 끝, qubit 범위 밖)과 비교하라.</li><li>온도를 움직여 보라: T가 millikelvin이 아니면 색칠한 열 띠가 qubit을 덮는다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>I<sub>c</sub>를 움직여 보라: qubit frequency가 √I<sub>c</sub>로 오른다.</li><li>4–8 GHz qubit 범위를 찾고 우리 18.5 µA SQUID junction(오른쪽 끝, qubit 범위 밖)과 비교하라.</li><li>온도를 움직여 보라: T가 millikelvin이 아니면 색칠한 열 띠가 qubit을 덮는다.</li></ol></div>
     <div class="ctl">
       <label>I<sub>c</sub> <input type="range" id="i8i" min="0" max="5" step="0.01" value="1.477"><output id="o8i"></output></label>
       <label>C <input type="range" id="i8c" min="20" max="200" step="1" value="80"><output id="o8c"></output></label>
       <label>T <input type="range" id="i8t" min="-2" max="2" step="0.01" value="-1.82"><output id="o8t"></output></label>
     </div>
-    <canvas id="cv8" aria-label="고른 capacitance에서 junction 임계 전류에 따른 qubit 주파수와 열 주파수 띠"></canvas>
+    <canvas id="cv8" aria-label="고른 capacitance에서 junction 임계 전류에 따른 qubit frequency와 열 frequency 띠"></canvas>
     <div class="read" id="r8" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> junction 물리는 같다; qubit에는 nA junction, shunt capacitor, millikelvin 온도가 필요하고, microwave cavity로 읽는다.</p>
@@ -285,11 +285,11 @@
     <li><label><input type="checkbox" data-key="1">연결 (5.1)</label><ul><li>전원 끔. EB-03 V–I mode; probe에 차폐; X = CURRENT, Y = VOLTAGE; scope XY, DC coupling; SWEEP 최소; offset은 12시. 그다음 전원 켬.</li></ul></li>
     <li><label><input type="checkbox" data-key="2">Diode 보정</label><ul><li>diode에 10 µA; 실온과 dewar 바닥(77 K)에서 전압을 읽는다.</li></ul></li>
     <li><label><input type="checkbox" data-key="3">식히며 R(T) 기록</label><ul><li>LN₂를 12–15 cm 채운다. probe를 몇 mm씩 내리고, 단계마다 diode 전압을 기다린 뒤 V–I 곡선을 저장한다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="4">77 K의 V–I</label><ul><li>SWEEP을 올리고, BIAS OFFSET으로 가운데 맞추고, 평평한 부분이 가장 넓게 FLUX OFFSET을 돌린다. 평평한 폭과 끝 기울기를 잰다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="5">V–Φ (5.2)</label><ul><li>SWEEP 최소(점 하나); BIAS OFFSET을 꺾이는 곳 바로 위로; V–Φ로 바꾸고 SWEEP을 올린다; 변조가 가장 크게 bias를 맞춘다. 곡선을 저장한다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="6">FLL 준비</label><ul><li>전원 끔. EB-03 안: 외부 feedback을 DIR로, preamplifier jumper BAL → FB, 이득 ×10,000. 닫고 manual대로 EB-03, MS-FLL, scope를 연결한다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">77 K의 V–I</label><ul><li>SWEEP을 올리고, BIAS OFFSET으로 가운데 맞추고, 평평한 부분이 가장 넓게 FLUX OFFSET을 돌린다. 평평한 폭과 끝 기울기를 측정한다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">V–Φ (5.2)</label><ul><li>SWEEP 최소(점 하나); BIAS OFFSET을 꺾이는 곳 바로 위로; V–Φ로 바꾸고 SWEEP을 올린다; modulation이 가장 크게 bias를 맞춘다. 곡선을 저장한다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="6">FLL 준비</label><ul><li>전원 끔. EB-03 안: 외부 feedback을 DIR로, preamplifier jumper BAL → FB, gain ×10,000. 닫고 manual대로 EB-03, MS-FLL, scope를 연결한다.</li></ul></li>
     <li><label><input type="checkbox" data-key="7">잠그기</label><ul><li>FLL을 TUNE; BAL ADJ로 곡선을 0에 맞추고 한 주기를 화면에; 그다음 LOCK (필요하면 RESET). 곡선이 직선이 된다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">보정하고 재기</label><ul><li>V/Φ₀를 읽는다 (잠긴 상태 한 주기의 세로 길이, 또는 reset 때의 도약). 차폐를 잠깐 빼고 60 Hz 전력선 자기장을 기록하고, 작은 자석을 움직여 본다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">보정하고 측정하기</label><ul><li>V/Φ₀를 읽는다 (잠긴 상태 한 주기의 세로 길이, 또는 reset 때의 도약). 차폐를 잠깐 빼고 60 Hz 전력선 magnetic field를 기록하고, 작은 자석을 움직여 본다.</li></ul></li>
   </ol>
   <div class="ctl"><button type="button" data-clear-steps>표시 모두 지우기</button></div>
 </section>
@@ -310,7 +310,7 @@
   </table></div>
   <div class="tbl datain"><table>
     <caption>C. V–Φ와 flux-locked loop</caption>
-    <thead><tr><th>주기 ΔI (µA)</th><th>ΔV 봉우리–골 (µV)</th><th>FLL V/Φ₀</th><th>B_Φ (µT/Φ₀)</th><th>M</th><th>β_L (3-2), (3-5)</th><th>V당 µT</th></tr></thead>
+    <thead><tr><th>주기 ΔI (µA)</th><th>ΔV peak–골 (µV)</th><th>FLL V/Φ₀</th><th>B_Φ (µT/Φ₀)</th><th>M</th><th>β_L (3-2), (3-5)</th><th>V당 µT</th></tr></thead>
     <tbody><tr><td><input type="number" id="c_p" value="94.5" step="any"></td><td><input type="number" id="c_v" value="7.03" step="any"></td><td><input type="number" id="c_f" value="0.62" step="any"></td><td><input type="number" id="c_b" value="0.5" step="any"></td><td class="out" id="c_m"></td><td class="out" id="c_l"></td><td class="out" id="c_t"></td></tr></tbody>
   </table></div>
   <div class="stage">
@@ -327,9 +327,9 @@
     <li>SQUID V–I 곡선의 평평한 부분은 왜 junction 임계 전류의 네 배인가?</li>
     <li>step 7–10에서 diode는 같은 값인데 평평한 부분은 계속 자란다. 가능한 이유 둘을 들어라.</li>
     <li>직선 diode 눈금으로는 R(T)가 80 K 근처에서 떨어진다. 실제 silicon diode 보정 곡선을 쓰면 어떻게 바뀌겠나?</li>
-    <li>V–Φ 주기로 볼 때 자속을 Φ<sub>0</sub>/2 바꾸는 coil 전류는? 명목 M = 37 pH이면 주기는 얼마이겠나?</li>
+    <li>V–Φ 주기로 볼 때 magnetic flux를 Φ<sub>0</sub>/2 바꾸는 coil 전류는? 명목 M = 37 pH이면 주기는 얼마이겠나?</li>
     <li>열 noise는 왜 77 K에서는 ΔV를 줄이고 4 K에서는 거의 그렇지 않나? 두 온도에서 k<sub>B</sub>TL/Φ<sub>0</sub>²를 어림하라.</li>
-    <li>B<sub>Φ</sub> = 0.5 µT/Φ<sub>0</sub>이면 지구 자기장은 SQUID에 자속 양자를 몇 개 넣나? 식히는 동안 왜 차폐를 씌워야 하나?</li>
+    <li>B<sub>Φ</sub> = 0.5 µT/Φ<sub>0</sub>이면 지구 magnetic field는 SQUID에 magnetic flux quantum을 몇 개 넣나? 식히는 동안 왜 차폐를 씌워야 하나?</li>
   </ol>
 </section>
 
@@ -340,7 +340,7 @@
     <caption>한눈에 보기</caption>
     <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
     <tbody>
-      <tr><td>자속 양자</td><td>Φ<sub>0</sub> = h/2e</td><td>2.07 × 10⁻¹⁵ Wb</td></tr>
+      <tr><td>magnetic flux quantum</td><td>Φ<sub>0</sub> = h/2e</td><td>2.07 × 10⁻¹⁵ Wb</td></tr>
       <tr><td>전이</td><td>R(0) = dV/dI</td><td>38 Ω (294 K) → 0 Ω (77 K), 80 K 근처에서 떨어짐</td></tr>
       <tr><td>junction</td><td>I<sub>s</sub> = I<sub>c</sub> sin φ, RSJ</td><td>I<sub>c</sub> 18.5 µA, R<sub>N</sub> 2.3 Ω, I<sub>c</sub>R<sub>N</sub> 43 µV</td></tr>
       <tr><td>dc SQUID</td><td>I<sub>c</sub>(Φ) ∝ |cos πΦ/Φ<sub>0</sub>|</td><td>β<sub>L</sub> = 2LI<sub>c</sub>/Φ<sub>0</sub> = 1.08</td></tr>
@@ -352,10 +352,10 @@
   </table></div>
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
     <dt>DVM</dt><dd>digital voltmeter. 디지털 전압계.</dd>
-    <dt>FLL</dt><dd>flux-locked loop. 자속을 고정하는 feedback 고리.</dd>
+    <dt>FLL</dt><dd>flux-locked loop. magnetic flux를 고정하는 feedback 고리.</dd>
     <dt>LN₂</dt><dd>liquid nitrogen. 액체질소.</dd>
-    <dt>RSJ</dt><dd>resistively shunted junction. 저항을 병렬로 단 junction 모형.</dd>
-    <dt>SQUID</dt><dd>superconducting quantum interference device. 초전도 양자 간섭 소자.</dd>
+    <dt>RSJ</dt><dd>resistively shunted junction. 저항을 병렬로 단 junction model.</dd>
+    <dt>SQUID</dt><dd>superconducting quantum interference device. superconducting quantum interference device.</dd>
     <dt>YBCO</dt><dd>yttrium barium copper oxide. 이트륨 바륨 구리 산화물.</dd>
   </dl></div>
   <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/6-1,2 SQUID/Module 5 High Tc SQUID/ (Mr.SQUID_Lab_Manual_section_01_F2026.pdf, section_02.pdf, squidman 6.1.1.pdf, MS-FLL-Manual.pdf, Mr SQUID_part_1/2_Instructions.pptx, Lab 5 Introduction to SQUID_V2.pptx) · Module 5 High Tc SQUID/Mr_SQUID_Lab_Summary_KR.md · Student-report/…/Module 5/Part 1 Data, part 2 data와 Lab 5.1/5.2 report (2025년 가을, 이름 없음). 숫자: tools/ch15_data.py.</p>

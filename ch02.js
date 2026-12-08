@@ -43,7 +43,7 @@ const LAM = 532e-9;
     }
     line(ctx, w1, c.sig, 1.6); line(ctx, w2, c.miss, 1.6, [5, 3]); line(ctx, ws, c.ok, 2.4);
     txt(ctx, tr("팔 1", "arm 1"), bx.l, yA - amp - 6, { color: c.sig, size: 10.5 }); txt(ctx, tr("팔 2", "arm 2"), bx.l + 40, yA - amp - 6, { color: c.miss, size: 10.5 });
-    txt(ctx, tr("합 (밝기 = 합의 진폭²)", "sum (brightness = amplitude²)"), bx.l, bx.t + bx.h * 1.45 - amp - 8, { color: c.ok, size: 10.5 });
+    txt(ctx, tr("합 (밝기 = 합의 amplitude²)", "sum (brightness = amplitude²)"), bx.l, bx.t + bx.h * 1.45 - amp - 8, { color: c.ok, size: 10.5 });
     // 출력 대 ΔL / output versus ΔL
     const pb = { l: B.x + 40, t: B.y + B.h - 52, w: B.w - 56, h: 34 };
     const pts = []; for (let i = 0; i <= 200; i++) { const L = i / 200 * 800; pts.push([pb.l + L / 800 * pb.w, pb.t + pb.h - 0.5 * (1 + Math.cos(4 * Math.PI * L * 1e-9 / LAM)) * pb.h]); }
@@ -54,7 +54,7 @@ const LAM = 532e-9;
   const an = animate(f, dt => { S.t += dt; });
   function upd() {
     const d = 4 * Math.PI * S.dl * 1e-9 / LAM, Iout = 0.5 * (1 + Math.cos(d));
-    $("r1").textContent = `ΔL = ${S.dl.toFixed(0)} nm → ${tr("경로 차", "path difference")} 2ΔL = ${(2 * S.dl).toFixed(0)} nm = ${(2 * S.dl / 532).toFixed(3)} λ → ${tr("위상 차", "phase difference")} δ = ${(d / Math.PI).toFixed(2)}π\n` +
+    $("r1").textContent = `ΔL = ${S.dl.toFixed(0)} nm → ${tr("경로 차", "path difference")} 2ΔL = ${(2 * S.dl).toFixed(0)} nm = ${(2 * S.dl / 532).toFixed(3)} λ → ${tr("phase difference", "phase difference")} δ = ${(d / Math.PI).toFixed(2)}π\n` +
       `${tr("출력", "output")} = ½(1 + cos δ) = ${(Iout * 100).toFixed(0)}% · ${tr("laser 쪽", "back to laser")} = ${(100 - Iout * 100).toFixed(0)}% · ${tr("합", "sum")} = 100%`;
     paint(f); an.kick();
   }
@@ -62,7 +62,7 @@ const LAM = 532e-9;
   S.dl = +$("i1dl").value; upd();
 })();
 
-/* ───────────── 2절: 두 파동의 간섭 / §2 two-wave interference ───────────── */
+/* ───────────── 2절: 두 파동의 interference / §2 two-wave interference ───────────── */
 (function () {
   const S = { ph: 0, r: 1 };
   const I = ph => 1 + S.r + 2 * Math.sqrt(S.r) * Math.cos(ph);
@@ -71,13 +71,13 @@ const LAM = 532e-9;
     const A = wide ? { x: 0, y: 0, w: w * 0.55, h } : { x: 0, y: 0, w, h: 190 };
     const B = wide ? { x: w * 0.55 + 14, y: 0, w: w * 0.45 - 14, h } : { x: 0, y: 202, w, h: h - 202 };
     const box = { l: A.x + 30, t: A.y + 22, w: A.w - 40, h: A.h - 50 };
-    const { X, Y } = axes(ctx, c, box, [0, 4 * Math.PI], [-2.1, 2.1], { yt: [-2, -1, 0, 1, 2], xt: [[0, "0"], [2 * Math.PI, "λ"], [4 * Math.PI, "2λ"]], ylabel: tr("전기장 E", "field E") });
+    const { X, Y } = axes(ctx, c, box, [0, 4 * Math.PI], [-2.1, 2.1], { yt: [-2, -1, 0, 1, 2], xt: [[0, "0"], [2 * Math.PI, "λ"], [4 * Math.PI, "2λ"]], ylabel: tr("electric field E", "field E") });
     const p1 = [], p2 = [], ps = [];
     for (let i = 0; i <= 240; i++) { const x = i / 240 * 4 * Math.PI; p1.push([X(x), Y(Math.cos(x))]); p2.push([X(x), Y(a2 * Math.cos(x + ph))]); ps.push([X(x), Y(Math.cos(x) + a2 * Math.cos(x + ph))]); }
     line(ctx, p1, c.sig, 1.5); line(ctx, p2, c.miss, 1.5, [5, 3]); line(ctx, ps, c.ok, 2.6);
     txt(ctx, "E₁", X(0.3), Y(1) - 6, { color: c.sig, size: 11, w: "700" }); txt(ctx, "E₂", X(1.3), Y(a2 * Math.cos(1 + ph)) - 6, { color: c.miss, size: 11, w: "700" }); txt(ctx, "E₁ + E₂", X(4 * Math.PI) - 4, A.y + 14, { color: c.ok, size: 11, w: "700", align: "right" });
     const bb = { l: B.x + 36, t: B.y + 22, w: B.w - 46, h: B.h - 50 };
-    const R = axes(ctx, c, bb, [0, 360], [0, 4.2], { xt: [0, 90, 180, 270, 360].map(v => [v, v + "°"]), yt: [0, 1, 2, 3, 4], xlabel: tr("위상 차 φ", "phase difference φ"), ylabel: tr("세기 I", "intensity I") });
+    const R = axes(ctx, c, bb, [0, 360], [0, 4.2], { xt: [0, 90, 180, 270, 360].map(v => [v, v + "°"]), yt: [0, 1, 2, 3, 4], xlabel: tr("phase difference φ", "phase difference φ"), ylabel: tr("세기 I", "intensity I") });
     const pi = []; for (let i = 0; i <= 180; i++) { const a = i * 2; pi.push([R.X(a), R.Y(I(a * Math.PI / 180))]); }
     line(ctx, pi, c.ok, 2.2);
     line(ctx, [[bb.l, R.Y(I(0))], [bb.l + bb.w, R.Y(I(0))]], c.line, 1, [3, 3]); line(ctx, [[bb.l, R.Y(I(Math.PI))], [bb.l + bb.w, R.Y(I(Math.PI))]], c.line, 1, [3, 3]);
@@ -125,12 +125,12 @@ const LAM = 532e-9;
       txt(ctx, n, ox, y0 + 10, { color: col_, w: "700", size: 12, align: "center" });
       txt(ctx, tr("세기 ", "power ") + P(z).toFixed(2), ox, oy + rad + 18, { color: c.ink, size: 11, align: "center", mono: true });
     });
-    txt(ctx, tr("화살표 = 복소 진폭 (길이 = 크기, 각도 = 위상)", "arrow = complex amplitude (length = size, angle = phase)"), x0 + 4, y0 + 2 * rad + 60, { color: c.muted, size: 10.8 });
+    txt(ctx, tr("화살표 = 복소 amplitude (길이 = 크기, 각도 = phase)", "arrow = complex amplitude (length = size, angle = phase)"), x0 + 4, y0 + 2 * rad + 60, { color: c.muted, size: 10.8 });
   });
   function upd() {
     // |E₃|² = ½(1 + a² − 2a sin φ), |E₄|² = ½(1 + a² + 2a sin φ)
     const ph = S.ph * Math.PI / 180, P3 = 0.5 * (1 + S.a * S.a - 2 * S.a * Math.sin(ph)), P4 = 0.5 * (1 + S.a * S.a + 2 * S.a * Math.sin(ph));
-    $("r3").textContent = `t = 1/√2, r = i/√2 (${tr("반사에 90° 위상", "90° phase on reflection")}) · E₂ = ${S.a.toFixed(2)}·e^{i${S.ph.toFixed(0)}°}\n` +
+    $("r3").textContent = `t = 1/√2, r = i/√2 (${tr("반사에 90° phase", "90° phase on reflection")}) · E₂ = ${S.a.toFixed(2)}·e^{i${S.ph.toFixed(0)}°}\n` +
       `${tr("입력 세기", "input power")} ${(1 + S.a * S.a).toFixed(2)} → E₃ ${P3.toFixed(2)} + E₄ ${P4.toFixed(2)} = ${(P3 + P4).toFixed(2)} (${tr("에너지 보존", "energy conserved")})`;
     paint(f);
   }
@@ -139,7 +139,7 @@ const LAM = 532e-9;
   S.a = +$("i3a").value; S.ph = +$("i3ph").value; upd();
 })();
 
-/* ───────────── 4절: 기울어진 두 beam의 무늬 / §4 fringes from two tilted beams ───────────── */
+/* ───────────── 4절: 기울어진 두 beam의 fringe / §4 fringes from two tilted beams ───────────── */
 (function () {
   const S = { th: 1000, ph: 0 };
   const W0 = 1e-3; // beam 반지름 1 mm / beam radius 1 mm
@@ -168,8 +168,8 @@ const LAM = 532e-9;
   });
   function upd() {
     const th = S.th * 1e-6, per = th > 0 ? LAM / th : Infinity, nf = 2 * W0 / per;
-    $("r4").textContent = `${tr("두 beam 사이 각도", "angle between beams")} θ = ${S.th} µrad (${tr("거울을", "mirror tilted by")} θ/2 = ${(S.th / 2).toFixed(0)} µrad${tr(" 기울임", "")}) → ${tr("무늬 간격", "fringe period")} Λ = λ/θ = ${isFinite(per) ? fmtL(per) : "∞"}\n` +
-      `${tr("beam 지름 2 mm 안의 무늬 수", "fringes across the 2 mm beam")} ≈ 2w·θ/λ = ${nf.toFixed(1)} · PZT ${tr("위상", "phase")} ${S.ph.toFixed(0)}° ${tr("→ 무늬가 옆으로 흐른다", "→ the fringes slide sideways")}`;
+    $("r4").textContent = `${tr("두 beam 사이 각도", "angle between beams")} θ = ${S.th} µrad (${tr("거울을", "mirror tilted by")} θ/2 = ${(S.th / 2).toFixed(0)} µrad${tr(" 기울임", "")}) → ${tr("fringe 간격", "fringe period")} Λ = λ/θ = ${isFinite(per) ? fmtL(per) : "∞"}\n` +
+      `${tr("beam 지름 2 mm 안의 fringe 수", "fringes across the 2 mm beam")} ≈ 2w·θ/λ = ${nf.toFixed(1)} · PZT ${tr("phase", "phase")} ${S.ph.toFixed(0)}° ${tr("→ fringe가 옆으로 흐른다", "→ the fringes slide sideways")}`;
     paint(f);
   }
   bindRange("i4th", "o4th", v => v.toFixed(0) + " µrad", v => { S.th = v; upd(); });
@@ -205,7 +205,7 @@ const CH02_NAMES = {
   upd();
 })();
 
-/* ───────────── 6절: 위상 변조 모형과 data / §6 phase-modulation model versus data ───────────── */
+/* ───────────── 6절: phase modulation model과 data / §6 phase-modulation model versus data ───────────── */
 (function () {
   const S = { set: "jul_good", beta: 1, phi: 0 };
   const model = (D, t) => D.fit.a + D.fit.b * Math.cos(S.phi + S.beta * Math.sin(2 * Math.PI * D.f0 * t / 1000 + D.fit.psi));
@@ -217,13 +217,13 @@ const CH02_NAMES = {
     line(ctx, D.det.map((v, i) => [X(D.t0_ms + i * D.dt_ms), Y(v)]), wlColor(532, 0.75), 1.4);
     const pts = []; for (let i = 0; i <= 600; i++) { const t = D.t0_ms + i / 600 * (tEnd - D.t0_ms); pts.push([X(t), Y(model(D, t))]); }
     line(ctx, pts, c.sig, 2.2);
-    txt(ctx, tr("초록 = 실제 · 파랑 = 모형", "green = data · blue = model"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.8, align: "right" });
+    txt(ctx, tr("초록 = 실제 · 파랑 = model", "green = data · blue = model"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.8, align: "right" });
   });
   function setRange(id, v) { const el = $(id); el.value = v; el.dispatchEvent(new Event("input")); }
   function upd() {
     const D = CH02_DATA.sets[S.set], amp = S.beta * 532 / (4 * Math.PI);
-    $("r6").textContent = `${CH02_NAMES[S.set]()} · ${tr("모형", "model")} I(t) = a + b·cos(φ₀ + β·sin ωt)\n` +
-      `β = ${S.beta.toFixed(2)} rad → ${tr("거울 진폭", "mirror amplitude")} βλ/(4π) = ${amp.toFixed(0)} nm · φ₀ = ${S.phi.toFixed(2)} rad · ${tr("어긋남 (RMS)", "misfit (RMS)")} ${rms(D).toFixed(1)} mV\n` +
+    $("r6").textContent = `${CH02_NAMES[S.set]()} · ${tr("model", "model")} I(t) = a + b·cos(φ₀ + β·sin ωt)\n` +
+      `β = ${S.beta.toFixed(2)} rad → ${tr("거울 amplitude", "mirror amplitude")} βλ/(4π) = ${amp.toFixed(0)} nm · φ₀ = ${S.phi.toFixed(2)} rad · ${tr("어긋남 (RMS)", "misfit (RMS)")} ${rms(D).toFixed(1)} mV\n` +
       `${tr("맞춘 값", "Best fit")}: β = ${D.fit.beta.toFixed(2)}, φ₀ = ${D.fit.phi0.toFixed(2)}, RMS ${D.fit.rms.toFixed(1)} mV (tools/ch02_data.py)`;
     paint(f);
   }
@@ -272,7 +272,7 @@ const CH02_NAMES = {
     ctx.save(); ctx.fillStyle = c.okwash; ctx.beginPath(); env.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.lineTo(X(3), Y(0)); ctx.lineTo(X(0), Y(0)); ctx.closePath(); ctx.fill(); ctx.restore();
     line(ctx, env, c.ok, 2);
     line(ctx, [[X(S.z), Y(0)], [X(S.z), Y(1.05)]], c.miss, 1.4, [4, 3]);
-    // 확대: z 근처 ±1 µm의 실제 무늬 / zoom: the actual fringes within ±1 µm of z
+    // 확대: z 근처 ±1 µm의 실제 fringe / zoom: the actual fringes within ±1 µm of z
     const B = wide ? { l: w * 0.64 + 30, t: 26, w: w * 0.36 - 46, h: h - 66 } : { l: 50, t: 232, w: w - 66, h: h - 272 };
     const R = axes(ctx, c, B, [-1, 1], [0, 1.05], { xt: [[-1, "−1"], [0, "z"], [1, "+1 µm"]], yt: [0, 0.5, 1], ylabel: tr("출력 (확대)", "output (zoom)") });
     const fr = []; for (let i = 0; i <= 300; i++) { const dz = (i / 300 * 2 - 1); fr.push([R.X(dz), R.Y(inten(S.z + dz * 1e-3, L))]); }

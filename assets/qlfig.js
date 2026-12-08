@@ -27,7 +27,7 @@ const fmtT = s => scaled(s, [[1, "s"], [1e-3, "ms"], [1e-6, "µs"], [1e-9, "ns"]
 const fmtL = m => scaled(m, [[1e3, "km"], [1, "m"], [1e-2, "cm"], [1e-3, "mm"], [1e-6, "µm"], [1e-9, "nm"], [1e-12, "pm"]]);
 const fmtF = hz => scaled(hz, [[1e9, "GHz"], [1e6, "MHz"], [1e3, "kHz"], [1, "Hz"]]);
 
-/* 파장 → 화면 색 (보이는 빛은 근사 색, IR은 어두운 빨강, UV는 보라)
+/* wavelength → 화면 색 (보이는 빛은 근사 색, IR은 어두운 빨강, UV는 보라)
    Wavelength → screen colour (approximate for visible light, dark red for IR, violet for UV) */
 function wlColor(nm, a = 1) {
   let r = 0, g = 0, b = 0;
@@ -68,7 +68,7 @@ const LOG10 = Math.log10;
    Nice ticks (1, 2, 5 × 10ⁿ) */
 function niceStep(range, n) { const r = range / n, e = Math.pow(10, Math.floor(LOG10(r))), k = r / e; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 5 ? 5 : 10) * e; }
 function niceTicks(a, b, n, fmt = v => String(+v.toFixed(6))) { const st = niceStep(b - a, n), out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) out.push([v, fmt(v)]); return out; }
-/* 켜고 끄는 단추 묶음 (여러 개 선택)
+/* 켜고 끄는 button 묶음 (여러 개 선택)
    Group of on/off toggle buttons (multi-select) */
 function bindToggles(id, on) {
   document.querySelectorAll("#" + id + " button[data-v]").forEach(b => b.addEventListener("click", () => { setPressed(b, b.getAttribute("aria-pressed") !== "true"); on(b.dataset.v, b.getAttribute("aria-pressed") === "true"); }));

@@ -15,14 +15,14 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 13장 · PART IV</p>
   <h1>NV Diamond</h1>
-  <p class="topic">diamond 속의 spin: zero-field splitting, 빛으로 읽기(ODMR), Zeeman 이동, NV 네 방향, coil 자기장</p>
-  <p class="lead">diamond에서 빈 탄소 자리 옆의 질소 원자는 상온에서도 작동하는 전자 spin 하나를 붙잡고 있다. 초록 빛은 spin을 한 상태로 모으고 빨갛게 빛나게 한다. 알맞은 주파수의 microwave가 spin을 뒤집으면 빛이 약 2% 어두워진다. 자기장은 그 주파수를 millitesla당 28 MHz 옮긴다. Lab 4는 이것으로 magnetometer를 만든다. 이 장에서는 2025년 10월 22일 수업 spectrum에 NV 네 방향 spin 모형을 맞추고, 맞춘 자기장을 coil 공식과 비교한다.</p>
+  <p class="topic">diamond 속의 spin: zero-field splitting, 빛으로 읽기(ODMR), Zeeman 이동, NV 네 방향, coil magnetic field</p>
+  <p class="lead">diamond에서 빈 탄소 자리 옆의 질소 원자는 상온에서도 작동하는 전자 spin 하나를 붙잡고 있다. 초록 빛은 spin을 한 상태로 모으고 빨갛게 빛나게 한다. 알맞은 frequency의 microwave가 spin을 뒤집으면 빛이 약 2% 어두워진다. magnetic field는 그 frequency를 millitesla당 28 MHz 옮긴다. Lab 4는 이것으로 magnetometer를 만든다. 이 장에서는 2025년 10월 22일 수업 spectrum에 NV 네 방향 spin model을 맞추고, 맞춘 magnetic field를 coil 공식과 비교한다.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: NV center, spin 준위, 빛으로 읽기, 짝 하나 = 자기장 성분 하나, 네 방향, 실제 spectrum 맞추기, coil, 감도, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: NV center, spin level, 빛으로 읽기, 짝 하나 = magnetic field component 하나, 네 방향, 실제 spectrum 맞추기, coil, 감도, 실험" style="font-family: var(--sans);">
       <defs><marker id="m13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="56" cy="66" r="9" fill="var(--sig)"/><text x="56" y="70" font-size="10" text-anchor="middle" fill="#fff">N</text><circle cx="86" cy="66" r="9" fill="none" stroke="var(--ink)" stroke-dasharray="3 2"/><text x="86" y="70" font-size="10" text-anchor="middle" fill="var(--ink)">V</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① NV center</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">1절</text></g></a>
-      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M40 88H100M40 54H62M78 48H100M78 60H100" stroke="var(--ink)" stroke-width="2"/><text x="70" y="78" font-size="10" text-anchor="middle" fill="var(--muted)">D = 2.87 GHz</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Spin 준위</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">f = D ± γB · 2절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M40 88H100M40 54H62M78 48H100M78 60H100" stroke="var(--ink)" stroke-width="2"/><text x="70" y="78" font-size="10" text-anchor="middle" fill="var(--muted)">D = 2.87 GHz</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Spin level</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">f = D ± γB · 2절</text></g></a>
       <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 60H58Q64 60 66 78Q70 90 74 78Q76 60 82 60H110" fill="none" stroke="var(--fa)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ ODMR dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">초록 in, 빨강 out · 3절</text></g></a>
       <a href="#s5"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><g stroke="var(--vio)" stroke-width="2"><path d="M70 72L70 46"/><path d="M70 72L94 82"/><path d="M70 72L50 88"/><path d="M70 72L58 64"/></g><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 네 방향</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">4–5절</text></g></a>
       <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="70" font-size="13" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">R² 0.97</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 실제 data 맞춤</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">6절</text></g></a>
@@ -37,14 +37,14 @@
 <!-- 1 -->
 <section id="s1">
   <h2 data-short="NV center"><span class="no">1</span>NV center: diamond에 갇힌 spin</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>NV center는 무엇이고, 왜 상온에서 자기장을 잴 수 있나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>NV center는 무엇이고, 왜 상온에서 magnetic field를 측정할 수 있나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>NV⁻</dt><dd>음전하를 띤 <b>nitrogen-vacancy</b> center: 빈 격자 자리 옆의 질소 원자로, 짝 없는 전자 둘을 가진다.</dd>
-    <dt>[111]</dt><dd>diamond 결정의 정육면체 대각선 방향. NV 축은 이런 네 방향 중 하나를 따른다.</dd>
+    <dt>[111]</dt><dd>diamond crystal의 정육면체 대각선 방향. NV 축은 이런 네 방향 중 하나를 따른다.</dd>
     <dt>ppm</dt><dd>parts per million: 우리 ensemble diamond에는 탄소 원자 백만 개당 NV가 약 1–4개 있다.</dd>
   </dl></div>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 220" role="img" aria-label="왼쪽: 질소 하나와 빈자리 하나가 있는 탄소 격자, 그 사이의 NV 축. 오른쪽: 결정 안 NV 축의 네 방향, 서로 약 109.5도" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 220" role="img" aria-label="왼쪽: 질소 하나와 빈자리 하나가 있는 탄소 격자, 그 사이의 NV 축. 오른쪽: crystal 안 NV 축의 네 방향, 서로 약 109.5도" style="font-family: var(--sans);">
       <g stroke="var(--line)" stroke-width="2" fill="none">
         <path d="M60 60L110 90L160 60L210 90L260 60M110 90L110 150L160 180L210 150L210 90M160 180L160 120M60 60L60 120L110 150M260 60L260 120L210 150"/>
       </g>
@@ -61,41 +61,41 @@
       <text x="420" y="208" font-size="10.5" fill="var(--muted)">NV 네 방향; [111] 판에서는 하나가 beam 방향</text>
     </svg>
   </div>
-  <p class="say">말로: diamond는 단단하고 깨끗한 결정이라, 결함에 묶인 전자 spin이 상온에서도 양자 상태를 오래 유지한다. NV⁻ center의 짝 없는 전자 둘의 spin이 더해져 S = 1이 된다. N–V 선이 spin의 양자화 축이고, 결정 안에서 이 축은 네 방향을 가질 수 있다. 우리 시료는 ensemble이다: 수백만 개의 NV가 방향마다 약 1/4씩 있고, 모두 초록 점 하나로 비춘다.</p>
+  <p class="say">쉽게 말하면: diamond는 단단하고 깨끗한 crystal이라, 결함에 묶인 전자 spin이 상온에서도 quantum state를 오래 유지한다. NV⁻ center의 짝 없는 전자 둘의 spin이 더해져 S = 1이 된다. N–V 선이 spin의 quantization 축이고, crystal 안에서 이 축은 네 방향을 가질 수 있다. 우리 sample은 ensemble이다: 수백만 개의 NV가 방향마다 약 1/4씩 있고, 모두 초록 점 하나로 비춘다.</p>
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch13/red-glow.jpg" alt="빨간 filter로 본, 초록 빛 아래 빨갛게 빛나는 diamond"><figcaption>초록 빛 아래 빨갛게 빛나는 diamond (빨간 filter 뒤의 camera).<span class="src">출처: NVD Magnetometry slide, slide 14</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch13/top-green.jpg" alt="coil 사이 diamond 위의 초록 laser 점"><figcaption>위에서 본 diamond 위의 초록 점과 둘레의 coil.<span class="src">출처: 같은 slide, slide 11</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> NV⁻ = 질소 + vacancy, S = 1 전자 spin. 축은 결정의 네 방향 중 하나다.</p>
+  <p class="key"><b>기억할 한 줄.</b> NV⁻ = 질소 + vacancy, S = 1 전자 spin. 축은 crystal의 네 방향 중 하나다.</p>
 </section>
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="Spin 준위"><span class="no">2</span>Spin 1: zero-field splitting과 Zeeman 이동</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>자석이 없어도 왜 2.87 GHz 근처에 공명이 있고, 자기장은 그것을 어떻게 옮기나?</p></div>
+  <h2 data-short="Spin level"><span class="no">2</span>Spin 1: zero-field splitting과 Zeeman 이동</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>자석이 없어도 왜 2.87 GHz 근처에 resonance가 있고, magnetic field는 그것을 어떻게 옮기나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>m<sub>s</sub></dt><dd>NV 축 위의 spin 성분: −1, 0, +1.</dd>
+    <dt>m<sub>s</sub></dt><dd>NV 축 위의 spin component: −1, 0, +1.</dd>
     <dt>D</dt><dd><b>zero-field splitting</b>: B = 0에서도 m<sub>s</sub> = ±1이 m<sub>s</sub> = 0보다 2.87 GHz 위에 있다 (두 전자의 spin–spin 상호작용).</dd>
-    <dt>E</dt><dd>strain splitting: 결정의 작은 뒤틀림이 B = 0에서 ±1을 2E만큼 나눈다.</dd>
+    <dt>E</dt><dd>strain splitting: crystal의 작은 뒤틀림이 B = 0에서 ±1을 2E만큼 나눈다.</dd>
     <dt>γ</dt><dd>전자 gyromagnetic ratio, mT당 28.024 MHz.</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered}\frac{H}{h} = \Cb{D}\,S_z^2 + \Cg{E}\,(S_x^2 - S_y^2) + \Co{\gamma}\,\mathbf B\cdot\mathbf S  \\ \;\;\Rightarrow\;\; f_\pm \approx \Cb{D} \pm \Co{\gamma} B_\parallel \quad (B_\perp \text{ 작을 때})\end{gathered}"></div>
-  <p class="say">말로: 자기장이 없으면 m<sub>s</sub> = 0이 가장 낮고 ±1 짝이 D 위에 있어서, spin은 2.87 GHz 근처의 microwave를 흡수한다. NV 축 방향 자기장은 +1을 γB<sub>∥</sub>만큼 올리고 −1을 내려서 공명 하나를 둘로 나눈다. 축을 가로지르는 자기장은 준위를 섞는다. 그러면 두 선이 함께 올라가고 간단한 ± 규칙이 맞지 않으므로, 아래 그림은 3×3 행렬을 그대로 푼다.</p>
+  <p class="say">쉽게 말하면: magnetic field가 없으면 m<sub>s</sub> = 0이 가장 낮고 ±1 짝이 D 위에 있어서, spin은 2.87 GHz 근처의 microwave를 흡수한다. NV 축 방향 magnetic field는 +1을 γB<sub>∥</sub>만큼 올리고 −1을 내려서 resonance 하나를 둘로 나눈다. 축을 가로지르는 magnetic field는 level을 섞는다. 그러면 두 선이 함께 올라가고 간단한 ± 규칙이 맞지 않으므로, 아래 그림은 3×3 matrix를 그대로 푼다.</p>
   <div class="calc">
     <p class="h">예제: NV 축 방향 1 mT</p>
     <div class="eq" data-tex="f_\pm = 2870.6 \pm 28.0 \;\Rightarrow\; 2842.6, \ 2898.6 \text{ MHz}, \qquad \Delta f = 56.0 \text{ MHz}"></div>
-    <div class="mean"><b>→ 뜻.</b> 지구 자기장(~0.05 mT)은 선을 ±1.4 MHz만 옮긴다. 실험의 coil은 1–6 mT, 곧 수십 MHz를 준다.</div>
+    <div class="mean"><b>→ 뜻.</b> 지구 magnetic field(~0.05 mT)는 선을 ±1.4 MHz만 옮긴다. 실험의 coil은 1–6 mT, 즉 수십 MHz를 준다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>α = 0 (축 방향 자기장): 두 직선 D ± γB.</li><li>α = 90° (축을 가로지르는 자기장): 두 선이 함께 오르고, 작은 B에서는 거의 안 나뉜다.</li><li>점선(선형 규칙)과 정확한 곡선을 비교하라.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>α = 0 (축 방향 magnetic field): 두 직선 D ± γB.</li><li>α = 90° (축을 가로지르는 magnetic field): 두 선이 함께 오르고, 작은 B에서는 거의 안 나뉜다.</li><li>점선(선형 규칙)과 정확한 곡선을 비교하라.</li></ol></div>
     <div class="ctl">
       <label>B와 NV 축 사이 각 α <input type="range" id="i2a" min="0" max="90" step="1" value="0"><output id="o2a"></output></label>
       <label>B <input type="range" id="i2b" min="0" max="6" step="0.05" value="1"><output id="o2b"></output></label>
     </div>
-    <canvas id="cv2" aria-label="고른 각에서 자기장에 따른 세 spin 상태의 준위와 두 전이 주파수"></canvas>
+    <canvas id="cv2" aria-label="고른 각에서 magnetic field에 따른 세 spin 상태의 level과 두 전이 frequency"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 자기장 0에서 D = 2.87 GHz. 축 방향 자기장이 D ± γB<sub>∥</sub>로 나눈다: mT당 28 MHz.</p>
+  <p class="key"><b>기억할 한 줄.</b> magnetic field 0에서 D = 2.87 GHz. 축 방향 magnetic field가 D ± γB<sub>∥</sub>로 나눈다: mT당 28 MHz.</p>
 </section>
 
 <!-- 3 -->
@@ -103,13 +103,13 @@
   <h2 data-short="ODMR: 빛으로 spin 읽기"><span class="no">3</span>빛이 spin을 읽는다: ODMR dip</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>photodiode는 2.87 GHz spin 뒤집힘을 볼 수 없다. 빨간 빛은 그것을 어떻게 알려 주나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>ODMR</dt><dd><b>optically detected magnetic resonance</b>: microwave 주파수를 훑으며 빨간 빛을 본다.</dd>
+    <dt>ODMR</dt><dd><b>optically detected magnetic resonance</b>: microwave frequency를 훑으며 빨간 빛을 본다.</dd>
     <dt>ISC</dt><dd><b>intersystem crossing</b>: 들뜬 m<sub>s</sub> = ±1 상태는 자주 어두운 singlet 상태로 돌아가 m<sub>s</sub> = 0으로 돌아온다.</dd>
     <dt>PL</dt><dd>photoluminescence: 빨간 빛 (650–800 nm).</dd>
     <dt>C, w</dt><dd>contrast (dip 깊이)와 dip의 FWHM 폭.</dd>
   </dl></div>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 210" role="img" aria-label="준위 그림: 초록 빛이 triplet 바닥 상태를 들뜬 triplet으로 올리고 빨간 빛이 돌아온다; ±1에서는 singlet을 거치는 어두운 길이 m_s = 0으로 돌아온다; microwave가 0과 ±1을 오가게 한다" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 210" role="img" aria-label="level 그림: 초록 빛이 triplet ground state를 들뜬 triplet으로 올리고 빨간 빛이 돌아온다; ±1에서는 singlet을 거치는 어두운 길이 m_s = 0으로 돌아온다; microwave가 0과 ±1을 오가게 한다" style="font-family: var(--sans);">
       <g stroke="var(--ink)" stroke-width="2.5"><path d="M60 170H200"/><path d="M60 150H200"/><path d="M60 40H200"/><path d="M60 24H200"/><path d="M300 100H380"/><path d="M300 130H380"/></g>
       <text x="30" y="174" font-size="11" fill="var(--ink)">m=0</text><text x="24" y="154" font-size="11" fill="var(--ink)">m=±1</text><text x="210" y="168" font-size="11" fill="var(--muted)">³A₂ 바닥</text><text x="210" y="36" font-size="11" fill="var(--muted)">³E 들뜸</text><text x="390" y="118" font-size="11" fill="var(--muted)">singlet (어두움)</text>
       <path d="M90 170V44" stroke="#3aa055" stroke-width="3"/><text x="96" y="110" font-size="10.5" fill="#3aa055">520 nm</text>
@@ -117,14 +117,14 @@
       <path d="M200 26L300 98" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/><path d="M300 132L200 168" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/>
       <text x="236" y="72" font-size="10" fill="var(--muted)">ISC (±1에서)</text><text x="230" y="168" font-size="10" fill="var(--muted)">0으로</text>
       <path d="M180 168V152" stroke="var(--vio)" stroke-width="2.5"/><text x="168" y="196" font-size="10.5" fill="var(--vio)">microwave 0 ↔ ±1</text>
-      <g transform="translate(520,30)"><path d="M0 40H70Q80 40 84 90Q90 120 96 90Q100 40 110 40H220" fill="none" stroke="var(--fa)" stroke-width="2.5"/><text x="0" y="24" font-size="11" fill="var(--ink)">microwave 주파수에 따른 빨간 빛</text><text x="96" y="140" font-size="10.5" fill="var(--muted)" text-anchor="middle">공명: ~2% 어두움</text></g>
+      <g transform="translate(520,30)"><path d="M0 40H70Q80 40 84 90Q90 120 96 90Q100 40 110 40H220" fill="none" stroke="var(--fa)" stroke-width="2.5"/><text x="0" y="24" font-size="11" fill="var(--ink)">microwave frequency에 따른 빨간 빛</text><text x="96" y="140" font-size="10.5" fill="var(--muted)" text-anchor="middle">resonance: ~2% 어두움</text></g>
     </svg>
   </div>
-  <p class="say">말로: 초록 빛이 spin을 들뜬 상태로 올리고 빨간 빛이 돌아온다. m<sub>s</sub> = 0에서는 이 순환이 거의 늘 밝다. ±1에서는 spin이 자주 어두운 우회로(ISC)를 타고 0으로 돌아온다. 그래서 빛은 m<sub>s</sub> = 0을 만들기도 하고 읽기도 한다: microwave가 공명에 맞으면 ±1로 옮겨 가는 비율이 늘고 빛이 어두워진다. microwave 출력을 올리면 dip이 깊어지지만 넓어지기도 한다.</p>
+  <p class="say">쉽게 말하면: 초록 빛이 spin을 excited state로 올리고 빨간 빛이 돌아온다. m<sub>s</sub> = 0에서는 이 순환이 거의 늘 밝다. ±1에서는 spin이 자주 어두운 우회로(ISC)를 타고 0으로 돌아온다. 그래서 빛은 m<sub>s</sub> = 0을 만들기도 하고 읽기도 한다: microwave가 resonance에 맞으면 ±1로 옮겨 가는 비율이 늘고 빛이 어두워진다. microwave 출력을 올리면 dip이 깊어지지만 넓어지기도 한다.</p>
   <div class="calc">
-    <p class="h">예제: 수업의 자기장 0 scan (2025년 10월 22일)</p>
+    <p class="h">예제: 수업의 magnetic field 0 scan (2025년 10월 22일)</p>
     <div class="eq" data-tex="\begin{gathered}D \pm E = 2868.1,\ 2873.1 \text{ MHz의 두 dip} \\ D = 2870.6 \text{ MHz},\ E = 2.5 \text{ MHz},\ C = 2.1\%,\ w = 4.0 \text{ MHz}\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> slide의 "~2%" RF 켜고 끄기 변화와 맞는다. 자기장 0에서 5 MHz 나뉨은 지구 자기장만으로는 안 되고, strain(또는 작은 떠돌이 자기장)이다. 이 맞춤(R² 0.97)의 D와 E를 뒤의 모든 맞춤에 쓴다.</div>
+    <div class="mean"><b>→ 뜻.</b> slide의 "~2%" RF 켜고 끄기 변화와 맞는다. magnetic field 0에서 5 MHz 나뉨은 지구 magnetic field만으로는 안 되고, strain(또는 작은 떠돌이 magnetic field)이다. 이 맞춤(R² 0.97)의 D와 E를 뒤의 모든 맞춤에 쓴다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>microwave 출력을 올려 보라: dip이 깊어지다 포화하고, 폭은 계속 넓어진다.</li><li>E를 바꿔 보라: 두 선이 벌어진다. E = 2.5 MHz가 data에 맞는다.</li></ol></div>
@@ -132,28 +132,28 @@
       <label>microwave 출력 (× 포화) <input type="range" id="i3p" min="-1.5" max="1.5" step="0.05" value="0.3"><output id="o3p"></output></label>
       <label>strain E <input type="range" id="i3e" min="0" max="5" step="0.1" value="2.5"><output id="o3e"></output></label>
     </div>
-    <canvas id="cv3" aria-label="실제 자기장 0 ODMR scan과 고른 microwave 출력·strain의 모형 dip 짝"></canvas>
+    <canvas id="cv3" aria-label="실제 magnetic field 0 ODMR scan과 고른 microwave 출력·strain의 model dip 짝"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
-    <p class="src">Data: Student-report/…/Module 4/csv/-A_-_0deg_20251022_142231.csv (이름 없음), 기준선으로 정규화. 맞춤: tools/ch13_data.py. 출력 모형: C = C∞ s/(1+s), w = w₀√(1+s), 처음 값에서 data와 맞도록.</p>
+    <p class="src">Data: Student-report/…/Module 4/csv/-A_-_0deg_20251022_142231.csv (이름 없음), 기준선으로 정규화. 맞춤: tools/ch13_data.py. 출력 model: C = C∞ s/(1+s), w = w₀√(1+s), 처음 값에서 data와 맞도록.</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 초록 빛이 m<sub>s</sub> = 0을 만들고 읽는다. 공명 microwave는 빨간 빛을 ~2% 어둡게 한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 초록 빛이 m<sub>s</sub> = 0을 만들고 읽는다. resonance microwave는 빨간 빛을 ~2% 어둡게 한다.</p>
 </section>
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="짝 하나, 성분 하나"><span class="no">4</span>dip 짝 하나가 자기장 성분 하나를 준다</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>dip 두 개가 있으면 자기장은 얼마인가?</p></div>
+  <h2 data-short="짝 하나, component 하나"><span class="no">4</span>dip 짝 하나가 magnetic field component 하나를 준다</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>dip 두 개가 있으면 magnetic field는 얼마인가?</p></div>
   <div class="eq" data-tex="\Cb{B_\parallel} = \frac{\Co{\Delta f}}{2\gamma} = \frac{f_+ - f_-}{2 \times 28.024\ \text{MHz/mT}}"></div>
-  <p class="say">말로: 두 선은 γB<sub>∥</sub>씩 반대로 움직이므로 그 거리는 2γB<sub>∥</sub>이다. (2870에서 얼마나 옮겼는지가 아니라) 거리를 쓰면 온도로 D가 바뀌는 것처럼 두 선을 함께 옮기는 효과가 지워진다. NV 방향 하나는 자기 축 방향 성분만 알려 준다.</p>
+  <p class="say">쉽게 말하면: 두 선은 γB<sub>∥</sub>씩 반대로 움직이므로 그 거리는 2γB<sub>∥</sub>이다. (2870에서 얼마나 옮겼는지가 아니라) 거리를 쓰면 온도로 D가 바뀌는 것처럼 두 선을 함께 옮기는 효과가 지워진다. NV 방향 하나는 자기 축 방향 component만 알려 준다.</p>
   <div class="calc">
     <p class="h">예제: axial coil 0.25 A, 바깥 짝</p>
     <div class="eq" data-tex="\Delta f = 2899.0 - 2839.5 = 59.5 \text{ MHz} \;\Rightarrow\; B_\parallel = \frac{59.5}{56.05} = 1.06 \text{ mT}"></div>
-    <div class="mean"><b>→ 뜻.</b> 전체 맞춤(6절)은 한 NV 축에서 9.5° 떨어진 |B| = 1.11 mT를 주므로 B<sub>∥</sub> = 1.10 mT다. 작은 바깥 dip은 자기장과 거의 나란한 방향 하나의 것이다.</div>
+    <div class="mean"><b>→ 뜻.</b> 전체 맞춤(6절)은 한 NV 축에서 9.5° 떨어진 |B| = 1.11 mT를 주므로 B<sub>∥</sub> = 1.10 mT다. 작은 바깥 dip은 magnetic field와 거의 나란한 방향 하나의 것이다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>두 cursor를 바깥 dip으로 끌어 보라: B<sub>∥</sub>를 읽는다.</li><li>안쪽 짝에 놓으면: 더 작은 성분 (다른 방향).</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>두 cursor를 바깥 dip으로 끌어 보라: B<sub>∥</sub>를 읽는다.</li><li>안쪽 짝에 놓으면: 더 작은 component (다른 방향).</li></ol></div>
     <div class="ctl"><div class="seg" id="g4"><span>scan</span><button type="button" data-v="a1" aria-pressed="true">axial 0.25 A</button><button type="button" data-v="t2" aria-pressed="false">transverse 1 A</button></div></div>
-    <canvas id="cv4" aria-label="끌 수 있는 주파수 cursor 두 개가 있는 실제 ODMR scan"></canvas>
+    <canvas id="cv4" aria-label="끌 수 있는 frequency cursor 두 개가 있는 실제 ODMR scan"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
     <p class="src">Data: …/Module 4/csv/0.25A_T_0deg_20251022_153819.csv, 1A_L_30deg_20251022_151634.csv. file 이름의 L/T는 바뀌어 있다 (7절).</p>
   </div>
@@ -162,46 +162,46 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="네 방향"><span class="no">5</span>네 방향: 자기장 하나, dip 최대 여덟</h2>
+  <h2 data-short="네 방향"><span class="no">5</span>네 방향: magnetic field 하나, dip 최대 여덟</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>자석 하나가 방향에 따라 왜 dip을 둘, 넷, 여덟 개 만드나?</p></div>
   <div class="eq" data-tex="\begin{gathered}B_{\parallel,i} = \mathbf B \cdot \hat n_i, \quad i = 1..4 \\ \mathbf B \parallel \hat n_1:\ \{1, \tfrac13, \tfrac13, \tfrac13\}\,B \\ \mathbf B \perp \hat n_1:\ \{0,\ 0.943\cos(\varphi - \varphi_i)\}\,B\end{gathered}"></div>
-  <p class="say">말로: 네 방향은 저마다 다른 성분을 본다. 자기장이 한 NV를 따르면(우리 axial coil, beam 방향) 그 NV가 바깥 짝을 만들고, 109.5° 기운 나머지 셋은 자기장의 1/3을 함께 본다: 세 배 가까운 안쪽 짝이다. beam을 가로지르는 자기장에서는 beam 축 NV가 아무것도 보지 않고(가운데 dip), 나머지 셋은 평면 안 자기장 각 φ에 따라 달라진다: diamond를 돌리면 움직인다. 정육면체 축 [100] 방향이면 넷 모두 1/√3을 보고 한 짝으로 합쳐진다.</p>
+  <p class="say">쉽게 말하면: 네 방향은 저마다 다른 component를 본다. magnetic field가 한 NV를 따르면(우리 axial coil, beam 방향) 그 NV가 바깥 짝을 만들고, 109.5° 기운 나머지 셋은 magnetic field의 1/3을 함께 본다: 세 배 가까운 안쪽 짝이다. beam을 가로지르는 magnetic field에서는 beam 축 NV가 아무것도 보지 않고(가운데 dip), 나머지 셋은 평면 안 magnetic field 각 φ에 따라 달라진다: diamond를 돌리면 움직인다. 정육면체 축 [100] 방향이면 넷 모두 1/√3을 보고 한 짝으로 합쳐진다.</p>
   <div class="calc">
     <p class="h">예제: NV1 방향 1 mT</p>
     <div class="eq" data-tex="\text{바깥: } \approx 2870.6 \pm 28, \qquad \text{안쪽 (세 방향): } \approx 2870.6 \pm 9.3 \text{ MHz}"></div>
     <div class="mean"><b>→ 뜻.</b> 안쪽 dip은 세 방향이 겹쳐서 세 배 깊다. 수업 PDF(Figure 2)와 아래 강사의 0.4 A slide가 이 모양이다. 안쪽 선은 hyperfine 선이 아니라 다른 NV의 전자 선이다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>preset: NV1 방향, NV1 가로, [100] 방향.</li><li>NV1 가로에서 φ를 돌리면: 바깥 짝 셋이 움직이고, 어떤 φ에서는 둘이 겹친다.</li><li>B를 올리면: 가로 자기장의 선이 위로 휜다 (± 아님).</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>preset: NV1 방향, NV1 가로, [100] 방향.</li><li>NV1 가로에서 φ를 돌리면: 바깥 짝 셋이 움직이고, 어떤 φ에서는 둘이 겹친다.</li><li>B를 올리면: 가로 magnetic field의 선이 위로 휜다 (± 아님).</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g5"><span>preset</span><button type="button" data-v="ax" aria-pressed="true">NV1 방향</button><button type="button" data-v="tr" aria-pressed="false">NV1 가로</button><button type="button" data-v="c" aria-pressed="false">[100] 방향</button></div>
       <label>|B| <input type="range" id="i5b" min="0" max="5" step="0.05" value="1"><output id="o5b"></output></label>
       <label>NV1에서 θ <input type="range" id="i5t" min="0" max="90" step="0.5" value="0"><output id="o5t"></output></label>
       <label>φ <input type="range" id="i5p" min="0" max="120" step="1" value="0"><output id="o5p"></output></label>
     </div>
-    <canvas id="cv5" aria-label="NV 네 축과 자기장 방향, 그에 따른 공명 선 여덟 개와 모형 spectrum"></canvas>
+    <canvas id="cv5" aria-label="NV 네 축과 magnetic field 방향, 그에 따른 resonance 선 여덟 개와 model spectrum"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
   <div class="photos two">
     <figure class="photo fit"><img src="assets/img/ch13/slide-axial.jpg" alt="longitudinal coil 0.4 A의 강사 ODMR 그림"><figcaption>강사의 예, longitudinal(axial) coil 0.4 A: 안쪽 짝이 약 2.855, 2.888 GHz; 바깥 짝은 이 창 밖이다.<span class="src">출처: NVD Magnetometry slide, slide 52</span></figcaption></figure>
     <figure class="photo fit"><img src="assets/img/ch13/slide-transverse.jpg" alt="transverse coil 1.2 A의 강사 ODMR 그림"><figcaption>강사의 예, transverse coil 1.2 A: 여러 짝과 가운데 dip.<span class="src">출처: 같은 slide, slide 45</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 네 방향 → 네 성분 → 짝 최대 넷. NV1 방향이면 바깥 짝 + B/3의 세 겹 안쪽 짝.</p>
+  <p class="key"><b>기억할 한 줄.</b> 네 방향 → 네 component → 짝 최대 넷. NV1 방향이면 바깥 짝 + B/3의 세 겹 안쪽 짝.</p>
 </section>
 
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="실제 spectrum 맞추기"><span class="no">6</span>실제 spectrum 맞추기</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>잰 spectrum에서 자기장의 크기와 방향을 되찾을 수 있나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>측정한 spectrum에서 magnetic field의 크기와 방향을 되찾을 수 있나?</p></div>
   <div class="eq" data-tex="y(f) = 1 - \sum_{i=1}^{4} \Cv{a_i} \sum_{\pm} \frac{1}{1 + \left[\dfrac{f - f_{\pm,i}(\Cb{B}, \Cb{\theta}, \Cb{\varphi})}{w/2}\right]^2}"></div>
-  <p class="say">말로: 시험 자기장(크기 B, 방향 θ, φ)마다 정확한 선 위치 여덟 개를 계산하고, 선마다 폭 w의 Lorentzian dip을 놓고, 방향마다 깊이 a<sub>i</sub>를 따로 둔다(microwave와 빛의 편광 때문에 어떤 방향은 더 흐리다). data와의 차이 제곱이 가장 작은 자기장이 답이다. program은 B, θ, φ 격자를 훑고 다듬었다. D와 E는 자기장 0 scan에서 왔다.</p>
+  <p class="say">쉽게 말하면: 시험 magnetic field(크기 B, 방향 θ, φ)마다 정확한 선 위치 여덟 개를 계산하고, 선마다 폭 w의 Lorentzian dip을 놓고, 방향마다 깊이 a<sub>i</sub>를 따로 둔다(microwave와 빛의 polarization 때문에 어떤 방향은 더 흐리다). data와의 차이 제곱이 가장 작은 magnetic field가 답이다. program은 B, θ, φ 격자를 훑고 다듬었다. D와 E는 magnetic field 0 scan에서 왔다.</p>
   <div class="calc">
     <p class="h">예제: transverse coil, 1 A, 회전 90°</p>
     <div class="eq" data-tex="\begin{gathered}|\mathbf B| = 1.81 \text{ mT}, \quad \text{NV 네 축과의 각 } 31^\circ, 40^\circ, 85^\circ, 90^\circ \\ R^2 = 0.97\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 두 방향이 자기장과 거의 수직이라 깊은 가운데 겹 dip을 만든다. 나머지 둘이 바깥 dip을 준다. 정해지는 것은 네 축과의 각뿐이고, 어느 결정 축이 beam 방향인지는 정해지지 않는다(slide는 [111]이라고 한다).</div>
+    <div class="mean"><b>→ 뜻.</b> 두 방향이 magnetic field와 거의 수직이라 깊은 가운데 겹 dip을 만든다. 나머지 둘이 바깥 dip을 준다. 정해지는 것은 네 축과의 각뿐이고, 어느 crystal 축이 beam 방향인지는 정해지지 않는다(slide는 [111]이라고 한다).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>scan을 고르고 <b>최적 맞춤</b>을 누르면: 모형 선이 dip에 앉는다.</li><li>B를 ±10% 움직이면: R²가 빨리 떨어진다. 그것이 맞춤의 정밀도다.</li><li>axial 1 A: 넓고 noise가 큰 scan이라 맞춤이 약하다 (R² 0.70).</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>scan을 고르고 <b>최적 맞춤</b>을 누르면: model 선이 dip에 앉는다.</li><li>B를 ±10% 움직이면: R²가 빨리 떨어진다. 그것이 맞춤의 precision이다.</li><li>axial 1 A: 넓고 noise가 큰 scan이라 맞춤이 약하다 (R² 0.70).</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g6"><span>scan</span><button type="button" data-v="a1" aria-pressed="true">axial 0.25 A</button><button type="button" data-v="a2" aria-pressed="false">axial 0.5 A</button><button type="button" data-v="a3" aria-pressed="false">axial 1 A</button><button type="button" data-v="t1" aria-pressed="false">trans. 0.5 A</button><button type="button" data-v="t2" aria-pressed="false">trans. 1 A, 30°</button><button type="button" data-v="t3" aria-pressed="false">trans. 1 A, 90°</button><button type="button" data-v="t4" aria-pressed="false">trans. 1.5 A</button></div>
       <label>|B| <input type="range" id="i6b" min="0" max="5" step="0.01" value="1.11"><output id="o6b"></output></label>
@@ -210,28 +210,28 @@
       <label>w <input type="range" id="i6w" min="2" max="12" step="0.5" value="5"><output id="o6w"></output></label>
       <button type="button" id="b6fit">최적 맞춤</button>
     </div>
-    <canvas id="cv6" aria-label="고른 자기장의 모형 spectrum과 선 위치 여덟 개를 겹친 실제 ODMR scan"></canvas>
+    <canvas id="cv6" aria-label="고른 magnetic field의 model spectrum과 선 위치 여덟 개를 겹친 실제 ODMR scan"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
     <p class="src">Data: …/Module 4/csv/ (2025년 10월 22일, 이름 없음): 0.25A_T_0deg_153819, 0.5A_T_0deg_153944, 1A_T_0deg_154423, 0.5A_L_-deg_144920, 1A_L_30deg_151634, 1A_L_90deg_152644, 1.5A_L_-deg_150217. axial 0.5, 1 A는 0.25 A의 방향(같은 coil)을 쓰고 |B|만 맞췄다. 맞춤: tools/ch13_data.py.</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 정확한 8선 모형 + Lorentzian + 방향별 깊이 → |B|와 NV 네 축과의 각.</p>
+  <p class="key"><b>기억할 한 줄.</b> 정확한 8선 model + Lorentzian + 방향별 깊이 → |B|와 NV 네 축과의 각.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="Coil 자기장"><span class="no">7</span>Coil 자기장: 맞춤 vs solenoid 공식</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>1 A면 자기장이 얼마여야 하고, 맞춤은 그것과 맞나?</p></div>
+  <h2 data-short="Coil magnetic field"><span class="no">7</span>Coil magnetic field: 맞춤 vs solenoid 공식</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>1 A면 magnetic field가 얼마여야 하고, 맞춤은 그것과 맞나?</p></div>
   <div class="eq" data-tex="B = \frac{\mu_0 n I}{2}\left[\frac{r + l}{\sqrt{(r+l)^2 + a^2}} - \frac{r - l}{\sqrt{(r-l)^2 + a^2}}\right] \quad (n = \text{감은 수}/2l,\ a = \text{반지름},\ r = \text{거리})"></div>
-  <p class="say">말로: 수업의 짧은 solenoid 감은 선 적분을 닫힌 꼴로 푼 식이다. axial coil에서는 diamond가 중심(r = 0)에 있다. transverse coil은 coil 중심에서 diamond까지 13.75 mm다. 맞춘 |B|는 전류에 비례해야 하고, 기울기는 공식이 준다.</p>
+  <p class="say">쉽게 말하면: 수업의 짧은 solenoid 감은 선 integral을 닫힌 꼴로 푼 식이다. axial coil에서는 diamond가 중심(r = 0)에 있다. transverse coil은 coil 중심에서 diamond까지 13.75 mm다. 맞춘 |B|는 전류에 비례해야 하고, 기울기는 공식이 준다.</p>
   <div class="calc">
     <p class="h">예제: 기울기</p>
     <div class="eq" data-tex="\begin{gathered}\text{axial: 맞춤 } 4.23 \text{ mT/A vs 공식 } 4.31 \ (92 \text{ 회}),\ 4.68 \ (100) \\ \text{transverse: 맞춤 } 1.82 \text{ vs } 4.02 \text{ (두 coil)},\ 2.01 \text{ (한 coil)}\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> axial coil은 92회 setup과 2% 안에서 맞는다. transverse 자기장은 두 coil 공식의 절반쯤이다. coil 하나만 작동했거나 coil이 더 멀리 있었던 것처럼 보인다. 강사의 0.4 A axial slide(안쪽 짝 ~33 MHz → B ≈ 1.77 mT)는 4.4 mT/A로 세 번째 확인이다. 주의: 수업 file에서는 L과 T가 바뀌어 있다. report도 축을 헷갈렸다고 적었고, 맞춤은 "T" file에 axial 모양이 있음을 보여 준다.</div>
+    <div class="mean"><b>→ 뜻.</b> axial coil은 92회 setup과 2% 안에서 맞는다. transverse magnetic field는 두 coil 공식의 절반쯤이다. coil 하나만 작동했거나 coil이 더 멀리 있었던 것처럼 보인다. 강사의 0.4 A axial slide(안쪽 짝 ~33 MHz → B ≈ 1.77 mT)는 4.4 mT/A로 세 번째 확인이다. 주의: 수업 file에서는 L과 T가 바뀌어 있다. report도 축을 헷갈렸다고 적었고, 맞춤은 "T" file에 axial 모양이 있음을 보여 준다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>왼쪽: 맞춘 점이 0을 지나는 직선 위에 있다.</li><li>오른쪽: transverse coil을 움직여 보라(거리 r). 두 coil이 잰 1.82 mT/A를 주려면 어디에 있어야 하나?</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>왼쪽: 맞춘 점이 0을 지나는 직선 위에 있다.</li><li>오른쪽: transverse coil을 움직여 보라(거리 r). 두 coil이 측정한 1.82 mT/A를 주려면 어디에 있어야 하나?</li></ol></div>
     <div class="ctl"><label>transverse coil 거리 r <input type="range" id="i7r" min="6" max="30" step="0.25" value="13.75"><output id="o7r"></output></label></div>
-    <canvas id="cv7" aria-label="axial과 transverse coil의 전류에 따른 맞춘 자기장과 공식 선, coil 거리에 따른 A당 transverse 자기장"></canvas>
+    <canvas id="cv7" aria-label="axial과 transverse coil의 전류에 따른 맞춘 magnetic field와 공식 선, coil 거리에 따른 A당 transverse magnetic field"></canvas>
     <div class="read" id="r7" aria-live="polite"></div>
     <p class="src">coil data: course_files_ORIGINAL/Module 4 NVD magnetometer/Setup specifications for magnetic field calculation.pdf (axial 92 또는 100회, 반지름 12 mm, 길이 12 mm; transverse 150회, 반지름 8 mm, 길이 15 mm, 13.75 mm). 맞춤: 6절.</p>
   </div>
@@ -239,24 +239,24 @@
     <figure class="photo fit"><img src="assets/img/ch13/axial-coil.jpg" alt="axial coil 안의 diamond"><figcaption>axial(longitudinal) coil 중심의 diamond.<span class="src">출처: NVD Magnetometry slide, slide 49</span></figcaption></figure>
     <figure class="photo fit"><img src="assets/img/ch13/transverse-coils.jpg" alt="diamond 가까이의 transverse coil"><figcaption>diamond 가까이 가져온 transverse coil.<span class="src">출처: 같은 slide, slide 37</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> axial: 잰 값 4.23 mT/A vs 예측 4.31. transverse: 1.82 vs 4.02, 아직 풀리지 않은 질문.</p>
+  <p class="key"><b>기억할 한 줄.</b> axial: 측정한 값 4.23 mT/A vs 예측 4.31. transverse: 1.82 vs 4.02, 아직 풀리지 않은 질문.</p>
 </section>
 
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="Hyperfine과 감도"><span class="no">8</span>Hyperfine 선과 감도</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>볼 수 있는 가장 작은 자기장 변화는 무엇이 정하고, 왜 수업 PDF의 ¹⁴N 세 겹 선이 안 보이나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>볼 수 있는 가장 작은 magnetic field 변화는 무엇이 정하고, 왜 수업 PDF의 ¹⁴N 세 겹 선이 안 보이나?</p></div>
   <div class="eq" data-tex="\begin{gathered}\delta B \approx \frac{\sigma}{\gamma \cdot \max|dy/df|} = \frac{\sigma\, w}{1.3\, \gamma\, C} \\ \text{hyperfine: 선 하나} \to 2.16 \text{ MHz 간격 3 선}\end{gathered}"></div>
-  <p class="say">말로: dip의 가파른 옆면에서 신호를 보며 자기장을 잰다. dip이 깊고(C) 좁을수록(w), 점마다 noise(σ)가 작을수록 더 작은 자기장을 본다. ¹⁴N 핵(spin 1)은 모든 선을 2.16 MHz 간격의 셋으로 나눈다. w가 약 2.5 MHz보다 작아야 보이고(w ≈ 2.7 MHz에서 사이에 골이 생긴다), 그러려면 microwave와 laser 출력을 낮춰야 한다.</p>
+  <p class="say">쉽게 말하면: dip의 가파른 옆면에서 신호를 보며 magnetic field를 측정한다. dip이 깊고(C) 좁을수록(w), 점마다 noise(σ)가 작을수록 더 작은 magnetic field를 본다. ¹⁴N 핵(spin 1)은 모든 선을 2.16 MHz 간격의 셋으로 나눈다. w가 약 2.5 MHz보다 작아야 보이고(w ≈ 2.7 MHz에서 사이에 골이 생긴다), 그러려면 microwave와 laser 출력을 낮춰야 한다.</p>
   <div class="calc">
-    <p class="h">예제: 자기장 0 scan</p>
+    <p class="h">예제: magnetic field 0 scan</p>
     <div class="eq" data-tex="\sigma = 0.059\%,\ w = 4.0 \text{ MHz},\ C = 2.1\% \;\Rightarrow\; \delta f = 87 \text{ kHz} \;\Rightarrow\; \delta B \approx \text{점당 } 3 \ \mu\text{T}"></div>
-    <div class="mean"><b>→ 뜻.</b> 단순한 photodiode와 oscilloscope로 주파수 점마다 지구 자기장의 약 1/20이다. 우리의 4–9 MHz 선은 2.16 MHz 세 겹을 가린다. 2026년 8월 14일의 새 자동 sweep(1 MHz 간격, 3 dBm)은 0.55% dip을 보인다: 다른 위치와 출력이고, hyperfine 선을 보기에는 간격이 너무 크다.</div>
+    <div class="mean"><b>→ 뜻.</b> 단순한 photodiode와 oscilloscope로 frequency 점마다 지구 magnetic field의 약 1/20이다. 우리의 4–9 MHz 선은 2.16 MHz 세 겹을 가린다. 2026년 8월 14일의 새 자동 sweep(1 MHz 간격, 3 dBm)은 0.55% dip을 보인다: 다른 위치와 출력이고, hyperfine 선을 보기에는 간격이 너무 크다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>폭을 낮춰 보라: ~2.7 MHz 아래에서 세 겹이 보이기 시작한다.</li><li>δB를 보라: 좁은 선이 더 좋은 감도를 준다.</li></ol></div>
-    <div class="ctl"><label>선폭 w <input type="range" id="i8w" min="0.5" max="8" step="0.1" value="4"><output id="o8w"></output></label></div>
-    <canvas id="cv8" aria-label="고른 선폭의 hyperfine 세 겹 선, 2026년 8월 14일 실제 자동 sweep"></canvas>
+    <div class="ctl"><label>line width w <input type="range" id="i8w" min="0.5" max="8" step="0.1" value="4"><output id="o8w"></output></label></div>
+    <canvas id="cv8" aria-label="고른 line width의 hyperfine 세 겹 선, 2026년 8월 14일 실제 자동 sweep"></canvas>
     <div class="read" id="r8" aria-live="polite"></div>
     <p class="src">오른쪽 그림 data: Y:/Programming/02-UMD/ENEE493/NVD/NVD_measure-1/NVD_measure/measurements/20260814_162440_high_sensitivity_3dbm (processed csv).</p>
   </div>
@@ -273,11 +273,11 @@
     <tbody>
       <tr><td>520 nm laser, mirror 둘, Thorlabs cage와 alignment plate</td><td>cage 축을 따라 초록 빛으로 들뜨게 함</td></tr>
       <tr><td>XYZ + 회전 stage 위의 NV diamond ([111] 판), lens</td><td>sensor; 초점과 회전</td></tr>
-      <tr><td>dichroic mirror, long-pass/band-pass filter, photodiode (2025: PDA36A2)</td><td>빨간 PL을 나눠 검출</td></tr>
+      <tr><td>dichroic mirror, long-pass/band-pass filter, photodiode (2025: PDA36A2)</td><td>빨간 PL을 나눠 detection</td></tr>
       <tr><td>빨간 filter를 단 Plugable digital microscope</td><td>diamond 위의 점을 본다</td></tr>
       <tr><td>Rigol DSG830 signal generator, coax, microwave loop</td><td>2.7–3.0 GHz, 0 dBm microwave</td></tr>
       <tr><td>Agilent DSO-X 2014A oscilloscope</td><td>PL 전압을 읽는다 (program에 scale과 offset 필요)</td></tr>
-      <tr><td>Korad KA3005P 전원, axial coil (파란 선), transverse coil (노란 선)</td><td>bias 자기장, constant current</td></tr>
+      <tr><td>Korad KA3005P 전원, axial coil (파란 선), transverse coil (노란 선)</td><td>bias magnetic field, constant current</td></tr>
       <tr><td>Python (Spyder): NVD_InsOp_Dec2024_v3.py</td><td>generator를 훑고 scope를 읽어 csv + 그림 저장</td></tr>
       <tr><td>Thorlabs power meter</td><td>laser 출력</td></tr>
     </tbody>
@@ -285,7 +285,7 @@
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch13/bench.jpg" alt="NV magnetometry 실험대"><figcaption>실험대: 장치, generator, oscilloscope, 전원.<span class="src">출처: NVD Magnetometry slide, slide 2</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch13/given.jpg" alt="breadboard 위 NV 장치"><figcaption>주어지는 것: breadboard 위의 cage system.<span class="src">출처: slide 3</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch13/detector.jpg" alt="dichroic mirror 뒤 검출기"><figcaption>dichroic mirror 뒤의 photodiode.<span class="src">출처: slide 19</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch13/detector.jpg" alt="dichroic mirror 뒤 detector"><figcaption>dichroic mirror 뒤의 photodiode.<span class="src">출처: slide 19</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch13/mw-loop.jpg" alt="diamond 가운데 맞춘 microwave loop"><figcaption>diamond 가운데 맞춘 microwave loop.<span class="src">출처: slide 24</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch13/camera.jpg" alt="diamond mount 뒤 camera"><figcaption>diamond mount 뒤의 digital microscope.<span class="src">출처: slide 12</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch13/odmr-software.jpg" alt="ODMR 그림이 있는 Python program 출력"><figcaption>측정 program과 ODMR 그림.<span class="src">출처: slide 36</span></figcaption></figure>
@@ -297,10 +297,10 @@
   <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 4)</h2>
   <p class="note">Lab 4 instructions(4.1–4.8)에 slide의 세부를 더했다. file 이름마다 실제로 쓴 coil을 적는다.</p>
   <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">Laser 켜기 (4.1)</label><ul><li>520 nm laser를 켜고 power meter로 출력을 잰다 (head 가운데).</li></ul></li>
+    <li><label><input type="checkbox" data-key="1">Laser 켜기 (4.1)</label><ul><li>520 nm laser를 켜고 power meter로 출력을 측정한다 (head 가운데).</li></ul></li>
     <li><label><input type="checkbox" data-key="2">정렬 (4.2)</label><ul><li>mirror 1 → 위치 1의 alignment plate, mirror 2 → 위치 2; 둘 다 가운데 올 때까지 번갈아. 빨간 filter로 빨간 점을 찾는다.</li></ul></li>
     <li><label><input type="checkbox" data-key="3">Microscope (4.3)</label><ul><li>Plugable viewer: diamond 위 점을 가운데로 (X, Y); 포화를 막으려 ND filter; Z를 움직여 가장 작은 점.</li></ul></li>
-    <li><label><input type="checkbox" data-key="4">검출기 (4.4)</label><ul><li>흰 card로 dichroic 뒤 빨간 점을 찾고, 검출기를 놓고, scope 신호를 최대로; scale과 offset을 적는다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">detector (4.4)</label><ul><li>흰 card로 dichroic 뒤 빨간 점을 찾고, detector를 놓고, scope 신호를 최대로; scale과 offset을 적는다.</li></ul></li>
     <li><label><input type="checkbox" data-key="5">Microwave (4.5)</label><ul><li>loop를 diamond 가운데로. 0 dBm, 2.873 GHz, RF 켜고 끄기: ~2% 변화. 작은 자석을 가까이 하며 신호 변화를 본다.</li></ul></li>
     <li><label><input type="checkbox" data-key="6">Sweep (4.6)</label><ul><li>Spyder → NVD_InsOp_Dec2024_v3.py. 시작/끝/간격 (kHz), 각, coil (L/T), scope scale과 offset, 메모를 넣는다. sweep마다 csv 저장.</li></ul></li>
     <li><label><input type="checkbox" data-key="7">Axial coil (4.7)</label><ul><li>diamond가 중심에 올 때까지 longitudinal coil을 민다; 파란 선; constant current. 0, 0.5, 1 A에서 sweep (slide: 0–1.4 A, 0.2 A 간격); 1 A에서 diamond를 돌린다.</li></ul></li>
@@ -340,10 +340,10 @@
 <section id="s12">
   <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
   <ol class="plain">
-    <li>자기장이 없는데 왜 2.87 GHz 근처에 공명이 있나? 자기장 0 scan에는 왜 5 MHz 떨어진 dip이 둘 있나?</li>
-    <li>공명에서 PL은 왜 밝아지지 않고 어두워지나?</li>
+    <li>magnetic field가 없는데 왜 2.87 GHz 근처에 resonance가 있나? magnetic field 0 scan에는 왜 5 MHz 떨어진 dip이 둘 있나?</li>
+    <li>resonance에서 PL은 왜 밝아지지 않고 어두워지나?</li>
     <li>NV1 방향 1 mT에서 모든 선 위치를 예측하라. 안쪽 dip은 왜 약 세 배 깊나?</li>
-    <li>NV1을 가로지르는 자기장에서는 왜 늘 가운데 dip이 있나? diamond를 돌리면 다른 선은 어떻게 되나?</li>
+    <li>NV1을 가로지르는 magnetic field에서는 왜 늘 가운데 dip이 있나? diamond를 돌리면 다른 선은 어떻게 되나?</li>
     <li>transverse 맞춤은 1.82 mT/A인데 공식은 두 coil에 4.02 mT/A를 준다. 가능한 이유 셋과 각각을 시험할 방법을 적어라.</li>
     <li>2.16 MHz hyperfine 선을 나눠 보려면 장치를 어떻게 바꾸겠나? 신호에서는 무엇을 잃나?</li>
   </ol>
@@ -358,21 +358,21 @@
     <tbody>
       <tr><td>zero-field splitting, strain</td><td>D, E</td><td>D = 2870.6 MHz, E = 2.5 MHz</td></tr>
       <tr><td>Zeeman 이동</td><td>f± ≈ D ± γB∥</td><td>γ = 28.024 MHz/mT</td></tr>
-      <tr><td>짝으로 자기장</td><td>B∥ = Δf/2γ</td><td>59.5 MHz → 1.06 mT</td></tr>
-      <tr><td>NV1 방향</td><td>성분 1, ⅓, ⅓, ⅓</td><td>바깥 짝 + 세 겹 안쪽 짝</td></tr>
+      <tr><td>짝으로 magnetic field</td><td>B∥ = Δf/2γ</td><td>59.5 MHz → 1.06 mT</td></tr>
+      <tr><td>NV1 방향</td><td>component 1, ⅓, ⅓, ⅓</td><td>바깥 짝 + 세 겹 안쪽 짝</td></tr>
       <tr><td>ODMR contrast, 폭</td><td>C, w</td><td>2.1%, 4.0 MHz (자기장 0)</td></tr>
       <tr><td>coil 기울기</td><td>solenoid 공식</td><td>axial 4.23 (4.31) mT/A; transverse 1.82 (4.02)</td></tr>
       <tr><td>감도</td><td>σw / 1.3γC</td><td>점당 ~3 µT</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
-    <dt>CW-ODMR</dt><dd>continuous-wave optically detected magnetic resonance. 빛과 microwave를 계속 켜 두고 재는 ODMR.</dd>
-    <dt>FWHM</dt><dd>full width at half maximum. 높이 절반에서 잰 폭.</dd>
+    <dt>CW-ODMR</dt><dd>continuous-wave optically detected magnetic resonance. 빛과 microwave를 계속 켜 두고 측정하는 ODMR.</dd>
+    <dt>FWHM</dt><dd>full width at half maximum. 높이 절반에서 측정한 폭.</dd>
     <dt>ISC</dt><dd>intersystem crossing. triplet과 singlet 사이를 건너는 길.</dd>
     <dt>NV⁻</dt><dd>음전하 nitrogen-vacancy center.</dd>
     <dt>PL</dt><dd>photoluminescence. 빛을 받아 내는 빛.</dd>
-    <dt>ZFS</dt><dd>zero-field splitting (D). 자기장 0에서의 준위 간격.</dd>
-    <dt>³A₂, ³E</dt><dd>triplet 바닥·들뜬 상태의 대칭 이름 (3 = spin 다중도 2S + 1).</dd>
+    <dt>ZFS</dt><dd>zero-field splitting (D). magnetic field 0에서의 level 간격.</dd>
+    <dt>³A₂, ³E</dt><dd>triplet 바닥·excited state의 대칭 이름 (3 = spin 다중도 2S + 1).</dd>
   </dl></div>
   <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): Module_4_NVD_magnetometer_export/Lab 4 NVD_magnetometry.docx · NVD Magnetometry.pptx · Lab 4 - Introduction.pptx · NV_Teaching_Module_Intro_revised (1).pdf · NV_Diamond_Theory_English.md · Four_ODMR_Peaks_Axial_Field_English.md · MATLAB/NVPeaksMz_allNVs_misaligned.m · course_files_ORIGINAL/Module 4 NVD magnetometer/Setup specifications for magnetic field calculation.pdf · Student-report/…/Module 4/csv와 lab 4 report.docx (2025년 가을, 이름 없음) · Y:/Programming/02-UMD/ENEE493/NVD/NVD_measure-1 (2026-08-14 sweep). 총설: M. W. Doherty 외, Physics Reports 528, 1 (2013). 숫자: tools/ch13_data.py.</p>
 </section>

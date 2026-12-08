@@ -3,7 +3,7 @@
 "use strict";
 const D7 = CH07_DATA.sets;
 
-/* BBO 굴절률 (BBO_index.m과 같은 계수, λ는 µm) / BBO indices (same coefficients as BBO_index.m, λ in µm) */
+/* BBO refractive index (BBO_index.m과 같은 coefficient, λ는 µm) / BBO indices (same coefficients as BBO_index.m, λ in µm) */
 function bbo(lam) {
   const l2 = lam * lam;
   return [Math.sqrt(2.7359 + 0.01878 / (l2 - 0.01822) - 0.01354 * l2), Math.sqrt(2.3753 + 0.01224 / (l2 - 0.01667) - 0.01516 * l2)];
@@ -19,7 +19,7 @@ function spdcS(ls, lp, th, L) {
   const x = Math.PI * 1e3 * (neTheta(nop, nep, th) / lp - bbo(ls)[0] / ls - bbo(li)[0] / li) * L;
   return Math.abs(x) < 1e-9 ? 1 : (Math.sin(x) / x) ** 2;
 }
-/* 필터: 윗면이 평평한 10 nm 띠, 기울이면 λ0√(1 − sin²θ/1.9²) (FBH800-10 그림에 맞춘 n* = 1.9)
+/* filter: 윗면이 평평한 10 nm 띠, 기울이면 λ0√(1 − sin²θ/1.9²) (FBH800-10 그림에 맞춘 n* = 1.9)
    Filter: flat-top 10 nm band; tilting moves it to λ0√(1 − sin²θ/1.9²) (n* = 1.9 fitted to the FBH800-10 plot) */
 const fCen = (l0, deg) => l0 * Math.sqrt(1 - (Math.sin(deg * Math.PI / 180) / 1.9) ** 2);
 const fT = (l, c) => 0.95 * Math.exp(-(((l - c) / 5) ** 8) * Math.LN2);
@@ -32,7 +32,7 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
 /* 2025 기준 값 (tools/ch07_data.py) / 2025 reference values (tools/ch07_data.py) */
 const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9 };
 
-/* ───────────── 1절: 에너지 보존과 두 필터 / §1 energy conservation and the two filters ───────────── */
+/* ───────────── 1절: 에너지 보존과 두 filter / §1 energy conservation and the two filters ───────────── */
 (function () {
   const S = { lp: 405, t1: 0, t2: 0, l0: 810 };
   function rates(lp, c1, c2) {
@@ -44,7 +44,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   let R = null;
   const f = fig("cv1", w => (w >= 640 ? 330 : 360), (ctx, w, h, c) => {
     const box = { l: 46, t: 26, w: w - 62, h: h - 96 }, x0 = 770, x1 = 850, lp = S.lp, th = thPM(lp / 1000), c1 = fCen(S.l0, S.t1), c2 = fCen(S.l0, S.t2);
-    const { X, Y } = axes(ctx, c, box, [x0, x1], [0, 1.08], { xt: niceTicks(x0, x1, 8, v => v.toFixed(0)), yt: [0, 0.5, 1], xlabel: tr("파장 λ (nm)", "wavelength λ (nm)"), ylabel: tr("상대 세기 / 투과율", "relative / transmission") });
+    const { X, Y } = axes(ctx, c, box, [x0, x1], [0, 1.08], { xt: niceTicks(x0, x1, 8, v => v.toFixed(0)), yt: [0, 0.5, 1], xlabel: tr("wavelength λ (nm)", "wavelength λ (nm)"), ylabel: tr("상대 세기 / transmittance", "relative / transmission") });
     const sp = [], t1 = [], t2 = [], t2p = [], ov = [];
     for (let i = 0; i <= 400; i++) { const l = x0 + i / 400 * (x1 - x0), s = spdcS(l / 1000, lp / 1000, th, 3), li = 1 / (1 / lp - 1 / l);
       sp.push([X(l), Y(s)]); t1.push([X(l), Y(fT(l, c1))]); t2.push([X(l), Y(fT(l, c2))]); t2p.push([X(l), Y(fT(li, c2))]); ov.push([X(l), Y(s * fT(l, c1) * fT(li, c2))]); }
@@ -53,13 +53,13 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
     ctx.save(); ctx.fillStyle = c.ok; ctx.globalAlpha = 0.45; ctx.beginPath(); ov.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.lineTo(X(x1), Y(0)); ctx.lineTo(X(x0), Y(0)); ctx.fill(); ctx.restore();
     line(ctx, t1, c.sig, 2); line(ctx, t2, c.ok, 2); line(ctx, t2p, c.ok, 1.4, [5, 4]);
     const dg = 2 * lp; line(ctx, [[X(dg), box.t], [X(dg), box.t + box.h]], c.muted, 1, [2, 3]); txt(ctx, `2λp = ${dg.toFixed(1)}`, X(dg) + 4, box.t + 10, { color: c.muted, size: 10.5 });
-    txt(ctx, tr("보라 = pair spectrum · 파랑 = 필터 1 · 초록 = 필터 2", "violet = pair spectrum · blue = filter 1 · green = filter 2"), box.l, box.t + box.h + 46, { color: c.muted, size: 10.5 });
-    txt(ctx, tr("초록 점선 = 짝이 필터 2를 지나려면 있어야 할 곳 · 진한 초록 = coincidence", "green dashed = where a photon must be for its partner to pass filter 2 · solid green = coincidences"), box.l, box.t + box.h + 62, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("보라 = pair spectrum · 파랑 = filter 1 · 초록 = filter 2", "violet = pair spectrum · blue = filter 1 · green = filter 2"), box.l, box.t + box.h + 46, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("초록 점선 = 짝이 filter 2를 지나려면 있어야 할 곳 · 진한 초록 = coincidence", "green dashed = where a photon must be for its partner to pass filter 2 · solid green = coincidences"), box.l, box.t + box.h + 62, { color: c.muted, size: 10.5 });
   });
   function upd() {
     const c1 = fCen(S.l0, S.t1), c2 = fCen(S.l0, S.t2); R = rates(S.lp, c1, c2);
     const pc = 1 / (1 / S.lp - 1 / c1);
-    $("r1").textContent = `${tr("filter 중심", "filter centres")} ${c1.toFixed(1)} / ${c2.toFixed(1)} nm · ${tr("degenerate", "degenerate")} 2λp = ${(2 * S.lp).toFixed(1)} nm · ${tr("필터 1 중심의 짝", "partner of filter-1 centre")} = ${pc.toFixed(1)} nm\n` +
+    $("r1").textContent = `${tr("filter 중심", "filter centres")} ${c1.toFixed(1)} / ${c2.toFixed(1)} nm · ${tr("degenerate", "degenerate")} 2λp = ${(2 * S.lp).toFixed(1)} nm · ${tr("filter 1 중심의 짝", "partner of filter-1 centre")} = ${pc.toFixed(1)} nm\n` +
       `singles: ${(R[0] / REF[0] * 100).toFixed(0)}%, ${(R[1] / REF[1] * 100).toFixed(0)}% · coincidences: ${(R[2] / REF[2] * 100).toFixed(0)}% (${tr("기준: 405 nm, 810/10 두 장 0°", "reference: 405 nm, both 810/10 at 0°")})`;
     paint(f);
   }
@@ -70,7 +70,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.lp = +$("i1p").value; S.t1 = +$("i1t1").value; S.t2 = +$("i1t2").value; upd();
 })();
 
-/* ───────────── 2절: SPDC spectrum과 결정 각 / §2 SPDC spectrum and crystal angle ───────────── */
+/* ───────────── 2절: SPDC spectrum과 crystal 각 / §2 SPDC spectrum and crystal angle ───────────── */
 (function () {
   const S = { d: 0, L: 3 };
   let curve = null, curveL = null;
@@ -80,13 +80,13 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
     if (curveL !== S.L) makeCurve();
     const P = panels(w, h, 2, 20, 260), th = TH405 + S.d / NO810 / DEG;
     { const p = P[0], box = { l: p.x + 40, t: p.y + 24, w: p.w - 50, h: p.h - 62 };
-      const { X, Y } = axes(ctx, c, box, [700, 950], [0, 1.08], { xt: [700, 750, 810, 850, 900, 950].map(v => [v, v + ""]), yt: [0, 0.5, 1], xlabel: tr("signal 파장 λs (nm)", "signal wavelength λs (nm)"), ylabel: "S(λs)" });
+      const { X, Y } = axes(ctx, c, box, [700, 950], [0, 1.08], { xt: [700, 750, 810, 850, 900, 950].map(v => [v, v + ""]), yt: [0, 0.5, 1], xlabel: tr("signal wavelength λs (nm)", "signal wavelength λs (nm)"), ylabel: "S(λs)" });
       ctx.save(); ctx.fillStyle = c.sig; ctx.globalAlpha = 0.16; ctx.fillRect(X(805), box.t, X(815) - X(805), box.h); ctx.restore();
       const pts = []; for (let i = 0; i <= 500; i++) { const l = 700 + i / 2; pts.push([X(l), Y(spdcS(l / 1000, 0.405, th, S.L))]); }
       line(ctx, pts, c.vio, 2);
-      txt(ctx, tr("파란 띠 = 810/10 필터", "blue band = 810/10 filter"), box.l + box.w, box.t + 10, { color: c.sig, size: 10.5, align: "right" }); }
+      txt(ctx, tr("파란 띠 = 810/10 filter", "blue band = 810/10 filter"), box.l + box.w, box.t + 10, { color: c.sig, size: 10.5, align: "right" }); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 62 };
-      const { X, Y } = axes(ctx, c, box, [-0.5, 0.5], [0, 1.1], { xt: [-0.4, -0.2, 0, 0.2, 0.4].map(v => [v, (v > 0 ? "+" : "") + v.toFixed(1) + "°"]), yt: [0, 0.5, 1], xlabel: tr("기울기 Δθ (결정 밖)", "tilt Δθ (outside)"), ylabel: tr("필터를 지난 singles (상대)", "singles through the filter (relative)") });
+      const { X, Y } = axes(ctx, c, box, [-0.5, 0.5], [0, 1.1], { xt: [-0.4, -0.2, 0, 0.2, 0.4].map(v => [v, (v > 0 ? "+" : "") + v.toFixed(1) + "°"]), yt: [0, 0.5, 1], xlabel: tr("기울기 Δθ (결정 밖)", "tilt Δθ (outside)"), ylabel: tr("filter를 지난 singles (상대)", "singles through the filter (relative)") });
       line(ctx, curve.map(([d, v]) => [X(d), Y(v)]), c.vio, 2);
       const here = thru(S.d, S.L) / thru(0, S.L); dot(ctx, X(S.d), Y(here), 6, c.fa, c.ink); }
   });
@@ -96,8 +96,8 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
     let prev = 0, prev2 = 0;
     for (let i = 0; i <= 1000; i++) { const l = 700 + i / 4, v = spdcS(l / 1000, 0.405, th, S.L); if (v >= 0.5 && a === null) a = l; if (v >= 0.5) b = l; mx = Math.max(mx, v); if (i > 1 && prev > v && prev > prev2 && prev > 0.3) pk.push(l - 0.25); prev2 = prev; prev = v; }
     const half = curve.filter(([, v]) => v >= 0.5).map(([d]) => d), here = thru(S.d, S.L) / thru(0, S.L);
-    $("r2").textContent = `Δθ = ${S.d >= 0 ? "+" : ""}${S.d.toFixed(3)}° ${tr("(밖)", "(outside)")} = ${(S.d / NO810).toFixed(3)}° ${tr("(안)", "(inside)")} · ` + (mx < 0.3 ? tr("위상 정합되는 pair가 거의 없다", "almost no pairs are phase-matched") : `${tr("spectrum 반치폭", "spectrum FWHM")} ${a !== null ? (b - a).toFixed(1) : "–"} nm` + (pk.length >= 2 ? ` · ${tr("봉우리", "lobes")} ${pk.slice(0, 2).map(v => v.toFixed(0)).join(", ")} nm` : "")) +
-      `\n${tr("필터를 지난 singles", "singles through the filter")} ${(here * 100).toFixed(0)}% · ${tr("반으로 줄어드는 기울기", "half-signal tilts")} ${half.length ? (half[0] >= 0 ? "+" : "") + half[0].toFixed(3) + "° … +" + half[half.length - 1].toFixed(3) + "°" : "–"} ${tr("(밖, collinear 모형)", "(outside, collinear model)")}`;
+    $("r2").textContent = `Δθ = ${S.d >= 0 ? "+" : ""}${S.d.toFixed(3)}° ${tr("(밖)", "(outside)")} = ${(S.d / NO810).toFixed(3)}° ${tr("(안)", "(inside)")} · ` + (mx < 0.3 ? tr("위상 정합되는 pair가 거의 없다", "almost no pairs are phase-matched") : `${tr("spectrum 반치폭", "spectrum FWHM")} ${a !== null ? (b - a).toFixed(1) : "–"} nm` + (pk.length >= 2 ? ` · ${tr("peak", "lobes")} ${pk.slice(0, 2).map(v => v.toFixed(0)).join(", ")} nm` : "")) +
+      `\n${tr("filter를 지난 singles", "singles through the filter")} ${(here * 100).toFixed(0)}% · ${tr("반으로 줄어드는 기울기", "half-signal tilts")} ${half.length ? (half[0] >= 0 ? "+" : "") + half[0].toFixed(3) + "° … +" + half[half.length - 1].toFixed(3) + "°" : "–"} ${tr("(밖, collinear model)", "(outside, collinear model)")}`;
     paint(f);
   }
   bindRange("i2d", "o2d", v => (v >= 0 ? "+" : "") + v.toFixed(3) + "°", v => { S.d = v; upd(); });
@@ -105,7 +105,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.d = +$("i2d").value; S.L = +$("i2L").value; upd();
 })();
 
-/* ───────────── 3절: pump 편광과 λ/2 / §3 pump polarization and the half-wave plate ───────────── */
+/* ───────────── 3절: pump polarization과 λ/2 / §3 pump polarization and the half-wave plate ───────────── */
 (function () {
   const S = { phi: 10, set: "hwp45" };
   const f = fig("cv3", w => (stacked(w, 260, 2, 20) ? 560 : 280), (ctx, w, h, c) => {
@@ -116,7 +116,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
       txt(ctx, tr("extraordinary (수직)", "extraordinary (vertical)"), cx, cy - r - 12, { color: c.muted, size: 10.5, align: "center" });
       arrow(ctx, cx, cy, cx + r * 0.9 * Math.sin(a), cy - r * 0.9 * Math.cos(a), c.vio, 2.6);
       arrow(ctx, cx, cy, cx, cy - r * 0.9 * Math.cos(a), c.ok, 2);
-      txt(ctx, tr("pump 편광", "pump polarization"), cx + r * 0.9 * Math.sin(a) + 4, cy - r * 0.9 * Math.cos(a) - 4, { color: c.vio, size: 10.5, w: "600" });
+      txt(ctx, tr("pump polarization", "pump polarization"), cx + r * 0.9 * Math.sin(a) + 4, cy - r * 0.9 * Math.cos(a) - 4, { color: c.vio, size: 10.5, w: "600" });
       const bx = p.x + p.w - 40, bh = p.h - 70; ctx.fillStyle = c.wash; ctx.fillRect(bx, p.y + 30, 22, bh); ctx.fillStyle = c.fa; ctx.fillRect(bx, p.y + 30 + bh * (1 - k), 22, bh * k);
       txt(ctx, tr("pair", "pairs"), bx + 11, p.y + 22, { color: c.ink, size: 10.5, align: "center", w: "600" }); txt(ctx, (k * 100).toFixed(0) + "%", bx + 11, p.y + 30 + bh + 14, { color: c.ink, size: 10.5, align: "center", mono: true }); }
     { const p = P[1], d = D7[S.set], n = d.length, top = { l: p.x + 50, t: p.y + 22, w: p.w - 60, h: (p.h - 84) * 0.42 }, bot = { l: p.x + 50, t: p.y + 22 + (p.h - 84) * 0.42 + 22, w: p.w - 60, h: (p.h - 84) * 0.58 };
@@ -128,7 +128,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   });
   function upd() {
     const d = D7[S.set], C = d.map(r => r[2]), R1 = d.map(r => r[0]);
-    $("r3").textContent = `φ = ${S.phi.toFixed(1)}° → ${tr("pump 편광", "pump polarization")} ${(2 * S.phi).toFixed(0)}° ${tr("기울어짐", "from vertical")} → ${tr("pair 비율", "pair rate")} cos²(2φ) = ${(Math.cos(2 * S.phi * Math.PI / 180) ** 2 * 100).toFixed(0)}%\n` +
+    $("r3").textContent = `φ = ${S.phi.toFixed(1)}° → ${tr("pump polarization", "pump polarization")} ${(2 * S.phi).toFixed(0)}° ${tr("기울어짐", "from vertical")} → ${tr("pair 비율", "pair rate")} cos²(2φ) = ${(Math.cos(2 * S.phi * Math.PI / 180) ** 2 * 100).toFixed(0)}%\n` +
       `2025 (${S.set === "hwp45" ? tr("45°에서 시작", "start at 45°") : tr("0°에서 시작", "start at 0°")}): C ${Math.min(...C)}–${Math.max(...C)}/s, R₁ ${(Math.min(...R1) / 1e3).toFixed(0)}k–${(Math.max(...R1) / 1e3).toFixed(0)}k/s`;
     paint(f);
   }
@@ -154,14 +154,14 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   const f = fig("cv4", w => (w >= 640 ? 220 : 240), (ctx, w, h, c) => {
     const l = 70, r = w - 16, X = t => l + t / ev.T * (r - l), y1 = 70, y2 = 150;
     line(ctx, [[l, y1], [r, y1]], c.muted, 1); line(ctx, [[l, y2], [r, y2]], c.muted, 1);
-    txt(ctx, tr("검출기 1", "detector 1"), 8, y1 + 4, { color: c.sig, size: 11, w: "600" }); txt(ctx, tr("검출기 2", "detector 2"), 8, y2 + 4, { color: c.ok, size: 11, w: "600" });
+    txt(ctx, tr("detector 1", "detector 1"), 8, y1 + 4, { color: c.sig, size: 11, w: "600" }); txt(ctx, tr("detector 2", "detector 2"), 8, y2 + 4, { color: c.ok, size: 11, w: "600" });
     txt(ctx, `+ delay ${S.d} ns`, 8, y1 + 18, { color: c.muted, size: 10 });
     ev.e2.forEach(b => { ctx.save(); ctx.fillStyle = c.okwash; ctx.fillRect(X(b.t) - 5, y1 - 22, 10, y2 - y1 + 34); ctx.restore(); });
     ev.e1.forEach(a => { if (a.p < 0) return; const b = ev.e2.find(q => q.p === a.p); line(ctx, [[X(a.t + S.d), y1], [X(b.t), y2]], c.line, 1, [2, 3]); });
     ev.e2.forEach(b => line(ctx, [[X(b.t), y2 - 12], [X(b.t), y2 + 12]], c.ok, 2.4));
     ev.e1.forEach(a => { const hit = ev.e2.some(b => Math.abs(a.t + S.d - b.t) < 1); line(ctx, [[X(a.t + S.d), y1 - 12], [X(a.t + S.d), y1 + 12]], hit ? c.ok : c.sig, hit ? 3.4 : 2); if (hit) dot(ctx, X(a.t + S.d), y1 - 18, 4, c.ok); });
     niceTicks(0, ev.T, 5, v => v.toFixed(0)).forEach(([v, s]) => txt(ctx, s + " ns", X(v), h - 18, { color: c.muted, size: 10, align: v >= ev.T ? "right" : "center", mono: true }));
-    txt(ctx, tr("옅은 초록 띠 = 검출기 2 click마다 열리는 창 (실제 ±1 ns, 보이게 넓힘)", "light green bands = window opened by each detector-2 click (really ±1 ns, drawn wider)"), l, 20, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("옅은 초록 띠 = detector 2 click마다 열리는 창 (실제 ±1 ns, 보이게 넓힘)", "light green bands = window opened by each detector-2 click (really ±1 ns, drawn wider)"), l, 20, { color: c.muted, size: 10.5 });
   });
   function upd() {
     if (!ev) sample();
@@ -195,7 +195,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   function upd() {
     const acc = accOf(S.tau), c0 = Cof(0, S.tau);
     $("r5").textContent = `τ = ${S.tau} ns: ${tr("우연", "accidentals")} 2τR₁R₂ = ${acc.toFixed(2)}/s · d = 0: ${c0.toFixed(1)}/s → CAR = ${(c0 / acc).toFixed(0)}` +
-      `\n2025 (τ = 1 ns): d = 0 ${R25.c0}/s, d = 14 ns ${R25.c14}/s (${tr("예측", "predicted")} 4.07) · ${S.src === "laser" ? tr("laser: 모든 delay에서 평평", "laser: flat at every delay") : tr("검출기 jitter 0.35 ns로 그린 봉우리", "peak drawn with 0.35 ns detector jitter")}`;
+      `\n2025 (τ = 1 ns): d = 0 ${R25.c0}/s, d = 14 ns ${R25.c14}/s (${tr("예측", "predicted")} 4.07) · ${S.src === "laser" ? tr("laser: 모든 delay에서 평평", "laser: flat at every delay") : tr("detector jitter 0.35 ns로 그린 peak", "peak drawn with 0.35 ns detector jitter")}`;
     paint(f);
   }
   bindSeg("g5", v => { S.src = v; upd(); });
@@ -261,7 +261,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   function upd() {
     const x = Math.pow(10, S.lx), t = R25.true * x, a = accAt(x, S.tau);
     $("r7").textContent = `pump × ${x < 1 ? x.toFixed(2) : x.toFixed(1)} · ${tr("진짜", "true")} ${t.toFixed(t < 10 ? 1 : 0)}/s · ${tr("우연", "accidental")} ${a < 1 ? a.toFixed(3) : a.toFixed(1)}/s · CAR = ${((t + a) / a).toFixed(0)} · g⁽²⁾ = ${((t + a) / a).toFixed(0)}` +
-      `\n${tr("모형: singles와 pair가 모두 pump에 비례 (배경 무시), τ", "model: singles and pairs both ∝ pump (background ignored), τ")} = ${S.tau} ns · 2025: g⁽²⁾ = 482.8/4.06 = 119`;
+      `\n${tr("model: singles와 pair가 모두 pump에 비례 (배경 무시), τ", "model: singles and pairs both ∝ pump (background ignored), τ")} = ${S.tau} ns · 2025: g⁽²⁾ = 482.8/4.06 = 119`;
     paint(f);
   }
   bindRange("i7p", "o7p", v => { const x = Math.pow(10, v); return (x < 1 ? x.toFixed(2) : x.toFixed(1)) + "×"; }, v => { S.lx = v; upd(); });
@@ -343,7 +343,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
     // C
     const lasA = [], lasC = [];
     for (let i = 0; i < 3; i++) { const a = num("c_r1" + i), b = num("c_r2" + i), cc = num("c_c" + i); if ([a, b, cc].every(isFinite)) { const acc = 2e-9 * a * b; $("c_a" + i).textContent = acc.toFixed(1); $("c_g" + i).textContent = (cc / acc).toFixed(2); lasA.push(acc); lasC.push(cc); } else { $("c_a" + i).textContent = "–"; $("c_g" + i).textContent = "–"; } }
-    if (lasA.length) out.push(`C. laser g⁽²⁾ = ${lasC.map((cc, i) => (cc / lasA[i]).toFixed(2)).join(", ")} (${tr("1이면 고전 빛", "1 means classical light")}; ${tr("Poisson 잡음 ±1/√C", "Poisson noise ±1/√C")})`);
+    if (lasA.length) out.push(`C. laser g⁽²⁾ = ${lasC.map((cc, i) => (cc / lasA[i]).toFixed(2)).join(", ")} (${tr("1이면 classical 빛", "1 means classical light")}; ${tr("Poisson noise ±1/√C", "Poisson noise ±1/√C")})`);
     F = { lasA, lasC, spX, spY, k };
     $("r11").textContent = out.join("\n");
     paint(f);

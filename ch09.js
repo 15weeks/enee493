@@ -23,7 +23,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
       const k = Math.sqrt(S.M); arrow(ctx, cx + tt * sc, cy + 14, cx + tt * sc + rr * sc * k, cy + 14, c.vio, 3);
       txt(ctx, tr("r·r = −R (겹치는 만큼)", "r·r = −R (overlapping part)"), cx + tt * sc + rr * sc * k / 2, cy + 34, { color: c.vio, size: 11, align: "center", w: "600" });
       dot(ctx, cx + tt * sc + rr * sc * k, cy + 14, 4.5, c.fa, c.ink);
-      txt(ctx, tr("진폭 더하기 (같은 사건인 부분)", "adding amplitudes (the identical part)"), p.x + 6, p.y + 14, { color: c.muted, size: 10.5 }); }
+      txt(ctx, tr("amplitude 더하기 (같은 사건인 부분)", "adding amplitudes (the identical part)"), p.x + 6, p.y + 14, { color: c.muted, size: 10.5 }); }
   });
   function upd() {
     const T = 1 - S.R, p11 = T * T + S.R * S.R - 2 * S.R * T * S.M, pd = T * T + S.R * S.R;
@@ -41,7 +41,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   const f = fig("cv2", w => (w >= 640 ? 320 : 340), (ctx, w, h, c) => {
     const box = { l: 50, t: 24, w: w - 66, h: h - 150 };
     const { X, Y } = axes(ctx, c, box, [-200, 200], [0, 1.1], { xt: [-200, -100, 0, 100, 200].map(v => [v, v + ""]), yt: [0, 0.5, 1], xlabel: tr("delay δτ (fs)", "delay δτ (fs)"), ylabel: tr("C / C_far", "C / C_far") });
-    line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1, [5, 4]); txt(ctx, tr("고전 한계 50%", "classical limit 50%"), box.l + box.w - 4, Y(0.5) - 5, { color: c.miss, size: 10.5, align: "right" });
+    line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1, [5, 4]); txt(ctx, tr("classical 한계 50%", "classical limit 50%"), box.l + box.w - 4, Y(0.5) - 5, { color: c.miss, size: 10.5, align: "right" });
     const pts = []; for (let i = 0; i <= 400; i++) { const t = -200 + i; pts.push([X(t), Y(1 - S.V * dipShape(t, S.bw))]); }
     line(ctx, pts, c.fa, 2.4);
     line(ctx, [[X(S.d), box.t], [X(S.d), box.t + box.h]], c.ink, 1, [3, 3]); dot(ctx, X(S.d), Y(1 - S.V * dipShape(S.d, S.bw)), 6, c.vio, c.ink);
@@ -63,7 +63,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.bw = +$("i2b").value; S.V = +$("i2v").value; S.d = +$("i2d").value; upd();
 })();
 
-/* ───────────── 3절: 고전 빛의 50% 한계 / §3 the classical 50% limit ───────────── */
+/* ───────────── 3절: classical 빛의 50% 한계 / §3 the classical 50% limit ───────────── */
 (function () {
   const S = { r: 1, run: true, ph: [], sum: 0, sum0: 0, n: 0 };
   const rng = makeRng(909);
@@ -71,17 +71,17 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   const f = fig("cv3", w => (stacked(w, 240, 2, 20) ? 520 : 260), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 20, 240);
     { const p = P[0], box = { l: p.x + 40, t: p.y + 24, w: p.w - 50, h: p.h - 62 }, I1 = 1, I2 = S.r, top = (I1 + I2) / 2 + Math.sqrt(I1 * I2);
-      const { X, Y } = axes(ctx, c, box, [0, 160], [0, top * 1.1], { xt: [], yt: [0], xlabel: tr("시간 (위상이 무작위로 바뀐다)", "time (the phase changes randomly)"), ylabel: tr("세기", "intensity") });
+      const { X, Y } = axes(ctx, c, box, [0, 160], [0, top * 1.1], { xt: [], yt: [0], xlabel: tr("시간 (phase가 무작위로 바뀐다)", "time (the phase changes randomly)"), ylabel: tr("세기", "intensity") });
       const i3 = [], i4 = []; S.ph.forEach((phi, i) => { const a = Math.sqrt(I1 * I2) * Math.sin(phi); i3.push([X(i), Y((I1 + I2) / 2 + a)]); i4.push([X(i), Y((I1 + I2) / 2 - a)]); });
       line(ctx, i3, c.sig, 1.4); line(ctx, i4, c.ok, 1.4);
       txt(ctx, tr("파랑 I₃, 초록 I₄", "blue I₃, green I₄"), box.l + box.w, box.t + 10, { color: c.muted, size: 10.5, align: "right" }); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 62 };
       const { X, Y } = axes(ctx, c, box, [0, 3], [0, 1.1], { xt: [], yt: [0, 0.5, 1], ylabel: tr("dip 깊이 V", "dip depth V") });
       const sim = S.n ? 1 - S.sum / S.sum0 : 0, theo = 2 * S.r / (1 + S.r) ** 2;
-      [[tr("고전 (모의)", "classical (sim)"), sim, c.miss], [tr("고전 (식)", "classical (formula)"), theo, c.line], [tr("photon", "photons"), 1, c.vio]].forEach(([nm, v, col], i) => { ctx.fillStyle = col; ctx.fillRect(X(i + 0.2), Y(v), X(0.6) - X(0), Y(0) - Y(v)); txt(ctx, (v * 100).toFixed(0) + "%", X(i + 0.5), Y(v) - 5, { color: c.ink, size: 10.5, align: "center", mono: true }); txt(ctx, nm, X(i + 0.5), Y(0) + 15, { color: c.ink, size: 10.5, align: "center" }); });
+      [[tr("classical (모의)", "classical (sim)"), sim, c.miss], [tr("classical (식)", "classical (formula)"), theo, c.line], [tr("photon", "photons"), 1, c.vio]].forEach(([nm, v, col], i) => { ctx.fillStyle = col; ctx.fillRect(X(i + 0.2), Y(v), X(0.6) - X(0), Y(0) - Y(v)); txt(ctx, (v * 100).toFixed(0) + "%", X(i + 0.5), Y(v) - 5, { color: c.ink, size: 10.5, align: "center", mono: true }); txt(ctx, nm, X(i + 0.5), Y(0) + 15, { color: c.ink, size: 10.5, align: "center" }); });
       line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1, [5, 4]); }
   });
-  function upd() { $("r3").textContent = `I₂/I₁ = ${S.r.toFixed(2)} → ${tr("고전 dip", "classical dip")} 2I₁I₂/(I₁+I₂)² = ${(2 * S.r / (1 + S.r) ** 2 * 100).toFixed(1)}% · ${tr("모의 평균", "simulated average")} ${S.n ? ((1 - S.sum / S.sum0) * 100).toFixed(1) : "–"}% (${S.n} ${tr("표본", "samples")}) · photon: 100%`; paint(f); }
+  function upd() { $("r3").textContent = `I₂/I₁ = ${S.r.toFixed(2)} → ${tr("classical dip", "classical dip")} 2I₁I₂/(I₁+I₂)² = ${(2 * S.r / (1 + S.r) ** 2 * 100).toFixed(1)}% · ${tr("모의 평균", "simulated average")} ${S.n ? ((1 - S.sum / S.sum0) * 100).toFixed(1) : "–"}% (${S.n} ${tr("sample", "samples")}) · photon: 100%`; paint(f); }
   const A = animate(f, dt => { step(dt); if (S.n % 30 === 0) upd(); }, () => S.run);
   bindRange("i3r", "o3r", v => v.toFixed(2), v => { S.r = v; S.sum = S.sum0 = S.n = 0; S.ph = []; for (let k = 0; k < 60; k++) step(0); upd(); A.kick(); });
   $("b3run").addEventListener("click", e => { S.run = !S.run; setPressed(e.currentTarget, S.run); e.currentTarget.textContent = S.run ? tr("멈춤", "Pause") : tr("재생", "Run"); A.kick(); });
@@ -101,7 +101,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
     line(ctx, a.map((r, i) => [a1.X(xs[i]), a1.Y(r[1])]), c.sig, 1.3); line(ctx, a.map((r, i) => [a1.X(xs[i]), a1.Y(r[2])]), c.ok, 1.3);
     const cmax = Math.max(...a.map(r => r[3])) * 1.12;
     const a2 = axes(ctx, c, bot, [0, xmax], [0, cmax], { xt: niceTicks(0, xmax, 6, v => v.toFixed(0)), yt: niceTicks(0, cmax, 4, v => v.toFixed(0)), xlabel: tr("stage 위치 x (µm, 2 µm/step)", "stage position x (µm, 2 µm/step)"), ylabel: tr("coincidence / 점", "coincidences / point") });
-    line(ctx, [[bot.l, a2.Y(F.B / 2)], [bot.l + bot.w, a2.Y(F.B / 2)]], c.miss, 1, [5, 4]); txt(ctx, tr("고전 한계 (B/2)", "classical limit (B/2)"), bot.l + bot.w - 4, a2.Y(F.B / 2) - 5, { color: c.miss, size: 10.5, align: "right" });
+    line(ctx, [[bot.l, a2.Y(F.B / 2)], [bot.l + bot.w, a2.Y(F.B / 2)]], c.miss, 1, [5, 4]); txt(ctx, tr("classical 한계 (B/2)", "classical limit (B/2)"), bot.l + bot.w - 4, a2.Y(F.B / 2) - 5, { color: c.miss, size: 10.5, align: "right" });
     const fp = []; for (let i = 0; i <= 400; i++) { const x = i / 400 * xmax; fp.push([a2.X(x), a2.Y(gfit(F, x))]); }
     line(ctx, fp, c.vio, 2);
     a.forEach((r, i) => { const e = Math.sqrt(r[3]); line(ctx, [[a2.X(xs[i]), a2.Y(r[3] + e)], [a2.X(xs[i]), a2.Y(Math.max(0, r[3] - e))]], c.line, 1); dot(ctx, a2.X(xs[i]), a2.Y(r[3]), 3, c.fa); });
@@ -121,13 +121,13 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
 (function () {
   const S = { R: 0.5, p: 10, m: 0.82, a: 0.01 };
   const f = fig("cv6", w => (w >= 640 ? 260 : 280), (ctx, w, h, c) => {
-    const T = 1 - S.R, fs = [[tr("splitter", "splitter"), 2 * S.R * T / (S.R ** 2 + T ** 2), c.sig], [tr("편광", "polarization"), Math.cos(S.p * Math.PI / 180) ** 2, c.ok], [tr("mode 겹침", "mode overlap"), S.m, c.vio], [tr("우연", "accidentals"), 1 / (1 + S.a), c.miss]];
+    const T = 1 - S.R, fs = [[tr("splitter", "splitter"), 2 * S.R * T / (S.R ** 2 + T ** 2), c.sig], [tr("polarization", "polarization"), Math.cos(S.p * Math.PI / 180) ** 2, c.ok], [tr("mode 겹침", "mode overlap"), S.m, c.vio], [tr("우연", "accidentals"), 1 / (1 + S.a), c.miss]];
     const V = fs.reduce((s, x) => s * x[1], 1), box = { l: 50, t: 24, w: w - 66, h: h - 62 };
     const { X, Y } = axes(ctx, c, box, [0, 5], [0, 1.08], { xt: [], yt: [0, 0.5, 1].map(v => [v, (v * 100).toFixed(0) + "%"]) });
     fs.forEach(([nm, v, col], i) => { ctx.fillStyle = col; ctx.fillRect(X(i + 0.2), Y(v), X(0.6) - X(0), Y(0) - Y(v)); txt(ctx, (v * 100).toFixed(1) + "%", X(i + 0.5), Y(v) - 5, { color: c.ink, size: 10.5, align: "center", mono: true }); txt(ctx, nm, X(i + 0.5), Y(0) + 15, { color: c.ink, size: 10.5, align: "center" }); });
     ctx.fillStyle = c.fa; ctx.fillRect(X(4.2), Y(V), X(0.6) - X(0), Y(0) - Y(V)); txt(ctx, "V = " + (V * 100).toFixed(1) + "%", X(4.5), Y(V) - 5, { color: c.ink, size: 11, align: "center", mono: true, w: "700" }); txt(ctx, tr("곱", "product"), X(4.5), Y(0) + 15, { color: c.ink, size: 10.5, align: "center", w: "700" });
     line(ctx, [[box.l, Y(0.795)], [box.l + box.w, Y(0.795)]], c.ok, 1.2, [6, 4]); txt(ctx, tr("S1 측정 79.5%", "S1 measured 79.5%"), box.l + 4, Y(0.795) - 5, { color: c.ok, size: 10.5 });
-    line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1, [5, 4]); txt(ctx, tr("고전 50%", "classical 50%"), box.l + 4, Y(0.5) - 5, { color: c.miss, size: 10.5 });
+    line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1, [5, 4]); txt(ctx, tr("classical 50%", "classical 50%"), box.l + 4, Y(0.5) - 5, { color: c.miss, size: 10.5 });
   });
   function upd() { const T = 1 - S.R, V = 2 * S.R * T / (S.R ** 2 + T ** 2) * Math.cos(S.p * Math.PI / 180) ** 2 * S.m / (1 + S.a); $("r6").textContent = `V = ${(V * 100).toFixed(1)}% (${tr("측정 S1", "measured S1")} 79.5%, ${tr("차이", "difference")} ${((V - 0.795) * 100).toFixed(1)} ${tr("%p", "points")})`; paint(f); }
   bindRange("i6r", "o6r", v => v.toFixed(2), v => { S.R = v; upd(); });
@@ -137,7 +137,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.R = +$("i6r").value; S.p = +$("i6p").value; S.m = +$("i6m").value; S.a = +$("i6a").value; upd();
 })();
 
-/* ───────────── 7절: 편광으로 dip 끄기 / §7 switching the dip off with polarization ───────────── */
+/* ───────────── 7절: polarization으로 dip 끄기 / §7 switching the dip off with polarization ───────────── */
 (function () {
   const S = { phi: 22.5 };
   const f = fig("cv7", w => (stacked(w, 240, 2, 20) ? 500 : 250), (ctx, w, h, c) => {
@@ -153,7 +153,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
         txt(ctx, nm, cx, cy + r + 20, { color: c.ink, size: 10.5, align: "center" }); });
       txt(ctx, `M = cos²(2φ) = ${M.toFixed(2)}`, p.x + p.w / 2, p.y + 18, { color: c.vio, size: 11.5, align: "center", w: "700", mono: true }); }
   });
-  function upd() { const M = Math.cos(2 * S.phi * Math.PI / 180) ** 2; $("r7").textContent = `φ = ${S.phi.toFixed(1)}° → ${tr("편광 차", "polarization difference")} ${(2 * S.phi).toFixed(0)}° → M = ${M.toFixed(2)} → V = 79.5% × M = ${(79.5 * M).toFixed(1)}%`; paint(f); }
+  function upd() { const M = Math.cos(2 * S.phi * Math.PI / 180) ** 2; $("r7").textContent = `φ = ${S.phi.toFixed(1)}° → ${tr("polarization 차", "polarization difference")} ${(2 * S.phi).toFixed(0)}° → M = ${M.toFixed(2)} → V = 79.5% × M = ${(79.5 * M).toFixed(1)}%`; paint(f); }
   bindRange("i7p", "o7p", v => v.toFixed(1) + "°", v => { S.phi = v; upd(); });
   S.phi = +$("i7p").value; upd();
 })();

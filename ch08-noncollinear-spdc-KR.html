@@ -15,19 +15,19 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 8장 · PART II</p>
   <h1>HOM - I</h1>
-  <p class="topic">non-collinear SPDC, emission cone, 두 photon 간섭계 정렬</p>
-  <p class="lead">9장에서는 beam splitter를 늘 함께 떠나는 두 photon을 본다: Hong-Ou-Mandel(HOM) dip. 두 photon이 편광, 도착 시간, 방향, 색 모든 면에서 구별되지 않아야만 된다. 이 장은 거기까지 가는 과정이다(Lab 2.3 전반). pair가 ±2.8°로 나가도록 결정을 기울이고, 회절 grating으로 그 방향을 표시하고, 무늬가 없어질 때까지 두 beam을 겹치고, 두 경로 길이를 몇 µm까지 맞춘다.</p>
+  <p class="topic">non-collinear SPDC, emission cone, 두 photon interferometer 정렬</p>
+  <p class="lead">9장에서는 beam splitter를 늘 함께 떠나는 두 photon을 본다: Hong-Ou-Mandel(HOM) dip. 두 photon이 polarization, 도착 시간, 방향, 색 모든 면에서 구별되지 않아야만 된다. 이 장은 거기까지 가는 과정이다(Lab 2.3 전반). pair가 ±2.8°로 나가도록 crystal을 기울이고, diffraction grating으로 그 방향을 표시하고, fringe가 없어질 때까지 두 beam을 겹치고, 두 경로 길이를 몇 µm까지 맞춘다.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: emission cone, Ronchi grating, 구별 불가능, near와 far field, 경로 길이, stage, 결합, HOM 미리 보기, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: emission cone, Ronchi grating, 구별 불가능, near와 far field, 경로 길이, stage, coupling, HOM 미리 보기, 실험" style="font-family: var(--sans);">
       <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 74H70" stroke="#6b4fd8" stroke-width="3"/><path d="M70 74L118 54M70 74L118 94" stroke="#a01818" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① emission cone</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">±2.8° · 1절</text></g></a>
       <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="40" cy="74" r="4" fill="#6b4fd8"/><circle cx="56" cy="74" r="6" fill="#6b4fd8"/><circle cx="70" cy="74" r="8" fill="#6b4fd8"/><circle cx="84" cy="74" r="6" fill="#6b4fd8"/><circle cx="100" cy="74" r="4" fill="#6b4fd8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Ronchi grating</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">±3차 · 2절</text></g></a>
-      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="64" font-size="11" text-anchor="middle" fill="var(--ink)">편광 · 시간</text><text x="70" y="82" font-size="11" text-anchor="middle" fill="var(--ink)">방향 · 색</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 구별 불가능</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">3절</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="64" font-size="11" text-anchor="middle" fill="var(--ink)">polarization · 시간</text><text x="70" y="82" font-size="11" text-anchor="middle" fill="var(--ink)">방향 · 색</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 구별 불가능</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">3절</text></g></a>
       <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><ellipse cx="70" cy="72" rx="34" ry="24" fill="#6b4fd8" opacity="0.5"/><path d="M50 52V92M60 50V94M70 48V96M80 50V94M90 52V92" stroke="var(--ink)" stroke-width="1" opacity="0.5"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ zero fringe</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">NF와 FF · 4절</text></g></a>
       <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 92Q24 48 34 92Q66 92 76 48Q86 92 118 92" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 같은 경로</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">5–6절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m8-arrow)"/><path d="M310 82H322" marker-end="url(#m8-arrow)"/><path d="M464 82H476" marker-end="url(#m8-arrow)"/><path d="M618 82H630" marker-end="url(#m8-arrow)"/></g>
-      <a href="#s7"><rect x="16" y="144" width="300" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="166" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">2025 실제: 각 fiber에 ~22%</text><text x="166" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">결합과 균형 · 7절</text></a>
+      <a href="#s7"><rect x="16" y="144" width="300" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="166" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">2025 실제: 각 fiber에 ~22%</text><text x="166" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">coupling과 균형 · 7절</text></a>
       <a href="#s8"><rect x="330" y="144" width="200" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="430" y="170" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">왜 중요한가: r² + t² = 0</text><text x="430" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">HOM 미리 보기 · 8절</text></a>
       <a href="#s9"><rect x="544" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="654" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 2.3 전반</text><text x="654" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9 · 절차 10 · 분석 11절</text></a>
     </svg>
@@ -40,26 +40,26 @@
   <div class="ask"><p class="tag">알고 싶은 것</p><p>7장에서는 pair가 pump 방향으로 나갔다. 서로 다른 거울로 보내려면 어떻게 ±2.8°로 나가게 할까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>non-collinear</dt><dd>signal과 idler가 pump에 대해 ±α 각도로, pump를 둘러싼 원뿔 위로 나간다.</dd>
-    <dt>α</dt><dd>원뿔의 반각. 결정 안 α<sub>in</sub>, 밖 sin α<sub>out</sub> = n<sub>o</sub> sin α<sub>in</sub>.</dd>
+    <dt>α</dt><dd>원뿔의 반각. crystal 안 α<sub>in</sub>, 밖 sin α<sub>out</sub> = n<sub>o</sub> sin α<sub>in</sub>.</dd>
     <dt>Δθ</dt><dd>collinear 각(28.82°, 안)보다 더 기울인 양.</dd>
   </dl></div>
   <div class="eq" data-tex="\vec k_p = \vec k_s + \vec k_i \;\Rightarrow\; \frac{\Cv{n_e(\theta,405)}}{405} = 2\,\frac{\Cr{n_o(810)}}{810}\cos\alpha_{\text{in}} \;\Rightarrow\; \cos\alpha_{\text{in}} = \frac{\Cv{n_e(\theta,405)}}{\Cr{n_o(810)}}"></div>
-  <ul class="legend"><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> pump 굴절률 (θ가 크면 작아진다)</li><li><b class="c-fa">n<sub>o</sub>(810)</b> signal/idler 굴절률</li></ul>
-  <p class="say">말로: 운동량은 화살표처럼 더해져야 한다. collinear 각에서는 810 nm 화살표 두 개가 pump 방향으로 나란하다. 결정을 조금 더 기울이면 pump의 k가 2k<sub>810</sub>보다 짧아져서, 두 화살표가 벌어져야 맞는다: photon이 원뿔 위로 나간다. 반대로 기울이면 맞는 짝이 없다(7장 2절).</p>
+  <ul class="legend"><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> pump refractive index (θ가 크면 작아진다)</li><li><b class="c-fa">n<sub>o</sub>(810)</b> signal/idler refractive index</li></ul>
+  <p class="say">쉽게 말하면: 운동량은 화살표처럼 더해져야 한다. collinear 각에서는 810 nm 화살표 두 개가 pump 방향으로 나란하다. crystal을 조금 더 기울이면 pump의 k가 2k<sub>810</sub>보다 짧아져서, 두 화살표가 벌어져야 맞는다: photon이 원뿔 위로 나간다. 반대로 기울이면 맞는 짝이 없다(7장 2절).</p>
   <div class="calc">
     <p class="h">예제: 수업 장치, 밖에서 α = 2.8°</p>
     <div class="eq" data-tex="\Delta\theta = +0.363^\circ\ (\text{안}) \;\Rightarrow\; \alpha_{\text{in}} = 1.68^\circ,\ \ \alpha_{\text{out}} = 2.79^\circ"></div>
-    <div class="mean"><b>→ 뜻.</b> 결정을 1/3도만 기울여도 2.8° 원뿔이 열린다. pair는 원뿔의 반대편으로 나온다: 한 photon이 위 거울로 가면 짝은 아래 거울로 간다. 수업의 결정은 405/810 nm용 3.0 mm Type I BBO다(사진).</div>
+    <div class="mean"><b>→ 뜻.</b> crystal을 1/3도만 기울여도 2.8° 원뿔이 열린다. pair는 원뿔의 반대편으로 나온다: 한 photon이 위 거울로 가면 짝은 아래 거울로 간다. 수업의 crystal은 405/810 nm용 3.0 mm Type I BBO다(사진).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δθ = 0: 원뿔이 닫힌다(collinear, 7장).</li><li>α<sub>out</sub>가 2.8° 점선에 닿을 때까지 Δθ를 올린다: 약 +0.36°.</li><li>Δθ &lt; 0: degenerate pair가 전혀 없다.</li></ol></div>
-    <div class="ctl"><label>결정 기울기 Δθ (안) <input type="range" id="i1d" min="-0.1" max="1" step="0.005" value="0.2"><output id="o1d"></output></label></div>
-    <canvas id="cv1" aria-label="pump, signal, idler의 운동량 화살표와 원뿔 반각; 결정 기울기에 따른 밖의 원뿔 각"></canvas>
+    <div class="ctl"><label>crystal 기울기 Δθ (안) <input type="range" id="i1d" min="-0.1" max="1" step="0.005" value="0.2"><output id="o1d"></output></label></div>
+    <canvas id="cv1" aria-label="pump, signal, idler의 운동량 화살표와 원뿔 반각; crystal 기울기에 따른 밖의 원뿔 각"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
   <div class="photos two">
-    <figure class="photo fit"><img src="assets/img/ch08/bbo-nlcq3.jpg" alt="Thorlabs NLCQ3 BBO 결정, 405/810 nm, 두께 3.0 mm, Type I"><figcaption>결정: 405 → 810 nm용 Type I BBO, 두께 3.0 mm (6장부터 쓴 L = 3 mm).<span class="src">출처: Lab 2.3 slide 13</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch08/hom-setup.jpg" alt="한쪽 끝에서 본 HOM table"><figcaption>HOM table (사진이 옆으로 누워 있다): 두 SPDC 경로가 beam splitter와 검출기로 간다.<span class="src">출처: Lab 2.3 slide 22</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch08/bbo-nlcq3.jpg" alt="Thorlabs NLCQ3 BBO crystal, 405/810 nm, 두께 3.0 mm, Type I"><figcaption>crystal: 405 → 810 nm용 Type I BBO, 두께 3.0 mm (6장부터 쓴 L = 3 mm).<span class="src">출처: Lab 2.3 slide 13</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/hom-setup.jpg" alt="한쪽 끝에서 본 HOM table"><figcaption>HOM table (사진이 옆으로 누워 있다): 두 SPDC 경로가 beam splitter와 detector로 간다.<span class="src">출처: Lab 2.3 slide 22</span></figcaption></figure>
   </div>
   <p class="key"><b>기억할 한 줄.</b> cos α<sub>in</sub> = n<sub>e</sub>(θ, 405)/n<sub>o</sub>(810). +0.36° 기울이면 2.8° 원뿔이 열린다.</p>
 </section>
@@ -70,10 +70,10 @@
   <div class="ask"><p class="tag">알고 싶은 것</p><p>SPDC photon은 눈에 보이지 않는다. 보이지 않는 방향으로 거울과 collimator를 어떻게 겨눌까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>Ronchi grating</dt><dd>검은 줄과 투명한 줄이 반반인 줄무늬 grating. 우리 것: 40줄/mm, d = 25 µm.</dd>
-    <dt>차수 n</dt><dd>sin θ<sub>n</sub> = nλ/d 방향의 회절 beam(5장). 반반 grating에서는 짝수 차수가 사라진다.</dd>
+    <dt>차수 n</dt><dd>sin θ<sub>n</sub> = nλ/d 방향의 diffraction beam(5장). 반반 grating에서는 짝수 차수가 사라진다.</dd>
   </dl></div>
   <div class="eq" data-tex="\sin\theta_n = \frac{n\,\lambda}{d}: \quad n = 3,\ \lambda = 405\ \text{nm},\ d = 25\ \mu\text{m} \;\Rightarrow\; \theta_3 = 2.79^\circ, \qquad \frac{I_n}{I_0} = \mathrm{sinc}^2\!\Big(\frac{n}{2}\Big)"></div>
-  <p class="say">말로: BBO 바로 뒤에 grating을 두면 pump 자체가 보이는 보라 beam 부채로 갈라진다. ±3차는 SPDC 원뿔과 같은 2.79°로 나간다. 모든 거울, beam splitter, 두 collimator를 이 두 보라 beam에 맞춘다. 그런 다음 grating을 빼면 보이지 않는 810 nm pair가 같은 길을 따라간다.</p>
+  <p class="say">쉽게 말하면: BBO 바로 뒤에 grating을 두면 pump 자체가 보이는 보라 beam 부채로 갈라진다. ±3차는 SPDC 원뿔과 같은 2.79°로 나간다. 모든 거울, beam splitter, 두 collimator를 이 두 보라 beam에 맞춘다. 그런 다음 grating을 빼면 보이지 않는 810 nm pair가 같은 길을 따라간다.</p>
   <div class="calc">
     <p class="h">예제: 기준 beam은 얼마나 밝을까?</p>
     <div class="eq" data-tex="\frac{I_{\pm1}}{I_0} = 0.405, \qquad \frac{I_{\pm2}}{I_0} = 0, \qquad \frac{I_{\pm3}}{I_0} = 0.045"></div>
@@ -85,11 +85,11 @@
       <label>grating <input type="range" id="i2N" min="20" max="80" step="1" value="40"><output id="o2N"></output></label>
       <div class="seg" id="g2"><span>λ</span><button type="button" data-v="405" aria-pressed="true">405 nm</button><button type="button" data-v="810" aria-pressed="false">810 nm</button></div>
     </div>
-    <canvas id="cv2" aria-label="부채처럼 퍼지는 Ronchi grating의 회절 차수, 2.8°의 SPDC 원뿔 선, 차수마다의 세기"></canvas>
+    <canvas id="cv2" aria-label="부채처럼 퍼지는 Ronchi grating의 diffraction 차수, 2.8°의 SPDC 원뿔 선, 차수마다의 세기"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
   <div class="photos two">
-    <figure class="photo"><img src="assets/img/ch08/ronchi-orders.jpg" alt="card 위의 보라 회절 점들"><figcaption>card 위의 차수 n = −3 … 3.<span class="src">출처: Lab 2.3 slide 24</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/ronchi-orders.jpg" alt="card 위의 보라 diffraction 점들"><figcaption>card 위의 차수 n = −3 … 3.<span class="src">출처: Lab 2.3 slide 24</span></figcaption></figure>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 3 × 405 nm / 25 µm = 2.79°: grating의 ±3차가 SPDC 방향을 그린다.</p>
 </section>
@@ -101,19 +101,19 @@
   <div class="tbl"><table>
     <thead><tr><th>구별되는 점</th><th>Lab 2.3의 손잡이</th><th>얼마나 정확히</th></tr></thead>
     <tbody>
-      <tr><td><b>편광</b></td><td>λ/2는 모두 fast axis 수직, polarizer는 수평 (SPDC photon은 H)</td><td>90° 차이면 효과가 완전히 사라진다</td></tr>
+      <tr><td><b>polarization</b></td><td>λ/2는 모두 fast axis 수직, polarizer는 수평 (SPDC photon은 H)</td><td>90° 차이면 효과가 완전히 사라진다</td></tr>
       <tr><td><b>도착 시간</b> (경로 길이)</td><td>M2 아래 translation stage (5–6절)</td><td>~33 µm coherence length에 비해 몇 µm</td></tr>
-      <tr><td><b>방향과 위치</b></td><td>M2, M3 (위치, near field), M4, M5 (각도, far field) (4절)</td><td>beam 안에 무늬가 없게</td></tr>
+      <tr><td><b>방향과 위치</b></td><td>M2, M3 (위치, near field), M4, M5 (각도, far field) (4절)</td><td>beam 안에 fringe가 없게</td></tr>
       <tr><td><b>색</b> (spectrum)</td><td>두 팔 모두 810 nm, 20 nm bandpass filter</td><td>두 팔에 같은 필터</td></tr>
     </tbody>
   </table></div>
-  <p class="say">말로: 어느 성질이든 photon이 어느 입구에서 왔는지 알려 주면, coincidence가 되는 두 길이 더는 간섭하지 않는다(8절). 줄마다 따로 맞춰야 하고, 4절과 5절의 정렬은 pair보다 훨씬 밝은 laser 빛으로 한다.</p>
+  <p class="say">쉽게 말하면: 어느 성질이든 photon이 어느 입구에서 왔는지 알려 주면, coincidence가 되는 두 길이 더는 간섭하지 않는다(8절). 줄마다 따로 맞춰야 하고, 4절과 5절의 정렬은 pair보다 훨씬 밝은 laser 빛으로 한다.</p>
   <div class="calc">
     <p class="h">예제: 한 팔을 망친 polarizer (2025년 가을)</p>
     <div class="eq" data-tex="\text{오른쪽 팔} \approx 20\text{k/s} \quad\text{vs}\quad \text{왼쪽 팔} \approx 100\text{k/s} \;\xrightarrow{\text{polarizer 제거}}\; \text{count가 크게 오름}"></div>
     <div class="mean"><b>→ 뜻.</b> 수업에서 한 팔의 polarizer가 photon 대부분을 잃게 하고 있었다. 두 팔이 달라도 photon이 구별되지는 않지만, coincidence를 잃어 dip이 보기 어려워진다.</div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 같은 편광, 같은 도착 시간, 같은 방향, 같은 spectrum. 각각 손잡이 하나.</p>
+  <p class="key"><b>기억할 한 줄.</b> 같은 polarization, 같은 도착 시간, 같은 방향, 같은 spectrum. 각각 손잡이 하나.</p>
 </section>
 
 <!-- 4 -->
@@ -126,15 +126,15 @@
     <dt>zero fringe</dt><dd>두 beam이 정확히 나란함: 줄무늬 없이 spot 전체가 함께 밝아지고 어두워진다.</dd>
   </dl></div>
   <div class="eq" data-tex="I(x) = I_1 + I_2 + 2\sqrt{I_1I_2}\cos\Big(\frac{2\pi}{\lambda}\,\Cr{\theta}\,x + \phi\Big) \;\Rightarrow\; \Lambda = \frac{\lambda}{\Cr{\theta}}"></div>
-  <ul class="legend"><li><b class="c-fa">θ</b> 두 beam 사이 각</li><li><b>Λ</b> 무늬 간격</li><li><b>φ</b> 경로 위상 (온도에 따라 흘러간다)</li></ul>
-  <p class="say">말로: 작은 각 θ로 만나는 두 beam은 간격 λ/θ의 곧은 무늬를 만든다. 각이 작을수록 무늬가 넓어지고, θ = 0이면 무늬 하나가 spot 전체를 채운다. M2, M3로 near field camera에서 spot을 겹치고(위치), beam splitter 가까운 M4, M5로 무늬를 없앤다(각도). 잘 맞으면 φ가 흘러갈 때 줄무늬가 옆으로 미끄러지지 않고 spot 전체가 깜박인다.</p>
+  <ul class="legend"><li><b class="c-fa">θ</b> 두 beam 사이 각</li><li><b>Λ</b> fringe 간격</li><li><b>φ</b> 경로 phase (온도에 따라 흘러간다)</li></ul>
+  <p class="say">쉽게 말하면: 작은 각 θ로 만나는 두 beam은 간격 λ/θ의 곧은 fringe를 만든다. 각이 작을수록 fringe가 넓어지고, θ = 0이면 fringe 하나가 spot 전체를 채운다. M2, M3로 near field camera에서 spot을 겹치고(위치), beam splitter 가까운 M4, M5로 fringe를 없앤다(각도). 잘 맞으면 φ가 흘러갈 때 줄무늬가 옆으로 미끄러지지 않고 spot 전체가 깜박인다.</p>
   <div class="calc">
     <p class="h">예제: "zero fringe"는 얼마나 나란한가? (405 nm 정렬 beam)</p>
     <div class="eq" data-tex="\theta = 1\ \text{mrad} \Rightarrow \Lambda = 0.41\ \text{mm}; \qquad \theta = 0.1\ \text{mrad} \Rightarrow \Lambda = 4.1\ \text{mm}\ (\text{beam보다 넓다})"></div>
-    <div class="mean"><b>→ 뜻.</b> ~2 mm spot 안에 무늬가 하나도 안 되게 하려면 두 beam이 약 0.2 mrad(0.01°)까지 나란해야 한다. 그래서 instruction이 near field와 zero fringe 단계를 여러 번 되풀이하게 한다.</div>
+    <div class="mean"><b>→ 뜻.</b> ~2 mm spot 안에 fringe가 하나도 안 되게 하려면 두 beam이 약 0.2 mrad(0.01°)까지 나란해야 한다. 그래서 instruction이 near field와 zero fringe 단계를 여러 번 되풀이하게 한다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>기울기 x = 1 mrad: near field에 세로 줄무늬, far field에 점 두 개.</li><li>기울기를 0으로: far field 점이 합쳐지고 줄무늬가 하나로 열린다.</li><li>어긋남 x = 0.8 mm: near field에 spot 두 개, 겹친 곳에만 무늬.</li><li><b>drift</b>: 기울어 있으면 줄무늬가 미끄러지고, 나란하면 spot이 깜박인다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>기울기 x = 1 mrad: near field에 세로 줄무늬, far field에 점 두 개.</li><li>기울기를 0으로: far field 점이 합쳐지고 줄무늬가 하나로 열린다.</li><li>어긋남 x = 0.8 mm: near field에 spot 두 개, 겹친 곳에만 fringe.</li><li><b>drift</b>: 기울어 있으면 줄무늬가 미끄러지고, 나란하면 spot이 깜박인다.</li></ol></div>
     <div class="ctl">
       <label>기울기 x <input type="range" id="i4tx" min="-2" max="2" step="0.05" value="1"><output id="o4tx"></output></label>
       <label>기울기 y <input type="range" id="i4ty" min="-2" max="2" step="0.05" value="0"><output id="o4ty"></output></label>
@@ -149,42 +149,42 @@
     <figure class="photo"><img src="assets/img/ch08/nf-beam2.jpg" alt="near field, bull's eye 가운데의 beam 2"><figcaption>near field, beam 2만: 같은 중심.<span class="src">출처: Lab 2.3 slide 34</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch08/ff-beam1.jpg" alt="far field, beam 1"><figcaption>far field, beam 1.<span class="src">출처: Lab 2.3 slide 34</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch08/ff-beam2.jpg" alt="far field, beam 2"><figcaption>far field, beam 2: 같은 점 = 같은 방향.<span class="src">출처: Lab 2.3 slide 34</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch08/camera-fringes.jpg" alt="camera의 세로 무늬를 보여 주는 노트북"><figcaption>마지막 zero fringe 조정 전 Thorlabs Zelux camera의 무늬.<span class="src">출처: Lab 2.3 slide 25</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch08/student-zero-fringe.jpg" alt="무늬가 거의 없는 겹친 spot"><figcaption>2025년 가을 "zero fringe 첫 시도": 먼지가 만든 희미한 고리만 남았다.<span class="src">출처: 2025년 가을 Module 2 학생 폴더</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/camera-fringes.jpg" alt="camera의 세로 fringe를 보여 주는 노트북"><figcaption>마지막 zero fringe 조정 전 Thorlabs Zelux camera의 fringe.<span class="src">출처: Lab 2.3 slide 25</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch08/student-zero-fringe.jpg" alt="fringe가 거의 없는 겹친 spot"><figcaption>2025년 가을 "zero fringe 첫 시도": 먼지가 만든 희미한 고리만 남았다.<span class="src">출처: 2025년 가을 Module 2 학생 폴더</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> near field = 위치 (M2, M3). far field와 무늬 = 각도 (M4, M5). zero fringe: Λ = λ/θ가 beam보다 넓다.</p>
+  <p class="key"><b>기억할 한 줄.</b> near field = 위치 (M2, M3). far field와 fringe = 각도 (M4, M5). zero fringe: Λ = λ/θ가 beam보다 넓다.</p>
 </section>
 
 <!-- 5 -->
 <section id="s5">
   <h2 data-short="같은 경로: threshold 위/아래"><span class="no">5</span>같은 경로 길이: threshold 위와 아래의 laser</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>결정에서 beam splitter까지 두 경로는 각각 수십 cm다. 어떻게 몇 µm까지 같게 할까?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>crystal에서 beam splitter까지 두 경로는 각각 수십 cm다. 어떻게 몇 µm까지 같게 할까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>coherence length</dt><dd>무늬가 살아남는 경로 차: l<sub>c</sub> ≈ λ²/Δλ (5장 6절).</dd>
-    <dt>되살아남</dt><dd>laser에 등간격 mode가 여러 개 있으면 경로 차 2nL마다 무늬가 돌아온다.</dd>
+    <dt>coherence length</dt><dd>fringe가 살아남는 경로 차: l<sub>c</sub> ≈ λ²/Δλ (5장 6절).</dd>
+    <dt>되살아남</dt><dd>laser에 등간격 mode가 여러 개 있으면 경로 차 2nL마다 fringe가 돌아온다.</dd>
   </dl></div>
   <div class="eq" data-tex="V(\Delta) = \frac{\big|\sum_k I_k\,e^{\,i2\pi\Delta/\lambda_k}\big|}{\sum_k I_k}, \qquad \text{multimode: } \Delta = 2nL \text{마다 되살아남}, \qquad \text{넓은 띠: } l_c = \frac{\lambda^2}{\Delta\lambda}"></div>
-  <p class="say">말로: 2장과 5장의 생각과 같다. threshold 위에서 보라 diode는 Δλ = λ²/(2nL) 간격의 mode가 몇 개 있어서 경로 2nL마다 무늬가 돌아온다: 어느 되살아남이 진짜 0인지 알려 주지 못한다. threshold 아래의 빛은 띠가 넓어서 무늬가 stage의 한 위치에만 나타난다: 두 경로가 같은 곳. 그것으로 0을 찾고 SPDC로 바꾼다.</p>
+  <p class="say">쉽게 말하면: 2장과 5장의 생각과 같다. threshold 위에서 보라 diode는 Δλ = λ²/(2nL) 간격의 mode가 몇 개 있어서 경로 2nL마다 fringe가 돌아온다: 어느 되살아남이 진짜 0인지 알려 주지 못한다. threshold 아래의 빛은 띠가 넓어서 fringe가 stage의 한 위치에만 나타난다: 두 경로가 같은 곳. 그것으로 0을 찾고 SPDC로 바꾼다.</p>
   <div class="calc">
     <p class="h">예제: 5장의 보라 diode (nL ≈ 1.2 mm)</p>
     <div class="eq" data-tex="\Delta\lambda = \frac{(405\ \text{nm})^2}{2\times1.2\ \text{mm}} = 0.068\ \text{nm}, \qquad \text{되살아남: } 2nL = 2.4\ \text{mm 경로} = 1.2\ \text{mm stage}"></div>
-    <div class="mean"><b>→ 뜻.</b> slide에서는 stage가 ~1.2 mm 움직일 때마다 무늬가 돌아온다. stage를 x 움직이면 경로가 2x 바뀌고(거울이 beam을 되돌린다) nL ≈ 1.2 mm라면 맞는다. 5장의 cavity와 같다(0.42–0.5 mm × n = 2.53). threshold 아래의 ~2 nm 폭 spectrum은 l<sub>c</sub> ≈ 80 µm: 한 위치뿐.</div>
+    <div class="mean"><b>→ 뜻.</b> slide에서는 stage가 ~1.2 mm 움직일 때마다 fringe가 돌아온다. stage를 x 움직이면 경로가 2x 바뀌고(거울이 beam을 되돌린다) nL ≈ 1.2 mm라면 맞는다. 5장의 cavity와 같다(0.42–0.5 mm × n = 2.53). threshold 아래의 ~2 nm 폭 spectrum은 l<sub>c</sub> ≈ 80 µm: 한 위치뿐.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>threshold 위</b>: stage를 움직이면 0, ±1.2 mm, …에서 가시도가 높다.</li><li><b>threshold 아래</b>: 봉우리 하나뿐. 그곳이 같은 경로 위치다.</li><li><b>SPDC, 20 nm 필터</b>: 더 좁은 봉우리(~33 µm): HOM dip이 나타날 곳(9장).</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>threshold 위</b>: stage를 움직이면 0, ±1.2 mm, …에서 가시도가 높다.</li><li><b>threshold 아래</b>: peak 하나뿐. 그곳이 같은 경로 위치다.</li><li><b>SPDC, 20 nm filter</b>: 더 좁은 peak(~33 µm): HOM dip이 나타날 곳(9장).</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g5"><span>빛</span><button type="button" data-v="above" aria-pressed="true">threshold 위 laser</button><button type="button" data-v="below" aria-pressed="false">threshold 아래</button><button type="button" data-v="spdc" aria-pressed="false">SPDC, 20 nm</button></div>
       <label>stage x <input type="range" id="i5x" min="-1.5" max="1.5" step="0.002" value="0.2"><output id="o5x"></output></label>
       <div class="seg" id="g5z"><span>확대</span><button type="button" data-v="wide" aria-pressed="true">±1.5 mm</button><button type="button" data-v="near" aria-pressed="false">±0.1 mm</button></div>
     </div>
-    <canvas id="cv5" aria-label="고른 빛의 stage 위치에 따른 무늬 가시도와 지금 위치의 camera 무늬"></canvas>
+    <canvas id="cv5" aria-label="고른 빛의 stage 위치에 따른 fringe 가시도와 지금 위치의 camera fringe"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
   <div class="photos two">
-    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/above-threshold-strip.jpg" alt="stage 0.2 mm 간격의 camera 화면 9장; 둘째와 여덟째에서 무늬가 뚜렷"><figcaption>threshold 위 laser, stage 0.2 mm 간격: 0.2 mm와 1.4 mm에서 무늬가 뚜렷하다(1.2 mm 차).<span class="src">출처: Lab 2.3 slide 30</span></figcaption></figure>
-    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/below-threshold-strip.jpg" alt="camera 화면 8장; 7번만 무늬가 뚜렷"><figcaption>threshold 아래 laser, stage 여러 위치: 한 화면(7)에서만 무늬가 뚜렷하다.<span class="src">출처: Lab 2.3 slide 32</span></figcaption></figure>
+    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/above-threshold-strip.jpg" alt="stage 0.2 mm 간격의 camera 화면 9장; 둘째와 여덟째에서 fringe가 뚜렷"><figcaption>threshold 위 laser, stage 0.2 mm 간격: 0.2 mm와 1.4 mm에서 fringe가 뚜렷하다(1.2 mm 차).<span class="src">출처: Lab 2.3 slide 30</span></figcaption></figure>
+    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/below-threshold-strip.jpg" alt="camera 화면 8장; 7번만 fringe가 뚜렷"><figcaption>threshold 아래 laser, stage 여러 위치: 한 화면(7)에서만 fringe가 뚜렷하다.<span class="src">출처: Lab 2.3 slide 32</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> multimode laser: 2nL마다 무늬, 0을 찾는 데는 쓸모없다. 넓은 띠의 빛: 같은 경로에서만 무늬.</p>
+  <p class="key"><b>기억할 한 줄.</b> multimode laser: 2nL마다 fringe, 0을 찾는 데는 쓸모없다. 넓은 띠의 빛: 같은 경로에서만 fringe.</p>
 </section>
 
 <!-- 6 -->
@@ -192,7 +192,7 @@
   <h2 data-short="translation stage"><span class="no">6</span>translation stage: 2 µm 걸음</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>0을 찾은 뒤, 폭 ~33 µm의 모양을 그리려면 stage를 얼마나 잘게 움직여야 할까?</p></div>
   <div class="eq" data-tex="\text{걸음 } 0.002\ \text{mm} = 2\ \mu\text{m stage} \;(\approx 4\ \mu\text{m 경로}) \;\Rightarrow\; \frac{33\ \mu\text{m}}{4\ \mu\text{m}} \approx \text{점 } 8\text{개}"></div>
-  <p class="say">말로: Thorlabs stage(KST201 controller, Kinesis program)가 거울 M2를 싣고 있다. Home으로 보내고, 6.57 mm(HOM 위치 바로 아래)로 옮기고, jog 걸음을 0.002 mm로 두고 한 걸음씩 간다. 2025년 가을 수업은 HOM 최소를 6.57 mm에서 찾았고, instruction은 "6.58 mm 근처"라고 한다. 날마다 조금 달라지는 것은 보통이다.</p>
+  <p class="say">쉽게 말하면: Thorlabs stage(KST201 controller, Kinesis program)가 거울 M2를 싣고 있다. Home으로 보내고, 6.57 mm(HOM 위치 바로 아래)로 옮기고, jog 걸음을 0.002 mm로 두고 한 걸음씩 간다. 2025년 가을 수업은 HOM 최소를 6.57 mm에서 찾았고, instruction은 "6.58 mm 근처"라고 한다. 날마다 조금 달라지는 것은 보통이다.</p>
   <div class="photos">
     <figure class="photo fit"><img src="assets/img/ch08/stage.jpg" alt="motor translation stage"><figcaption>motor로 움직이는 translation stage.<span class="src">출처: Lab 2.3 slide 26</span></figcaption></figure>
     <figure class="photo fit"><img src="assets/img/ch08/stage-controller.jpg" alt="KST201 stepper motor controller"><figcaption>KST201 stepper motor controller.<span class="src">출처: Lab 2.3 slide 26</span></figcaption></figure>
@@ -204,17 +204,17 @@
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="실제 data: fiber 결합"><span class="no">7</span>실제 data: fiber에 들어가는 빛 (2025년 가을)</h2>
+  <h2 data-short="실제 data: fiber coupling"><span class="no">7</span>실제 data: fiber에 들어가는 빛 (2025년 가을)</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>grating beam으로 시험하면 각 multimode fiber에 얼마나 들어가고, 두 팔은 균형이 맞을까?</p></div>
-  <div class="eq" data-tex="\eta_{\text{결합}} = \frac{P_{\text{fiber 뒤}} - P_{\text{주변}}}{P_{\text{collimator 앞}} - P_{\text{주변}}}"></div>
-  <p class="say">말로: collimator 바로 앞과 fiber 끝에서 보라 power를 재고, beam을 막았을 때 meter가 읽는 값(방 빛)을 뺀다. 그 비가 그 팔의 결합 효율이다.</p>
+  <div class="eq" data-tex="\eta_{\text{coupling}} = \frac{P_{\text{fiber 뒤}} - P_{\text{주변}}}{P_{\text{collimator 앞}} - P_{\text{주변}}}"></div>
+  <p class="say">쉽게 말하면: collimator 바로 앞과 fiber 끝에서 보라 power를 측정하고, beam을 막았을 때 meter가 읽는 값(방 빛)을 뺀다. 그 비가 그 팔의 coupling 효율이다.</p>
   <div class="calc">
     <p class="h">예제: Lab 2.3 보고서, 표 1 (µW)</p>
     <div class="eq" data-tex="\text{오른쪽: } \frac{6.8 - 1.3}{30 - 4} = 21\%, \qquad \text{왼쪽: } \frac{10.5 - 0.6}{48 - 4} = 22.5\%"></div>
     <div class="mean"><b>→ 뜻.</b> 두 팔 모두 빛의 약 1/5이 들어간다: 정렬 beam으로 multimode fiber에 넣는 데 무난하다. 주변 빛을 빼지 않은 수업의 단순한 비(22.7%, 21.9%)도 비슷하다. 왼쪽 팔은 collimator 앞에 빛이 더 많았을 뿐이다.</div>
   </div>
   <div class="stage">
-    <div class="ctl"><div class="seg" id="g7"><span>보기</span><button type="button" data-v="raw" aria-pressed="true">잰 그대로</button><button type="button" data-v="sub" aria-pressed="false">주변 빛 뺌</button></div></div>
+    <div class="ctl"><div class="seg" id="g7"><span>보기</span><button type="button" data-v="raw" aria-pressed="true">측정한 그대로</button><button type="button" data-v="sub" aria-pressed="false">주변 빛 뺌</button></div></div>
     <canvas id="cv7" aria-label="두 팔의 collimator 앞과 fiber 뒤 2025 power 막대"></canvas>
     <div class="read" id="r7" aria-live="polite"></div>
     <p class="src">Data: Student-report/…/Module 2/Lab 2.3 Non-collinear SPDC Lab Report.docx 표 1 (실험 2025-10-08). 숫자: tools/ch08_numbers.py 5번.</p>
@@ -231,10 +231,10 @@
       <g transform="translate(20,20)"><rect width="170" height="130" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 25L140 105" stroke="var(--muted)" stroke-width="3"/><path d="M85 10V60M85 60H160" stroke="#a01818" stroke-width="2"/><path d="M10 65H85M85 65V120" stroke="#a01818" stroke-width="2" stroke-dasharray="5 3"/><text x="85" y="145" font-size="11" text-anchor="middle" fill="var(--ink)">둘 다 반사: r·r</text></g>
       <g transform="translate(210,20)"><rect width="170" height="130" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 25L140 105" stroke="var(--muted)" stroke-width="3"/><path d="M85 10V120" stroke="#a01818" stroke-width="2"/><path d="M10 65H160" stroke="#a01818" stroke-width="2" stroke-dasharray="5 3"/><text x="85" y="145" font-size="11" text-anchor="middle" fill="var(--ink)">둘 다 투과: t·t</text></g>
       <text x="395" y="90" font-size="22" text-anchor="middle" fill="var(--ink)">→</text>
-      <g transform="translate(420,30)"><rect width="340" height="110" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="170" y="34" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="700">coincidence 진폭 = r² + t²</text><text x="170" y="60" font-size="12" text-anchor="middle" fill="var(--ink)">r = i/√2, t = 1/√2 ⇒ −½ + ½ = 0</text><text x="170" y="86" font-size="11" text-anchor="middle" fill="var(--muted)">두 그림이 정말 같은 사건일 때만</text></g>
+      <g transform="translate(420,30)"><rect width="340" height="110" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="170" y="34" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="700">coincidence amplitude = r² + t²</text><text x="170" y="60" font-size="12" text-anchor="middle" fill="var(--ink)">r = i/√2, t = 1/√2 ⇒ −½ + ½ = 0</text><text x="170" y="86" font-size="11" text-anchor="middle" fill="var(--muted)">두 그림이 정말 같은 사건일 때만</text></g>
     </svg>
   </div>
-  <p class="say">말로: coincidence는 두 가지로 생긴다. 둘 다 반사되거나 둘 다 투과되거나. 똑같은 photon이면 두 그림이 같은 최종 상태라서 진폭이 더해지고, beam splitter 반사의 90° 위상(3장) 때문에 상쇄된다. 3절의 무엇이든 photon에 이름표를 붙이면 두 그림이 다른 사건이 되어 확률이 더해지고 coincidence가 돌아온다. 9장에서 이것을 잰다.</p>
+  <p class="say">쉽게 말하면: coincidence는 두 가지로 생긴다. 둘 다 반사되거나 둘 다 투과되거나. 똑같은 photon이면 두 그림이 같은 최종 상태라서 amplitude가 더해지고, beam splitter 반사의 90° phase(3장) 때문에 상쇄된다. 3절의 무엇이든 photon에 label을 붙이면 두 그림이 다른 사건이 되어 확률이 더해지고 coincidence가 돌아온다. 9장에서 이것을 측정한다.</p>
   <p class="key"><b>기억할 한 줄.</b> r² + t² = 0은 구별할 수 없는 photon에서만. 이 장의 모든 정렬 단계가 그 0을 지킨다.</p>
 </section>
 
@@ -242,7 +242,7 @@
 <section id="s9">
   <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 2.3)</h2>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 310" role="img" aria-label="Lab 2.3 배치: 405 laser, λ/2, dichroic mirror M1, BBO, 뺄 수 있는 Ronchi grating, stage 위 M2와 M4, M3와 M5를 지나는 두 SPDC 경로, 50:50 beam splitter; 각 출구는 λ/2, polarizer, bandpass filter, collimator, fiber를 지나 검출기와 coincidence counter로; camera로 보내는 뺄 수 있는 거울" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 310" role="img" aria-label="Lab 2.3 배치: 405 laser, λ/2, dichroic mirror M1, BBO, 뺄 수 있는 Ronchi grating, stage 위 M2와 M4, M3와 M5를 지나는 두 SPDC 경로, 50:50 beam splitter; 각 출구는 λ/2, polarizer, bandpass filter, collimator, fiber를 지나 detector와 coincidence counter로; camera로 보내는 뺄 수 있는 거울" style="font-family: var(--sans);">
       <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <rect x="20" y="138" width="70" height="26" rx="3" fill="#6b4fd8"/><text x="55" y="155" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">405 laser</text>
       <rect x="104" y="140" width="8" height="22" fill="var(--sig)" opacity="0.5"/><text x="108" y="132" font-size="9.5" text-anchor="middle" fill="var(--ink)">λ/2</text>
@@ -280,7 +280,7 @@
       <tr><td>Ronchi grating 40줄/mm (뺄 수 있음)</td><td>±3차가 SPDC 경로를 그린다</td></tr>
       <tr><td>motor stage 위 M2 (KST201, Kinesis), M3, M4, M5</td><td>경로 길이; 각 beam의 위치와 각도</td></tr>
       <tr><td>50:50 beam splitter</td><td>두 photon이 만나는 곳</td></tr>
-      <tr><td>출구마다 λ/2 + polarizer + 20 nm bandpass (810 nm) + collimator</td><td>H 편광과 같은 spectrum을 고른다</td></tr>
+      <tr><td>출구마다 λ/2 + polarizer + 20 nm bandpass (810 nm) + collimator</td><td>H polarization과 같은 spectrum을 고른다</td></tr>
       <tr><td>뺄 수 있는 거울, ND2, Zelux camera (+ far field용 lens)</td><td>near field / far field / zero fringe 확인</td></tr>
       <tr><td>SPCM 두 대, Qubitekk CC, HOMScanPlot program</td><td>stage를 scan하며 count와 coincidence</td></tr>
     </tbody>
@@ -295,11 +295,11 @@
     <li class="danger"><label><input type="checkbox" data-key="1">SPD 전원 끄기</label><ul><li>무엇보다 먼저 SPD 전원을 끄고 cable을 뽑는다.</li></ul></li>
     <li><label><input type="checkbox" data-key="2">waveplate와 laser (2.3a)</label><ul><li>상자 위를 연다. λ/2는 모두 fast axis 수직. 앞에 power meter를 두고 보라 laser를 켜서 1 mW 바로 아래까지.</li></ul></li>
     <li><label><input type="checkbox" data-key="3">Ronchi grating (2.3b)</label><ul><li>BBO 바로 뒤에 grating, beam에 수직으로(되반사가 pump 위로).</li><li>card로 ±3차를 배치도대로 따라간다: beam splitter, 그리고 두 collimator까지.</li></ul></li>
-    <li><label><input type="checkbox" data-key="4">collimator</label><ul><li>collimator fiber마다 Fault Finder; 빨간 beam이 들어오는 보라 beam을 거꾸로 따라가게. 빼고 각 fiber의 보라 power를 재서 거울로 최대로(표 A).</li><li>collimator fiber를 SPD fiber에 다시 연결.</li></ul></li>
-    <li><label><input type="checkbox" data-key="5">camera와 무늬 (2.3c)</label><ul><li>뺄 수 있는 거울과 ND2를 넣고 beam splitter 출구 하나를 camera로 본다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="4">collimator</label><ul><li>collimator fiber마다 Fault Finder; 빨간 beam이 들어오는 보라 beam을 거꾸로 따라가게. 빼고 각 fiber의 보라 power를 측정해서 거울로 최대로(표 A).</li><li>collimator fiber를 SPD fiber에 다시 연결.</li></ul></li>
+    <li><label><input type="checkbox" data-key="5">camera와 fringe (2.3c)</label><ul><li>뺄 수 있는 거울과 ND2를 넣고 beam splitter 출구 하나를 camera로 본다.</li></ul></li>
     <li><label><input type="checkbox" data-key="6">near field</label><ul><li>한 번에 beam 하나씩 막는다. M2, M3로 둘 다 bull's eye 가운데로.</li></ul></li>
-    <li><label><input type="checkbox" data-key="7">zero fringe</label><ul><li>beam splitter 가까운 M4, M5로 무늬가 없어질 때까지 넓힌다. near field를 다시 확인; 되풀이.</li><li>두 beam이 가운데 있고 무늬가 미끄러지지 않고 밝아졌다 어두워지기만 하면 끝.</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">같은 경로</label><ul><li>laser를 threshold 아래로 하고 stage를 scan해 무늬가 뚜렷한 한 위치를 찾는다(5절). 적어 둔다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">zero fringe</label><ul><li>beam splitter 가까운 M4, M5로 fringe가 없어질 때까지 넓힌다. near field를 다시 확인; 되풀이.</li><li>두 beam이 가운데 있고 fringe가 미끄러지지 않고 밝아졌다 어두워지기만 하면 끝.</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">같은 경로</label><ul><li>laser를 threshold 아래로 하고 stage를 scan해 fringe가 뚜렷한 한 위치를 찾는다(5절). 적어 둔다.</li></ul></li>
     <li><label><input type="checkbox" data-key="9">grating 빼기</label><ul><li>Ronchi grating과 뺄 수 있는 거울을 뺀다. 상자 위를 덮는다.</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="10">HOM 준비 (2.3d)</label><ul><li>laser 50 mA; card로 새는 빛 확인. CC program: dwell 0.5 s, delay 0 ns. 방을 어둡게, SPD 켜기. BBO를 민감한 방향으로 기울여 최대로(9장에서 이어짐).</li></ul></li>
   </ol>
@@ -311,7 +311,7 @@
   <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
   <p class="note">표 A는 2025년 가을 실제 값이고, 표 B–D는 정렬 숫자 계산기다. 자기 값으로 바꾼다.</p>
   <div class="tbl datain"><table>
-    <caption>A. fiber 결합 (µW)</caption>
+    <caption>A. fiber coupling (µW)</caption>
     <thead><tr><th>팔</th><th>주변 빛 (meter)</th><th>collimator 앞</th><th>fiber 뒤 주변 빛</th><th>fiber 뒤</th><th>결합</th></tr></thead>
     <tbody>
       <tr><td>오른쪽</td><td><input type="number" id="a_a0" value="4" step="any"></td><td><input type="number" id="a_b0" value="30" step="any"></td><td><input type="number" id="a_c0" value="1.3" step="any"></td><td><input type="number" id="a_d0" value="6.8" step="any"></td><td class="out" id="a_e0"></td></tr>
@@ -324,8 +324,8 @@
     <tbody><tr><td><input type="number" id="b_N" value="40" step="any"></td><td><input type="number" id="b_l" value="405" step="any"></td><td><input type="number" id="b_n" value="3" step="any"></td><td class="out" id="b_t"></td><td><input type="number" id="b_z" value="1" step="any"></td><td class="out" id="b_s"></td></tr></tbody>
   </table></div>
   <div class="tbl datain"><table>
-    <caption>C. 무늬 → 두 beam 사이 각</caption>
-    <thead><tr><th>λ (nm)</th><th>spot 안 무늬 수</th><th>spot 크기 (mm)</th><th>beam 사이 각</th></tr></thead>
+    <caption>C. fringe → 두 beam 사이 각</caption>
+    <thead><tr><th>λ (nm)</th><th>spot 안 fringe 수</th><th>spot 크기 (mm)</th><th>beam 사이 각</th></tr></thead>
     <tbody><tr><td><input type="number" id="c_l" value="405" step="any"></td><td><input type="number" id="c_f" value="5" step="any"></td><td><input type="number" id="c_w" value="2" step="any"></td><td class="out" id="c_a"></td></tr></tbody>
   </table></div>
   <div class="tbl datain"><table>
@@ -337,7 +337,7 @@
     <div class="ctl"><button type="button" id="b11reset">처음 값으로 되돌리기</button></div>
     <div class="read" id="r11" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 각 팔의 결합, grating 기하, beam이 얼마나 나란했는지(무늬 → 각도), 같은 경로의 stage 위치를 보고서에 쓴다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 각 팔의 coupling, grating 기하, beam이 얼마나 나란했는지(fringe → 각도), 같은 경로의 stage 위치를 보고서에 쓴다.</p>
 </section>
 
 <!-- 12 -->
@@ -346,10 +346,10 @@
   <ol class="plain">
     <li>Ronchi grating에서 짝수 차수는 왜 없나? 투명한 부분이 25%인 grating이면 어떻게 될까?</li>
     <li>SPDC photon은 810 nm인데 grating은 405 nm 빛으로 정렬한다. 왜 810 nm의 ±1차가 아니라 405 nm의 ±3차가 photon 경로를 표시하나?</li>
-    <li>보라 빛으로 2 mm spot 안에 무늬 5개가 보인다. 두 beam 사이 각은? 어느 거울을 조정하나?</li>
+    <li>보라 빛으로 2 mm spot 안에 fringe 5개가 보인다. 두 beam 사이 각은? 어느 거울을 조정하나?</li>
     <li>threshold 위의 laser는 왜 같은 경로 위치를 알려 주지 못하나? 엉뚱한 되살아남에 맞추면 어떻게 될까?</li>
     <li>한 팔의 λ/2를 45° 돌리면 구별 불가능성은(그리고 9장의 dip은) 어떻게 되나?</li>
-    <li>instruction은 dip이 6.58 mm 근처라고 하고, 2025년 수업은 6.57 mm에서 찾았다. 10 µm는 큰가? 20 nm 필터를 지난 SPDC의 coherence length와 비교하자.</li>
+    <li>instruction은 dip이 6.58 mm 근처라고 하고, 2025년 수업은 6.57 mm에서 찾았다. 10 µm는 큰가? 20 nm filter를 지난 SPDC의 coherence length와 비교하자.</li>
   </ol>
 </section>
 
@@ -363,10 +363,10 @@
       <tr><td>원뿔</td><td>cos α<sub>in</sub> = n<sub>e</sub>(θ, 405)/n<sub>o</sub>(810)</td><td>+0.36° 기울기 → 밖 2.8°</td></tr>
       <tr><td>grating</td><td>sin θ<sub>n</sub> = nλ/d</td><td>3 × 405 nm / 25 µm → 2.79°</td></tr>
       <tr><td>차수 밝기</td><td>sinc²(n/2)</td><td>±3: 0차의 4.5%</td></tr>
-      <tr><td>무늬</td><td>Λ = λ/θ</td><td>1 mrad → 0.41 mm</td></tr>
+      <tr><td>fringe</td><td>Λ = λ/θ</td><td>1 mrad → 0.41 mm</td></tr>
       <tr><td>되살아남</td><td>경로 2nL마다</td><td>stage ~1.2 mm</td></tr>
-      <tr><td>coherence</td><td>l<sub>c</sub> = λ²/Δλ</td><td>SPDC + 20 nm 필터: 33 µm</td></tr>
-      <tr><td>fiber 결합</td><td>(뒤 − 주변)/(앞 − 주변)</td><td>21%, 22.5% (2025)</td></tr>
+      <tr><td>coherence</td><td>l<sub>c</sub> = λ²/Δλ</td><td>SPDC + 20 nm filter: 33 µm</td></tr>
+      <tr><td>fiber coupling</td><td>(뒤 − 주변)/(앞 − 주변)</td><td>21%, 22.5% (2025)</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
@@ -374,7 +374,7 @@
     <dt>BS</dt><dd>beam splitter.</dd>
     <dt>CC</dt><dd>coincidence counter.</dd>
     <dt>FF, NF</dt><dd>far field, near field.</dd>
-    <dt>HOM</dt><dd>Hong-Ou-Mandel (두 photon 간섭, 1987).</dd>
+    <dt>HOM</dt><dd>Hong-Ou-Mandel (두 photon interference, 1987).</dd>
     <dt>KST201</dt><dd>stage용 Thorlabs stepper motor controller.</dd>
     <dt>ND2</dt><dd>neutral-density filter, OD 2.</dd>
     <dt>RM</dt><dd>removable (자석) mirror. 뺄 수 있는 거울.</dd>

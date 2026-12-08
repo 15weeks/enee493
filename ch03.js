@@ -2,7 +2,7 @@
    Chapter 3 Michelson - II (single photons) figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 
-/* Poisson 난수 (작은 평균은 곱셈법, 큰 평균은 정규 근사)
+/* Poisson random number (작은 평균은 곱셈법, 큰 평균은 정규 근사)
    Poisson random numbers (multiplication method for small means, normal approximation for large ones) */
 function poisson(rng, m) {
   if (m <= 0) return 0;
@@ -11,7 +11,7 @@ function poisson(rng, m) {
   do { k++; p *= rng.u(); } while (p > L);
   return k - 1;
 }
-/* SPCM-AQRH 검출 효율: datasheet 그림(Labs 1.1 & 1.2 slide)에서 눈으로 읽은 값
+/* SPCM-AQRH detection efficiency: datasheet 그림(Labs 1.1 & 1.2 slide)에서 눈으로 읽은 값
    SPCM-AQRH detection efficiency: values read by eye from the datasheet plot (Labs 1.1 & 1.2 slides) */
 const PDE = [[400, 0.08], [430, 0.15], [450, 0.25], [500, 0.42], [532, 0.50], [550, 0.55], [600, 0.65], [650, 0.695], [700, 0.69], [750, 0.67], [800, 0.62], [850, 0.53], [900, 0.41], [950, 0.26], [1000, 0.12], [1060, 0.02]];
 const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < PDE.length; i++) if (nm <= PDE[i][0]) { const [a, pa] = PDE[i - 1], [b, pb] = PDE[i]; return pa + (pb - pa) * (nm - a) / (b - a); } return PDE[PDE.length - 1][1]; };
@@ -63,22 +63,22 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
     });
     txt(ctx, tr("laser 쪽으로 돌아감", "back toward the laser"), A.x + 46, cy + 22, { color: c.muted, size: 10 });
     txt(ctx, `D ${S.nD} · ${tr("돌아감", "back")} ${S.nB}` + (S.block ? ` · ${tr("막힘", "absorbed")} ${S.nL}` : ""), A.x + 6, A.y + 14, { color: c.ink, size: 11.5, w: "600", mono: true });
-    // 오른쪽: 위상에 따른 count / right: counts versus phase
+    // 오른쪽: phase에 따른 count / right: counts versus phase
     const box = { l: B.x + 48, t: B.y + 26, w: B.w - 60, h: B.h - 66 };
     const top = Math.max(10, S.rate * 0.1 * pde(532) * 1.15);
-    const { X, Y } = axes(ctx, c, box, [0, 720], [0, top], { xt: [0, 180, 360, 540, 720].map(v => [v, v + "°"]), yt: niceTicks(0, top, 4, v => v >= 1000 ? +(v / 1000).toFixed(1) + "k" : v.toFixed(0)), xlabel: tr("PZT 위상 δ", "PZT phase δ"), ylabel: tr("count / 0.1 s", "counts / 0.1 s") });
+    const { X, Y } = axes(ctx, c, box, [0, 720], [0, top], { xt: [0, 180, 360, 540, 720].map(v => [v, v + "°"]), yt: niceTicks(0, top, 4, v => v >= 1000 ? +(v / 1000).toFixed(1) + "k" : v.toFixed(0)), xlabel: tr("PZT phase δ", "PZT phase δ"), ylabel: tr("count / 0.1 s", "counts / 0.1 s") });
     const th = []; for (let i = 0; i <= 360; i++) { const p = i * 2; th.push([X(p), Y(S.rate * 0.1 * pde(532) * pD(p % 360) + DARK * 0.1)]); }
     line(ctx, th, c.sig, 1.6, [5, 3]);
     S.pts.forEach(([p, n]) => dot(ctx, X(p), Y(n), 2.6, c.ok));
     line(ctx, [[X(S.ph), box.t], [X(S.ph), box.t + box.h]], c.miss, 1.2, [3, 3]);
-    txt(ctx, tr("점선 = 이론, 점 = 0.1 s마다 센 수 (Poisson 잡음 포함)", "dashed = theory, dots = counts per 0.1 s (with Poisson noise)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
+    txt(ctx, tr("점선 = 이론, 점 = 0.1 s마다 센 수 (Poisson noise 포함)", "dashed = theory, dots = counts per 0.1 s (with Poisson noise)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
   const an = animate(f, step, () => true);
   function upd(repaint = true) {
     const R = S.rate * pde(532), sp = PL_C / S.rate;
-    $("r1").textContent = `${tr("간섭계로 들어오는 photon", "photons entering")} ${sci(S.rate)}/s → ${tr("평균 간격", "mean spacing")} ${fmtL(sp)} (${tr("간섭계 0.2 m 안에 평균", "on average")} ${sci(0.2 / sp)}${tr("개", " inside the 0.2 m interferometer")})\n` +
+    $("r1").textContent = `${tr("interferometer로 들어오는 photon", "photons entering")} ${sci(S.rate)}/s → ${tr("평균 간격", "mean spacing")} ${fmtL(sp)} (${tr("interferometer 0.2 m 안에 평균", "on average")} ${sci(0.2 / sp)}${tr("개", " inside the 0.2 m interferometer")})\n` +
       `δ = ${Math.round(S.ph)}° → P(D) = ${pD(S.ph).toFixed(3)}, P(${tr("돌아감", "back")}) = ${pB(S.ph).toFixed(3)}` + (S.block ? `, P(${tr("막힘", "absorbed")}) = 0.5` : "") + `\n` +
-      `${tr("SPD count (효율 50%, dark 300/s)", "SPD counts (efficiency 50%, dark 300/s)")} ≈ ${sci(R * pD(S.ph) + DARK, 2)}/s` + (S.block ? tr(" → 한 팔을 막아도 25%: 고전 빛과 같다", " → 25% with one arm blocked: same as classical light") : "");
+      `${tr("SPD count (효율 50%, dark 300/s)", "SPD counts (efficiency 50%, dark 300/s)")} ≈ ${sci(R * pD(S.ph) + DARK, 2)}/s` + (S.block ? tr(" → 한 팔을 막아도 25%: classical 빛과 같다", " → 25% with one arm blocked: same as classical light") : "");
     if (repaint) { paint(f); an.kick(); }
   }
   bindRange("i1ph", "o1ph", v => v.toFixed(0) + "°", v => { S.ph = v; upd(); });
@@ -96,7 +96,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
     const N0 = Math.pow(10, S.p) / photonJ(532), a = Math.pow(10, S.ap), t = Math.pow(10, -S.od);
     return [
       [tr("laser", "laser"), N0], [tr("aperture", "aperture"), N0 * a], ["ND", N0 * a * t], [tr("bandpass", "bandpass"), N0 * a * t * S.bp],
-      [tr("fiber 결합", "fiber coupling"), N0 * a * t * S.bp * S.cp], [tr("SPD 효율 → count", "SPD efficiency → counts"), N0 * a * t * S.bp * S.cp * S.ef]
+      [tr("fiber coupling", "fiber coupling"), N0 * a * t * S.bp * S.cp], [tr("SPD 효율 → count", "SPD efficiency → counts"), N0 * a * t * S.bp * S.cp * S.ef]
     ];
   };
   const f = fig("cv2", w => (w >= 640 ? 270 : 320), (ctx, w, h, c) => {
@@ -114,7 +114,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
     const st = stages(), fin = st[st.length - 1][1], fib = st[st.length - 2][1];
     $("r2").textContent = `${tr("fiber 끝에서", "at the fiber end")} ${sci(fib)} photon/s → ${tr("count", "counts")} ${sci(fin)}/s · ` +
       (fib > 3e6 ? tr("SPD에 너무 많다! 더 줄인다", "too much for the SPD! dim further") : fin > 1e6 ? tr("한계 근처", "near the limit") : tr("셀 수 있다", "countable")) +
-      `\n${tr("전체 감쇠", "total attenuation")} = ${sci(st[0][1] / Math.max(fib, 1e-30))} (${tr("Labs 1.1 and 1.2 background: 10¹⁰ 이상 필요", "Labs 1.1 and 1.2 background: more than 10¹⁰ needed")})`;
+      `\n${tr("전체 attenuation", "total attenuation")} = ${sci(st[0][1] / Math.max(fib, 1e-30))} (${tr("Labs 1.1 and 1.2 background: 10¹⁰ 이상 필요", "Labs 1.1 and 1.2 background: more than 10¹⁰ needed")})`;
     paint(f);
   }
   bindRange("i2p", "o2p", v => fmtP(Math.pow(10, v)), v => { S.p = v; upd(); });
@@ -129,7 +129,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
   const S = { lam: 532 };
   const f = fig("cv3", w => (w >= 640 ? 250 : 270), (ctx, w, h, c) => {
     const box = { l: 52, t: 22, w: w - 72, h: h - 60 };
-    const { X, Y } = axes(ctx, c, box, [380, 1080], [0, 0.8], { xt: [400, 500, 600, 700, 800, 900, 1000].map(v => [v, v + ""]), yt: [0, 0.2, 0.4, 0.6, 0.8].map(v => [v, (v * 100).toFixed(0) + "%"]), xlabel: tr("파장 λ (nm)", "wavelength λ (nm)"), ylabel: tr("검출 효율 PDE", "detection efficiency PDE") });
+    const { X, Y } = axes(ctx, c, box, [380, 1080], [0, 0.8], { xt: [400, 500, 600, 700, 800, 900, 1000].map(v => [v, v + ""]), yt: [0, 0.2, 0.4, 0.6, 0.8].map(v => [v, (v * 100).toFixed(0) + "%"]), xlabel: tr("wavelength λ (nm)", "wavelength λ (nm)"), ylabel: tr("detection efficiency PDE", "detection efficiency PDE") });
     const pts = []; for (let nm = 400; nm <= 1060; nm += 5) pts.push([X(nm), Y(pde(nm))]);
     line(ctx, pts, c.ok, 2.4);
     [405, 532, 650, 810].forEach(nm => { line(ctx, [[X(nm), Y(0)], [X(nm), Y(pde(nm))]], c.line, 1, [3, 3]); txt(ctx, String(nm), X(nm), Y(pde(nm)) - 6, { color: c.muted, size: 10, align: "center" }); });
@@ -152,7 +152,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
     FAC.forEach(([m, fc]) => dot(ctx, X(m * fc / 1e6), Y(m / 1e6), 5, c.miss, c.ink));
     line(ctx, [[box.l, Y(1 / tau / 1e6)], [box.l + box.w, Y(1 / tau / 1e6)]], c.fa, 1, [6, 3]);
     txt(ctx, tr("한계 1/τ", "limit 1/τ") + " = " + (1 / tau / 1e6).toFixed(0) + " Mc/s", box.l + box.w - 4, Y(Math.min(29, 1 / tau / 1e6)) - 4, { color: c.fa, size: 10.5, align: "right" });
-    txt(ctx, tr("주황 점 = datasheet 보정 계수", "orange dots = datasheet correction factors"), box.l + 6, box.t + 10, { color: c.miss, size: 10.5, w: "600" });
+    txt(ctx, tr("주황 점 = datasheet 보정 coefficient", "orange dots = datasheet correction factors"), box.l + 6, box.t + 10, { color: c.miss, size: 10.5, w: "600" });
   });
   function upd() {
     const tau = S.tau * 1e-9; let s = 0; FAC.forEach(([m, fc]) => { const pred = 1 / (1 - m * tau); s += (pred - fc) ** 2; });
@@ -208,12 +208,12 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
     cnt.forEach((v, k) => { const x = X(k - 0.4), bw = X(k + 0.4) - x; ctx.save(); ctx.fillStyle = c.ok; ctx.globalAlpha = 0.55; ctx.fillRect(x, Y(v / S.xs.length), bw, Y(0) - Y(v / S.xs.length)); ctx.restore(); });
     const pts = []; for (let k = 0; k <= kmax; k++) pts.push([X(k), Y(pois(S.m, k))]);
     line(ctx, pts, c.sig, 2); pts.forEach(p => dot(ctx, p[0], p[1], 3, c.sig));
-    txt(ctx, tr("막대 = 200번 잰 결과 · 파랑 = Poisson", "bars = 200 measurements · blue = Poisson"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.8, align: "right" });
+    txt(ctx, tr("막대 = 200번 측정한 결과 · 파랑 = Poisson", "bars = 200 measurements · blue = Poisson"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.8, align: "right" });
   });
   function upd() {
     const n = S.xs.length, mean = S.xs.reduce((a, b) => a + b, 0) / n, v = S.xs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1);
-    $("r5").textContent = `n̄ = ${S.m} → ${tr("200번", "200 runs")}: ${tr("평균", "mean")} ${mean.toFixed(2)}, ${tr("분산", "variance")} ${v.toFixed(2)}, ${tr("분산/평균", "variance/mean")} = ${(v / mean).toFixed(2)} (Poisson = 1)\n` +
-      `${tr("잡음", "noise")} √n̄ = ${Math.sqrt(S.m).toFixed(2)} → ${tr("신호 대 잡음", "signal-to-noise")} = n̄/√n̄ = √n̄ = ${Math.sqrt(S.m).toFixed(1)}`;
+    $("r5").textContent = `n̄ = ${S.m} → ${tr("200번", "200 runs")}: ${tr("평균", "mean")} ${mean.toFixed(2)}, ${tr("variance", "variance")} ${v.toFixed(2)}, ${tr("variance/평균", "variance/mean")} = ${(v / mean).toFixed(2)} (Poisson = 1)\n` +
+      `${tr("noise", "noise")} √n̄ = ${Math.sqrt(S.m).toFixed(2)} → ${tr("신호 대 noise", "signal-to-noise")} = n̄/√n̄ = √n̄ = ${Math.sqrt(S.m).toFixed(1)}`;
     paint(f);
   }
   bindRange("i5m", "o5m", v => v.toFixed(1), v => { S.m = v; draw(); upd(); });

@@ -15,16 +15,16 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 3장 · PART I</p>
   <h1>Michelson - II</h1>
-  <p class="topic">단일 광자: photon, single photon detector, Poisson 통계, which-way paradox</p>
-  <p class="lead">2장의 간섭계에 들어가는 빛을 10¹⁰배 줄인다. 그러면 photon이 수백 m 간격으로 하나씩 온다. 간섭계 안에는 거의 언제나 photon이 없거나 하나뿐이다. 그래도 간섭이 보일까? 보인다면 photon 하나가 두 길을 다 지났다는 뜻이다. 이 장은 그 실험(Lab 1.2)과 photon을 세는 도구를 다룬다.</p>
+  <p class="topic">single photon: photon, single photon detector, Poisson 통계, which-way paradox</p>
+  <p class="lead">2장의 interferometer에 들어가는 빛을 10¹⁰배 줄인다. 그러면 photon이 수백 m 간격으로 하나씩 온다. interferometer 안에는 거의 언제나 photon이 없거나 하나뿐이다. 그래도 interference가 보일까? 보인다면 photon 하나가 두 길을 다 지났다는 뜻이다. 이 장은 그 실험(Lab 1.2)과 photon을 세는 도구를 다룬다.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 줄이기, SPD로 세기, Poisson 통계, photon 하나의 간섭, 해석, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 줄이기, SPD로 세기, Poisson 통계, photon 하나의 interference, 해석, 실험" style="font-family: var(--sans);">
       <defs><marker id="m3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s2"><g transform="translate(16,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="14" y="62" width="40" height="8" fill="#3fbf3f"/><rect x="54" y="52" width="10" height="28" fill="#555"/><rect x="64" y="64" width="40" height="4" fill="#3fbf3f" opacity="0.35"/><circle cx="120" cy="66" r="3" fill="#3fbf3f"/><circle cx="150" cy="66" r="3" fill="#3fbf3f"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 10¹⁰배 줄이기</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">2절</text></g></a>
       <a href="#s3"><g transform="translate(204,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 76H40V50H44V76H90V50H94V76H156" fill="none" stroke="#c99a1a" stroke-width="2"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② SPD: 하나에 pulse 하나</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">효율, dead time · 3–4절</text></g></a>
-      <a href="#s5"><g transform="translate(392,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="70" width="12" height="16" fill="var(--ok)" opacity="0.6"/><rect x="56" y="56" width="12" height="30" fill="var(--ok)" opacity="0.6"/><rect x="72" y="50" width="12" height="36" fill="var(--ok)" opacity="0.6"/><rect x="88" y="58" width="12" height="28" fill="var(--ok)" opacity="0.6"/><rect x="104" y="72" width="12" height="14" fill="var(--ok)" opacity="0.6"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Poisson, shot noise</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">분산 = 평균 · 5절</text></g></a>
-      <a href="#s1"><g transform="translate(580,0)"><rect y="34" width="184" height="94" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 80Q36 44 58 80T102 80T146 80T172 70" fill="none" stroke="var(--ok)" stroke-width="2"/><circle cx="36" cy="58" r="3" fill="var(--ok)"/><circle cx="80" cy="76" r="3" fill="var(--ok)"/><circle cx="124" cy="60" r="3" fill="var(--ok)"/><text x="92" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ photon 하나의 간섭</text><text x="92" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">1절 · 양자 BS 6절</text></g></a>
+      <a href="#s5"><g transform="translate(392,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="70" width="12" height="16" fill="var(--ok)" opacity="0.6"/><rect x="56" y="56" width="12" height="30" fill="var(--ok)" opacity="0.6"/><rect x="72" y="50" width="12" height="36" fill="var(--ok)" opacity="0.6"/><rect x="88" y="58" width="12" height="28" fill="var(--ok)" opacity="0.6"/><rect x="104" y="72" width="12" height="14" fill="var(--ok)" opacity="0.6"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Poisson, shot noise</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">variance = 평균 · 5절</text></g></a>
+      <a href="#s1"><g transform="translate(580,0)"><rect y="34" width="184" height="94" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 80Q36 44 58 80T102 80T146 80T172 70" fill="none" stroke="var(--ok)" stroke-width="2"/><circle cx="36" cy="58" r="3" fill="var(--ok)"/><circle cx="80" cy="76" r="3" fill="var(--ok)"/><circle cx="124" cy="60" r="3" fill="var(--ok)"/><text x="92" y="104" font-size="11.8" font-weight="600" text-anchor="middle" fill="var(--ink)">④ photon 하나의 interference</text><text x="92" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">1절 · quantum BS 6절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 80H202" marker-end="url(#m3-arrow)"/><path d="M374 80H390" marker-end="url(#m3-arrow)"/><path d="M562 80H578" marker-end="url(#m3-arrow)"/></g>
       <a href="#s8"><rect x="16" y="144" width="546" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="289" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">photon은 측정될 때까지 한 길에 있지 않다</text><text x="289" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">which-way paradox와 그 해석 · 8절 · 실제 기록 7절</text></a>
       <a href="#s9"><rect x="580" y="144" width="184" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 1.2</text><text x="672" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9 · 절차 10 · 분석 11절</text></a>
@@ -35,42 +35,42 @@
 <!-- 1 -->
 <section id="s1">
   <h2 data-short="photon 하나도 간섭할까"><span class="no">1</span>photon 하나도 간섭할까?</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon이 한 번에 하나씩만 간섭계에 있으면, 출력의 count는 PZT 위상에 따라 오르내릴까? 한 팔을 막으면 어떻게 될까?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon이 한 번에 하나씩만 interferometer에 있으면, 출력의 count는 PZT phase에 따라 오르내릴까? 한 팔을 막으면 어떻게 될까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>SPD</dt><dd><b>single photon detector</b>. photon 하나마다 전기 pulse 하나. 3절.</dd>
     <dt>P(D)</dt><dd>photon 하나가 detector 쪽 출력으로 나올 확률.</dd>
     <dt>which-way</dt><dd>"어느 길로 갔나?" photon을 작은 알갱이로 보면 생기는 질문.</dd>
   </dl></div>
   <div class="eq" data-tex="P(\text{D}) = \tfrac12\big(1 + \cos\Cr{\delta}\big) \qquad \Rightarrow \qquad \Cg{\text{count rate}} = \eta\,\dot N\,P(\text{D}) + R_{\text{dark}}"></div>
-  <ul class="legend"><li><b class="c-fa">δ</b> 두 팔의 위상 차 (2장)</li><li><b>η</b> SPD 효율</li><li><b>Ṅ</b> 들어오는 photon 수</li><li><b>R<sub>dark</sub></b> 빛 없이 생기는 count</li></ul>
-  <p class="say">말로: 고전 빛의 세기 공식(2장)이 photon 하나의 "나올 확률"이 된다. 많이 모으면 같은 무늬.</p>
+  <ul class="legend"><li><b class="c-fa">δ</b> 두 팔의 phase difference (2장)</li><li><b>η</b> SPD 효율</li><li><b>Ṅ</b> 들어오는 photon 수</li><li><b>R<sub>dark</sub></b> 빛 없이 생기는 count</li></ul>
+  <p class="say">쉽게 말하면: classical 빛의 세기 공식(2장)이 photon 하나의 "나올 확률"이 된다. 많이 모으면 같은 fringe.</p>
   <div class="calc">
     <p class="h">예제: 들어오는 photon 10⁵/s, 효율 50%</p>
-    <div class="eq" data-tex="\Delta z = \frac{c}{\dot N} = \frac{3\times10^{8}}{10^{5}} = 3\ \text{km}, \qquad \text{간섭계 0.2 m 안의 평균 photon 수} = 6.7\times10^{-5}"></div>
+    <div class="eq" data-tex="\Delta z = \frac{c}{\dot N} = \frac{3\times10^{8}}{10^{5}} = 3\ \text{km}, \qquad \text{interferometer 0.2 m 안의 평균 photon 수} = 6.7\times10^{-5}"></div>
     <div class="eq" data-tex="\delta = 0: \ 0.5\times10^{5} = 5\times10^{4}\ /\text{s}, \qquad \delta = \pi: \ \approx 0\ (+\ \text{dark})"></div>
     <div class="eq" data-tex="\text{한 팔 막음: } 0.25\times0.5\times10^{5} = 1.25\times10^{4}\ /\text{s}"></div>
-    <div class="mean"><b>→ 뜻.</b> photon 사이가 3 km라 간섭계 안에서 두 photon이 만날 일은 없다. 그런데도 어두운 위상에서는 count가 0에 가깝고, 한 팔을 막으면 늘어난다. photon 하나가 자기 자신과 간섭한다.</div>
+    <div class="mean"><b>→ 뜻.</b> photon 사이가 3 km라 interferometer 안에서 두 photon이 만날 일은 없다. 그런데도 어두운 phase에서는 count가 0에 가깝고, 한 팔을 막으면 늘어난다. photon 하나가 자기 자신과 간섭한다.</div>
   </div>
   <div class="stage">
     <div class="guide">
       <p class="tag">해 볼 것</p>
       <ol class="try">
         <li>δ = 180°(어두움): 왼쪽에서 "딸깍"(detector)이 거의 없다. photon은 laser 쪽으로 돌아간다.</li>
-        <li><b>한 팔 막기</b>: 어두운 위상인데 딸깍이 늘어난다. 막힌 팔에서 photon 절반이 흡수된다.</li>
-        <li><b>위상 scan</b>: 0.1초마다 센 수(점)가 이론(점선)을 따라 오르내린다. 10³/s로 바꾸면 잡음이 커진다.</li>
+        <li><b>한 팔 막기</b>: 어두운 phase인데 딸깍이 늘어난다. 막힌 팔에서 photon 절반이 흡수된다.</li>
+        <li><b>phase scan</b>: 0.1초마다 센 수(점)가 이론(점선)을 따라 오르내린다. 10³/s로 바꾸면 noise가 커진다.</li>
       </ol>
     </div>
     <div class="ctl">
-      <label>PZT 위상 δ <input type="range" id="i1ph" min="0" max="360" step="1" value="180"><output id="o1ph"></output></label>
+      <label>PZT phase δ <input type="range" id="i1ph" min="0" max="360" step="1" value="180"><output id="o1ph"></output></label>
       <div class="seg" id="g1rate"><span>photon/s</span><button type="button" data-v="1000" aria-pressed="false">10³</button><button type="button" data-v="10000" aria-pressed="false">10⁴</button><button type="button" data-v="100000" aria-pressed="true">10⁵</button></div>
       <button type="button" id="b1block" aria-pressed="false">한 팔 막기</button>
-      <button type="button" id="b1scan">위상 scan</button>
+      <button type="button" id="b1scan">phase scan</button>
       <button type="button" id="b1clear">지우기</button>
     </div>
-    <canvas id="cv1" aria-label="왼쪽: photon이 하나씩 도착하는 간섭계 (slow motion). 오른쪽: 위상에 따른 0.1초당 count"></canvas>
+    <canvas id="cv1" aria-label="왼쪽: photon이 하나씩 도착하는 interferometer (slow motion). 오른쪽: phase에 따른 0.1초당 count"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> photon 하나의 출력 확률 = ½(1 + cos δ). 하나씩 와도 많이 모으면 2장과 같은 무늬가 나온다.</p>
+  <p class="key"><b>기억할 한 줄.</b> photon 하나의 출력 확률 = ½(1 + cos δ). 하나씩 와도 많이 모으면 2장과 같은 fringe가 나온다.</p>
 </section>
 
 <!-- 2 -->
@@ -83,12 +83,12 @@
     <dt>coupling</dt><dd>collimator가 fiber로 넣는 비율 (Lab 1.1에서 50% 이상).</dd>
   </dl></div>
   <div class="eq" data-tex="\dot N_{\text{count}} = \frac{P}{hc/\lambda}\times a\times10^{-\text{OD}}\times T_{\text{BP}}\times\eta_{c}\times\eta_{\text{SPD}}"></div>
-  <ul class="legend"><li><b>a</b> aperture 투과</li><li><b>T<sub>BP</sub></b> bandpass 투과 (0.9로 둠)</li><li><b>η<sub>c</sub></b> fiber 결합</li><li><b>η<sub>SPD</sub></b> 검출 효율 (532 nm에서 약 0.5)</li></ul>
-  <p class="say">말로: 단계마다 곱한다. 마지막 수가 SPD가 세는 수다.</p>
+  <ul class="legend"><li><b>a</b> aperture 투과</li><li><b>T<sub>BP</sub></b> bandpass 투과 (0.9로 둠)</li><li><b>η<sub>c</sub></b> fiber coupling</li><li><b>η<sub>SPD</sub></b> detection efficiency (532 nm에서 약 0.5)</li></ul>
+  <p class="say">쉽게 말하면: 단계마다 곱한다. 마지막 수가 SPD가 세는 수다.</p>
   <div class="calc">
-    <p class="h">예제: 884 µW, aperture 0.1 (예시), OD 8, bandpass 0.9, 결합 0.5, 효율 0.5</p>
+    <p class="h">예제: 884 µW, aperture 0.1 (예시), OD 8, bandpass 0.9, coupling 0.5, 효율 0.5</p>
     <div class="eq" data-tex="2.37\times10^{15}\times0.1\times10^{-8}\times0.9\times0.5 = 1.07\times10^{6}\ \text{photon/s} \;\xrightarrow{\ \eta_{\text{SPD}}=0.5\ }\; 5.3\times10^{5}\ \text{count/s}"></div>
-    <div class="mean"><b>→ 뜻.</b> ND4 두 장만으로는 부족하다(1장 질문 1). aperture를 닫고 fiber 결합과 효율까지 곱해야 10⁶/s 아래가 된다. background 문서도 "10¹⁰ 넘게 줄여야 한다"고 한다.</div>
+    <div class="mean"><b>→ 뜻.</b> ND4 두 장만으로는 부족하다(1장 질문 1). aperture를 닫고 fiber coupling과 효율까지 곱해야 10⁶/s 아래가 된다. background 문서도 "10¹⁰ 넘게 줄여야 한다"고 한다.</div>
   </div>
   <div class="stage">
     <div class="guide">
@@ -102,7 +102,7 @@
       <label>laser P <input type="range" id="i2p" min="-5" max="-2.5" step="0.0005" value="-3.0535"><output id="o2p"></output></label>
       <label>aperture <input type="range" id="i2ap" min="-3" max="0" step="0.1" value="-1"><output id="o2ap"></output></label>
       <label>OD <input type="range" id="i2od" min="0" max="12" step="0.5" value="8"><output id="o2od"></output></label>
-      <label>fiber 결합 <input type="range" id="i2cp" min="0.05" max="1" step="0.05" value="0.5"><output id="o2cp"></output></label>
+      <label>fiber coupling <input type="range" id="i2cp" min="0.05" max="1" step="0.05" value="0.5"><output id="o2cp"></output></label>
     </div>
     <canvas id="cv2" aria-label="단계마다 줄어드는 photon 수 (log 막대)와 SPD가 셀 수 있는 영역"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
@@ -128,28 +128,28 @@
   </dl></div>
   <div class="eq" data-tex="R_{\text{counted}} = \frac{\Cb{R}}{1 + \Cb{R}\,\Cr{\tau}} \qquad (R = \eta_{\text{SPD}}\times\text{photon 수})"></div>
   <ul class="legend"><li><b class="c-sig">R</b> 실제로 pulse가 될 photon 수/s</li><li><b class="c-fa">τ</b> dead time</li></ul>
-  <p class="say">말로: pulse 하나 뒤 τ 동안은 눈을 감는다. 빛이 많을수록 감고 있는 시간 비율이 커져서 덜 센다.</p>
+  <p class="say">쉽게 말하면: pulse 하나 뒤 τ 동안은 눈을 감는다. 빛이 많을수록 감고 있는 시간 비율이 커져서 덜 센다.</p>
   <div class="calc">
-    <p class="h">예제: datasheet의 보정 계수 (10 Mc/s에서 1.40)</p>
+    <p class="h">예제: datasheet의 보정 coefficient (10 Mc/s에서 1.40)</p>
     <div class="eq" data-tex="\frac{R}{R_{\text{counted}}} = 1 + R\tau = \frac{1}{1 - R_{\text{counted}}\,\tau} = 1.40 \;\Rightarrow\; \tau = \frac{1 - 1/1.40}{10^{7}} = 28.6\ \text{ns}"></div>
-    <div class="mean"><b>→ 뜻.</b> 보정 계수 표(5–25 Mc/s)는 τ ≈ 28 ns로 잘 맞는다(1 Mc/s에서는 20 ns). 센 수가 1 Mc/s면 약 2%, 10 Mc/s면 약 29%(1 − 1/1.40)를 놓친다. 그래서 이 과목은 10⁶/s 아래에서 센다.</div>
+    <div class="mean"><b>→ 뜻.</b> 보정 coefficient 표(5–25 Mc/s)는 τ ≈ 28 ns로 잘 맞는다(1 Mc/s에서는 20 ns). 센 수가 1 Mc/s면 약 2%, 10 Mc/s면 약 29%(1 − 1/1.40)를 놓친다. 그래서 이 과목은 10⁶/s 아래에서 센다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>λ = 405와 810: 효율이 532 nm(약 50%)보다 낮다. 650 nm 근처가 가장 좋다(약 70%).</li></ol></div>
     <div class="ctl"><label>λ <input type="range" id="i3lam" min="400" max="1060" step="1" value="532"><output id="o3lam"></output></label></div>
-    <canvas id="cv3" aria-label="SPCM-AQRH 검출 효율 곡선과 실험실 laser 파장"></canvas>
+    <canvas id="cv3" aria-label="SPCM-AQRH detection efficiency 곡선과 실험실 laser wavelength"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
     <p class="src">곡선: Labs 1.1 &amp; 1.2 slide 24의 Excelitas datasheet 그림을 눈으로 읽은 값. 표 값: Excelitas_SPCM-AQRH_Family_datasheet (2026/2 SPDC 폴더).</p>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>τ를 22 → 28 ns: 파란 곡선이 주황 점(datasheet)을 지난다.</li><li>τ가 클수록 높은 rate에서 셀 수 있는 최대값(1/τ)이 낮아진다.</li></ol></div>
     <div class="ctl"><label>dead time τ <input type="range" id="i3tau" min="10" max="40" step="1" value="22"><output id="o3tau"></output></label></div>
-    <canvas id="cv3b" aria-label="실제 rate와 센 rate: dead time 모형과 datasheet 보정 계수"></canvas>
+    <canvas id="cv3b" aria-label="실제 rate와 센 rate: dead time model과 datasheet 보정 coefficient"></canvas>
     <div class="read" id="r3b" aria-live="polite"></div>
   </div>
   <div class="photos">
     <figure class="photo fit"><img src="assets/img/ch03/spcm.jpg" alt="Excelitas SPCM-AQRH photon counting module"><figcaption>SPCM-AQRH: fiber 입력, photon마다 큰 pulse. 아주 약한 빛에만 쓴다.<span class="src">출처: Labs 1.1 &amp; 1.2 slide</span></figcaption></figure>
-    <figure class="photo fit"><img src="assets/img/ch03/spcm-pde.jpg" alt="SPCM-AQRH 검출 효율 그래프"><figcaption>datasheet의 검출 효율: 650 nm 근처 약 70%.<span class="src">출처: Excelitas datasheet (slide)</span></figcaption></figure>
+    <figure class="photo fit"><img src="assets/img/ch03/spcm-pde.jpg" alt="SPCM-AQRH detection efficiency 그래프"><figcaption>datasheet의 detection efficiency: 650 nm 근처 약 70%.<span class="src">출처: Excelitas datasheet (slide)</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch01/spcm.jpg" alt="SPCM의 DANGER 경고"><figcaption>정렬 중에는 전원을 끄고 선을 뺀다(1장 3절).<span class="src">출처: Module 1 Michelson setup slide</span></figcaption></figure>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 532 nm 효율 약 50%, dead time 수십 ns, dark ≤ 1500/s. 10⁶/s 아래에서 세면 놓치는 것이 2% 이하.</p>
@@ -161,17 +161,17 @@
   <div class="ask"><p class="tag">알고 싶은 것</p><p>scope 화면에 pulse가 14개 보이면 count rate와 그 오차는 얼마인가?</p></div>
   <div class="eq" data-tex="\hat R = \frac{N}{T}\ \pm\ \frac{\sqrt N}{T}"></div>
   <ul class="legend"><li><b>N</b> 창 안의 pulse 수</li><li><b>T</b> 창 길이</li><li><b>√N</b> Poisson 오차 (5절)</li></ul>
-  <p class="say">말로: 센 수를 시간으로 나누면 rate. 오차는 √N이라, 적게 세면 상대 오차가 크다.</p>
+  <p class="say">쉽게 말하면: 센 수를 시간으로 나누면 rate. 오차는 √N이라, 적게 세면 상대 오차가 크다.</p>
   <div class="calc">
     <p class="h">예제: slide 26의 화면 (500 µs에 약 14개)</p>
     <div class="eq" data-tex="\hat R = \frac{14}{500\ \mu\text{s}} = 28\ \text{kc/s} \ \pm\ \frac{\sqrt{14}}{500\ \mu\text{s}} = \pm 7.5\ \text{kc/s}\ (27\%)"></div>
     <div class="mean"><b>→ 뜻.</b> 한 화면으로는 27% 오차. counter처럼 1초 동안 세면 N ≈ 28000, 오차 0.6%. pulse 간격이 고르지 않은 것(무리 짓기도, 비기도)도 Poisson의 특징이다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>새로 재기</b>를 여러 번: 같은 rate인데 N이 10–20 사이로 바뀐다.</li><li>10 Mc/s: pulse가 22 ns보다 가까우면 하나로 세져 놓친다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>새로 측정하기</b>를 여러 번: 같은 rate인데 N이 10–20 사이로 바뀐다.</li><li>10 Mc/s: pulse가 22 ns보다 가까우면 하나로 세져 놓친다.</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g4"><span>rate</span><button type="button" data-v="28000" aria-pressed="true">28 kc/s (slide)</button><button type="button" data-v="300000" aria-pressed="false">300 kc/s</button><button type="button" data-v="3000000" aria-pressed="false">3 Mc/s</button><button type="button" data-v="10000000" aria-pressed="false">10 Mc/s</button></div>
-      <button type="button" id="b4new">새로 재기</button>
+      <button type="button" id="b4new">새로 측정하기</button>
     </div>
     <canvas id="cv4" aria-label="SPD 출력 pulse를 oscilloscope로 본 모습 (모의)"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
@@ -189,47 +189,47 @@
   <div class="ask"><p class="tag">알고 싶은 것</p><p>laser 빛을 같은 시간 창으로 여러 번 세면 수가 얼마나 흔들리나? 그 흔들림은 줄일 수 없나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>n̄</dt><dd>(n bar). 한 창에서 센 수의 평균.</dd>
-    <dt>coherent state</dt><dd>laser 빛의 양자 상태 |α⟩. 평균 photon 수 n̄ = |α|².</dd>
+    <dt>coherent state</dt><dd>laser 빛의 quantum state |α⟩. 평균 photon 수 n̄ = |α|².</dd>
     <dt>shot noise</dt><dd>photon이 알갱이라서 생기는 √n̄ 크기의 흔들림.</dd>
-    <dt>Fano factor</dt><dd>분산 ÷ 평균. Poisson = 1, 더 고르면 &lt; 1 (Module 2).</dd>
+    <dt>Fano factor</dt><dd>variance ÷ 평균. Poisson = 1, 더 고르면 &lt; 1 (Module 2).</dd>
   </dl></div>
-  <div class="eq" data-tex="P(n) = e^{-\Cb{\bar n}}\,\frac{\Cb{\bar n}^{\,n}}{n!}, \qquad \text{평균} = \text{분산} = \Cb{\bar n}, \qquad \frac{\text{signal}}{\text{noise}} = \frac{\Cb{\bar n}}{\sqrt{\Cb{\bar n}}} = \sqrt{\Cb{\bar n}}"></div>
+  <div class="eq" data-tex="P(n) = e^{-\Cb{\bar n}}\,\frac{\Cb{\bar n}^{\,n}}{n!}, \qquad \text{평균} = \text{variance} = \Cb{\bar n}, \qquad \frac{\text{signal}}{\text{noise}} = \frac{\Cb{\bar n}}{\sqrt{\Cb{\bar n}}} = \sqrt{\Cb{\bar n}}"></div>
   <ul class="legend"><li><b class="c-sig">n̄</b> 평균 count</li><li><b>n</b> 한 번 센 수</li></ul>
-  <p class="say">말로: laser 빛(coherent state)의 photon 수는 Poisson 분포다. 흔들림은 √n̄이라 빛을 4배로 하면 신호 대 잡음이 2배가 된다.</p>
+  <p class="say">쉽게 말하면: laser 빛(coherent state)의 photon 수는 Poisson distribution이다. 흔들림은 √n̄이라 빛을 4배로 하면 신호 대 noise가 2배가 된다.</p>
   <div class="calc">
     <p class="h">예제: 아주 약한 pulse (n̄ = 0.01)에 photon이 둘 있을 확률</p>
     <div class="eq" data-tex="\frac{P(2)}{P(1)} = \frac{\bar n}{2} = 0.005"></div>
-    <div class="mean"><b>→ 뜻.</b> photon이 하나 검출됐다면 둘이 같이 있었을 확률은 0.5%. 그래서 약하게 줄인 laser를 "단일 광자"로 쓸 수 있다(background 식 29–30). 진짜 단일 광자원(n = 1만)은 Module 2의 SPDC에서 만든다.</div>
+    <div class="mean"><b>→ 뜻.</b> photon이 하나 검출됐다면 둘이 같이 있었을 확률은 0.5%. 그래서 약하게 줄인 laser를 "single photon"로 쓸 수 있다(background 식 29–30). 진짜 single photon source(n = 1만)는 Module 2의 SPDC에서 만든다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>n̄ = 2: 0개가 나오는 경우도 많다(13.5%).</li><li>n̄ = 40: 종 모양에 가깝고, 폭 ≈ √40 ≈ 6.3.</li><li><b>200번 다시</b>: 분산/평균이 늘 1 근처다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>n̄ = 2: 0개가 나오는 경우도 많다(13.5%).</li><li>n̄ = 40: 종 모양에 가깝고, 폭 ≈ √40 ≈ 6.3.</li><li><b>200번 다시</b>: variance/평균이 늘 1 근처다.</li></ol></div>
     <div class="ctl"><label>n̄ <input type="range" id="i5m" min="0.5" max="50" step="0.5" value="10"><output id="o5m"></output></label><button type="button" id="b5new">200번 다시</button></div>
-    <canvas id="cv5" aria-label="같은 창으로 200번 센 수의 histogram과 Poisson 분포"></canvas>
+    <canvas id="cv5" aria-label="같은 창으로 200번 센 수의 histogram과 Poisson distribution"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> laser photon 수는 Poisson: 분산 = 평균, 잡음 = √n̄. Lab 1.2 마지막에 이것을 직접 확인한다(slide 35–36).</p>
+  <p class="key"><b>기억할 한 줄.</b> laser photon 수는 Poisson: variance = 평균, noise = √n̄. Lab 1.2 마지막에 이것을 직접 확인한다(slide 35–36).</p>
 </section>
 
 <!-- 6 -->
 <section id="s6">
-  <h2 data-short="양자 beam splitter"><span class="no">6</span>양자역학의 beam splitter</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon 하나가 beam splitter를 지나면 상태는 어떻게 쓰나? 고전 빛과 무엇이 같고 무엇이 다른가?</p></div>
+  <h2 data-short="Quantum beam splitter"><span class="no">6</span>Quantum mechanics의 beam splitter</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon 하나가 beam splitter를 지나면 상태는 어떻게 쓰나? classical 빛과 무엇이 같고 무엇이 다른가?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>|1, 0⟩</dt><dd>입력 1에 photon 하나, 입력 2에 photon 없음(vacuum).</dd>
     <dt>|α⟩</dt><dd>coherent state (laser). 5절.</dd>
-    <dt>entangled</dt><dd>두 출력의 상태를 따로따로 쓸 수 없는 상태. 한쪽을 재면 다른 쪽이 정해진다.</dd>
+    <dt>entangled</dt><dd>두 출력의 상태를 따로따로 쓸 수 없는 상태. 한쪽을 측정하면 다른 쪽이 정해진다.</dd>
   </dl></div>
   <div class="eq" data-tex="|1\rangle_1|0\rangle_2 \;\xrightarrow{\ \text{BS}\ }\; \frac{1}{\sqrt2}\Big(|1\rangle_3|0\rangle_4 + i\,|0\rangle_3|1\rangle_4\Big) \qquad\qquad |\alpha\rangle_1|0\rangle_2 \;\xrightarrow{\ \text{BS}\ }\; |t\alpha\rangle_3\,|r\alpha\rangle_4"></div>
-  <p class="say">말로: photon 하나는 두 출력에 "반씩 걸친" 상태가 된다(entangled). 재면 한쪽에서만 딸깍. laser 빛은 두 출력에 고전 진폭 tα, rα를 가진 laser 빛 두 개로 나뉜다.</p>
+  <p class="say">쉽게 말하면: photon 하나는 두 출력에 "반씩 걸친" 상태가 된다(entangled). 측정하면 한쪽에서만 딸깍. laser 빛은 두 출력에 classical amplitude tα, rα를 가진 laser 빛 두 개로 나뉜다.</p>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 170" role="img" aria-label="photon 하나가 beam splitter에서 두 출력의 중첩이 되고, 측정하면 한쪽에서만 검출된다" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 170" role="img" aria-label="photon 하나가 beam splitter에서 두 출력의 superposition이 되고, 측정하면 한쪽에서만 검출된다" style="font-family: var(--sans);">
       <defs><marker id="m6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <circle cx="40" cy="86" r="7" fill="#3fbf3f"/><path d="M50 86H150" stroke="#3fbf3f" stroke-width="2" marker-end="url(#m6-arrow)"/><text x="40" y="66" font-size="12" text-anchor="middle" fill="var(--ink)">|1⟩</text>
       <path d="M150 110L196 64" stroke="var(--sig)" stroke-width="3"/><text x="160" y="132" font-size="11" fill="var(--sig)" font-weight="700">BS</text>
       <path d="M176 86H296" stroke="#3fbf3f" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m6-arrow)"/><path d="M173 84V20" stroke="#3fbf3f" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#m6-arrow)"/>
       <circle cx="252" cy="86" r="7" fill="#3fbf3f" opacity="0.45"/><circle cx="173" cy="40" r="7" fill="#3fbf3f" opacity="0.45"/>
-      <text x="232" y="112" font-size="11" fill="var(--muted)">진폭 1/√2</text><text x="186" y="38" font-size="11" fill="var(--muted)">진폭 i/√2</text>
-      <text x="330" y="70" font-size="13" font-weight="700" fill="var(--ink)">재기 전: 두 길의 중첩</text>
+      <text x="232" y="112" font-size="11" fill="var(--muted)">amplitude 1/√2</text><text x="186" y="38" font-size="11" fill="var(--muted)">amplitude i/√2</text>
+      <text x="330" y="70" font-size="13" font-weight="700" fill="var(--ink)">측정하기 전: 두 길의 superposition</text>
       <text x="330" y="92" font-size="11.5" fill="var(--muted)">(|1,0⟩ + i|0,1⟩)/√2</text>
       <path d="M520 60H560" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m6-arrow)"/>
       <rect x="570" y="30" width="190" height="40" rx="6" fill="var(--okwash)" stroke="var(--ok)"/><text x="665" y="55" font-size="11.5" text-anchor="middle" fill="var(--ink)">확률 ½: 출력 3에서 딸깍</text>
@@ -241,43 +241,43 @@
   <div class="calc">
     <p class="h">예제: 같은 확률, 다른 통계</p>
     <div class="eq" data-tex="P(3) = |t|^2 = \tfrac12 \ \ (\text{photon, laser, 열빛 모두}), \qquad P(3\ \&\ 4\ \text{동시}) = \begin{cases} 0 & \text{photon 하나} \\ P_3P_4 & \text{laser} \end{cases}"></div>
-    <div class="mean"><b>→ 뜻.</b> 한 출력으로 나올 확률은 빛의 종류와 상관없다(background 문서). 그래서 이 장의 간섭 무늬는 고전 빛과 똑같다. 차이는 두 출력의 "동시" 통계(correlation)에서 나온다. Module 2(6–10장)의 주제다.</div>
+    <div class="mean"><b>→ 뜻.</b> 한 출력으로 나올 확률은 빛의 종류와 상관없다(background 문서). 그래서 이 장의 interference fringe는 classical 빛과 똑같다. 차이는 두 출력의 "동시" 통계(correlation)에서 나온다. Module 2(6–10장)의 주제다.</div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> photon 하나 → 두 출력의 중첩. 출력별 확률은 고전과 같고, 차이는 coincidence에서 보인다.</p>
+  <p class="key"><b>기억할 한 줄.</b> photon 하나 → 두 출력의 superposition. 출력별 확률은 고전과 같고, 차이는 coincidence에서 보인다.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="실제 기록"><span class="no">7</span>실제 기록: 단일 광자에서도 간섭이 보인다</h2>
+  <h2 data-short="실제 기록"><span class="no">7</span>실제 기록: single photon에서도 interference가 보인다</h2>
   <p class="note">Thorlabs Optical Parameter Monitor(OPM)는 photon counter의 rate를 시간에 따라 기록한다(slide 32: 점 50개, 저장). 아래 화면은 Lab 1.2에서 찍은 것이다.</p>
   <div class="photos two">
-    <figure class="photo tall"><img src="assets/img/ch03/opm-fringes.jpg" alt="OPM 화면: PZT 전압을 손으로 바꿀 때 count rate가 오르내린다"><figcaption>PZT 전압을 손으로 돌리며 기록한 count rate: 단일 광자에서도 밝음과 어둠이 반복된다. slide 33: "고전 빛과 같은 visibility를 얻을 수 있어야 한다".<span class="src">출처: Labs 1.1 &amp; 1.2 slide 33</span></figcaption></figure>
+    <figure class="photo tall"><img src="assets/img/ch03/opm-fringes.jpg" alt="OPM 화면: PZT 전압을 손으로 바꿀 때 count rate가 오르내린다"><figcaption>PZT 전압을 손으로 돌리며 기록한 count rate: single photon에서도 밝음과 어둠이 반복된다. slide 33: "classical 빛과 같은 visibility를 얻을 수 있어야 한다".<span class="src">출처: Labs 1.1 &amp; 1.2 slide 33</span></figcaption></figure>
     <figure class="photo tall"><img src="assets/img/ch03/opm-dark.jpg" alt="OPM 화면: 시간에 따른 count rate 기록"><figcaption>OPM이 시간에 따른 count rate를 기록하는 화면 (점 200개).<span class="src">출처: Labs 1.1 &amp; 1.2 slide 32</span></figcaption></figure>
   </div>
-  <div class="tip"><p class="tag">읽는 법</p><p>PZT 전압 하나에서 오래 세면 5절의 Poisson 흔들림만 남는다. 전압을 바꾸면 그 흔들림 위로 간섭 무늬가 나타난다. 최대와 최소, 그리고 laser를 막았을 때(dark)의 count로 2장과 같은 식으로 visibility를 계산한다(11절 표 B). Lab 1.2는 이 값을 고전 빛의 visibility와 비교하라고 한다.</p></div>
+  <div class="tip"><p class="tag">읽는 법</p><p>PZT 전압 하나에서 오래 세면 5절의 Poisson 흔들림만 남는다. 전압을 바꾸면 그 흔들림 위로 interference fringe가 나타난다. 최대와 최소, 그리고 laser를 막았을 때(dark)의 count로 2장과 같은 식으로 visibility를 계산한다(11절 표 B). Lab 1.2는 이 값을 classical 빛의 visibility와 비교하라고 한다.</p></div>
 </section>
 
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="무엇을 뜻하나"><span class="no">8</span>무엇을 뜻하나: which-way paradox</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon이 작은 알갱이라면 beam splitter에서 한쪽 길만 갔을 것이다. 그런데 왜 어두운 위상에서 사라지고, 한 팔을 막으면 다시 나타나나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon이 작은 알갱이라면 beam splitter에서 한쪽 길만 갔을 것이다. 그런데 왜 어두운 phase에서 사라지고, 한 팔을 막으면 다시 나타나나?</p></div>
   <div class="tbl"><table>
-    <thead><tr><th>관찰 (Lab 1.2)</th><th>"알갱이가 한 길로" 그림의 예측</th><th>양자역학</th></tr></thead>
+    <thead><tr><th>관찰 (Lab 1.2)</th><th>"알갱이가 한 길로" 그림의 예측</th><th>quantum mechanics</th></tr></thead>
     <tbody>
-      <tr><td>어두운 위상에서 count ≈ dark</td><td>위상과 상관없이 늘 절반이 detector로</td><td>두 길의 진폭이 서로 지워 P(D) = 0</td></tr>
-      <tr><td>한 팔을 막으면 count가 늘어난다 (0 → 25%)</td><td>막으면 줄거나 그대로</td><td>지우던 진폭 하나가 사라져 P(D) = 1/4</td></tr>
-      <tr><td>photon 간격 수 km (간섭계 안에 하나뿐)</td><td>다른 photon과 간섭할 수 없다</td><td>photon은 자기 자신과 간섭한다</td></tr>
+      <tr><td>어두운 phase에서 count ≈ dark</td><td>phase와 상관없이 늘 절반이 detector로</td><td>두 길의 amplitude가 서로 지워 P(D) = 0</td></tr>
+      <tr><td>한 팔을 막으면 count가 늘어난다 (0 → 25%)</td><td>막으면 줄거나 그대로</td><td>지우던 amplitude 하나가 사라져 P(D) = 1/4</td></tr>
+      <tr><td>photon 간격 수 km (interferometer 안에 하나뿐)</td><td>다른 photon과 간섭할 수 없다</td><td>photon은 자기 자신과 간섭한다</td></tr>
     </tbody>
   </table></div>
-  <div class="mean"><b>→ 뜻 (slide 34).</b> 어두운 위상에서 상쇄 간섭이 보였다면 photon 하나가 두 길을 다 지난 것이다. 양자역학에서 photon은 검출될 때까지 한 자리에 있지 않다. 전파될 때는 파동처럼(두 길), 검출될 때는 알갱이처럼(딸깍 하나) 행동한다. 어느 길로 갔는지 알아내면(팔을 막으면) 간섭은 사라진다.</div>
-  <p class="key"><b>기억할 한 줄.</b> 파동처럼 퍼지고 알갱이처럼 검출된다. "어느 길?"을 알면 간섭이 사라진다.</p>
+  <div class="mean"><b>→ 뜻 (slide 34).</b> 어두운 phase에서 상쇄 interference가 보였다면 photon 하나가 두 길을 다 지난 것이다. quantum mechanics에서 photon은 검출될 때까지 한 자리에 있지 않다. 전파될 때는 파동처럼(두 길), 검출될 때는 알갱이처럼(딸깍 하나) 행동한다. 어느 길로 갔는지 알아내면(팔을 막으면) interference는 사라진다.</div>
+  <p class="key"><b>기억할 한 줄.</b> 파동처럼 퍼지고 알갱이처럼 검출된다. "어느 길?"을 알면 interference가 사라진다.</p>
 </section>
 
 <!-- 9 -->
 <section id="s9">
   <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 1.2)</h2>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 200" role="img" aria-label="Lab 1.2 배치: laser, aperture, ND4 두 장, 간섭계, bandpass filter, collimator, fiber, SPD, counter와 Digilent" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 200" role="img" aria-label="Lab 1.2 배치: laser, aperture, ND4 두 장, interferometer, bandpass filter, collimator, fiber, SPD, counter와 Digilent" style="font-family: var(--sans);">
       <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <rect x="16" y="70" width="60" height="24" rx="3" fill="var(--ink)"/><text x="46" y="86" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
       <path d="M76 82H230" stroke="#3fbf3f" stroke-width="3"/>
@@ -294,7 +294,7 @@
       <rect x="684" y="60" width="80" height="32" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="724" y="80" font-size="10" text-anchor="middle" fill="var(--ink)">counter (OPM)</text>
       <rect x="684" y="124" width="80" height="32" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="724" y="144" font-size="10" text-anchor="middle" fill="var(--ink)">Digilent scope</text>
       <rect x="226" y="146" width="320" height="36" rx="6" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/><text x="386" y="169" font-size="11" text-anchor="middle" fill="var(--fa)">검은 상자로 전체를 덮고 방 조명을 낮춘다</text>
-      <text x="16" y="24" font-size="11" fill="var(--muted)">Lab 1.1의 간섭계를 그대로 쓰고, 빛을 줄이고 detector만 SPD로 바꾼다.</text>
+      <text x="16" y="24" font-size="11" fill="var(--muted)">Lab 1.1의 interferometer를 그대로 쓰고, 빛을 줄이고 detector만 SPD로 바꾼다.</text>
     </svg>
   </div>
   <div class="photos">
@@ -310,17 +310,17 @@
   <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 1.2)</h2>
   <p class="note">Lab 1.2 instruction (V3)을 단계로 나눈 것이다. 빨간 번호는 SPD 안전 단계다.</p>
   <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">고전 빛으로 다시 맞추기</label><ul><li>Lab 1.1 설정에서 PZT를 흔들며 PIN diode로 visibility를 최대로.</li><li>stage를 움직여 흔들림이 최대인 위치를 3곳 이상 찾는다(2장 8절).</li></ul></li>
+    <li><label><input type="checkbox" data-key="1">classical 빛으로 다시 맞추기</label><ul><li>Lab 1.1 설정에서 PZT를 흔들며 PIN diode로 visibility를 최대로.</li><li>stage를 움직여 흔들림이 최대인 위치를 3곳 이상 찾는다(2장 8절).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="2">SPD 전원 확인</label><ul><li>SPD가 연결된 power strip 꺼짐, SPD 전원선 뽑힘.</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">ND4 두 장 보정과 예측</label><ul><li>ND4 각각의 투과율을 power meter로 잰다.</li><li>filter 없이 출력을 collimator–fiber로 맞추고, 한 팔을 막고 fiber 출력 power를 잰다.</li><li>두 ND4를 넣었을 때의 power와 photon/s, 간섭계 안의 평균 photon 수를 계산한다(11절 표 A).</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">ND4 두 장 보정과 예측</label><ul><li>ND4 각각의 transmittance를 power meter로 측정한다.</li><li>filter 없이 출력을 collimator–fiber로 맞추고, 한 팔을 막고 fiber 출력 power를 측정한다.</li><li>두 ND4를 넣었을 때의 power와 photon/s, interferometer 안의 평균 photon 수를 계산한다(11절 표 A).</li></ul></li>
     <li><label><input type="checkbox" data-key="4">filter 넣기, 조명 낮추기</label><ul><li>ND4 두 장은 laser 뒤에, 532 nm bandpass는 collimator 앞에. 실험 근처 조명을 낮춘다.</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="5">SPD 연결 후 켜기</label><ul><li>fiber → SPD, SPD 출력 → counter. laser가 줄여졌고 조명이 낮은지 확인.</li><li>SPD 전원선을 꽂고 power strip을 켠다. <b>count가 3 MHz를 넘으면 즉시 끈다.</b></li></ul></li>
     <li><label><input type="checkbox" data-key="6">dark count 확인</label><ul><li>laser를 막고 count를 본다. 1 kHz가 넘으면 검은 천이나 상자로 덮는다.</li></ul></li>
     <li><label><input type="checkbox" data-key="7">한 팔 막고 count</label><ul><li>예측과 비교한다(3단계).</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">PZT DC 전압에 따른 count</label><ul><li>OPM으로 count rate를 기록하며 DC 전압을 바꾼다. visibility를 고전 빛과 비교한다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="9">scope로 pulse 보기</label><ul><li>SPD 출력을 Digilent에 연결해 최대·최소 위상에서 pulse를 기록하고, 화면에서 rate를 추정해 counter와 비교(4절).</li></ul></li>
-    <li><label><input type="checkbox" data-key="10">which-way</label><ul><li>DC를 최소 count에 맞추고 한 팔을 막는다. 증가를 재고 고전 빛(2장 7절)과 비교한다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="11">shot noise (slide 35–36)</label><ul><li>한 팔을 막은 안정된 신호에서 여러 세기(10⁶/s 아래)마다 여러 번 잰다. 분산과 평균을 비교(11절 표 C).</li></ul></li>
+    <li><label><input type="checkbox" data-key="8">PZT DC 전압에 따른 count</label><ul><li>OPM으로 count rate를 기록하며 DC 전압을 바꾼다. visibility를 classical 빛과 비교한다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="9">scope로 pulse 보기</label><ul><li>SPD 출력을 Digilent에 연결해 최대·최소 phase에서 pulse를 기록하고, 화면에서 rate를 추정해 counter와 비교(4절).</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">which-way</label><ul><li>DC를 최소 count에 맞추고 한 팔을 막는다. 증가를 측정하고 classical 빛(2장 7절)과 비교한다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">shot noise (slide 35–36)</label><ul><li>한 팔을 막은 안정된 신호에서 여러 세기(10⁶/s 아래)마다 여러 번 측정한다. variance와 평균을 비교(11절 표 C).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="12">끄기</label><ul><li>SPD 전원을 끄고 선을 뽑는다. 보고서 준비.</li></ul></li>
   </ol>
   <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
@@ -331,8 +331,8 @@
   <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
   <p class="note">표의 숫자는 예시다. 자기 값으로 바꾸면 바로 계산된다.</p>
   <div class="tbl datain"><table>
-    <caption>A. 예상 photon 수와 간섭계 안의 photon 수</caption>
-    <thead><tr><th>λ (nm)</th><th>fiber 출력 P (µW, filter 없이, 한 팔)</th><th>ND4 #1 T</th><th>ND4 #2 T</th><th>결합 효율</th><th>예상 power</th><th>photon/s</th><th>간섭계 0.2 m 안 평균</th></tr></thead>
+    <caption>A. 예상 photon 수와 interferometer 안의 photon 수</caption>
+    <thead><tr><th>λ (nm)</th><th>fiber 출력 P (µW, filter 없이, 한 팔)</th><th>ND4 #1 T</th><th>ND4 #2 T</th><th>결합 효율</th><th>예상 power</th><th>photon/s</th><th>interferometer 0.2 m 안 평균</th></tr></thead>
     <tbody><tr><td><input type="number" id="a_lam" value="532" step="any"></td><td><input type="number" id="a_p" value="200" step="any"></td><td><input type="number" id="a_t1" value="1.03e-4" step="any"></td><td><input type="number" id="a_t2" value="9.36e-5" step="any"></td><td><input type="number" id="a_cp" value="1" step="any"></td><td class="out" id="a_pf"></td><td class="out" id="a_n"></td><td class="out" id="a_in"></td></tr></tbody>
   </table></div>
   <div class="tbl datain"><table>
@@ -342,24 +342,24 @@
   </table></div>
   <div class="tbl datain"><table>
     <caption>C. shot noise: 같은 조건에서 6번 센 수</caption>
-    <thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>평균</th><th>분산</th><th>분산/평균</th></tr></thead>
+    <thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>평균</th><th>variance</th><th>variance/평균</th></tr></thead>
     <tbody><tr><td><input type="number" id="c_0" value="10213" step="any"></td><td><input type="number" id="c_1" value="10047" step="any"></td><td><input type="number" id="c_2" value="9874" step="any"></td><td><input type="number" id="c_3" value="10102" step="any"></td><td><input type="number" id="c_4" value="9968" step="any"></td><td><input type="number" id="c_5" value="9921" step="any"></td><td class="out" id="c_m"></td><td class="out" id="c_v"></td><td class="out" id="c_f"></td></tr></tbody>
   </table></div>
   <div class="ctl"><button type="button" id="b11reset">예시 값으로 되돌리기</button></div>
-  <p class="note">표 B의 오차: δV² = (∂V/∂N<sub>max</sub>)²N<sub>max</sub> + (∂V/∂N<sub>min</sub>)²N<sub>min</sub>. 표 C의 분산/평균이 1보다 크면 laser 세기의 흔들림이나 진동이 더해진 것이다.</p>
-  <p class="key"><b>기억할 한 줄.</b> 보고서에는 예상 count와 실제 count, 단일 광자 visibility와 고전 visibility, 한 팔 막기의 증가, 분산/평균을 오차와 함께.</p>
+  <p class="note">표 B의 오차: δV² = (∂V/∂N<sub>max</sub>)²N<sub>max</sub> + (∂V/∂N<sub>min</sub>)²N<sub>min</sub>. 표 C의 variance/평균이 1보다 크면 laser 세기의 흔들림이나 진동이 더해진 것이다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 보고서에는 예상 count와 실제 count, single photon visibility와 classical visibility, 한 팔 막기의 증가, variance/평균을 오차와 함께.</p>
 </section>
 
 <!-- 12 -->
 <section id="s12">
   <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
   <ol class="plain">
-    <li>count rate가 5×10⁵/s일 때 간섭계 안에 photon이 둘 있을 확률을 어림하라. 이 실험을 "단일 광자"라고 불러도 되는 이유는?</li>
-    <li>단일 광자 visibility가 고전 빛보다 낮게 나왔다. dark count, 방 조명, PZT drift 중 무엇이 가장 큰지 어떻게 가려낼까?</li>
+    <li>count rate가 5×10⁵/s일 때 interferometer 안에 photon이 둘 있을 확률을 어림하라. 이 실험을 "single photon"라고 불러도 되는 이유는?</li>
+    <li>single photon visibility가 classical 빛보다 낮게 나왔다. dark count, 방 조명, PZT drift 중 무엇이 가장 큰지 어떻게 가려낼까?</li>
     <li>dead time 22 ns인 SPD에 3 Mc/s가 들어오면 몇 %를 놓치나? 그래서 visibility는 커지나 작아지나?</li>
     <li>한 팔을 막으면 photon 절반은 어디로 가나? 그 photon은 "막힌 길로 갔던" 것인가?</li>
-    <li>shot noise 측정에서 분산/평균 = 1.4가 나왔다. 무엇을 뜻하나?</li>
-    <li>photon이 어느 길로 갔는지 막지 않고 알아낼 방법이 있다면(예: 두 팔의 편광을 직각으로), 간섭은 어떻게 될까? (4장과 10장 미리 보기)</li>
+    <li>shot noise 측정에서 variance/평균 = 1.4가 나왔다. 무엇을 뜻하나?</li>
+    <li>photon이 어느 길로 갔는지 막지 않고 알아낼 방법이 있다면(예: 두 팔의 polarization을 직각으로), interference는 어떻게 될까? (4장과 10장 미리 보기)</li>
   </ol>
 </section>
 
@@ -372,11 +372,11 @@
     <tbody>
       <tr><td>photon 하나의 출력 확률</td><td>P(D) = ½(1 + cos δ)</td><td>10⁵/s → 간격 3 km</td></tr>
       <tr><td>줄이기</td><td>모든 단계를 곱한다</td><td>884 µW → 5.3×10⁵ count/s</td></tr>
-      <tr><td>dead time</td><td>R/(1 + Rτ)</td><td>τ ≈ 28 ns (datasheet 보정 계수)</td></tr>
+      <tr><td>dead time</td><td>R/(1 + Rτ)</td><td>τ ≈ 28 ns (datasheet 보정 coefficient)</td></tr>
       <tr><td>SPD 효율</td><td>PDE(λ)</td><td>532 nm ≈ 50%, 650 nm ≈ 70%</td></tr>
       <tr><td>pulse로 rate</td><td>N/T ± √N/T</td><td>14/500 µs = 28 ± 7.5 kc/s</td></tr>
-      <tr><td>Poisson</td><td>분산 = 평균, S/N = √n̄</td><td>n̄ = 0.01 → P(2)/P(1) = 0.005</td></tr>
-      <tr><td>양자 BS</td><td>|1,0⟩ → (|1,0⟩ + i|0,1⟩)/√2</td><td>출력 확률은 고전과 같다</td></tr>
+      <tr><td>Poisson</td><td>variance = 평균, S/N = √n̄</td><td>n̄ = 0.01 → P(2)/P(1) = 0.005</td></tr>
+      <tr><td>quantum BS</td><td>|1,0⟩ → (|1,0⟩ + i|0,1⟩)/√2</td><td>출력 확률은 고전과 같다</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>

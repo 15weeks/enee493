@@ -16,13 +16,13 @@
   <p class="kicker">ENEE493 QUANTUM LAB · 7장 · PART II</p>
   <h1>SPDC</h1>
   <p class="topic">spontaneous parametric down-conversion: photon pair, coincidence, 우연한 coincidence, g(2)</p>
-  <p class="lead">6장을 거꾸로 돌린다. 같은 BBO 결정에 405 nm를 넣으면 가끔 보라 photon 하나가 같은 순간에 태어나는 810 nm photon 두 개로 쪼개진다. beam splitter 뒤의 두 검출기는 우연으로는 설명할 수 없을 만큼 자주 함께 click한다. 이 장에서는 그 coincidence를 세고(Lab 2.2), 14 ns delay로 우연의 수준을 재고, 이 빛이 약한 laser일 수 없음을 보인다. 2025년 가을 수업의 실제 기록(2025-10-15)을 쓴다.</p>
+  <p class="lead">6장을 거꾸로 돌린다. 같은 BBO crystal에 405 nm를 넣으면 가끔 보라 photon 하나가 같은 순간에 태어나는 810 nm photon 두 개로 쪼개진다. beam splitter 뒤의 두 detector는 우연으로는 설명할 수 없을 만큼 자주 함께 click한다. 이 장에서는 그 coincidence를 세고(Lab 2.2), 14 ns delay로 우연의 수준을 측정하고, 이 빛이 약한 laser일 수 없음을 보인다. 2025년 가을 수업의 실제 기록(2025-10-15)을 쓴다.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: pair와 에너지, phase matching, pump 편광, coincidence, 우연한 coincidence, 실제 data, g(2), pump power, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: pair와 에너지, phase matching, pump polarization, coincidence, 우연한 coincidence, 실제 data, g(2), pump power, 실험" style="font-family: var(--sans);">
       <defs><marker id="m7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
-      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="40" cy="73" r="9" fill="#6b4fd8"/><path d="M50 73L74 73" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m7-arrow)"/><circle cx="96" cy="60" r="7" fill="#a01818"/><circle cx="96" cy="86" r="7" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① photon 1 → 2</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">에너지, 필터 · 1절</text></g></a>
-      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 92Q50 92 60 70Q70 44 80 70Q90 92 118 92" fill="none" stroke="#6b4fd8" stroke-width="2"/><rect x="64" y="44" width="12" height="48" fill="var(--sig)" opacity="0.25"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② 각도, 편광</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">2–3절</text></g></a>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="40" cy="73" r="9" fill="#6b4fd8"/><path d="M50 73L74 73" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m7-arrow)"/><circle cx="96" cy="60" r="7" fill="#a01818"/><circle cx="96" cy="86" r="7" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① photon 1 → 2</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">에너지, filter · 1절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 92Q50 92 60 70Q70 44 80 70Q90 92 118 92" fill="none" stroke="#6b4fd8" stroke-width="2"/><rect x="64" y="44" width="12" height="48" fill="var(--sig)" opacity="0.25"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② 각도, polarization</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">2–3절</text></g></a>
       <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M20 60H120M20 86H120" stroke="var(--muted)"/><path d="M40 54V66M40 80V92M96 80V92M70 54V66" stroke="var(--ink)" stroke-width="2"/><path d="M40 66V80" stroke="var(--ok)" stroke-width="2" stroke-dasharray="3 2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ coincidence</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">창, delay · 4–5절</text></g></a>
       <a href="#s6"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 52H118" stroke="var(--ok)" stroke-width="2"/><path d="M22 90H118" stroke="var(--miss)" stroke-width="2"/><text x="70" y="74" font-size="11" text-anchor="middle" fill="var(--ink)">483 vs 3.95 /s</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 2025 실제 data</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">6절</text></g></a>
       <a href="#s7"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="24" y="84" width="20" height="8" fill="var(--muted)"/><rect x="56" y="80" width="20" height="12" fill="var(--muted)"/><rect x="88" y="44" width="20" height="48" fill="var(--vio)"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ g(2): 1 vs 119</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">laser vs pair · 7절</text></g></a>
@@ -36,75 +36,75 @@
 <!-- 1 -->
 <section id="s1">
   <h2 data-short="photon 하나 → 둘"><span class="no">1</span>SPDC: photon 하나가 둘로</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>405 nm photon이 둘로 쪼개진다. 둘 다 꼭 810 nm여야 할까? 어떤 pair가 우리 필터 두 장을 지날까?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>405 nm photon이 둘로 쪼개진다. 둘 다 꼭 810 nm여야 할까? 어떤 pair가 우리 filter 두 장을 지날까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>SPDC</dt><dd><b>spontaneous parametric down-conversion</b>. pump photon 하나 → signal과 idler photon. vacuum fluctuation이 씨앗.</dd>
-    <dt>p, s, i</dt><dd><b>pump, signal, idler</b>. degenerate일 때 signal과 idler의 파장이 같다(2λ<sub>p</sub>).</dd>
-    <dt>BPF</dt><dd><b>bandpass filter</b>. 여기서는 폭 약 10 nm. 기울이면 중심이 짧은 파장 쪽으로 간다.</dd>
-    <dt>singles</dt><dd>검출기 하나의 count 비율(R₁, R₂). <b>coincidence</b>(C): 두 검출기가 시간 창 안에서 함께 click.</dd>
+    <dt>p, s, i</dt><dd><b>pump, signal, idler</b>. degenerate일 때 signal과 idler의 wavelength가 같다(2λ<sub>p</sub>).</dd>
+    <dt>BPF</dt><dd><b>bandpass filter</b>. 여기서는 폭 약 10 nm. 기울이면 중심이 짧은 wavelength 쪽으로 간다.</dd>
+    <dt>singles</dt><dd>detector 하나의 count 비율(R₁, R₂). <b>coincidence</b>(C): 두 detector가 시간 창 안에서 함께 click.</dd>
   </dl></div>
   <div class="eq" data-tex="\Cv{\omega_p} = \Cr{\omega_s} + \Cr{\omega_i}\ \Leftrightarrow\ \frac{1}{\Cv{\lambda_p}} = \frac{1}{\Cr{\lambda_s}} + \frac{1}{\Cr{\lambda_i}}, \qquad \vec k_p = \vec k_s + \vec k_i, \qquad \text{pair 비율} \propto \Cv{P_{\text{pump}}}"></div>
   <ul class="legend"><li><b class="c-vio">p</b> pump (405 nm)</li><li><b class="c-fa">s, i</b> signal과 idler (810 nm 근처)</li></ul>
-  <p class="say">말로: 에너지는 나눠 갖지만 꼭 반반은 아니다. 810 nm보다 조금 짧은 signal에는 조금 긴 idler가 짝으로 온다. pump photon은 각자 혼자 쪼개지므로 pair 비율은 pump power에 선형이다(SHG는 photon 둘이 만나야 해서 P²였다). coincidence가 되려면 <b>두</b> 짝이 <b>각자의</b> 필터를 지나야 한다.</p>
+  <p class="say">쉽게 말하면: 에너지는 나눠 갖지만 꼭 반반은 아니다. 810 nm보다 조금 짧은 signal에는 조금 긴 idler가 짝으로 온다. pump photon은 각자 혼자 쪼개지므로 pair 비율은 pump power에 선형이다(SHG는 photon 둘이 만나야 해서 P²였다). coincidence가 되려면 <b>두</b> 짝이 <b>각자의</b> filter를 지나야 한다.</p>
   <div class="calc">
     <p class="h">예제: pump가 정확히 405 nm가 아니라면</p>
     <div class="eq" data-tex="\lambda_p = 402\ \text{nm}:\ \ \text{degenerate } 804\ \text{nm}; \qquad \lambda_s = 810\ \text{nm} \Rightarrow \lambda_i = \Big(\frac{1}{402} - \frac{1}{810}\Big)^{-1} = 797.9\ \text{nm}"></div>
-    <div class="mean"><b>→ 뜻.</b> 수업 노트에 따르면 "405 nm" laser는 실제로 401.5–403 nm에서 나온다. 810 nm 중심의 10 nm 필터 두 장이면 필터 1을 지난 photon의 짝은 798 nm 근처라 필터 2가 막는다: singles는 많은데 coincidence는 거의 없다. 두 필터를 약 13° 기울이면 중심이 ~804 nm로 와서 coincidence가 돌아온다(모형: 0% → 99%).</div>
+    <div class="mean"><b>→ 뜻.</b> 수업 노트에 따르면 "405 nm" laser는 실제로 401.5–403 nm에서 나온다. 810 nm 중심의 10 nm filter 두 장이면 filter 1을 지난 photon의 짝은 798 nm 근처라 filter 2가 막는다: singles는 많은데 coincidence는 거의 없다. 두 filter를 약 13° 기울이면 중심이 ~804 nm로 와서 coincidence가 돌아온다(model: 0% → 99%).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>pump 405 nm, 두 기울기 0°: 초록 겹침(coincidence)이 가득.</li><li>pump 402 nm: singles는 그대로, coincidence는 사라진다.</li><li>두 필터를 ~13°로: coincidence가 돌아온다. 한 장만 기울이면 일부만.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>pump 405 nm, 두 기울기 0°: 초록 겹침(coincidence)이 가득.</li><li>pump 402 nm: singles는 그대로, coincidence는 사라진다.</li><li>두 filter를 ~13°로: coincidence가 돌아온다. 한 장만 기울이면 일부만.</li></ol></div>
     <div class="ctl">
       <label>pump λ <input type="range" id="i1p" min="401" max="406" step="0.1" value="405"><output id="o1p"></output></label>
-      <label>필터 1 기울기 <input type="range" id="i1t1" min="0" max="25" step="0.5" value="0"><output id="o1t1"></output></label>
-      <label>필터 2 기울기 <input type="range" id="i1t2" min="0" max="25" step="0.5" value="0"><output id="o1t2"></output></label>
-      <div class="seg" id="g1f"><span>필터</span><button type="button" data-v="810" aria-pressed="true">810/10</button><button type="button" data-v="802" aria-pressed="false">FBH800-10</button></div>
+      <label>filter 1 기울기 <input type="range" id="i1t1" min="0" max="25" step="0.5" value="0"><output id="o1t1"></output></label>
+      <label>filter 2 기울기 <input type="range" id="i1t2" min="0" max="25" step="0.5" value="0"><output id="o1t2"></output></label>
+      <div class="seg" id="g1f"><span>filter</span><button type="button" data-v="810" aria-pressed="true">810/10</button><button type="button" data-v="802" aria-pressed="false">FBH800-10</button></div>
     </div>
-    <canvas id="cv1" aria-label="SPDC pair spectrum, 두 필터의 띠, 필터 2를 지나려면 짝이 있어야 할 곳, coincidence가 되는 겹침"></canvas>
+    <canvas id="cv1" aria-label="SPDC pair spectrum, 두 filter의 띠, filter 2를 지나려면 짝이 있어야 할 곳, coincidence가 되는 겹침"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
-    <p class="src">모형: BBO_index.m Sellmeier 식으로 계산한 collinear Type I SPDC spectrum (L = 3 mm, degenerate 각). 필터: 윗면이 평평한 10 nm 띠; 기울이면 λ(θ) = λ₀√(1 − sin²θ/1.9²). n* = 1.9는 수업 노트의 Thorlabs FBH800-10 그림에 맞춘 값(1 nm 안, 0°에서 중심 ≈ 802 nm). 숫자: tools/ch07_data.py 8번.</p>
+    <p class="src">model: BBO_index.m Sellmeier 식으로 계산한 collinear Type I SPDC spectrum (L = 3 mm, degenerate 각). filter: 윗면이 평평한 10 nm 띠; 기울이면 λ(θ) = λ₀√(1 − sin²θ/1.9²). n* = 1.9는 수업 노트의 Thorlabs FBH800-10 그림에 맞춘 값(1 nm 안, 0°에서 중심 ≈ 802 nm). 숫자: tools/ch07_data.py 8번.</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 1/λ<sub>p</sub> = 1/λ<sub>s</sub> + 1/λ<sub>i</sub>. singles는 필터 하나, coincidence는 짝 둘 다 지나야 한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 1/λ<sub>p</sub> = 1/λ<sub>s</sub> + 1/λ<sub>i</sub>. singles는 filter 하나, coincidence는 짝 둘 다 지나야 한다.</p>
 </section>
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="spectrum과 결정 각"><span class="no">2</span>SPDC의 phase matching: spectrum과 결정 각</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>SPDC spectrum은 얼마나 넓을까? 결정을 조금 기울이면 어떻게 될까?</p></div>
+  <h2 data-short="spectrum과 crystal 각"><span class="no">2</span>SPDC의 phase matching: spectrum과 crystal 각</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>SPDC spectrum은 얼마나 넓을까? crystal을 조금 기울이면 어떻게 될까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>degenerate</dt><dd>λ<sub>s</sub> = λ<sub>i</sub> = 2λ<sub>p</sub>.</dd>
     <dt>collinear</dt><dd>signal과 idler가 pump 방향으로 간다(이 실험). Lab 2.3은 non-collinear pair를 쓴다(8장).</dd>
-    <dt>Δθ</dt><dd>degenerate collinear 각에서 결정을 기울인 양(밖 각도; 안 = 밖/1.66).</dd>
+    <dt>Δθ</dt><dd>degenerate collinear 각에서 crystal을 기울인 양(밖 각도; 안 = 밖/1.66).</dd>
   </dl></div>
   <div class="eq" data-tex="\Co{\Delta k}(\lambda_s,\theta) = k_p^{(e)}(\theta) - k_s^{(o)} - k_i^{(o)}, \qquad S(\lambda_s) \propto \mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k}\,L}{2}\Big)"></div>
-  <p class="say">말로: 6장과 같은 phase matching이고 이번에는 파동이 셋이다. 810 nm 근처에서는 에너지를 어떻게 나누든 k<sub>s</sub> + k<sub>i</sub>가 천천히 바뀌어서, 넓은 범위의 pair가 한꺼번에 위상 정합된다. 그래서 collinear spectrum이 넓다. 결정을 한쪽으로 기울이면 spectrum이 두 봉우리로 갈라지고(non-degenerate pair), 반대쪽으로 기울이면 아무것도 위상 정합되지 않는다.</p>
+  <p class="say">쉽게 말하면: 6장과 같은 phase matching이고 이번에는 파동이 셋이다. 810 nm 근처에서는 에너지를 어떻게 나누든 k<sub>s</sub> + k<sub>i</sub>가 천천히 바뀌어서, 넓은 범위의 pair가 한꺼번에 위상 정합된다. 그래서 collinear spectrum이 넓다. crystal을 한쪽으로 기울이면 spectrum이 두 peak로 갈라지고(non-degenerate pair), 반대쪽으로 기울이면 아무것도 위상 정합되지 않는다.</p>
   <div class="calc">
     <p class="h">예제: BBO, L = 3 mm, pump 405 nm, θ = 28.82°</p>
-    <div class="eq" data-tex="\text{spectrum 반치폭} = 78.5\ \text{nm}\ (772.6\text{–}851.2\ \text{nm}) \gg 10\ \text{nm 필터}"></div>
-    <div class="mean"><b>→ 뜻.</b> 필터는 pair의 한 조각만 남긴다. 좁은 필터를 지나는 collinear count는 약 ±0.03°(안)에서 반으로 준다. 6장의 SHG 봉우리와 비슷하다. 실제 fiber collimator는 약간 비스듬한 빛도 모으므로 잰 각도 범위는 더 넓다. 이 값은 가장 좁은 경우로 보자.</div>
+    <div class="eq" data-tex="\text{spectrum 반치폭} = 78.5\ \text{nm}\ (772.6\text{–}851.2\ \text{nm}) \gg 10\ \text{nm filter}"></div>
+    <div class="mean"><b>→ 뜻.</b> filter는 pair의 한 조각만 남긴다. 좁은 filter를 지나는 collinear count는 약 ±0.03°(안)에서 반으로 준다. 6장의 SHG peak와 비슷하다. 실제 fiber collimator는 약간 비스듬한 빛도 모으므로 측정한 각도 범위는 더 넓다. 이 값은 가장 좁은 경우로 보자.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δθ = 0: 810 nm 중심의 넓은 봉우리 하나.</li><li>Δθ = +0.2°: 두 봉우리가 벌어져(non-degenerate pair) 필터를 벗어난다.</li><li>Δθ = −0.2°: 봉우리가 사라진다(위상 정합 없음).</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δθ = 0: 810 nm 중심의 넓은 peak 하나.</li><li>Δθ = +0.2°: 두 peak가 벌어져(non-degenerate pair) filter를 벗어난다.</li><li>Δθ = −0.2°: peak가 사라진다(phase matching 없음).</li></ol></div>
     <div class="ctl">
       <label>기울기 Δθ (밖) <input type="range" id="i2d" min="-0.5" max="0.5" step="0.005" value="0"><output id="o2d"></output></label>
-      <label>결정 L <input type="range" id="i2L" min="1" max="10" step="0.5" value="3"><output id="o2L"></output></label>
+      <label>crystal L <input type="range" id="i2L" min="1" max="10" step="0.5" value="3"><output id="o2L"></output></label>
     </div>
-    <canvas id="cv2" aria-label="고른 기울기에서의 collinear SPDC spectrum과 810 nm 필터 띠, 기울기에 따라 필터를 지나는 count"></canvas>
+    <canvas id="cv2" aria-label="고른 기울기에서의 collinear SPDC spectrum과 810 nm filter 띠, 기울기에 따라 filter를 지나는 count"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> degenerate 근처 SPDC는 넓다(3 mm에서 ~80 nm). 결정 기울기가 어떤 pair가 생길지 정하고, 필터가 어떤 pair를 셀지 정한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> degenerate 근처 SPDC는 넓다(3 mm에서 ~80 nm). crystal 기울기가 어떤 pair가 생길지 정하고, filter가 어떤 pair를 셀지 정한다.</p>
 </section>
 
 <!-- 3 -->
 <section id="s3">
-  <h2 data-short="pump 편광 (λ/2)"><span class="no">3</span>pump 편광: λ/2로 SPDC 끄기</h2>
+  <h2 data-short="pump polarization (λ/2)"><span class="no">3</span>pump polarization: λ/2로 SPDC 끄기</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>pump 앞의 λ/2를 돌리면 pair가 얼마나 빨리 사라질까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>λ/2</dt><dd><b>half-wave plate</b>. φ만큼 돌리면 선편광이 2φ 돈다(4장).</dd>
+    <dt>λ/2</dt><dd><b>half-wave plate</b>. φ만큼 돌리면 linear polarization이 2φ 돈다(4장).</dd>
     <dt>e-pump</dt><dd>Type I SPDC는 pump가 extraordinary 파동이어야 한다(e → oo). Lab 2.2에서는 수직: λ/2 fast axis 수직.</dd>
     <dt>extinction</dt><dd>최대 비율 / 최소 비율.</dd>
   </dl></div>
   <div class="eq" data-tex="E_e = E_p\cos 2\varphi \;\Rightarrow\; \text{pair 비율} \propto \cos^2(2\varphi)"></div>
-  <p class="say">말로: pump 중 extraordinary 방향으로 편광된 부분만 pair를 만든다. 판을 22.5° 돌리면 pump 편광이 45° 돌아 pair가 반이 된다. 45° 돌리면 pump가 ordinary가 되어 pair가 전혀 없다. singles는 0이 되지 않는다. 배경 빛과 dark count가 남기 때문이다.</p>
+  <p class="say">쉽게 말하면: pump 중 extraordinary 방향으로 편광된 부분만 pair를 만든다. 판을 22.5° 돌리면 pump polarization이 45° 돌아 pair가 반이 된다. 45° 돌리면 pump가 ordinary가 되어 pair가 전혀 없다. singles는 0이 되지 않는다. 배경 빛과 dark count가 남기 때문이다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 가을, 기록하면서 손으로 판을 돌림</p>
     <div class="eq" data-tex="C:\ 663 \to 5\ /\text{s} \;(\text{extinction} \approx 130), \qquad \text{최대와 최소가 눈금에서 } 49^\circ \text{ 떨어짐 (이론 } 45^\circ)"></div>
@@ -116,7 +116,7 @@
       <label>λ/2 각 φ <input type="range" id="i3a" min="0" max="90" step="0.5" value="10"><output id="o3a"></output></label>
       <div class="seg" id="g3"><span>2025 기록</span><button type="button" data-v="hwp45" aria-pressed="true">45°에서 시작</button><button type="button" data-v="hwp0" aria-pressed="false">0°에서 시작</button></div>
     </div>
-    <canvas id="cv3" aria-label="pump 편광 화살표와 extraordinary 축, pair 비율 막대; 판을 돌리는 동안의 2025 coincidence 기록"></canvas>
+    <canvas id="cv3" aria-label="pump polarization 화살표와 extraordinary 축, pair 비율 막대; 판을 돌리는 동안의 2025 coincidence 기록"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
     <p class="src">기록: Student-report/.../Module 2/2.2 Images and Data/CC Tuning half wave plate with 0 ns delay starting at 45 degrees.csv, … starting at 0 degrees.csv (한 점 = 1초).</p>
   </div>
@@ -133,15 +133,15 @@
     <dt>d</dt><dd><b>Ch1 delay</b>. 비교하기 전에 channel 1의 click 시간을 옮긴다(실험에서 0 또는 14 ns).</dd>
   </dl></div>
   <div class="eq" data-tex="\text{coincidence: } \big|\,(t_1 + d) - t_2\,\big| < \tau"></div>
-  <p class="say">말로: click마다 시간 도장이 찍힌다. 한 pair의 짝은 (cable과 fiber 길이만큼만 빼면) 함께 도착하므로 알맞은 delay에서 창 안에 들어온다. 서로 상관없는 click은 우연히만 창에 들어온다. 14 ns delay는 짝을 떼어 놓아 우연한 coincidence만 남긴다.</p>
+  <p class="say">쉽게 말하면: click마다 시간 도장이 찍힌다. 한 pair의 짝은 (cable과 fiber 길이만큼만 빼면) 함께 도착하므로 알맞은 delay에서 창 안에 들어온다. 서로 상관없는 click은 우연히만 창에 들어온다. 14 ns delay는 짝을 떼어 놓아 우연한 coincidence만 남긴다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>SPDC</b>, delay 0: 짝 click(가는 선으로 이음) 대부분이 초록 coincidence.</li><li>delay 14 ns: 짝이 창을 벗어난다. 드문 우연만 남는다.</li><li><b>약한 laser</b>: 짝이 없다. 어느 delay에서든 coincidence가 드물다.</li></ol></div>
     <div class="ctl">
-      <div class="seg" id="g4"><span>광원</span><button type="button" data-v="spdc" aria-pressed="true">SPDC</button><button type="button" data-v="laser" aria-pressed="false">약한 laser</button></div>
+      <div class="seg" id="g4"><span>light source</span><button type="button" data-v="spdc" aria-pressed="true">SPDC</button><button type="button" data-v="laser" aria-pressed="false">약한 laser</button></div>
       <label>delay d <input type="range" id="i4d" min="0" max="30" step="1" value="0"><output id="o4d"></output></label>
-      <button type="button" id="b4new">새 표본</button>
+      <button type="button" id="b4new">새 sample</button>
     </div>
-    <canvas id="cv4" aria-label="두 검출기의 시간선과 click; 짝 연결; coincidence 창; delay만큼 옮긴 channel 1"></canvas>
+    <canvas id="cv4" aria-label="두 detector의 시간선과 click; 짝 연결; coincidence 창; delay만큼 옮긴 channel 1"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
     <p class="src">만화: 1 µs 조각에 click이 여러 개 보이도록 비율을 약 10⁴배 과장하고 창을 넓게 그렸다.</p>
   </div>
@@ -151,28 +151,28 @@
 <!-- 5 -->
 <section id="s5">
   <h2 data-short="우연한 coincidence"><span class="no">5</span>우연한 coincidence: 우연의 수준</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>두 검출기가 무작위로 click하면 초당 몇 번의 coincidence가 우연히 생길까?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>두 detector가 무작위로 click하면 초당 몇 번의 coincidence가 우연히 생길까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>R<sub>acc</sub></dt><dd><b>accidental coincidence rate</b>. 서로 상관없는 click 사이의 coincidence.</dd>
     <dt>CAR</dt><dd><b>coincidence-to-accidental ratio</b> = C(d = 0)/C(d가 0에서 멀 때).</dd>
   </dl></div>
   <div class="eq" data-tex="\Co{R_{\text{acc}}} = R_1 \times \big(R_2 \cdot 2\tau\big) = 2\tau R_1 R_2"></div>
-  <p class="say">말로: channel 1의 click마다 폭 2τ(±τ)의 창이 열린다. 그 안에 channel 2가 click할 확률은 R₂ · 2τ. 초당 열리는 창의 수 R₁을 곱한다. laser 빛은 delay와 상관없이 정확히 이만큼이다. pair는 짝이 맞는 delay에서 그 위에 좁은 봉우리를 더한다.</p>
+  <p class="say">쉽게 말하면: channel 1의 click마다 폭 2τ(±τ)의 창이 열린다. 그 안에 channel 2가 click할 확률은 R₂ · 2τ. 초당 열리는 창의 수 R₁을 곱한다. laser 빛은 delay와 상관없이 정확히 이만큼이다. pair는 짝이 맞는 delay에서 그 위에 좁은 peak를 더한다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 가을, delay 14 ns, 창 τ = 1 ns</p>
     <div class="eq" data-tex="2\times(1\ \text{ns})\times 82{,}516\ \text{s}^{-1}\times 24{,}675\ \text{s}^{-1} = \Co{4.07\ \text{s}^{-1}} \quad\text{vs 측정 } 3.95 \pm 0.2\ \text{s}^{-1}"></div>
     <div class="mean"><b>→ 뜻.</b> 14 ns 측정이 우연의 수준에 딱 맞는다. 그러니 "1 ns 창"은 ±1 ns(전체 2 ns)라는 뜻이다. delay 0에서는 같은 singles로 초당 483개: 우연의 119배다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>log 축: d = 0의 SPDC 봉우리가 평평한 우연 바닥 위로 솟아 있다.</li><li>창 1 → 5 ns: 바닥은 5배로 오르고 봉우리는 거의 그대로(이미 1 ns 안에 들어온다).</li><li><b>약한 laser</b>: 모든 delay에서 평평.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>log 축: d = 0의 SPDC peak가 평평한 우연 바닥 위로 솟아 있다.</li><li>창 1 → 5 ns: 바닥은 5배로 오르고 peak는 거의 그대로(이미 1 ns 안에 들어온다).</li><li><b>약한 laser</b>: 모든 delay에서 평평.</li></ol></div>
     <div class="ctl">
-      <div class="seg" id="g5"><span>광원</span><button type="button" data-v="spdc" aria-pressed="true">SPDC</button><button type="button" data-v="laser" aria-pressed="false">약한 laser</button></div>
+      <div class="seg" id="g5"><span>light source</span><button type="button" data-v="spdc" aria-pressed="true">SPDC</button><button type="button" data-v="laser" aria-pressed="false">약한 laser</button></div>
       <label>창 τ <input type="range" id="i5t" min="0.5" max="5" step="0.5" value="1"><output id="o5t"></output></label>
     </div>
     <canvas id="cv5" aria-label="log 축의 delay에 따른 coincidence 비율과 0, 14 ns의 2025 측정점"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> R<sub>acc</sub> = 2τR₁R₂. 큰 delay로 재고, d = 0에서 그보다 많은 것이 진짜 pair다.</p>
+  <p class="key"><b>기억할 한 줄.</b> R<sub>acc</sub> = 2τR₁R₂. 큰 delay로 측정하고, d = 0에서 그보다 많은 것이 진짜 pair다.</p>
 </section>
 
 <!-- 6 -->
@@ -180,7 +180,7 @@
   <h2 data-short="실제 data 2025-10-15"><span class="no">6</span>실제 data: 2025-10-15</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>count는 1초마다 얼마나 흔들릴까? coincidence는 Poisson일까?</p></div>
   <div class="eq" data-tex="\sigma_{\text{Poisson}} = \sqrt{\bar N}: \quad C:\ \sigma = 22.96 \text{ vs } \sqrt{482.8} = 21.97; \qquad R_1:\ \sigma = 891 \text{ vs } \sqrt{82{,}428} = 287"></div>
-  <p class="say">말로: 서로 독립으로 일어나는 사건의 수는 √N만큼 흩어진다(3장). coincidence가 그렇다. singles는 세 배 더 흩어진다. 비율 자체가 흘러가기 때문이다(보고서에 시작 부분의 dip과 불안정한 monitor가 적혀 있다). 흐름이 √N 잡음에 더해진다.</p>
+  <p class="say">쉽게 말하면: 서로 독립으로 일어나는 사건의 수는 √N만큼 흩어진다(3장). coincidence가 그렇다. singles는 세 배 더 흩어진다. 비율 자체가 흘러가기 때문이다(보고서에 시작 부분의 dip과 불안정한 monitor가 적혀 있다). 흐름이 √N noise에 더해진다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>delay 0</b>: 매초 C ≈ 483 ± 23. histogram이 Poisson 곡선과 맞는다.</li><li><b>delay 14 ns</b>: C ≈ 4: 대개 초당 2–6개, 역시 Poisson.</li><li>channel 1을 보자: 시작 부분의 dip.</li></ol></div>
     <div class="ctl"><div class="seg" id="g6"><span>기록</span><button type="button" data-v="d0" aria-pressed="true">delay 0 ns</button><button type="button" data-v="d14" aria-pressed="false">delay 14 ns</button></div></div>
@@ -192,24 +192,24 @@
     <figure class="photo"><img src="assets/img/ch07/cc-settings.jpg" alt="Qubitekk program 설정: 창 1 ns, dwell 1 s, Ch1 delay 0 ns"><figcaption>Qubitekk 설정: 창 1 ns, dwell 1 s, Ch1 delay 0 ns. 여기서 delay를 14 ns로 바꾸고 Save to CC.<span class="src">출처: Operation of Qubitekk CC slide</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch07/cc-measure.jpg" alt="channel과 coincidence 그래프가 있는 Qubitekk 측정 화면"><figcaption>측정 화면: 매초 Channel 1, Channel 2, Coincidence.<span class="src">출처: Operation of Qubitekk CC slide</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> coincidence는 √C만큼 흩어진다(Poisson). 평균 ± 표준편차를 쓰고 √평균과 비교한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> coincidence는 √C만큼 흩어진다(Poisson). 평균 ± standard deviation을 쓰고 √평균과 비교한다.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="g(2): laser vs pair"><span class="no">7</span>고전인가 양자인가: g(2)와 CAR</h2>
+  <h2 data-short="g(2): laser vs pair"><span class="no">7</span>고전인가 quantum인가: g(2)와 CAR</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>희미한 laser로 2025 data를 만들 수 있었을까? 어떤 숫자가 이를 판가름할까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>g<sup>(2)</sup></dt><dd><b>second-order correlation</b>: 잰 coincidence를 우연의 수준으로 나눈 값. laser 1, 열빛 2(delay 0), photon pair ≫ 1.</dd>
-    <dt>η₁, η₂</dt><dd>각 팔의 전체 검출 효율(수집 × 필터 × fiber × 검출기).</dd>
-    <dt>Klyshko 방법</dt><dd>보정된 광원 없이 coincidence와 singles의 비로 η를 어림하는 방법.</dd>
+    <dt>g<sup>(2)</sup></dt><dd><b>second-order correlation</b>: 측정한 coincidence를 우연의 수준으로 나눈 값. laser 1, 열빛 2(delay 0), photon pair ≫ 1.</dd>
+    <dt>η₁, η₂</dt><dd>각 팔의 전체 detection efficiency(수집 × filter × fiber × detector).</dd>
+    <dt>Klyshko 방법</dt><dd>보정된 light source 없이 coincidence와 singles의 비로 η를 어림하는 방법.</dd>
   </dl></div>
   <div class="eq" data-tex="g^{(2)}_{12} = \frac{C}{2\tau R_1R_2}, \qquad \eta_1 \approx \frac{2C}{R_2},\ \ \eta_2 \approx \frac{2C}{R_1},\ \ N_{\text{pairs}} \approx \frac{R_1R_2}{2C}"></div>
-  <p class="say">말로: laser의 photon은 서로 독립이라 coincidence가 우연의 수준과 같다: g<sup>(2)</sup> = 1. pair는 한 팔의 click이 짝이 온다는 신호다: g<sup>(2)</sup> ≫ 1. η의 2는 50:50 beam splitter 때문이다. pair의 반만 두 검출기로 갈라진다. 진짜 pair는 ∝ P, 우연은 ∝ P²로 늘어서 pump가 세질수록 CAR이 떨어진다.</p>
+  <p class="say">쉽게 말하면: laser의 photon은 서로 독립이라 coincidence가 우연의 수준과 같다: g<sup>(2)</sup> = 1. pair는 한 팔의 click이 짝이 온다는 신호다: g<sup>(2)</sup> ≫ 1. η의 2는 50:50 beam splitter 때문이다. pair의 반만 두 detector로 갈라진다. 진짜 pair는 ∝ P, 우연은 ∝ P²로 늘어서 pump가 세질수록 CAR이 떨어진다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 가을 delay 0 (C − 우연 = 478.7 /s)</p>
     <div class="eq" data-tex="g^{(2)} = \frac{482.8}{4.06} = 119, \qquad \eta_1 \approx \frac{2\times478.7}{24{,}603} = 3.9\%, \quad \eta_2 \approx 1.2\%, \quad N \approx 2.1\times10^6\ \text{pair/s}"></div>
-    <div class="mean"><b>→ 뜻.</b> beam splitter 뒤 두 검출기 사이의 g<sup>(2)</sup> = 119는 어떤 약한 laser로도 만들 수 없다. 각 pair의 몇 %만 검출되므로 pair 약 4000개 중 하나만 coincidence가 된다. 이 어림은 singles를 모두 SPDC 빛으로 본다. singles에 배경이 섞이면 η가 작아 보인다.</div>
+    <div class="mean"><b>→ 뜻.</b> beam splitter 뒤 두 detector 사이의 g<sup>(2)</sup> = 119는 어떤 약한 laser로도 만들 수 없다. 각 pair의 몇 %만 검출되므로 pair 약 4000개 중 하나만 coincidence가 된다. 이 estimate는 singles를 모두 SPDC 빛으로 본다. singles에 배경이 섞이면 η가 작아 보인다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>pump × 10: 진짜 pair ×10, 우연 ×100, CAR 120 → ~13.</li><li>pump × 0.1: CAR 1000 넘음, 그러나 coincidence는 초당 ~48개뿐.</li><li>막대는 laser(1), 열빛(2), 이 pair의 g<sup>(2)</sup>를 비교한다.</li></ol></div>
@@ -228,7 +228,7 @@
   <h2 data-short="pump power: 선형"><span class="no">8</span>pump power 의존성: photon 하나, pair 하나</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>수업에서 pump 전류를 50 mA에서 25 mA까지 5 mA씩 낮췄다. coincidence는 P를 따를까, P²를 따를까?</p></div>
   <div class="eq" data-tex="C \propto P_{\text{pump}} \propto (I - I_{\text{th}}), \qquad R_{1,2} = (\text{pair photon} \propto P) + \text{배경}"></div>
-  <p class="say">말로: 배경(laser threshold 아래인 25 mA의 singles, 이때 coincidence는 초당 ~2개)을 빼면 coincidence는 singles의 일정한 비율로 남는다: photon 하나 → pair 하나답게 선형이다. 전류에 대해 그리면 threshold 근처에서 휜다. pump power 자체가 그렇게 휘기 때문이다(5장). 절차 2.2d의 405 nm L–I 곡선으로 전류를 power로 바꾼다.</p>
+  <p class="say">쉽게 말하면: 배경(laser threshold 아래인 25 mA의 singles, 이때 coincidence는 초당 ~2개)을 빼면 coincidence는 singles의 일정한 비율로 남는다: photon 하나 → pair 하나답게 선형이다. 전류에 대해 그리면 threshold 근처에서 휜다. pump power 자체가 그렇게 휘기 때문이다(5장). 절차 2.2d의 405 nm L–I 곡선으로 전류를 power로 바꾼다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 가을 전류 계단 (각 계단의 평균)</p>
     <div class="eq" data-tex="\frac{C}{R_2 - R_2^{\text{bg}}}:\ 50\ \text{mA}\ 2.67\%,\ 45\ \text{mA}\ 2.63\%,\ 40\ \text{mA}\ 2.52\%,\ 35\ \text{mA}\ 2.31\%"></div>
@@ -250,7 +250,7 @@
   <div class="stage mapstage">
     <svg viewBox="0 0 780 300" role="img" aria-label="Lab 2.2 배치: λ/2를 지난 405 nm pump와 810 nm 정렬 laser를 dichroic mirror에서 합친다, iris, BBO, prism, 405 beam block, 50:50 beam splitter, 810 nm bandpass filter와 collimator 두 개, fiber, single-photon detector 두 대와 coincidence counter" style="font-family: var(--sans);">
       <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <text x="16" y="20" font-size="11" fill="var(--muted)">Lab 2.1과 같은 table에서 역할만 바꾼다: 405 nm가 pump, 810 nm는 정렬용. 50:50 beam splitter가 검출기 두 대로 나눈다.</text>
+      <text x="16" y="20" font-size="11" fill="var(--muted)">Lab 2.1과 같은 table에서 역할만 바꾼다: 405 nm가 pump, 810 nm는 정렬용. 50:50 beam splitter가 detector 두 대로 나눈다.</text>
       <rect x="10" y="30" width="560" height="180" rx="10" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/><text x="560" y="46" font-size="10.5" text-anchor="end" fill="var(--fa)">pump가 켜져 있는 동안 상자를 닫는다</text>
       <rect x="20" y="58" width="70" height="26" rx="3" fill="#6b4fd8"/><text x="55" y="75" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">405 pump</text>
       <rect x="112" y="60" width="8" height="22" fill="var(--sig)" opacity="0.5"/><text x="116" y="54" font-size="9.5" text-anchor="middle" fill="var(--ink)">λ/2</text>
@@ -272,8 +272,8 @@
       <rect x="460" y="226" width="60" height="24" rx="4" fill="var(--fa)" opacity="0.85"/><text x="490" y="242" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">SPD 2</text>
       <path d="M640 238H612M520 238H548" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/>
       <rect x="550" y="224" width="60" height="28" rx="5" fill="var(--wash)" stroke="var(--line)"/><text x="580" y="242" font-size="10" text-anchor="middle" fill="var(--ink)">CC → PC</text>
-      <text x="16" y="276" font-size="10.5" fill="var(--muted)">λ/2 fast axis를 수직으로 두면 pump가 수직(결정 안에서 extraordinary)으로 남는다. 45° 돌리면 pump가 수평이 되어 SPDC가 멈춘다(3절).</text>
-      <text x="16" y="292" font-size="10.5" fill="var(--muted)">laser 시험에서는 810 nm laser 자체를 ND4 + ND5(OD 9)로 줄여 검출기로 보낸다. 각 channel이 초당 약 10⁶ count를 넘지 않게.</text>
+      <text x="16" y="276" font-size="10.5" fill="var(--muted)">λ/2 fast axis를 수직으로 두면 pump가 수직(crystal 안에서 extraordinary)으로 남는다. 45° 돌리면 pump가 수평이 되어 SPDC가 멈춘다(3절).</text>
+      <text x="16" y="292" font-size="10.5" fill="var(--muted)">laser 시험에서는 810 nm laser 자체를 ND4 + ND5(OD 9)로 줄여 detector로 보낸다. 각 channel이 초당 약 10⁶ count를 넘지 않게.</text>
     </svg>
   </div>
   <div class="warn"><p class="tag">안전 (LAB 2.2 INSTRUCTION)</p><p>정렬하는 동안 SPD 전원은 끄고 plug를 뽑는다. 405 nm pump는 상자를 덮은 채 ~50 mA로 켠다. IR card와 명함으로 상자 밖으로 새는 beam이 없는지 확인. SPD를 켜기 전에: 방을 어둡게, laser는 전류 0이거나 막혀 있게. 약한 laser 시험에서는 ND4 + ND5를 쓰고 전류를 아주 천천히 올린다. 초당 ~10⁶ count를 넘기지 않는다.</p></div>
@@ -281,8 +281,8 @@
     <caption>장비 (Lab 2.1 table에 더한 것)</caption>
     <thead><tr><th>장비</th><th>하는 일</th></tr></thead>
     <tbody>
-      <tr><td>405 nm laser + λ/2</td><td>pump; 판이 편광을 정한다 (수직 = extraordinary)</td></tr>
-      <tr><td>810 nm laser + ND4 + ND5</td><td>정렬용; 아주 약하게 줄이면 "고전" 시험 빛</td></tr>
+      <tr><td>405 nm laser + λ/2</td><td>pump; 판이 polarization을 정한다 (수직 = extraordinary)</td></tr>
+      <tr><td>810 nm laser + ND4 + ND5</td><td>정렬용; 아주 약하게 줄이면 "classical" 시험 빛</td></tr>
       <tr><td>50:50 beam splitter, 810 nm bandpass filter 두 장(~10 nm), collimator 두 개</td><td>빛을 두 팔로 나누고 810 nm 근처 photon만 고른다</td></tr>
       <tr><td>Excelitas SPCM 두 대</td><td>channel 1과 channel 2</td></tr>
       <tr><td>Qubitekk coincidence counter + program</td><td>매초 R₁, R₂, C; 창 1 ns; Ch1 delay 0 또는 14 ns</td></tr>
@@ -291,7 +291,7 @@
   </table></div>
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch07/card-violet.jpg" alt="빨간 조명의 어두운 방에서 card 위의 보라 pump 점"><figcaption>빨간 방 조명 아래 card로 405 nm pump 따라가기.<span class="src">출처: 2025년 가을 Module 2 학생 폴더 (IMG_5366, 잘라냄)</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch06/bbo-prism.jpg" alt="BBO 결정과 prism"><figcaption>Lab 2.1(6장)과 같은 BBO와 prism.<span class="src">출처: Lab 2.1 slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch06/bbo-prism.jpg" alt="BBO crystal과 prism"><figcaption>Lab 2.1(6장)과 같은 BBO와 prism.<span class="src">출처: Lab 2.1 slide 17</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch06/spd-counter.jpg" alt="fiber coupler와 SPD"><figcaption>fiber → coupler → SPD. Lab 2.2는 두 대를 coincidence counter에 연결한다.<span class="src">출처: Lab 2.1 slide 21</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch06/fault-finder.jpg" alt="fiber의 Fault Finder"><figcaption>Fault Finder: collimator를 IR beam을 따라 거꾸로 정렬한다.<span class="src">출처: Lab 2.1 slide 20</span></figcaption></figure>
   </div>
@@ -304,7 +304,7 @@
   <ol class="steps">
     <li class="danger"><label><input type="checkbox" data-key="1">SPD 끄기</label><ul><li>SPD 전원을 끄고 cable을 뽑는다.</li></ul></li>
     <li><label><input type="checkbox" data-key="2">두 laser를 한 선으로 (2.2a)</label><ul><li>두 laser 모두 1 mW. camera로 iris 1과 iris 2의 두 점을 확인.</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">collimator를 810 beam에 (2.2b)</label><ul><li>bandpass filter를 뺀다. 각 collimator fiber에 Fault Finder: 빨간 beam이 IR beam을 거꾸로 따라가게(IR beam 위에 iris를 하나 더 두면 쉽다).</li><li>Fault Finder를 빼고 각 fiber에서 나오는 810 nm power를 재서 최대로.</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">collimator를 810 beam에 (2.2b)</label><ul><li>bandpass filter를 뺀다. 각 collimator fiber에 Fault Finder: 빨간 beam이 IR beam을 거꾸로 따라가게(IR beam 위에 iris를 하나 더 두면 쉽다).</li><li>Fault Finder를 빼고 각 fiber에서 나오는 810 nm power를 측정해서 최대로.</li></ul></li>
     <li><label><input type="checkbox" data-key="4">counter 준비 (2.2c)</label><ul><li>810 laser에 ND4 + ND5, 전류 0. bandpass filter를 다시. fiber를 SPD에; SPD cable을 Ch1, Ch2에.</li><li>Qubitekk program: dwell 1 s, delay 0 ns, Save to CC. Measurement → Scan: 모두 0(SPD 꺼짐).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="5">dark count</label><ul><li>방을 어둡게 하고 SPD를 켠다. 배경이 ~2 kHz를 넘으면 장치를 검은 천으로 덮는다(collimator 입구는 막지 말 것).</li></ul></li>
     <li><label><input type="checkbox" data-key="6">약한 laser, delay 0 (2.2d)</label><ul><li>810 전류를 아주 천천히 올린다. 여러 세기에서 R₁, R₂, C를 ~50번씩 기록. 초당 ~10⁶ count 아래로(표 C).</li></ul></li>
@@ -313,8 +313,8 @@
     <li class="danger"><label><input type="checkbox" data-key="9">pump 켜기</label><ul><li>λ/2 fast axis 수직. 상자 덮기. 405를 50 mA로. IR card: 상자 밖으로 새는 beam 없음. 방을 어둡게, SPD 켜기.</li></ul></li>
     <li><label><input type="checkbox" data-key="10">SPDC 찾기</label><ul><li>dark 비율과 비교. BBO를 민감한 방향으로 살살 기울여 최대로.</li></ul></li>
     <li><label><input type="checkbox" data-key="11">delay 0과 14 ns의 SPDC</label><ul><li>각각 ~50번(표 A). 이번에는 delay가 무엇을 하나?</li></ul></li>
-    <li><label><input type="checkbox" data-key="12">pump 편광</label><ul><li>laser를 끄고 λ/2 위 덮개를 연다. 45° 돌린다: pump 수직 → 수평. 변화를 기록; 되돌리고 상자를 닫는다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="13">결정 기울기와 필터 기울기</label><ul><li>얼마나 기울이면 singles가 반이 되나? coincidence는? bandpass filter 하나를 기울이면 R과 C는?</li></ul></li>
+    <li><label><input type="checkbox" data-key="12">pump polarization</label><ul><li>laser를 끄고 λ/2 위 덮개를 연다. 45° 돌린다: pump 수직 → 수평. 변화를 기록; 되돌리고 상자를 닫는다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="13">crystal 기울기와 filter 기울기</label><ul><li>얼마나 기울이면 singles가 반이 되나? coincidence는? bandpass filter 하나를 기울이면 R과 C는?</li></ul></li>
     <li><label><input type="checkbox" data-key="14">pump power</label><ul><li>가장 좋은 설정에서 405 전류를 계단처럼 바꾸며 R₁, R₂, C 기록(표 B).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="15">마무리</label><ul><li>SPD 끄고 plug 뽑기; 405 nm laser 끄기.</li></ul></li>
   </ol>
@@ -368,7 +368,7 @@
     <li>collinear pair의 반은 beam splitter의 같은 출구로 나간다. 그런 pair는 왜 R₁, R₂에는 세어지지만 C에는 절대 세어지지 않나?</li>
     <li>channel 1은 82k/s, channel 2는 25k/s를 셌지만 둘은 같은 pair를 본다. 두 팔이 다른 이유 두 가지를 들어 보자.</li>
     <li>λ/2를 45° 돌리면 coincidence는 거의 사라지는데 channel 1은 왜 ~26k/s가 남나?</li>
-    <li>pump가 402 nm로 밝혀졌다. 810/10 필터 두 장을 어떤 각도로 두면 coincidence가 가장 많을까? 지나간 두 photon의 에너지 합이 pump photon 에너지와 같음을 보여라.</li>
+    <li>pump가 402 nm로 밝혀졌다. 810/10 filter 두 장을 어떤 각도로 두면 coincidence가 가장 많을까? 지나간 두 photon의 에너지 합이 pump photon 에너지와 같음을 보여라.</li>
     <li>CAR ≥ 1000이 필요하면 2025 설정에서 pump power를 얼마나 낮춰야 하나? coincidence 비율은 어떻게 되나?</li>
   </ol>
 </section>
@@ -382,7 +382,7 @@
     <tbody>
       <tr><td>에너지</td><td>1/λ<sub>p</sub> = 1/λ<sub>s</sub> + 1/λ<sub>i</sub></td><td>402 nm pump: 810 ↔ 797.9 nm</td></tr>
       <tr><td>SPDC spectrum</td><td>sinc²(ΔkL/2)</td><td>반치폭 78.5 nm (L = 3 mm)</td></tr>
-      <tr><td>pump 편광</td><td>∝ cos²(2φ)</td><td>C 663 → 5 (2025)</td></tr>
+      <tr><td>pump polarization</td><td>∝ cos²(2φ)</td><td>C 663 → 5 (2025)</td></tr>
       <tr><td>우연한 coincidence</td><td>2τR₁R₂</td><td>4.07/s vs 측정 3.95</td></tr>
       <tr><td>상관</td><td>g⁽²⁾ = C/(2τR₁R₂)</td><td>laser 1, 2025 pair 119</td></tr>
       <tr><td>효율</td><td>η ≈ 2C/R</td><td>3.9%, 1.2%; ~2.1×10⁶ pair/s</td></tr>
@@ -400,7 +400,7 @@
     <dt>SPCM, SPD</dt><dd>single-photon counting module; single-photon detector.</dd>
     <dt>SPDC</dt><dd>spontaneous parametric down-conversion.</dd>
   </dl></div>
-  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.2 Instructions - Collinear SPDC.docx · Essential/Module 2 - Quantum Optics_v2.docx (2.2–2.3절, 필터 그림) · Essential/Quantum optics_V2.pptx · Essential/Operation of Qubitekk CC.pptx · Student-report/ENEE493 - Quantum Hardware lab/Module 2/2.2 Images and Data/*.csv와 Lab 2.2 보고서 (2025년 가을, 2025-10-15, 이름 없이 사용). 숫자: tools/ch07_data.py.</p>
+  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.2 Instructions - Collinear SPDC.docx · Essential/Module 2 - Quantum Optics_v2.docx (2.2–2.3절, filter 그림) · Essential/Quantum optics_V2.pptx · Essential/Operation of Qubitekk CC.pptx · Student-report/ENEE493 - Quantum Hardware lab/Module 2/2.2 Images and Data/*.csv와 Lab 2.2 보고서 (2025년 가을, 2025-10-15, 이름 없이 사용). 숫자: tools/ch07_data.py.</p>
 </section>
 </main>
 </div>

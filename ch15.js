@@ -28,7 +28,7 @@ const rsj = (I, Ic, R) => (Math.abs(I) <= Ic ? 0 : Math.sign(I) * R * Math.sqrt(
   S.k = +$("i2s").value; upd();
 })();
 
-/* ───────────── 3절: Josephson 접합 V–I / §3 junction V–I ───────────── */
+/* ───────────── 3절: Josephson junction V–I / §3 junction V–I ───────────── */
 (function () {
   const S = { Ic: 37, R: 1.15, n: 6 }, d = D15.vi.find(q => q.k === "M10");
   const smooth = (I) => { if (S.n < 0.3) return rsj(I, S.Ic, S.R); let s = 0, w = 0; for (let k = -3; k <= 3; k += 0.25) { const g = Math.exp(-k * k / 2); s += g * rsj(I + k * S.n, S.Ic, S.R); w += g; } return s / w; };
@@ -37,10 +37,10 @@ const rsj = (I, Ic, R) => (Math.abs(I) <= Ic ? 0 : Math.sign(I) * R * Math.sqrt(
     const { X, Y } = axes(ctx, c, box, [-210, 220], [-250, 250], { xt: [-200, -100, -37, 0, 37, 100, 200].map(x => [x, x + ""]), yt: [-200, -100, 0, 100, 200].map(x => [x, x + ""]), xlabel: tr("전류 I (µA)", "current I (µA)"), ylabel: tr("전압 V (µV, offset 뺌)", "voltage V (µV, offset removed)") });
     d.I.forEach((x, i) => dot(ctx, X(x), Y(d.V[i] - SQ.voff), 1.6, c.sig));
     const m = []; for (let i = 0; i <= 430; i++) { const I = -210 + i; m.push([X(I), Y(smooth(I))]); } line(ctx, m, c.fa, 2.2);
-    txt(ctx, tr("점 = 77 K 측정 (step 10), 빨강 = RSJ 모형", "dots = 77 K data (step 10), red = RSJ model"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("점 = 77 K 측정 (step 10), 빨강 = RSJ model", "dots = 77 K data (step 10), red = RSJ model"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
   });
   function upd() { const Icj = S.Ic / 2, RN = 2 * S.R;
-    $("r3").textContent = `SQUID I_c = ${S.Ic.toFixed(1)} µA → ${tr("접합", "junction")} I_c = ${Icj.toFixed(2)} µA · R_N/2 = ${S.R.toFixed(2)} Ω → R_N = ${RN.toFixed(2)} Ω · I_cR_N = ${(Icj * RN).toFixed(1)} µV · ${tr("ac Josephson", "ac Josephson")}: 50 µV → ${(483.6 * 50 / 1000).toFixed(1)} GHz · ${tr("맞춤", "fit")}: ${SQ.IcS} µA, ${SQ.Rhalf} Ω`; paint(f); }
+    $("r3").textContent = `SQUID I_c = ${S.Ic.toFixed(1)} µA → ${tr("junction", "junction")} I_c = ${Icj.toFixed(2)} µA · R_N/2 = ${S.R.toFixed(2)} Ω → R_N = ${RN.toFixed(2)} Ω · I_cR_N = ${(Icj * RN).toFixed(1)} µV · ${tr("ac Josephson", "ac Josephson")}: 50 µV → ${(483.6 * 50 / 1000).toFixed(1)} GHz · ${tr("맞춤", "fit")}: ${SQ.IcS} µA, ${SQ.Rhalf} Ω`; paint(f); }
   bindRange("i3i", "o3i", v => v.toFixed(1) + " µA", v => { S.Ic = v; upd(); });
   bindRange("i3r", "o3r", v => v.toFixed(2) + " Ω", v => { S.R = v; upd(); });
   bindRange("i3n", "o3n", v => "σ " + v.toFixed(1) + " µA", v => { S.n = v; upd(); });
@@ -73,13 +73,13 @@ const rsj = (I, Ic, R) => (Math.abs(I) <= Ic ? 0 : Math.sign(I) * R * Math.sqrt(
   S.f = +$("i4f").value; S.b = +$("i4b").value; S.I = +$("i4i").value; upd();
 })();
 
-/* ───────────── 5절: 잰 V–Φ / §5 measured V–Φ ───────────── */
+/* ───────────── 5절: 측정한 V–Φ / §5 measured V–Φ ───────────── */
 (function () {
   const S = { m: 0.25 }, V = D15.vphi, fitV = x => V.mean + V.amp * Math.cos(2 * Math.PI * x / V.P + V.ph);
   const x0 = Math.min(...V.x), x1 = Math.max(...V.x);
   const f = fig("cv5", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
     const box = { l: 50, t: 24, w: w - 66, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [x0, x1], [4, 16], { xt: niceTicks(x0, x1, 6, v => v.toFixed(0)), yt: [4, 6, 8, 10, 12, 14, 16].map(v => [v, v + ""]), xlabel: tr("변조 coil 전류 (µA)", "modulation coil current (µA)"), ylabel: "V (µV)" });
+    const { X, Y } = axes(ctx, c, box, [x0, x1], [4, 16], { xt: niceTicks(x0, x1, 6, v => v.toFixed(0)), yt: [4, 6, 8, 10, 12, 14, 16].map(v => [v, v + ""]), xlabel: tr("modulation coil 전류 (µA)", "modulation coil current (µA)"), ylabel: "V (µV)" });
     V.x.forEach((x, i) => dot(ctx, X(x), Y(V.y[i]), 1.5, c.sig));
     const m = []; for (let i = 0; i <= 600; i++) { const x = x0 + i / 600 * (x1 - x0); m.push([X(x), Y(fitV(x))]); } line(ctx, m, c.fa, 2);
     const xm = S.m * V.P; if (xm >= x0 && xm <= x1) { line(ctx, [[X(xm), box.t], [X(xm), box.t + box.h]], c.vio, 1.2, [4, 3]); dot(ctx, X(xm), Y(fitV(xm)), 6, c.vio, c.ink); }
@@ -125,16 +125,16 @@ const rsj = (I, Ic, R) => (Math.abs(I) <= Ic ? 0 : Math.sign(I) * R * Math.sqrt(
   const f = fig("cv7", w => (w >= 640 ? 360 : 380), (ctx, w, h, c) => {
     const r = sim(), P = [{ x: 0, y: 0, w, h: h * 0.6 }, { x: 0, y: h * 0.6, w, h: h * 0.4 }];
     { const p = P[0], box = { l: p.x + 50, t: p.y + 24, w: p.w - 66, h: p.h - 50 }, ym = Math.ceil(S.A + 0.5);
-      const { X, Y } = axes(ctx, c, box, [0, 2], [-ym, ym], { xt: [], yt: niceTicks(-ym, ym, 4, v => v.toFixed(0)), ylabel: tr("자속 (Φ₀)", "flux (Φ₀)") });
+      const { X, Y } = axes(ctx, c, box, [0, 2], [-ym, ym], { xt: [], yt: niceTicks(-ym, ym, 4, v => v.toFixed(0)), ylabel: tr("magnetic flux (Φ₀)", "flux (Φ₀)") });
       line(ctx, r.ext.map((v, i) => [X(i / N), Y(v)]), c.ink, 1.6, [5, 3]); line(ctx, r.out.map((v, i) => [X(i / N), Y(v)]), c.ok, 2.2);
-      txt(ctx, tr("검정 점선 = 바깥 자속, 초록 = FLL 출력 (÷ V/Φ₀)", "black dashed = applied flux, green = FLL output (÷ V/Φ₀)"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
+      txt(ctx, tr("검정 점선 = 바깥 magnetic flux, 초록 = FLL 출력 (÷ V/Φ₀)", "black dashed = applied flux, green = FLL output (÷ V/Φ₀)"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
     { const p = P[1], box = { l: p.x + 50, t: p.y + 10, w: p.w - 66, h: p.h - 44 };
       const { X, Y } = axes(ctx, c, box, [0, 2], [-1.2, 1.2], { xt: [0, 0.5, 1, 1.5, 2].map(v => [v, v + ""]), yt: [-1, 0, 1].map(v => [v, v + ""]), xlabel: tr("시간 (신호 주기)", "time (signal periods)"), ylabel: tr("열린 고리 V (상대)", "open-loop V (rel.)") });
       line(ctx, r.ext.map((v, i) => [X(i / N), Y(Math.sin(2 * Math.PI * v))]), c.muted, 1.4); }
   });
   function upd() { const r = sim(), me = Math.max(...r.err.slice(N / 4).map(Math.abs)), slip = Math.round(r.err[r.err.length - 1]);
-    $("r7").textContent = `${tr("루프 이득", "loop gain")} ${r.g.toFixed(3)}: ${tr("최대 추적 오차", "max tracking error")} ${me.toFixed(3)} Φ₀` + (Math.abs(slip) >= 1 || me > 0.5 ? tr(` · 잠금이 풀려 ${Math.abs(slip)} Φ₀ 미끄러짐`, ` · lock lost, slipped ${Math.abs(slip)} Φ₀`) : tr(" · 잠김", " · locked")) +
-      `\n${tr("바깥 자기장 진폭", "applied field amplitude")} ${S.A.toFixed(2)} Φ₀ × ${BPHI} µT/Φ₀ = ${(S.A * BPHI).toFixed(2)} µT → ${tr("출력", "output")} ${(S.A * CAL).toFixed(2)} V (${CAL} V/Φ₀) · ${tr("보정", "calibration")} ${(BPHI / CAL).toFixed(3)} µT/V`; paint(f); }
+    $("r7").textContent = `${tr("루프 gain", "loop gain")} ${r.g.toFixed(3)}: ${tr("최대 tracking 오차", "max tracking error")} ${me.toFixed(3)} Φ₀` + (Math.abs(slip) >= 1 || me > 0.5 ? tr(` · 잠금이 풀려 ${Math.abs(slip)} Φ₀ 미끄러짐`, ` · lock lost, slipped ${Math.abs(slip)} Φ₀`) : tr(" · 잠김", " · locked")) +
+      `\n${tr("바깥 magnetic field amplitude", "applied field amplitude")} ${S.A.toFixed(2)} Φ₀ × ${BPHI} µT/Φ₀ = ${(S.A * BPHI).toFixed(2)} µT → ${tr("출력", "output")} ${(S.A * CAL).toFixed(2)} V (${CAL} V/Φ₀) · ${tr("보정", "calibration")} ${(BPHI / CAL).toFixed(3)} µT/V`; paint(f); }
   bindRange("i7a", "o7a", v => v.toFixed(2) + " Φ₀", v => { S.A = v; upd(); });
   bindRange("i7g", "o7g", v => (1.9 * 10 ** (v - 2)).toFixed(3), v => { S.v = v; upd(); });
   S.A = +$("i7a").value; S.v = +$("i7g").value; upd();
@@ -147,13 +147,13 @@ const rsj = (I, Ic, R) => (Math.abs(I) <= Ic ? 0 : Math.sign(I) * R * Math.sqrt(
   const f01 = (Ic, C) => Math.sqrt(8 * EJ(Ic) * EC(C)) - EC(C);
   const f = fig("cv8", w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
     const box = { l: 52, t: 24, w: w - 84, h: h - 62 }, ly = v => Math.log10(v);
-    const { X, Y } = axes(ctx, c, box, [0, 5], [ly(0.1), ly(2000)], { xt: [[0, "1 nA"], [1, "10 nA"], [2, "100 nA"], [3, "1 µA"], [4, "10 µA"], [5, "100 µA"]], yt: [0.1, 1, 10, 100, 1000].map(v => [ly(v), v + ""]), xlabel: tr("접합 I_c (log)", "junction I_c (log)"), ylabel: tr("qubit 주파수 f₀₁ (GHz, log)", "qubit frequency f₀₁ (GHz, log)") });
+    const { X, Y } = axes(ctx, c, box, [0, 5], [ly(0.1), ly(2000)], { xt: [[0, "1 nA"], [1, "10 nA"], [2, "100 nA"], [3, "1 µA"], [4, "10 µA"], [5, "100 µA"]], yt: [0.1, 1, 10, 100, 1000].map(v => [ly(v), v + ""]), xlabel: tr("junction I_c (log)", "junction I_c (log)"), ylabel: tr("qubit frequency f₀₁ (GHz, log)", "qubit frequency f₀₁ (GHz, log)") });
     const kT = KB * 10 ** S.lt / HP / 1e9;
     ctx.save(); ctx.fillStyle = c.fa; ctx.globalAlpha = 0.12; const yk = Y(Math.max(ly(0.1), Math.min(ly(2000), ly(kT)))); ctx.fillRect(box.l, yk, box.w, box.t + box.h - yk); ctx.restore();
     txt(ctx, `k_BT/h = ${kT < 1 ? (kT * 1e3).toFixed(0) + " MHz" : kT.toFixed(kT < 10 ? 1 : 0) + " GHz"}`, box.l + box.w - 4, Math.max(box.t + 12, yk - 4), { color: c.fa, size: 10.5, align: "right" });
     ctx.save(); ctx.fillStyle = c.okwash; ctx.fillRect(box.l, Y(ly(8)), box.w, Y(ly(4)) - Y(ly(8))); ctx.restore(); txt(ctx, tr("4–8 GHz qubit", "4–8 GHz qubits"), box.l + 6, Y(ly(8)) + 12, { color: c.ok, size: 10.5 });
     const m = []; for (let i = 0; i <= 250; i++) { const x = i / 50, Ic = 10 ** x * 1e-9, fv = f01(Ic, S.C) / 1e9; if (fv > 0.1) m.push([X(x), Y(ly(fv))]); } line(ctx, m, c.vio, 2.2);
-    const xi = Math.log10(SQ.Icj * 1e3); dot(ctx, X(xi), Y(ly(f01(SQ.Icj * 1e-6, S.C) / 1e9)), 6, c.sig, c.ink); txt(ctx, tr("우리 SQUID 접합", "our SQUID junction"), X(xi) + 4, Y(ly(f01(SQ.Icj * 1e-6, S.C) / 1e9)) + 20, { color: c.sig, size: 10.5, align: "right" });
+    const xi = Math.log10(SQ.Icj * 1e3); dot(ctx, X(xi), Y(ly(f01(SQ.Icj * 1e-6, S.C) / 1e9)), 6, c.sig, c.ink); txt(ctx, tr("우리 SQUID junction", "our SQUID junction"), X(xi) + 4, Y(ly(f01(SQ.Icj * 1e-6, S.C) / 1e9)) + 20, { color: c.sig, size: 10.5, align: "right" });
     dot(ctx, X(S.li), Y(ly(Math.max(0.1, f01(10 ** S.li * 1e-9, S.C) / 1e9))), 6, c.vio, c.ink);
   });
   function upd() { const Ic = 10 ** S.li * 1e-9, ej = EJ(Ic), ec = EC(S.C), fq = f01(Ic, S.C), T = 10 ** S.lt, kT = KB * T / HP, pop = Math.exp(-fq / kT);

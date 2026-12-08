@@ -7,7 +7,7 @@ const S2 = Math.SQRT2, r23 = Math.sqrt(2 / 3);
 /* NV 네 축: NV1 = z = [111] / four NV axes: NV1 = z = [111] (same as tools/ch13_data.py) */
 const NAX = [[0, 0, 1], [2 * S2 / 3, 0, -1 / 3], [-S2 / 3, r23, -1 / 3], [-S2 / 3, -r23, -1 / 3]];
 const NVCOL = c => [c.sig, c.fa, c.ok, c.vio];
-/* 실대칭 3×3 고유값 (삼각 함수 방법) / eigenvalues of a real symmetric 3x3 (trigonometric method) */
+/* 실대칭 3×3 eigenvalue (삼각 함수 방법) / eigenvalues of a real symmetric 3x3 (trigonometric method) */
 function eig3(a) {
   const p1 = a[0][1] ** 2 + a[0][2] ** 2 + a[1][2] ** 2, q = (a[0][0] + a[1][1] + a[2][2]) / 3;
   if (p1 < 1e-12) return [a[0][0], a[1][1], a[2][2]].sort((x, y) => x - y);
@@ -29,7 +29,7 @@ const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 /* 네 방향의 선 [[f−, f+] × 4] / lines of the four orientations */
 const nvLines = (B, th, ph, D, E) => { const b = bvec(th, ph); return NAX.map(n => nvPair(B, dot3(b, n), D, E)); };
 const lor = (x, w) => 1 / (1 + (2 * x / w) ** 2);
-/* 방향마다 깊이를 최소 제곱으로 / per-orientation depths by least squares */
+/* 방향마다 깊이를 least squares로 / per-orientation depths by least squares */
 function fitAmps(f, y, lines, w) {
   const L = lines.map(([a, b]) => f.map(x => lor(x - a, w) + lor(x - b, w))), g = y.map(v => 1 - v);
   const A = [0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => L[i].reduce((s, v, k) => s + v * L[j][k], 0) + (i === j ? 1e-6 : 0))), bb = L.map(r => r.reduce((s, v, k) => s + v * g[k], 0));
@@ -41,13 +41,13 @@ function fitAmps(f, y, lines, w) {
 }
 const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
 
-/* ───────────── 2절: 준위와 전이 / §2 levels and transitions ───────────── */
+/* ───────────── 2절: level과 전이 / §2 levels and transitions ───────────── */
 (function () {
   const S = { a: 0, B: 1 };
   const f = fig("cv2", w => (stacked(w, 240, 2, 24) ? 580 : 300), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 24, 240), cosA = Math.cos(rad(S.a));
     { const p = P[0], box = { l: p.x + 52, t: p.y + 24, w: p.w - 62, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 6], [2680, 3060], { xt: [0, 1, 2, 3, 4, 5, 6].map(v => [v, v + ""]), yt: [2700, 2800, 2900, 3000].map(v => [v, v + ""]), xlabel: tr("자기장 B (mT)", "field B (mT)"), ylabel: tr("전이 주파수 (MHz)", "transition frequency (MHz)") });
+      const { X, Y } = axes(ctx, c, box, [0, 6], [2680, 3060], { xt: [0, 1, 2, 3, 4, 5, 6].map(v => [v, v + ""]), yt: [2700, 2800, 2900, 3000].map(v => [v, v + ""]), xlabel: tr("magnetic field B (mT)", "field B (mT)"), ylabel: tr("전이 frequency (MHz)", "transition frequency (MHz)") });
       const lo = [], hi = [], llo = [], lhi = [];
       for (let i = 0; i <= 240; i++) { const B = i / 40, [a, b] = nvPair(B, cosA, 2870, 0); lo.push([X(B), Y(a)]); hi.push([X(B), Y(b)]); llo.push([X(B), Y(2870 - GM * B * cosA)]); lhi.push([X(B), Y(2870 + GM * B * cosA)]); }
       line(ctx, llo, c.muted, 1.3, [5, 4]); line(ctx, lhi, c.muted, 1.3, [5, 4]); line(ctx, lo, c.sig, 2.2); line(ctx, hi, c.fa, 2.2);
@@ -56,7 +56,7 @@ const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
     { const p = P[1], x0 = p.x + 60, x1 = p.x + p.w - 30, Bz = S.B * cosA;
       const ev = eig3([[2870 + GM * Bz, GM * S.B * Math.sin(rad(S.a)) / S2, 0], [GM * S.B * Math.sin(rad(S.a)) / S2, 0, GM * S.B * Math.sin(rad(S.a)) / S2], [0, GM * S.B * Math.sin(rad(S.a)) / S2, 2870 - GM * Bz]]);
       const yb = p.y + p.h - 40, top = p.y + 40, Yh = e => top + (3060 - e) / 380 * (yb - 80 - top);
-      txt(ctx, tr("준위 (B에서)", "levels at this B"), p.x + 4, p.y + 16, { color: c.ink, size: 11.5, w: "600" });
+      txt(ctx, tr("level (B에서)", "levels at this B"), p.x + 4, p.y + 16, { color: c.ink, size: 11.5, w: "600" });
       line(ctx, [[x0, yb], [x1, yb]], c.ink, 3); txt(ctx, `${fmt(ev[0], 1)} MHz (≈ m=0)`, x0, yb + 16, { color: c.ink, size: 10.5, mono: true });
       [ev[1], ev[2]].forEach((e, i) => { line(ctx, [[x0, Yh(e)], [x1, Yh(e)]], i ? c.fa : c.sig, 3); txt(ctx, `${fmt(e - ev[0], 1)} MHz`, x1, Yh(e) - 5, { color: i ? c.fa : c.sig, size: 10.5, align: "right", mono: true }); });
       ctx.save(); ctx.strokeStyle = c.muted; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x0 + 20, yb - 6); ctx.lineTo(x0 + 34, yb - 14); ctx.moveTo(x0 + 20, yb - 14); ctx.lineTo(x0 + 34, yb - 22); ctx.stroke(); ctx.restore();
@@ -75,10 +75,10 @@ const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
   const S = { s: 2, E: 2.5 }, s0 = 2, Cinf = Z.a * (1 + s0) / s0, w0 = Z.w / Math.sqrt(1 + s0), { f: F, y: Yd } = scanXY(SC.z);
   const f = fig("cv3", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
     const C = Cinf * S.s / (1 + S.s), W = w0 * Math.sqrt(1 + S.s), box = { l: 54, t: 24, w: w - 70, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [0.94, 1.01], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: [0.94, 0.96, 0.98, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("microwave 주파수 (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
+    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [0.94, 1.01], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: [0.94, 0.96, 0.98, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
     F.forEach((x, i) => dot(ctx, X(x), Y(Yd[i]), 1.8, c.sig));
     const m = []; for (let i = 0; i <= 400; i++) { const x = F[0] + i / 400 * (F[F.length - 1] - F[0]); m.push([X(x), Y(1 - C * (lor(x - (Z.D - S.E), W) + lor(x - (Z.D + S.E), W)))]); } line(ctx, m, c.fa, 2.2);
-    txt(ctx, tr("점 = 0 A 실제 scan (2025-10-22), 빨강 = 모형", "dots = real 0 A scan (2025-10-22), red = model"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("점 = 0 A 실제 scan (2025-10-22), 빨강 = model", "dots = real 0 A scan (2025-10-22), red = model"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
   });
   function upd() { const C = Cinf * S.s / (1 + S.s), W = w0 * Math.sqrt(1 + S.s), dB = SC.z.noise * W / (1.299 * C) / GM * 1e3;
     $("r3").textContent = `s = ${S.s.toFixed(2)}: ${tr("깊이", "depth")} C = ${(100 * C).toFixed(2)}% ${tr("(선 하나)", "(per line)")}, ${tr("폭", "width")} w = ${W.toFixed(2)} MHz, ${tr("선", "lines")} ${fmt(Z.D - S.E, 1)} / ${fmt(Z.D + S.E, 1)} MHz · δB ≈ ${dB.toFixed(1)} µT ${tr("(점 하나)", "per point")} · ${tr("맞춤", "fit")}: C ${(100 * Z.a).toFixed(2)}%, w ${Z.w} MHz, E ${Z.E} MHz, R² ${Z.R2}`; paint(f); }
@@ -87,13 +87,13 @@ const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
   S.s = 10 ** +$("i3p").value; S.E = +$("i3e").value; upd();
 })();
 
-/* ───────────── 4절: 커서로 Δf 재기 / §4 measure Δf with cursors ───────────── */
+/* ───────────── 4절: 커서로 Δf 측정하기 / §4 measure Δf with cursors ───────────── */
 (function () {
   const S = { k: "a1", c: { a1: [2839.5, 2899.0], t2: [2828.5, 2912.5] } };
   let Xf = null, Xi = null;
   const f = fig("cv4", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
     const { f: F, y } = scanXY(SC[S.k]), ymin = Math.min(...y), box = { l: 54, t: 30, w: w - 70, h: h - 68 };
-    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.002, 1.004], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: niceTicks(ymin - 0.002, 1.004, 4, v => v.toFixed(3)), xlabel: tr("microwave 주파수 (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛", "red PL") });
+    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.002, 1.004], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: niceTicks(ymin - 0.002, 1.004, 4, v => v.toFixed(3)), xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛", "red PL") });
     Xf = X; Xi = px => F[0] + (px - box.l) / box.w * (F[F.length - 1] - F[0]);
     line(ctx, F.map((x, i) => [X(x), Y(y[i])]), c.sig, 1.4);
     const [a, b] = S.c[S.k];
@@ -121,7 +121,7 @@ const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
       const b = bvec(S.th, S.ph), [bx, by] = pr(b); arrow(ctx, cx, cy, cx + (bx - cx) * 1.15, cy + (by - cy) * 1.15, c.ink, 2.6); txt(ctx, "B", cx + (bx - cx) * 1.22, cy + (by - cy) * 1.22, { color: c.ink, size: 13, w: "700" });
       txt(ctx, tr("NV1 = beam 축 [111]", "NV1 = beam axis [111]"), p.x + 4, p.y + 14, { color: c.muted, size: 10.5 }); }
     { const p = P[1], box = { l: p.x + 46, t: p.y + 24, w: p.w - 56, h: p.h - 64 }, L = nvLines(S.B, S.th, S.ph);
-      const { X, Y } = axes(ctx, c, box, [2700, 3040], [0, 1.1], { xt: [2700, 2750, 2800, 2850, 2900, 2950, 3000].map(v => [v, v + ""]), yt: [], xlabel: tr("microwave 주파수 (MHz)", "microwave frequency (MHz)"), ylabel: tr("dip 깊이 (모형)", "dip depth (model)") });
+      const { X, Y } = axes(ctx, c, box, [2700, 3040], [0, 1.1], { xt: [2700, 2750, 2800, 2850, 2900, 2950, 3000].map(v => [v, v + ""]), yt: [], xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("dip 깊이 (model)", "dip depth (model)") });
       const m = []; for (let i = 0; i <= 680; i++) { const x = 2700 + i / 2; m.push([X(x), Y(0.25 * L.reduce((s, [a, b]) => s + lor(x - a, 6) + lor(x - b, 6), 0))]); }
       L.forEach(([a, b], i) => [a, b].forEach(v => line(ctx, [[X(v), Y(0)], [X(v), Y(0.95 - 0.08 * i)]], col[i], 2)));
       line(ctx, m, c.ink, 1.6); txt(ctx, tr("막대 = NV 방향별 선, 검정 = 합 (w = 6 MHz)", "bars = lines per orientation, black = sum (w = 6 MHz)"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
@@ -141,11 +141,11 @@ const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
     const { f: F, y } = scanXY(SC[S.k]), L = nvLines(S.B, S.th, S.ph), col = NVCOL(c);
     if (!res) calc();
     const ymin = Math.min(...y, ...res.model), box = { l: 54, t: 24, w: w - 70, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("microwave 주파수 (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
+    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
     F.forEach((x, i) => dot(ctx, X(x), Y(y[i]), 1.5, c.sig));
     line(ctx, F.map((x, i) => [X(x), Y(res.model[i])]), c.fa, 2);
     L.forEach(([a, b], i) => [a, b].forEach(v => { if (v >= F[0] && v <= F[F.length - 1]) line(ctx, [[X(v), Y(1.004)], [X(v), Y(1.004) + 12]], col[i], 3); }));
-    txt(ctx, tr("점 = 실제, 빨강 = 모형, 위 눈금 = NV1–4의 선", "dots = data, red = model, top ticks = lines of NV1–4"), box.l + 6, box.t + 24, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("점 = 실제, 빨강 = model, 위 눈금 = NV1–4의 선", "dots = data, red = model, top ticks = lines of NV1–4"), box.l + 6, box.t + 24, { color: c.muted, size: 10.5 });
   });
   // 맞춤은 그림과 따로 계산한다 (canvas가 숨어 있어도 읽기 값이 나오게) / compute the fit apart from drawing (works when the canvas is hidden)
   function calc() { const { f: F, y } = scanXY(SC[S.k]); res = fitAmps(F, y, nvLines(S.B, S.th, S.ph), S.w); }
@@ -196,14 +196,14 @@ const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
   const f = fig("cv8", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 24, 240);
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [-10, 10], [0, 1.05], { xt: [-10, -5, -2.16, 0, 2.16, 5, 10].map(v => [v, v === 2.16 || v === -2.16 ? (v > 0 ? "+2.16" : "−2.16") : v + ""]), yt: [], xlabel: tr("선 중심에서 떨어진 주파수 (MHz)", "offset from the line centre (MHz)"), ylabel: tr("dip (모형)", "dip (model)") });
+      const { X, Y } = axes(ctx, c, box, [-10, 10], [0, 1.05], { xt: [-10, -5, -2.16, 0, 2.16, 5, 10].map(v => [v, v === 2.16 || v === -2.16 ? (v > 0 ? "+2.16" : "−2.16") : v + ""]), yt: [], xlabel: tr("선 중심에서 떨어진 frequency (MHz)", "offset from the line centre (MHz)"), ylabel: tr("dip (모형)", "dip (model)") });
       const s = []; let mx = 0; for (let i = 0; i <= 400; i++) { const x = -10 + i / 20, v = [-HF, 0, HF].reduce((t, c0) => t + lor(x - c0, S.w), 0); mx = Math.max(mx, v); s.push([x, v]); }
       [-HF, 0, HF].forEach(c0 => { const q = []; for (let i = 0; i <= 400; i++) { const x = -10 + i / 20; q.push([X(x), Y(lor(x - c0, S.w) / mx)]); } line(ctx, q, c.muted, 1.1, [3, 3]); });
       line(ctx, s.map(([x, v]) => [X(x), Y(v / mx)]), c.fa, 2.4);
       txt(ctx, tr("¹⁴N: m_I = −1, 0, +1 세 선", "¹⁴N: three lines m_I = −1, 0, +1"), box.l + 4, box.t + 10, { color: c.muted, size: 10.5 }); }
     { const p = P[1], box = { l: p.x + 50, t: p.y + 24, w: p.w - 70, h: p.h - 64 };
       if (D13.hs) { const F = D13.hs.y.map((_, i) => D13.hs.f0 + i * D13.hs.df), y = D13.hs.y, ymin = Math.min(...y);
-        const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: [2700, 2800, 2900, 3000].map(v => [v, v + ""]), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("주파수 (MHz)", "frequency (MHz)"), ylabel: tr("PL (95% 값 = 1)", "PL (95th pct = 1)") });
+        const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: [2700, 2800, 2900, 3000].map(v => [v, v + ""]), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("PL (95% 값 = 1)", "PL (95th pct = 1)") });
         line(ctx, F.map((x, i) => [X(x), Y(y[i])]), c.sig, 1.4); txt(ctx, tr("2026-08-14 자동 sweep, 1 MHz 간격", "2026-08-14 automated sweep, 1 MHz steps"), box.l + box.w, box.t - 8, { color: c.muted, size: 10, align: "right" }); } }
   });
   function upd() { const sig = SC.z.noise, C = Z.a, dB = sig * S.w / (1.299 * C) / GM * 1e3;

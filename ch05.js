@@ -12,7 +12,7 @@ const D5 = CH05_DATA.sets;
     ctx.save(); ctx.fillStyle = c.wash; ctx.fillRect(cx - L * 0.6, cy, L * 1.2, 12); ctx.restore();
     for (let k = -30; k <= 30; k++) line(ctx, [[cx + k * L * 0.02, cy], [cx + k * L * 0.02 - 4, cy + 8]], c.muted, 1);
     line(ctx, [[cx, cy], [cx, cy - L * 1.05]], c.line, 1, [4, 4]);
-    txt(ctx, tr("법선", "normal"), cx + 4, cy - L * 1.02, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("normal", "normal"), cx + 4, cy - L * 1.02, { color: c.muted, size: 10.5 });
     // 입사 / incident ray
     const ix = cx - Math.sin(inc) * L, iy = cy - Math.cos(inc) * L;
     arrow(ctx, ix, iy, cx - 2, cy - 2, c.ink, 2.2); txt(ctx, tr("입사", "in"), ix - 6, iy - 6, { color: c.ink, size: 11, w: "700", align: "right" });
@@ -30,7 +30,7 @@ const D5 = CH05_DATA.sets;
   function upd() {
     const d = 1e-3 / S.N, inc = S.inc * Math.PI / 180, s1 = Math.sin(inc) - S.lam * 1e-9 / d, lit = Math.asin(Math.min(1, S.lam * 1e-9 / (2 * d))) * 180 / Math.PI;
     $("r1").textContent = `d = 1/${S.N} mm = ${(d * 1e9).toFixed(0)} nm · m = 1: sin θ₁ = sin θ_in − λ/d = ${s1.toFixed(3)}` + (Math.abs(s1) <= 1 ? ` → θ₁ = ${(Math.asin(s1) * 180 / Math.PI).toFixed(1)}°` : tr(" → 없음 (|sin| > 1)", " → none (|sin| > 1)")) +
-      `\nLittrow (${tr("돌아오는 방향", "back on itself")}): 2d sin θ = λ → θ = ${lit.toFixed(1)}° · ${tr("파장이 1 nm 바뀌면 m = 1 각도가", "1 nm of wavelength changes the m = 1 angle by")} ${((1e-9 / d) / Math.sqrt(Math.max(1e-6, 1 - s1 * s1)) * 180 / Math.PI).toFixed(3)}°${tr(" 바뀐다", "")}`;
+      `\nLittrow (${tr("돌아오는 방향", "back on itself")}): 2d sin θ = λ → θ = ${lit.toFixed(1)}° · ${tr("wavelength가 1 nm 바뀌면 m = 1 각도가", "1 nm of wavelength changes the m = 1 angle by")} ${((1e-9 / d) / Math.sqrt(Math.max(1e-6, 1 - s1 * s1)) * 180 / Math.PI).toFixed(3)}°${tr(" 바뀐다", "")}`;
     paint(f);
   }
   bindRange("i1lam", "o1lam", v => v.toFixed(0) + " nm", v => { S.lam = v; upd(); });
@@ -40,7 +40,7 @@ const D5 = CH05_DATA.sets;
   S.lam = +$("i1lam").value; S.inc = +$("i1inc").value; upd();
 })();
 
-/* ───────────── 3절: pixel → 파장 보정 (6월 10일 실제 초록 spectrum) / §3 pixel → wavelength calibration (real green spectrum, June 10) ───────────── */
+/* ───────────── 3절: pixel → wavelength 보정 (6월 10일 실제 초록 spectrum) / §3 pixel → wavelength calibration (real green spectrum, June 10) ───────────── */
 (function () {
   const G = D5.g_jun10, S = { D: CH05_DATA.cal.px_per_nm, ref: CH05_DATA.cal.ref_nm };
   const lamOf = px => S.ref - (px - CH05_DATA.cal.ref_px) / S.D;
@@ -48,10 +48,10 @@ const D5 = CH05_DATA.sets;
     const x0 = 620, x1 = 800, top = 270, box = { l: 50, t: 40, w: w - 66, h: h - 84 };
     const { X, Y } = axes(ctx, c, box, [x0, x1], [0, top], { xt: niceTicks(x0, x1, 6, v => v.toFixed(0)), yt: [0, 100, 200], xlabel: tr("pixel 번호 X", "pixel number X"), ylabel: tr("세기", "intensity") });
     line(ctx, G.y.slice(x0, x1 + 1).map((v, i) => [X(x0 + i), Y(v)]), wlColor(532), 1.8);
-    // 위쪽 파장 눈금 / wavelength ticks on top
+    // 위쪽 wavelength 눈금 / wavelength ticks on top
     const l1 = lamOf(x0), l2 = lamOf(x1);
     niceTicks(Math.min(l1, l2), Math.max(l1, l2), 5, v => v.toFixed(1)).forEach(([v, s]) => { const px = CH05_DATA.cal.ref_px - (v - S.ref) * S.D; if (px < x0 || px > x1) return; line(ctx, [[X(px), box.t], [X(px), box.t - 5]], c.muted, 1); txt(ctx, s, X(px), box.t - 8, { color: c.muted, size: 10, align: "center", mono: true }); });
-    txt(ctx, tr("파장 (nm) →", "wavelength (nm) →"), box.l, box.t - 22, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("wavelength (nm) →", "wavelength (nm) →"), box.l, box.t - 22, { color: c.muted, size: 10.5 });
     G.peaks.forEach(p => { dot(ctx, X(p), Y(G.y[p]), 4, c.miss, c.ink); txt(ctx, lamOf(p).toFixed(3), X(p), Y(G.y[p]) - 8, { color: c.ink, size: 10, align: "center", mono: true }); });
   });
   function upd() {
@@ -74,8 +74,8 @@ const D5 = CH05_DATA.sets;
     const gain = x => Math.exp(-x * x / (2 * (S.gw / 2.355) ** 2));
     const g = []; for (let i = 0; i <= 200; i++) { const x = -span + i / 200 * 2 * span; g.push([X(x), Y(gain(x) * Math.min(1, S.pump))]); }
     line(ctx, g, c.vio, 1.6, [5, 3]);
-    const thr = 1 / S.pump; // 손실선 (gain × pump가 넘어야 laser) / loss line
-    if (S.pump > 1) { line(ctx, [[box.l, Y(thr * Math.min(1, S.pump))], [box.l + box.w, Y(thr * Math.min(1, S.pump))]], c.fa, 1.2, [6, 3]); txt(ctx, tr("손실 = threshold", "loss = threshold"), box.l + box.w - 4, Y(thr * Math.min(1, S.pump)) - 4, { color: c.fa, size: 10.5, align: "right" }); }
+    const thr = 1 / S.pump; // lossy line (gain × pump가 넘어야 laser) / loss line
+    if (S.pump > 1) { line(ctx, [[box.l, Y(thr * Math.min(1, S.pump))], [box.l + box.w, Y(thr * Math.min(1, S.pump))]], c.fa, 1.2, [6, 3]); txt(ctx, tr("loss = threshold", "loss = threshold"), box.l + box.w - 4, Y(thr * Math.min(1, S.pump)) - 4, { color: c.fa, size: 10.5, align: "right" }); }
     const n0 = Math.ceil(-span / dl), n1 = Math.floor(span / dl);
     for (let n = n0; n <= n1; n++) {
       const x = n * dl, gx = gain(x);
@@ -87,7 +87,7 @@ const D5 = CH05_DATA.sets;
     const dl = S.lam0 * S.lam0 / (2 * S.nL * 1e6), dnu = PL_C / (2 * S.nL * 1e-3);
     const nLase = S.pump > 1 ? (() => { let k = 0; for (let n = -400; n <= 400; n++) { const x = n * dl; if (Math.exp(-x * x / (2 * (S.gw / 2.355) ** 2)) * S.pump > 1) k++; } return k; })() : 0;
     $("r4").textContent = `nL = ${S.nL.toFixed(2)} mm → Δλ = λ²/(2nL) = ${dl.toFixed(4)} nm, Δν = c/(2nL) = ${(dnu / 1e9).toFixed(0)} GHz\n` +
-      (S.pump <= 1 ? tr("threshold 아래: gain 곡선 전체에 걸친 약한 mode 빗 (자발 방출이 cavity로 걸러진다)", "Below threshold: a weak comb of modes across the whole gain curve (spontaneous emission filtered by the cavity)") : tr(`threshold 위: 손실선을 넘는 mode ${nLase}개만 강하게 laser가 된다`, `Above threshold: only the ${nLase} modes above the loss line lase strongly`));
+      (S.pump <= 1 ? tr("threshold 아래: gain 곡선 전체에 걸친 약한 mode 빗 (자발 방출이 cavity로 걸러진다)", "Below threshold: a weak comb of modes across the whole gain curve (spontaneous emission filtered by the cavity)") : tr(`threshold 위: lossy line을 넘는 mode ${nLase}개만 강하게 laser가 된다`, `Above threshold: only the ${nLase} modes above the loss line lase strongly`));
     paint(f);
   }
   bindRange("i4nL", "o4nL", v => v.toFixed(2) + " mm", v => { S.nL = v; upd(); });
@@ -102,7 +102,7 @@ const D5 = CH05_DATA.sets;
   const sp = CH05_DATA.v24_spacing_px;
   const f = fig("cv5", w => (w >= 640 ? 260 : 280), (ctx, w, h, c) => {
     const a = D5.v_24.y, b = D5.v_30.y, ma = Math.max(...a), mb = Math.max(...b), box = { l: 46, t: 24, w: w - 62, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [200, 1220], [0, 1.1], { xt: niceTicks(200, 1200, 5, v => v.toFixed(0)), yt: [0, 0.5, 1], xlabel: tr("pixel 번호 (2차 회절)", "pixel number (second order)"), ylabel: tr("세기 (각각 최대 = 1)", "intensity (each max = 1)") });
+    const { X, Y } = axes(ctx, c, box, [200, 1220], [0, 1.1], { xt: niceTicks(200, 1200, 5, v => v.toFixed(0)), yt: [0, 0.5, 1], xlabel: tr("pixel 번호 (2차 diffraction)", "pixel number (second order)"), ylabel: tr("세기 (각각 최대 = 1)", "intensity (each max = 1)") });
     if (S.show !== "30") line(ctx, a.slice(200, 1221).map((v, i) => [X(200 + i), Y(v / ma)]), c.vio, 1.4);
     if (S.show !== "24") line(ctx, b.slice(200, 1221).map((v, i) => [X(200 + i), Y(v / mb)]), c.miss, 1.6);
     txt(ctx, tr("보라 = 24 mA (threshold 아래)", "violet = 24 mA (below threshold)"), box.l + 6, box.t + 10, { color: c.vio, size: 11, w: "600" });
@@ -119,7 +119,7 @@ const D5 = CH05_DATA.sets;
   S.D = +$("i5D").value; upd();
 })();
 
-/* ───────────── 6절: spectrum → 간섭 무늬의 되살아남 / §6 spectrum → fringe revivals ───────────── */
+/* ───────────── 6절: spectrum → interference fringe의 되살아남 / §6 spectrum → fringe revivals ───────────── */
 (function () {
   const G = D5.g_jun10, S = { D: CH05_DATA.cal.px_per_nm };
   function vis(z) {
@@ -143,7 +143,7 @@ const D5 = CH05_DATA.sets;
   function upd() {
     paint(f);
     $("r6").textContent = `${tr("6월 10일 초록 spectrum을 Fourier 변환한 visibility", "Visibility from the Fourier transform of the June 10 green spectrum")} (${S.D.toFixed(1)} px/nm)\n` +
-      `${tr("0.3 mm 너머 가장 큰 되살아남", "largest revival beyond 0.3 mm")}: z = ${firstRev[0].toFixed(2)} mm, V = ${firstRev[1].toFixed(2)} · ${tr("Lab 1.1에서 잰 간격과 비교해 어느 보정이 맞는지 정한다", "compare with the spacing measured in Lab 1.1 to decide which calibration is right")}`;
+      `${tr("0.3 mm 너머 가장 큰 되살아남", "largest revival beyond 0.3 mm")}: z = ${firstRev[0].toFixed(2)} mm, V = ${firstRev[1].toFixed(2)} · ${tr("Lab 1.1에서 측정한 간격과 비교해 어느 보정이 맞는지 정한다", "compare with the spacing measured in Lab 1.1 to decide which calibration is right")}`;
   }
   bindRange("i6D", "o6D", v => v.toFixed(1) + " px/nm", v => { S.D = v; upd(); });
   S.D = +$("i6D").value; upd();

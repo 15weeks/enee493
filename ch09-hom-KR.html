@@ -16,14 +16,14 @@
   <p class="kicker">ENEE493 QUANTUM LAB · 9장 · PART II</p>
   <h1>HOM - II</h1>
   <p class="topic">two-photon interference, 구별 불가능성, Hong-Ou-Mandel dip</p>
-  <p class="lead">간섭계를 정렬했으면(8장) 경로 delay를 scan하며 coincidence를 본다. 두 photon이 함께 도착하는 곳에서는 coincidence가 생기지 않는다: 둘 다 beam splitter의 같은 출구로 나간다. 고전 파동은 coincidence를 많아야 반으로 줄일 수 있는데, 수업 장치는 반보다 훨씬 아래로 간다. 2025년 12월의 실제 scan(MATLAB/S8.mat)과 2025년 10월 31일 화면을 쓴다.</p>
+  <p class="lead">interferometer를 정렬했으면(8장) 경로 delay를 scan하며 coincidence를 본다. 두 photon이 함께 도착하는 곳에서는 coincidence가 생기지 않는다: 둘 다 beam splitter의 같은 출구로 나간다. classical 파동은 coincidence를 많아야 반으로 줄일 수 있는데, 수업 장치는 반보다 훨씬 아래로 간다. 2025년 12월의 실제 scan(MATLAB/S8.mat)과 2025년 10월 31일 화면을 쓴다.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: beam splitter의 두 photon, dip, 고전 50% 한계, 실제 scan, 폭, 가시도 예산, 편광, 자동 scan, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: beam splitter의 두 photon, dip, classical 50% 한계, 실제 scan, 폭, 가시도 예산, polarization, 자동 scan, 실험" style="font-family: var(--sans);">
       <defs><marker id="m9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M40 50L100 98" stroke="var(--muted)" stroke-width="3"/><circle cx="70" cy="48" r="6" fill="#a01818"/><circle cx="48" cy="74" r="6" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① photon 둘, BS 하나</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">r² + t² = 0 · 1절</text></g></a>
       <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M16 52H50Q60 52 66 88Q70 96 74 88Q80 52 90 52H124" fill="none" stroke="var(--fa)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">delay scan · 2절</text></g></a>
-      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 72H120" stroke="var(--miss)" stroke-width="2" stroke-dasharray="5 4"/><text x="70" y="66" font-size="11" text-anchor="middle" fill="var(--miss)">고전 ≤ 50%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 50% 선</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">3절</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 72H120" stroke="var(--miss)" stroke-width="2" stroke-dasharray="5 4"/><text x="70" y="66" font-size="11" text-anchor="middle" fill="var(--miss)">classical ≤ 50%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 50% 선</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">3절</text></g></a>
       <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="70" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">79.5%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 2025년 12월 실제 dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">4–5절</text></g></a>
       <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="20" y="54" width="20" height="40" fill="var(--ok)"/><rect x="48" y="62" width="20" height="32" fill="var(--sig)"/><rect x="76" y="70" width="20" height="24" fill="var(--vio)"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ V를 낮추는 것</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">6–7절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m9a)"/><path d="M310 82H322" marker-end="url(#m9a)"/><path d="M464 82H476" marker-end="url(#m9a)"/><path d="M618 82H630" marker-end="url(#m9a)"/></g>
@@ -38,28 +38,28 @@
   <h2 data-short="photon 둘, BS 하나"><span class="no">1</span>photon 둘, beam splitter 하나</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>50:50 beam splitter의 두 입구에 photon이 하나씩 들어온다. 얼마나 자주 서로 다른 출구로 나갈까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>r, t</dt><dd>반사와 투과 진폭. 손실 없는 splitter는 r = i√R, t = √T, R + T = 1 (3장).</dd>
+    <dt>r, t</dt><dd>반사와 투과 amplitude. loss 없는 splitter는 r = i√R, t = √T, R + T = 1 (3장).</dd>
     <dt>(1,1), (2,0), (0,2)</dt><dd>출구 3과 출구 4의 photon 수. (1,1)이 coincidence.</dd>
     <dt>M</dt><dd><b>mode overlap</b> |⟨ψ<sub>a</sub>|ψ<sub>b</sub>⟩|²: 똑같은 photon이면 1, 완전히 구별되면 0.</dd>
   </dl></div>
   <div class="eq" data-tex="P_{(1,1)} = T^2 + R^2 - 2RT\,\Cv{M}, \qquad P_{(2,0)} = P_{(0,2)} = RT\,(1 + \Cv{M}); \qquad \text{똑같고 50:50이면: } P_{(1,1)} = |t^2 + r^2|^2 = \Big|\tfrac12 - \tfrac12\Big|^2 = 0"></div>
-  <ul class="legend"><li><b class="c-vio">M</b> 두 photon mode의 겹침 (편광, 시간, 방향, 색)</li></ul>
-  <p class="say">말로: coincidence는 둘 다 투과(진폭 t·t)하거나 둘 다 반사(r·r)할 때 생긴다. 똑같은 photon이면 두 경우가 같은 최종 상태라 진폭이 더해진다: ½ + (i)²·½ = 0. 구별되는 photon이면 확률이 더해진다: ¼ + ¼ = ½. 일부만 겹치면(M) 그 사이 값이다. "사라진" coincidence는 같은 출구로 나간 photon 두 개로 나타난다.</p>
+  <ul class="legend"><li><b class="c-vio">M</b> 두 photon mode의 겹침 (polarization, 시간, 방향, 색)</li></ul>
+  <p class="say">쉽게 말하면: coincidence는 둘 다 투과(amplitude t·t)하거나 둘 다 반사(r·r)할 때 생긴다. 똑같은 photon이면 두 경우가 같은 최종 상태라 amplitude가 더해진다: ½ + (i)²·½ = 0. 구별되는 photon이면 확률이 더해진다: ¼ + ¼ = ½. 일부만 겹치면(M) 그 사이 값이다. "사라진" coincidence는 같은 출구로 나간 photon 두 개로 나타난다.</p>
   <div class="calc">
     <p class="h">예제: 완벽하지 않은 45:55 beam splitter</p>
     <div class="eq" data-tex="R = 0.45:\ \ P_{(1,1)}^{\text{identical}} = (0.55 - 0.45)^2 = 0.010, \quad P_{(1,1)}^{\text{distinguishable}} = 0.55^2 + 0.45^2 = 0.505 \;\Rightarrow\; V = 98\%"></div>
-    <div class="mean"><b>→ 뜻.</b> 조금 기운 splitter는 가시도를 2%만 깎는다. 실제 손실 대부분은 M &lt; 1에서 온다(6절).</div>
+    <div class="mean"><b>→ 뜻.</b> 조금 기운 splitter는 가시도를 2%만 깎는다. 실제 loss 대부분은 M &lt; 1에서 온다(6절).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>M = 1, R = 0.5: (1,1) 막대가 사라지고 (2,0), (0,2)가 각각 ½.</li><li>M = 0: (1,1) = ½, 동전 두 개처럼.</li><li>R = 0.3, M = 1: 똑같은 photon이어도 coincidence가 조금 남는다.</li></ol></div>
     <div class="ctl">
       <label>겹침 M <input type="range" id="i1m" min="0" max="1" step="0.01" value="1"><output id="o1m"></output></label>
-      <label>반사율 R <input type="range" id="i1r" min="0.2" max="0.8" step="0.01" value="0.5"><output id="o1r"></output></label>
+      <label>reflectance R <input type="range" id="i1r" min="0.2" max="0.8" step="0.01" value="0.5"><output id="o1r"></output></label>
     </div>
-    <canvas id="cv1" aria-label="출력 (2,0), (1,1), (0,2)의 확률과 화살표로 그린 두 진폭 t·t, r·r"></canvas>
+    <canvas id="cv1" aria-label="출력 (2,0), (1,1), (0,2)의 확률과 화살표로 그린 두 amplitude t·t, r·r"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 똑같은 photon: t² + r² = 0, coincidence 없음. 구별되면 ½. coincidence가 구별 가능성을 잰다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 똑같은 photon: t² + r² = 0, coincidence 없음. 구별되면 ½. coincidence가 구별 가능성을 측정한다.</p>
 </section>
 
 <!-- 2 -->
@@ -72,21 +72,21 @@
     <dt>V</dt><dd><b>dip 가시도</b> = (C<sub>far</sub> − C<sub>dip</sub>)/C<sub>far</sub>.</dd>
   </dl></div>
   <div class="eq" data-tex="C(\delta\tau) = C_{\text{far}}\Big[1 - V\,\frac{\int S(\nu)\cos(4\pi\nu\,\delta\tau)\,d\nu}{\int S(\nu)\,d\nu}\Big] \;\xrightarrow{\text{Gaussian}}\; \text{FWHM}_{\delta\tau} = \frac{0.441}{\Cb{\Delta\nu}}"></div>
-  <ul class="legend"><li><b class="c-sig">Δν</b> 대역폭 (ν는 중심에서 잰다)</li><li><b>S(ν)</b> photon spectrum</li></ul>
-  <p class="say">말로: coherence time보다 긴 delay는 photon에 이름표를 붙인다("이것이 먼저 왔다"). 그러면 구별되어 coincidence가 C<sub>far</sub>로 돌아온다. delay가 약 1/Δν 안일 때만 겹친다. dip은 spectrum의 Fourier 변환이다: 넓은 spectrum이면 좁은 dip.</p>
+  <ul class="legend"><li><b class="c-sig">Δν</b> bandwidth (ν는 중심에서 측정한다)</li><li><b>S(ν)</b> photon spectrum</li></ul>
+  <p class="say">쉽게 말하면: coherence time보다 긴 delay는 photon에 label을 붙인다("이것이 먼저 왔다"). 그러면 구별되어 coincidence가 C<sub>far</sub>로 돌아온다. delay가 약 1/Δν 안일 때만 겹친다. dip은 spectrum의 Fourier transform이다: 넓은 spectrum이면 좁은 dip.</p>
   <div class="calc">
     <p class="h">예제: 810 nm의 20 nm bandpass</p>
     <div class="eq" data-tex="\Delta\nu = \frac{c\,\Delta\lambda}{\lambda^2} = \frac{3\times10^8 \times 20\times10^{-9}}{(810\times10^{-9})^2} = 9.1\ \text{THz} \;\Rightarrow\; \text{FWHM} = \frac{0.441}{9.1\ \text{THz}} = 48\ \text{fs} \;\;(c\cdot48\ \text{fs} = 14.5\ \mu\text{m})"></div>
     <div class="mean"><b>→ 뜻.</b> dip 전체가 경로 수십 µm 안에 있다. 그래서 8장에서 넓은 띠의 빛으로 먼저 두 팔을 맞췄고, stage가 2 µm씩 움직인다. spectrum이 10 nm면 dip이 두 배로 넓어진다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>대역폭 20 → 10 nm: dip이 2배로 넓어지고 깊이는 그대로.</li><li>V = 1 → 0.5: 고전 한계까지만 내려가는 dip.</li><li>delay 표시를 dip 밖으로: photon이 "먼저"와 "나중"이 된다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>bandwidth 20 → 10 nm: dip이 2배로 넓어지고 깊이는 그대로.</li><li>V = 1 → 0.5: classical 한계까지만 내려가는 dip.</li><li>delay 표시를 dip 밖으로: photon이 "먼저"와 "나중"이 된다.</li></ol></div>
     <div class="ctl">
-      <label>대역폭 Δλ <input type="range" id="i2b" min="3" max="40" step="0.5" value="20"><output id="o2b"></output></label>
+      <label>bandwidth Δλ <input type="range" id="i2b" min="3" max="40" step="0.5" value="20"><output id="o2b"></output></label>
       <label>가시도 V <input type="range" id="i2v" min="0" max="1" step="0.01" value="1"><output id="o2v"></output></label>
       <label>delay <input type="range" id="i2d" min="-200" max="200" step="1" value="60"><output id="o2d"></output></label>
     </div>
-    <canvas id="cv2" aria-label="고른 대역폭과 가시도에서 delay에 따른 coincidence, 지금 delay의 두 photon wave packet"></canvas>
+    <canvas id="cv2" aria-label="고른 bandwidth와 가시도에서 delay에 따른 coincidence, 지금 delay의 두 photon wave packet"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> dip 폭은 ~0.44/Δν (20 nm면 48 fs). 그 밖에서는 도착 시간으로 구별된다.</p>
@@ -94,25 +94,25 @@
 
 <!-- 3 -->
 <section id="s3">
-  <h2 data-short="고전 한계: 50%"><span class="no">3</span>고전 빛은 50%까지만</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>위상이 무작위로 흐르는 laser beam 두 개도 beam splitter에서 간섭한다. 그것도 dip을 만들까? 얼마나 깊게?</p></div>
-  <div class="eq" data-tex="I_{3,4} = \frac{I_1 + I_2 \pm 2\sqrt{I_1I_2}\,\sin\phi}{2} \;\Rightarrow\; \frac{\langle I_3 I_4\rangle}{\langle I_3 I_4\rangle_{\text{간섭 없음}}} = 1 - \frac{2I_1I_2}{(I_1+I_2)^2} \;\ge\; \frac12"></div>
-  <p class="say">말로: 출구 3으로 간 빛은 출구 4에서 빠진다. 그래서 위상이 한쪽으로 기울 때 곱 I₃I₄(고전 빛에서 coincidence counter가 재는 것)가 줄어든다. 무작위 위상으로 평균하면 곱은 많아야 반으로 준다(수업 노트 식 2.4.4–2.4.5). photon은 0까지 갈 수 있다. 상쇄가 전기장 세기 사이가 아니라 두 photon 진폭 전체 사이에서 일어나기 때문이다.</p>
+  <h2 data-short="Classical 한계: 50%"><span class="no">3</span>Classical 빛은 50%까지만</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>phase가 무작위로 흐르는 laser beam 두 개도 beam splitter에서 간섭한다. 그것도 dip을 만들까? 얼마나 깊게?</p></div>
+  <div class="eq" data-tex="I_{3,4} = \frac{I_1 + I_2 \pm 2\sqrt{I_1I_2}\,\sin\phi}{2} \;\Rightarrow\; \frac{\langle I_3 I_4\rangle}{\langle I_3 I_4\rangle_{\text{interference 없음}}} = 1 - \frac{2I_1I_2}{(I_1+I_2)^2} \;\ge\; \frac12"></div>
+  <p class="say">쉽게 말하면: 출구 3으로 간 빛은 출구 4에서 빠진다. 그래서 phase가 한쪽으로 기울 때 곱 I₃I₄(classical 빛에서 coincidence counter가 측정하는 것)가 줄어든다. 무작위 phase로 평균하면 곱은 많아야 반으로 준다(수업 노트 식 2.4.4–2.4.5). photon은 0까지 갈 수 있다. 상쇄가 electric field 세기 사이가 아니라 두 photon amplitude 전체 사이에서 일어나기 때문이다.</p>
   <div class="calc">
-    <p class="h">예제: 세기가 같은/다른 고전 beam</p>
+    <p class="h">예제: 세기가 같은/다른 classical beam</p>
     <div class="eq" data-tex="I_2 = I_1: V = 50\%, \qquad I_2 = 0.5\,I_1: V = 44\%, \qquad I_2 = 0.25\,I_1: V = 32\%"></div>
     <div class="mean"><b>→ 뜻.</b> 50%보다 깊은 dip은 어떤 세기의 고전 파동으로도 설명할 수 없다. Lab 2.3 instruction의 통과 기준이다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>I₃와 I₄를 보자: 하나가 밝으면 다른 하나는 어둡지만, 곱의 평균은 반 아래로 가지 않는다.</li><li>I₂/I₁ = 0.25: 고전 dip이 32%로 준다.</li><li>막대 비교: 고전 평균 vs photon 결과.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>I₃와 I₄를 보자: 하나가 밝으면 다른 하나는 어둡지만, 곱의 평균은 반 아래로 가지 않는다.</li><li>I₂/I₁ = 0.25: classical dip이 32%로 준다.</li><li>막대 비교: classical 평균 vs photon 결과.</li></ol></div>
     <div class="ctl">
       <label>I₂/I₁ <input type="range" id="i3r" min="0.05" max="1" step="0.01" value="1"><output id="o3r"></output></label>
       <button type="button" id="b3run" aria-pressed="true">Pause</button>
     </div>
-    <canvas id="cv3" aria-label="무작위 상대 위상의 두 고전 beam 출력 세기, 그 곱, 고전과 양자 dip을 비교하는 막대"></canvas>
+    <canvas id="cv3" aria-label="무작위 상대 phase의 두 classical beam 출력 세기, 그 곱, 고전과 quantum dip을 비교하는 막대"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 고전 파동: dip ≤ 50%. 50%보다 깊으면 = 두 photon 간섭.</p>
+  <p class="key"><b>기억할 한 줄.</b> classical 파동: dip ≤ 50%. 50%보다 깊으면 = 두 photon interference.</p>
 </section>
 
 <!-- 4 -->
@@ -121,11 +121,11 @@
   <div class="ask"><p class="tag">알고 싶은 것</p><p>실제 dip은 얼마나 깊고 넓었나?</p></div>
   <div class="eq" data-tex="C(x) = B\Big[1 - V\exp\!\Big(-4\ln2\,\frac{(x - x_0)^2}{w^2}\Big)\Big]"></div>
   <ul class="legend"><li><b>x</b> stage 위치 (한 step 2 µm)</li><li><b>B</b> dip에서 먼 곳의 coincidence</li><li><b>w</b> FWHM (stage µm)</li></ul>
-  <p class="say">말로: 점마다 stage 한 위치의 coincidence 수다(열: step, Ch1, Ch2, CC). 가우스 dip이 잘 맞는다. singles는 dip에서도 평평하다. beam splitter는 photon이 어떻게 짝지어 나가는지만 바꾸지, 몇 개가 오는지는 바꾸지 않는다.</p>
+  <p class="say">쉽게 말하면: 점마다 stage 한 위치의 coincidence 수다(열: step, Ch1, Ch2, CC). 가우스 dip이 잘 맞는다. singles는 dip에서도 평평하다. beam splitter는 photon이 어떻게 짝지어 나가는지만 바꾸지, 몇 개가 오는지는 바꾸지 않는다.</p>
   <div class="calc">
     <p class="h">예제: scan S1 (2025년 12월)</p>
     <div class="eq" data-tex="B = 1124,\ \ C_{\min} = 238 \;\Rightarrow\; V_{\text{fit}} = 79.5\%, \qquad w = 21.2\ \mu\text{m (stage)}"></div>
-    <div class="mean"><b>→ 뜻.</b> 고전 한계 50%를 훨씬 넘는다. 되풀이한 scan은 68–79% (S5 68%, S6 73%, S2 76%). 2025년 10월 31일 화면(아래)은 ~930 → ~110, 눈으로 읽어 약 88%. 우연한 coincidence는 작다(dwell이 1 s라면 점당 ≈ 11). 그러니 바닥은 불완전한 겹침에서 온다(6절).</div>
+    <div class="mean"><b>→ 뜻.</b> classical 한계 50%를 훨씬 넘는다. 되풀이한 scan은 68–79% (S5 68%, S6 73%, S2 76%). 2025년 10월 31일 화면(아래)은 ~930 → ~110, 눈으로 읽어 약 88%. 우연한 coincidence는 작다(dwell이 1 s라면 점당 ≈ 11). 그러니 바닥은 불완전한 겹침에서 온다(6절).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>scan마다 V를 50% 점선과 비교.</li><li>Ch1, Ch2(위)를 보자: dip에서도 평평.</li><li>S5와 S6는 singles가 더 높은 되풀이: dip 위치가 ~2 µm 움직였다.</li></ol></div>
@@ -142,57 +142,57 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="dip 폭 → 대역폭"><span class="no">5</span>dip 폭에서 대역폭으로</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>맞춘 폭은 stage 21 µm다. 대역폭으로는 얼마일까?</p></div>
+  <h2 data-short="dip 폭 → bandwidth"><span class="no">5</span>dip 폭에서 bandwidth로</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>맞춘 폭은 stage 21 µm다. bandwidth로는 얼마일까?</p></div>
   <div class="eq" data-tex="\delta\tau_{\text{FWHM}} = \frac{k\,w}{c}, \quad k = 1 \text{ 또는 } 2 \;(\text{stage 이동당 경로 변화}), \qquad \Delta\nu_{\text{eff}} = \frac{0.441}{\delta\tau_{\text{FWHM}}}"></div>
-  <p class="say">말로: stage µm를 delay로 바꾸려면 배치를 알아야 한다. stage 거울이 beam을 되돌리면 w 움직일 때 경로가 2w 바뀌고(k = 2), beam을 옆으로만 옮기면 약 w(k = 1). 그다음 2절의 Fourier 관계를 거꾸로 쓴다.</p>
+  <p class="say">쉽게 말하면: stage µm를 delay로 바꾸려면 배치를 알아야 한다. stage 거울이 beam을 되돌리면 w 움직일 때 경로가 2w 바뀌고(k = 2), beam을 옆으로만 옮기면 약 w(k = 1). 그다음 2절의 Fourier 관계를 거꾸로 쓴다.</p>
   <div class="tbl"><table>
     <thead><tr><th>가정</th><th>delay FWHM</th><th>Δν<sub>eff</sub></th><th>810 nm에서 Δλ<sub>eff</sub></th></tr></thead>
     <tbody>
       <tr><td>k = 1 (경로 = stage)</td><td>21.2 µm → 71 fs</td><td>6.2 THz</td><td>≈ 14 nm</td></tr>
       <tr><td>k = 2 (경로 = 2 × stage)</td><td>42.4 µm → 141 fs</td><td>3.1 THz</td><td>≈ 7 nm</td></tr>
-      <tr><td>필터 명목 값</td><td>48 fs</td><td>9.1 THz</td><td>20 nm</td></tr>
+      <tr><td>filter 명목 값</td><td>48 fs</td><td>9.1 THz</td><td>20 nm</td></tr>
     </tbody>
   </table></div>
-  <div class="mean"><b>→ 뜻.</b> 어느 쪽이든 검출된 photon은 명목 20 nm보다 좁다. 필터 가장자리가 날카롭지 않고, 모이는 SPDC spectrum이 fiber의 받아들임 각에 제한되니 그럴 만하다. stage 배치를 재면(질문 4) 두 줄 중 하나로 정해진다.</div>
-  <p class="key"><b>기억할 한 줄.</b> 좁은 dip ↔ 넓은 spectrum. stage 21 µm 폭 → 유효 대역폭 7–14 nm.</p>
+  <div class="mean"><b>→ 뜻.</b> 어느 쪽이든 검출된 photon은 명목 20 nm보다 좁다. filter 가장자리가 날카롭지 않고, 모이는 SPDC spectrum이 fiber의 받아들임 각에 제한되니 그럴 만하다. stage 배치를 측정하면(질문 4) 두 줄 중 하나로 정해진다.</div>
+  <p class="key"><b>기억할 한 줄.</b> 좁은 dip ↔ 넓은 spectrum. stage 21 µm 폭 → 유효 bandwidth 7–14 nm.</p>
 </section>
 
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="가시도 예산"><span class="no">6</span>가시도를 낮추는 것들</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>이상적인 dip은 100%다. 어떤 불완전함이 실제 dip을 70–80%로 끌어내릴까?</p></div>
-  <div class="eq" data-tex="V = \underbrace{\frac{2RT}{R^2 + T^2}}_{\text{splitter}} \times \underbrace{\cos^2\Delta\theta_{\text{pol}}}_{\text{편광}} \times \underbrace{\eta_{\text{space}}\,\eta_{\text{spec}}}_{\text{mode 겹침}} \times \underbrace{\frac{B}{B + A}}_{\text{우연}}"></div>
-  <p class="say">말로: 인자마다 한 자유도에서 "얼마나 구별되지 않는가"다. 기운 splitter는 조금, 편광 차 Δθ는 cos²Δθ, 위치·방향·spectrum의 불완전한 겹침은 겹침 비율만큼, 우연한 coincidence A는 평평한 바닥을 더한다. 모두 곱한다.</p>
+  <div class="eq" data-tex="V = \underbrace{\frac{2RT}{R^2 + T^2}}_{\text{splitter}} \times \underbrace{\cos^2\Delta\theta_{\text{pol}}}_{\text{polarization}} \times \underbrace{\eta_{\text{space}}\,\eta_{\text{spec}}}_{\text{mode 겹침}} \times \underbrace{\frac{B}{B + A}}_{\text{우연}}"></div>
+  <p class="say">쉽게 말하면: 인자마다 한 자유도에서 "얼마나 구별되지 않는가"다. 기운 splitter는 조금, polarization 차 Δθ는 cos²Δθ, 위치·방향·spectrum의 불완전한 겹침은 겹침 비율만큼, 우연한 coincidence A는 평평한 바닥을 더한다. 모두 곱한다.</p>
   <div class="calc">
     <p class="h">예제: S1 결과를 주는 한 조합</p>
     <div class="eq" data-tex="1.00 \times \cos^2 10^\circ \times 0.82 \times 1.00 = 0.97 \times 0.82 = 0.795"></div>
-    <div class="mean"><b>→ 뜻.</b> 우연과 splitter는 작은 효과다. 편광 10° 오차와 ~80%의 공간·spectrum 겹침이면 79.5%가 설명된다. 다른 조합으로도 같은 숫자가 나올 수 있다. 그래서 8장의 정렬 단계가 하나씩 따로 확인한다.</div>
+    <div class="mean"><b>→ 뜻.</b> 우연과 splitter는 작은 효과다. polarization 10° 오차와 ~80%의 공간·spectrum 겹침이면 79.5%가 설명된다. 다른 조합으로도 같은 숫자가 나올 수 있다. 그래서 8장의 정렬 단계가 하나씩 따로 확인한다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>모두 완벽: 100%.</li><li>편광 차 45°: 가시도 반; 90°면 사라진다.</li><li>측정값 79.5% 선에 닿는 설정을 찾아보자.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>모두 완벽: 100%.</li><li>polarization 차 45°: 가시도 반; 90°면 사라진다.</li><li>측정값 79.5% 선에 닿는 설정을 찾아보자.</li></ol></div>
     <div class="ctl">
       <label>R <input type="range" id="i6r" min="0.3" max="0.7" step="0.01" value="0.5"><output id="o6r"></output></label>
-      <label>편광 오차 <input type="range" id="i6p" min="0" max="60" step="1" value="10"><output id="o6p"></output></label>
+      <label>polarization 오차 <input type="range" id="i6p" min="0" max="60" step="1" value="10"><output id="o6p"></output></label>
       <label>공간 × spectrum 겹침 <input type="range" id="i6m" min="0.4" max="1" step="0.01" value="0.82"><output id="o6m"></output></label>
       <label>우연 A/B <input type="range" id="i6a" min="0" max="0.3" step="0.005" value="0"><output id="o6a"></output></label>
     </div>
-    <canvas id="cv6" aria-label="가시도 인자 막대와 그 곱을 측정값, 고전 한계와 비교"></canvas>
+    <canvas id="cv6" aria-label="가시도 인자 막대와 그 곱을 측정값, classical 한계와 비교"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> V = (splitter) × (편광) × (mode 겹침) × (우연). 보통 겹침이 가장 크다.</p>
+  <p class="key"><b>기억할 한 줄.</b> V = (splitter) × (polarization) × (mode 겹침) × (우연). 보통 겹침이 가장 크다.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="편광으로 끄기"><span class="no">7</span>편광: dip 끄기</h2>
+  <h2 data-short="Polarization으로 끄기"><span class="no">7</span>Polarization: dip 끄기</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>한 팔(beam splitter 앞)의 λ/2를 돌리면 dip은 어떻게 될까?</p></div>
   <div class="eq" data-tex="M_{\text{pol}} = \cos^2(2\varphi) \;\Rightarrow\; V(\varphi) = V_0\cos^2(2\varphi): \quad \varphi = 45^\circ \Rightarrow H \text{와 } V \Rightarrow V = 0"></div>
-  <p class="say">말로: 판을 φ 돌리면 그 photon의 편광이 2φ 돈다. φ = 45°면 한 photon은 H, 다른 것은 V: polarizer로 구별할 수 있으니 간섭하지 않고 dip이 사라진다. 아무도 편광을 보지 않아도 그렇다. 10장은 바로 이 설정에서 시작해 검출기 앞에 polarizer를 두어 얽힘을 만든다.</p>
+  <p class="say">쉽게 말하면: 판을 φ 돌리면 그 photon의 polarization이 2φ 돈다. φ = 45°면 한 photon은 H, 다른 것은 V: polarizer로 구별할 수 있으니 간섭하지 않고 dip이 사라진다. 아무도 polarization을 보지 않아도 그렇다. 10장은 바로 이 설정에서 시작해 detector 앞에 polarizer를 두어 entanglement를 만든다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>φ = 0 → 22.5° → 45°: dip이 사라져 간다.</li><li>φ = 90°: photon이 다시 H(180° 회전): dip이 돌아온다.</li></ol></div>
     <div class="ctl"><label>λ/2 각 φ (한 팔) <input type="range" id="i7p" min="0" max="90" step="0.5" value="22.5"><output id="o7p"></output></label></div>
-    <canvas id="cv7" aria-label="고른 λ/2 각에서 delay에 따른 HOM dip과 두 photon의 편광"></canvas>
+    <canvas id="cv7" aria-label="고른 λ/2 각에서 delay에 따른 HOM dip과 두 photon의 polarization"></canvas>
     <div class="read" id="r7" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 한 팔의 λ/2를 45°로 → H vs V → dip 없음. 10장의 출발점.</p>
@@ -203,7 +203,7 @@
   <h2 data-short="자동 scan과 오차 막대"><span class="no">8</span>자동 scan: 시간과 오차 막대</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>dip을 뚜렷이 보려면 점마다 얼마나 오래 세어야 할까?</p></div>
   <div class="eq" data-tex="\sigma_C = \sqrt{C}, \qquad \frac{\sigma_V}{V} \approx \frac{\sqrt{C_{\text{far}} + C_{\text{dip}}}}{C_{\text{far}} - C_{\text{dip}}}, \qquad t_{\text{scan}} = N_{\text{points}} \times t_{\text{dwell}}"></div>
-  <p class="say">말로: coincidence 수는 Poisson이라(7장) 오차 막대는 √C다. dip 밖에서 점당 ~1000, 바닥에서 ~240이면 점 하나로도 dip이 여러 σ로 보인다. HOMScanPlot은 stage를 움직이고 counter를 읽어 바로 그린다. counter의 COM port를 묻는다(Qubitekk program이나 Windows 장치 관리자에 나온다).</p>
+  <p class="say">쉽게 말하면: coincidence 수는 Poisson이라(7장) 오차 막대는 √C다. dip 밖에서 점당 ~1000, 바닥에서 ~240이면 점 하나로도 dip이 여러 σ로 보인다. HOMScanPlot은 stage를 움직이고 counter를 읽어 바로 그린다. counter의 COM port를 묻는다(Qubitekk program이나 Windows 장치 관리자에 나온다).</p>
   <div class="calc">
     <p class="h">예제: scan S1</p>
     <div class="eq" data-tex="\frac{\sigma_V}{V} \approx \frac{\sqrt{1124 + 238}}{1124 - 238} = \frac{36.9}{886} = 4\% \;\Rightarrow\; V = 79.5 \pm 3\%\ \text{(점 하나; 맞춤은 148개 모두)}"></div>
@@ -215,7 +215,7 @@
 <!-- 9 -->
 <section id="s9">
   <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 2.3)</h2>
-  <p class="say">8장과 같은 간섭계에서 Ronchi grating과 뺄 수 있는 거울을 빼고, 상자를 닫고, pump는 50 mA. λ/2 세 개 모두 fast axis 수직, polarizer 둘 다 수평 통과(SPDC photon은 H)라 아직 아무것도 바꾸지 않는다.</p>
+  <p class="say">8장과 같은 interferometer에서 Ronchi grating과 뺄 수 있는 거울을 빼고, 상자를 닫고, pump는 50 mA. λ/2 세 개 모두 fast axis 수직, polarizer 둘 다 수평 통과(SPDC photon은 H)라 아직 아무것도 바꾸지 않는다.</p>
   <div class="tbl"><table>
     <caption>후반에 쓰는 것</caption>
     <thead><tr><th>장비</th><th>설정</th></tr></thead>
@@ -262,7 +262,7 @@
     <tbody><tr><td><input type="number" id="a_b" value="1124" step="any"></td><td><input type="number" id="a_m" value="238" step="any"></td><td><input type="number" id="a_r1" value="68729" step="any"></td><td><input type="number" id="a_r2" value="76785" step="any"></td><td><input type="number" id="a_t" value="1" step="any"></td><td><input type="number" id="a_tau" value="1" step="any"></td><td class="out" id="a_v"></td><td class="out" id="a_a"></td><td class="out" id="a_vc"></td><td class="out" id="a_s"></td></tr></tbody>
   </table></div>
   <div class="tbl datain"><table>
-    <caption>B. 폭 → 대역폭</caption>
+    <caption>B. 폭 → bandwidth</caption>
     <thead><tr><th>FWHM (stage µm)</th><th>k (stage당 경로)</th><th>λ (nm)</th><th>delay FWHM</th><th>Δν<sub>eff</sub></th><th>Δλ<sub>eff</sub></th></tr></thead>
     <tbody><tr><td><input type="number" id="b_w" value="21.2" step="any"></td><td><input type="number" id="b_k" value="2" step="any"></td><td><input type="number" id="b_l" value="810" step="any"></td><td class="out" id="b_t"></td><td class="out" id="b_n"></td><td class="out" id="b_d"></td></tr></tbody>
   </table></div>
@@ -270,7 +270,7 @@
     <div class="ctl"><button type="button" id="b11reset">처음 값으로 되돌리기</button></div>
     <div class="read" id="r11" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> V(그대로와 우연 보정)와 오차를 쓰고 50%와 비교하고, 폭을 유효 대역폭으로 바꾼다.</p>
+  <p class="key"><b>기억할 한 줄.</b> V(그대로와 우연 보정)와 오차를 쓰고 50%와 비교하고, 폭을 유효 bandwidth로 바꾼다.</p>
 </section>
 
 <!-- 12 -->
@@ -278,11 +278,11 @@
   <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
   <ol class="plain">
     <li>coincidence는 내려가는데 singles(Ch1, Ch2)는 왜 dip에서도 평평할까?</li>
-    <li>위상이 무작위인 같은 세기의 고전 beam 두 개는 50% dip을 준다. I₃, I₄로 보여라(3절). photon은 왜 그 아래로 갈 수 있나?</li>
+    <li>phase가 무작위인 같은 세기의 고전 beam 두 개는 50% dip을 준다. I₃, I₄로 보여라(3절). photon은 왜 그 아래로 갈 수 있나?</li>
     <li>S1 dip은 V = 79.5%다. 나머지 20%를 설명할 불완전함 세 가지와 각각을 확인할 방법을 들어 보자.</li>
     <li>stage가 경로를 x만큼 바꾸는지 2x만큼 바꾸는지 어떻게 잴까? (힌트: 8장의 1.2 mm 되살아남.)</li>
-    <li>20 nm 필터를 3 nm 필터로 바꾸면 dip은 어떻게 바뀔까? count 비율은?</li>
-    <li>한 팔의 λ/2를 22.5°로: 가시도는 얼마를 기대하나? 잰 값이 더 낮을 수 있는 이유는?</li>
+    <li>20 nm filter를 3 nm filter로 바꾸면 dip은 어떻게 바뀔까? count 비율은?</li>
+    <li>한 팔의 λ/2를 22.5°로: 가시도는 얼마를 기대하나? 측정한 값이 더 낮을 수 있는 이유는?</li>
   </ol>
 </section>
 
@@ -295,10 +295,10 @@
     <tbody>
       <tr><td>BS의 두 photon</td><td>P₁₁ = T² + R² − 2RT·M</td><td>똑같고 50:50 → 0</td></tr>
       <tr><td>dip 폭</td><td>0.441/Δν</td><td>20 nm → 48 fs (14.5 µm)</td></tr>
-      <tr><td>고전 한계</td><td>V ≤ 2I₁I₂/(I₁+I₂)²</td><td>≤ 50%</td></tr>
+      <tr><td>classical 한계</td><td>V ≤ 2I₁I₂/(I₁+I₂)²</td><td>≤ 50%</td></tr>
       <tr><td>실제 dip</td><td>가우스 맞춤</td><td>S1: 79.5%, w = 21.2 µm (stage)</td></tr>
       <tr><td>2025-10-31 화면</td><td>눈으로 읽음</td><td>~930 → ~110 (~88%)</td></tr>
-      <tr><td>편광</td><td>V ∝ cos²(2φ)</td><td>φ = 45° → dip 없음</td></tr>
+      <tr><td>polarization</td><td>V ∝ cos²(2φ)</td><td>φ = 45° → dip 없음</td></tr>
       <tr><td>오차 막대</td><td>√C</td><td>점 하나로 σ<sub>V</sub> ≈ 3%</td></tr>
     </tbody>
   </table></div>
@@ -306,7 +306,7 @@
     <dt>BS</dt><dd>beam splitter.</dd>
     <dt>CC</dt><dd>coincidence counter.</dd>
     <dt>FWHM</dt><dd>full width at half maximum.</dd>
-    <dt>HOM</dt><dd>이 dip을 처음 잰 Hong, Ou, Mandel (1987).</dd>
+    <dt>HOM</dt><dd>이 dip을 처음 측정한 Hong, Ou, Mandel (1987).</dd>
     <dt>THz</dt><dd>terahertz, 10¹² Hz.</dd>
   </dl></div>
   <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum/2026/2 SPDC): Essential/Lab 2.3 Instructions - HOM.docx (2.3d) · Essential/Lab 2.3 HOM interferometer.pptx (slide 7–8, 17–19, 38–39) · Essential/Module 2 - Quantum Optics_v2.docx (2.4) · MATLAB/S8.mat, EP_Dec1_2025_data.m · Student-report/…/Module 2/Lab 2.3 보고서 (2025년 가을, 이름 없이). 숫자: tools/ch09_data.py.</p>

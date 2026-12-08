@@ -15,19 +15,19 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 11장 · PART III</p>
   <h1>QKD - I</h1>
-  <p class="topic">BB84, no-cloning과 Eve, laser로 만드는 단일 photon, Alice/Bob 장치, 편광 calibration</p>
-  <p class="lead">공개된 선로로 비밀을 주고받으려면 먼저 비밀 key를 나눠 가져야 한다. quantum key distribution (QKD)은 그 key를 단일 photon으로 만들어서, 누가 엿들으면 오류율에 흔적이 남게 한다. 이 장에서는 BB84 protocol과 Lab 3.1의 fiber 장치를 다룬다: Alice 쪽 H, V, D, A laser 넷, Bob 쪽 단일 photon 검출기 넷, clock, 그리고 편광 calibration. 기록한 time tag를 key로 바꾸는 일은 12장에서 한다. 수업 sample run(2025년 10월 27일)과 2025년 가을 수업 run을 쓴다.</p>
+  <p class="topic">BB84, no-cloning과 Eve, laser로 만드는 single photon, Alice/Bob 장치, polarization calibration</p>
+  <p class="lead">공개된 channel로 비밀을 주고받으려면 먼저 비밀 key를 나눠 가져야 한다. quantum key distribution (QKD)은 그 key를 single photon으로 만들어서, 누가 엿들으면 error rate에 흔적이 남게 한다. 이 장에서는 BB84 protocol과 Lab 3.1의 fiber 장치를 다룬다: Alice 쪽 H, V, D, A laser 넷, Bob 쪽 single-photon detector 넷, clock, 그리고 polarization calibration. 기록한 time tag를 key로 바꾸는 일은 12장에서 한다. 수업 sample run(2025년 10월 27일)과 2025년 가을 수업 run을 쓴다.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: one-time pad, BB84, Eve, 단일 photon, 장치, calibration, timing, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: one-time pad, BB84, Eve, single photon, 장치, calibration, timing, 실험" style="font-family: var(--sans);">
       <defs><marker id="m11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="72" font-size="14" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">m ⊕ k</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 왜 key인가</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">one-time pad · 1절</text></g></a>
-      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="62" font-size="16" text-anchor="middle" fill="var(--ink)">↔ ↕ ⤢ ⤡</text><text x="70" y="84" font-size="11" text-anchor="middle" fill="var(--muted)">같은 기저 → 남김</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② BB84</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">2절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="62" font-size="16" text-anchor="middle" fill="var(--ink)">↔ ↕ ⤢ ⤡</text><text x="70" y="84" font-size="11" text-anchor="middle" fill="var(--muted)">같은 basis → 남김</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② BB84</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">2절</text></g></a>
       <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--fa)">25%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Eve는 오류를 남긴다</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">no-cloning · 3절</text></g></a>
       <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="30" y="56" width="16" height="36" fill="var(--muted)"/><rect x="56" y="70" width="16" height="22" fill="var(--vio)"/><rect x="82" y="84" width="16" height="8" fill="var(--fa)"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 약한 laser pulse</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">Poisson μ · 4절</text></g></a>
       <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="66" y="66" font-size="11" text-anchor="middle" fill="var(--ink)">Alice → fiber → Bob</text><text x="66" y="84" font-size="11" text-anchor="middle" fill="var(--muted)">laser 4 · SPD 4</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 장치</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">5–6절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m11a)"/><path d="M310 82H322" marker-end="url(#m11a)"/><path d="M464 82H476" marker-end="url(#m11a)"/><path d="M618 82H630" marker-end="url(#m11a)"/></g>
-      <a href="#s7"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실제 data로 본 calibration: QBER 1.8% (H/V 3.3%, D/A 0.9%)</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">보낸 × 잰 편광 표, 2025-10-27 · 7–8절</text></a>
+      <a href="#s7"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실제 data로 본 calibration: QBER 1.8% (H/V 3.3%, D/A 0.9%)</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">보낸 × 측정한 polarization 표, 2025-10-27 · 7–8절</text></a>
       <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 3.1</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9절 · 절차 10절 · 분석 11절</text></a>
     </svg>
   </div>
@@ -40,10 +40,10 @@
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>OTP</dt><dd><b>one-time pad</b>. 메시지 bit 하나마다 새 무작위 key bit 하나를 XOR한다. key는 한 번만 쓴다.</dd>
     <dt>⊕</dt><dd>XOR: 0⊕0 = 1⊕1 = 0, 0⊕1 = 1⊕0 = 1. 같은 key로 두 번 하면 원래대로 돌아온다.</dd>
-    <dt>QKD</dt><dd><b>quantum key distribution</b>. 공유할 무작위 key를 단일 photon으로 만드는 방법.</dd>
+    <dt>QKD</dt><dd><b>quantum key distribution</b>. 공유할 무작위 key를 single photon으로 만드는 방법.</dd>
   </dl></div>
   <div class="eq" data-tex="c = m \oplus k \;\;(\text{Alice}), \qquad m = c \oplus k \;\;(\text{Bob})"></div>
-  <p class="say">말로: 메시지만큼 긴 진짜 무작위 key를 한 번만 쓰면, 암호문 c는 엿듣는 사람에게 아무것도 알려 주지 않는다(Shannon). 어려운 일은 모두 k를 나누는 데로 옮겨 간다. 고전 신호는 몰래 복사해도 티가 나지 않는다. QKD는 k를 단일 photon에 실어 보내고, 복사하려는 시도는 오류로 드러난다.</p>
+  <p class="say">쉽게 말하면: 메시지만큼 긴 진짜 무작위 key를 한 번만 쓰면, ciphertext c는 엿듣는 사람에게 아무것도 알려 주지 않는다(Shannon). 어려운 일은 모두 k를 나누는 데로 옮겨 간다. classical 신호는 몰래 복사해도 티가 나지 않는다. QKD는 k를 single photon에 실어 보내고, 복사하려는 시도는 오류로 드러난다.</p>
   <div class="calc">
     <p class="h">예제: 글자 하나</p>
     <div class="eq" data-tex="\text{'T'} = 01010100,\ \ k = 10110010 \;\Rightarrow\; c = 11100110 \;\Rightarrow\; c \oplus k = 01010100 = \text{'T'}"></div>
@@ -59,16 +59,16 @@
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>BB84</dt><dd>Bennett와 Brassard, 1984.</dd>
     <dt>basis (기저)</dt><dd>H/V ("+", rectilinear) 또는 D/A ("×", diagonal).</dd>
-    <dt>sifting</dt><dd>Bob이 우연히 Alice와 같은 기저로 잰 clock만 남기는 일.</dd>
+    <dt>sifting</dt><dd>Bob이 우연히 Alice와 같은 basis로 측정한 clock만 남기는 일.</dd>
     <dt>QBER</dt><dd>sifting한 key의 <b>quantum bit error rate</b> (수업에서는 BER이라 부른다).</dd>
   </dl></div>
-  <div class="eq" data-tex="\text{bit } 1:\ H \text{ 또는 } D, \qquad \text{bit } 0:\ V \text{ 또는 } A \quad(\text{수업 code}), \qquad P(\text{같은 기저}) = \tfrac12"></div>
-  <p class="say">말로: clock마다 Alice는 무작위 bit와 무작위 기저를 골라 photon 하나를 보낸다. Bob도 기저를 무작위로 고른다(우리 장치에서는 50:50 splitter가 대신 고른다). 나중에 Bob은 검출마다 자기 기저만 공개하고, Alice는 어느 것이 맞았는지 알려 준다. 그 bit들은 (오류를 빼면) 같고, 나머지는 버린다. bit 자체는 한 번도 공개되지 않는다.</p>
+  <div class="eq" data-tex="\text{bit } 1:\ H \text{ 또는 } D, \qquad \text{bit } 0:\ V \text{ 또는 } A \quad(\text{수업 code}), \qquad P(\text{같은 basis}) = \tfrac12"></div>
+  <p class="say">쉽게 말하면: clock마다 Alice는 무작위 bit와 무작위 basis를 골라 photon 하나를 보낸다. Bob도 basis를 무작위로 고른다(우리 장치에서는 50:50 splitter가 대신 고른다). 나중에 Bob은 detection마다 자기 basis만 공개하고, Alice는 어느 것이 맞았는지 알려 준다. 그 bit들은 (오류를 빼면) 같고, 나머지는 버린다. bit 자체는 한 번도 공개되지 않는다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 10월 27일 sample run</p>
-    <div class="eq" data-tex="35{,}505 \text{ 검출} \;\to\; 17{,}941 \text{ 같은 기저} = 50.5\%"></div>
-    <div class="mean"><b>→ 뜻.</b> 기대한 딱 절반이다. 12장은 이 17,941 bit가 오류 추정과 오류 정정을 거쳐 암호 메시지가 되는 과정을 따라간다.</div>
-    <p class="note">bit 규칙: 수업 code(BobExtractKey.py)는 H, D → 1, V, A → 0이다. 절차서 본문과 code 주석 하나는 다른 배정을 적어 두었다. Alice와 Bob이 같은 규칙만 쓰면 어느 것이든 된다.</p>
+    <div class="eq" data-tex="35{,}505 \text{ detection} \;\to\; 17{,}941 \text{ 같은 basis} = 50.5\%"></div>
+    <div class="mean"><b>→ 뜻.</b> 기대한 딱 절반이다. 12장은 이 17,941 bit가 error estimation과 error correction을 거쳐 암호 메시지가 되는 과정을 따라간다.</div>
+    <p class="note">bit 규칙: 수업 code(BobExtractKey.py)는 H, D → 1, V, A → 0이다. 절차서 본문과 code comment 하나는 다른 배정을 적어 두었다. Alice와 Bob이 같은 규칙만 쓰면 어느 것이든 된다.</p>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>새 photon: 열의 절반쯤이 남는다(초록).</li><li>남은 열: Bob의 bit는 늘 Alice와 같다.</li><li><b>Eve</b>(가로채 다시 보내기)를 켜면: 남은 열 몇 개가 빨갛게 된다.</li></ol></div>
@@ -76,26 +76,26 @@
       <button type="button" id="b2new">새 photon</button>
       <button type="button" id="b2eve" aria-pressed="false">Eve: 가로채 다시 보내기</button>
     </div>
-    <canvas id="cv2" aria-label="clock 16개의 표: Alice의 bit, 기저, 편광, Bob의 기저와 결과, 남긴 것과 오류"></canvas>
+    <canvas id="cv2" aria-label="clock 16개의 표: Alice의 bit, basis, polarization, Bob의 basis와 결과, 남긴 것과 오류"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 무작위 bit + 무작위 기저. 기저만 공개하고 맞는 것만 남긴다(~50%). 남은 bit가 raw key다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 무작위 bit + 무작위 basis. basis만 공개하고 맞는 것만 남긴다(~50%). 남은 bit가 raw key다.</p>
 </section>
 
 <!-- 3 -->
 <section id="s3">
   <h2 data-short="No-cloning과 Eve"><span class="no">3</span>No-cloning과 Eve</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>Eve는 왜 photon을 복사해서 복사본만 재고 원본을 그대로 보내지 못하나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Eve는 왜 photon을 복사해서 복사본만 측정하고 원본을 그대로 보내지 못하나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>no-cloning</dt><dd>모르는 양자 상태를 복사하는 장치는 없다 (Wootters–Zurek, Dieks, 1982).</dd>
-    <dt>intercept-resend</dt><dd>Eve가 무작위 기저로 재고, 잰 상태로 새 photon을 Bob에게 보내는 공격.</dd>
+    <dt>no-cloning</dt><dd>모르는 quantum state를 복사하는 장치는 없다 (Wootters–Zurek, Dieks, 1982).</dd>
+    <dt>intercept-resend</dt><dd>Eve가 무작위 basis로 측정하고, 측정한 상태로 새 photon을 Bob에게 보내는 공격.</dd>
   </dl></div>
-  <div class="eq" data-tex="\text{QBER}_{\text{Eve}} = f \times \underbrace{\tfrac12}_{\text{틀린 기저}} \times \underbrace{\tfrac12}_{\text{그래서 Bob 틀림}} = \frac{f}{4}"></div>
-  <p class="say">말로: Eve는 복사할 수 없으니 재야 한다. 절반은 틀린 기저를 골라 Alice의 상태를 망가뜨리고 틀린 상태를 다시 보낸다. Alice의 기저로 재는 Bob은 그러면 무작위 답을 얻어 절반은 틀린다. photon 중 f만큼을 이렇게 하면 오류율이 f/4 늘어난다. Alice와 Bob은 key 일부를 비교해서(12장) 오류가 너무 크면 그만둔다. 수업은 13%를 경보 기준으로 쓰고, 한 방향 오류 정정을 쓰는 BB84의 교과서 보안 한계는 약 11%다.</p>
+  <div class="eq" data-tex="\text{QBER}_{\text{Eve}} = f \times \underbrace{\tfrac12}_{\text{틀린 basis}} \times \underbrace{\tfrac12}_{\text{그래서 Bob 틀림}} = \frac{f}{4}"></div>
+  <p class="say">쉽게 말하면: Eve는 복사할 수 없으니 측정해야 한다. 절반은 틀린 basis를 골라 Alice의 상태를 망가뜨리고 틀린 상태를 다시 보낸다. Alice의 basis로 측정하는 Bob은 그러면 무작위 답을 얻어 절반은 틀린다. photon 중 f만큼을 이렇게 하면 error rate가 f/4 늘어난다. Alice와 Bob은 key 일부를 비교해서(12장) 오류가 너무 크면 그만둔다. 수업은 13%를 경보 기준으로 쓰고, 한 방향 error correction을 쓰는 BB84의 교과서 보안 한계는 약 11%다.</p>
   <div class="calc">
     <p class="h">예제: air gap에 넣은 polarizer (2025년 가을 수업)</p>
     <div class="eq" data-tex="\text{정상 run: } 0.9\%,\ 1.3\%,\ 0.9\%, \qquad \text{polarizer 넣음: } 47\%"></div>
-    <div class="mean"><b>→ 뜻.</b> polarizer는 거친 Eve다: 통과한 photon은 모두 하나의 고정된 직선 편광으로 나간다. Alice의 네 상태가 polarizer 자리에서 직선 편광이면 오류는 polarizer 각도와 상관없이 25%다. Alice는 polarimeter에서 calibration한 뒤 fiber를 air gap으로 옮겼으니, 거기서 상태가 타원 편광일 수 있다(Bob의 calibration이 이것을 가린다). 그러면 polarizer의 상태는 Bob의 구에서 H-D-V-A 원을 위도 ψ만큼 벗어나고, 오류는 50%를 향해 커진다: QBER = ½ − cos²ψ / 4. 수업의 47%는 ψ ≈ 70°에 맞는다. 어느 쪽이든 경보가 울린다.</div>
+    <div class="mean"><b>→ 뜻.</b> polarizer는 거친 Eve다: 통과한 photon은 모두 하나의 고정된 linear polarization으로 나간다. Alice의 네 상태가 polarizer 자리에서 linear polarization이면 오류는 polarizer 각도와 상관없이 25%다. Alice는 polarimeter에서 calibration한 뒤 fiber를 air gap으로 옮겼으니, 거기서 상태가 elliptical polarization일 수 있다(Bob의 calibration이 이것을 가린다). 그러면 polarizer의 상태는 Bob의 구에서 H-D-V-A 원을 위도 ψ만큼 벗어나고, 오류는 50%를 향해 커진다: QBER = ½ − cos²ψ / 4. 수업의 47%는 ψ ≈ 70°에 맞는다. 어느 쪽이든 경보가 울린다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>가로챈 비율 0 → 1: QBER가 25%까지 오른다.</li><li>ψ = 0인 polarizer: α를 돌려도 오류는 25% 그대로 (어느 상태가 통과하는지만 바뀐다).</li><li>ψ를 올리면: 50%까지. ψ ≈ 70°가 수업의 47%다.</li></ol></div>
@@ -106,33 +106,33 @@
     </div>
     <canvas id="cv3" aria-label="가로챈 비율에 따른 QBER과 11%, 13% 경보선; 위도에 따른 polarizer QBER과 실제 수업 값"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
-    <p class="src">Data: 2025년 가을 QKD lab report (Student-report/…/Module 3, 이름 없음): run 1, 2, 5와 polarizer run의 Step 6 raw key BER. 모형: tools/ch11_data.py.</p>
+    <p class="src">Data: 2025년 가을 QKD lab report (Student-report/…/Module 3, 이름 없음): run 1, 2, 5와 polarizer run의 Step 6 raw key BER. model: tools/ch11_data.py.</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> Eve는 복사할 수 없으니 재야 하고, 모두 가로채 다시 보내면 오류 25%가 더해진다. ~11–13%를 넘으면 그만둔다.</p>
+  <p class="key"><b>기억할 한 줄.</b> Eve는 복사할 수 없으니 측정해야 하고, 모두 가로채 다시 보내면 오류 25%가 더해진다. ~11–13%를 넘으면 그만둔다.</p>
 </section>
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="약한 pulse: Poisson"><span class="no">4</span>laser로 만드는 단일 photon: Poisson 통계</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>Alice는 진짜 단일 photon이 아니라 약하게 줄인 laser pulse를 쓴다. pulse 하나에 photon이 0개, 1개, 2개 들어 있는 경우는 얼마나 자주인가?</p></div>
+  <h2 data-short="약한 pulse: Poisson"><span class="no">4</span>laser로 만드는 single photon: Poisson 통계</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Alice는 진짜 single photon이 아니라 약하게 줄인 laser pulse를 쓴다. pulse 하나에 photon이 0개, 1개, 2개 들어 있는 경우는 얼마나 자주인가?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>μ</dt><dd>pulse당 평균 photon 수 (여기서는 Bob의 clock당 평균 <b>검출</b> 수).</dd>
+    <dt>μ</dt><dd>pulse당 평균 photon 수 (여기서는 Bob의 clock당 평균 <b>detection</b> 수).</dd>
     <dt>PNS</dt><dd><b>photon-number splitting</b>: photon이 여러 개인 pulse에서 Eve가 하나를 갖고 나머지를 통과시키는 공격. 실제 system은 "decoy state"로 막는다.</dd>
   </dl></div>
   <div class="eq" data-tex="P(n) = \frac{\mu^n e^{-\mu}}{n!}: \qquad P(0) = e^{-\mu},\quad P(1) = \mu e^{-\mu},\quad P(\ge2) = 1 - e^{-\mu}(1 + \mu)"></div>
-  <p class="say">말로: 약하게 줄인 laser pulse는 coherent state(3장)라서 photon 수가 Poisson 분포를 따른다. Bob의 program은 clock마다 "검출 없음", "딱 하나"(남김), "둘 이상"(버림)으로 나눈다. 빈 clock의 비율만으로 μ = −ln P(0)을 얻고, 그것으로 나머지 둘을 예측한다.</p>
+  <p class="say">쉽게 말하면: 약하게 줄인 laser pulse는 coherent state(3장)라서 photon 수가 Poisson distribution을 따른다. Bob의 program은 clock마다 "detection 없음", "딱 하나"(남김), "둘 이상"(버림)으로 나눈다. 빈 clock의 비율만으로 μ = −ln P(0)을 얻고, 그것으로 나머지 둘을 예측한다.</p>
   <div class="calc">
     <p class="h">예제: 2025년 10월 27일 run (clock 135,245개)</p>
     <div class="eq" data-tex="P(0) = \frac{89{,}043}{135{,}245} = 0.658 \Rightarrow \mu = 0.418 \Rightarrow P(1) = 0.275\ (\text{측정 } 0.263),\ \ P(\ge2) = 0.066\ (0.079)"></div>
-    <div class="mean"><b>→ 뜻.</b> 약한 pulse는 정말 Poisson이다. clock의 약 8%에 검출이 둘 이상 있다. 실제 system이라면 Eve가 그것을 노리는 것(PNS)을 걱정해야 한다. 2025년 가을 수업은 더 세게 돌렸다(μ ≈ 1.0, 여러 개 32%). 그래서 남긴 clock만큼을 multiple로 잃었다.</div>
+    <div class="mean"><b>→ 뜻.</b> 약한 pulse는 정말 Poisson이다. clock의 약 8%에 detection이 둘 이상 있다. 실제 system이라면 Eve가 그것을 노리는 것(PNS)을 걱정해야 한다. 2025년 가을 수업은 더 세게 돌렸다(μ ≈ 1.0, 여러 개 32%). 그래서 남긴 clock만큼을 multiple로 잃었다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>run을 하나씩 골라 보라: 막대(측정)가 동그라미(P(0)로 낸 Poisson)와 맞는다.</li><li>μ를 올리면: 단일 검출이 늘지만 multiple은 더 빨리 는다 (∝ μ²).</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>run을 하나씩 골라 보라: 막대(측정)가 동그라미(P(0)로 낸 Poisson)와 맞는다.</li><li>μ를 올리면: single detection이 늘지만 multiple은 더 빨리 는다 (∝ μ²).</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g4"><span>run</span><button type="button" data-v="0" aria-pressed="true">2025-10-27</button><button type="button" data-v="1" aria-pressed="false">2025-09-22</button><button type="button" data-v="2" aria-pressed="false">Fall 2025 run 1</button><button type="button" data-v="3" aria-pressed="false">polarizer</button></div>
       <label>μ (모형) <input type="range" id="i4m" min="0.05" max="2" step="0.01" value="0.42"><output id="o4m"></output></label>
     </div>
-    <canvas id="cv4" aria-label="검출 0개, 1개, 2개 이상인 clock의 측정 비율과 Poisson 예측, μ에 따른 단일과 multiple 비율"></canvas>
+    <canvas id="cv4" aria-label="detection 0개, 1개, 2개 이상인 clock의 측정 비율과 Poisson 예측, μ에 따른 single과 multiple 비율"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
     <p class="src">Data: Step 1 출력 — Module 3 QKD/Sample results/Sample data analysis.docx (2025-10-27), Example of QKD post processing output.docx (2025-09-22), 2025년 가을 report.</p>
   </div>
@@ -141,9 +141,9 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="Alice의 송신기"><span class="no">5</span>Alice의 송신기</h2>
+  <h2 data-short="Alice의 transmitter"><span class="no">5</span>Alice의 transmitter</h2>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 250" role="img" aria-label="Alice: Digilent pattern generator가 laser driver 다섯을 구동한다. 800 nm laser 넷은 편광 controller를 지나 4:1로 합쳐지고 air gap에서 약해져 Bob에게 간다. 다섯째 laser는 다른 fiber로 clock을 보낸다" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 250" role="img" aria-label="Alice: Digilent pattern generator가 laser driver 다섯을 구동한다. 800 nm laser 넷은 polarization controller를 지나 4:1로 합쳐지고 air gap에서 약해져 Bob에게 간다. 다섯째 laser는 다른 fiber로 clock을 보낸다" style="font-family: var(--sans);">
       <defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <rect x="16" y="80" width="110" height="80" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="71" y="112" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">Digilent AD2</text><text x="71" y="128" font-size="10" text-anchor="middle" fill="var(--muted)">512-bit pattern</text><text x="71" y="143" font-size="10" text-anchor="middle" fill="var(--muted)">25 kHz, 반복</text>
       <g font-size="10" fill="var(--ink)">
@@ -156,20 +156,20 @@
         <text x="140" y="34" font-size="9.5" fill="var(--muted)">driver</text>
       </g>
       <g fill="none" stroke="#e46c1a" stroke-width="2"><path d="M214 50H270"/><path d="M214 90H270"/><path d="M214 130H270"/><path d="M214 170H270"/><path d="M214 210H560"/></g>
-      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="252" cy="50" r="8"/><circle cx="252" cy="90" r="8"/><circle cx="252" cy="130" r="8"/><circle cx="252" cy="170" r="8"/></g><text x="252" y="28" font-size="9.5" text-anchor="middle" fill="var(--muted)">편광 paddle</text>
+      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="252" cy="50" r="8"/><circle cx="252" cy="90" r="8"/><circle cx="252" cy="130" r="8"/><circle cx="252" cy="170" r="8"/></g><text x="252" y="28" font-size="9.5" text-anchor="middle" fill="var(--muted)">polarization paddle</text>
       <path d="M270 50L330 110M270 90L330 110M270 130L330 110M270 170L330 110" fill="none" stroke="#e46c1a" stroke-width="2"/>
       <rect x="330" y="96" width="44" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="352" y="114" font-size="10" text-anchor="middle" fill="var(--ink)">4:1</text>
       <path d="M374 110H430" stroke="#e46c1a" stroke-width="2"/>
       <rect x="430" y="92" width="80" height="36" rx="5" fill="var(--sigwash)" stroke="var(--sig)"/><text x="470" y="108" font-size="10" text-anchor="middle" fill="var(--ink)" font-weight="700">air gap</text><text x="470" y="121" font-size="9.5" text-anchor="middle" fill="var(--muted)">ND 2.5 (+ Eve)</text>
-      <path d="M510 110H560" stroke="#e46c1a" stroke-width="2" marker-end="url(#m5a)"/><text x="600" y="114" font-size="11" fill="var(--ink)">양자 fiber → Bob</text><text x="600" y="214" font-size="11" fill="var(--ink)">clock fiber → Bob</text>
-      <text x="16" y="244" font-size="10.5" fill="var(--muted)">laser마다 800 nm, single-mode fiber (편광을 순수하게 유지). single-mode 4:1 coupler가 네 상태를 그대로 둔다. clock은 줄이지 않는다.</text>
+      <path d="M510 110H560" stroke="#e46c1a" stroke-width="2" marker-end="url(#m5a)"/><text x="600" y="114" font-size="11" fill="var(--ink)">quantum fiber → Bob</text><text x="600" y="214" font-size="11" fill="var(--ink)">clock fiber → Bob</text>
+      <text x="16" y="244" font-size="10.5" fill="var(--muted)">laser마다 800 nm, single-mode fiber (polarization을 순수하게 유지). single-mode 4:1 coupler가 네 상태를 그대로 둔다. clock은 줄이지 않는다.</text>
     </svg>
   </div>
-  <p class="say">말로: pattern generator는 512단계 의사 무작위 목록을 따라 clock마다 laser 넷 중 하나를 쏜다(목록은 반복된다. 교육용으로 받아들인 약점). fiber paddle(loop 세 개: λ/4–λ/2–λ/4, Thorlabs FPC560)로 laser마다 편광을 맞춘다. ND 2.5 filter가 있는 air gap이 pulse를 clock당 검출 ~0.4개로 줄이고, Eve의 polarizer도 이 자리에 들어간다.</p>
+  <p class="say">쉽게 말하면: pattern generator는 512단계 pseudo-random 목록을 따라 clock마다 laser 넷 중 하나를 쏜다(목록은 반복된다. 교육용으로 받아들인 약점). fiber paddle(loop 세 개: λ/4–λ/2–λ/4, Thorlabs FPC560)로 laser마다 polarization을 맞춘다. ND 2.5 filter가 있는 air gap이 pulse를 clock당 detection ~0.4개로 줄이고, Eve의 polarizer도 이 자리에 들어간다.</p>
   <div class="photos">
-    <figure class="photo"><img src="assets/img/ch11/alice-board.jpg" alt="laser, paddle, pattern generator가 있는 Alice breadboard"><figcaption>Alice의 breadboard: laser, 편광 paddle, 4:1 coupler, driver.<span class="src">출처: QKD apparatus and procedures slide (2025-10-25), slide 5</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch11/alice-board.jpg" alt="laser, paddle, pattern generator가 있는 Alice breadboard"><figcaption>Alice의 breadboard: laser, polarization paddle, 4:1 coupler, driver.<span class="src">출처: QKD apparatus and procedures slide (2025-10-25), slide 5</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/digilent.jpg" alt="Digilent Analog Discovery 2"><figcaption>Digilent AD2 pattern generator: 5-bit word (H, V, D, A, clock).<span class="src">출처: 같은 slide, slide 13</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch11/pol-paddles.jpg" alt="fiber 편광 paddle"><figcaption>paddle 세 개짜리 fiber 편광 controller: Poincaré sphere의 어느 점이든 만든다.<span class="src">출처: slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch11/pol-paddles.jpg" alt="fiber polarization paddle"><figcaption>paddle 세 개짜리 fiber polarization controller: Poincaré sphere의 어느 점이든 만든다.<span class="src">출처: slide 17</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/combiner.jpg" alt="Thorlabs 4:1 fiber coupler"><figcaption>single-mode 4:1 coupler가 네 channel을 합친다.<span class="src">출처: slide 18</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/airgap.jpg" alt="filter wheel이 있는 자유 공간 air gap"><figcaption>filter wheel(ND 2.5)이 있는 air-gap attenuator.<span class="src">출처: slide 19</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/laser-pulse.jpg" alt="trigger와 laser 전류의 scope 화면"><figcaption>driver trigger(노랑)와 laser 전류 pulse(파랑).<span class="src">출처: slide 10</span></figcaption></figure>
@@ -179,9 +179,9 @@
 
 <!-- 6 -->
 <section id="s6">
-  <h2 data-short="Bob의 수신기"><span class="no">6</span>Bob의 수신기와 time tagger</h2>
+  <h2 data-short="Bob의 receiver"><span class="no">6</span>Bob의 receiver와 time tagger</h2>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 200" role="img" aria-label="Bob: 50:50 splitter가 기저를 고른다. 경로마다 편광 controller와 편광 beam splitter가 검출기 둘로 보낸다. clock 수신기가 검출기를 gate하고 time tagger에 들어간다" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 200" role="img" aria-label="Bob: 50:50 splitter가 basis를 고른다. 경로마다 polarization controller와 polarizing beam splitter가 detector 둘로 보낸다. clock receiver가 detector를 gate하고 time tagger에 들어간다" style="font-family: var(--sans);">
       <path d="M20 100H120" stroke="#e46c1a" stroke-width="2"/><text x="20" y="90" font-size="10.5" fill="var(--ink)">Alice에서</text>
       <rect x="120" y="86" width="50" height="28" rx="4" fill="var(--wash)" stroke="var(--ink)"/><text x="145" y="104" font-size="10" text-anchor="middle" fill="var(--ink)">50:50</text>
       <path d="M170 92L250 50M170 108L250 150" stroke="#e46c1a" stroke-width="2"/>
@@ -196,38 +196,38 @@
       <path d="M700 190H560" stroke="var(--sig)" stroke-width="1.5"/><text x="700" y="184" font-size="10" text-anchor="end" fill="var(--sig)">clock fiber → O/E → ch5, 그리고 SPD로 가는 ×4 gate</text>
     </svg>
   </div>
-  <p class="say">말로: Bob은 기저를 직접 고르지 않는다. 50:50 splitter가 photon마다 대신 고른다. 반쪽마다 paddle controller와 편광 beam splitter를 지나고, 그 두 출구가 단일 photon 검출기 둘로 간다. clock 수신기는 time tagger에 기준을 주고, 검출기를 pulse가 올 때만 켜서(gate) dark count를 줄인다. time tagger는 모든 사건에 picosecond 단위로 시각을 찍고, file에는 channel 번호와 시각이 남는다.</p>
+  <p class="say">쉽게 말하면: Bob은 basis를 직접 고르지 않는다. 50:50 splitter가 photon마다 대신 고른다. 반쪽마다 paddle controller와 polarizing beam splitter를 지나고, 그 두 출구가 single-photon detector 둘로 간다. clock receiver는 time tagger에 기준을 주고, detector를 pulse가 올 때만 켜서(gate) dark count를 줄인다. time tagger는 모든 사건에 picosecond 단위로 시각을 찍고, file에는 channel 번호와 시각이 남는다.</p>
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch11/bob-board.jpg" alt="Bob breadboard"><figcaption>Bob의 breadboard.<span class="src">출처: QKD apparatus slide, slide 6</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch11/bob-pbs.jpg" alt="fiber 편광 beam splitter"><figcaption>H/V와 D/A용 fiber PBS, 그리고 D/A paddle.<span class="src">출처: slide 21</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch11/spcm4.jpg" alt="단일 photon 검출기 넷"><figcaption>Excelitas SPCM-AQRH 검출기 넷 (gate 사용).<span class="src">출처: slide 22</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch11/bob-pbs.jpg" alt="fiber polarizing beam splitter"><figcaption>H/V와 D/A용 fiber PBS, 그리고 D/A paddle.<span class="src">출처: slide 21</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch11/spcm4.jpg" alt="single-photon detector 넷"><figcaption>Excelitas SPCM-AQRH detector 넷 (gate 사용).<span class="src">출처: slide 22</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/timetagger.jpg" alt="Swabian Time Tagger 20"><figcaption>Swabian Time Tagger 20: 입력 1–4 photon, 5 clock.<span class="src">출처: slide 25</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 50:50 splitter = 무작위 기저. 기저마다 PBS + SPD 둘. time tagger는 channel + 시각을 기록한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 50:50 splitter = 무작위 basis. basis마다 PBS + SPD 둘. time tagger는 channel + 시각을 기록한다.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="Calibration"><span class="no">7</span>편광 calibration</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>fiber는 편광을 알 수 없게 비튼다. Alice와 Bob은 "H"가 무엇인지 어떻게 맞추나?</p></div>
+  <h2 data-short="Calibration"><span class="no">7</span>Polarization calibration</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>fiber는 polarization을 알 수 없게 비튼다. Alice와 Bob은 "H"가 무엇인지 어떻게 맞추나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>PAX1000</dt><dd>Thorlabs polarimeter (4장): 상태를 Poincaré sphere에 보여 준다.</dd>
-    <dt>extinction</dt><dd>같은 기저에서 맞는 검출기 count / 틀린 검출기 count.</dd>
+    <dt>extinction</dt><dd>같은 basis에서 맞는 detector count / 틀린 detector count.</dd>
   </dl></div>
-  <div class="eq" data-tex="\text{어긋남 } \delta \;\Rightarrow\; P(\text{틀린 검출기}) = \sin^2\delta \;\Rightarrow\; \delta = 5^\circ \to 0.8\%,\quad \delta = 10^\circ \to 3.0\%"></div>
-  <p class="say">말로: 먼저 Alice가 laser를 하나씩 polarimeter에 쏘며 paddle을 돌려 점을 H, V, D, A에 놓는다. 그다음 같은 calibration 신호를 attenuator와 link로 보낸다. H를 보내는 동안 Bob은 H/V paddle을 돌려 V count를 최소로, D를 보내는 동안 D/A paddle을 돌려 A count를 최소로 만든다. 남은 회전 δ는 sin²δ만큼의 bit 오류가 된다. 그 뒤로는 아무도 fiber를 건드리지 않는다.</p>
+  <div class="eq" data-tex="\text{어긋남 } \delta \;\Rightarrow\; P(\text{틀린 detector}) = \sin^2\delta \;\Rightarrow\; \delta = 5^\circ \to 0.8\%,\quad \delta = 10^\circ \to 3.0\%"></div>
+  <p class="say">쉽게 말하면: 먼저 Alice가 laser를 하나씩 polarimeter에 쏘며 paddle을 돌려 점을 H, V, D, A에 놓는다. 그다음 같은 calibration 신호를 attenuator와 link로 보낸다. H를 보내는 동안 Bob은 H/V paddle을 돌려 V count를 최소로, D를 보내는 동안 D/A paddle을 돌려 A count를 최소로 만든다. 남은 회전 δ는 sin²δ만큼의 bit 오류가 된다. 그 뒤로는 아무도 fiber를 건드리지 않는다.</p>
   <div class="calc">
     <p class="h">예제: 10월 27일 data가 말해 주는 calibration 상태</p>
     <div class="eq" data-tex="\text{QBER}_{H/V} = 3.3\%\ (\text{V 보냄} \to \text{H: } 4.1\%), \qquad \text{QBER}_{D/A} = 0.9\% \;\Rightarrow\; \delta_{H/V} \approx 10^\circ,\ \ \delta_{D/A} \approx 5^\circ"></div>
-    <div class="mean"><b>→ 뜻.</b> D/A 경로가 H/V 경로보다 잘 맞춰졌고, V channel이 가장 약했다. 표를 보면 틀린 기저로 간 photon도 정확히 50:50으로 나뉘지 않는다(예: H 보냄 → D 2,395, A 683). 분석기 틀이 정확히 45° 떨어져 있지 않고 검출기 효율도 서로 다르기 때문이다. 그런 clock은 sifting에서 버려진다.</div>
+    <div class="mean"><b>→ 뜻.</b> D/A 경로가 H/V 경로보다 잘 맞춰졌고, V channel이 가장 약했다. 표를 보면 틀린 basis로 간 photon도 정확히 50:50으로 나뉘지 않는다(예: H 보냄 → D 2,395, A 683). 분석기 틀이 정확히 45° 떨어져 있지 않고 detector 효율도 서로 다르기 때문이다. 그런 clock은 sifting에서 버려진다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>count: 진한 대각 block이 같은 기저 결과다.</li><li>비율: 줄마다 "X로 보낸 photon은 어디로 갔나?"로 읽는다.</li><li>모형: 측정한 H/V, D/A 오류에 맞게 δ를 놓아 본다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>count: 진한 대각 block이 같은 basis 결과다.</li><li>비율: 줄마다 "X로 보낸 photon은 어디로 갔나?"로 읽는다.</li><li>model: 측정한 H/V, D/A 오류에 맞게 δ를 놓아 본다.</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g7"><span>보기</span><button type="button" data-v="n" aria-pressed="true">count</button><button type="button" data-v="f" aria-pressed="false">줄 비율</button></div>
-      <label>모형 δ <input type="range" id="i7d" min="0" max="20" step="0.5" value="10"><output id="o7d"></output></label>
+      <label>model δ <input type="range" id="i7d" min="0" max="20" step="0.5" value="10"><output id="o7d"></output></label>
     </div>
-    <canvas id="cv7" aria-label="2025년 10월 27일 run의 보낸 편광 대 잰 편광 표, 어긋남에 따른 오류 곡선"></canvas>
+    <canvas id="cv7" aria-label="2025년 10월 27일 run의 보낸 polarization 대 측정한 polarization 표, 어긋남에 따른 오류 곡선"></canvas>
     <div class="read" id="r7" aria-live="polite"></div>
     <p class="src">Data: Module 3 QKD/Sample results/BobDetections.csv (2025-10-27, 검출 35,505개)와 512bitrandom.csv의 Alice pattern (clock mod 512, Step3_AliceBasisCompare.py와 같음). 숫자: tools/ch11_data.py.</p>
   </div>
@@ -243,7 +243,7 @@
   <h2 data-short="Timing과 gate"><span class="no">8</span>Timing: clock, gate, window</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>Bob은 photon이 어느 clock의 것인지 어떻게 아나?</p></div>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 170" role="img" aria-label="Timing: clock pulse는 40 µs마다, 검출기는 pulse 둘레에서만 켜진다. clock 뒤 45–600 ns의 검출은 그 clock에 붙는다" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 170" role="img" aria-label="Timing: clock pulse는 40 µs마다, detector는 pulse 둘레에서만 켜진다. clock 뒤 45–600 ns의 detection은 그 clock에 붙는다" style="font-family: var(--sans);">
       <text x="16" y="40" font-size="11" fill="var(--sig)" font-weight="700">clock (ch5)</text>
       <path d="M110 50H760" stroke="var(--line)"/><g stroke="var(--sig)" stroke-width="3"><path d="M150 50V26"/><path d="M450 50V26"/><path d="M750 50V26"/></g>
       <text x="300" y="20" font-size="10.5" text-anchor="middle" fill="var(--muted)">40 µs (25 kHz)</text><path d="M152 24H448" stroke="var(--muted)" stroke-width="1"/>
@@ -251,19 +251,19 @@
       <path d="M110 110H760" stroke="var(--line)"/>
       <rect x="155" y="88" width="60" height="22" fill="var(--okwash)" stroke="var(--ok)"/><rect x="455" y="88" width="60" height="22" fill="var(--okwash)" stroke="var(--ok)"/>
       <path d="M180 110V90" stroke="var(--fa)" stroke-width="3"/><path d="M470 110V90M500 110V90" stroke="var(--fa)" stroke-width="3"/>
-      <text x="185" y="132" font-size="10" text-anchor="middle" fill="var(--ok)">window 45–600 ns (비율 아님)</text><text x="185" y="146" font-size="10" text-anchor="middle" fill="var(--ink)">검출 1개 → 남김</text>
-      <text x="485" y="132" font-size="10" text-anchor="middle" fill="var(--ink)">검출 2개 → multiple, 버림</text>
+      <text x="185" y="132" font-size="10" text-anchor="middle" fill="var(--ok)">window 45–600 ns (비율 아님)</text><text x="185" y="146" font-size="10" text-anchor="middle" fill="var(--ink)">detection 1개 → 남김</text>
+      <text x="485" y="132" font-size="10" text-anchor="middle" fill="var(--ink)">detection 2개 → multiple, 버림</text>
       <text x="16" y="164" font-size="10.5" fill="var(--muted)">Bob이 먼저 기록을 시작하고(10 s) Alice가 그다음 pattern을 시작한다. 그래서 clock 0번 = pattern 0단계, clock k는 pattern k mod 512단계.</text>
     </svg>
   </div>
-  <p class="say">말로: Alice의 clock laser는 qubit마다 함께 쏘므로, Bob은 clock을 세어 photon이 pattern의 몇 번째 단계인지 안다. photon은 clock 뒤 45–600 ns 안에 온 것만 받는다. Step 1 code는 처음 45 ns를 비워서 검출기 gate의 switching transient를 없앤다. 검출이 없는 clock은 "null", 둘 이상은 "multiple"이고, 단일 검출만 data가 된다. clock pulse가 하나 빠지면 뒤의 bit가 모두 밀리므로 Step 1은 clock 간격부터 확인한다(간격이 1.1 × 40 µs를 넘으면 "missing clock pulse"를 출력).</p>
+  <p class="say">쉽게 말하면: Alice의 clock laser는 qubit마다 함께 쏘므로, Bob은 clock을 세어 photon이 pattern의 몇 번째 단계인지 안다. photon은 clock 뒤 45–600 ns 안에 온 것만 받는다. Step 1 code는 처음 45 ns를 비워서 detector gate의 switching transient를 없앤다. detection이 없는 clock은 "null", 둘 이상은 "multiple"이고, single detection만 data가 된다. clock pulse가 하나 빠지면 뒤의 bit가 모두 밀리므로 Step 1은 clock 간격부터 확인한다(간격이 1.1 × 40 µs를 넘으면 "missing clock pulse"를 출력).</p>
   <div class="calc">
     <p class="h">예제: 2025년 10월 27일 file</p>
     <div class="eq" data-tex="220{,}877 \text{ tag} = 135{,}245 \text{ clock} + 85{,}632 \text{ photon 사건}, \qquad \text{clock 간격} = 4\times10^{7}\ \text{ps} = 40\ \mu\text{s}"></div>
     <div class="mean"><b>→ 뜻.</b> 25 kHz로 clock 135,245개는 10 s 기록 안의 Alice pattern 5.4 s다. Alice가 Bob보다 약 5 s 늦게 시작하니 예상대로다. pattern은 264번 반복되었다.</div>
   </div>
   <div class="photos two"><figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 380px" src="assets/img/ch11/arrival-hist.jpg" alt="clock 뒤 photon 도착 시각의 Time Tagger histogram"><figcaption>clock 뒤 photon 도착 시각의 Time Tagger histogram (50 ns bin): 빛은 약 50–550 ns 사이에 온다. 0의 spike는 noise이고, post-processing에서 처음 45 ns를 비워 없앤다.<span class="src">출처: Mark QKD Lecture (2026-06-07 수정본), slide 47</span></figcaption></figure></div>
-  <p class="key"><b>기억할 한 줄.</b> clock 번호 = pattern 단계 (mod 512). clock 뒤 45–600 ns의 단일 검출만 남긴다.</p>
+  <p class="key"><b>기억할 한 줄.</b> clock 번호 = pattern 단계 (mod 512). clock 뒤 45–600 ns의 single detection만 남긴다.</p>
 </section>
 
 <!-- 9 -->
@@ -274,13 +274,13 @@
     <caption>장비</caption>
     <thead><tr><th>장비</th><th>하는 일</th></tr></thead>
     <tbody>
-      <tr><td>Digilent Analog Discovery 2 + Waveforms (pattern generator)</td><td>512단계 의사 무작위 H/V/D/A pattern + clock, 25 kHz, 반복</td></tr>
+      <tr><td>Digilent Analog Discovery 2 + Waveforms (pattern generator)</td><td>512단계 pseudo-random H/V/D/A pattern + clock, 25 kHz, 반복</td></tr>
       <tr><td>laser driver 회로 5개 (12 V 전원), 800 nm fiber laser 5개</td><td>H, V, D, A와 clock pulse</td></tr>
-      <tr><td>paddle 세 개짜리 편광 controller 4개 (FPC560), 4:1 single-mode coupler</td><td>네 상태를 맞추고 합친다</td></tr>
-      <tr><td>air-gap attenuator, ND 2.5 filter wheel (+ Eve용 polarizer)</td><td>단일 photon 수준; Eve 자리</td></tr>
+      <tr><td>paddle 세 개짜리 polarization controller 4개 (FPC560), 4:1 single-mode coupler</td><td>네 상태를 맞추고 합친다</td></tr>
+      <tr><td>air-gap attenuator, ND 2.5 filter wheel (+ Eve용 polarizer)</td><td>single photon 수준; Eve 자리</td></tr>
       <tr><td>Thorlabs PAX1000 polarimeter</td><td>Alice의 calibration</td></tr>
-      <tr><td>50:50 fiber splitter, paddle controller 2개, fiber PBS 2개</td><td>Bob의 무작위 기저와 분석기</td></tr>
-      <tr><td>Excelitas SPCM 4개, O/E clock 수신기, 1:4 gate buffer</td><td>gate를 건 단일 photon 검출</td></tr>
+      <tr><td>50:50 fiber splitter, paddle controller 2개, fiber PBS 2개</td><td>Bob의 무작위 basis와 분석기</td></tr>
+      <tr><td>Excelitas SPCM 4개, O/E clock receiver, 1:4 gate buffer</td><td>gate를 건 single photon detection</td></tr>
       <tr><td>Swabian Time Tagger 20 + Time Tagger Lab</td><td>(channel, 시각)의 .ttbin file</td></tr>
     </tbody>
   </table></div>
@@ -309,15 +309,15 @@
 <!-- 11 -->
 <section id="s11">
   <h2 data-short="Data 분석"><span class="no">11</span>Data 분석</h2>
-  <p class="note">처음 값은 2025년 10월 27일 Step 1 출력과 검출 file에서 왔다. 자기 run 값으로 바꿔 넣는다.</p>
+  <p class="note">처음 값은 2025년 10월 27일 Step 1 출력과 detection file에서 왔다. 자기 run 값으로 바꿔 넣는다.</p>
   <div class="tbl datain"><table>
     <caption>A. Step 1 통계 → Poisson 확인</caption>
     <thead><tr><th>clocks</th><th>null</th><th>single</th><th>multiple</th><th>μ = −ln P0</th><th>P(1) 예측</th><th>P(≥2) 예측</th></tr></thead>
     <tbody><tr><td><input type="number" id="a_c" value="135245" step="any"></td><td><input type="number" id="a_0" value="89043" step="any"></td><td><input type="number" id="a_1" value="35505" step="any"></td><td><input type="number" id="a_2" value="10697" step="any"></td><td class="out" id="a_mu"></td><td class="out" id="a_p1"></td><td class="out" id="a_p2"></td></tr></tbody>
   </table></div>
   <div class="tbl datain"><table>
-    <caption>B. 같은 기저 count로 본 calibration 품질</caption>
-    <thead><tr><th>기저</th><th>맞는 검출기</th><th>틀린 검출기</th><th>오류</th><th>δ = asin √오류</th></tr></thead>
+    <caption>B. 같은 basis count로 본 calibration 품질</caption>
+    <thead><tr><th>basis</th><th>맞는 detector</th><th>틀린 detector</th><th>오류</th><th>δ = asin √오류</th></tr></thead>
     <tbody>
       <tr><td>H/V</td><td><input type="number" id="b_r0" value="6882" step="any"></td><td><input type="number" id="b_w0" value="233" step="any"></td><td class="out" id="b_e0"></td><td class="out" id="b_d0"></td></tr>
       <tr><td>D/A</td><td><input type="number" id="b_r1" value="10728" step="any"></td><td><input type="number" id="b_w1" value="98" step="any"></td><td class="out" id="b_e1"></td><td class="out" id="b_d1"></td></tr>
@@ -327,16 +327,16 @@
     <div class="ctl"><button type="button" id="b11reset">처음 값으로 되돌리기</button></div>
     <div class="read" id="r11" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> μ(와 multiple 비율), calibration 뒤 기저별 오류, sifting 비율(~50%)을 쓴다.</p>
+  <p class="key"><b>기억할 한 줄.</b> μ(와 multiple 비율), calibration 뒤 basis별 오류, sifting 비율(~50%)을 쓴다.</p>
 </section>
 
 <!-- 12 -->
 <section id="s12">
   <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
   <ol class="plain">
-    <li>Alice의 두 기저(H/V와 D/A)는 왜 "non-orthogonal"이어야 하나? H/V만 쓰면 무엇이 잘못되나?</li>
+    <li>Alice의 두 basis(H/V와 D/A)는 왜 "non-orthogonal"이어야 하나? H/V만 쓰면 무엇이 잘못되나?</li>
     <li>Eve가 photon 절반을 가로챈다. Alice와 Bob이 보는 QBER는? 13% 경보에 걸리나?</li>
-    <li>Alice의 상태가 polarizer 자리에서 직선 편광이면 polarizer 각도와 상관없이 왜 정확히 25%가 나오나?</li>
+    <li>Alice의 상태가 polarizer 자리에서 linear polarization이면 polarizer 각도와 상관없이 왜 정확히 25%가 나오나?</li>
     <li>μ = 0.42이면 clock 중 multiple은 얼마인가? 실제 system에서 그것이 왜 보안 위험인가?</li>
     <li>H/V 경로 오류 3.3%, D/A 경로 0.9%였다. 어느 paddle을 만지고 어느 것은 그대로 두겠나?</li>
     <li>Alice의 pattern은 512 clock마다 반복된다. Eve는 이것을 어떻게 쓸 수 있나? 실제 system은 대신 무엇을 하나?</li>
@@ -351,7 +351,7 @@
     <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
     <tbody>
       <tr><td>One-time pad</td><td>c = m ⊕ k</td><td>글자 하나에 key bit 8개</td></tr>
-      <tr><td>sifting</td><td>P(같은 기저) = ½</td><td>17,941 / 35,505 = 50.5%</td></tr>
+      <tr><td>sifting</td><td>P(같은 basis) = ½</td><td>17,941 / 35,505 = 50.5%</td></tr>
       <tr><td>Intercept-resend</td><td>QBER = f/4</td><td>모두 가로채면 25%</td></tr>
       <tr><td>polarizer Eve</td><td>½ − cos²ψ / 4 (25%에서 50%)</td><td>수업: 47%</td></tr>
       <tr><td>약한 pulse</td><td>P(n) Poisson, μ = −ln P0</td><td>μ = 0.42; multiple 7.9%</td></tr>
@@ -362,12 +362,12 @@
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
     <dt>APD</dt><dd>avalanche photodiode (SPCM 안에 있다).</dd>
     <dt>BB84</dt><dd>Bennett–Brassard 1984 protocol.</dd>
-    <dt>BER, QBER</dt><dd>(quantum) bit error rate. (양자) bit 오류율.</dd>
+    <dt>BER, QBER</dt><dd>(quantum) bit error rate. (양자) bit error rate.</dd>
     <dt>O/E</dt><dd>optical-to-electrical converter (clock 수신기).</dd>
     <dt>OTP</dt><dd>one-time pad.</dd>
-    <dt>PBS</dt><dd>polarizing beam splitter. 편광으로 빛을 나누는 beam splitter.</dd>
+    <dt>PBS</dt><dd>polarizing beam splitter. polarization으로 빛을 나누는 beam splitter.</dd>
     <dt>PNS</dt><dd>photon-number splitting (공격).</dd>
-    <dt>QKD</dt><dd>quantum key distribution. 양자 상태로 비밀 key를 나누는 방법.</dd>
+    <dt>QKD</dt><dd>quantum key distribution. quantum state로 비밀 key를 나누는 방법.</dd>
   </dl></div>
   <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/3-1,2 QKD/Module 3 QKD/Module 3 QKD Procedure MSWORD.docx · Lab 3 Instructions page.docx · Sample results/ (2025-10-27) · 2026/3-1,2 QKD/QKD Lab.pptx · Example of QKD post processing output.docx (2025-09-22) · Module_3_QKD_export/QKD experiment apparatus and procedures 25Oct2025.pptx · Student-report/…/Module 3/QKD lab report.docx (2025년 가을, 이름 없음). 숫자: tools/ch11_data.py.</p>
 </section>
