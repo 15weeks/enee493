@@ -53,6 +53,19 @@ P("key h(q), I_AB", (h(q1), 1 - h(q1)))
 P("key shared bits 16,941 * I_AB", 16941 * (1 - h(q1)))
 P("key minimum EC leak h * 16,941 (Shannon)", 16941 * h(q1))
 P("XOR step leak = pairs", 8470)
+# 표의 칸마다 I에 보태는 몫, joint·conditional entropy (DP msg 701) / per-cell terms of I, joint and conditional entropy (DP msg 701)
+p00, p01 = (1 - q1) / 2, q1 / 2
+t00, t01 = p00 * math.log2(p00 / 0.25), p01 * math.log2(p01 / 0.25)
+HAB = -2 * p00 * math.log2(p00) - 2 * p01 * math.log2(p01)
+P("table p00=p11, p01=p10", (p00, p01))
+P("cell terms t00=t11, t01=t10", (t00, t01))
+P("I = 2 t00 + 2 t01", 2 * t00 + 2 * t01)
+P("H(A,B)", HAB)
+P("H(A|B) = H(A,B) - H(B)", HAB - 1)
+P("I = H(A) - H(A|B)", 1 - (HAB - 1))
+# Eve (I/R): 기저 공개 뒤 H(A|E) = 1 - f/2 / after the basis announcement H(A|E) = 1 - f/2
+for f in (1.0, 0.5):
+    P(f"I/R f={f}: H(A|E), I_AE = 1 - H(A|E)", (1 - f / 2, f / 2))
 # 12% 질문 / the 12% question
 d12 = 0.12
 P("12%: I_AB, I/R 2q, opt I_AE, coll h", (1 - h(d12), 2 * d12, 1 - h(0.5 - math.sqrt(d12 * (1 - d12))), h(d12)))

@@ -322,7 +322,12 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
   const pl = playLoop(f, $("bCplay"), () => { for (let k = 0; k < 60; k++) { const a = S.rng.u() < 0.5 ? 0 : 1, b = S.rng.u() < S.q ? 1 - a : a; S.n[a][b]++; } upd(false); return N() < 200000; }, [tr("▶ bit 보내기", "▶ Send bits"), tr("❚❚ 멈춤", "❚❚ Pause")]);
   function upd(repaint = true) { const n = N(), I = IAB(S.q);
     let s = `q = ${pct(S.q, 2)}: ${tr("이론", "theory")} I(A;B) = 1 − h(q) = ${I.toFixed(3)} bit ${tr("(bit당)", "per bit")}`;
-    if (n) { const e = S.n[0][1] + S.n[1][0]; s += `\n${tr("시뮬레이션", "simulation")}: N = ${fmt(n)}, ${tr("오류", "errors")} ${fmt(e)} (${pct(e / n, 2)}) → ${tr("표에서 계산한", "from the table")} I = ${Iemp().toFixed(3)} bit`; }
+    if (n) { const e = S.n[0][1] + S.n[1][0]; s += `\n${tr("시뮬레이션", "simulation")}: N = ${fmt(n)}, ${tr("오류", "errors")} ${fmt(e)} (${pct(e / n, 2)}) → ${tr("표에서 계산한", "from the table")} I = ${Iemp().toFixed(3)} bit`;
+      /* 센 수로 entropy들 / entropies from the counts */
+      const Hs = ps => -ps.reduce((t, v) => t + (v > 0 ? v * Math.log2(v) : 0), 0);
+      const HA = Hs([(S.n[0][0] + S.n[0][1]) / n, (S.n[1][0] + S.n[1][1]) / n]), HB = Hs([(S.n[0][0] + S.n[1][0]) / n, (S.n[0][1] + S.n[1][1]) / n]), HAB = Hs([S.n[0][0] / n, S.n[0][1] / n, S.n[1][0] / n, S.n[1][1] / n]);
+      s += `\nH(A) = ${HA.toFixed(3)}, H(B) = ${HB.toFixed(3)}, H(A,B) = ${HAB.toFixed(3)} → H(A|B) = H(A,B) − H(B) = ${(HAB - HB).toFixed(3)} → I = H(A) − H(A|B) = ${(HA - HAB + HB).toFixed(3)} bit`; }
+    else s += `\nH(A) = 1, H(A|B) = h(q) = ${H2(S.q).toFixed(3)} → I = H(A) − H(A|B) = ${I.toFixed(3)} bit`;
     $("rC").textContent = s; if (repaint) paint(f); }
   bindRange("iCq", "oCq", v => pct(v, 2), v => { S.q = v; S.n = [[0, 0], [0, 0]]; upd(); });
   $("bCreset").addEventListener("click", () => { S.n = [[0, 0], [0, 0]]; S.rng = makeRng(newSeed()); upd(); });
