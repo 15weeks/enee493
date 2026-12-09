@@ -254,8 +254,19 @@ function addChecklists() {
   }));
 }
 
+/* 조절 이름표의 글자와 아래첨자를 한 덩어리로 묶는다 (flex gap이 "Pe B"처럼 벌리지 않게)
+   Keep a control label's text and subscripts together (so the flex gap does not split "Pe B") */
+function joinLabelText() {
+  document.querySelectorAll(".ctl label").forEach(lb => {
+    const lead = [];
+    for (const n of [...lb.childNodes]) { if (n.nodeType === 1 && /^(INPUT|SELECT|OUTPUT|TEXTAREA|BUTTON)$/.test(n.tagName)) break; lead.push(n); }
+    if (!lead.some(n => n.nodeType === 1 && n.tagName !== "SPAN")) return;
+    const sp = document.createElement("span"); lead[0].before(sp); lead.forEach(n => sp.appendChild(n));
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  buildSide(); renderMath(); addCopyButtons(); addPhotoZoom(); addChecklists();
+  buildSide(); renderMath(); addCopyButtons(); addPhotoZoom(); addChecklists(); joinLabelText();
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", repaintAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(repaintAll);
 });

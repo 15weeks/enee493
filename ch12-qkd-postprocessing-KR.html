@@ -15,10 +15,10 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 12장 · PART III</p>
   <h1>QKD - II</h1>
-  <p class="topic">time tag에서 비밀 메시지까지: sifting, BER 시험, one-time pad, XOR error correction, 숫자로 보는 Eve</p>
-  <p class="lead">11장은 time tag file 하나로 끝났다. 짧은 Python program 13개가 그것을 공유 key와 암호 메시지로 바꾼다. Alice와 Bob은 내내 공개된 channel로 이야기하지만 key bit는 그 channel을 건너지 않는다. 이 장에서는 2025년 10월 27일 sample run의 실제 file로 그 단계를 돌린다. 아래 숫자는 모두 그 file에서 다시 계산했고, 수업 program의 결과와 bit 하나까지 같다. 그림은 실제 16,941-bit key를 쓰므로, 자기 메시지를 그 key로 암호화해 볼 수 있다.</p>
+  <p class="topic">time tag에서 비밀 메시지까지: sifting, BER 시험, one-time pad, XOR error correction, 숫자로 보는 Eve, 그리고 Eve가 알 수 있는 양 (mutual information; 17%, 14.6%, 11%의 한계)</p>
+  <p class="lead">11장은 time tag file 하나로 끝났다. 짧은 Python program 13개가 그것을 공유 key와 암호 메시지로 바꾼다. Alice와 Bob은 내내 공개된 channel로 이야기하지만 key bit는 그 channel을 건너지 않는다. 이 장에서는 2025년 10월 27일 sample run의 실제 file로 그 단계를 돌린다. 아래 숫자는 모두 그 file에서 다시 계산했고, 수업 program의 결과와 bit 하나까지 같다. 그림은 실제 16,941-bit key를 쓰므로, 자기 메시지를 그 key로 암호화해 볼 수 있다. 8–10절은 수업 강의에 있는 보안 판단의 이론을 더한다: bit로 세는 정보, "mutual information with intercept-resend" 그래프를 한 단계씩, 더 강한 공격의 한계.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 13단계, sifting, BER sample, one-time pad, XOR 정정, key 재사용, Eve, 실제 system, 실험" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 13단계, sifting, BER sample, one-time pad, XOR 정정, key 재사용, Eve, Eve는 얼마나 아나, 실제 system, 실험" style="font-family: var(--sans);">
       <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="64" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">135,245 →</text><text x="70" y="82" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">16,318</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 13단계</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">공개 channel · 1절</text></g></a>
@@ -27,9 +27,10 @@
       <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="68" font-size="12" text-anchor="middle" fill="var(--fa)" font-family="var(--mono)">"Thå woods"</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ One-time pad (7–8)</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">≈ 8 × BER · 4절</text></g></a>
       <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="68" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1⊕0 ≠ 1⊕1</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ XOR 정정 (9–13)</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">5–6절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m12a)"/><path d="M310 82H322" marker-end="url(#m12a)"/><path d="M464 82H476" marker-end="url(#m12a)"/><path d="M618 82H630" marker-end="url(#m12a)"/></g>
-      <a href="#s7"><rect x="16" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="126" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fa)">⑥ 숫자로 보는 Eve</text><text x="126" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">polarizer run: BER 47% · 7절</text></a>
-      <a href="#s8"><rect x="250" y="144" width="214" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="357" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ 실제 system</text><text x="357" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">비밀 비율 1 − 2h(Q) · 8절</text></a>
-      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 3.2</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9절 · 절차 10절 · 분석 11절</text></a>
+      <a href="#s7"><rect x="16" y="144" width="168" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="100" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fa)">⑥ 숫자로 보는 Eve</text><text x="100" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">polarizer run: BER 47% · 7절</text></a>
+      <a href="#s8"><rect x="196" y="144" width="204" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="298" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ Eve는 얼마나 아나</text><text x="298" y="192" font-size="10.5" text-anchor="middle" fill="var(--vio)">I/R 17% · 최선 14.6% · 11% · 8–10절</text></a>
+      <a href="#s11"><rect x="412" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="487" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ 실제 system</text><text x="487" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">1 − 2h(Q) · 11절</text></a>
+      <a href="#s12"><rect x="574" y="144" width="190" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="669" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 3.2</text><text x="669" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 12절 · 절차 13절 · 분석 14절</text></a>
     </svg>
   </div>
 </header>
@@ -236,7 +237,140 @@
 
 <!-- 8 -->
 <section id="s8">
-  <h2 data-short="실제 QKD system"><span class="no">8</span>실제 QKD system이 더하는 것</h2>
+  <h2 data-short="bit로 세는 정보"><span class="no">8</span>bit로 세는 정보: entropy와 mutual information</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Alice와 Bob의 key는 bit의 1.8%가 다르다. 둘은 실제로 몇 bit를 함께 가지고 있나? 애초에 정보를 bit로 어떻게 세나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>bit</dt><dd>정보의 단위: 공정한 예/아니오 질문 하나의 답 (log₂; ln을 쓰면 단위는 nat).</dd>
+    <dt>H(X)</dt><dd><b>Shannon entropy</b>: source X가 내는 기호 하나에 담긴 평균 정보 (Shannon, 1948).</dd>
+    <dt>h(p)</dt><dd><b>binary entropy</b>: 확률 p와 1 − p인 두 기호 source의 H.</dd>
+    <dt>H(X,Y)</dt><dd>짝 (x, y)의 <b>joint entropy</b>.</dd>
+    <dt>I(X;Y)</dt><dd><b>mutual information</b>: Y가 X에 대해 기호마다 몇 bit를 알려 주나.</dd>
+    <dt>BSC</dt><dd><b>binary symmetric channel</b>: 모든 bit가 같은 확률 q로 뒤집히고, 0 → 1과 1 → 0이 똑같이 자주 일어난다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \text{기호 하나의 정보량} = \log_2\frac{1}{p(x)} \qquad H(X) = -\sum_{x} p(x)\log_2 p(x) \\ h(p) = -p\log_2 p - (1-p)\log_2(1-p) \end{gathered}"></div>
+  <p class="say">쉽게 말하면: 드문 소식일수록 정보가 많다. "복권이 꽝"은 거의 확실한 소식이라 알려 주는 것이 거의 없고, "당첨"은 약 20 bit짜리 놀람이다. 왜 log인가: 서로 독립인 두 소식은 확률이 곱해지지만 (p(x and y) = p(x)p(y)) 정보는 더해져야 하고, 그렇게 되는 함수는 log뿐이다. Entropy는 기호 하나의 평균 정보이고, 그 source가 내는 긴 메시지를 저장하는 데 기호마다 필요한 bit 수이기도 하다. 공정한 동전은 1 bit, 똑같이 나오는 기호 넷은 2 bit, 0을 0.2, 1을 0.8의 확률로 내는 source는 0.722 bit뿐이다. 늘 1만 내는 source는 0 bit다 (p가 0으로 가면 p log p → 0).</p>
+  <div class="calc">
+    <p class="h">예제: 복권 발표 (수업 slide 30–32)</p>
+    <div class="eq" data-tex="\begin{gathered} \text{당첨: } \log_2\frac{1}{10^{-6}} = 19.93\ \text{bit}, \qquad \text{꽝: } \log_2\frac{1}{1-10^{-6}} = 1.44\times10^{-6}\ \text{bit} \\ H = (1-10^{-6})\times 1.44\times10^{-6} + 10^{-6}\times 19.93 \approx 2.14\times10^{-5}\ \text{bit} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 당첨 발표 하나는 정보가 많지만, 평균적인 발표는 거의 늘 "당신 번호가 아님"이라 정보가 거의 없다. 정보는 중요도가 아니라 놀람을 측정한다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>공정한 동전 (p = 0.5): 두 결과 모두 1 bit, 평균 1 bit로 곡선의 꼭대기다.</li><li>p를 0 쪽으로 움직여 보라: 드문 결과의 막대는 끝없이 커지지만 무게 p가 더 빨리 줄어 H는 내려간다.</li><li>"key 오류 bit"를 골라 보라: 1.85% 확률로 틀리는 bit는 0.133 bit만 담는다.</li></ol></div>
+    <div class="ctl">
+      <label>p = 드문 기호의 확률 <input type="range" id="iHp" min="0.001" max="0.5" step="0.001" value="0.2"><output id="oHp"></output></label>
+      <div class="seg" id="gHp"><span>예</span><button type="button" data-v="0.5" aria-pressed="false">공정한 동전</button><button type="button" data-v="0.2" aria-pressed="true">0.2 / 0.8 (slide)</button><button type="button" data-v="0.0185" aria-pressed="false">key 오류 bit</button><button type="button" data-v="0.001" aria-pressed="false">드문 사건</button></div>
+    </div>
+    <canvas id="cvH" aria-label="왼쪽: 두 기호 각각의 정보량 log2(1/p)와 평균에 보태는 몫. 오른쪽: binary entropy h(p)와 지금의 점"></canvas>
+    <div class="read" id="rH" aria-live="polite"></div>
+    <p class="src">수업 자료: Intoduction to QKD.pptx slide 28–37 (Shannon entropy, 복권 예, 0.2/0.8 예, binary entropy, 단위). 숫자: tools/ch12_info_numbers.py.</p>
+  </div>
+  <p class="say">이제 두 사람. Alice가 무작위 bit A를 보내고 (H(A) = 1 bit) Bob이 B를 받는다. B가 따로 던진 동전이면 B를 알아도 A에 대해 아는 것이 없다: I = 0. B가 늘 A와 같으면 B가 전부 알려 준다: I = H(A) = 1 bit. 그 사이를 아래의 mutual information이 센다: A의 bit 중 몇 bit가 B에 남았나. 원으로 그리면 H(A)와 H(B)가 겹친다. 둘을 더하면 겹친 곳을 두 번 세므로 H(A) + H(B) − H(A,B)가 겹친 곳, 즉 I(A;B)다. 우리 key의 오류는 무작위이고 대칭으로 보이므로 Alice의 key에서 Bob의 key로 가는 길은 q = QBER인 binary symmetric channel이다.</p>
+  <div class="eq" data-tex="\begin{gathered} \Cb{I(A;B)} = \sum_{a,b} p(a,b)\log_2\frac{p(a,b)}{p(a)\,p(b)} = H(A) + H(B) - H(A,B) \\ \text{BSC: } p(0,0)=p(1,1)=\tfrac{1-q}{2},\ \ p(0,1)=p(1,0)=\tfrac{q}{2} \;\Rightarrow\; \Cb{I(A;B)} = 1 + q\log_2 q + (1-q)\log_2(1-q) = 1 - h(q) \end{gathered}"></div>
+  <p class="say">쉽게 말하면: 짝 (a, b)마다 p(a,b) × log("이 짝이 우연보다 몇 배 자주 나오나")를 더한다. q = 0이면 모든 짝이 맞아서 I = 1 bit, q = ½이면 Bob의 bit는 동전 던지기라 I = 0. 곡선 1 − h(q)는 처음에 빨리 떨어진다: 오류 5%만으로 bit당 0.29 bit를 잃고, 11%면 절반을 잃는다.</p>
+  <div class="calc">
+    <p class="h">예제: sample run의 16,941-bit key (5절)</p>
+    <div class="eq" data-tex="q = \frac{313}{16{,}941} = 1.85\% \;\Rightarrow\; h(q) = 0.133 \;\Rightarrow\; \Cb{I_{AB}} = 0.867\ \text{bit / key bit} \;\Rightarrow\; 0.867 \times 16{,}941 \approx 14{,}690\ \text{bit 공유}"></div>
+    <div class="mean"><b>→ 뜻.</b> 두 key를 같게 만들려면 error correction이 공개 channel로 적어도 h(q) × 16,941 ≈ 2,250 bit를 알려야 한다 (Shannon의 한계). 실험의 XOR 단계는 짝마다 parity 하나, 8,470 bit를 알린다: 간단하지만 최소의 거의 네 배다. 실제 system (Cascade, LDPC, 11절)은 2,250에 가깝게 간다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>▶을 누르라: 무작위 bit가 channel을 지나 2×2 표를 채우고, 측정한 I(A;B)가 곡선 위로 모인다.</li><li>q를 올려 보라: 원이 서로 멀어지고 q = ½에서 더는 겹치지 않는다.</li><li>q = 0.0185 (실제 key)로 놓고 겹친 넓이를 위의 0.867 bit와 비교하라.</li></ol></div>
+    <div class="ctl">
+      <label>오류 확률 q <input type="range" id="iCq" min="0" max="0.5" step="0.0005" value="0.0185"><output id="oCq"></output></label>
+      <button type="button" id="bCplay" aria-pressed="false">▶ bit 보내기</button>
+      <button type="button" id="bCreset">센 수 지우기</button>
+    </div>
+    <canvas id="cvC" aria-label="binary symmetric channel: channel 그림과 2×2 센 수 표, 겹친 넓이가 mutual information인 entropy 원, 곡선 1 − h(q)와 시뮬레이션 값"></canvas>
+    <div class="read" id="rC" aria-live="polite"></div>
+    <p class="src">수업 자료: Intoduction to QKD.pptx slide 38–41 (joint entropy, mutual information, symmetrical binary channel). 원의 넓이는 entropy에 비례하게 그렸다.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> H = −Σ p log₂ p. error rate q인 key에서 Alice와 Bob은 bit당 I<sub>AB</sub> = 1 − h(q) bit를 공유한다 (우리 1.85%에서 0.867).</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="I/R 그래프"><span class="no">9</span>Intercept-resend와 mutual information: 그래프를 한 단계씩</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Eve가 photon 일부를 가로채면 Eve는 얼마나 알고, Alice와 Bob은 얼마나 잃고, 언제까지 비밀 key를 만들 수 있나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>I/R</dt><dd><b>intercept-resend</b>: Eve가 Bob과 같은 receiver로 photon을 무작위 basis에서 측정하고, 얻은 상태로 새 photon을 Bob에게 보낸다 (11장 3절).</dd>
+    <dt>f</dt><dd>Eve가 가로채는 photon의 비율 (0–1).</dd>
+    <dt>I<sub>AB</sub>, I<sub>AE</sub></dt><dd>Alice–Bob, Alice–Eve 사이의 mutual information (sifting한 bit당 bit).</dd>
+    <dt>Csiszár–Körner</dt><dd>정리 (1978): 한쪽 방향 공개 대화로 I<sub>AB</sub> − I<sub>AE</sub>가 양수이면 적어도 그 비율로 비밀 key를 뽑을 수 있다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="q = \frac{f}{4}, \qquad \Cr{I_{AE}} = \frac{f}{2} = 2q, \qquad \Cb{I_{AB}} = 1 - h(q), \qquad \text{비밀 key 가능} \iff \Cg{I_{AB} - I_{AE}} > 0 \iff q < 17.05\%"></div>
+  <p class="say">쉽게 말하면: sifting한 bit (Alice와 Bob이 같은 basis를 쓴 것)만 본다. Eve가 비율 f를 가로챈다. 가로챈 photon에서 절반은 맞는 basis를 고른다: bit를 정확히 알고 맞는 상태를 다시 보내므로 Bob에게 오류가 없다. 나머지 절반은 틀린 basis: 결과는 동전 던지기 (정보 없음)이고, 새 photon 때문에 Bob이 절반은 틀린다. 그래서 Bob의 error rate는 q = f × ½ × ½ = f/4, Eve는 bit의 f × ½ = f/2를 정확히 안다: I<sub>AE</sub> = 2q. 그래프는 둘을 q에 대해 한 그림에 놓는다. 교훈: 모두 가로채면 (q = 25%) Eve가 Bob보다 더 안다 (0.5 > 0.19). 그러면 비밀 key를 만들 수 없고, 두 선은 q = 17.05%에서 만난다.</p>
+  <div class="calc">
+    <p class="h">예제: 왜 Eve는 0.19가 아니라 0.5 bit인가 (slide의 "This is not a symmetrical binary channel")</p>
+    <div class="eq" data-tex="f = 1:\quad q = 25\%,\quad \Cb{I_{AB}} = 1 - h(0.25) = 0.189, \quad \Cr{I_{AE}} = \underbrace{\tfrac12 \times 1}_{\text{맞는 basis: 정확}} + \underbrace{\tfrac12 \times 0}_{\text{틀린 basis: 쓸모없는 줄 앎}} = 0.5"></div>
+    <div class="mean"><b>→ 뜻.</b> sifting 때 Alice는 basis를 공개한다. Eve는 그것을 자기 basis와 비교해 어느 bit가 정확하고 어느 bit가 쓸모없는지 안다. Eve의 channel은 대칭 channel이 아니라 erasure channel이다. 좋은 bit와 나쁜 bit를 구별하지 못한다면 Eve의 bit는 Alice와 75%만 같고, 25% 오류인 BSC는 1 − h(0.25) = 0.19 bit뿐이다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">그래프를 그리는 순서 (한 단계씩 눌러 보라)</p><ol class="try"><li>1 → 6단계가 slide의 그래프를 한 조각씩 만든다. 그래프 아래 글이 각 단계를 설명한다.</li><li>3단계부터 f를 움직여 보라: Eve의 점 (빨강)과 Alice–Bob 점 (파랑)이 q = f/4에서 함께 움직인다.</li><li>6단계는 실제 run을 더한다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gRstep"><span>단계</span><button type="button" data-v="1" aria-pressed="false">1 축</button><button type="button" data-v="2" aria-pressed="false">2 Alice–Bob</button><button type="button" data-v="3" aria-pressed="false">3 Eve</button><button type="button" data-v="4" aria-pressed="false">4 왜 0.5</button><button type="button" data-v="5" aria-pressed="false">5 교차</button><button type="button" data-v="6" aria-pressed="true">6 실제 run</button></div>
+      <label>가로챈 비율 f <input type="range" id="iRf" min="0" max="1" step="0.01" value="1"><output id="oRf"></output></label>
+    </div>
+    <canvas id="cvR" aria-label="오류 확률 q에 따른 mutual information: Alice–Bob 곡선 1 − h(q), q = 25%까지의 Eve intercept-resend 선 2q, 17% 교차점, 실제 run"></canvas>
+    <div class="read" id="rR" aria-live="polite"></div>
+    <p class="src">수업 자료: Intoduction to QKD.pptx slide 42–44 ("Eve may use Intercept-Resend strategy", "Mutual information with I/R"). 곡선은 복사가 아니라 계산한 것; 숫자는 tools/ch12_info_numbers.py.</p>
+  </div>
+  <p class="say">점선의 각 점은 photon 많은 개의 평균이다. 아래 시뮬레이션은 그 점을 photon 하나하나에서 만든다. Eve가 fiber에 앉아 있다면 실험에서 보일 그대로다: Alice의 무작위 bit와 basis, photon 중 비율 f에 Eve의 무작위 basis, Bob의 무작위 basis, 그다음 sifting과 세기.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>f = 1에서 ▶을 누르라: 오류가 25%로, Eve가 아는 bit가 sifting한 key의 50%로 간다.</li><li>표를 보라: 오류 (빨강)는 Eve가 틀린 basis를 쓴 줄에서만 생긴다.</li><li>f = 0.3으로 놓고 다시 돌려 보라: 측정한 점이 점선 위 q ≈ 7.5%, I<sub>AE</sub> ≈ 0.15에 온다.</li></ol></div>
+    <div class="ctl">
+      <label>가로챈 비율 f <input type="range" id="iMf" min="0" max="1" step="0.01" value="1"><output id="oMf"></output></label>
+      <button type="button" id="bMplay" aria-pressed="false">▶ photon 보내기</button>
+      <button type="button" id="bMreset">처음으로</button>
+    </div>
+    <canvas id="cvM" aria-label="photon 하나씩: 최근 photon들의 Alice, Eve, Bob basis와 bit 표, 그리고 mutual information 그래프 위의 측정한 error rate와 Eve가 아는 비율"></canvas>
+    <div class="read" id="rM" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> Intercept-resend: q = f/4, I<sub>AE</sub> = 2q (Eve는 어느 bit가 맞는지 알기 때문). key를 만들려면 I<sub>AB</sub> = 1 − h(q) &gt; I<sub>AE</sub>: q &lt; 17%.</p>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Eve가 더 잘할 수 있나?"><span class="no">10</span>Eve가 더 잘할 수 있나? 14.6%와 11%의 한계</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Intercept-resend는 거친 공격이다. 가장 좋은 quantum 도구를 쓰면 Eve는 주어진 error rate에서 얼마나 알 수 있고, 교과서의 한계 14.6%와 11%는 어디서 오나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>probe</dt><dd>Eve 자신의 quantum system. unitary U가 photon마다 이것을 entangle시키고, Eve는 나중에 측정한다 (U는 "cloning machine": 불완전한 복사).</dd>
+    <dt>Pe<sub>B</sub>, Pe<sub>E</sub></dt><dd>Bob의 오류 확률, 그리고 Eve가 Alice의 bit를 추측할 때의 오류 확률.</dd>
+    <dt>individual attack</dt><dd>photon마다 probe 하나, basis 공개 뒤 하나씩 따로 측정.</dd>
+    <dt>coherent attack</dt><dd>Eve가 photon 많은 개의 probe를 저장해 두었다가 quantum computer로 한꺼번에 측정한다 (photon마다 probe를 따로 붙이면 collective attack이라고도 한다; BB84에서는 둘 다 같은 11% 한계).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \left(Pe_{B,Z} - \tfrac12\right)^2 + \left(Pe_{E,X} - \tfrac12\right)^2 \le \tfrac14 \;\Rightarrow\; Pe_E^{\,\text{best}} = \tfrac12 - \sqrt{Pe_B\,(1 - Pe_B)}, \qquad \Cv{I_{AE}^{\text{opt}}} = 1 - h\!\left(Pe_E^{\,\text{best}}\right) \\ \text{coherent attack: } \Cb{I_{AB}} + \Co{I_{AE}} \le 1 \;\Rightarrow\; \Co{I_{AE}^{\text{coh}}} = h(q), \qquad r = \Cg{I_{AB} - I_{AE}} = 1 - 2h(q) \\ \text{key 가능한 범위: } q < 17.05\%\ (\text{I/R}), \quad 14.64\%\ (\text{최선 individual}), \quad 11.00\%\ (\text{coherent}) \end{gathered}"></div>
+  <p class="say">쉽게 말하면: Eve의 가장 좋은 individual attack은 quantum copier다. unitary U가 photon과 probe를 entangled state로 만들고, Bob은 photon을, Eve는 probe를 가진다. 첫 줄은 수업의 "uncertainty principle quantified" (Fuchs et al., 1997)다. Bob이 Z basis 상태를 측정할 때의 오류와 Eve가 X basis 상태에서 내는 오류는 둘 다 작을 수 없다. Bob에게 오류가 없으면 Eve의 추측은 동전 던지기이고, 가장 좋은 copier는 정확히 원 위에 있다. 두 길을 모두 symmetric binary channel로 보면 원에서 Eve의 정보, 즉 보라색 곡선이 나온다. 이것은 Alice–Bob 곡선과 q = (2 − √2)/4 = 14.6%에서 만난다. Eve가 probe를 모두 저장해 한꺼번에 처리할 수 있다면 한계는 I<sub>AE</sub> + I<sub>AB</sub> ≤ 1이 된다. slide에 쓰인 대로 "a very simple result, and incredibly difficult proofs" (Shor와 Preskill, 2000). I<sub>AB</sub> = 1 − h(q)이면 Eve에게 h(q)까지 남고, key 비율 1 − 2h(q)는 11%에서 0이 된다. 이것이 11절의 식이다.</p>
+  <div class="calc">
+    <p class="h">예제: 수업의 경보 13%는 안전한가?</p>
+    <div class="eq" data-tex="q = 13\%:\quad \Cb{I_{AB}} = 0.443, \qquad \Cr{I_{AE}^{\text{I/R}}} = 0.26, \qquad \Cv{I_{AE}^{\text{opt}}} = 0.357, \qquad \Co{I_{AE}^{\text{coh}}} = h(0.13) = 0.557"></div>
+    <div class="mean"><b>→ 뜻.</b> 13%에서도 intercept-resend (여유 0.18)와 가장 좋은 individual attack (여유 0.09)에 대해서는 key가 가능하지만, coherent attack에는 안 된다 (0.557 &gt; 0.443). 모든 공격에 안전하려면 q &lt; 11%. 우리 run (q = 1.85%)은 모든 한계보다 훨씬 아래다: coherent attack에 대해서도 r = 1 − 2h = 0.73, 16,941 bit 중 약 12,400 bit가 비밀.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것 (slide의 숙제: "test the inequality with random U's")</p><ol class="try"><li>▶을 누르라: 무작위 unitary U가 photon + probe에 작용한다. 점 하나가 U 하나의 (Bob 오류, Eve의 최선 오류)다. 모든 점이 원 안에 남는다.</li><li>Pe<sub>B</sub>를 움직여 보라: 보라 점이 최선 copier의 호를 따라 움직인다. intercept-resend (빨간 선)는 늘 그 위에 있다. 즉 Eve는 더 잘할 수 있다.</li><li>지금까지 찾은 좌변의 최댓값을 보라: ¼에 다가가지만 넘지 않는다.</li></ol></div>
+    <div class="ctl">
+      <label><span>Bob의 오류 Pe<sub>B</sub></span> <input type="range" id="iTd" min="0" max="0.5" step="0.001" value="0.1"><output id="oTd"></output></label>
+      <button type="button" id="bTplay" aria-pressed="false">▶ random U 해 보기</button>
+      <button type="button" id="bTreset">점 지우기</button>
+    </div>
+    <canvas id="cvT" aria-label="오류 trade-off 평면: Bob의 오류와 Eve의 오류, uncertainty 부등식의 원, 무작위 unitary의 점, 최선 copier의 호, intercept-resend 선"></canvas>
+    <div class="read" id="rT" aria-live="polite"></div>
+    <p class="src">수업 자료: Intoduction to QKD.pptx slide 45–47 (cloning machine인 U, 부등식, C. A. Fuchs et al., Phys. Rev. A 56, 1163 (1997)). random U: photon ⊗ probe에 작용하는 Haar 무작위 4 × 4 unitary; Eve의 오류는 probe를 가장 잘 (Helstrom) 측정했을 때. random U 20,000개의 Python 확인: tools/ch12_info_numbers.py.</p>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>세 Eve를 켜고 꺼 보라: 각자 자기 한계 (17.05%, 14.64%, 11.00%)에서 파란 곡선과 만난다.</li><li>q를 13% (수업 경보)로 옮겨 보라: coherent Eve만 파란 곡선 위에 있다.</li><li>q를 우리 run (1.85%)으로 옮겨 보라: 초록 여유가 각 공격에 대한 비밀 비율이다.</li></ol></div>
+    <div class="ctl">
+      <label>오류 확률 q <input type="range" id="iAq" min="0" max="0.5" step="0.0005" value="0.13"><output id="oAq"></output></label>
+      <div class="seg" id="gA"><span>Eve</span><button type="button" data-v="ir" aria-pressed="true">intercept-resend</button><button type="button" data-v="opt" aria-pressed="true">최선 individual</button><button type="button" data-v="coh" aria-pressed="true">coherent</button></div>
+    </div>
+    <canvas id="cvA" aria-label="q에 따른 mutual information: Alice–Bob 곡선과 세 Eve 곡선 (intercept-resend, 최선 individual attack, coherent attack), 교차점, 13% 경보, 실제 run"></canvas>
+    <div class="read" id="rA" aria-live="polite"></div>
+    <p class="src">수업 자료: Intoduction to QKD.pptx slide 48–50 ("Can we get to this curve?", coherent attack, 11%).</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 더 강한 Eve일수록 Alice–Bob 곡선과 더 일찍 만난다: 17% (intercept-resend), 14.6% (최선 individual), 11% (coherent). 11% 아래에서는 Eve가 무엇을 하든 key 비율 1 − 2h(q)가 양수다.</p>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="실제 QKD system"><span class="no">11</span>실제 QKD system이 더하는 것</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>실험 key는 완벽하게 푼다. 실제 system이라면 그중 얼마를 비밀이라고 부를까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>h(Q)</dt><dd>binary entropy, −Q log₂Q − (1−Q) log₂(1−Q): error rate Q에서 bit당 정보량(bit).</dd>
@@ -244,11 +378,16 @@
     <dt>Cascade, LDPC</dt><dd>bit당 최소값 h(Q)에 가깝게만 정보를 흘리는 error correction 방법.</dd>
   </dl></div>
   <div class="eq" data-tex="r = 1 - \underbrace{h(Q)}_{\text{error correction}} - \underbrace{h(Q)}_{\text{privacy amplification}} = 1 - 2h(Q) \quad (\text{BB84, Shor–Preskill}), \qquad Q \approx 11\% \text{에서 } r = 0"></div>
-  <p class="say">쉽게 말하면: error correction은 Eve에게 key bit당 약 h(Q) bit를 알려 주고, 오류는 Eve가 channel에서 알았을 수 있는 양의 한계도 정한다. privacy amplification이 둘 다 hash로 지운다. 남는 것이 비밀 비율 r이다. 우리 실험은 PA를 건너뛰고, XOR 단계가 짝마다 parity 하나를 공개하므로 남은 짝마다 비밀 bit는 많아야 하나다. 실제 system은 공개 channel도 authentication하고, 진짜 random number를 쓰고(512단계 반복 없음), photon-number splitting에 맞서 decoy state를 쓴다 (11장 4절).</p>
+  <p class="say">쉽게 말하면: 10절의 결과를 쓰는 곳이다: r = I<sub>AB</sub> − I<sub>AE</sub>, I<sub>AB</sub> = 1 − h(Q), Eve가 알 수 있는 최대는 h(Q). error correction은 Eve에게 key bit당 약 h(Q) bit를 알려 주고, 오류는 Eve가 channel에서 알았을 수 있는 양의 한계도 정한다. privacy amplification이 둘 다 hash로 지운다. 남는 것이 비밀 비율 r이다. 우리 실험은 PA를 건너뛰고, XOR 단계가 짝마다 parity 하나를 공개하므로 남은 짝마다 비밀 bit는 많아야 하나다. 실제 system은 공개 channel도 authentication하고, 진짜 random number를 쓰고(512단계 반복 없음), photon-number splitting에 맞서 decoy state를 쓴다 (11장 4절).</p>
   <div class="calc">
     <p class="h">예제: sample run</p>
     <div class="eq" data-tex="Q = 0.0187 \Rightarrow h = 0.134 \Rightarrow r = 0.73 \;\Rightarrow\; 0.73 \times 16{,}941 \approx 12{,}400 \text{ 비밀 bit (이상적, 긴 key limit)}"></div>
     <div class="mean"><b>→ 뜻.</b> 꼼꼼한 실제 system도 16,941 bit 중 약 12,400을 남긴다. 실험의 고친 bit 16,318개에는, PA 전에, 비밀 bit가 많아야 8,159개(짝마다 하나) 들어 있다. polarizer run(Q ≈ 0.44)은 r = 0: 비밀 key가 전혀 없다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: XOR로 하는 privacy amplification (수업 slide 25–26)</p>
+    <div class="eq" data-tex="\text{새 짝마다 } a_1 \oplus a_2 \text{만 남김:}\quad P(\text{Eve가 } a_1 \oplus a_2 \text{를 앎}) = k^2, \qquad k = 0.1 \;\Rightarrow\; 0.01"></div>
+    <div class="mean"><b>→ 뜻.</b> error correction 뒤 두 key는 같지만 Eve가 일부 bit를 알 수 있다. 짝마다 XOR만 남기고 두 bit는 버린다: key는 절반이 되고, Eve는 옛 bit 둘을 모두 알았을 때만 새 bit를 안다. Eve가 bit의 10%를 정확히 알았다면 (photon의 f = 20%에 intercept-resend, q = 5%) 새 bit는 1%만 알고, 한 번 더 하면 0.01%가 남는다. 주의 둘: 이 짝은 Step 9–11에서 XOR를 이미 공개한 짝이면 안 되고 (Eve가 그 값을 가짐), 남길 길이는 I<sub>AB</sub> − I<sub>AE</sub>로 정한다. 이때 모든 오류가 가장 좋은 도구를 쓴 Eve 때문이라고 가정한다 (slide 26). 실제 system은 XOR 짝 대신 hash function을 쓴다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Q를 움직여 보라: 비밀 비율이 11%에서 0이 된다.</li><li>실제 run을 찾아보라: 정상 run은 모두 11%보다 훨씬 아래다.</li></ol></div>
@@ -259,9 +398,9 @@
   <p class="key"><b>기억할 한 줄.</b> 비밀 비율 r = 1 − 2h(Q), 11%에서 0. 실제 QKD는 privacy amplification과 authentication을 더한다.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 3.2)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="실험 장치"><span class="no">12</span>실험 장치 (Lab 3.2)</h2>
   <div class="warn"><p class="tag">주의 (MODULE 3 절차서)</p><p>program은 정해진 file 이름으로 C:/Temp에 쓰고, 돌릴 때마다 덮어쓴다. 다음 run을 시작하기 전에 run마다 file을 따로 폴더에 복사한다. 장치는 11장과 같다. calibration부터 마지막 기록까지 fiber를 건드리지 않는다.</p></div>
   <div class="tbl"><table>
     <caption>software와 file</caption>
@@ -277,9 +416,9 @@
   </table></div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 3.2: post-processing)</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="실험 절차"><span class="no">13</span>실험 절차 (Lab 3.2: post-processing)</h2>
   <p class="note">Module 3 절차서(2.7절)를 checklist로. 되도록 computer 두 대로 Alice와 Bob을 나눠 맡고, 표가 허락한 file만 넘긴다.</p>
   <ol class="steps">
     <li><label><input type="checkbox" data-key="1">Step 1 (Bob)</label><ul><li>Step1_BobBitRecovery.py → .1 .ttbin file 고르기. 전체 tag, clock, single, null, multiple을 적는다. 출력 BobDetections.csv.</li></ul></li>
@@ -296,9 +435,9 @@
   <div class="ctl"><button type="button" data-clear-steps>표시 모두 지우기</button></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="Data 분석"><span class="no">11</span>Data 분석</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="Data 분석"><span class="no">14</span>Data 분석</h2>
   <p class="note">처음 값: 2025년 10월 27일 sample run. run마다 자기 값으로 바꿔 넣는다.</p>
   <div class="tbl datain"><table>
     <caption>A. Sifting과 BER 시험</caption>
@@ -322,9 +461,9 @@
   <p class="key"><b>기억할 한 줄.</b> BER을 두 번(1000-bit sample과 XOR 짝) 쓰고 서로 맞는지 본다. 그다음 글자 오류를 8p와 비교한다.</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="생각해 볼 질문"><span class="no">15</span>생각해 볼 질문</h2>
   <ol class="plain">
     <li>공개 channel을 건너는 file을 모두 적어라. 각각이 왜 key bit를 드러내지 않는지 설명하라.</li>
     <li>BER에 쓴 1000 bit는 왜 그 뒤 key에서 빼야 하나?</li>
@@ -332,12 +471,16 @@
     <li>짝의 XOR는 공개된다. 남긴 짝은 실제로 비밀 bit를 몇 개 갖고 있나? 비밀 bit만 남기려면 Step 11을 어떻게 바꾸겠나?</li>
     <li>XOR 정정은 무엇을 해도 왜 polarizer run을 고칠 수 없나?</li>
     <li>Step 7과 12는 key의 처음을 다시 쓴다. 두 ciphertext에서 Eve가 무엇을 아는지 보이고, key bit를 두 번 쓰지 않도록 단계를 바꿔라.</li>
+    <li>자기 run마다 I<sub>AB</sub> = 1 − h(q)를 계산하라. 오류가 모두 intercept-resend 때문이라면 Eve가 가로챈 비율 f와 I<sub>AE</sub>는 얼마인가?</li>
+    <li>I<sub>AB</sub> = 1 − h(q)와 I<sub>AE</sub> = 2q가 q ≈ 17%에서 만남을 보여라. intercept-resend 선은 왜 q = 25%에서 끝나나?</li>
+    <li>sifting 뒤 Eve는 왜 자기 bit 중 어느 것이 맞는지 아나? 구별하지 못한다면 (BSC로 보면) f = 1에서 Eve의 정보는 얼마인가?</li>
+    <li>어떤 run의 q = 12%다. (a) intercept-resend, (b) 최선 individual attack, (c) coherent attack에 대해 key가 가능한가? 10절의 그림을 쓰라.</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="정리와 약자 사전"><span class="no">13</span>정리와 약자 사전</h2>
+<!-- 16 -->
+<section id="s16">
+  <h2 data-short="정리와 약자 사전"><span class="no">16</span>정리와 약자 사전</h2>
   <div class="tbl"><table>
     <caption>한눈에 보기</caption>
     <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
@@ -348,13 +491,20 @@
       <tr><td>XOR 짝</td><td>d = 2p(1−p), p_after ≈ p²</td><td>311 버림, 이중 1; 틀린 bit 2개 남음</td></tr>
       <tr><td>d로 정확한 BER</td><td>p = (1 − √(1−2d))/2</td><td>polarizer: d 0.49 → p 0.44</td></tr>
       <tr><td>key 재사용</td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂</td><td>같은 byte 2개 (와 7개)</td></tr>
+      <tr><td>entropy</td><td>H = −Σ p log₂ p; 기호 둘이면 h(p)</td><td>공정한 동전 1 bit; 0.2/0.8 → 0.722 bit</td></tr>
+      <tr><td>mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 1.85% → key bit당 0.867 bit</td></tr>
+      <tr><td>intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>q = 17.05% 아래에서 key 가능</td></tr>
+      <tr><td>최선 individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>한계 14.64%</td></tr>
+      <tr><td>coherent attack</td><td>I<sub>AE</sub> + I<sub>AB</sub> ≤ 1</td><td>한계 11.00% (13% 경보는 그 위)</td></tr>
       <tr><td>비밀 비율</td><td>1 − 2h(Q), 11%에서 0</td><td>Q = 1.87%에서 0.73</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
     <dt>ASCII</dt><dd>American Standard Code for Information Interchange: 여기서는 글자당 8 bit.</dd>
-    <dt>BER</dt><dd>bit error rate. bit error rate.</dd>
-    <dt>EC</dt><dd>error correction. error correction.</dd>
+    <dt>BER</dt><dd>bit error rate.</dd>
+    <dt>BSC</dt><dd>binary symmetric channel.</dd>
+    <dt>EC</dt><dd>error correction.</dd>
+    <dt>I/R</dt><dd>intercept-resend.</dd>
     <dt>LDPC</dt><dd>low-density parity-check (오류 정정 code).</dd>
     <dt>OTP</dt><dd>one-time pad. 한 번만 쓰는 무작위 key로 XOR하는 암호.</dd>
     <dt>PA</dt><dd>privacy amplification. key를 줄여 Eve의 정보를 없애는 단계.</dd>

@@ -15,10 +15,10 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 12 · PART III</p>
   <h1>QKD - II</h1>
-  <p class="topic">From time tags to a secret message: sifting, BER test, one-time pad, XOR error correction, Eve in the numbers</p>
-  <p class="lead">Chapter 11 ended with a time-tag file. Thirteen short Python programs turn it into a shared key and an encrypted message. Alice and Bob talk over an open (public) channel the whole time, yet the key bits never cross it. This chapter runs those steps on the real files of the 27 October 2025 sample run. Every number below was recomputed from those files and matches the course programs bit for bit. The figures use the real 16,941-bit keys, so you can encrypt your own message with them.</p>
+  <p class="topic">From time tags to a secret message: sifting, BER test, one-time pad, XOR error correction, Eve in the numbers, and how much Eve can know (mutual information; the 17%, 14.6% and 11% limits)</p>
+  <p class="lead">Chapter 11 ended with a time-tag file. Thirteen short Python programs turn it into a shared key and an encrypted message. Alice and Bob talk over an open (public) channel the whole time, yet the key bits never cross it. This chapter runs those steps on the real files of the 27 October 2025 sample run. Every number below was recomputed from those files and matches the course programs bit for bit. The figures use the real 16,941-bit keys, so you can encrypt your own message with them. Sections 8–10 add the theory behind the security check from the course lecture: information counted in bits, the "mutual information with intercept-resend" graph built step by step, and the limits for stronger attacks.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: thirteen steps, sifting, BER sample, one-time pad, XOR correction, key reuse, Eve, real systems, experiment" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: thirteen steps, sifting, BER sample, one-time pad, XOR correction, key reuse, Eve, how much Eve knows, real systems, experiment" style="font-family: var(--sans);">
       <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="64" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">135,245 →</text><text x="70" y="82" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">16,318</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 13 steps</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">public channel · §1</text></g></a>
@@ -27,9 +27,10 @@
       <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="68" font-size="12" text-anchor="middle" fill="var(--fa)" font-family="var(--mono)">"Thå woods"</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ One-time pad (7–8)</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">≈ 8 × BER · §4</text></g></a>
       <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="68" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1⊕0 ≠ 1⊕1</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ XOR fix (9–13)</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§5–6</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m12a)"/><path d="M310 82H322" marker-end="url(#m12a)"/><path d="M464 82H476" marker-end="url(#m12a)"/><path d="M618 82H630" marker-end="url(#m12a)"/></g>
-      <a href="#s7"><rect x="16" y="144" width="220" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="126" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fa)">⑥ Eve in the numbers</text><text x="126" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">polarizer run: BER 47% · §7</text></a>
-      <a href="#s8"><rect x="250" y="144" width="214" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="357" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Real systems</text><text x="357" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">secret fraction 1 − 2h(Q) · §8</text></a>
-      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 3.2</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+      <a href="#s7"><rect x="16" y="144" width="168" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="100" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fa)">⑥ Eve in the numbers</text><text x="100" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">polarizer run: BER 47% · §7</text></a>
+      <a href="#s8"><rect x="196" y="144" width="204" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="298" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ How much Eve knows</text><text x="298" y="192" font-size="10.5" text-anchor="middle" fill="var(--vio)">I/R 17% · best 14.6% · 11% · §8–10</text></a>
+      <a href="#s11"><rect x="412" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="487" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ Real systems</text><text x="487" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">1 − 2h(Q) · §11</text></a>
+      <a href="#s12"><rect x="574" y="144" width="190" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="669" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 3.2</text><text x="669" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup, procedure, analysis · §12–14</text></a>
     </svg>
   </div>
 </header>
@@ -236,7 +237,140 @@
 
 <!-- 8 -->
 <section id="s8">
-  <h2 data-short="Real QKD systems"><span class="no">8</span>What a real QKD system adds</h2>
+  <h2 data-short="Information in bits"><span class="no">8</span>Information in bits: entropy and mutual information</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Alice's and Bob's keys differ in 1.8% of the bits. How many bits do they really share, and how do we count information in bits at all?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>bit</dt><dd>Unit of information: the answer to one fair yes/no question (log₂; with ln the unit is the nat).</dd>
+    <dt>H(X)</dt><dd><b>Shannon entropy</b>: the average information per symbol of a source X (Shannon, 1948).</dd>
+    <dt>h(p)</dt><dd><b>binary entropy</b>: H of a two-symbol source with probabilities p and 1 − p.</dd>
+    <dt>H(X,Y)</dt><dd><b>joint entropy</b> of the pair (x, y).</dd>
+    <dt>I(X;Y)</dt><dd><b>mutual information</b>: how many bits per symbol Y tells about X.</dd>
+    <dt>BSC</dt><dd><b>binary symmetric channel</b>: every bit flips with the same probability q, 0 → 1 as often as 1 → 0.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \text{information of one symbol} = \log_2\frac{1}{p(x)} \qquad H(X) = -\sum_{x} p(x)\log_2 p(x) \\ h(p) = -p\log_2 p - (1-p)\log_2(1-p) \end{gathered}"></div>
+  <p class="say">In words: rare news carries more information. "Your lottery ticket lost" is almost certain, so it tells you almost nothing; "you won" is a surprise worth about 20 bits. Why the logarithm: for two independent pieces of news the probabilities multiply, p(x and y) = p(x)p(y), but the information should add, and only log does that. Entropy is the average information per symbol. It is also the number of bits per symbol needed to store a long message from that source. A fair coin gives 1 bit, four equally likely symbols give 2 bits, a source that sends 0 with probability 0.2 and 1 with probability 0.8 gives only 0.722 bit. A source that always sends 1 gives 0 bits (p log p → 0 as p → 0).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the lottery announcement (course slides 30–32)</p>
+    <div class="eq" data-tex="\begin{gathered} \text{you won: } \log_2\frac{1}{10^{-6}} = 19.93\ \text{bits}, \qquad \text{you lost: } \log_2\frac{1}{1-10^{-6}} = 1.44\times10^{-6}\ \text{bit} \\ H = (1-10^{-6})\times 1.44\times10^{-6} + 10^{-6}\times 19.93 \approx 2.14\times10^{-5}\ \text{bit} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> One winning announcement carries a lot, but the average announcement carries almost nothing, because it is nearly always "not your number". Information measures surprise, not importance.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Fair coin (p = 0.5): both outcomes carry 1 bit, the average is 1 bit, the top of the curve.</li><li>Move p toward 0: the rare outcome's bar grows without limit, but its weight p shrinks faster, so H falls.</li><li>Pick "key error bit": a bit that is wrong with probability 1.85% carries only 0.133 bit.</li></ol></div>
+    <div class="ctl">
+      <label>p = probability of the rarer symbol <input type="range" id="iHp" min="0.001" max="0.5" step="0.001" value="0.2"><output id="oHp"></output></label>
+      <div class="seg" id="gHp"><span>preset</span><button type="button" data-v="0.5" aria-pressed="false">fair coin</button><button type="button" data-v="0.2" aria-pressed="true">0.2 / 0.8 (slide)</button><button type="button" data-v="0.0185" aria-pressed="false">key error bit</button><button type="button" data-v="0.001" aria-pressed="false">rare event</button></div>
+    </div>
+    <canvas id="cvH" aria-label="Left: information of each of the two symbols, log2 of 1 over p, and its weighted share. Right: binary entropy h(p) with the current point"></canvas>
+    <div class="read" id="rH" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slides 28–37 (Shannon entropy, the lottery example, the 0.2/0.8 example, binary entropy, units). Numbers: tools/ch12_info_numbers.py.</p>
+  </div>
+  <p class="say">Now two people. Alice sends a random bit A (H(A) = 1 bit), Bob receives B. If B is an independent coin flip, knowing B tells nothing about A: I = 0. If B always equals A, B tells everything: I = H(A) = 1 bit. In between, the mutual information below counts how many bits of A survive in B. Drawn as circles: H(A) and H(B) overlap; adding them counts the overlap twice, so H(A) + H(B) − H(A,B) is the overlap, I(A;B). For our key, errors look random and symmetric, so the link from Alice's key to Bob's key is a binary symmetric channel with q = the QBER.</p>
+  <div class="eq" data-tex="\begin{gathered} \Cb{I(A;B)} = \sum_{a,b} p(a,b)\log_2\frac{p(a,b)}{p(a)\,p(b)} = H(A) + H(B) - H(A,B) \\ \text{BSC: } p(0,0)=p(1,1)=\tfrac{1-q}{2},\ \ p(0,1)=p(1,0)=\tfrac{q}{2} \;\Rightarrow\; \Cb{I(A;B)} = 1 + q\log_2 q + (1-q)\log_2(1-q) = 1 - h(q) \end{gathered}"></div>
+  <p class="say">In words: each pair (a, b) adds p(a,b) times the log of "how much more often this pair occurs than it would by chance". With q = 0 every pair is a match and I = 1 bit; with q = ½ Bob's bit is a coin flip and I = 0. The curve 1 − h(q) falls fast at first: 5% errors already cost 0.29 bit per bit, 11% errors cost half.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the 16,941-bit key of the sample run (§5)</p>
+    <div class="eq" data-tex="q = \frac{313}{16{,}941} = 1.85\% \;\Rightarrow\; h(q) = 0.133 \;\Rightarrow\; \Cb{I_{AB}} = 0.867\ \text{bit per key bit} \;\Rightarrow\; 0.867 \times 16{,}941 \approx 14{,}690\ \text{shared bits}"></div>
+    <div class="mean"><b>→ Meaning.</b> To make the two keys equal, error correction must reveal at least h(q) × 16,941 ≈ 2,250 bits over the public channel (Shannon's limit). The lab's XOR step reveals one parity per pair, 8,470 bits: simple, but almost four times the minimum. Real systems (Cascade, LDPC, §11) get close to 2,250.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶: random bits go through the channel and fill the 2×2 table; the measured I(A;B) settles on the curve.</li><li>Raise q: the circles slide apart; at q = ½ they no longer overlap.</li><li>Set q = 0.0185 (the real key) and compare the overlap with the 0.867 bit above.</li></ol></div>
+    <div class="ctl">
+      <label>error probability q <input type="range" id="iCq" min="0" max="0.5" step="0.0005" value="0.0185"><output id="oCq"></output></label>
+      <button type="button" id="bCplay" aria-pressed="false">▶ Send bits</button>
+      <button type="button" id="bCreset">Clear counts</button>
+    </div>
+    <canvas id="cvC" aria-label="Binary symmetric channel: the channel diagram with the 2 by 2 count table, entropy circles whose overlap is the mutual information, and the curve 1 minus h(q) with the simulated estimate"></canvas>
+    <div class="read" id="rC" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slides 38–41 (joint entropy, mutual information, the symmetrical binary channel). The circles are drawn with areas proportional to the entropies.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> H = −Σ p log₂ p; for a key with error rate q, Alice and Bob share I<sub>AB</sub> = 1 − h(q) bit per bit (0.867 for our 1.85%).</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="The I/R graph"><span class="no">9</span>Mutual information with intercept-resend: the graph, step by step</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If Eve intercepts part of the photons, how much does she learn, how much do Alice and Bob lose, and when can they still make a secret key?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>I/R</dt><dd><b>intercept-resend</b>: Eve measures a photon in a random basis with a receiver like Bob's and sends Bob a new photon in the state she found (chapter 11 §3).</dd>
+    <dt>f</dt><dd>Fraction of the photons Eve intercepts (0 to 1).</dd>
+    <dt>I<sub>AB</sub>, I<sub>AE</sub></dt><dd>Mutual information between Alice and Bob, and between Alice and Eve, in bits per sifted bit.</dd>
+    <dt>Csiszár–Körner</dt><dd>Theorem (1978): with one-way public discussion, a secret key can be distilled at a rate of at least I<sub>AB</sub> − I<sub>AE</sub> whenever this is positive.</dd>
+  </dl></div>
+  <div class="eq" data-tex="q = \frac{f}{4}, \qquad \Cr{I_{AE}} = \frac{f}{2} = 2q, \qquad \Cb{I_{AB}} = 1 - h(q), \qquad \text{secret key possible} \iff \Cg{I_{AB} - I_{AE}} > 0 \iff q < 17.05\%"></div>
+  <p class="say">In words: look only at the sifted bits (Alice and Bob used the same basis). Eve intercepts a fraction f. On an intercepted photon she picks the right basis half the time: then she learns the bit exactly and resends the right state, so Bob gets no error. The other half she picks the wrong basis: her result is a coin flip (no information), and her new photon gives Bob a wrong bit half the time. So Bob's error rate is q = f × ½ × ½ = f/4, and Eve knows f × ½ = f/2 of the bits exactly: I<sub>AE</sub> = 2q. The graph puts both on one picture against q. Its lesson: at full intercept-resend (q = 25%) Eve knows more than Bob (0.5 > 0.19), so no secret key can be made, and the two lines cross at q = 17.05%.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: why Eve has 0.5 bit and not 0.19 (the slide's "This is not a symmetrical binary channel")</p>
+    <div class="eq" data-tex="f = 1:\quad q = 25\%,\quad \Cb{I_{AB}} = 1 - h(0.25) = 0.189, \quad \Cr{I_{AE}} = \underbrace{\tfrac12 \times 1}_{\text{right basis: exact}} + \underbrace{\tfrac12 \times 0}_{\text{wrong basis: known useless}} = 0.5"></div>
+    <div class="mean"><b>→ Meaning.</b> During sifting Alice announces her bases in public. Eve compares them with her own and learns which of her bits are exact and which are worthless. Her channel is an erasure channel, not a symmetric one. If she could not tell her good bits from her bad ones, her bits would agree with Alice's 75% of the time, and a BSC with 25% errors gives only 1 − h(0.25) = 0.19 bit.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE GRAPH IS DRAWN (step through it)</p><ol class="try"><li>Step 1 → 6 builds the slide's graph one piece at a time; the text under the graph explains each step.</li><li>From step 3 on, move f: Eve's point (red) and the Alice–Bob point (blue) move together at q = f/4.</li><li>Step 6 adds the real runs.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gRstep"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 axes</button><button type="button" data-v="2" aria-pressed="false">2 Alice–Bob</button><button type="button" data-v="3" aria-pressed="false">3 Eve</button><button type="button" data-v="4" aria-pressed="false">4 why 0.5</button><button type="button" data-v="5" aria-pressed="false">5 crossing</button><button type="button" data-v="6" aria-pressed="true">6 real runs</button></div>
+      <label>intercepted fraction f <input type="range" id="iRf" min="0" max="1" step="0.01" value="1"><output id="oRf"></output></label>
+    </div>
+    <canvas id="cvR" aria-label="Mutual information in bits versus error probability q: the Alice-Bob curve 1 minus h(q), Eve's intercept-resend line 2q up to q equals 25 percent, the crossing at 17 percent and the real runs"></canvas>
+    <div class="read" id="rR" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slides 42–44 ("Eve may use Intercept-Resend strategy", "Mutual information with I/R"). Curves computed, not copied; numbers in tools/ch12_info_numbers.py.</p>
+  </div>
+  <p class="say">Each point of the dashed line is an average over many photons. The simulation below makes those points from single photons, exactly as the lab would see them if Eve sat on the fiber: random bits and bases for Alice, a random basis for Eve on a fraction f of the photons, a random basis for Bob, then sifting and counting.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶ with f = 1: the error count heads to 25% and Eve's known bits to 50% of the sifted key.</li><li>Watch the table: an error (red) can only happen on a row where Eve used the wrong basis.</li><li>Set f = 0.3 and run again: the measured point lands on the dashed line at q ≈ 7.5%, I<sub>AE</sub> ≈ 0.15.</li></ol></div>
+    <div class="ctl">
+      <label>intercepted fraction f <input type="range" id="iMf" min="0" max="1" step="0.01" value="1"><output id="oMf"></output></label>
+      <button type="button" id="bMplay" aria-pressed="false">▶ Send photons</button>
+      <button type="button" id="bMreset">Reset</button>
+    </div>
+    <canvas id="cvM" aria-label="Photon by photon: a table of the latest photons with Alice's, Eve's and Bob's bases and bits, and the measured error rate and Eve's known fraction on the mutual-information graph"></canvas>
+    <div class="read" id="rM" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Intercept-resend: q = f/4 and I<sub>AE</sub> = 2q, because Eve learns which of her bits are good. A key needs I<sub>AB</sub> = 1 − h(q) &gt; I<sub>AE</sub>: q &lt; 17%.</p>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Can Eve do better?"><span class="no">10</span>Can Eve do better? The 14.6% and 11% limits</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Intercept-resend is crude. With the best quantum tools, how much can Eve learn for a given error rate, and where do the textbook limits 14.6% and 11% come from?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>probe</dt><dd>Eve's own quantum system. A unitary U entangles it with each photon; she measures it later (U is "a cloning machine": imperfect copies).</dd>
+    <dt>Pe<sub>B</sub>, Pe<sub>E</sub></dt><dd>Probability of error of Bob, and of Eve when she guesses Alice's bit.</dd>
+    <dt>individual attack</dt><dd>One probe per photon, each measured on its own after the bases are announced.</dd>
+    <dt>coherent attack</dt><dd>Eve stores the probes of many photons and measures them together on a quantum computer (also called collective when the probes start independent).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \left(Pe_{B,Z} - \tfrac12\right)^2 + \left(Pe_{E,X} - \tfrac12\right)^2 \le \tfrac14 \;\Rightarrow\; Pe_E^{\,\text{best}} = \tfrac12 - \sqrt{Pe_B\,(1 - Pe_B)}, \qquad \Cv{I_{AE}^{\text{opt}}} = 1 - h\!\left(Pe_E^{\,\text{best}}\right) \\ \text{coherent attacks: } \Cb{I_{AB}} + \Co{I_{AE}} \le 1 \;\Rightarrow\; \Co{I_{AE}^{\text{coh}}} = h(q), \qquad r = \Cg{I_{AB} - I_{AE}} = 1 - 2h(q) \\ \text{key possible while } q < 17.05\%\ (\text{I/R}), \quad 14.64\%\ (\text{best individual}), \quad 11.00\%\ (\text{coherent}) \end{gathered}"></div>
+  <p class="say">In words: Eve's best individual attack is a quantum copier: a unitary U puts the photon and her probe into an entangled state, Bob gets the photon, Eve keeps the probe. The first line is the course's "uncertainty principle quantified" (Fuchs et al., 1997). Bob's errors when he measures Z-basis states and Eve's errors on X-basis states cannot both be small: if Bob sees no errors, Eve's guess is a coin flip, and the best copiers sit exactly on the circle. Model both links as symmetric binary channels and the circle gives Eve's information, the violet curve. It crosses Alice–Bob's curve at q = (2 − √2)/4 = 14.6%. If Eve can store all her probes and process them together, the limit becomes I<sub>AE</sub> + I<sub>AB</sub> ≤ 1, "a very simple result, and incredibly difficult proofs" (Shor and Preskill, 2000). With I<sub>AB</sub> = 1 − h(q) it leaves Eve up to h(q), and the key rate 1 − 2h(q) reaches 0 at 11%. That is the formula of §11.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: is the course alarm (13%) safe?</p>
+    <div class="eq" data-tex="q = 13\%:\quad \Cb{I_{AB}} = 0.443, \qquad \Cr{I_{AE}^{\text{I/R}}} = 0.26, \qquad \Cv{I_{AE}^{\text{opt}}} = 0.357, \qquad \Co{I_{AE}^{\text{coh}}} = h(0.13) = 0.557"></div>
+    <div class="mean"><b>→ Meaning.</b> At 13% a key is still possible against intercept-resend (margin 0.18) and against the best individual attack (margin 0.09), but not against coherent attacks (0.557 &gt; 0.443). Security against everything needs q &lt; 11%. Our run (q = 1.85%) is far below every limit: even against coherent attacks r = 1 − 2h = 0.73, about 12,400 secret bits of 16,941.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY (the slide's homework: "test the inequality with random U's")</p><ol class="try"><li>Press ▶: random unitaries U act on photon + probe; each dot is (Bob's error, Eve's best error) for one U. Every dot stays inside the circle.</li><li>Move Pe<sub>B</sub>: the violet point slides along the best-copier arc; intercept-resend (red line) always lies above it, so Eve can do better.</li><li>Read the largest value of the left side found so far: it creeps toward ¼ but never passes it.</li></ol></div>
+    <div class="ctl">
+      <label><span>Bob's error Pe<sub>B</sub></span> <input type="range" id="iTd" min="0" max="0.5" step="0.001" value="0.1"><output id="oTd"></output></label>
+      <button type="button" id="bTplay" aria-pressed="false">▶ Try random U</button>
+      <button type="button" id="bTreset">Clear dots</button>
+    </div>
+    <canvas id="cvT" aria-label="Error trade-off plane: Bob's error versus Eve's error, the circle of the uncertainty bound, dots from random unitaries, the best-copier arc and the intercept-resend line"></canvas>
+    <div class="read" id="rT" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slides 45–47 (U as a cloning machine, the inequality, C. A. Fuchs et al., Phys. Rev. A 56, 1163 (1997)). Random U: Haar-random 4 × 4 unitaries on photon ⊗ probe; Eve's error uses the best (Helstrom) measurement of her probe. A Python check of 20,000 random U's: tools/ch12_info_numbers.py.</p>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Turn the three Eves on and off: each crosses the blue curve at its own limit (17.05%, 14.64%, 11.00%).</li><li>Move q to 13% (the course alarm): only the coherent Eve is above the blue curve.</li><li>Move q to our run (1.85%): the green margin is the secret fraction against each attack.</li></ol></div>
+    <div class="ctl">
+      <label>error probability q <input type="range" id="iAq" min="0" max="0.5" step="0.0005" value="0.13"><output id="oAq"></output></label>
+      <div class="seg" id="gA"><span>Eve</span><button type="button" data-v="ir" aria-pressed="true">intercept-resend</button><button type="button" data-v="opt" aria-pressed="true">best individual</button><button type="button" data-v="coh" aria-pressed="true">coherent</button></div>
+    </div>
+    <canvas id="cvA" aria-label="Mutual information versus q: Alice-Bob curve and three Eve curves (intercept-resend, best individual attack, coherent attack) with their crossing points, the 13 percent alarm and the real run"></canvas>
+    <div class="read" id="rA" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slides 48–50 ("Can we get to this curve?", coherent attacks, 11%).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Better Eves cross the Alice–Bob curve earlier: 17% (intercept-resend), 14.6% (best individual), 11% (coherent). Below 11% the key rate 1 − 2h(q) is positive whatever Eve does.</p>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Real QKD systems"><span class="no">11</span>What a real QKD system adds</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>The lab key decrypts perfectly. How much of it would a real system call secret?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>h(Q)</dt><dd>Binary entropy, −Q log₂Q − (1−Q) log₂(1−Q): bits of information per bit at error rate Q.</dd>
@@ -244,11 +378,16 @@
     <dt>Cascade, LDPC</dt><dd>Error-correction methods that leak close to the minimum h(Q) per bit.</dd>
   </dl></div>
   <div class="eq" data-tex="r = 1 - \underbrace{h(Q)}_{\text{error correction}} - \underbrace{h(Q)}_{\text{privacy amplification}} = 1 - 2h(Q) \quad (\text{BB84, Shor–Preskill}), \qquad r = 0 \text{ at } Q \approx 11\%"></div>
-  <p class="say">In words: error correction tells Eve about h(Q) bits per key bit, and errors also bound what Eve may have learned on the line. Privacy amplification hashes both away. What remains is the secret fraction r. Our lab skips PA, and its XOR step publishes one parity per pair, so at most one bit per kept pair is secret. Real systems also authenticate the public channel, use true random numbers (no 512-step loop), and use decoy states against photon-number splitting (chapter 11 §4).</p>
+  <p class="say">In words: this is §10 put to work: r = I<sub>AB</sub> − I<sub>AE</sub> with I<sub>AB</sub> = 1 − h(Q) and the most Eve can know, h(Q). Error correction tells Eve about h(Q) bits per key bit, and errors also bound what Eve may have learned on the line. Privacy amplification hashes both away. What remains is the secret fraction r. Our lab skips PA, and its XOR step publishes one parity per pair, so at most one bit per kept pair is secret. Real systems also authenticate the public channel, use true random numbers (no 512-step loop), and use decoy states against photon-number splitting (chapter 11 §4).</p>
   <div class="calc">
     <p class="h">EXAMPLE: the sample run</p>
     <div class="eq" data-tex="Q = 0.0187 \Rightarrow h = 0.134 \Rightarrow r = 0.73 \;\Rightarrow\; 0.73 \times 16{,}941 \approx 12{,}400 \text{ secret bits (ideal, long-key limit)}"></div>
     <div class="mean"><b>→ Meaning.</b> Even a careful real system would keep about 12,400 of the 16,941 bits. The lab's 16,318 corrected bits contain at most 8,159 secret ones (one per pair), before PA. The polarizer run (Q ≈ 0.44) gives r = 0: no secret key at all.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: privacy amplification by XOR (course slides 25–26)</p>
+    <div class="eq" data-tex="\text{keep only } a_1 \oplus a_2 \text{ of each new pair:}\quad P(\text{Eve knows } a_1 \oplus a_2) = k^2, \qquad k = 0.1 \;\Rightarrow\; 0.01"></div>
+    <div class="mean"><b>→ Meaning.</b> After error correction the two keys are equal, but Eve may know some bits. Replace each pair by its XOR and throw both bits away: the key halves, and Eve knows a new bit only if she knew both old ones. If she knew 10% of the bits exactly (intercept-resend on f = 20% of the photons, q = 5%), she knows only 1% of the new bits; a second round leaves 0.01%. Two cautions: the pairs must not be the ones whose XORs were already published in Steps 9–11 (Eve has those values), and the length to keep is set by I<sub>AB</sub> − I<sub>AE</sub>, estimated as if every error came from an Eve with the best tools (slide 26). Real systems use hash functions instead of XOR pairs.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move Q: the secret fraction drops to 0 at 11%.</li><li>Find the real runs: all normal runs are far below 11%.</li></ol></div>
@@ -259,9 +398,9 @@
   <p class="key"><b>One line to remember.</b> Secret fraction r = 1 − 2h(Q) → 0 at 11%. Real QKD adds privacy amplification and authentication.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 3.2)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Setup"><span class="no">12</span>Setup (Lab 3.2)</h2>
   <div class="warn"><p class="tag">CARE (MODULE 3 PROCEDURE)</p><p>The programs write fixed file names to C:/Temp and overwrite them on every run. Copy each run's files to its own folder before starting the next run. Hardware as in chapter 11; keep the fibers untouched between calibration and the last recording.</p></div>
   <div class="tbl"><table>
     <caption>Software and files</caption>
@@ -277,9 +416,9 @@
   </table></div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 3.2: post-processing)</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Procedure"><span class="no">13</span>Procedure (Lab 3.2: post-processing)</h2>
   <p class="note">The Module 3 procedure (section 2.7) as a checklist. Play Alice and Bob on two computers if you can, and only pass the files the table allows.</p>
   <ol class="steps">
     <li><label><input type="checkbox" data-key="1">Step 1 (Bob)</label><ul><li>Step1_BobBitRecovery.py → pick the .1 .ttbin file. Record total tags, clocks, single, null, multiples. Output BobDetections.csv.</li></ul></li>
@@ -296,9 +435,9 @@
   <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="Data analysis"><span class="no">14</span>Data analysis</h2>
   <p class="note">Starting values: the 27 October 2025 sample run. Replace them with each of your runs.</p>
   <div class="tbl datain"><table>
     <caption>A. Sifting and the BER test</caption>
@@ -322,9 +461,9 @@
   <p class="key"><b>One line to remember.</b> Report the BER twice (1000-bit sample and XOR pairs) and check they agree; then compare character errors with 8p.</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="Questions"><span class="no">15</span>Questions</h2>
   <ol class="plain">
     <li>List every file that crosses the public channel. For each, explain why it does not reveal key bits.</li>
     <li>Why must the 1000 BER bits be removed from the key afterwards?</li>
@@ -332,12 +471,16 @@
     <li>The XOR of a pair is public. How many secret bits does a kept pair really carry? How would you change Step 11 to keep only secret bits?</li>
     <li>Why can XOR correction never fix the polarizer run, whatever you do?</li>
     <li>Steps 7 and 12 reuse the start of the key. Show what Eve learns from the two ciphertexts, and change the steps so no key bit is used twice.</li>
+    <li>Compute I<sub>AB</sub> = 1 − h(q) for each of your runs. If every error came from intercept-resend, what fraction f did Eve intercept, and what is I<sub>AE</sub>?</li>
+    <li>Show that I<sub>AB</sub> = 1 − h(q) and I<sub>AE</sub> = 2q cross near q = 17%. Why does the intercept-resend line stop at q = 25%?</li>
+    <li>After sifting, why does Eve know which of her bits are right? What would her information be at f = 1 if she could not tell (treat her as a BSC)?</li>
+    <li>A run shows q = 12%. Is a key possible against (a) intercept-resend, (b) the best individual attack, (c) coherent attacks? Use the figures of §10.</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+<!-- 16 -->
+<section id="s16">
+  <h2 data-short="Summary and dictionary"><span class="no">16</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
@@ -348,13 +491,20 @@
       <tr><td>XOR pairs</td><td>d = 2p(1−p), p_after ≈ p²</td><td>311 dropped, 1 double; 2 wrong bits left</td></tr>
       <tr><td>Exact BER from d</td><td>p = (1 − √(1−2d))/2</td><td>polarizer: d 0.49 → p 0.44</td></tr>
       <tr><td>Key reuse</td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂</td><td>2 (and 7) identical bytes</td></tr>
+      <tr><td>Entropy</td><td>H = −Σ p log₂ p; h(p) for two symbols</td><td>fair coin 1 bit; 0.2/0.8 → 0.722 bit</td></tr>
+      <tr><td>Mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 1.85% → 0.867 bit per key bit</td></tr>
+      <tr><td>Intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>key possible below q = 17.05%</td></tr>
+      <tr><td>Best individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>limit 14.64%</td></tr>
+      <tr><td>Coherent attack</td><td>I<sub>AE</sub> + I<sub>AB</sub> ≤ 1</td><td>limit 11.00% (the 13% alarm is above it)</td></tr>
       <tr><td>Secret fraction</td><td>1 − 2h(Q), 0 at 11%</td><td>0.73 for Q = 1.87%</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
     <dt>ASCII</dt><dd>American Standard Code for Information Interchange: 8 bits per character here.</dd>
     <dt>BER</dt><dd>bit error rate.</dd>
+    <dt>BSC</dt><dd>binary symmetric channel.</dd>
     <dt>EC</dt><dd>error correction.</dd>
+    <dt>I/R</dt><dd>intercept-resend.</dd>
     <dt>LDPC</dt><dd>low-density parity-check (error-correcting code).</dd>
     <dt>OTP</dt><dd>one-time pad.</dd>
     <dt>PA</dt><dd>privacy amplification.</dd>
