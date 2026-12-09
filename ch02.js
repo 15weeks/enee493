@@ -139,7 +139,142 @@ const LAM = 532e-9;
   S.a = +$("i3a").value; S.ph = +$("i3ph").value; upd();
 })();
 
-/* ───────────── 4절: 기울어진 두 beam의 fringe / §4 fringes from two tilted beams ───────────── */
+/* ───────────── 4절 공통: 재생 단추, 긴 글 줄바꿈 (12장과 같은 방식) / §4 shared: play button, label wrapping (same as chapter 12) ───────────── */
+/* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다
+   Press to run, press again to pause; rests while off screen; with reduced motion one big step instead */
+function playLoop(f, btn, step, labels) {
+  let on = false, raf = 0, last = 0, vis = true;
+  const setLab = () => { btn.textContent = on ? labels[1] : labels[0]; setPressed(btn, on); };
+  const loop = t => { const dt = Math.min(0.05, (t - last) / 1000); last = t; if (step(dt) === false) on = false; paint(f); raf = on && vis ? requestAnimationFrame(loop) : 0; if (!on) setLab(); };
+  const go = () => { if (on && vis && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; go(); })).observe(f.cv);
+  btn.addEventListener("click", () => {
+    if (REDUCED) { for (let i = 0; i < 60; i++) if (step(0.05) === false) break; paint(f); return; }
+    on = !on; setLab(); go();
+  });
+  setLab();
+  return { stop() { on = false; setLab(); }, get on() { return on; } };
+}
+/* 긴 글을 폭에 맞게 여러 줄로 / wrap a long label to a width */
+function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
+  ctx.save(); ctx.font = (o.w || "400") + " " + (o.size || 11.5) + "px " + (o.mono ? FM : FS);
+  const words = s.split(" "); let cur = "", n = 0;
+  words.forEach(wd => { const t = cur ? cur + " " + wd : wd; if (ctx.measureText(t).width > maxW && cur) { txt(ctx, cur, x, y + n * lh, o); n++; cur = wd; } else cur = t; });
+  if (cur) { txt(ctx, cur, x, y + n * lh, o); n++; }
+  ctx.restore(); return n;
+}
+
+/* ───────────── 4절: beam splitter를 두 번 지나는 빛, 두 출력 / §4 the splitter used twice: both outputs ───────────── */
+/* 대칭 convention t = √T, r = i√R (3절). 거울 1 = 위 (먼저 반사), 거울 2 = 오른쪽 (먼저 투과, 움직임), δ = φ₂ − φ₁
+   Symmetric convention t = √T, r = i√R (§3). Mirror 1 = up (reflected first), mirror 2 = right (transmitted first, moves), δ = φ₂ − φ₁ */
+(function () {
+  const S = { st: 5, R: 0.3, d: 60, blk: false };
+  const cm = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], ca = (a, b) => [a[0] + b[0], a[1] + b[1]], ab2 = z => z[0] * z[0] + z[1] * z[1];
+  const ex = deg => [Math.cos(deg * Math.PI / 180), Math.sin(deg * Math.PI / 180)];
+  function amps() {
+    const t = [Math.sqrt(1 - S.R), 0], r = [0, Math.sqrt(S.R)], e2 = S.blk ? [0, 0] : ex(S.d);
+    const d1 = cm(r, t), d2 = cm(cm(t, r), e2), b1 = cm(r, r), b2 = cm(cm(t, t), e2);
+    return { t, r, d1, d2, b1, b2, det: ca(d1, d2), back: ca(b1, b2) };
+  }
+  const f = fig("cvTP", w => (w >= 700 ? 350 : 640), (ctx, w, h, c) => {
+    const wide = w >= 700, st = S.st, A0 = amps();
+    const A = wide ? { x: 0, y: 0, w: w * 0.44, h } : { x: 0, y: 0, w, h: 290 };
+    const B = wide ? { x: w * 0.44 + 16, y: 0, w: w * 0.56 - 16, h } : { x: 0, y: 302, w, h: h - 302 };
+    const g = wlColor(532, 0.35), C1 = c.sig, C2 = c.miss;
+    /* (가) 배치도와 길 / (a) layout and paths */
+    const title = [tr("1 · 팔 1 → detector: 나갈 때 r, 돌아올 때 t", "1 · arm 1 → detector: r out, t back"), tr("2 · 팔 2 → detector: 나갈 때 t, 돌아올 때 r", "2 · arm 2 → detector: t out, r back"),
+      tr("3 · detector에서 두 길을 더한다", "3 · add both paths at the detector"), tr("4 · laser 쪽: r·r과 t·t", "4 · back to the laser: r·r and t·t"), tr("5 · 두 출력 모두", "5 · both outputs")][st - 1];
+    wrapTxt(ctx, title, A.x + 4, A.y + 14, A.w - 8, 15, { color: c.ink, size: 12, w: "600" });
+    const arm = Math.min(A.w * 0.3, 96), cx = A.x + Math.max(A.w * 0.47, 120), cy = A.y + 48 + arm;
+    const L0 = [A.x + 52, cy], BS = [cx, cy], M1 = [cx, cy - arm], M2 = [cx + arm, cy], D = [cx, cy + arm * 0.78], blkX = cx + arm * 0.55;
+    line(ctx, [L0, BS], g, 2.5); line(ctx, [BS, M1], g, 2.5); line(ctx, [BS, M2], g, 2.5); line(ctx, [BS, D], g, 2.5);
+    ctx.save(); ctx.fillStyle = c.ink; ctx.fillRect(A.x + 6, cy - 9, 46, 18); ctx.restore();
+    txt(ctx, "laser", A.x + 29, cy + 4, { color: c.bg, size: 10, align: "center", w: "700" });
+    ctx.save(); ctx.fillStyle = c.muted; ctx.fillRect(cx - 16, cy - arm - 7, 32, 6); ctx.fillRect(cx + arm + 1, cy - 16, 6, 32); ctx.restore();
+    txt(ctx, tr("거울 1", "mirror 1"), cx + 20, cy - arm - 1, { color: C1, size: 11, w: "600" });
+    txt(ctx, tr("거울 2", "mirror 2"), cx + arm + 10, cy - 20, { color: C2, size: 11, w: "600", align: "right" });
+    ctx.save(); ctx.fillStyle = c.fa; ctx.globalAlpha = 0.85; ctx.fillRect(D[0] - 26, D[1], 52, 18); ctx.restore();
+    txt(ctx, "detector", D[0], D[1] + 13, { color: "#fff", size: 10, align: "center", w: "700" });
+    /* 길 하나: 점들을 따라 조금 옆으로 비켜 그린다 / one path: a polyline shifted sideways a little */
+    const path = (pts, col_, off, noArrow) => { const q = pts.map(p => [p[0] + off, p[1] + off]); line(ctx, q, col_, 2.6); const a = q[q.length - 2], b = q[q.length - 1]; if (!noArrow) arrow(ctx, a[0] + (b[0] - a[0]) * 0.55, a[1] + (b[1] - a[1]) * 0.55, a[0] + (b[0] - a[0]) * 0.62, a[1] + (b[1] - a[1]) * 0.62, col_, 2.6); };
+    const toBlock = [L0, BS, [blkX, cy]], LB = [L0[0] + 6, cy];
+    const showDet1 = st === 1 || st === 3 || st === 5, showDet2 = st === 2 || st === 3 || st === 5, showBack = st >= 4;
+    if (showDet1) path([L0, BS, M1, BS, D], C1, -3);
+    if (showDet2) { if (S.blk) path(toBlock, C2, 3, true); else path([L0, BS, M2, BS, D], C2, 3); }
+    if (showBack) { path([L0, BS, M1, BS, LB], C1, -6); if (S.blk) path(toBlock, C2, 6, true); else path([L0, BS, M2, BS, LB], C2, 6); }
+    if (S.blk) { ctx.save(); ctx.fillStyle = c.fa; ctx.fillRect(blkX - 4, cy - 16, 8, 32); ctx.restore(); txt(ctx, tr("막음", "blocked"), blkX, cy + 30, { color: c.fa, size: 10.5, align: "center", w: "700" }); }
+    txt(ctx, "BS", cx - 22, cy + 22, { color: c.sig, size: 11, w: "700" });
+    ctx.save(); ctx.strokeStyle = c.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 13, cy + 13); ctx.lineTo(cx + 13, cy - 13); ctx.stroke(); ctx.restore();
+    /* 출력의 밝기 / brightness of the outputs */
+    const Pd = ab2(A0.det), Pb = ab2(A0.back);
+    if (st >= 3 && st !== 4) { const gl = ctx.createRadialGradient(D[0], D[1] + 34, 0, D[0], D[1] + 34, 18); gl.addColorStop(0, wlColor(532, 0.1 + 0.9 * Pd)); gl.addColorStop(1, wlColor(532, 0)); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(D[0], D[1] + 34, 18, 0, 7); ctx.fill(); }
+    if (st >= 4) { const gl = ctx.createRadialGradient(A.x + 29, cy - 26, 0, A.x + 29, cy - 26, 16); gl.addColorStop(0, wlColor(532, 0.1 + 0.9 * Pb)); gl.addColorStop(1, wlColor(532, 0)); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(A.x + 29, cy - 26, 16, 0, 7); ctx.fill(); }
+    txt(ctx, tr("laser 쪽으로", "back to laser"), A.x + 6, cy - 46, { color: c.vio, size: 10.5, w: "600" });
+    txt(ctx, `t = √T = ${Math.sqrt(1 - S.R).toFixed(3)},  r = i√R = ${Math.sqrt(S.R).toFixed(3)}i`, A.x + 6, A.y + A.h - 10, { color: c.muted, size: 10.5, mono: true });
+    /* (나) phasor: detector와 laser 쪽 / (b) phasors at the detector and back toward the laser */
+    const pw = B.w / 2, rad = Math.max(30, Math.min((pw - 36) / 2.1, (B.h - 132) / 2.25));
+    const panelsP = [
+      { x0: B.x + pw * 0.5, nm: tr("detector에서", "at the detector"), col_: c.ok, a1: A0.d1, a2: A0.d2, s: A0.det, on: st <= 3 || st === 5, k: "det" },
+      { x0: B.x + pw * 1.5, nm: tr("laser 쪽으로", "back toward the laser"), col_: c.vio, a1: A0.b1, a2: A0.b2, s: A0.back, on: st >= 4, k: "back" }];
+    const oy = B.y + 34 + rad * 1.08;
+    panelsP.forEach(P => {
+      ctx.save(); ctx.globalAlpha = P.on ? 1 : 0.28;
+      txt(ctx, P.nm, P.x0, B.y + 14, { color: P.col_, size: 12, w: "700", align: "center" });
+      ctx.strokeStyle = c.line; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(P.x0, oy, rad, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      line(ctx, [[P.x0 - rad - 6, oy], [P.x0 + rad + 6, oy]], c.line, 1); line(ctx, [[P.x0, oy - rad - 6], [P.x0, oy + rad + 6]], c.line, 1);
+      const X = z => P.x0 + z[0] * rad, Yp = z => oy - z[1] * rad;
+      const only1 = P.k === "det" && st === 1, sep = P.k === "det" && st === 2;
+      if (ab2(P.a1) > 1e-9) arrow(ctx, X([0, 0]), Yp([0, 0]), X(P.a1), Yp(P.a1), C1, 2.6);
+      if (!only1 && ab2(P.a2) > 1e-9) { const st0 = sep ? [0, 0] : P.a1, en = ca(st0, P.a2); arrow(ctx, X(st0), Yp(st0), X(en), Yp(en), C2, 2.6); }
+      if (!only1 && !sep && ab2(P.s) > 1e-5) arrow(ctx, X([0, 0]), Yp([0, 0]), X(P.s), Yp(P.s), P.col_, 3.2);
+      dot(ctx, X([0, 0]), Yp([0, 0]), 2.5, c.ink);
+      ctx.restore();
+    });
+    txt(ctx, tr("점선 원 = amplitude 1 · 파랑 = 팔 1, 주황 = 팔 2", "dashed circle = amplitude 1 · blue = arm 1, orange = arm 2"), B.x + B.w / 2, oy + rad + 22, { color: c.muted, size: 10.5, align: "center" });
+    /* 두 출력의 세기 막대 / power bars of the two outputs */
+    const bl = B.x + 96, bw = B.w - 150, by = oy + rad + 40;
+    [[tr("detector", "detector"), Pd, c.ok], [tr("laser 쪽", "back"), Pb, c.vio]].forEach(([nm, v, col_], i) => {
+      const y = by + i * 24, on = st === 5 || (i === 0 ? st === 3 : st === 4);
+      ctx.save(); ctx.globalAlpha = on ? 1 : 0.3;
+      txt(ctx, nm, bl - 8, y + 12, { color: col_, size: 11, align: "right", w: "600" });
+      ctx.fillStyle = c.wash; ctx.fillRect(bl, y, bw, 16); ctx.fillStyle = col_; ctx.fillRect(bl, y, bw * Math.min(1, v), 16);
+      txt(ctx, v.toFixed(3), bl + bw + 6, y + 12, { color: c.ink, size: 11, mono: true, w: "600" });
+      ctx.restore();
+    });
+    line(ctx, [[bl + bw, by - 4], [bl + bw, by + 44]], c.ink, 1.2, [3, 3]);
+    txt(ctx, tr("점선 = 입력 1", "dashed = input 1"), bl + bw, by + 58, { color: c.muted, size: 10, align: "right" });
+  });
+  const pl = playLoop(f, $("bTPplay"), dt => { S.d = (S.d + 80 * dt) % 360; $("iTPd").value = Math.round(S.d); $("oTPd").textContent = Math.round(S.d) + "°"; upd(false); }, [tr("▶ δ 돌리기", "▶ Sweep δ"), tr("❚❚ 멈춤", "❚❚ Pause")]);
+  function upd(repaint = true) {
+    const R = S.R, T = 1 - R, sR = Math.sqrt(R), sT = Math.sqrt(T), A_ = Math.sqrt(R * T), A0 = amps(), Pd = ab2(A0.det), Pb = ab2(A0.back), cd = Math.cos(S.d * Math.PI / 180);
+    const f3 = v => v.toFixed(3), dg = `${Math.round(S.d)}°`;
+    const L = {
+      1: tr(`1단계 · 팔 1 → detector. 나갈 때 반사 (r = i√R = ${f3(sR)}i), 돌아올 때 투과 (t = √T = ${f3(sT)}): amplitude r·t·e^{iφ₁} = ${f3(A_)}i, 길이 √(RT) = ${f3(A_)}.`,
+        `Step 1 · Arm 1 → detector. Reflected on the way out (r = i√R = ${f3(sR)}i), transmitted on the way back (t = √T = ${f3(sT)}): amplitude r·t·e^{iφ₁} = ${f3(A_)}i, length √(RT) = ${f3(A_)}.`),
+      2: tr(`2단계 · 팔 2 → detector. 나갈 때 투과 (t = ${f3(sT)}), 돌아올 때 반사 (r = ${f3(sR)}i): t·r·e^{iφ₂}. 곱이 같으니 길이도 같은 ${f3(A_)}, 방향만 δ = ${dg} 돌아 있다.`,
+        `Step 2 · Arm 2 → detector. Transmitted out (t = ${f3(sT)}), reflected back (r = ${f3(sR)}i): t·r·e^{iφ₂}. The same product, so the same length ${f3(A_)}, only turned by δ = ${dg}.`),
+      3: tr(`3단계 · detector에서 더하기: |rt|²·|e^{iφ₁} + e^{iφ₂}|² = 2RT(1 + cos δ) = 2 × ${f3(R * T)} × (1 + ${cd.toFixed(3)}) = ${f3(2 * R * T * (1 + cd))}. δ = 180°이면 같은 길이의 두 화살표가 지워져 어떤 R에서도 0.`,
+        `Step 3 · Add at the detector: |rt|²·|e^{iφ₁} + e^{iφ₂}|² = 2RT(1 + cos δ) = 2 × ${f3(R * T)} × (1 + ${cd.toFixed(3)}) = ${f3(2 * R * T * (1 + cd))}. At δ = 180° the two equal arrows cancel: 0 for every R.`),
+      4: tr(`4단계 · laser 쪽: 팔 1은 r을 두 번 만난다 (r² = −R = −${f3(R)}, i·i로 180° 돌아감), 팔 2는 t를 두 번 (t² = T = ${f3(T)}). 길이가 달라 I_back = R² + T² − 2RT cos δ = ${f3(R * R + T * T - 2 * R * T * cd)}, (T − R)² = ${f3((T - R) ** 2)} 아래로는 못 간다.`,
+        `Step 4 · Back to the laser: arm 1 meets r twice (r² = −R = −${f3(R)}, the i·i turns it by 180°), arm 2 meets t twice (t² = T = ${f3(T)}). Unequal arrows: I_back = R² + T² − 2RT cos δ = ${f3(R * R + T * T - 2 * R * T * cd)}, never below (T − R)² = ${f3((T - R) ** 2)}.`),
+      5: tr(`5단계 · 두 출력: detector ${f3(2 * R * T * (1 + cd))} + laser 쪽 ${f3(R * R + T * T - 2 * R * T * cd)} = ${f3(1)}. 잃는 빛이 없다. phase는 빛을 두 출력 사이로 옮길 뿐이다.`,
+        `Step 5 · Both outputs: detector ${f3(2 * R * T * (1 + cd))} + back ${f3(R * R + T * T - 2 * R * T * cd)} = ${f3(1)}. Nothing is lost; the phase only moves light between the two outputs.`)
+    };
+    let s = L[S.st];
+    if (S.blk && S.st >= 2) s = tr(`팔 2를 막음: 팔 2로 간 빛 (T = ${f3(T)})은 막은 곳에 흡수된다. detector에는 팔 1의 r·t 하나만 와서 |rt|² = RT = ${f3(Pd)}, 두 팔이 δ = 0에서 주는 최대 4RT = ${f3(4 * R * T)}의 정확히 ¼. laser 쪽에는 r·r 하나만: R² = ${f3(Pb)}. 이제 δ와 상관없다.`,
+      `Arm 2 blocked: the light sent into arm 2 (T = ${f3(T)}) is absorbed by the block. The detector gets only arm 1's r·t: |rt|² = RT = ${f3(Pd)}, exactly ¼ of the maximum 4RT = ${f3(4 * R * T)} that both arms give at δ = 0. Back toward the laser only r·r arrives: R² = ${f3(Pb)}. Nothing depends on δ any more.`);
+    $("rTP").textContent = s;
+    if (repaint) paint(f);
+  }
+  bindSeg("gTPst", v => { S.st = +v; upd(); });
+  bindRange("iTPr", "oTPr", v => v.toFixed(2), v => { S.R = v; upd(); });
+  bindRange("iTPd", "oTPd", v => v.toFixed(0) + "°", v => { S.d = v; upd(); });
+  $("bTPblk").addEventListener("click", e => { S.blk = !S.blk; setPressed(e.currentTarget, S.blk); upd(); });
+  void pl;
+  S.R = +$("iTPr").value; S.d = +$("iTPd").value; upd();
+})();
+
+/* ───────────── 5절: 기울어진 두 beam의 fringe / §5 fringes from two tilted beams ───────────── */
 (function () {
   const S = { th: 1000, ph: 0 };
   const W0 = 1e-3; // beam 반지름 1 mm / beam radius 1 mm
@@ -177,7 +312,7 @@ const LAM = 532e-9;
   S.th = +$("i4th").value; S.ph = +$("i4ph").value; upd();
 })();
 
-/* ───────────── 5절: 실제 기록의 visibility / §5 visibility of real recordings ───────────── */
+/* ───────────── 6절: 실제 기록의 visibility / §6 visibility of real recordings ───────────── */
 const CH02_NAMES = {
   jul_good: () => tr("2026-07-07 잘 정렬", "2026-07-07 well aligned"), jul_poor: () => tr("2026-07-07 덜 정렬", "2026-07-07 poorly aligned"),
   jun_good: () => tr("2026-06-25 기록 1", "2026-06-25 recording 1"), jun_poor: () => tr("2026-06-25 기록 2", "2026-06-25 recording 2")
@@ -205,7 +340,7 @@ const CH02_NAMES = {
   upd();
 })();
 
-/* ───────────── 6절: phase modulation model과 data / §6 phase-modulation model versus data ───────────── */
+/* ───────────── 7절: phase modulation model과 data / §7 phase-modulation model versus data ───────────── */
 (function () {
   const S = { set: "jul_good", beta: 1, phi: 0 };
   const model = (D, t) => D.fit.a + D.fit.b * Math.cos(S.phi + S.beta * Math.sin(2 * Math.PI * D.f0 * t / 1000 + D.fit.psi));
@@ -234,7 +369,7 @@ const CH02_NAMES = {
   S.beta = +$("i6b").value; S.phi = +$("i6p").value; upd();
 })();
 
-/* ───────────── 7절: 한 팔을 막으면 / §7 blocking one arm ───────────── */
+/* ───────────── 8절: 한 팔을 막으면 / §8 blocking one arm ───────────── */
 (function () {
   const DC = CH02_DATA.dc;
   const f = fig("cv7", w => (w >= 640 ? 240 : 260), (ctx, w, h, c) => {
@@ -256,7 +391,7 @@ const CH02_NAMES = {
   void f;
 })();
 
-/* ───────────── 8절: 여러 laser mode와 visibility / §8 several laser modes and visibility ───────────── */
+/* ───────────── 9절: 여러 laser mode와 visibility / §9 several laser modes and visibility ───────────── */
 (function () {
   const S = { n: 3, dl: 0.2, eq: "eq", z: 0 };
   const rng = makeRng(42); const jit = Array.from({ length: 8 }, () => rng.u() - 0.5);
@@ -291,7 +426,7 @@ const CH02_NAMES = {
   S.dl = +$("i8dl").value; S.z = +$("i8z").value; upd();
 })();
 
-/* ───────────── 11절: data 분석 계산기 / §11 data-analysis calculator ───────────── */
+/* ───────────── 12절: data 분석 계산기 / §12 data-analysis calculator ───────────── */
 (function () {
   const num = id => parseFloat($(id).value);
   function upd() {
@@ -306,7 +441,7 @@ const CH02_NAMES = {
     const mx = num("c_mx"), mn = num("c_mn"), bl = num("c_bl"), d2 = num("c_dk"), fr = (bl - d2) / (mx - d2);
     $("c_fr").textContent = isFinite(fr) ? (fr * 100).toFixed(1) + " %" : "–";
   }
-  document.querySelectorAll("#s11 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s11 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
+  document.querySelectorAll("#s12 input").forEach(el => el.addEventListener("input", upd));
+  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s12 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
   upd();
 })();

@@ -75,7 +75,10 @@ for key, fn, lab, kind, rod in SC:
         st = 2 if key == "open" else 1
         e["s11"] = [round(float(v), 3) for v in d["S11_Mag_dB"][::st]]; e["s22"] = [round(float(v), 3) for v in d["S22_Mag_dB"][::st]]
     if key == "open":
-        for k, kk in (("S11_Mag_dB", "s11db"), ("S11_Phase_deg", "s11deg"), ("S21_Mag_uncal_dB", "udb"), ("S21_Phase_uncal_deg", "udeg"), ("S11_Mag_uncal_dB", "us11db"), ("S11_Phase_uncal_deg", "us11deg")):
+        # S12 (보정 전후)는 reciprocity 비교용 (5절 그림의 S12 button, 2026-12-09)
+        # S12 raw and calibrated for the reciprocity comparison (S12 button of the §5 figure, 2026-12-09)
+        for k, kk in (("S11_Mag_dB", "s11db"), ("S11_Phase_deg", "s11deg"), ("S21_Mag_uncal_dB", "udb"), ("S21_Phase_uncal_deg", "udeg"), ("S11_Mag_uncal_dB", "us11db"), ("S11_Phase_uncal_deg", "us11deg"),
+                      ("S12_Mag_dB", "s12db"), ("S12_Phase_deg", "s12deg"), ("S12_Mag_uncal_dB", "us12db"), ("S12_Phase_uncal_deg", "us12deg")):
             e[kk] = [round(float(v), 3) for v in d[k][::2]]
     out["scans"].append(e)
 

@@ -1,0 +1,130 @@
+# 6장 이론 보충 (4절 Maxwell → coupled-amplitude 식, 10절 parametric amplifier, 1·6·8절 추가 예제)의 숫자
+# Numbers for the chapter 6 theory additions (§4 Maxwell → coupled-amplitude equation, §10 parametric amplifier,
+# extra examples in §1, §6 and §8)
+# 실행 / run: python3 tools/ch06_theory_numbers.py
+import math
+
+# 물리 상수 / physical constants
+C0 = 2.99792458e8          # m/s
+EPS0 = 8.8541878128e-12    # F/m
+H = 6.62607015e-34         # J s
+
+# BBO_index.m과 같은 Sellmeier (λ는 µm) / same Sellmeier equations as BBO_index.m (λ in µm)
+def bbo(lam):
+    no = math.sqrt(2.7359 + 0.01878 / (lam**2 - 0.01822) - 0.01354 * lam**2)
+    ne = math.sqrt(2.3753 + 0.01224 / (lam**2 - 0.01667) - 0.01516 * lam**2)
+    return no, ne
+
+def ne_theta(no, ne, th):
+    return 1 / math.sqrt(math.cos(th)**2 / no**2 + math.sin(th)**2 / ne**2)
+
+no810, ne810 = bbo(0.810)
+no405, ne405 = bbo(0.405)
+th_pm = math.asin(math.sqrt((no810**-2 - no405**-2) / (ne405**-2 - no405**-2)))
+n = no810                        # phase matching이면 n(810, o) = n(405, e, θpm) / at phase matching both waves see this index
+lam = 810e-9
+w_om = 2 * math.pi * C0 / lam    # 810 nm의 각진동수 / angular frequency at 810 nm
+k_om = n * w_om / C0             # 810 nm의 wavenumber (crystal 안) / wavenumber of 810 nm in the crystal
+k_2om = 2 * k_om                 # phase matching이면 k(405) = 2k(810) / at phase matching k(405) = 2k(810)
+d_eff = 2e-12                    # m/V (page 3·8절의 값 / the value used in §3 and §8)
+L = 3e-3                         # m
+P = 20e-3                        # W
+w = 0.3e-3                       # m (beam 반지름, 8절과 같은 가정 / beam radius, same assumption as §8)
+I = P / (math.pi * w**2)         # 평평한 beam 가정 / flat-top beam
+
+print("=== 0. 기본 값 / basics ===")
+print(f"no(810) {no810:.4f}, no(405) {no405:.4f}, ne(405) {ne405:.4f}, θpm {math.degrees(th_pm):.3f}°")
+print(f"ω(810) = {w_om:.4e} rad/s; k(810) = {k_om:.4e} /m; k(405, matched) = {k_2om:.4e} /m")
+lam_in_405 = 405e-9 / n
+print(f"405 nm wavelength inside the crystal λ/n = {lam_in_405*1e9:.1f} nm; carrier cycles in 3 mm = {L/lam_in_405:,.0f}")
+
+print("\n=== 1. 1절: 다시 내보내는 dipole의 phase (ε = 0.1) / §1 phase of the re-radiated wave (ε = 0.1) ===")
+eps = 0.1
+for phi in (90, 180, 0):
+    z = 1 + eps * complex(math.cos(math.radians(phi)), math.sin(math.radians(phi)))
+    print(f"φ = {phi:3d}°: |E_out|/E0 = {abs(z):.4f}, phase {math.degrees(math.atan2(z.imag, z.real)):.2f}°")
+
+print("\n=== 2. 4절: source의 크기 / §4 size of the source ===")
+E_om = math.sqrt(I / (2 * n * EPS0 * C0))   # E = E_ω e^{i(kz−ωt)} + c.c. 꼴의 amplitude / amplitude in the form E_ω e^{i(kz−ωt)} + c.c.
+chi2 = 2 * d_eff
+ratio_src = chi2 * E_om / (n**2 - 1)          # |P_NL(2ω)| / |P_lin(ω)| = χ(2)|E|² / (χ(1)|E|)
+print(f"I = {I:.4e} W/m², |E_ω| = {E_om:.0f} V/m (peak field 2|E_ω| = {2*E_om:.0f} V/m)")
+print(f"|P_NL(2ω)| / |P_lin(ω)| = χ(2)|E_ω| / (n² − 1) = {ratio_src:.2e}")
+
+print("\n=== 3. 4절: 두 길이의 비, SVEA 항 크기 / §4 two length scales and the SVEA terms ===")
+dn_ooo = no405 - no810
+dk_ooo = 4 * math.pi * dn_ooo / lam
+Lc = math.pi / dk_ooo
+k405_o = 2 * math.pi * no405 / 405e-9
+print(f"no matching (ooo): Δn = {dn_ooo:.4f}, Δk = {dk_ooo:.3e} /m, Lc = π/Δk = {Lc*1e6:.2f} µm = {Lc/(405e-9/no405):.1f} wavelengths of 405 nm in the crystal")
+print(f"   k(405, o) = {k405_o:.4e} /m; dropped/kept = |E''|/(2k|E'|) = Δk/(2k) = {dk_ooo/(2*k405_o):.4f}")
+print(f"   relative to k²|E| at the envelope maximum: kept 2k|E'|/(k²|E|) = Δk/k = {dk_ooo/k405_o:.3e}, dropped |E''|/(k²|E|) = Δk²/(2k²) = {dk_ooo**2/(2*k405_o**2):.3e}")
+print(f"matched, straight-line growth E ∝ z: E'' = 0; kept 2k|E'|/(k²|E|) at z = L = 2/(kL) = {2/(k_2om*L):.3e}")
+
+print("\n=== 4. 4절: 뒤로 가는 파동 / §4 the backward wave ===")
+dk_b = 2 * k_om + k_2om                       # 뒤로 가는 405 nm: −k(405) / a backward 405 nm wave has −k(405)
+print(f"Δk_back = 2k(810) + k(405) = {dk_b:.4e} /m → coherence length π/Δk_back = {math.pi/dk_b*1e9:.1f} nm")
+r_b = (2 / (dk_b * L))**2
+print(f"backward / forward power ≤ (2/(Δk_back L))² = {r_b:.2e} (L = 3 mm, forward matched)")
+
+print("\n=== 5. 4절: coupled-amplitude 식의 숫자 / §4 numbers of the coupled-amplitude equation ===")
+kappa = 2 * w_om * d_eff / (n * C0)          # |κ| = ω χ(2) / (n c) = 2ω d / (n c)
+rate = kappa * E_om**2
+E2_L = rate * L
+GL = kappa * E_om * L
+eta = GL**2
+P2 = eta * P
+Eph405 = H * C0 / 405e-9
+print(f"|κ| = 2ωd/(nc) = {kappa:.3e} 1/V; growth |κ||E_ω|² = {rate:.1f} V/m per m")
+print(f"|E_2ω(3 mm)| = {E2_L:.3f} V/m vs |E_ω| = {E_om:.0f} V/m; ratio = |κ||E_ω|L = ΓL = {GL:.4e}")
+print(f"η = (ΓL)² = {eta:.4e}; P_2ω = {P2:.3e} W = {P2/Eph405:.3e} photons/s")
+P2_formula = 2 * w_om**2 * d_eff**2 * L**2 * P**2 / (EPS0 * C0**3 * n**3 * math.pi * w**2)
+print(f"8절 식 / §8 formula 2ω²d²L²P²/(ε0 c³ n³ π w²) = {P2_formula:.3e} W (same)")
+# 가우스 beam이어도 같은 식인지 / check that a Gaussian beam of radius w gives the same formula
+I0 = 2 * P / (math.pi * w**2)
+P2_gauss = (2 * w_om**2 * d_eff**2 * L**2 / (EPS0 * C0**3 * n**3)) * I0**2 * math.pi * w**2 / 4
+print(f"Gaussian beam (I0 = 2P/πw², ∫I² dA = I0² πw²/4): P_2ω = {P2_gauss:.3e} W (same)")
+dk_back_unm = None
+E2_unm_max = 2 * rate / dk_ooo
+print(f"no matching: |E_2ω| never exceeds 2|κ||E_ω|²/Δk = {E2_unm_max:.2e} V/m (reached at Lc, 3, 5 … Lc)")
+print(f"   = {E2_unm_max/E2_L:.2e} of the matched 3 mm value; power ratio {(E2_unm_max/E2_L)**2:.2e}")
+
+print("\n=== 6. 6절: d_eff (Shoji et al. 1999 값, Bache et al. 2013 App. C) / §6 d_eff ===")
+d22, d31 = 2.3, 0.04             # pm/V: |d22| at 852 nm, |d31| at 1064 nm; signs opposite (d31·d22 < 0)
+th = th_pm
+tan_rho = 0.5 * ne_theta(no405, ne405, th)**2 * (1 / ne405**2 - 1 / no405**2) * math.sin(2 * th)
+rho = math.atan(tan_rho)
+rho2 = math.atan(math.tan(th) * no405**2 / ne405**2) - th
+for lab, ang in (("θ", th), ("θ + ρ", th + rho)):
+    deff = d31 * math.sin(ang) + d22 * math.cos(ang)   # 부호가 반대라 크기가 더해진다 (sin3φ = ±1) / opposite signs: magnitudes add
+    print(f"|d_eff(ooe)| with {lab} = {math.degrees(ang):.2f}°: {d31*math.sin(ang):.4f} + {d22*math.cos(ang):.4f} = {deff:.3f} pm/V")
+print(f"oo → o: d_eff = −d22 cos3φ = 0 at φ = ±90° (the cut that maximises oo → e)")
+
+print("\n=== 7. 6절: walk-off / §6 walk-off ===")
+print(f"ρ = {math.degrees(rho):.3f}° (= {math.degrees(rho2):.3f}° from arctan(tanθ no²/ne²) − θ) = {rho:.4f} rad")
+print(f"sideways shift over 3 mm = L tanρ = {L*math.tan(rho)*1e3:.3f} mm")
+for ww in (0.3e-3, 0.1e-3, 0.05e-3):
+    print(f"aperture length √π w/ρ, w = {ww*1e3:.2f} mm: {math.sqrt(math.pi)*ww/rho*1e3:.2f} mm")
+
+print("\n=== 8. 8절: pump depletion, tanh² / §8 pump depletion ===")
+print(f"course ΓL = {GL:.4e}: tanh²(ΓL) = {math.tanh(GL)**2:.4e} (vs (ΓL)² = {GL**2:.4e})")
+x50 = math.atanh(math.sqrt(0.5))
+print(f"50% conversion: ΓL = atanh(√0.5) = {x50:.4f} → intensity × {(x50/GL)**2:.3e}")
+for x in (0.5, 1.0, 2.0):
+    print(f"ΓL = {x}: η = tanh² = {math.tanh(x)**2:.3f}, fundamental left sech² = {1/math.cosh(x)**2:.3f}")
+
+print("\n=== 9. 10절: parametric amplifier / §10 parametric amplifier ===")
+# Γ² = 2 ω_s ω_i d² I_p / (n_p n_s n_i ε0 c³), degenerate 810 nm, pump 405 nm (가정: 20 mW, w = 0.3 mm)
+# Γ² = 2 ω_s ω_i d² I_p / (n_p n_s n_i ε0 c³), degenerate 810 nm, pump 405 nm (assumed 20 mW, w = 0.3 mm)
+Ip = I
+Gam = math.sqrt(2 * w_om * w_om * d_eff**2 * Ip / (n * n * n * EPS0 * C0**3))
+GLp = Gam * L
+print(f"Γ = {Gam:.4f} /m, ΓL = {GLp:.4e}; sinh²ΓL = G − 1 = {math.sinh(GLp)**2:.4e} (SHG η above {eta:.4e}: same)")
+print(f"ΓL = 1 needs the pump intensity × {(1/GLp)**2:.3e}")
+for x in (0.5, 1, 1.5, 2, 3):
+    print(f"ΓL = {x}: G = cosh² = {math.cosh(x)**2:.3f}, idler/seed = sinh² = {math.sinh(x)**2:.3f}")
+seed = 1e-3
+gain_W = seed * math.sinh(GLp)**2
+Eph810 = H * C0 / 810e-9
+print(f"1 mW seed at 810 nm: gain adds {gain_W*1e12:.1f} pW = {gain_W/Eph810:.2e} photons/s; the same power appears as idler")
+print(f"20 mW at 405 nm = {20e-3/Eph405:.3e} pump photons/s")

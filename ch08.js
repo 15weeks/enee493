@@ -29,12 +29,15 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
       const pts = []; for (let i = 0; i <= 220; i++) { const d = -0.1 + i / 200; const q = cone(d); if (q) pts.push([X(d), Y(q[1])]); }
       line(ctx, pts, c.fa, 2.2);
       line(ctx, [[box.l, Y(2.786)], [box.l + box.w, Y(2.786)]], c.ok, 1.2, [5, 4]); txt(ctx, "2.8° (Ronchi ±3)", box.l + box.w - 4, Y(2.786) - 5, { color: c.ok, size: 10.5, align: "right" });
+      /* 29.2°로 자른 crystal의 수직 입사 (Lab 2.3 slide 13; tools/ch08_theory_numbers.py 1번) / normal incidence for the 29.2° cut */
+      const dc = 29.2 - TH0 * DEG, qc = cone(dc);
+      if (qc) { dot(ctx, X(dc), Y(qc[1]), 5, c.bg, c.ink); txt(ctx, tr("29.2°로 자름 (수직 입사)", "cut 29.2° (normal incidence)"), X(dc) + 9, Y(qc[1]) + 17, { color: c.ink, size: 10.5 }); }
       if (r) dot(ctx, X(S.d), Y(r[1]), 6, c.fa, c.ink); }
   });
   function upd() {
     const r = cone(S.d);
     $("r1").textContent = `Δθ = ${S.d >= 0 ? "+" : ""}${S.d.toFixed(3)}° ${tr("(안)", "(inside)")}: ` + (r ? `α ${tr("안", "inside")} ${r[0].toFixed(3)}°, ${tr("밖", "outside")} ${r[1].toFixed(3)}°` : tr("degenerate pair 없음 (원뿔이 닫힘보다 더 닫힘)", "no degenerate pairs (the cone cannot open)")) +
-      `\n${tr("collinear 각", "collinear angle")} θ = ${(TH0 * DEG).toFixed(2)}° · 2.8° ${tr("원뿔에는", "cone needs")} Δθ ≈ +0.363°`;
+      `\n${tr("collinear 각", "collinear angle")} θ = ${(TH0 * DEG).toFixed(2)}° · 2.8° ${tr("원뿔에는", "cone needs")} Δθ ≈ +0.363° · ${tr("29.2°로 자른 crystal의 수직 입사", "29.2° cut at normal incidence")}: Δθ = +${(29.2 - TH0 * DEG).toFixed(3)}°, α ${cone(29.2 - TH0 * DEG)[0].toFixed(3)}° ${tr("안", "inside")}, ${cone(29.2 - TH0 * DEG)[1].toFixed(3)}° ${tr("밖", "outside")}`;
     paint(f);
   }
   bindRange("i1d", "o1d", v => (v >= 0 ? "+" : "") + v.toFixed(3) + "°", v => { S.d = v; upd(); });
@@ -116,14 +119,18 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
 
 /* ───────────── 5절: 경로 길이와 가시도 / §5 path length and visibility ───────────── */
 (function () {
-  const S = { src: "above", x: 0.2, zoom: "wide" };
+  const S = { src: "above", x: 0.2, zoom: "wide", dw: 0.026 };
   // 경로 차 = 2 × stage 이동 (거울이 beam을 되돌린다고 가정) / path difference = 2 × stage motion (mirror folds the beam back)
   const modesAbove = () => { const dl = 405 * 405 / (2 * 1.2e6), out = []; [-2, -1, 0, 1, 2].forEach((k, i) => out.push([405 + k * dl, [0.25, 0.6, 1, 0.7, 0.3][i]])); return out; };
   function vis(xmm) {
     const D = 2 * xmm * 1e6; // nm
     if (S.src === "above") { let re = 0, im = 0, t = 0; modesAbove().forEach(([l, I]) => { re += I * Math.cos(2 * Math.PI * D / l); im += I * Math.sin(2 * Math.PI * D / l); t += I; }); return Math.hypot(re, im) / t; }
     const lc = S.src === "below" ? 405 * 405 / 2.0 : 810 * 810 / 20; // nm
-    return Math.exp(-((D / lc) ** 2) * 2.77);
+    if (S.src === "spdc") return Math.exp(-((D / lc) ** 2) * 2.77);
+    /* threshold 아래: 같은 mode 빗 (2nL마다 되살아남) × 선 하나의 coherence e^(−πδλ|D|/λ²); δλ는 예시 값 (tools/ch08_theory_numbers.py 2번)
+       below threshold: the same mode comb (revivals every 2nL) × one line's coherence e^(−πδλ|D|/λ²); δλ is an example value */
+    let v = 0; for (let m = -3; m <= 3; m++) { const Dm = m * 2.4e6; v += Math.exp(-(((D - Dm) / lc) ** 2) * 2.77) * Math.exp(-Math.PI * S.dw * Math.abs(Dm) / (405 * 405)); }
+    return Math.min(1, v);
   }
   const f = fig("cv5", w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
     const half = S.zoom === "wide" ? 1.5 : 0.1, box = { l: 48, t: 22, w: w - 64, h: h - 120 };
@@ -139,13 +146,14 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   function upd() {
     const v = vis(S.x);
     $("r5").textContent = `x − x₀ = ${S.x >= 0 ? "+" : ""}${S.x.toFixed(3)} mm (${tr("경로 차", "path difference")} ${(2 * S.x).toFixed(3)} mm) · ${S.src === "spdc" ? tr("dip 깊이", "dip depth") : tr("가시도", "visibility")} ${v.toFixed(2)}\n` +
-      (S.src === "above" ? tr("mode 간격 0.068 nm (nL = 1.2 mm) → 1.2 mm마다 되살아남", "mode spacing 0.068 nm (nL = 1.2 mm) → revival every 1.2 mm") : S.src === "below" ? tr("폭 2 nm → l_c ≈ 82 µm (경로) = 41 µm (stage): 한 곳뿐", "2 nm wide → l_c ≈ 82 µm (path) = 41 µm (stage): one place only") : tr("20 nm filter → l_c ≈ 33 µm (경로) ≈ 16 µm (stage)", "20 nm filter → l_c ≈ 33 µm (path) ≈ 16 µm (stage)"));
+      (S.src === "above" ? tr("mode 간격 0.068 nm (nL = 1.2 mm) → 1.2 mm마다 되살아남", "mode spacing 0.068 nm (nL = 1.2 mm) → revival every 1.2 mm") : S.src === "below" ? tr(`폭 2 nm → peak 폭 l_c ≈ 82 µm (경로) = 41 µm (stage); 선폭 ${S.dw.toFixed(3)} nm → ±1.2 mm 되살아남 ${Math.exp(-Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)}, ±2.4 mm ${Math.exp(-2 * Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)}`, `2 nm wide → peak width l_c ≈ 82 µm (path) = 41 µm (stage); line width ${S.dw.toFixed(3)} nm → revivals ${Math.exp(-Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)} at ±1.2 mm, ${Math.exp(-2 * Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)} at ±2.4 mm`) : tr("20 nm filter → l_c ≈ 33 µm (경로) ≈ 16 µm (stage)", "20 nm filter → l_c ≈ 33 µm (path) ≈ 16 µm (stage)"));
     paint(f);
   }
   bindSeg("g5", v => { S.src = v; upd(); });
   bindSeg("g5z", v => { S.zoom = v; upd(); });
   bindRange("i5x", "o5x", v => (v >= 0 ? "+" : "") + v.toFixed(3) + " mm", v => { S.x = v; upd(); });
-  S.x = +$("i5x").value; upd();
+  bindRange("i5w", "o5w", v => v.toFixed(3) + " nm", v => { S.dw = v; upd(); });
+  S.x = +$("i5x").value; S.dw = +$("i5w").value; upd();
 })();
 
 /* ───────────── 7절: fiber coupling (2025) / §7 fiber coupling (2025) ───────────── */

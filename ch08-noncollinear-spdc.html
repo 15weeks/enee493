@@ -45,14 +45,19 @@
   </dl></div>
   <div class="eq" data-tex="\vec k_p = \vec k_s + \vec k_i \;\Rightarrow\; \frac{\Cv{n_e(\theta,405)}}{405} = 2\,\frac{\Cr{n_o(810)}}{810}\cos\alpha_{\text{in}} \;\Rightarrow\; \cos\alpha_{\text{in}} = \frac{\Cv{n_e(\theta,405)}}{\Cr{n_o(810)}}"></div>
   <ul class="legend"><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> pump index (falls as θ grows)</li><li><b class="c-fa">n<sub>o</sub>(810)</b> signal/idler index</li></ul>
-  <p class="say">In words: momentum must add up like arrows. At the collinear angle the two 810 nm arrows lie along the pump. Tilt the crystal a little more and the pump's k becomes shorter than 2k<sub>810</sub>, so the two arrows must open up to fit: the photons leave on a cone. Tilting the other way, nothing fits (chapter 7 §2).</p>
+  <p class="say">In words: momentum must add up like arrows. At the collinear angle the two 810 nm arrows lie along the pump. Tilt the crystal a little more and the pump's k becomes shorter than 2k<sub>810</sub>, so the two arrows must open up to fit: the photons leave on a cone. Tilting the other way, nothing fits (chapter 7 §3).</p>
   <div class="calc">
     <p class="h">EXAMPLE: the course setup, α = 2.8° outside</p>
     <div class="eq" data-tex="\Delta\theta = +0.363^\circ\ (\text{inside}) \;\Rightarrow\; \alpha_{\text{in}} = 1.68^\circ,\ \ \alpha_{\text{out}} = 2.79^\circ"></div>
     <div class="mean"><b>→ Meaning.</b> A third of a degree of crystal tilt opens a 2.8° cone. The pairs come out on opposite sides of the cone: if one photon goes to the upper mirror, its partner goes to the lower one. The course crystal is a 3.0 mm Type I BBO cut for 405/810 nm (photo).</div>
   </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: why the crystal is cut at 29.2° (Lab 2.3 slide 13)</p>
+    <div class="eq" data-tex="\theta_{\text{cut}} = 29.2^\circ = \theta_{pm} + 0.384^\circ \;\Rightarrow\; \text{normal incidence: } \cos\alpha_{\text{in}} = \frac{n_e(29.2^\circ,405)}{n_o(810)} = \frac{1.65951}{1.66026} \;\Rightarrow\; \alpha_{\text{in}} = 1.725^\circ,\ \ \alpha_{\text{out}} = 2.864^\circ"></div>
+    <div class="mean"><b>→ Meaning.</b> The optic axis sits 29.2° from the face normal, 0.38° beyond the collinear angle 28.82°. So with the pump square to the face the cone is already open: 2.86° outside. The table's 2.79° geometry needs only −0.021° more inside, about −0.035° of mount tilt: aligning the cone is fine tuning near normal incidence, not a large rotation. Slide 16's α ≈ 3° (cos α ≈ 0.9986) is this outside angle; inside the crystal α ≈ 1.7° and cos α = 0.99955.</div>
+  </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Δθ = 0: the cone closes (collinear, chapter 7).</li><li>Raise Δθ until α<sub>out</sub> reaches the dashed 2.8° line: about +0.36°.</li><li>Δθ &lt; 0: no degenerate pairs at all.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Δθ = 0: the cone closes (collinear, chapter 7).</li><li>Raise Δθ until α<sub>out</sub> reaches the dashed 2.8° line: about +0.36°. The open dot is normal incidence for the 29.2° cut: +0.38°, 2.86°.</li><li>Δθ &lt; 0: no degenerate pairs at all.</li></ol></div>
     <div class="ctl"><label>crystal tilt Δθ (inside) <input type="range" id="i1d" min="-0.1" max="1" step="0.005" value="0.2"><output id="o1d"></output></label></div>
     <canvas id="cv1" aria-label="Momentum arrows of pump, signal and idler with the cone half-angle; and outside cone angle versus crystal tilt"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
@@ -160,31 +165,38 @@
   <h2 data-short="Equal paths: above/below threshold"><span class="no">5</span>Equal path lengths: the laser above and below threshold</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>The two paths from the crystal to the beam splitter are each tens of cm long. How do we make them equal to a few µm?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>coherence length</dt><dd>Path difference over which fringes survive: l<sub>c</sub> ≈ λ²/Δλ (chapter 5 §6).</dd>
+    <dt>coherence length</dt><dd>Path difference over which fringes survive: l<sub>c</sub> ≈ λ²/Δλ (chapter 5 §7).</dd>
     <dt>revival</dt><dd>Fringes coming back at path differences of 2nL when the laser has several equally spaced modes.</dd>
   </dl></div>
-  <div class="eq" data-tex="V(\Delta) = \frac{\big|\sum_k I_k\,e^{\,i2\pi\Delta/\lambda_k}\big|}{\sum_k I_k}, \qquad \text{multimode: revivals every } \Delta = 2nL, \qquad \text{broadband: } l_c = \frac{\lambda^2}{\Delta\lambda}"></div>
-  <p class="say">In words: the same idea as chapters 2 and 5. Above threshold the violet diode has a few modes spaced Δλ = λ²/(2nL), so fringes come back every 2nL of path: they cannot tell you which revival is the true zero. Below threshold the light is broadband, so fringes appear at only one stage position: the one where both paths are equal. Use that to find zero, then switch to SPDC.</p>
+  <div class="eq" data-tex="\begin{gathered} V(\Delta) = \frac{\big|\sum_k I_k\,e^{\,i2\pi\Delta/\lambda_k}\big|}{\sum_k I_k}, \qquad \text{multimode: revivals every } \Delta = 2nL, \qquad \text{broadband: } l_c = \frac{\lambda^2}{\Delta\lambda} \\ \text{below threshold, lines of width } \delta\lambda:\quad V(2nL) = e^{-\pi\,\delta\lambda\,2nL/\lambda^2} \end{gathered}"></div>
+  <p class="say">In words: the same idea as chapters 2 and 5. Above threshold the violet diode has a few modes spaced Δλ = λ²/(2nL), so fringes come back every 2nL of path: they cannot tell you which revival is the true zero. Below threshold the spectrum is broad (about 2 nm), but it is still the comb of the same cavity modes, now with broad lines. The broad envelope makes each fringe region narrow (~82 µm of path), and the broad lines make the revivals fade: the fringes are strongest at one stage position, where both paths are equal, and only weak 1.2 mm to either side (slide 32). Use the strongest to find zero, then switch to SPDC.</p>
   <div class="calc">
     <p class="h">EXAMPLE: the violet diode of chapter 5 (nL ≈ 1.2 mm)</p>
     <div class="eq" data-tex="\Delta\lambda = \frac{(405\ \text{nm})^2}{2\times1.2\ \text{mm}} = 0.068\ \text{nm}, \qquad \text{revival: } 2nL = 2.4\ \text{mm path} = 1.2\ \text{mm of stage}"></div>
-    <div class="mean"><b>→ Meaning.</b> The slides show fringes returning every ~1.2 mm of stage travel, which fits if moving the stage by x changes the path by 2x (the mirror folds the beam back) and nL ≈ 1.2 mm, the same cavity as in chapter 5 (0.42–0.5 mm × n = 2.53). Below threshold a ~2 nm wide spectrum gives l<sub>c</sub> ≈ 80 µm: one position only.</div>
+    <div class="mean"><b>→ Meaning.</b> The slides show fringes returning every ~1.2 mm of stage travel, which fits if moving the stage by x changes the path by 2x (the mirror folds the beam back) and nL ≈ 1.2 mm, the same cavity as in chapter 5 (0.42–0.5 mm × n = 2.53). Below threshold a ~2 nm wide spectrum gives l<sub>c</sub> ≈ 80 µm: one strong, narrow peak.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: how weak are the revivals below threshold? (slide 32)</p>
+    <div class="eq" data-tex="\delta\lambda = 0.026\ \text{nm (example)}:\quad V(\pm1.2\ \text{mm of stage}) = e^{-\pi\times0.026\ \text{nm}\times2.4\ \text{mm}/(405\ \text{nm})^2} = 0.30, \qquad V(\pm2.4\ \text{mm}) = 0.09"></div>
+    <div class="mean"><b>→ Meaning.</b> Below threshold each cavity mode is a broad line, and one line stays coherent only over λ²/(πδλ) ≈ 2 mm of path, so each revival is weaker than the last instead of vanishing. The line width was not measured: 0.026 nm is an example value, chosen so the side revivals look about as faint as on slide 32. On that slide the frames are 20 µm of stage apart, and the paths can be made equal to about 10 µm (the slide text shows "mm" because its µ is in the Symbol font).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>Above threshold</b>: move the stage; high visibility at 0, ±1.2 mm, …</li><li><b>Below threshold</b>: only one peak. That is the equal-path position.</li><li><b>SPDC, 20 nm filter</b>: an even narrower peak (~33 µm): the region where the HOM dip will appear (chapter 9).</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>Above threshold</b>: move the stage; high visibility at 0, ±1.2 mm, …</li><li><b>Below threshold</b>: one strong peak at equal paths and weak revivals at ±1.2 mm. Broader lines (slider) make the revivals weaker.</li><li><b>SPDC, 20 nm filter</b>: an even narrower peak (~33 µm): the region where the HOM dip will appear (chapter 9).</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g5"><span>light</span><button type="button" data-v="above" aria-pressed="true">Laser above threshold</button><button type="button" data-v="below" aria-pressed="false">Below threshold</button><button type="button" data-v="spdc" aria-pressed="false">SPDC, 20 nm</button></div>
       <label>stage x <input type="range" id="i5x" min="-1.5" max="1.5" step="0.002" value="0.2"><output id="o5x"></output></label>
+      <label>line width below threshold δλ <input type="range" id="i5w" min="0.005" max="0.08" step="0.001" value="0.026"><output id="o5w"></output></label>
       <div class="seg" id="g5z"><span>zoom</span><button type="button" data-v="wide" aria-pressed="true">±1.5 mm</button><button type="button" data-v="near" aria-pressed="false">±0.1 mm</button></div>
     </div>
     <canvas id="cv5" aria-label="Fringe visibility versus stage position for the chosen light, with the camera fringe pattern at the current position"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">Model: above threshold, 5 modes 0.068 nm apart (nL = 1.2 mm); below threshold, the same comb under a 2 nm envelope with lines of width δλ (example value, not measured); SPDC, a 20 nm filter. Path difference = 2 × stage motion. Numbers: tools/ch08_numbers.py, tools/ch08_theory_numbers.py.</p>
   </div>
   <div class="photos two">
     <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/above-threshold-strip.jpg" alt="Nine camera frames at 0.2 mm stage steps; fringes strong in the second and eighth"><figcaption>Laser above threshold, stage steps of 0.2 mm: strong fringes at 0.2 mm and again at 1.4 mm (1.2 mm apart).<span class="src">Source: Lab 2.3 slide 30</span></figcaption></figure>
-    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/below-threshold-strip.jpg" alt="Eight camera frames; only frame 7 shows strong fringes"><figcaption>Laser below threshold, frames at different stage positions: strong fringes in one frame only (7).<span class="src">Source: Lab 2.3 slide 32</span></figcaption></figure>
+    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/below-threshold-strip.jpg" alt="Eight camera frames; strong fringes in frame 7, weak ones in frames 1 to 4"><figcaption>Laser below threshold, frames 20 µm of stage apart. Frames 5–8: around equal paths, strong fringes in frame 7. Frames 1–4: the same scan 1.2 mm away, where weak fringes remain.<span class="src">Source: Lab 2.3 slide 32</span></figcaption></figure>
   </div>
-  <p class="key"><b>One line to remember.</b> Multimode laser: fringes every 2nL, useless for finding zero. Broadband light: fringes only at equal paths.</p>
+  <p class="key"><b>One line to remember.</b> Laser above threshold: equally strong fringes every 2nL, useless for finding zero. Below threshold: the strongest fringes mark equal paths (to about 10 µm); the revivals are weaker.</p>
 </section>
 
 <!-- 6 -->
@@ -380,7 +392,7 @@
     <dt>RM</dt><dd>removable (magnetic) mirror.</dd>
     <dt>SPDC</dt><dd>spontaneous parametric down-conversion.</dd>
   </dl></div>
-  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.3 Instructions - HOM.docx · Essential/Lab 2.3 HOM interferometer.pptx · Essential/Operation of Thorlabs Trans Stage.pptx · Essential/Module 2 - Quantum Optics_v2.docx (2.3) · Student-report/ENEE493 - Quantum Hardware lab/Module 2/Lab 2.3 Non-collinear SPDC Lab Report.docx and 2.3 Images (Fall 2025, used without names). Numbers: tools/ch08_numbers.py.</p>
+  <p class="note">Source material (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.3 Instructions - HOM.docx · Essential/Lab 2.3 HOM interferometer.pptx · Essential/Operation of Thorlabs Trans Stage.pptx · Essential/Module 2 - Quantum Optics_v2.docx (2.3) · Student-report/ENEE493 - Quantum Hardware lab/Module 2/Lab 2.3 Non-collinear SPDC Lab Report.docx and 2.3 Images (Fall 2025, used without names). Numbers: tools/ch08_numbers.py, tools/ch08_theory_numbers.py.</p>
 </section>
 </main>
 </div>

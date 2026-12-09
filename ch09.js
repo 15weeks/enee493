@@ -35,7 +35,268 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.M = +$("i1m").value; S.R = +$("i1r").value; upd();
 })();
 
-/* ───────────── 2절: delay에 따른 dip / §2 the dip versus delay ───────────── */
+/* ───────────── 2절과 3절 공통: 재생 단추, 줄바꿈, 색 글 조각, beam splitter 그림 / shared by §2 and §3: play button, wrapping, coloured runs, BS sketch ───────────── */
+/* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다 (12장과 같다)
+   Press to run, press again to pause; rests while off screen; with reduced motion one big step instead (as in chapter 12) */
+function playLoop(f, btn, step, labels) {
+  let on = false, raf = 0, last = 0, vis = true;
+  const setLab = () => { btn.textContent = on ? labels[1] : labels[0]; setPressed(btn, on); };
+  const loop = t => { const dt = Math.min(0.05, (t - last) / 1000); last = t; if (step(dt) === false) on = false; paint(f); raf = on && vis ? requestAnimationFrame(loop) : 0; if (!on) setLab(); };
+  const go = () => { if (on && vis && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; go(); })).observe(f.cv);
+  btn.addEventListener("click", () => {
+    if (REDUCED) { for (let i = 0; i < 60; i++) if (step(0.05) === false) break; paint(f); return; }
+    on = !on; setLab(); go();
+  });
+  setLab();
+  return { stop() { on = false; setLab(); }, get on() { return on; } };
+}
+/* 긴 글을 폭에 맞게 여러 줄로 / wrap a long label to a width */
+function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
+  ctx.save(); ctx.font = (o.w || "400") + " " + (o.size || 11.5) + "px " + (o.mono ? FM : FS);
+  const words = s.split(" "); let cur = "", n = 0;
+  words.forEach(wd => { const t = cur ? cur + " " + wd : wd; if (ctx.measureText(t).width > maxW && cur) { txt(ctx, cur, x, y + n * lh, o); n++; cur = wd; } else cur = t; });
+  if (cur) { txt(ctx, cur, x, y + n * lh, o); n++; }
+  ctx.restore(); return n;
+}
+/* 색이 다른 글 조각을 이어 쓰고, 폭을 넘으면 조각 경계에서 줄을 바꾼다. 쓴 줄 수를 돌려준다
+   Write coloured text runs one after another, breaking at run boundaries when too wide; returns the number of lines */
+function runs(ctx, segs, x, y, maxW, lh, o = {}) {
+  ctx.save(); ctx.font = (o.w || "400") + " " + (o.size || 12) + "px " + (o.mono ? FM : FS);
+  let cx = x, n = 0;
+  segs.forEach(([s, col]) => { const wd = ctx.measureText(s).width;
+    if (cx + wd > x + maxW && cx > x + (o.indent || 0) + 1) { n++; cx = x + (o.indent || 0); }
+    txt(ctx, s, cx, y + n * lh, { ...o, color: col }); cx += wd; });
+  ctx.restore(); return n + 1;
+}
+/* 작은 beam splitter: 입구 1 (왼쪽), 2 (아래), 출구 3 (오른쪽), 4 (위). E3 = tE1 + rE2, E4 = rE1 + tE2
+   Small beam splitter: input 1 (left), 2 (bottom), output 3 (right), 4 (top). E3 = tE1 + rE2, E4 = rE1 + tE2 */
+function bsSketch(ctx, c, cx, cy, s) {
+  line(ctx, [[cx - s, cy], [cx + s, cy]], c.line, 1, [3, 3]); line(ctx, [[cx, cy - s], [cx, cy + s]], c.line, 1, [3, 3]);
+  line(ctx, [[cx - 0.3 * s, cy + 0.3 * s], [cx + 0.3 * s, cy - 0.3 * s]], c.ink, 3);
+  txt(ctx, "1", cx - s - 5, cy + 4, { color: c.muted, size: 10.5, align: "right", mono: true });
+  txt(ctx, "2", cx, cy + s + 13, { color: c.muted, size: 10.5, align: "center", mono: true });
+  txt(ctx, "3", cx + s + 5, cy + 4, { color: c.muted, size: 10.5, mono: true });
+  txt(ctx, "4", cx, cy - s - 5, { color: c.muted, size: 10.5, align: "center", mono: true });
+}
+/* photon 하나의 길: 입구 (1, 2)에서 BS를 지나 출구 (3, 4)로. 점선이면 photon 2 / one photon's path from input (1, 2) through the BS to output (3, 4); dashed = photon 2 */
+function bsPath(ctx, cx, cy, s, from, to, col, off, dash) {
+  const p0 = from === 1 ? [cx - s, cy + off] : [cx + off, cy + s], p1 = [cx + off, cy + off], p2 = to === 3 ? [cx + s * 0.9, cy + off] : [cx + off, cy - s * 0.9];
+  line(ctx, [p0, p1], col, 2, dash); line(ctx, [p1, [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2]], col, 2, dash);
+  arrow(ctx, (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2, p2[0], p2[1], col, 2);
+}
+const CX = (re, im = 0) => ({ re, im }), cmul = (a, b) => CX(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re), cabs2 = a => a.re * a.re + a.im * a.im;
+const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Math.abs(a.im) < 5e-4 ? 0 : a.im;
+  if (!i) return r.toFixed(d); if (!r) return (i < 0 ? "−" : "") + Math.abs(i).toFixed(d) + "i"; return `${r.toFixed(d)} ${i < 0 ? "−" : "+"} ${Math.abs(i).toFixed(d)}i`; };
+
+/* ───────────── 2절: 두 photon 출력 상태를 한 단계씩 / §2 the two-photon output state, step by step ───────────── */
+(function () {
+  const S = { st: 5, kind: "id", R: 0.5 };
+  /* 네 가지 길: photon 1 (입구 1)과 photon 2 (입구 2)가 가는 출구 / the four ways: outputs of photon 1 (input 1) and photon 2 (input 2) */
+  const WAYS = [{ a: 3, b: 3, nm: "t·r", out: "|2,0⟩", same: true }, { a: 3, b: 4, nm: "t·t", out: "|1,1⟩", same: false },
+                { a: 4, b: 3, nm: "r·r", out: "|1,1⟩", same: false }, { a: 4, b: 4, nm: "r·t", out: "|0,2⟩", same: true }];
+  const amps = () => { const t = CX(Math.sqrt(1 - S.R)), r = CX(0, Math.sqrt(S.R)); return { t, r, w: [cmul(t, r), cmul(t, t), cmul(r, r), cmul(r, t)] }; };
+  const f = fig("cvS", w => (w >= 640 ? 440 : 850), (ctx, w, h, c) => {
+    const wide = w >= 640, st = S.st, id = S.kind === "id", R = S.R, T = 1 - R, A = amps();
+    const topH = wide ? 190 : 380;
+    /* (가) 위: beam splitter 그림 / (a) top: beam-splitter sketches */
+    if (st <= 2) {
+      const cx = w / 2, cy = topH / 2 + 4, s = Math.min(72, topH * 0.33);
+      bsSketch(ctx, c, cx, cy, s);
+      if (st === 1) {
+        dot(ctx, cx - s * 0.62, cy, 7, c.ink); dot(ctx, cx, cy + s * 0.62, 7, c.ink);
+        txt(ctx, tr("photon 1", "photon 1"), cx - s * 0.62, cy - 13, { color: c.ink, size: 11, align: "center", w: "600" });
+        txt(ctx, tr("photon 2", "photon 2"), cx + 12, cy + s * 0.62 + 4, { color: c.ink, size: 11, w: "600" });
+      } else {
+        bsPath(ctx, cx, cy, s, 1, 3, c.ink, -3); bsPath(ctx, cx, cy, s, 1, 4, c.ink, -3);
+        bsPath(ctx, cx, cy, s, 2, 4, c.muted, 3, [5, 3]); bsPath(ctx, cx, cy, s, 2, 3, c.muted, 3, [5, 3]);
+        txt(ctx, `t = ${cstr(A.t)}`, cx + s * 0.55, cy - 9, { color: c.ink, size: 11, mono: true, w: "600" });
+        txt(ctx, `r = ${cstr(A.r)}`, cx - 10, cy - s * 0.6, { color: c.ink, size: 11, mono: true, w: "600", align: "right" });
+        txt(ctx, `r = ${cstr(A.r)}`, cx + s * 0.55, cy + 17, { color: c.muted, size: 11, mono: true });
+        txt(ctx, `t = ${cstr(A.t)}`, cx + 10, cy - s * 0.6, { color: c.muted, size: 11, mono: true });
+        txt(ctx, tr("실선 = photon 1, 점선 = photon 2", "solid = photon 1, dashed = photon 2"), 6, 14, { color: c.muted, size: 10.5 });
+      }
+    } else {
+      const cw = wide ? w / 4 : w / 2, chh = wide ? topH : topH / 2;
+      WAYS.forEach((wy, k) => {
+        const col0 = wide ? k : k % 2, row = wide ? 0 : Math.floor(k / 2), x0 = col0 * cw, y0 = row * chh;
+        const s = Math.min(cw * 0.26, chh * 0.24), cx = x0 + cw / 2, cy = y0 + chh * 0.4;
+        const tint = wy.same ? c.sig : c.fa;
+        if (st >= 4 && !wy.same && id) { ctx.save(); ctx.globalAlpha = 0.08; ctx.fillStyle = c.fa; ctx.fillRect(x0 + 4, y0 + 2, cw - 8, chh - 20); ctx.restore(); }
+        bsSketch(ctx, c, cx, cy, s);
+        bsPath(ctx, cx, cy, s, 1, wy.a, c.ink, -3); bsPath(ctx, cx, cy, s, 2, wy.b, c.muted, 3, [5, 3]);
+        const am = A.w[k], yl = y0 + chh * 0.4 + s + 30;
+        txt(ctx, `${wy.nm} = ${cstr(am)}`, cx, yl, { color: c.ink, size: 11.5, align: "center", mono: true, w: "600" });
+        let lab = `→ ${wy.out}`;
+        if (st >= 4 && wy.same && id) lab += " ×√2";
+        if (st >= 4 && !id && !wy.same) lab = k === 1 ? tr("→ |1,1⟩, 1은 3으로", "→ |1,1⟩, 1 in 3") : tr("→ |1,1⟩, 1은 4로", "→ |1,1⟩, 1 in 4");
+        txt(ctx, lab, cx, yl + 16, { color: tint, size: 11.5, align: "center", mono: true, w: "700" });
+      });
+      if (st >= 4) {
+        const msg = id ? tr("빨갛게 칠한 두 길: 같은 최종 상태 |1,1⟩ → amplitude를 더한다", "the two red-tinted ways: same final state |1,1⟩ → add the amplitudes")
+                       : tr("구별되는 photon: 네 길이 모두 다른 상태 → 확률을 더한다", "distinguishable photons: four different final states → add probabilities");
+        txt(ctx, msg, w / 2, topH - 4, { color: id ? c.fa : c.muted, size: 11, align: "center", w: "600" });
+      }
+    }
+    /* (나) 아래: 식 (왼쪽)과 작은 그림 (오른쪽) / (b) bottom: algebra (left) and a small plot (right) */
+    const y0 = topH + 14, aw = wide ? w * 0.58 : w - 8, ax = 6;
+    const bx = wide ? { x: w * 0.6 + 6, y: y0, w: w * 0.4 - 12, h: h - y0 - 4 } : { x: 6, y: h - 214, w: w - 12, h: 210 };
+    const L = [];
+    L.push([["|1,1⟩ = a₁† a₂† |0⟩", c.ink]]);
+    if (st >= 2) L.push([["a₁† → t a₃† + r a₄†,  ", c.ink], ["a₂† → r a₃† + t a₄†", c.muted]]);
+    if (st >= 3) L.push([["a₁†a₂† → ", c.ink], ["t r (a₃†)²", c.sig], [" + ", c.ink], ["t t a₃†a₄† + r r a₄†a₃†", c.fa], [" + ", c.ink], ["r t (a₄†)²", c.sig]]);
+    if (st >= 4) L.push(id ? [["= ", c.ink], ["√2 t r (|2,0⟩ + |0,2⟩)", c.sig], [" + ", c.ink], ["(t² + r²) |1,1⟩", c.fa]]
+                           : [[tr("구별되면: 네 항이 서로 다른 상태 (더하지 않음)", "distinguishable: four terms, four different states (no adding)"), c.ink]]);
+    if (st >= 4 && id) L.push([[`√2 t r = ${cstr(cmul(CX(Math.SQRT2), cmul(A.t, A.r)))},  `, c.sig], [`t² + r² = T − R = ${(T - R).toFixed(3)}`, c.fa]]);
+    if (st >= 5) L.push(id ? [[`P(2,0) = P(0,2) = 2RT = ${(2 * R * T).toFixed(3)},  `, c.sig], [`P(1,1) = (T − R)² = ${((T - R) ** 2).toFixed(3)}`, c.fa]]
+                           : [[`P(2,0) = P(0,2) = RT = ${(R * T).toFixed(3)},  `, c.sig], [`P(1,1) = T² + R² = ${(T * T + R * R).toFixed(3)}`, c.fa]]);
+    txt(ctx, tr(`${st}단계 / 5`, `step ${st} of 5`), ax, y0 + 2, { color: c.muted, size: 10.5 });
+    let yy = y0 + 24;
+    L.forEach((segs, i) => { yy += 20 * runs(ctx, segs, ax, yy, aw, 18, { size: 12, mono: true, w: i === L.length - 1 ? "700" : "400", indent: 14 }) + 4; });
+    /* 오른쪽 작은 그림 / the small plot on the right */
+    const b = bx;
+    if (st <= 3) { /* t와 r을 복소평면의 화살표로 / t and r as arrows in the complex plane */
+      const ox = b.x + b.w * 0.3, oy = b.y + b.h * 0.7, sc = Math.min(b.w * 0.55, b.h * 0.55);
+      line(ctx, [[b.x + 8, oy], [b.x + b.w - 8, oy]], c.line, 1); line(ctx, [[ox, b.y + 18], [ox, b.y + b.h - 8]], c.line, 1);
+      txt(ctx, "Re", b.x + b.w - 8, oy + 14, { color: c.muted, size: 10.5, align: "right" }); txt(ctx, "Im", ox + 5, b.y + 26, { color: c.muted, size: 10.5 });
+      arrow(ctx, ox, oy, ox + sc * Math.sqrt(T), oy, c.ink, 2.6); arrow(ctx, ox, oy, ox, oy - sc * Math.sqrt(R), c.ink, 2.6);
+      txt(ctx, "t = √T", ox + sc * Math.sqrt(T) / 2, oy + 16, { color: c.ink, size: 11, align: "center", mono: true });
+      txt(ctx, "r = i√R", ox + 6, oy - sc * Math.sqrt(R) / 2, { color: c.ink, size: 11, mono: true });
+      wrapTxt(ctx, tr("r은 t보다 90° 앞선다 (3절에서 그 까닭)", "r is 90° ahead of t (why: §3)"), b.x + 4, b.y + 12, b.w - 8, 14, { color: c.muted, size: 10.5 });
+    } else if (st === 4 && id) { /* t² + r²: 두 번 90° = 180° / t² + r²: two 90° turns = 180° */
+      const ox = b.x + 16, oy = b.y + b.h * 0.55, sc = b.w - 40;
+      line(ctx, [[b.x + 8, oy], [b.x + b.w - 8, oy]], c.line, 1);
+      arrow(ctx, ox, oy - 10, ox + sc * T, oy - 10, c.ok, 3); txt(ctx, `t·t = +T = ${T.toFixed(2)}`, ox, oy - 20, { color: c.ok, size: 11, mono: true, w: "600" });
+      if (R > 0.005) arrow(ctx, ox + sc * T, oy + 10, ox + sc * (T - R), oy + 10, c.vio, 3);
+      txt(ctx, `r·r = −R = −${R.toFixed(2)}`, ox + sc * T, oy + 30, { color: c.vio, size: 11, mono: true, w: "600", align: "right" });
+      dot(ctx, ox + sc * (T - R), oy + 10, 5, c.fa, c.ink);
+      txt(ctx, `t² + r² = ${(T - R).toFixed(2)}`, ox, oy + 52, { color: c.fa, size: 12, mono: true, w: "700" });
+      wrapTxt(ctx, tr("r² = (i√R)² = −R: 90°를 두 번 돌면 180°", "r² = (i√R)² = −R: two 90° turns make 180°"), b.x + 4, b.y + 12, b.w - 8, 14, { color: c.muted, size: 10.5 });
+    } else { /* 막대: 단계 4 (구별) = 네 길의 확률, 단계 5 = 출력 확률 / bars: step 4 (distinguishable) = the four ways, step 5 = output probabilities */
+      const four = st === 4, labs = four ? ["t·r", "t·t", "r·r", "r·t"] : ["(2,0)", "(1,1)", "(0,2)"];
+      const vals = four ? [R * T, T * T, R * R, R * T] : id ? [2 * R * T, (T - R) ** 2, 2 * R * T] : [R * T, T * T + R * R, R * T];
+      const other = four ? null : id ? [R * T, T * T + R * R, R * T] : [2 * R * T, (T - R) ** 2, 2 * R * T];
+      const cols = four ? [c.sig, c.fa, c.fa, c.sig] : [c.sig, c.fa, c.sig];
+      const box = { l: b.x + 34, t: b.y + 34, w: b.w - 42, h: b.h - 70 }, n = labs.length;
+      const { X, Y } = axes(ctx, c, box, [0, n], [0, 1.05], { xt: [], yt: [0, 0.5, 1].map(v => [v, v.toFixed(1)]) });
+      labs.forEach((nm, i) => { const v = vals[i];
+        ctx.fillStyle = cols[i]; ctx.fillRect(X(i + 0.18), Y(v), X(0.64) - X(0), Y(0) - Y(v));
+        if (other) { ctx.save(); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]); ctx.strokeRect(X(i + 0.18), Y(other[i]), X(0.64) - X(0), Y(0) - Y(other[i])); ctx.restore(); }
+        txt(ctx, v.toFixed(3), X(i + 0.5), Math.min(Y(v), other ? Y(other[i]) : Y(v)) - 5, { color: c.ink, size: 10.5, align: "center", mono: true });
+        txt(ctx, nm, X(i + 0.5), Y(0) + 15, { color: c.ink, size: 11, align: "center", mono: true, w: "700" }); });
+      const cap = four ? tr("구별되는 photon: 네 길의 확률 (합 1)", "distinguishable: probability of each way (sum 1)")
+                       : id ? tr("칠한 막대 = 같은 photon, 점선 = 구별되는 photon", "filled = identical, dashed = distinguishable")
+                            : tr("칠한 막대 = 구별되는 photon, 점선 = 같은 photon", "filled = distinguishable, dashed = identical");
+      wrapTxt(ctx, cap, b.x + 4, b.y + 12, b.w - 8, 14, { color: c.muted, size: 10.5 });
+    }
+  });
+  const STEP = {
+    1: () => tr("1단계 · 입력. 입구마다 photon이 하나: |1,1⟩ = a₁†a₂†|0⟩. creation operator로 쓰면 photon마다 어디로 가는지 따라가기 쉽다.",
+                "Step 1 · Input. One photon in each input: |1,1⟩ = a₁†a₂†|0⟩. Writing it with creation operators lets us follow each photon."),
+    2: (t, r) => tr(`2단계 · photon마다 갈라진다. 입구 1의 photon은 출구 3으로 t, 출구 4로 r; 입구 2의 photon은 4로 t, 3으로 r. classical field가 가는 비율과 같다 (2장 3절). 지금 t = √T = ${t}, r = i√R = ${r}.`,
+                    `Step 2 · Each photon splits. The photon from input 1 goes to output 3 with t and to output 4 with r; the photon from input 2 goes to 4 with t and to 3 with r, the same numbers as for a classical field (chapter 2 §3). Now t = √T = ${t}, r = i√R = ${r}.`),
+    3: () => tr("3단계 · 네 길. 두 조합을 곱하면 항이 넷: 둘 다 3으로 (t·r), 둘 다 투과 (t·t), 둘 다 반사 (r·r), 둘 다 4로 (r·t). 파랑 = 같은 출구, 빨강 = 출구마다 하나 (coincidence).",
+                "Step 3 · Four ways. Multiplying the two combinations gives four terms: both to 3 (t·r), both transmit (t·t), both reflect (r·r), both to 4 (r·t). Blue = same output, red = one per output (a coincidence)."),
+    4: id => id ? tr("4단계 · 같은 photon: t·t와 r·r은 같은 최종 상태 |1,1⟩이라 amplitude가 더해진다: t² + r² = T − R. 같은 출구의 두 항에는 √2가 붙는다: (a†)²|0⟩ = a†|1⟩ = √2|2⟩ (photon이 이미 있는 mode에 하나를 더하면 √(n+1)).",
+                        "Step 4 · Identical photons: t·t and r·r end in the same state |1,1⟩, so their amplitudes add: t² + r² = T − R. The two same-output terms get √2: (a†)²|0⟩ = a†|1⟩ = √2|2⟩ (adding a photon to a mode that already holds one brings √(n+1)).")
+                : tr("4단계 · 구별되는 photon (예: 한쪽이 늦게 온다): 네 길은 모두 다른 최종 상태라 더할 것이 없다. 길마다 자기 확률 |amplitude|²를 가진다.",
+                     "Step 4 · Distinguishable photons (say one arrives later): the four ways end in four different states, so nothing adds. Each way keeps its own probability |amplitude|²."),
+    5: id => id ? tr("5단계 · 확률. 같은 photon: P(2,0) = P(0,2) = 2RT, P(1,1) = (T − R)². 점선 막대 (구별되는 photon)와 비교: coincidence에서 잃은 2RT만큼 같은 출구가 두 배가 된다 (bunching).",
+                        "Step 5 · Probabilities. Identical photons: P(2,0) = P(0,2) = 2RT, P(1,1) = (T − R)². Compare the dashed bars (distinguishable): the 2RT lost from the coincidences doubles the same-output events (bunching).")
+                : tr("5단계 · 확률. 구별되는 photon: P(2,0) = P(0,2) = RT, P(1,1) = T² + R². 점선 = 같은 photon.",
+                     "Step 5 · Probabilities. Distinguishable photons: P(2,0) = P(0,2) = RT, P(1,1) = T² + R². Dashed = identical photons.")
+  };
+  function upd() {
+    const A = amps(), R = S.R, T = 1 - R, id = S.kind === "id";
+    const head = S.st === 2 ? STEP[2](cstr(A.t), cstr(A.r)) : S.st >= 4 ? STEP[S.st](id) : STEP[S.st]();
+    $("rS").textContent = head + `\n\nR = ${R.toFixed(2)}, T = ${T.toFixed(2)}: ${tr("같은 photon", "identical")} P(2,0) = P(0,2) = ${(2 * R * T).toFixed(3)}, P(1,1) = ${((T - R) ** 2).toFixed(3)} · ${tr("구별", "distinguishable")} ${(R * T).toFixed(3)}, ${(T * T + R * R).toFixed(3)}`;
+    paint(f);
+  }
+  bindSeg("gSstep", v => { S.st = +v; upd(); });
+  bindSeg("gSkind", v => { S.kind = v; upd(); });
+  bindRange("iSr", "oSr", v => v.toFixed(2), v => { S.R = v; upd(); });
+  S.R = +$("iSr").value; upd();
+})();
+
+/* ───────────── 3절: 결합된 두 mode, φ를 바꾸며 / §3 two coupled modes, sweeping φ ───────────── */
+(function () {
+  const S = { f: 22.5 };
+  const D2R = Math.PI / 180;
+  const f = fig("cvK", w => (w >= 640 ? 450 : 680), (ctx, w, h, c) => {
+    const wide = w >= 640, ph = S.f * D2R, T = Math.cos(ph) ** 2, R = 1 - T, P11 = Math.cos(2 * ph) ** 2, P20 = 0.5 * Math.sin(2 * ph) ** 2;
+    /* (가) coupler: 결합 구간의 길이가 φ에 비례한다. 빛의 세기 (photon 하나 또는 classical 빛을 guide 1에 넣을 때) = 색의 진하기
+       (a) the coupler: the coupling length is proportional to φ; light intensity (one photon or classical light into guide 1) = colour strength */
+    const cH = 162, bend = wide ? 46 : 26, xin = wide ? 66 : 50, xa = xin + bend, xr = w - (wide ? 170 : 116), Lmax = Math.max(40, xr - bend - xa), xe = xa + Lmax * S.f / 180;
+    const ym = 78, yo1 = 40, yo2 = 116, yi1 = ym - 8, yi2 = ym + 8;
+    const guide = (yo, yi) => { const p = [];
+      p.push([0, yo, 0]); p.push([xa - bend, yo, 0]);
+      for (let i = 1; i <= 12; i++) { const u = i / 12, s = (1 - Math.cos(Math.PI * u)) / 2; p.push([xa - bend + bend * u, yo + (yi - yo) * s, 0]); }
+      for (let i = 1; i <= 60; i++) { const u = i / 60; p.push([xa + (xe - xa) * u, yi, S.f * u]); }
+      for (let i = 1; i <= 12; i++) { const u = i / 12, s = (1 - Math.cos(Math.PI * u)) / 2; p.push([xe + bend * u, yi + (yo - yi) * s, S.f]); }
+      p.push([Math.max(xr, xe + bend), yo, S.f]); return p; };
+    [[yo1, yi1, deg => Math.cos(deg * D2R) ** 2, c.sig], [yo2, yi2, deg => Math.sin(deg * D2R) ** 2, c.ok]].forEach(([yo, yi, pw, col]) => {
+      const p = guide(yo, yi);
+      ctx.save(); ctx.lineCap = "round"; line(ctx, p.map(q => [q[0], q[1]]), c.line, 11); ctx.restore();
+      for (let i = 1; i < p.length; i++) { ctx.save(); ctx.globalAlpha = Math.max(0, Math.min(1, pw(p[i][2]))); line(ctx, [[p[i - 1][0], p[i - 1][1]], [p[i][0], p[i][1]]], col, 7); ctx.restore(); }
+    });
+    ctx.save(); ctx.fillStyle = c.vio; ctx.globalAlpha = 0.08; ctx.fillRect(xa, ym - 22, Math.max(1, xe - xa), 44); ctx.restore();
+    line(ctx, [[xa, ym - 26], [xa, ym + 26]], c.vio, 1, [3, 3]); line(ctx, [[xe, ym - 26], [xe, ym + 26]], c.vio, 1.4, [3, 3]);
+    /* 결합 길이 표시 (위쪽 띠) / the coupling length (band at the top) */
+    if (xe - xa > 3) { line(ctx, [[xa, 22], [xe, 22]], c.vio, 1.2); line(ctx, [[xa, 17], [xa, 27]], c.vio, 1.2); line(ctx, [[xe, 17], [xe, 27]], c.vio, 1.2); }
+    const lab = wide ? tr(`coupling 길이 ∝ φ = |M₁₂|T/ħ = ${S.f.toFixed(1)}°`, `coupling length ∝ φ = |M₁₂|T/ħ = ${S.f.toFixed(1)}°`) : `φ = ${S.f.toFixed(1)}°`;
+    ctx.save(); ctx.font = "600 11px " + FS; const lw = ctx.measureText(lab).width; ctx.restore();
+    txt(ctx, lab, Math.max(xin + lw / 2 + 4, Math.min((xa + xe) / 2, xr - lw / 2)), 12, { color: c.vio, size: 11, align: "center", w: "600" });
+    txt(ctx, "guide 1", 0, yo1 - 10, { color: c.sig, size: 11, w: "600" });
+    txt(ctx, "guide 2", 0, yo2 + 20, { color: c.ok, size: 11, w: "600" });
+    /* 출구 amplitude를 한 복소평면에: τ = cos φ는 실수 축, ρ = −i sin φ는 아래 (늘 90° 차이)
+       The output amplitudes in one complex plane: τ = cos φ on the real axis, ρ = −i sin φ pointing down (always 90° apart) */
+    const sc = wide ? 44 : 34, pcx = xr + (wide ? 92 : 58), pcy = ym;
+    line(ctx, [[pcx - sc - 6, pcy], [pcx + sc + 6, pcy]], c.line, 1); line(ctx, [[pcx, pcy - sc - 6], [pcx, pcy + sc + 6]], c.line, 1);
+    txt(ctx, "Re", pcx + sc + 8, pcy + 4, { color: c.muted, size: 10 }); txt(ctx, "Im", pcx + 4, pcy - sc - 6, { color: c.muted, size: 10 });
+    if (Math.abs(Math.cos(ph)) > 0.02) arrow(ctx, pcx, pcy, pcx + sc * Math.cos(ph), pcy, c.sig, 2.6);
+    if (Math.sin(ph) > 0.02) arrow(ctx, pcx, pcy, pcx, pcy + sc * Math.sin(ph), c.ok, 2.6);
+    txt(ctx, `τ = ${Math.cos(ph).toFixed(3)}`, pcx, pcy - sc - 20, { color: c.sig, size: 11, mono: true, w: "600", align: "center" });
+    txt(ctx, `ρ = −${Math.sin(ph).toFixed(3)}i`, pcx, pcy + sc + 22, { color: c.ok, size: 11, mono: true, w: "600", align: "center" });
+    txt(ctx, tr("색의 진하기 = 세기 · 오른쪽 = 출구 amplitude", "colour strength = intensity · right: output amplitudes"), w - 4, cH - 2, { color: c.muted, size: 10.5, align: "right" });
+    /* (나) φ에 따른 곡선 / (b) curves versus φ */
+    const y0 = cH + 14, gw = wide ? w * 0.6 : w, gh = wide ? h - y0 : 262;
+    const box = { l: 44, t: y0 + (wide ? 40 : 54), w: gw - 58, h: gh - (wide ? 82 : 96) };
+    const { X, Y } = axes(ctx, c, box, [0, 180], [0, 1.05], { xt: [0, 45, 90, 135, 180].map(v => [v, v + "°"]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("coupling 각 φ", "coupling angle φ") });
+    wrapTxt(ctx, tr("파랑 T = cos²φ · 초록 R = sin²φ · 빨강 P(1,1) = cos²2φ · 보라 점선 P(2,0) = P(0,2) = ½ sin²2φ · 빨간 점 = 50:50, P(1,1) = 0", "blue T = cos²φ · green R = sin²φ · red P(1,1) = cos²2φ · violet dashed P(2,0) = P(0,2) = ½ sin²2φ · red dots = 50:50, P(1,1) = 0"), 6, y0 + 4, gw - 12, 14, { color: c.muted, size: 10.5 });
+    const curve = (fn, col, wd, dash) => { const p = []; for (let i = 0; i <= 360; i++) { const d = i / 2; p.push([X(d), Y(fn(d * D2R))]); } line(ctx, p, col, wd, dash); };
+    curve(x => Math.cos(x) ** 2, c.sig, 1.8); curve(x => Math.sin(x) ** 2, c.ok, 1.8); curve(x => 0.5 * Math.sin(2 * x) ** 2, c.vio, 1.8, [6, 4]); curve(x => Math.cos(2 * x) ** 2, c.fa, 2.6);
+    [45, 135].forEach(d => dot(ctx, X(d), Y(0), 5, c.fa, c.ink));
+    line(ctx, [[X(S.f), box.t], [X(S.f), box.t + box.h]], c.ink, 1.2, [3, 3]);
+    [[T, c.sig], [R, c.ok], [P11, c.fa], [P20, c.vio]].forEach(([v, col]) => dot(ctx, X(S.f), Y(v), 4.5, col, c.ink));
+    /* (다) 막대 / (c) bars */
+    const bb = wide ? { x: w * 0.62, y: y0, w: w * 0.38 - 4, h: h - y0 } : { x: 0, y: y0 + gh + 6, w, h: h - y0 - gh - 6 };
+    const bxx = { l: bb.x + 34, t: bb.y + 40, w: bb.w - 42, h: bb.h - 82 };
+    const g = axes(ctx, c, bxx, [0, 5.6], [0, 1.05], { xt: [], yt: [0, 0.5, 1].map(v => [v, v.toFixed(1)]) });
+    const bars = [[0, "T", T, c.sig], [1, "R", R, c.ok], [2.6, "(2,0)", P20, c.vio], [3.6, "(1,1)", P11, c.fa], [4.6, "(0,2)", P20, c.vio]];
+    bars.forEach(([x, nm, v, col]) => { ctx.fillStyle = col; ctx.fillRect(g.X(x + 0.15), g.Y(v), g.X(0.7) - g.X(0), g.Y(0) - g.Y(v));
+      txt(ctx, v.toFixed(3), g.X(x + 0.5), g.Y(v) - 5, { color: c.ink, size: 10.5, align: "center", mono: true });
+      txt(ctx, nm, g.X(x + 0.5), g.Y(0) + 15, { color: c.ink, size: 11, align: "center", mono: true, w: "700" }); });
+    txt(ctx, tr("photon 하나 |1,0⟩", "one photon |1,0⟩"), g.X(1), g.Y(0) + 31, { color: c.muted, size: 10.5, align: "center" });
+    txt(ctx, tr("photon 둘 |1,1⟩", "two photons |1,1⟩"), g.X(4.1), g.Y(0) + 31, { color: c.muted, size: 10.5, align: "center" });
+    wrapTxt(ctx, tr(`φ = ${S.f.toFixed(1)}°에서의 확률`, `probabilities at φ = ${S.f.toFixed(1)}°`), bb.x + 4, bb.y + 4, bb.w - 8, 14, { color: c.muted, size: 10.5 });
+  });
+  function upd(repaint = true) {
+    const ph = S.f * D2R, ta = Math.cos(ph), rs = Math.sin(ph), T = ta * ta, R = rs * rs, P11 = Math.cos(2 * ph) ** 2, P20 = 0.5 * Math.sin(2 * ph) ** 2;
+    const note = Math.abs(S.f - 45) < 0.3 || Math.abs(S.f - 135) < 0.3 ? tr("\n50:50 coupler: 두 photon이 늘 같은 guide로 나간다. coincidence 없음.", "\n50:50 coupler: the two photons always leave in the same guide. No coincidences.")
+      : Math.abs(S.f - 90) < 0.3 ? tr("\n완전한 교환 (T = 0): 두 photon이 모두 guide를 바꿔 다시 하나씩. P(1,1) = 1.", "\nFull swap (T = 0): both photons change guide and leave one per guide again. P(1,1) = 1.") : "";
+    $("rK").textContent = `φ = ${S.f.toFixed(1)}°: τ = cos φ = ${ta.toFixed(3)}, ρ = −i sin φ = −${rs.toFixed(3)}i → T = ${T.toFixed(3)}, R = ${R.toFixed(3)}\n` +
+      `${tr("photon 둘", "two photons")}: cos 2φ |1,1⟩ − i sin 2φ (|2,0⟩ + |0,2⟩)/√2 → P(1,1) = cos²2φ = ${P11.toFixed(3)}, P(2,0) = P(0,2) = ½ sin²2φ = ${P20.toFixed(3)}\n` +
+      `${tr("2절과 비교", "check with §2")}: (T − R)² = ${((T - R) ** 2).toFixed(3)}, 2RT = ${(2 * R * T).toFixed(3)}` + note;
+    if (repaint) paint(f);
+  }
+  const sl = bindRange("iKf", "oKf", v => v.toFixed(1) + "°", v => { S.f = v; upd(); });
+  bindSeg("gKf", v => { S.f = +v; sl.value = v; $("oKf").textContent = (+v).toFixed(1) + "°"; upd(); });
+  playLoop(f, $("bKplay"), dt => { S.f = (S.f + 30 * dt) % 180; sl.value = S.f; $("oKf").textContent = S.f.toFixed(1) + "°";
+    document.querySelectorAll("#gKf button").forEach(b => setPressed(b, false)); upd(false); }, [tr("▶ coupler 늘이기", "▶ Grow the coupler"), tr("❚❚ 멈춤", "❚❚ Pause")]);
+  S.f = +sl.value; upd();
+})();
+
+/* ───────────── 4절: delay에 따른 dip / §4 the dip versus delay ───────────── */
 (function () {
   const S = { bw: 20, V: 1, d: 60 };
   const f = fig("cv2", w => (w >= 640 ? 320 : 340), (ctx, w, h, c) => {
@@ -63,7 +324,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.bw = +$("i2b").value; S.V = +$("i2v").value; S.d = +$("i2d").value; upd();
 })();
 
-/* ───────────── 3절: classical 빛의 50% 한계 / §3 the classical 50% limit ───────────── */
+/* ───────────── 5절: classical 빛의 50% 한계 / §5 the classical 50% limit ───────────── */
 (function () {
   const S = { r: 1, run: true, ph: [], sum: 0, sum0: 0, n: 0 };
   const rng = makeRng(909);
@@ -89,7 +350,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.r = +$("i3r").value; for (let k = 0; k < 60; k++) step(0); upd();
 })();
 
-/* ───────────── 4절: 2025년 12월 실제 scan / §4 real December 2025 scans ───────────── */
+/* ───────────── 6절: 2025년 12월 실제 scan / §6 real December 2025 scans ───────────── */
 (function () {
   const S = { k: "S1" };
   const gfit = (F, x) => F.B * (1 - F.V * Math.exp(-4 * Math.LN2 * (x - F.x0) ** 2 / F.w ** 2));
@@ -117,7 +378,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   upd();
 })();
 
-/* ───────────── 6절: 가시도 예산 / §6 visibility budget ───────────── */
+/* ───────────── 8절: 가시도 예산 / §8 visibility budget ───────────── */
 (function () {
   const S = { R: 0.5, p: 10, m: 0.82, a: 0.01 };
   const f = fig("cv6", w => (w >= 640 ? 260 : 280), (ctx, w, h, c) => {
@@ -137,7 +398,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.R = +$("i6r").value; S.p = +$("i6p").value; S.m = +$("i6m").value; S.a = +$("i6a").value; upd();
 })();
 
-/* ───────────── 7절: polarization으로 dip 끄기 / §7 switching the dip off with polarization ───────────── */
+/* ───────────── 9절: polarization으로 dip 끄기 / §9 switching the dip off with polarization ───────────── */
 (function () {
   const S = { phi: 22.5 };
   const f = fig("cv7", w => (stacked(w, 240, 2, 20) ? 500 : 250), (ctx, w, h, c) => {
@@ -158,7 +419,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.phi = +$("i7p").value; upd();
 })();
 
-/* ───────────── 11절: data 분석 / §11 data analysis ───────────── */
+/* ───────────── 13절: data 분석 / §13 data analysis ───────────── */
 (function () {
   const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
   function upd() {
@@ -176,7 +437,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
       out.push(`B. ${k} × ${w} µm → ${(dt * 1e15).toFixed(0)} fs → Δν ${(dn / 1e12).toFixed(2)} THz → Δλ ${dl.toFixed(1)} nm`); }
     $("r11").textContent = out.join("\n");
   }
-  document.querySelectorAll("#s11 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s11 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
+  document.querySelectorAll("#s13 input").forEach(el => el.addEventListener("input", upd));
+  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s13 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
   upd();
 })();

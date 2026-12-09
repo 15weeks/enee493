@@ -15,20 +15,22 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 11 · PART III</p>
   <h1>QKD - I</h1>
-  <p class="topic">BB84, no-cloning and Eve, single photons from a laser, the Alice/Bob hardware, polarization calibration</p>
-  <p class="lead">Two people can only share secrets over a public line if they first share a secret key. Quantum key distribution (QKD) makes that key out of single photons, so that anyone listening leaves fingerprints in the error rate. This chapter covers the BB84 protocol and the fiber hardware of Lab 3.1: four lasers for H, V, D, A at Alice, four single-photon detectors at Bob, a clock, and the polarization calibration. Chapter 12 turns the recorded time tags into a key. We use the course sample run of 27 October 2025 and the Fall 2025 class runs.</p>
+  <p class="topic">BB84, mutually unbiased bases, the no-cloning theorem and Eve, single photons from a laser, the Alice/Bob hardware, polarization calibration</p>
+  <p class="lead">Two people can only share secrets over a public line if they first share a secret key. Quantum key distribution (QKD) makes that key out of single photons, so that anyone listening leaves fingerprints in the error rate. This chapter covers the BB84 protocol and the fiber hardware of Lab 3.1: four lasers for H, V, D, A at Alice, four single-photon detectors at Bob, a clock, and the polarization calibration. Chapter 12 turns the recorded time tags into a key. We use the course sample run of 27 October 2025 and the Fall 2025 class runs. §3–4 add the theory behind BB84's security from the course lectures: why the two bases must be mutually unbiased, and why no machine can copy a photon.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: one-time pad, BB84, Eve, single photons, hardware, calibration, timing, experiment" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: one-time pad, BB84, mutually unbiased bases, no-cloning, Eve, single photons, hardware, calibration, timing, experiment" style="font-family: var(--sans);">
       <defs><marker id="m11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
       <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="72" font-size="14" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">m ⊕ k</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Why a key</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">one-time pad · §1</text></g></a>
       <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="62" font-size="16" text-anchor="middle" fill="var(--ink)">↔ ↕ ⤢ ⤡</text><text x="70" y="84" font-size="11" text-anchor="middle" fill="var(--muted)">same basis → keep</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② BB84</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§2</text></g></a>
-      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--fa)">25%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Eve leaves errors</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">no-cloning · §3</text></g></a>
-      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="30" y="56" width="16" height="36" fill="var(--muted)"/><rect x="56" y="70" width="16" height="22" fill="var(--vio)"/><rect x="82" y="84" width="16" height="8" fill="var(--fa)"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Weak laser pulses</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">Poisson μ · §4</text></g></a>
-      <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="66" y="66" font-size="11" text-anchor="middle" fill="var(--ink)">Alice → fiber → Bob</text><text x="66" y="84" font-size="11" text-anchor="middle" fill="var(--muted)">4 lasers · 4 SPDs</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Hardware</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§5–6</text></g></a>
-      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m11a)"/><path d="M310 82H322" marker-end="url(#m11a)"/><path d="M464 82H476" marker-end="url(#m11a)"/><path d="M618 82H630" marker-end="url(#m11a)"/></g>
-      <a href="#s7"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Calibration in real data: QBER 1.8% (H/V 3.3%, D/A 0.9%)</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">sent × detected table, 27 October 2025 · §7–8</text></a>
-      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 3.1</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="70" y="66" font-size="13" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">|⟨D|H⟩|² = ½</text><text x="70" y="86" font-size="11" text-anchor="middle" fill="var(--muted)">other basis → coin flip</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Two bases</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">unbiased · §3</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="70" y="70" font-size="16" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">x = x²</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ No copies</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">no-cloning · §4</text></g></a>
+      <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="66" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--fa)">25%</text><text x="66" y="110" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Eve leaves errors</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">intercept-resend · §5</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m11a)"/><path d="M310 82H322" marker-end="url(#m11a)"/><path d="M464 82H476" marker-end="url(#m11a)"/><path d="M618 82H630" marker-end="url(#m11a)"/><path d="M166 178H176" marker-end="url(#m11a)"/><path d="M328 178H338" marker-end="url(#m11a)"/><path d="M570 178H580" marker-end="url(#m11a)"/></g>
+      <a href="#s6"><rect x="16" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="91" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Weak laser pulses</text><text x="91" y="192" font-size="10.5" text-anchor="middle" fill="var(--sig)">Poisson μ · §6</text></a>
+      <a href="#s7"><rect x="178" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="253" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Hardware</text><text x="253" y="192" font-size="10.5" text-anchor="middle" fill="var(--sig)">4 lasers · 4 SPDs · §7–8</text></a>
+      <a href="#s9"><rect x="340" y="144" width="230" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="455" y="172" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Calibration: QBER 1.8%</text><text x="455" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">H/V 3.3%, D/A 0.9% · §9–10</text></a>
+      <a href="#s11"><rect x="582" y="144" width="182" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="673" y="168" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 3.1</text><text x="673" y="186" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup · procedure · analysis</text><text x="673" y="202" font-size="10.5" text-anchor="middle" fill="var(--sig)">§11–13</text></a>
     </svg>
   </div>
 </header>
@@ -68,7 +70,7 @@
     <p class="h">EXAMPLE: the 27 October 2025 sample run</p>
     <div class="eq" data-tex="35{,}505 \text{ detections} \;\to\; 17{,}941 \text{ same basis} = 50.5\%"></div>
     <div class="mean"><b>→ Meaning.</b> Exactly the half expected. Chapter 12 follows these 17,941 bits through error estimation and correction to an encrypted message.</div>
-    <p class="note">Bit rule: the course code (BobExtractKey.py) maps H, D → 1 and V, A → 0. The procedure text and one code comment describe other assignments. Any rule works as long as Alice and Bob use the same one.</p>
+    <p class="note">Bit rule: the course code (BobExtractKey.py) maps H, D → 1 and V, A → 0. The lecture slides use the opposite labels (H, D → 0; V, A → 1; same pairing of H with D), and the procedure text and one code comment describe other assignments. Any rule works as long as Alice and Bob use the same one; this page follows the code.</p>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>New photons: about half the rows are kept (green).</li><li>Kept rows: Bob's bit always equals Alice's.</li><li>Turn on <b>Eve</b> (intercept and resend): some kept rows turn red.</li></ol></div>
@@ -84,36 +86,124 @@
 
 <!-- 3 -->
 <section id="s3">
-  <h2 data-short="No-cloning and Eve"><span class="no">3</span>No-cloning and Eve</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>Why can't Eve simply copy each photon, measure the copy and pass the original on?</p></div>
+  <h2 data-short="Unbiased bases"><span class="no">3</span>Why two bases: mutually unbiased bases</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A D photon measured in H/V gives a random answer. Where does that ½ come from, and what makes H/V and D/A the right pair of bases for BB84?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>no-cloning</dt><dd>No device can copy an unknown quantum state (Wootters–Zurek, Dieks, 1982).</dd>
+    <dt>|ψ⟩ (ket)</dt><dd>A polarization state written as a column vector (the Jones vector of chapter 4 §1), e.g. |H⟩ = (1, 0)ᵀ.</dd>
+    <dt>⟨ψ| (bra)</dt><dd>The same vector written as a row, with every entry complex-conjugated.</dd>
+    <dt>⟨b|a⟩</dt><dd><b>inner product</b>: bra times ket, one number. |⟨b|a⟩|² is the probability of result b for a photon sent as a (Born rule, chapter 4 §11).</dd>
+    <dt>MUB</dt><dd><b>mutually unbiased bases</b>: every state of one basis gives each result of the other basis with the same probability (½ for a qubit).</dd>
+    <dt>Z, X</dt><dd>The lecture's names for the H/V ("+") and D/A ("×") bases.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} P(b \mid a) = |\langle b|a\rangle|^2: \qquad \Cb{|H\rangle = \begin{pmatrix}1\\0\end{pmatrix},\ \ |V\rangle = \begin{pmatrix}0\\1\end{pmatrix}}, \qquad \Cv{|D\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\ \ |A\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}} \\ \text{same basis: } \langle H|H\rangle = (1\ \ 0)\begin{pmatrix}1\\0\end{pmatrix} = 1 \to P = 1, \qquad \langle V|H\rangle = (0\ \ 1)\begin{pmatrix}1\\0\end{pmatrix} = 0 \to P = 0 \\ \text{other basis: } \langle D|H\rangle = \tfrac{1}{\sqrt2}(1\ \ 1)\begin{pmatrix}1\\0\end{pmatrix} = \tfrac{1}{\sqrt2}, \qquad \langle A|H\rangle = \tfrac{1}{\sqrt2}(1\ \ {-1})\begin{pmatrix}1\\0\end{pmatrix} = \tfrac{1}{\sqrt2} \;\to\; P = \tfrac12 \end{gathered}"></div>
+  <p class="say">In words: a state is a column vector (a ket). Written as a row with every entry complex-conjugated it becomes a bra, and bra times ket is one number, the inner product. The probability of a result is the squared magnitude of the inner product between the state that result stands for and the state that was sent. Inside one basis the two states are orthogonal, so the result is certain: H always gives H. Across H/V and D/A every pair overlaps by 1/√2, so every result has probability ½: a measurement in H/V tells nothing about a D/A bit, and the other way round. Two bases with this property are called mutually unbiased. On the Poincaré sphere (chapter 4 §5) the same rule reads P(b | a) = (1 + <b>a</b>·<b>b</b>)/2 for the Stokes vectors <b>a</b> and <b>b</b>, so unbiased bases are perpendicular axes. R/L is perpendicular to both H/V and D/A: it is the third unbiased basis on the lecture slide. A result that is right only half the time carries no information about Alice's bit: zero mutual information (chapter 12 §8).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: what the ½ costs and what it buys (Mark's lecture, slide 5)</p>
+    <div class="eq" data-tex="\begin{gathered} \text{error before sifting} = \underbrace{\tfrac12}_{\text{same basis}} \times 0 + \underbrace{\tfrac12}_{\text{other basis}} \times \tfrac12 = 25\%, \qquad \text{Eve with random bases: also } 25\% \text{ wrong} \\ \text{three bases (H/V, D/A, R/L):}\quad \text{kept} = \tfrac13, \qquad \text{full intercept-resend: QBER} = \underbrace{\tfrac23}_{\text{Eve's basis wrong}} \times \tfrac12 = 33.3\% \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Without the basis announcement Bob's bits would be 25% wrong, so sifting is not optional. The same ½ × ½ works against Eve. Guessing bases, she reads 25% of the bits wrong, and every photon she measured in the wrong basis reaches Bob in the wrong basis: that is where the 25% errors of intercept-resend come from (§5). With one basis only, Eve could measure in it, learn every bit and resend it perfectly; two orthogonal states can even be copied (§4). With three unbiased bases (the six-state protocol, Bruß 1998) only ⅓ of the clocks survive sifting, but Eve's basis is wrong ⅔ of the time and full intercept-resend leaves 33.3% errors instead of 25%: "to make eavesdropping even more difficult", as the slide says. Real analyzers are only close to unbiased: on 27 October the photons sent as H split 2,395 : 683 between Bob's D and A detectors (§9). Those clocks are discarded in sifting.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶: the table fills cell by cell, and the text under the figure shows the row-times-column arithmetic and the two points on the sphere.</li><li>Click any cell. Same basis: the two points are equal or opposite on the sphere, so P = 1 or 0. Other basis: they are 90° apart, so P = ½.</li><li>Switch to three bases: R/L joins, every cell outside the diagonal blocks is still ½, and the readout shows ⅓ kept and 33.3% for intercept-resend.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gUb"><span>bases</span><button type="button" data-v="2" aria-pressed="true">2 (BB84)</button><button type="button" data-v="3" aria-pressed="false">3 (six-state)</button></div>
+      <button type="button" id="bUplay" aria-pressed="false">▶ Fill the table</button>
+    </div>
+    <canvas id="cvU" aria-label="Probability table: rows are the states Alice sends, columns the results Bob can get in each basis, each cell the squared inner product; beside it the Poincaré sphere with the two states of the selected cell"></canvas>
+    <div class="read" id="rU" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slides 12, 13, 16, 17 (unbiased bases, state vectors, inner products, wrong-basis results); Brief Intoduction to QKD.pptx slide 12 (H−V, D−A, R−L); QKD Lecture (Mark, version 24Sept26) slides 4–5. Numbers: tools/ch11_theory_numbers.py.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> P = |⟨b|a⟩|². H/V and D/A are mutually unbiased (every cross-basis probability is ½), so a wrong-basis result is a coin flip, for Bob and for Eve alike.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Why no copies"><span class="no">4</span>Why a photon cannot be copied: the no-cloning theorem</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With a perfect copier Eve could keep a copy of every photon, measure copies in both bases, and pass the original on untouched. Why can no such machine exist?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>⊗</dt><dd><b>tensor product</b>: two separate photons written as one state. (a, b)ᵀ ⊗ (c, d)ᵀ = (ac, ad, bc, bd)ᵀ, the amplitudes of HH, HV, VH, VV (chapter 10 §1).</dd>
+    <dt>|ψ, e⟩</dt><dd>Short for |ψ⟩₁ ⊗ |e⟩₂. For such products the inner product splits: ⟨ψ, e|φ, e⟩ = ⟨ψ|φ⟩⟨e|e⟩.</dd>
+    <dt>|e⟩</dt><dd>The blank photon that is to become the copy (any fixed state; "empty" on the slides).</dd>
+    <dt>Û, Û†</dt><dd>The copier as a matrix, and its conjugate transpose. Every physical operation is <b>unitary</b>, Û†Û = 1: it keeps the length of every state and the inner product of every pair.</dd>
+    <dt>entangled</dt><dd>A two-photon state that is not a product of two one-photon states (chapter 10 §1).</dd>
+    <dt>fidelity</dt><dd>|⟨wanted|made⟩|²: the probability that what a machine made passes a test for what was wanted.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \text{copier: } \hat U\big(|\psi\rangle_1 \otimes |e\rangle_2\big) = |\psi\rangle_1 \otimes |\psi\rangle_2 \quad \text{for every } |\psi\rangle \\ \text{linear: } \hat U\big[(c_1|\psi_1\rangle + c_2|\psi_2\rangle) \otimes |e\rangle\big] = c_1\,\hat U|\psi_1, e\rangle + c_2\,\hat U|\psi_2, e\rangle \end{gathered}"></div>
+  <p class="say">In words: a copier takes the photon |ψ⟩ and a blank |e⟩ and returns the original and a copy, for every |ψ⟩ (slides 4–5). With copies Eve could measure H/V on one and D/A on another and learn the state, as anyone can with bright classical light (chapter 4 §11). Quantum mechanics allows only unitary matrices as operations, and a matrix is linear: it acts on a sum term by term (second line). Linearity alone already breaks the copier.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: a machine that copies H and V (slides 6–7)</p>
+    <div class="eq" data-tex="\begin{gathered} H \otimes e = \begin{pmatrix}1\\0\end{pmatrix} \otimes \begin{pmatrix}r\\s\end{pmatrix} = \begin{pmatrix}r\\s\\0\\0\end{pmatrix} \to \begin{pmatrix}1\\0\\0\\0\end{pmatrix} = HH, \qquad V \otimes e = \begin{pmatrix}0\\0\\r\\s\end{pmatrix} \to \begin{pmatrix}0\\0\\0\\1\end{pmatrix} = VV \\ D \otimes e = \tfrac{1}{\sqrt2}(H + V) \otimes e \;\xrightarrow{\ \text{linear}\ }\; \Co{\tfrac{1}{\sqrt2}(HH + VV) = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\\0\\1\end{pmatrix}} \;\neq\; \Cb{D \otimes D = \tfrac12\begin{pmatrix}1\\1\\1\\1\end{pmatrix}} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The machine copies H and V perfectly but turns D into (HH + VV)/√2, the entangled Bell state φ⁺ of chapter 10 §1, not two D photons. Rewritten in the D/A basis it is (DD + AA)/√2: two D's or two A's at random. As a copy of D it passes only half the time, |⟨DD|out⟩|² = 0.500. For A it is worse: the output (HH − VV)/√2 = (DA + AD)/√2 never contains AA, so its fidelity is 0.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE ARGUMENT IS BUILT (step through it)</p><ol class="try"><li>Steps 1 → 5 follow slides 6–9; the text under the figure explains each step with numbers.</li><li>In step 4 move θ: the orange bars (what the machine makes) match the blue bars (two true copies) only at 0°, 90° and 180°.</li><li>Step 5: Eve puts this machine on the line. Read Bob's error in each basis and what Eve learns.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gKstep"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 copy H</button><button type="button" data-v="2" aria-pressed="false">2 copy V</button><button type="button" data-v="3" aria-pressed="false">3 feed D</button><button type="button" data-v="4" aria-pressed="true">4 any angle</button><button type="button" data-v="5" aria-pressed="false">5 Eve uses it</button></div>
+      <label>input angle θ <input type="range" id="iKt" min="0" max="180" step="1" value="45"><output id="oKt"></output></label>
+    </div>
+    <canvas id="cvK" aria-label="The H/V copier: amplitudes of HH, HV, VH and VV that the machine makes next to those of two true copies, the fidelity versus input angle, and Bob's error per basis when Eve uses the machine"></canvas>
+    <div class="read" id="rK" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slides 2 and 4–9 (formalism, copier, the H/V example, linearity, "perfect copies can not be made"); ENEE 789Q Lecture 20 slides 2–5. Numbers: tools/ch11_theory_numbers.py.</p>
+  </div>
+  <p class="say">In words: the example is not the fault of one design. Suppose any machine copies two states ψ and φ. Write both copy equations and take their inner product: the bra of the first times the second (slide 8). On the left, Û†Û = 1 drops out and ⟨e|e⟩ = 1, leaving ⟨ψ|φ⟩. On the right the two copies give ⟨ψ|φ⟩ twice. So the overlap x = ⟨ψ|φ⟩ must equal its own square, and x = x² has only two solutions: x = 0 (orthogonal states) or x = 1 (the same state). In pictures: a unitary is a rotation of the state space, so it keeps the angle between two states, while copying would square their overlap and pull them apart (H and D: from 45° to 60°).</p>
+  <div class="eq" data-tex="\begin{gathered} \hat U|\psi, e\rangle = |\psi, \psi\rangle, \qquad \hat U|\varphi, e\rangle = |\varphi, \varphi\rangle \\ \langle\psi, e|\,\hat U^\dagger \hat U\,|\varphi, e\rangle = \langle\psi, \psi|\varphi, \varphi\rangle \;\Rightarrow\; \Co{\langle\psi|\varphi\rangle\,\langle e|e\rangle} = \Cb{\langle\psi|\varphi\rangle\,\langle\psi|\varphi\rangle} \;\Rightarrow\; \Co{x} = \Cb{x^2} \;\Rightarrow\; x = 0 \ \text{or}\ x = 1 \end{gathered}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move the angle between ψ and φ: the orange dot (what any unitary gives) and the blue dot (what two copies need) meet only at 0° and 90°.</li><li>H and D (45°): the overlap is 0.707 before; copies would need 0.500, an angle of 60°.</li><li>Press ▶ to sweep the angle and watch the gap open and close.</li></ol></div>
+    <div class="ctl">
+      <label>angle between ψ and φ <input type="range" id="iPd" min="0" max="90" step="0.5" value="45"><output id="oPd"></output></label>
+      <div class="seg" id="gPd"><span>pair</span><button type="button" data-v="0" aria-pressed="false">same</button><button type="button" data-v="45" aria-pressed="true">H and D</button><button type="button" data-v="90" aria-pressed="false">H and V</button></div>
+      <button type="button" id="bPplay" aria-pressed="false">▶ Sweep</button>
+    </div>
+    <canvas id="cvP" aria-label="Two state vectors at an angle, the angle any unitary keeps and the larger angle two copies would need; overlap after versus overlap before with the line y equals x and the curve y equals x squared"></canvas>
+    <div class="read" id="rP" aria-live="polite"></div>
+    <p class="src">Course source: Intoduction to QKD.pptx slide 8 ("General proof"); ENEE 789Q Lecture 20 slide 4. Angles are between Jones vectors (half the angle on the Poincaré sphere). Numbers: tools/ch11_theory_numbers.py.</p>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: Eve builds the H/V copier anyway (slide 9: "perfect copies can not be made", "errors in transmission")</p>
+    <div class="eq" data-tex="\begin{gathered} \text{H, V sent: Bob's photon untouched} \to 0\%, \qquad \text{D, A sent: Bob's photon alone is unpolarized} \to 50\% \\ \text{QBER} = \tfrac12 \times 0 + \tfrac12 \times \tfrac12 = 25\%, \qquad I_{AE} = \tfrac12 \times 1 + \tfrac12 \times 0 = 0.5 \text{ bit per sifted bit} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> H and V alone are orthogonal, so they can be copied: a protocol with one basis would be open to a silent copier. That is why BB84 needs the second, unbiased basis (Question 1 in §14). With it, this copier leaves Bob 25% errors and gives Eve all of the H/V bits and nothing about the D/A bits: the same point as full intercept-resend in chapter 12 §9. Every copying attempt leaves errors, and what Eve learns is tied to the error rate: "this is the basis of QKD" (slide 9). Machines that make two imperfect copies do exist; chapter 12 §10 finds the best ones and the 14.6% and 11% limits.</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> A unitary keeps overlaps; a copier would square them (x = x²), so only identical or orthogonal states can be copied. One basis could be copied, two unbiased bases cannot: Eve must disturb, and leaves errors.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="No-cloning and Eve"><span class="no">5</span>No-cloning and Eve</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Eve cannot copy (§4), so she has to measure. How many errors does that leave, and what does a plain polarizer in the line do?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>no-cloning</dt><dd>No device can copy an unknown quantum state (Wootters–Zurek, Dieks, 1982; proof in §4).</dd>
     <dt>intercept-resend</dt><dd>Eve measures in a random basis and sends Bob a new photon in the state she found.</dd>
+    <dt>α, ψ</dt><dd>Polarizer angle, and the latitude of the state it passes off the H-D-V-A circle of Bob's sphere (ψ = 0 when Alice's states are linear at the polarizer).</dd>
+    <dt>a, e</dt><dd>Stokes vectors (points on the sphere) of Alice's state and of the polarizer's state. A photon gets through with probability T = (1 + a·e)/2 (Malus's law) and then leaves as e.</dd>
   </dl></div>
   <div class="eq" data-tex="\text{QBER}_{\text{Eve}} = f \times \underbrace{\tfrac12}_{\text{wrong basis}} \times \underbrace{\tfrac12}_{\text{Bob then wrong}} = \frac{f}{4}"></div>
-  <p class="say">In words: Eve must measure, because she cannot copy. Half the time she picks the wrong basis, destroys Alice's state and resends the wrong one; Bob, in Alice's basis, then gets a random answer, wrong half the time. If she does this to a fraction f of the photons, she adds f/4 to the error rate. Alice and Bob compare a sample of their key (chapter 12) and abort if the error is too high. The course uses 13% as the alarm level; the textbook security limit for BB84 with one-way error correction is about 11%.</p>
+  <p class="say">In words: Eve must measure, because she cannot copy (§4). Half the time she picks the wrong basis, destroys Alice's state and resends the wrong one; Bob, in Alice's basis, then gets a random answer, wrong half the time. If she does this to a fraction f of the photons, she adds f/4 to the error rate. Alice and Bob compare a sample of their key (chapter 12) and abort if the error is too high. The course uses 13% as the alarm level; the textbook security limit for BB84 with one-way error correction is about 11%.</p>
   <div class="calc">
     <p class="h">EXAMPLE: a polarizer in the air gap (Fall 2025 class)</p>
     <div class="eq" data-tex="\text{normal runs: } 0.9\%,\ 1.3\%,\ 0.9\%, \qquad \text{polarizer inserted: } 47\%"></div>
     <div class="mean"><b>→ Meaning.</b> A polarizer is a crude Eve: every photon that gets through leaves in one fixed linear state. If Alice's four states are linear at the polarizer, the error is 25% at any polarizer angle. Alice calibrated at the polarimeter, then her fiber was moved to the air gap, so her states can be elliptical there (Bob's calibration hides this). Then the polarizer's state lies off the H-D-V-A circle of Bob's sphere, by a latitude ψ, and the error rises toward 50%: QBER = ½ − cos²ψ / 4. The class's 47% fits ψ ≈ 70°. Either way the alarm goes off.</div>
   </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: the polarizer's other fingerprints (Intoduction to QKD.pptx, slide 51)</p>
+    <div class="eq" data-tex="\begin{gathered} \Cb{\text{QBER}_{H/V} = \tfrac12\big(1 - \cos^2\psi\,\cos^2 2\alpha\big)}, \qquad \Cv{\text{QBER}_{D/A} = \tfrac12\big(1 - \cos^2\psi\,\sin^2 2\alpha\big)}, \qquad \text{mean} = \tfrac12 - \tfrac{\cos^2\psi}{4} \\ \text{H polarizer } (\alpha = 0,\ \psi = 0):\ \Cb{0\%} \text{ and } \Cv{50\%} \to 25\%, \qquad \bar T = \tfrac14 \textstyle\sum_a \tfrac{1 + \mathbf a \cdot \mathbf e}{2} = \tfrac12, \qquad \mu:\ 1.036\ (\text{run 1}) \to 0.118\ (\text{polarizer}) \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The total does not depend on α, but the split between the bases does. An H polarizer leaves the H/V bits perfect and makes every D/A bit a coin flip; at α = 22.5° both bases show 25%; for the class's ψ = 69.7° the split at α = 0 is 44.0% and 50.0%. Every photon that reaches Bob left the polarizer in the state e, so Eve knows its polarization; with a fixed H polarizer every kept H/V bit is a 1 (H passes, V is blocked), and the key is not even random. The polarizer also removes on average half of Alice's photons, for any α and ψ (the four a's add up to zero), so the count rate drops. In the Fall 2025 class the empty clocks went from 35.5% (run 1) to 88.8% (polarizer run), so μ fell from 1.036 to 0.118 (§6): a factor 0.114, i.e. 6.4 dB more loss than an ideal polarizer, presumably its insertion loss and the realigned air gap if nothing else changed between the two runs. Eve could hide the drop by removing part of the deliberate attenuation (ND 0.3 is a factor 2.00) or by turning the polarizer at random (slide 51). The error rate stays: it is the reliable alarm.</div>
+  </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Intercept fraction 0 → 1: QBER rises to 25%.</li><li>Polarizer with ψ = 0: turn α, the error stays 25% (only which states pass changes).</li><li>Raise ψ: up to 50%; ψ ≈ 70° gives the class's 47%.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Intercept fraction 0 → 1: QBER rises to 25%.</li><li>Polarizer with ψ = 0: turn α, the error stays 25% (only which states pass changes).</li><li>Raise ψ: up to 50%; ψ ≈ 70° gives the class's 47%.</li><li>Bottom panel: turn α and watch the errors move between the H/V and D/A bases while their mean stays put.</li></ol></div>
     <div class="ctl">
       <label>intercept fraction f <input type="range" id="i3f" min="0" max="1" step="0.01" value="0.4"><output id="o3f"></output></label>
       <label>polarizer angle α <input type="range" id="i3a" min="0" max="180" step="1" value="0"><output id="o3a"></output></label>
       <label>latitude ψ of the polarizer state <input type="range" id="i3b" min="0" max="90" step="1" value="0"><output id="o3b"></output></label>
     </div>
-    <canvas id="cv3" aria-label="QBER versus intercepted fraction with the 11 and 13 percent alarm lines; polarizer QBER versus latitude with the real class values"></canvas>
+    <canvas id="cv3" aria-label="QBER versus intercepted fraction with the 11 and 13 percent alarm lines; polarizer QBER versus latitude with the real class values; polarizer error in each basis versus polarizer angle"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
-    <p class="src">Data: Fall 2025 QKD lab report (Student-report/…/Module 3, no names): raw-key BER from Step 6 for runs 1, 2, 5 and the polarizer run. Model: tools/ch11_data.py.</p>
+    <p class="src">Data: Fall 2025 QKD lab report (Student-report/…/Module 3, no names): raw-key BER from Step 6 for runs 1, 2, 5 and the polarizer run. Model: tools/ch11_data.py; per-basis errors and transmission (Intoduction to QKD.pptx slide 51): tools/ch11_theory_numbers.py.</p>
   </div>
-  <p class="key"><b>One line to remember.</b> Eve cannot copy, so she must measure; full intercept-resend adds 25% errors. Above ~11–13%, abort.</p>
+  <p class="key"><b>One line to remember.</b> Eve cannot copy (§4), so she must measure: full intercept-resend adds 25% errors, a polarizer 25% to 50%, split between the bases by its angle. Above ~11–13%, abort.</p>
 </section>
 
-<!-- 4 -->
-<section id="s4">
-  <h2 data-short="Weak pulses: Poisson"><span class="no">4</span>Single photons from a laser: Poisson statistics</h2>
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Weak pulses: Poisson"><span class="no">6</span>Single photons from a laser: Poisson statistics</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Alice uses attenuated laser pulses, not true single photons. How often does a pulse hold zero, one or two photons?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>μ</dt><dd>Mean photon number per pulse (here: mean number of <b>detections</b> per clock at Bob).</dd>
@@ -139,9 +229,9 @@
   <p class="key"><b>One line to remember.</b> Weak laser pulses are Poisson: μ = −ln P(0). Keep μ low enough that multiples stay small.</p>
 </section>
 
-<!-- 5 -->
-<section id="s5">
-  <h2 data-short="Alice's transmitter"><span class="no">5</span>Alice's transmitter</h2>
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Alice's transmitter"><span class="no">7</span>Alice's transmitter</h2>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 250" role="img" aria-label="Alice: Digilent pattern generator drives five laser drivers; four 800 nm lasers with polarization controllers are combined 4 to 1, attenuated in an air gap and sent to Bob; a fifth laser sends the clock on a second fiber" style="font-family: var(--sans);">
       <defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -165,11 +255,16 @@
       <text x="16" y="244" font-size="10.5" fill="var(--muted)">Each laser: 800 nm, single-mode fiber (keeps polarization pure). Single-mode 4:1 coupler keeps the four states. Clock goes unattenuated.</text>
     </svg>
   </div>
-  <p class="say">In words: the pattern generator fires one of four lasers per clock, following a 512-step pseudo-random list (it loops; a weakness accepted for teaching). Fiber paddles (three loops: λ/4–λ/2–λ/4, Thorlabs FPC560) set each laser to its polarization. The air gap with an ND 2.5 filter brings the pulses down to ~0.4 detections per clock, and is also where Eve's polarizer goes.</p>
+  <p class="say">In words: the pattern generator fires one of four lasers per clock, following a 512-step pseudo-random list (it loops; a weakness accepted for teaching). Fiber paddle controllers (Thorlabs FPC560: three paddles wound with 2, 4 and 2 loops of fiber; bending makes each coil a waveplate, so they act as λ/4, λ/2, λ/4, chapter 4 §10) set each laser to its polarization. The air gap with an ND 2.5 filter brings the pulses down to ~0.4 detections per clock, and is also where Eve's polarizer goes.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: how much loss does Alice need? (an order-of-magnitude photon budget)</p>
+    <div class="eq" data-tex="\begin{gathered} N = \frac{P}{f\,h\nu} = \frac{10\ \mu\text{W}}{25\ \text{kHz} \times 2.48\times10^{-19}\ \text{J}} = 1.61\times10^{9} \text{ photons per pulse} \;\Rightarrow\; \frac{\mu}{N} = \frac{0.418}{1.61\times10^{9}} = 2.6\times10^{-10}\ \ (-95.9\ \text{dB}) \\ \underbrace{-25.0\ \text{dB}}_{\text{ND 2.5}}\ \underbrace{-2.2\ \text{dB}}_{\eta_{\text{det}} \approx 0.6} \;\Rightarrow\; \text{air gap} \approx -68.6\ \text{dB}; \qquad \eta_{\text{gap}} = \frac{1}{1 + (d/2z_R)^2},\ \ z_R = \frac{\pi w_0^2}{\lambda} = 24.5\ \mu\text{m},\ d = 100\ \text{mm} \;\Rightarrow\; -66.2\ \text{dB} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The −20 dBm (10 µW) is the polarimeter reading of one laser pulsing at the 25 kHz clock (apparatus slide 31), taken after the 4:1 coupler, so the coupler's loss is already in it. To get μ = 0.418 (27 October 2025) the rest of the line must pass only 2.6 × 10⁻¹⁰ of the photons. ND 2.5 and the detectors (efficiency about 0.6, assumed) account for 27.2 dB; the air gap must do the rest. Model it as two bare single-mode fiber ends 100 mm apart (apparatus slide 19) with a mode diameter of 5.0 µm (assumed): the beam leaving one fiber has spread to a radius of 10.2 mm at the other, whose core collects only 2.41 × 10⁻⁷ of it. That predicts μ ≈ 0.74 (0.53–0.93 for a mode diameter of 4.6–5.3 µm), against 0.418 and 1.036 (Fall 2025 run 1) measured: the right order of magnitude, and no better can be expected, since a 3.4° tilt or a 6.0 mm offset of one fiber end halves the coupling. One apparatus slide says ND 2, which would give 3.16 times more photons; the procedure and this page use ND 2.5.</div>
+  </div>
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch11/alice-board.jpg" alt="Alice breadboard with lasers, paddles and pattern generator"><figcaption>Alice's breadboard: lasers, polarization paddles, 4:1 coupler, drivers.<span class="src">Source: QKD apparatus and procedures slides (25 Oct 2025), slide 5</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/digilent.jpg" alt="Digilent Analog Discovery 2"><figcaption>Digilent AD2 pattern generator: 5-bit words (H, V, D, A, clock).<span class="src">Source: same slides, slide 13</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch11/pol-paddles.jpg" alt="Fiber polarization paddles"><figcaption>Three-paddle fiber polarization controllers: any point on the Poincaré sphere.<span class="src">Source: slide 17</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch11/pol-paddles.jpg" alt="Fiber polarization paddles"><figcaption>Three-paddle fiber polarization controllers (2, 4, 2 loops): any point on the Poincaré sphere.<span class="src">Source: slide 17</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/combiner.jpg" alt="Thorlabs 4 to 1 fiber coupler"><figcaption>Single-mode 4:1 coupler combines the four channels.<span class="src">Source: slide 18</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/airgap.jpg" alt="Free-space air gap with filter wheel"><figcaption>Air-gap attenuator with filter wheel (ND 2.5).<span class="src">Source: slide 19</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/laser-pulse.jpg" alt="Scope traces of trigger and laser current"><figcaption>Driver trigger (yellow) and laser current pulse (blue).<span class="src">Source: slide 10</span></figcaption></figure>
@@ -177,9 +272,9 @@
   <p class="key"><b>One line to remember.</b> Four lasers = four states; paddles set them; ND 2.5 makes them weak; a fifth laser carries the clock.</p>
 </section>
 
-<!-- 6 -->
-<section id="s6">
-  <h2 data-short="Bob's receiver"><span class="no">6</span>Bob's receiver and the time tagger</h2>
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Bob's receiver"><span class="no">8</span>Bob's receiver and the time tagger</h2>
   <div class="stage mapstage short">
     <svg viewBox="0 0 780 200" role="img" aria-label="Bob: a 50 to 50 splitter chooses the basis; each path has a polarization controller and polarization beam splitter feeding two detectors; a clock receiver gates the detectors and feeds the time tagger" style="font-family: var(--sans);">
       <path d="M20 100H120" stroke="#e46c1a" stroke-width="2"/><text x="20" y="90" font-size="10.5" fill="var(--ink)">from Alice</text>
@@ -197,18 +292,30 @@
     </svg>
   </div>
   <p class="say">In words: Bob does not choose a basis: a 50:50 splitter does it for him, photon by photon. Each half goes through a paddle controller and a polarizing beam splitter, whose two outputs feed two single-photon detectors. The clock receiver gives the time tagger a reference and gates the detectors on only around the expected pulse, which cuts dark counts. The time tagger stamps every event to picoseconds; the file holds channel numbers and times.</p>
+  <p class="say">How the D/A arm measures in D/A: a PBS only sorts H from V. A λ/2 plate mirrors a linear polarization about its fast axis, so an input at angle φ leaves at 2θ − φ (chapter 4 §3). With the axis at θ = 22.5°, D (45°) leaves as H (0°) and A (−45°) as V (90°): "λ/2 at 22.5° + PBS" is a D/A analyzer, the lecture's "(D, A) polarizing beamsplitter", an H/V PBS turned by 45° (Brief Intoduction to QKD.pptx slide 7; Mark's lecture slide 4). On the Poincaré sphere the plate is a 180° turn about the equator axis halfway between H and D, which swaps H with D and V with A. Bob's fiber D/A arm has no plate: its paddle controller makes the same turn and also undoes the unknown rotation of the link fiber. That is exactly what Bob sets when he minimizes ch4 (A) while Alice sends D (§9).</p>
+  <div class="eq" data-tex="W_{\lambda/2}(\theta) = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix}, \qquad W(22.5^\circ)\,\Cv{|D\rangle} = \tfrac{1}{\sqrt2}\begin{pmatrix}1 & 1 \\ 1 & -1\end{pmatrix} \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix} = \Cb{|H\rangle}, \qquad W(22.5^\circ)\,\Cv{|A\rangle} = \Cb{|V\rangle}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Plate at 0°: D and A each leave 50/50. The PBS alone only sorts H from V.</li><li>Plate at 22.5°: D always leaves by the H port (D detector, ch3), A by the V port (A detector, ch4).</li><li>Plate at 25°: D leaves 5° off H and 0.8% of the D photons reach the A detector, the sin²δ calibration error of §9.</li></ol></div>
+    <div class="ctl">
+      <label>λ/2 plate axis θ <input type="range" id="iWt" min="0" max="90" step="0.5" value="22.5"><output id="oWt"></output></label>
+      <div class="seg" id="gWi"><span>photon</span><button type="button" data-v="H" aria-pressed="false">H</button><button type="button" data-v="V" aria-pressed="false">V</button><button type="button" data-v="D" aria-pressed="true">D</button><button type="button" data-v="A" aria-pressed="false">A</button></div>
+    </div>
+    <canvas id="cvW" aria-label="Polarization dial with the input direction, the half-wave plate axis and the mirrored output direction; bars for the two output ports of the polarizing beam splitter"></canvas>
+    <div class="read" id="rW" aria-live="polite"></div>
+    <p class="src">Course source: Brief Intoduction to QKD.pptx slide 7 (λ/2 plate at 22.5° + PBS); QKD Lecture (Mark, version 24Sept26) slide 4 ("(D,A) polarizing beamsplitter"); apparatus slides 20, 28. Numbers: tools/ch11_theory_numbers.py.</p>
+  </div>
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch11/bob-board.jpg" alt="Bob breadboard"><figcaption>Bob's breadboard.<span class="src">Source: QKD apparatus slides, slide 6</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/bob-pbs.jpg" alt="Fiber polarization beam splitters"><figcaption>Fiber PBSs for H/V and D/A, with the D/A paddles.<span class="src">Source: slide 21</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/spcm4.jpg" alt="Four single photon detectors"><figcaption>Four Excelitas SPCM-AQRH detectors (gated).<span class="src">Source: slide 22</span></figcaption></figure>
     <figure class="photo"><img src="assets/img/ch11/timetagger.jpg" alt="Swabian Time Tagger 20"><figcaption>Swabian Time Tagger 20: inputs 1–4 photons, 5 clock.<span class="src">Source: slide 25</span></figcaption></figure>
   </div>
-  <p class="key"><b>One line to remember.</b> 50:50 splitter = random basis; PBS + 2 SPDs per basis; time tagger records channel + time.</p>
+  <p class="key"><b>One line to remember.</b> 50:50 splitter = random basis; PBS + 2 SPDs per basis (the D/A PBS is an H/V PBS behind a 45° turn); time tagger records channel + time.</p>
 </section>
 
-<!-- 7 -->
-<section id="s7">
-  <h2 data-short="Calibration"><span class="no">7</span>Polarization calibration</h2>
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Calibration"><span class="no">9</span>Polarization calibration</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Fibers twist polarization in unknown ways. How do Alice and Bob agree on what "H" means?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>PAX1000</dt><dd>Thorlabs polarimeter (chapter 4): shows the state on the Poincaré sphere.</dd>
@@ -238,9 +345,9 @@
   <p class="key"><b>One line to remember.</b> Calibrate Alice on the polarimeter, Bob on the counters; residual rotation δ gives errors sin²δ. Then don't touch the fibers.</p>
 </section>
 
-<!-- 8 -->
-<section id="s8">
-  <h2 data-short="Timing and gating"><span class="no">8</span>Timing: clocks, gates and windows</h2>
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Timing and gating"><span class="no">10</span>Timing: clocks, gates and windows</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>How does Bob know which clock a photon belongs to?</p></div>
   <div class="stage mapstage short">
     <svg viewBox="0 0 780 170" role="img" aria-label="Timing: clock pulses every 40 microseconds; the detectors are gated around each pulse; a detection 45 to 600 nanoseconds after a clock is assigned to that clock" style="font-family: var(--sans);">
@@ -266,9 +373,9 @@
   <p class="key"><b>One line to remember.</b> Clock number = pattern step (mod 512). Keep single detections 45–600 ns after a clock.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 3.1)</h2>
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Setup"><span class="no">11</span>Setup (Lab 3.1)</h2>
   <div class="warn"><p class="tag">SAFETY AND CARE (MODULE 3 PROCEDURE)</p><p>800 nm fiber lasers at a few mW: do not look into a live fiber end closer than a few inches; only the air gap has a free beam, at an eye-safe level. Cover Alice and Bob with black cloth and darken the room: room light leaking into fibers creates counts. After calibration, do not touch any fiber except as instructed.</p></div>
   <div class="tbl"><table>
     <caption>Equipment</caption>
@@ -286,9 +393,9 @@
   </table></div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 3.1: calibration and recording)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Procedure"><span class="no">12</span>Procedure (Lab 3.1: calibration and recording)</h2>
   <p class="note">The Module 3 procedure (sections 2.5–2.6) broken into steps. Divide the work so everyone does each part.</p>
   <ol class="steps">
     <li><label><input type="checkbox" data-key="1">Start</label><ul><li>Black cloths over the fiber paths. 12 V supply for the laser drivers on; "apply voltage".</li></ul></li>
@@ -306,9 +413,9 @@
   <div class="photos two"><figure class="photo fit"><img src="assets/img/ch11/tt-writer.jpg" alt="Time Tag File Writer settings"><figcaption>Time Tag File Writer: mode single, duration 10 s, channels 1–5.<span class="src">Source: QKD apparatus slide 42 (recording step)</span></figcaption></figure></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Data analysis"><span class="no">13</span>Data analysis</h2>
   <p class="note">Starting values come from the 27 October 2025 Step 1 printout and detection file. Replace them with your own run.</p>
   <div class="tbl datain"><table>
     <caption>A. Step 1 statistics → Poisson check</caption>
@@ -330,31 +437,40 @@
   <p class="key"><b>One line to remember.</b> Report μ (and the multiple fraction), the per-basis error after calibration, and the sifted fraction (~50%).</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="Questions"><span class="no">14</span>Questions</h2>
   <ol class="plain">
-    <li>Why must Alice's two bases be "non-orthogonal" (H/V and D/A)? What would go wrong if she used H/V only?</li>
+    <li>Why must Alice's two bases be "non-orthogonal" (H/V and D/A)? What would go wrong if she used H/V only? (§3–4)</li>
     <li>Eve intercepts half the photons. What QBER do Alice and Bob see? Would the 13% alarm catch her?</li>
     <li>Why does the polarizer give exactly 25% at any polarizer angle when Alice's states are linear at the polarizer?</li>
     <li>With μ = 0.42, what fraction of clocks are multiples? Why is that a security risk in a real system?</li>
     <li>The H/V path had 3.3% errors and the D/A path 0.9%. Which paddles would you touch, and which would you leave alone?</li>
     <li>Alice's pattern repeats every 512 clocks. How could Eve use that? What would a real system do instead?</li>
+    <li>A machine copies D and A perfectly. Use linearity to find what it makes from an H photon. Which pairs of states can one machine copy? (§4)</li>
+    <li>In the six-state protocol Alice and Bob use H/V, D/A and R/L. What fraction of the clocks survives sifting, and what QBER does full intercept-resend give? Compute ⟨R|D⟩ with the conjugated bra. (§3)</li>
+    <li>Eve puts a polarizer at α = 22.5° (ψ = 0). What error do Alice and Bob see in each basis? What happens to the count rate, and how could Eve hide that? (§5)</li>
+    <li>Bob's D/A arm acts like a λ/2 plate at 24° instead of 22.5°. What fraction of the D photons reach the A detector? (§8)</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="Summary and dictionary"><span class="no">15</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
     <tbody>
       <tr><td>One-time pad</td><td>c = m ⊕ k</td><td>8 key bits per character</td></tr>
       <tr><td>Sifting</td><td>P(same basis) = ½</td><td>17,941 / 35,505 = 50.5%</td></tr>
+      <tr><td>Unbiased bases</td><td>P(b | a) = |⟨b|a⟩|² = ½ across bases</td><td>error before sifting 25%; six-state intercept-resend 33.3%</td></tr>
+      <tr><td>No-cloning</td><td>⟨ψ|φ⟩ = ⟨ψ|φ⟩² → 0 or 1</td><td>H/V copier on D: |⟨DD|out⟩|² = 0.500</td></tr>
       <tr><td>Intercept-resend</td><td>QBER = f/4</td><td>full: 25%</td></tr>
       <tr><td>Polarizer Eve</td><td>½ − cos²ψ / 4 (25% to 50%)</td><td>class: 47%</td></tr>
+      <tr><td>Polarizer per basis</td><td>½(1 − cos²ψ cos²2α), ½(1 − cos²ψ sin²2α)</td><td>H polarizer 0% and 50%; μ 1.036 → 0.118</td></tr>
       <tr><td>Weak pulses</td><td>P(n) Poisson, μ = −ln P0</td><td>μ = 0.42; multiples 7.9%</td></tr>
+      <tr><td>Photon budget</td><td>N = P/(f hν)</td><td>1.61 × 10⁹ photons per pulse → needs −95.9 dB</td></tr>
+      <tr><td>D/A analyzer</td><td>λ/2 at θ: φ → 2θ − φ</td><td>θ = 22.5°: D → H, A → V</td></tr>
       <tr><td>Calibration error</td><td>sin²δ</td><td>H/V 3.3% (δ ≈ 10°), D/A 0.9% (δ ≈ 5°)</td></tr>
       <tr><td>Clock</td><td>25 kHz</td><td>40 µs; 135,245 clocks in the run</td></tr>
     </tbody>
@@ -363,6 +479,7 @@
     <dt>APD</dt><dd>avalanche photodiode (inside the SPCM).</dd>
     <dt>BB84</dt><dd>Bennett–Brassard 1984 protocol.</dd>
     <dt>BER, QBER</dt><dd>(quantum) bit error rate.</dd>
+    <dt>MUB</dt><dd>mutually unbiased bases.</dd>
     <dt>O/E</dt><dd>optical-to-electrical converter (clock receiver).</dd>
     <dt>OTP</dt><dd>one-time pad.</dd>
     <dt>PBS</dt><dd>polarizing beam splitter.</dd>

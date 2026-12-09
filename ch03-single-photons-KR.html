@@ -15,19 +15,19 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 3장 · PART I</p>
   <h1>Michelson - II</h1>
-  <p class="topic">single photon: photon, single photon detector, Poisson 통계, which-way paradox</p>
-  <p class="lead">2장의 interferometer에 들어가는 빛을 10¹⁰배 줄인다. 그러면 photon이 수백 m 간격으로 하나씩 온다. interferometer 안에는 거의 언제나 photon이 없거나 하나뿐이다. 그래도 interference가 보일까? 보인다면 photon 하나가 두 길을 다 지났다는 뜻이다. 이 장은 그 실험(Lab 1.2)과 photon을 세는 도구를 다룬다.</p>
+  <p class="topic">single photon: photon 수 상태와 coherent state, single photon detector, Poisson 통계, quantum beam splitter, which-way paradox</p>
+  <p class="lead">2장의 interferometer에 들어가는 빛을 10¹⁰배 줄인다. 그러면 photon이 수백 m 간격으로 하나씩 온다. interferometer 안에는 거의 언제나 photon이 없거나 하나뿐이다. 그래도 interference가 보일까? 보인다면 photon 하나가 두 길을 다 지났다는 뜻이다. 이 장은 그 실험(Lab 1.2)과 photon을 세는 도구를 다룬다. 5절과 7절은 Quantum Optics Lecture 1의 이론을 더한다: photon 수 상태와 coherent state(Poisson 통계가 어디서 오는가), 그리고 beam splitter operator. 6절은 실험 slide의 실제 shot noise 기록을 다시 보여 준다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: 줄이기, SPD로 세기, Poisson 통계, photon 하나의 interference, 해석, 실험" style="font-family: var(--sans);">
       <defs><marker id="m3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
       <a href="#s2"><g transform="translate(16,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="14" y="62" width="40" height="8" fill="#3fbf3f"/><rect x="54" y="52" width="10" height="28" fill="#555"/><rect x="64" y="64" width="40" height="4" fill="#3fbf3f" opacity="0.35"/><circle cx="120" cy="66" r="3" fill="#3fbf3f"/><circle cx="150" cy="66" r="3" fill="#3fbf3f"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① 10¹⁰배 줄이기</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">2절</text></g></a>
       <a href="#s3"><g transform="translate(204,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 76H40V50H44V76H90V50H94V76H156" fill="none" stroke="#c99a1a" stroke-width="2"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② SPD: 하나에 pulse 하나</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">효율, dead time · 3–4절</text></g></a>
-      <a href="#s5"><g transform="translate(392,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="70" width="12" height="16" fill="var(--ok)" opacity="0.6"/><rect x="56" y="56" width="12" height="30" fill="var(--ok)" opacity="0.6"/><rect x="72" y="50" width="12" height="36" fill="var(--ok)" opacity="0.6"/><rect x="88" y="58" width="12" height="28" fill="var(--ok)" opacity="0.6"/><rect x="104" y="72" width="12" height="14" fill="var(--ok)" opacity="0.6"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Poisson, shot noise</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">variance = 평균 · 5절</text></g></a>
-      <a href="#s1"><g transform="translate(580,0)"><rect y="34" width="184" height="94" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 80Q36 44 58 80T102 80T146 80T172 70" fill="none" stroke="var(--ok)" stroke-width="2"/><circle cx="36" cy="58" r="3" fill="var(--ok)"/><circle cx="80" cy="76" r="3" fill="var(--ok)"/><circle cx="124" cy="60" r="3" fill="var(--ok)"/><text x="92" y="104" font-size="11.8" font-weight="600" text-anchor="middle" fill="var(--ink)">④ photon 하나의 interference</text><text x="92" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">1절 · quantum BS 6절</text></g></a>
+      <a href="#s6"><g transform="translate(392,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="70" width="12" height="16" fill="var(--ok)" opacity="0.6"/><rect x="56" y="56" width="12" height="30" fill="var(--ok)" opacity="0.6"/><rect x="72" y="50" width="12" height="36" fill="var(--ok)" opacity="0.6"/><rect x="88" y="58" width="12" height="28" fill="var(--ok)" opacity="0.6"/><rect x="104" y="72" width="12" height="14" fill="var(--ok)" opacity="0.6"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Poisson, shot noise</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">|α⟩ → Poisson · 5–6절</text></g></a>
+      <a href="#s1"><g transform="translate(580,0)"><rect y="34" width="184" height="94" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 80Q36 44 58 80T102 80T146 80T172 70" fill="none" stroke="var(--ok)" stroke-width="2"/><circle cx="36" cy="58" r="3" fill="var(--ok)"/><circle cx="80" cy="76" r="3" fill="var(--ok)"/><circle cx="124" cy="60" r="3" fill="var(--ok)"/><text x="92" y="104" font-size="11.8" font-weight="600" text-anchor="middle" fill="var(--ink)">④ photon 하나의 interference</text><text x="92" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">1절 · quantum BS 7–8절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 80H202" marker-end="url(#m3-arrow)"/><path d="M374 80H390" marker-end="url(#m3-arrow)"/><path d="M562 80H578" marker-end="url(#m3-arrow)"/></g>
-      <a href="#s8"><rect x="16" y="144" width="546" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="289" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">photon은 측정될 때까지 한 길에 있지 않다</text><text x="289" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">which-way paradox와 그 해석 · 8절 · 실제 기록 7절</text></a>
-      <a href="#s9"><rect x="580" y="144" width="184" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 1.2</text><text x="672" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9 · 절차 10 · 분석 11절</text></a>
+      <a href="#s10"><rect x="16" y="144" width="546" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="289" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">photon은 측정될 때까지 한 길에 있지 않다</text><text x="289" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">which-way paradox와 그 해석 · 10절 · 실제 기록 9절</text></a>
+      <a href="#s11"><rect x="580" y="144" width="184" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 1.2</text><text x="672" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 11 · 절차 12 · 분석 13절</text></a>
     </svg>
   </div>
 </header>
@@ -43,10 +43,10 @@
   </dl></div>
   <div class="eq" data-tex="P(\text{D}) = \tfrac12\big(1 + \cos\Cr{\delta}\big) \qquad \Rightarrow \qquad \Cg{\text{count rate}} = \eta\,\dot N\,P(\text{D}) + R_{\text{dark}}"></div>
   <ul class="legend"><li><b class="c-fa">δ</b> 두 팔의 phase difference (2장)</li><li><b>η</b> SPD 효율</li><li><b>Ṅ</b> 들어오는 photon 수</li><li><b>R<sub>dark</sub></b> 빛 없이 생기는 count</li></ul>
-  <p class="say">쉽게 말하면: classical 빛의 세기 공식(2장)이 photon 하나의 "나올 확률"이 된다. 많이 모으면 같은 fringe.</p>
+  <p class="say">쉽게 말하면: classical 빛의 세기 공식(2장)이 photon 하나의 "나올 확률"이 된다. 많이 모으면 같은 fringe. ½(1 + cos δ)가 나오는 까닭: photon이 detector에 닿는 길은 둘이고, 길마다 amplitude가 r·t다(2장 4절). 그래서 P(D) = |rt|²·|e<sup>iφ₁</sup> + e<sup>iφ₂</sup>|². 한 길을 막으면 어떤 phase에서도 P(D) = |rt|² = ¼. 막는 대신 길에 표시를 하면(예: 두 팔의 polarization을 직각으로) 두 확률이 그냥 더해져 ¼ + ¼ = ½이 되고 fringe는 사라진다(14절 질문 6).</p>
   <div class="calc">
     <p class="h">예제: 들어오는 photon 10⁵/s, 효율 50%</p>
-    <div class="eq" data-tex="\Delta z = \frac{c}{\dot N} = \frac{3\times10^{8}}{10^{5}} = 3\ \text{km}, \qquad \text{interferometer 0.2 m 안의 평균 photon 수} = 6.7\times10^{-5}"></div>
+    <div class="eq" data-tex="\Delta z = \frac{c}{\dot N} = \frac{3\times10^{8}}{10^{5}} = 3\ \text{km}, \qquad \text{3 cm interferometer (slide 29) 안의 평균 photon 수} = 1.0\times10^{-5}"></div>
     <div class="eq" data-tex="\delta = 0: \ 0.5\times10^{5} = 5\times10^{4}\ /\text{s}, \qquad \delta = \pi: \ \approx 0\ (+\ \text{dark})"></div>
     <div class="eq" data-tex="\text{한 팔 막음: } 0.25\times0.5\times10^{5} = 1.25\times10^{4}\ /\text{s}"></div>
     <div class="mean"><b>→ 뜻.</b> photon 사이가 3 km라 interferometer 안에서 두 photon이 만날 일은 없다. 그런데도 어두운 phase에서는 count가 0에 가깝고, 한 팔을 막으면 늘어난다. photon 하나가 자기 자신과 간섭한다.</div>
@@ -160,7 +160,7 @@
   <h2 data-short="pulse 세기"><span class="no">4</span>pulse를 scope로 보고 세기</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>scope 화면에 pulse가 14개 보이면 count rate와 그 오차는 얼마인가?</p></div>
   <div class="eq" data-tex="\hat R = \frac{N}{T}\ \pm\ \frac{\sqrt N}{T}"></div>
-  <ul class="legend"><li><b>N</b> 창 안의 pulse 수</li><li><b>T</b> 창 길이</li><li><b>√N</b> Poisson 오차 (5절)</li></ul>
+  <ul class="legend"><li><b>N</b> 창 안의 pulse 수</li><li><b>T</b> 창 길이</li><li><b>√N</b> Poisson 오차 (6절)</li></ul>
   <p class="say">쉽게 말하면: 센 수를 시간으로 나누면 rate. 오차는 √N이라, 적게 세면 상대 오차가 크다.</p>
   <div class="calc">
     <p class="h">예제: slide 26의 화면 (500 µs에 약 14개)</p>
@@ -185,7 +185,48 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="Poisson과 shot noise"><span class="no">5</span>Poisson 통계와 shot noise</h2>
+  <h2 data-short="photon 수 상태, coherent state"><span class="no">5</span>photon 수 상태와 laser의 coherent state</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>이 장의 식에 나오는 "photon 하나"는 정확히 무엇인가? laser를 세면 왜 Poisson distribution이 나오고, 왜 약하게 줄인 laser를 single photon source 대신 쓸 수 있나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>mode</dt><dd>빛 field의 한 가지 모양: frequency, 방향, polarization, beam 모양이 하나씩 정해진 것. mode 하나는 harmonic oscillator 하나처럼 움직인다.</dd>
+    <dt>â, â†</dt><dd><b>annihilation operator</b>와 <b>creation operator</b>: mode에서 photon 하나를 빼거나 더한다.</dd>
+    <dt>n̂ = â†â</dt><dd><b>number operator</b>. eigenvalue n이 photon 수다.</dd>
+    <dt>|n⟩</dt><dd><b>Fock state</b> (photon 수 상태): mode에 photon이 정확히 n개. |0⟩은 vacuum.</dd>
+    <dt>|α⟩</dt><dd><b>coherent state</b>, 좋은 laser의 상태. α는 복소수로, photon 단위로 측정한 classical field amplitude다. n̄ = |α|².</dd>
+    <dt>딸깍 (click)</dt><dd>detector pulse. "딸깍을 조건으로" = detector가 울린 경우만 남긴다는 뜻 (a posteriori).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \hat H = \hbar\omega\big(\hat a^{\dagger}\hat a + \tfrac12\big):\qquad E_n = \big(n + \tfrac12\big)\hbar\omega, \qquad \hat a^{\dagger}|n\rangle = \sqrt{n+1}\,|n+1\rangle, \qquad \hat a\,|n\rangle = \sqrt{n}\,|n-1\rangle \\ \Cb{\hat n\,|n\rangle = n\,|n\rangle, \qquad (\Delta n)^2 = \langle n|\hat n^2|n\rangle - \langle n|\hat n|n\rangle^2 = n^2 - n^2 = 0} \\ \Co{|\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\,|n\rangle \;\Rightarrow\; P(n) = |\langle n|\alpha\rangle|^2 = e^{-\bar n}\,\frac{\bar n^{\,n}}{n!}, \qquad \bar n = |\alpha|^2} \\ \Cg{|\alpha| \ll 1:\quad |\alpha\rangle \approx \big(1 - \tfrac{|\alpha|^2}{2}\big)|0\rangle + \alpha\,|1\rangle + \tfrac{\alpha^2}{\sqrt2}\,|2\rangle \;\xrightarrow{\ \text{딸깍}\ }\; |1\rangle + \tfrac{\alpha}{\sqrt2}\,|2\rangle, \qquad P(2\,|\,\text{딸깍}) \approx \tfrac{|\alpha|^2}{2} = \tfrac{\bar n}{2}} \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-sig">파랑</b> Fock state: photon 수가 딱 정해짐</li><li><b class="c-miss">주황</b> laser: photon 수가 Poisson으로 퍼짐</li><li><b class="c-ok">초록</b> 딸깍 뒤에 남는 것</li></ul>
+  <p class="say">쉽게 말하면: 빛의 mode 하나는 용수철에 달린 추와 같은 식을 따른다(Quantum Optics Lecture 1, slide 22–26). electric field가 위치, magnetic field가 운동량 역할을 한다. 그러면 quantum mechanics는 에너지 (n + ½)ħω만 허락한다. mode에는 photon이 정수 n개 있고, 하나가 ħω = hν만큼의 에너지를 가진다(1장 4절). 남는 ½ħω는 vacuum의 몫으로, photon이 하나도 없어도 있다. â†는 이 사다리를 한 칸 오르고, â는 한 칸 내려간다. Fock state |n⟩는 photon이 정확히 n개라 셀 때마다 n이 나온다: variance 0. laser는 이런 상태가 아니다. laser의 상태는 vacuum을 classical amplitude α만큼 옮겨 놓은 것이다(slide 36, 41). photon 수로 쓰면 모든 n에 걸친 합이고, 각 coefficient를 제곱하면 6절에서 측정하는 Poisson distribution이 된다. 아주 약한 beam에서는 거의 모든 무게가 |0⟩에 있다: 대부분은 아무것도 없다. 딸깍이 |0⟩ 항을 지우면 |1⟩과, 상대 무게 n̄/2인 작은 |2⟩만 남는다(Module 1 slide 11).</p>
+  <div class="calc">
+    <p class="h">예제: 옮긴 vacuum에서 Poisson까지 (Quantum Optics Lecture 1, slide 41)</p>
+    <div class="eq" data-tex="|\alpha\rangle = \hat D(\alpha)|0\rangle = e^{-|\alpha|^2/2}\,e^{\alpha\hat a^{\dagger}}\,\underbrace{e^{-\alpha^{*}\hat a}|0\rangle}_{=\,|0\rangle} = e^{-|\alpha|^2/2}\sum_{n}\frac{\alpha^n}{n!}\,\underbrace{(\hat a^{\dagger})^n|0\rangle}_{=\,\sqrt{n!}\,|n\rangle} = e^{-|\alpha|^2/2}\sum_{n}\frac{\alpha^n}{\sqrt{n!}}\,|n\rangle"></div>
+    <div class="mean"><b>→ 뜻.</b> e<sup>−α*â</sup>는 vacuum에 아무 일도 하지 않는다. â|0⟩ = 0이라 그 series에서 1만 남기 때문이다. 그다음 e<sup>αâ†</sup>가 photon을 더한다: n개를 무게 αⁿ/n!로 더하고, (â†)ⁿ|0⟩ = √(n!)|n⟩가 이것을 αⁿ/√(n!)로 바꾼다. 제곱해서 normalize 인자 e<sup>−|α|²</sup>를 곱하면 평균 |α|²인 Poisson distribution이다. |α| = 0.5(lecture의 첫 그림)이면 P(0) = 0.779, P(1) = 0.195, P(2) = 0.0243.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">상태가 만들어지는 과정 (한 단계씩)</p><ol class="try"><li>왼쪽: <b>â†</b>와 <b>â</b>를 눌러 사다리를 오르내린다. 한 칸마다 √(n+1) 또는 √n이 곱해지고, photon 수는 늘 딱 정해져 있다.</li><li>오른쪽: ▶를 누르면 |α⟩의 항이 하나씩 더해진다. 그림 아래 글이 각 coefficient와 확률을 보여 준다.</li><li>|α|를 0.1로 두고 <b>딸깍을 조건으로</b>를 누른다: n = 0 막대가 빠지고, 남은 것은 거의 모두 n = 1이다. 왼쪽의 |1⟩과 비슷하다.</li></ol></div>
+    <div class="ctl">
+      <button type="button" id="bFKup">â† photon 더하기</button>
+      <button type="button" id="bFKdn">â photon 빼기</button>
+      <label>laser amplitude |α| <input type="range" id="iFKa" min="0.01" max="2.5" step="0.01" value="0.5"><output id="oFKa"></output></label>
+      <button type="button" id="bFKplay" aria-pressed="false">▶ |α⟩를 한 항씩</button>
+      <button type="button" id="bFKclick" aria-pressed="false">딸깍을 조건으로</button>
+    </div>
+    <canvas id="cvFK" aria-label="왼쪽: mode 하나의 에너지 사다리와 한 칸에 있는 Fock state. 오른쪽: coherent state의 photon 수 확률을 한 항씩 쌓고, 딸깍이 난 경우만 남겨 볼 수 있다"></canvas>
+    <div class="read" id="rFK" aria-live="polite"></div>
+    <p class="src">수업 자료: Quantum Optics Lecture 1 slide 17–18 (Fock state, variance 0), 20 (사다리), 22–26 (cavity mode는 oscillator), 36과 41 (coherent state, Poisson), 43 (|c<sub>n</sub>|² 그림); Module 1 Michelson deck slide 10–11 (약한 coherent state, 딸깍을 조건으로). 숫자: tools/ch03_theory_numbers.py.</p>
+  </div>
+  <div class="calc">
+    <p class="h">예제: 우리 interferometer (Labs 1.1 &amp; 1.2 slide 29: 10⁶ photon/s, 안쪽 3 cm)</p>
+    <div class="eq" data-tex="\bar n = \frac{\dot N\,L}{c} = \frac{10^{6}\times0.03}{3\times10^{8}} = 1.0\times10^{-4} \;\Rightarrow\; P(0) = 0.9999,\quad P(1) = 1.0\times10^{-4},\quad P(2) = 5.0\times10^{-9} \;\Rightarrow\; \Cg{P(2\,|\,\text{딸깍}) \approx \tfrac{\bar n}{2} = 5.0\times10^{-5}}"></div>
+    <div class="mean"><b>→ 뜻.</b> 딸깍 약 2만 번에 한 번이 photon 둘이 함께 있던 순간에서 나온다. 나머지는 모두 photon 하나다. 진짜 photon 하나 상태 |1⟩은 P(2) = 0이다. Module 2는 photon 쌍으로 herald해서 이것을 만든다(7장). 이 실험의 질문, 즉 photon 하나가 자기 자신과 간섭하는가에는 5×10⁻⁵이면 0과 같다. 여기서는 Module 1 slide 11처럼 n ≥ 1이면 언제나 울리는 이상적인 detector를 가정했다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> |n⟩은 photon이 정확히 n개 (variance 0). laser |α⟩는 n̄ = |α|²인 Poisson. 약한 beam에서 딸깍이 나면 |1⟩ + (α/√2)|2⟩가 남는다: photon 하나, photon 둘일 확률 n̄/2 (우리 interferometer에서 5×10⁻⁵).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Poisson과 shot noise"><span class="no">6</span>Poisson 통계와 shot noise</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>laser 빛을 같은 시간 창으로 여러 번 세면 수가 얼마나 흔들리나? 그 흔들림은 줄일 수 없나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>n̄</dt><dd>(n bar). 한 창에서 센 수의 평균.</dd>
@@ -195,11 +236,11 @@
   </dl></div>
   <div class="eq" data-tex="P(n) = e^{-\Cb{\bar n}}\,\frac{\Cb{\bar n}^{\,n}}{n!}, \qquad \text{평균} = \text{variance} = \Cb{\bar n}, \qquad \frac{\text{signal}}{\text{noise}} = \frac{\Cb{\bar n}}{\sqrt{\Cb{\bar n}}} = \sqrt{\Cb{\bar n}}"></div>
   <ul class="legend"><li><b class="c-sig">n̄</b> 평균 count</li><li><b>n</b> 한 번 센 수</li></ul>
-  <p class="say">쉽게 말하면: laser 빛(coherent state)의 photon 수는 Poisson distribution이다. 흔들림은 √n̄이라 빛을 4배로 하면 신호 대 noise가 2배가 된다.</p>
+  <p class="say">쉽게 말하면: laser 빛(coherent state)의 photon 수는 Poisson distribution이다(5절에서 유도). 흔들림은 √n̄이라 빛을 4배로 하면 신호 대 noise가 2배가 된다.</p>
   <div class="calc">
     <p class="h">예제: 아주 약한 pulse (n̄ = 0.01)에 photon이 둘 있을 확률</p>
     <div class="eq" data-tex="\frac{P(2)}{P(1)} = \frac{\bar n}{2} = 0.005"></div>
-    <div class="mean"><b>→ 뜻.</b> photon이 하나 검출됐다면 둘이 같이 있었을 확률은 0.5%. 그래서 약하게 줄인 laser를 "single photon"로 쓸 수 있다(background 식 29–30). 진짜 single photon source(n = 1만)는 Module 2의 SPDC에서 만든다.</div>
+    <div class="mean"><b>→ 뜻.</b> photon이 하나 검출됐다면 둘이 같이 있었을 확률은 0.5%. 그래서 약하게 줄인 laser를 "single photon"로 쓸 수 있다(background 식 29–30, 5절의 딸깍 논리). 진짜 single photon source(n = 1만)는 Module 2의 SPDC에서 만든다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>n̄ = 2: 0개가 나오는 경우도 많다(13.5%).</li><li>n̄ = 40: 종 모양에 가깝고, 폭 ≈ √40 ≈ 6.3.</li><li><b>200번 다시</b>: variance/평균이 늘 1 근처다.</li></ol></div>
@@ -207,20 +248,83 @@
     <canvas id="cv5" aria-label="같은 창으로 200번 센 수의 histogram과 Poisson distribution"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
+  <p class="say">이제 실제 기록이다. Lab 1.2 deck의 slide 35는 안정된 약한 신호(한 팔을 막음)를 0.5 s bin 100개로 센 것이다. slide의 그림이 vector 그림이라 점 100개를 ±2 count 안으로 그대로 읽을 수 있다. 아래에서 다시 그려 본다.</p>
+  <div class="calc">
+    <p class="h">예제: slide 35 기록 (0.5 s bin 100개)</p>
+    <div class="eq" data-tex="\bar n = 1947.0\ \text{count/bin}\ \ (3894\ \text{/s}), \qquad \sigma^2 = 1990.4, \qquad \frac{\sigma^2}{\bar n} = 1.02 \pm 0.14, \qquad \frac{S}{N} = \sqrt{\bar n} = 44.1\ \ (\text{noise } 2.3\%)"></div>
+    <div class="mean"><b>→ 뜻.</b> noise가 Poisson이 예측하는 만큼이다. ±0.14는 점 100개로 구한 variance의 불확도 √(2/99)다. bin마다 −0.31 count씩 천천히 줄어드는 drift를 빼면 0.99. 예를 들어 10%의 noise 초과를 standard error 두 배로 보려면 bin이 약 800개 필요하다. slide 36의 "data가 식과 맞는가?"를 세기 하나에서 한 것이고, 실험에서는 여러 세기에서 되풀이한다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>▶를 누르면 실제 bin 100개가 다시 그려지고, 지금까지의 평균과 variance가 1947, 1990 근처로 모인다.</li><li>색칠한 띠는 n̄ ± √n̄이다: 점 100개 중 66개(초록 점)가 그 안에 들어간다. Gaussian이면 68%.</li><li><b>Poisson과 비교</b>를 누르면: 같은 평균의 simulation 기록이 실제 기록과 똑같아 보인다.</li></ol></div>
+    <div class="ctl">
+      <button type="button" id="bSNplay" aria-pressed="false">▶ 기록 다시 보기</button>
+      <button type="button" id="bSNsim" aria-pressed="false">Poisson과 비교</button>
+    </div>
+    <canvas id="cvSN" aria-label="왼쪽: slide 35의 실제 count 100개를 측정 번호에 따라, 평균 ± √평균 띠와 함께. 오른쪽: 그 histogram과 폭 √평균인 Gaussian"></canvas>
+    <div class="read" id="rSN" aria-live="polite"></div>
+    <p class="src">Data: Labs 1.1 &amp; 1.2 deck (ENEE493_Michelson interferometer_V2.pptx) slide 35, vector 그림에서 읽음; slide 36 (⟨(ΔN)²⟩ = N). 숫자: tools/ch03_theory_numbers.py.</p>
+  </div>
   <p class="key"><b>기억할 한 줄.</b> laser photon 수는 Poisson: variance = 평균, noise = √n̄. Lab 1.2 마지막에 이것을 직접 확인한다(slide 35–36).</p>
 </section>
 
-<!-- 6 -->
-<section id="s6">
-  <h2 data-short="Quantum beam splitter"><span class="no">6</span>Quantum mechanics의 beam splitter</h2>
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="quantum BS 유도"><span class="no">7</span>field에서 photon으로: quantum beam splitter 유도</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>8절은 photon 하나가 50:50 splitter를 지나면 (|1,0⟩ + i|0,1⟩)/√2가 된다고 한다. 이 상태는 어디서 나오고, 왜 그 확률이 classical |t|², |r|²과 같은가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>â<sub>1</sub>, â<sub>2</sub>; â<sub>3</sub>, â<sub>4</sub></dt><dd>두 입력 mode와 두 출력 mode의 annihilation operator (5절).</dd>
+    <dt>|1,0⟩</dt><dd>첫 mode에 photon 하나, 둘째 mode에는 없음 (= |1⟩|0⟩).</dd>
+    <dt>B̂</dt><dd><b>beam splitter operator</b>: 입력 상태를 출력 상태로 바꾸는 unitary (Quantum Optics Lecture 1, slide 35).</dd>
+    <dt>Ĝ</dt><dd>Ĝ = â<sub>1</sub>†â<sub>2</sub> + â<sub>2</sub>†â<sub>1</sub>: 한 mode에서 photon 하나를 빼서 다른 mode에 넣는다.</dd>
+    <dt>φ</dt><dd>coupling 세기: coupling M이 시간 T 동안 작용하면 φ = |M|T/ħ (slide 60). φ = π/4 (45°)가 50:50.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \text{field:}\quad \hat a_3 = t\,\hat a_1 + r\,\hat a_2,\quad \hat a_4 = r\,\hat a_1 + t\,\hat a_2 \;\Leftrightarrow\; \hat a_1^{\dagger} = t\,\hat a_3^{\dagger} + r\,\hat a_4^{\dagger} \\ |1\rangle_1|0\rangle_2 = \hat a_1^{\dagger}|0\rangle \;\to\; \big(t\,\hat a_3^{\dagger} + r\,\hat a_4^{\dagger}\big)|0\rangle = \Cg{t\,|1\rangle_3|0\rangle_4} + \Cv{r\,|0\rangle_3|1\rangle_4} \\ \text{lecture:}\quad \hat B = e^{-i\varphi\hat G}, \qquad \hat G|1,0\rangle = |0,1\rangle, \qquad \hat G|0,1\rangle = |1,0\rangle \\ \hat B|1,0\rangle = \sum_{n=0}^{\infty}\frac{(-i\varphi)^n}{n!}\,\hat G^{\,n}|1,0\rangle = \Cg{\Big(1 - \frac{\varphi^2}{2!} + \frac{\varphi^4}{4!} - \dots\Big)}|1,0\rangle\ \Cv{-\ i\Big(\varphi - \frac{\varphi^3}{3!} + \dots\Big)}|0,1\rangle = \Cg{\cos\varphi}\,|1,0\rangle\ \Cv{-\ i\sin\varphi}\,|0,1\rangle \\ \Rightarrow\quad t = \cos\varphi,\quad r = -i\sin\varphi, \qquad P_3 = |t|^2 = \cos^2\varphi,\quad P_4 = |r|^2 = \sin^2\varphi \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-ok">초록</b> mode 1에 남는 부분 (출력 3)</li><li><b class="c-vio">보라</b> mode 2로 옮겨 간 부분 (출력 4)</li></ul>
+  <p class="say">쉽게 말하면: photon은 â<sub>1</sub>†가 mode 1에 만든 것이다. splitter는 â<sub>1</sub>†를 두 출력 mode의 섞임으로 다시 쓰는데, 그 coefficient가 2장 3절의 classical field와 같은 t와 r이다. 한 줄이면 상태는 t|1⟩<sub>3</sub>|0⟩<sub>4</sub> + r|0⟩<sub>3</sub>|1⟩<sub>4</sub>이다. lecture는 splitter 안에서부터 같은 결과에 이른다. splitter는 두 mode 사이의 coupling이고, 시간 T 동안 작용하면 operator B̂가 된다. Ĝ는 photon을 건너편으로 옮기고, Ĝ를 한 번 더 쓰면 되돌려 놓는다. 그래서 상태는 늘 둘뿐이다. 옮기는 횟수마다 무게 (−iφ)ⁿ/n!를 붙여 모두 더하면 e<sup>−iφ</sup>의 Taylor series가 된다: 짝수 번 옮기면 photon은 제자리(cos φ), 홀수 번이면 건너편(−i sin φ)이다. lecture는 splitter 뒤의 mode도 1과 2라고 부르므로, 오른쪽의 |1,0⟩은 출력 3에 photon 하나라는 뜻이다. 확률 cos²φ와 sin²φ는 classical T와 R이다. 그래서 photon 하나가 2장과 똑같은 fringe를 만든다(1절).</p>
+  <div class="calc">
+    <p class="h">예제: φ = π/4 (50:50 splitter)에서 series를 한 항씩</p>
+    <div class="eq" data-tex="\begin{gathered} \frac{(-i\varphi)^n}{n!}:\quad 1,\ \ -0.7854\,i,\ \ -0.3084,\ \ +0.0807\,i,\ \ +0.0159,\ \ -0.0025\,i,\ \dots \\ \text{짝수: } 1 - 0.3084 + 0.0159 - \dots = \Cg{0.7071} = \cos\tfrac{\pi}{4}, \qquad \text{홀수: } -0.7854\,i + 0.0807\,i - 0.0025\,i + \dots = \Cv{-0.7071\,i} = -i\sin\tfrac{\pi}{4} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 항 넷이면 벌써 0.6916과 −0.7047i, 여덟이면 넷째 자리까지 맞는다. 두 출력의 확률은 각각 0.500. slide 61–62는 series를 ((−iφ)/n!)ⁿ로 찍었는데, factorial은 항 전체 아래에 와야 한다: 여기처럼 (−iφ)ⁿ/n!. 이런 splitter 두 개를 이어 놓으면 φ가 더해진다: φ = π/2는 |1,0⟩을 −i|0,1⟩로 보내므로, photon은 늘 한 번 반사로 닿는 출력으로 나온다. 2장 4절의 두 팔이 같은 Mach–Zehnder의 E<sub>3</sub>와 같다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">series가 쌓이는 과정 (한 단계씩)</p><ol class="try"><li><b>+1 항</b>이나 ▶를 누른다: 항마다 −90° 돌고 작아진다. 초록(짝수) 항이 |1,0⟩의 amplitude를, 보라(홀수) 항이 |0,1⟩의 amplitude를 쌓는다.</li><li>나선은 원 위의 e<sup>−iφ</sup>에서 끝난다: 그 두 그림자가 cos φ와 −i sin φ이다.</li><li>φ를 바꿔 보라: 45°에서 두 출력 막대가 0.5에서 만나고, 90°에서는 모든 photon이 출력 4로 간다.</li></ol></div>
+    <div class="ctl">
+      <label>coupling φ <input type="range" id="iBSph" min="0" max="90" step="1" value="45"><output id="oBSph"></output></label>
+      <button type="button" id="bBSadd">+1 항</button>
+      <button type="button" id="bBSplay" aria-pressed="false">▶ 항을 하나씩</button>
+      <button type="button" id="bBSreset">처음부터</button>
+    </div>
+    <canvas id="cvBS" aria-label="왼쪽: exponential series의 항을 complex plane에서 꼬리에 이어 붙여 e^(−iφ)로 감기는 나선. 오른쪽: 항을 더할 때 두 출력의 amplitude와 확률"></canvas>
+    <div class="read" id="rBS" aria-live="polite"></div>
+    <p class="src">수업 자료: Quantum Optics Lecture 1 slide 35 (B̂), 59–62 (coupling Hamiltonian, series, entangled 출력); 숫자는 tools/ch03_theory_numbers.py에서 잘린 photon 수 공간의 operator로 직접 확인했다.</p>
+  </div>
+  <div class="calc">
+    <p class="h">예제: r의 부호는? (Lecture 1 slide 60–62와 68, 그리고 이 site)</p>
+    <div class="eq" data-tex="\hat B = e^{-i\varphi\hat G}\ (\text{slide 35, 61}):\ \ r = -i\sin\varphi, \qquad \hat B = e^{+i\varphi\hat G}\ (\text{slide 60의 부호, slide 68}):\ \ r = +i\sin\varphi, \qquad \text{이 site: } t = \tfrac{1}{\sqrt2},\ \ r = +\tfrac{i}{\sqrt2}"></div>
+    <div class="mean"><b>→ 뜻.</b> coupling의 부호를 뒤집으면 r의 부호만 바뀐다. 출력 4의 phase 기준이 180° 옮겨 갈 뿐이라 |r|², 모든 확률, 모든 fringe가 그대로다. 2장 3절의 두 classical convention과 같은 이야기다. 이 site는 어디서나 t = 1/√2, r = +i/√2를 쓴다(2장, 9장). 위 식으로는 φ = −π/4에 해당한다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: 같은 splitter를 지나는 laser pulse</p>
+    <div class="eq" data-tex="|\alpha\rangle_1|0\rangle_2 = e^{-|\alpha|^2/2}\,e^{\alpha\hat a_1^{\dagger}}|0\rangle \;\to\; e^{-|\alpha|^2/2}\,e^{\alpha t\,\hat a_3^{\dagger}}\,e^{\alpha r\,\hat a_4^{\dagger}}|0\rangle = \Cg{|t\alpha\rangle_3}\,\Cv{|r\alpha\rangle_4} \qquad (|t|^2 + |r|^2 = 1)"></div>
+    <div class="mean"><b>→ 뜻.</b> 같은 바꿔 쓰기를 5절의 지수 안에서 하면, coherent state가 출력마다 하나씩 coherent state 둘로 나뉜다. 평균 photon 수는 |t|²n̄와 |r|²n̄. 결과가 곱이므로 두 출력은 서로를 모른다. 50:50에서 n̄ = 1이면 각 출력이 확률 0.393으로 딸깍하고, 둘이 함께 딸깍할 확률은 0.155 = 0.393². photon 하나로는 이렇게 될 수 없다. 그 차이를 8절에서 본다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> photon을 â<sub>1</sub>†|0⟩로 쓰고 â<sub>1</sub>†를 t â<sub>3</sub>† + r â<sub>4</sub>†로 바꾼다. lecture의 B̂ = e<sup>−iφĜ</sup>도 같은 결과를 준다: t = cos φ, r = −i sin φ (이 site: r = +i/√2), 확률은 classical T와 R.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Quantum beam splitter"><span class="no">8</span>Quantum mechanics의 beam splitter</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>photon 하나가 beam splitter를 지나면 상태는 어떻게 쓰나? classical 빛과 무엇이 같고 무엇이 다른가?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>|1, 0⟩</dt><dd>입력 1에 photon 하나, 입력 2에 photon 없음(vacuum).</dd>
     <dt>|α⟩</dt><dd>coherent state (laser). 5절.</dd>
     <dt>entangled</dt><dd>두 출력의 상태를 따로따로 쓸 수 없는 상태. 한쪽을 측정하면 다른 쪽이 정해진다.</dd>
+    <dt>projection</dt><dd>측정이 상태에 하는 일: 결과와 맞는 부분만 남기고 다시 normalize한다 (Lecture 1 slide 64–65).</dd>
+    <dt>GRA</dt><dd><b>Grangier–Roger–Aspect</b> 실험: herald된 single photon을 detector 둘이 달린 beam splitter로 보내, 둘이 함께 울리지 않음을 보인다 (Module 1 slide 10).</dd>
+    <dt>heralded</dt><dd>같은 SPDC 쌍의 짝이 딸깍해서 있다고 알려 준 photon (7장).</dd>
   </dl></div>
   <div class="eq" data-tex="|1\rangle_1|0\rangle_2 \;\xrightarrow{\ \text{BS}\ }\; \frac{1}{\sqrt2}\Big(|1\rangle_3|0\rangle_4 + i\,|0\rangle_3|1\rangle_4\Big) \qquad\qquad |\alpha\rangle_1|0\rangle_2 \;\xrightarrow{\ \text{BS}\ }\; |t\alpha\rangle_3\,|r\alpha\rangle_4"></div>
-  <p class="say">쉽게 말하면: photon 하나는 두 출력에 "반씩 걸친" 상태가 된다(entangled). 측정하면 한쪽에서만 딸깍. laser 빛은 두 출력에 classical amplitude tα, rα를 가진 laser 빛 두 개로 나뉜다.</p>
+  <p class="say">쉽게 말하면: photon 하나는 두 출력에 "반씩 걸친" 상태가 된다(entangled). 측정하면 한쪽에서만 딸깍. laser 빛은 두 출력에 classical amplitude tα, rα를 가진 laser 빛 두 개로 나뉜다. 두 결과 모두 7절에서 유도한다.</p>
   <div class="stage mapstage short">
     <svg viewBox="0 0 780 170" role="img" aria-label="photon 하나가 beam splitter에서 두 출력의 superposition이 되고, 측정하면 한쪽에서만 검출된다" style="font-family: var(--sans);">
       <defs><marker id="m6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -235,7 +339,7 @@
       <rect x="570" y="30" width="190" height="40" rx="6" fill="var(--okwash)" stroke="var(--ok)"/><text x="665" y="55" font-size="11.5" text-anchor="middle" fill="var(--ink)">확률 ½: 출력 3에서 딸깍</text>
       <rect x="570" y="90" width="190" height="40" rx="6" fill="var(--sigwash)" stroke="var(--sig)"/><text x="665" y="115" font-size="11.5" text-anchor="middle" fill="var(--ink)">확률 ½: 출력 4에서 딸깍</text>
       <path d="M520 100H560" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m6-arrow)"/>
-      <text x="16" y="160" font-size="11" fill="var(--muted)">두 detector가 동시에 딸깍하는 일은 없다. 이것을 확인하는 실험(coincidence)이 7장.</text>
+      <text x="16" y="160" font-size="11" fill="var(--muted)">두 detector가 동시에 딸깍하는 일은 없다(아래 simulation). 확인하려면 herald된 photon과 coincidence 측정이 필요하다(7장 5절).</text>
     </svg>
   </div>
   <div class="calc">
@@ -243,23 +347,43 @@
     <div class="eq" data-tex="P(3) = |t|^2 = \tfrac12 \ \ (\text{photon, laser, 열빛 모두}), \qquad P(3\ \&\ 4\ \text{동시}) = \begin{cases} 0 & \text{photon 하나} \\ P_3P_4 & \text{laser} \end{cases}"></div>
     <div class="mean"><b>→ 뜻.</b> 한 출력으로 나올 확률은 빛의 종류와 상관없다(background 문서). 그래서 이 장의 interference fringe는 classical 빛과 똑같다. 차이는 두 출력의 "동시" 통계(correlation)에서 나온다. Module 2(6–10장)의 주제다.</div>
   </div>
+  <p class="say">detector가 이 상태에 하는 일(Quantum Optics Lecture 1, slide 63–65): 측정은 상태에서 결과와 맞는 부분만 남기고 다시 normalize한다. detector 4가 딸깍하면 남는 부분은 ₄⟨1|Ψ⟩ = r|0⟩<sub>3</sub>: 출력 3이 비었으니 detector 3이 함께 딸깍할 수 없다. detector 4가 조용하면 ₄⟨0|Ψ⟩ = t|1⟩<sub>3</sub>이고, normalize하면 출력 3에 photon 하나가 온전히 있다. laser pulse는 서로 독립인 coherent state 둘로 나뉘므로(7절) 두 출력이 따로따로 딸깍한다. 우리 Lab 1.2로는 이 차이를 볼 수 없다: detector가 하나이고, 약한 laser pulse에는 photon 둘이 거의 오지 않는다. 확인하려면 herald된 single photon을 detector 둘이 달린 splitter로 보낸다(Module 1 slide 10의 GRA 실험). coincidence를 세는 방법은 7장 5절.</p>
+  <div class="eq" data-tex="|\Psi\rangle = t\,|1\rangle_3|0\rangle_4 + r\,|0\rangle_3|1\rangle_4:\qquad {}_4\langle 1|\Psi\rangle = r\,|0\rangle_3\ \ (\text{확률 } |r|^2), \qquad {}_4\langle 0|\Psi\rangle = t\,|1\rangle_3 \;\to\; |1\rangle_3\ \ (\text{확률 } |t|^2)"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>photon 하나</b>로 ▶를 누른다: pulse마다 정확히 detector 하나만 딸깍하고, "둘 다" 막대는 0에 머문다.</li><li><b>laser pulse</b>, n̄ = 1로 바꾼다: 각 출력이 39%로 딸깍하고, 둘이 함께 딸깍하는 것은 15%, 두 확률의 곱이다.</li><li>R을 바꿔 보라: 두 source 모두 출력별 비율은 |t|²와 |r|²를 따른다. 둘을 가르는 것은 "둘 다" 칸뿐이다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gCOsrc"><span>source</span><button type="button" data-v="1" aria-pressed="true">photon 하나 |1⟩</button><button type="button" data-v="a" aria-pressed="false">laser pulse |α⟩</button></div>
+      <label>pulse당 laser n̄ <input type="range" id="iCOn" min="0.1" max="3" step="0.1" value="1"><output id="oCOn"></output></label>
+      <label><span>reflectance R = |r|²</span> <input type="range" id="iCOr" min="0.1" max="0.9" step="0.05" value="0.5"><output id="oCOr"></output></label>
+      <button type="button" id="bCOplay" aria-pressed="false">▶ pulse 보내기</button>
+      <button type="button" id="bCOreset">count 지우기</button>
+    </div>
+    <canvas id="cvCO" aria-label="detector D3와 D4가 달린 beam splitter, 최근 pulse 60개에서 어느 detector가 딸깍했는지 보여 주는 띠, 센 비율과 이론의 막대"></canvas>
+    <div class="read" id="rCO" aria-live="polite"></div>
+    <p class="src">수업 자료: Quantum Optics Lecture 1 slide 63–65 (classical 해석이 없다, projection, 조건부 상태); Module 1 Michelson deck slide 10 (GRA 실험). 이상적인 detector로 한 simulation; 숫자: tools/ch03_theory_numbers.py.</p>
+  </div>
   <p class="key"><b>기억할 한 줄.</b> photon 하나 → 두 출력의 superposition. 출력별 확률은 고전과 같고, 차이는 coincidence에서 보인다.</p>
 </section>
 
-<!-- 7 -->
-<section id="s7">
-  <h2 data-short="실제 기록"><span class="no">7</span>실제 기록: single photon에서도 interference가 보인다</h2>
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="실제 기록"><span class="no">9</span>실제 기록: single photon에서도 interference가 보인다</h2>
   <p class="note">Thorlabs Optical Parameter Monitor(OPM)는 photon counter의 rate를 시간에 따라 기록한다(slide 32: 점 50개, 저장). 아래 화면은 Lab 1.2에서 찍은 것이다.</p>
   <div class="photos two">
     <figure class="photo tall"><img src="assets/img/ch03/opm-fringes.jpg" alt="OPM 화면: PZT 전압을 손으로 바꿀 때 count rate가 오르내린다"><figcaption>PZT 전압을 손으로 돌리며 기록한 count rate: single photon에서도 밝음과 어둠이 반복된다. slide 33: "classical 빛과 같은 visibility를 얻을 수 있어야 한다".<span class="src">출처: Labs 1.1 &amp; 1.2 slide 33</span></figcaption></figure>
     <figure class="photo tall"><img src="assets/img/ch03/opm-dark.jpg" alt="OPM 화면: 시간에 따른 count rate 기록"><figcaption>OPM이 시간에 따른 count rate를 기록하는 화면 (점 200개).<span class="src">출처: Labs 1.1 &amp; 1.2 slide 32</span></figcaption></figure>
   </div>
-  <div class="tip"><p class="tag">읽는 법</p><p>PZT 전압 하나에서 오래 세면 5절의 Poisson 흔들림만 남는다. 전압을 바꾸면 그 흔들림 위로 interference fringe가 나타난다. 최대와 최소, 그리고 laser를 막았을 때(dark)의 count로 2장과 같은 식으로 visibility를 계산한다(11절 표 B). Lab 1.2는 이 값을 classical 빛의 visibility와 비교하라고 한다.</p></div>
+  <div class="tip"><p class="tag">읽는 법</p><p>PZT 전압 하나에서 오래 세면 6절의 Poisson 흔들림만 남는다. 전압을 바꾸면 그 흔들림 위로 interference fringe가 나타난다. 최대와 최소, 그리고 laser를 막았을 때(dark)의 count로 2장과 같은 식으로 visibility를 계산한다(13절 표 B). Lab 1.2는 이 값을 classical 빛의 visibility와 비교하라고 한다.</p></div>
+  <div class="calc">
+    <p class="h">예제: slide 33 화면 읽기 (0.5 s bin; 화면 사진에서 읽은 숫자, ±5 k)</p>
+    <div class="eq" data-tex="V = \frac{N_{\max} - N_{\min}}{N_{\max} + N_{\min}} = \frac{160\text{ k} - 60\text{ k}}{160\text{ k} + 60\text{ k}} = 0.455 \quad (320,\ 120\ \text{kc/s}), \qquad \text{가장 큰 dark count (bin당 750)를 빼면 } 0.458"></div>
+    <div class="mean"><b>→ 뜻.</b> 2장 6절이 다른 날(07-07) classical 빛으로 측정한 0.938보다 낮다. shot noise(√60,000 = 245 count, 0.4%), dark count, dead time(최대에서 0.9%)은 이를 설명하기에 너무 작다. 남는 것은 interferometer 자체다: 그날의 정렬과 fiber coupling, 또는 0.5 s bin보다 빠른 phase 흔들림(진동, 공기 흐름). bin은 이것을 평균해 버리고, scope trace는 멈춰서 본다. model로 보면 RMS σ인 무작위 phase가 V를 V·e<sup>−σ²/2</sup>로 낮춘다. 0.938에서 0.455가 되려면 σ = 1.20 rad, 즉 거울이 RMS 51 nm 흔들려야 한다. 화면만으로는 원인을 가를 수 없다: 같은 날 같은 fiber로 classical visibility를 측정하고, bin을 더 짧게 해 본다.</div>
+  </div>
 </section>
 
-<!-- 8 -->
-<section id="s8">
-  <h2 data-short="무엇을 뜻하나"><span class="no">8</span>무엇을 뜻하나: which-way paradox</h2>
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="무엇을 뜻하나"><span class="no">10</span>무엇을 뜻하나: which-way paradox</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>photon이 작은 알갱이라면 beam splitter에서 한쪽 길만 갔을 것이다. 그런데 왜 어두운 phase에서 사라지고, 한 팔을 막으면 다시 나타나나?</p></div>
   <div class="tbl"><table>
     <thead><tr><th>관찰 (Lab 1.2)</th><th>"알갱이가 한 길로" 그림의 예측</th><th>quantum mechanics</th></tr></thead>
@@ -273,9 +397,9 @@
   <p class="key"><b>기억할 한 줄.</b> 파동처럼 퍼지고 알갱이처럼 검출된다. "어느 길?"을 알면 interference가 사라진다.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 1.2)</h2>
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="실험 장치"><span class="no">11</span>실험 장치 (Lab 1.2)</h2>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 200" role="img" aria-label="Lab 1.2 배치: laser, aperture, ND4 두 장, interferometer, bandpass filter, collimator, fiber, SPD, counter와 Digilent" style="font-family: var(--sans);">
       <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -305,34 +429,34 @@
   </div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 1.2)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="실험 절차"><span class="no">12</span>실험 절차 (Lab 1.2)</h2>
   <p class="note">Lab 1.2 instruction (V3)을 단계로 나눈 것이다. 빨간 번호는 SPD 안전 단계다.</p>
   <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">classical 빛으로 다시 맞추기</label><ul><li>Lab 1.1 설정에서 PZT를 흔들며 PIN diode로 visibility를 최대로.</li><li>stage를 움직여 흔들림이 최대인 위치를 3곳 이상 찾는다(2장 8절).</li></ul></li>
+    <li><label><input type="checkbox" data-key="1">classical 빛으로 다시 맞추기</label><ul><li>Lab 1.1 설정에서 PZT를 흔들며 PIN diode로 visibility를 최대로.</li><li>stage를 움직여 흔들림이 최대인 위치를 3곳 이상 찾는다(2장 9절).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="2">SPD 전원 확인</label><ul><li>SPD가 연결된 power strip 꺼짐, SPD 전원선 뽑힘.</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">ND4 두 장 보정과 예측</label><ul><li>ND4 각각의 transmittance를 power meter로 측정한다.</li><li>filter 없이 출력을 collimator–fiber로 맞추고, 한 팔을 막고 fiber 출력 power를 측정한다.</li><li>두 ND4를 넣었을 때의 power와 photon/s, interferometer 안의 평균 photon 수를 계산한다(11절 표 A).</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">ND4 두 장 보정과 예측</label><ul><li>ND4 각각의 transmittance를 power meter로 측정한다.</li><li>filter 없이 출력을 collimator–fiber로 맞추고, 한 팔을 막고 fiber 출력 power를 측정한다.</li><li>두 ND4를 넣었을 때의 power와 photon/s, interferometer 안의 평균 photon 수를 계산한다(13절 표 A).</li></ul></li>
     <li><label><input type="checkbox" data-key="4">filter 넣기, 조명 낮추기</label><ul><li>ND4 두 장은 laser 뒤에, 532 nm bandpass는 collimator 앞에. 실험 근처 조명을 낮춘다.</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="5">SPD 연결 후 켜기</label><ul><li>fiber → SPD, SPD 출력 → counter. laser가 줄여졌고 조명이 낮은지 확인.</li><li>SPD 전원선을 꽂고 power strip을 켠다. <b>count가 3 MHz를 넘으면 즉시 끈다.</b></li></ul></li>
     <li><label><input type="checkbox" data-key="6">dark count 확인</label><ul><li>laser를 막고 count를 본다. 1 kHz가 넘으면 검은 천이나 상자로 덮는다.</li></ul></li>
     <li><label><input type="checkbox" data-key="7">한 팔 막고 count</label><ul><li>예측과 비교한다(3단계).</li></ul></li>
     <li><label><input type="checkbox" data-key="8">PZT DC 전압에 따른 count</label><ul><li>OPM으로 count rate를 기록하며 DC 전압을 바꾼다. visibility를 classical 빛과 비교한다.</li></ul></li>
     <li><label><input type="checkbox" data-key="9">scope로 pulse 보기</label><ul><li>SPD 출력을 Digilent에 연결해 최대·최소 phase에서 pulse를 기록하고, 화면에서 rate를 추정해 counter와 비교(4절).</li></ul></li>
-    <li><label><input type="checkbox" data-key="10">which-way</label><ul><li>DC를 최소 count에 맞추고 한 팔을 막는다. 증가를 측정하고 classical 빛(2장 7절)과 비교한다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="11">shot noise (slide 35–36)</label><ul><li>한 팔을 막은 안정된 신호에서 여러 세기(10⁶/s 아래)마다 여러 번 측정한다. variance와 평균을 비교(11절 표 C).</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">which-way</label><ul><li>DC를 최소 count에 맞추고 한 팔을 막는다. 증가를 측정하고 classical 빛(2장 8절)과 비교한다.</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">shot noise (slide 35–36)</label><ul><li>한 팔을 막은 안정된 신호에서 여러 세기(10⁶/s 아래)마다 여러 번 측정한다. variance와 평균을 비교(13절 표 C).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="12">끄기</label><ul><li>SPD 전원을 끄고 선을 뽑는다. 보고서 준비.</li></ul></li>
   </ol>
   <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="data 분석"><span class="no">13</span>data 분석</h2>
   <p class="note">표의 숫자는 예시다. 자기 값으로 바꾸면 바로 계산된다.</p>
   <div class="tbl datain"><table>
     <caption>A. 예상 photon 수와 interferometer 안의 photon 수</caption>
-    <thead><tr><th>λ (nm)</th><th>fiber 출력 P (µW, filter 없이, 한 팔)</th><th>ND4 #1 T</th><th>ND4 #2 T</th><th>결합 효율</th><th>예상 power</th><th>photon/s</th><th>interferometer 0.2 m 안 평균</th></tr></thead>
+    <thead><tr><th>λ (nm)</th><th>fiber 출력 P (µW, filter 없이, 한 팔)</th><th>ND4 #1 T</th><th>ND4 #2 T</th><th>결합 효율</th><th>예상 power</th><th>photon/s</th><th>interferometer 3 cm 안 평균</th></tr></thead>
     <tbody><tr><td><input type="number" id="a_lam" value="532" step="any"></td><td><input type="number" id="a_p" value="200" step="any"></td><td><input type="number" id="a_t1" value="1.03e-4" step="any"></td><td><input type="number" id="a_t2" value="9.36e-5" step="any"></td><td><input type="number" id="a_cp" value="1" step="any"></td><td class="out" id="a_pf"></td><td class="out" id="a_n"></td><td class="out" id="a_in"></td></tr></tbody>
   </table></div>
   <div class="tbl datain"><table>
@@ -350,9 +474,9 @@
   <p class="key"><b>기억할 한 줄.</b> 보고서에는 예상 count와 실제 count, single photon visibility와 classical visibility, 한 팔 막기의 증가, variance/평균을 오차와 함께.</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="생각해 볼 질문"><span class="no">14</span>생각해 볼 질문</h2>
   <ol class="plain">
     <li>count rate가 5×10⁵/s일 때 interferometer 안에 photon이 둘 있을 확률을 어림하라. 이 실험을 "single photon"라고 불러도 되는 이유는?</li>
     <li>single photon visibility가 classical 빛보다 낮게 나왔다. dark count, 방 조명, PZT drift 중 무엇이 가장 큰지 어떻게 가려낼까?</li>
@@ -360,12 +484,14 @@
     <li>한 팔을 막으면 photon 절반은 어디로 가나? 그 photon은 "막힌 길로 갔던" 것인가?</li>
     <li>shot noise 측정에서 variance/평균 = 1.4가 나왔다. 무엇을 뜻하나?</li>
     <li>photon이 어느 길로 갔는지 막지 않고 알아낼 방법이 있다면(예: 두 팔의 polarization을 직각으로), interference는 어떻게 될까? (4장과 10장 미리 보기)</li>
+    <li>7절의 beam splitter operator를 φ = π/4로 두 번 써 보라(50:50 splitter 두 개를 잇달아). photon은 어디로 가나? 2장 4절의 두 팔이 같은 Mach–Zehnder와 비교하라.</li>
+    <li>slide 35 기록(6절)은 bin 100개로 variance/평균 = 1.02 ± 0.14를 주었다. 5%의 noise 초과를 Poisson과 구별하려면 bin이 몇 개 필요한가?</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="정리와 약자 사전"><span class="no">13</span>정리와 약자 사전</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="정리와 약자 사전"><span class="no">15</span>정리와 약자 사전</h2>
   <div class="tbl"><table>
     <caption>한눈에 보기</caption>
     <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
@@ -375,13 +501,19 @@
       <tr><td>dead time</td><td>R/(1 + Rτ)</td><td>τ ≈ 28 ns (datasheet 보정 coefficient)</td></tr>
       <tr><td>SPD 효율</td><td>PDE(λ)</td><td>532 nm ≈ 50%, 650 nm ≈ 70%</td></tr>
       <tr><td>pulse로 rate</td><td>N/T ± √N/T</td><td>14/500 µs = 28 ± 7.5 kc/s</td></tr>
-      <tr><td>Poisson</td><td>variance = 평균, S/N = √n̄</td><td>n̄ = 0.01 → P(2)/P(1) = 0.005</td></tr>
+      <tr><td>photon 수 상태</td><td>n̂|n⟩ = n|n⟩, (Δn)² = 0</td><td>E<sub>n</sub> = (n + ½)ħω, 532 nm에서 ħω = 2.331 eV</td></tr>
+      <tr><td>coherent state</td><td>|α⟩ = e<sup>−|α|²/2</sup>Σ αⁿ/√(n!)|n⟩ → Poisson</td><td>3 cm에 10⁶/s: P(2|딸깍) = 5.0×10⁻⁵</td></tr>
+      <tr><td>Poisson</td><td>variance = 평균, S/N = √n̄</td><td>n̄ = 0.01 → P(2)/P(1) = 0.005; slide 35: 1.02 ± 0.14</td></tr>
       <tr><td>quantum BS</td><td>|1,0⟩ → (|1,0⟩ + i|0,1⟩)/√2</td><td>출력 확률은 고전과 같다</td></tr>
+      <tr><td>BS operator</td><td>e<sup>−iφ(â₁†â₂ + â₂†â₁)</sup> → t = cos φ, r = −i sin φ</td><td>φ = π/4에서 50:50; photon 하나는 coincidence 없음</td></tr>
+      <tr><td>single photon visibility</td><td>(N<sub>max</sub> − N<sub>min</sub>)/(N<sub>max</sub> + N<sub>min</sub>)</td><td>slide 33: 0.455 (classical 0.938)</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
     <dt>APD</dt><dd>avalanche photodiode.</dd>
     <dt>BP</dt><dd>bandpass filter.</dd>
+    <dt>Fock state</dt><dd>photon 수 상태 |n⟩.</dd>
+    <dt>GRA</dt><dd>Grangier–Roger–Aspect anticorrelation 실험.</dd>
     <dt>LC</dt><dd>Lucent connector. 빠르게 꽂고 빼는 fiber 연결부.</dd>
     <dt>OPM</dt><dd>Optical Parameter Monitor (Thorlabs). count rate 기록 program.</dd>
     <dt>PDE</dt><dd>photon detection efficiency.</dd>

@@ -15,20 +15,20 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · 9장 · PART II</p>
   <h1>HOM - II</h1>
-  <p class="topic">two-photon interference, 구별 불가능성, Hong-Ou-Mandel dip</p>
-  <p class="lead">interferometer를 정렬했으면(8장) 경로 delay를 scan하며 coincidence를 본다. 두 photon이 함께 도착하는 곳에서는 coincidence가 생기지 않는다: 둘 다 beam splitter의 같은 출구로 나간다. classical 파동은 coincidence를 많아야 반으로 줄일 수 있는데, 수업 장치는 반보다 훨씬 아래로 간다. 2025년 12월의 실제 scan(MATLAB/S8.mat)과 2025년 10월 31일 화면을 쓴다.</p>
+  <p class="topic">two-photon interference, 구별 불가능성, Hong-Ou-Mandel dip; 두 photon 출력 상태와 결합된 두 mode로 본 beam splitter</p>
+  <p class="lead">interferometer를 정렬했으면(8장) 경로 delay를 scan하며 coincidence를 본다. 두 photon이 함께 도착하는 곳에서는 coincidence가 생기지 않는다: 둘 다 beam splitter의 같은 출구로 나간다. classical 파동은 coincidence를 많아야 반으로 줄일 수 있는데, 수업 장치는 반보다 훨씬 아래로 간다. 2025년 12월의 실제 scan(MATLAB/S8.mat)과 2025년 10월 31일 화면을 쓴다. 2–3절은 수업 강의의 이론을 더한다: creation operator로 쓴 출력 상태 (boson의 √2가 어디서 오나)와, 결합된 두 mode에서 유도한 beam splitter, τ = cos φ와 ρ = −i sin φ.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: beam splitter의 두 photon, dip, classical 50% 한계, 실제 scan, 폭, 가시도 예산, polarization, 자동 scan, 실험" style="font-family: var(--sans);">
       <defs><marker id="m9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
-      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M40 50L100 98" stroke="var(--muted)" stroke-width="3"/><circle cx="70" cy="48" r="6" fill="#a01818"/><circle cx="48" cy="74" r="6" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① photon 둘, BS 하나</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">r² + t² = 0 · 1절</text></g></a>
-      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M16 52H50Q60 52 66 88Q70 96 74 88Q80 52 90 52H124" fill="none" stroke="var(--fa)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">delay scan · 2절</text></g></a>
-      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 72H120" stroke="var(--miss)" stroke-width="2" stroke-dasharray="5 4"/><text x="70" y="66" font-size="11" text-anchor="middle" fill="var(--miss)">classical ≤ 50%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 50% 선</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">3절</text></g></a>
-      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="70" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">79.5%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 2025년 12월 실제 dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">4–5절</text></g></a>
-      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="20" y="54" width="20" height="40" fill="var(--ok)"/><rect x="48" y="62" width="20" height="32" fill="var(--sig)"/><rect x="76" y="70" width="20" height="24" fill="var(--vio)"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ V를 낮추는 것</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">6–7절</text></g></a>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M40 50L100 98" stroke="var(--muted)" stroke-width="3"/><circle cx="70" cy="48" r="6" fill="#a01818"/><circle cx="48" cy="74" r="6" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① photon 둘, BS 하나</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">t² + r² = 0, √2 · 1–3절</text></g></a>
+      <a href="#s4"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M16 52H50Q60 52 66 88Q70 96 74 88Q80 52 90 52H124" fill="none" stroke="var(--fa)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">delay scan · 4절</text></g></a>
+      <a href="#s5"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 72H120" stroke="var(--miss)" stroke-width="2" stroke-dasharray="5 4"/><text x="70" y="66" font-size="11" text-anchor="middle" fill="var(--miss)">classical ≤ 50%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 50% 선</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">5절</text></g></a>
+      <a href="#s6"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="70" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">79.5%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 2025년 12월 실제 dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">6–7절</text></g></a>
+      <a href="#s8"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="20" y="54" width="20" height="40" fill="var(--ok)"/><rect x="48" y="62" width="20" height="32" fill="var(--sig)"/><rect x="76" y="70" width="20" height="24" fill="var(--vio)"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ V를 낮추는 것</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">8–9절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m9a)"/><path d="M310 82H322" marker-end="url(#m9a)"/><path d="M464 82H476" marker-end="url(#m9a)"/><path d="M618 82H630" marker-end="url(#m9a)"/></g>
-      <a href="#s8"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">자동 scan: 얼마나 오래, 몇 count</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">HOMScanPlot, √N 오차 막대 · 8절</text></a>
-      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 2.3 후반</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 9 · 절차 10 · 분석 11절</text></a>
+      <a href="#s10"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">자동 scan: 얼마나 오래, 몇 count</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">HOMScanPlot, √N 오차 막대 · 10절</text></a>
+      <a href="#s11"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: Lab 2.3 후반</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 11 · 절차 12 · 분석 13절</text></a>
     </svg>
   </div>
 </header>
@@ -48,7 +48,7 @@
   <div class="calc">
     <p class="h">예제: 완벽하지 않은 45:55 beam splitter</p>
     <div class="eq" data-tex="R = 0.45:\ \ P_{(1,1)}^{\text{identical}} = (0.55 - 0.45)^2 = 0.010, \quad P_{(1,1)}^{\text{distinguishable}} = 0.55^2 + 0.45^2 = 0.505 \;\Rightarrow\; V = 98\%"></div>
-    <div class="mean"><b>→ 뜻.</b> 조금 기운 splitter는 가시도를 2%만 깎는다. 실제 loss 대부분은 M &lt; 1에서 온다(6절).</div>
+    <div class="mean"><b>→ 뜻.</b> 조금 기운 splitter는 가시도를 2%만 깎는다. 실제 loss 대부분은 M &lt; 1에서 온다(8절).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>M = 1, R = 0.5: (1,1) 막대가 사라지고 (2,0), (0,2)가 각각 ½.</li><li>M = 0: (1,1) = ½, 동전 두 개처럼.</li><li>R = 0.3, M = 1: 똑같은 photon이어도 coincidence가 조금 남는다.</li></ol></div>
@@ -64,7 +64,81 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="dip: delay scan"><span class="no">2</span>HOM dip: delay scan</h2>
+  <h2 data-short="두 photon 출력 상태"><span class="no">2</span>두 photon 출력 상태: 왜 함께 나가나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>1절은 amplitude 두 개를 손으로 더했다. beam splitter에서 실제로 나오는 quantum 상태는 무엇이고, 똑같은 photon 둘은 왜 서로 독립인 photon 둘보다 두 배 자주 같은 출구로 나가나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>a<sub>j</sub><sup>†</sup></dt><dd><b>creation operator</b>: mode j (입구 1, 2; 출구 3, 4)에 photon을 하나 더한다: a<sup>†</sup>|n⟩ = √(n+1) |n+1⟩.</dd>
+    <dt>|n<sub>3</sub>, n<sub>4</sub>⟩</dt><dd><b>Fock state</b> (photon 수 상태): 출구 3에 n₃개, 출구 4에 n₄개. |0⟩은 vacuum, 어디에도 photon이 없다.</dd>
+    <dt>boson</dt><dd>둘을 서로 바꿔도 두 입자 상태가 그대로인 입자. photon은 boson이고, 아래의 √2가 그 표시다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} |1,1\rangle_{\text{in}} = \hat a_1^\dagger\,\hat a_2^\dagger\,|0\rangle, \qquad \hat a_1^\dagger \to t\,\hat a_3^\dagger + r\,\hat a_4^\dagger, \qquad \hat a_2^\dagger \to r\,\hat a_3^\dagger + t\,\hat a_4^\dagger \\ \hat a_1^\dagger\hat a_2^\dagger \to \Cb{tr}\,(\hat a_3^\dagger)^2 + \Cr{(t^2 + r^2)}\,\hat a_3^\dagger\hat a_4^\dagger + \Cb{rt}\,(\hat a_4^\dagger)^2, \qquad (\hat a^\dagger)^2|0\rangle = \hat a^\dagger|1\rangle = \sqrt2\,|2\rangle \\ |\text{out}\rangle = \Cb{\sqrt2\,tr}\,\big(|2,0\rangle + |0,2\rangle\big) + \Cr{(t^2 + r^2)}\,|1,1\rangle \;\Rightarrow\; P_{(2,0)} = P_{(0,2)} = \Cb{2RT}, \qquad P_{(1,1)} = \Cr{(T - R)^2} \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-sig">√2 tr</b> 두 photon이 같은 출구로</li><li><b class="c-fa">t² + r²</b> 출구마다 photon 하나 (coincidence)</li></ul>
+  <p class="say">쉽게 말하면: 입구 1로 들어온 photon은 출구 3에 amplitude t로, 출구 4에 amplitude r로 만들어진다. classical field가 입구 1에서 그 출구로 가는 비율과 같은 숫자다 (2장 3절). photon이 둘이면 두 조합을 곱한다. (x + y)(y + x)처럼 항이 넷 나오고, 각 항이 pair가 갈 수 있는 길 하나다. 둘 다 투과 (t·t)와 둘 다 반사 (r·r)는 같은 상태 |1,1⟩로 끝나므로 amplitude가 더해져 t² + r²가 된다. 둘 다 출구 3 (t·r)과 둘 다 출구 4 (r·t)는 다른 두 상태이고, 여기서는 creation operator의 제곱이 (a<sup>†</sup>)²|0⟩ = √2|2⟩를 준다. 이미 photon이 하나 있는 mode에 하나를 더하면 √(n + 1) = √2가 붙기 때문이다. amplitude를 제곱하면: r = i√R이므로 t² + r² = T − R, 그래서 P<sub>(1,1)</sub> = (T − R)², P<sub>(2,0)</sub> = P<sub>(0,2)</sub> = 2RT. 모두 더하면 (T + R)² = 1이다.</p>
+  <p class="say">구별되는 photon이면 (예를 들어 하나가 늦게 오면) 네 길이 모두 다른 상태로 끝나므로 확률이 더해진다: P<sub>(1,1)</sub> = T² + R², P<sub>(2,0)</sub> = P<sub>(0,2)</sub> = RT. 똑같은 photon은 coincidence에서 2RT를 잃고, "같은 출구" 사건은 두 배가 된다 (RT 대신 2RT): photon이 몰려 다닌다 (bunching). 이 두 경우가 1절 식의 M = 1과 M = 0 끝이다.</p>
+  <div class="calc">
+    <p class="h">예제: 50:50 splitter, t = 1/√2, r = i/√2 (Lab 2.3 slide 7)</p>
+    <div class="eq" data-tex="\Cb{\sqrt2\,tr} = \sqrt2\cdot\tfrac{1}{\sqrt2}\cdot\tfrac{i}{\sqrt2} = \tfrac{i}{\sqrt2} = 0.707\,i, \qquad \Cr{t^2 + r^2} = \tfrac12 - \tfrac12 = 0 \;\Rightarrow\; |\text{out}\rangle = \tfrac{i}{\sqrt2}\big(|2,0\rangle + |0,2\rangle\big)"></div>
+    <div class="mean"><b>→ 뜻.</b> 두 photon은 늘 함께 나간다. 출구 3이나 출구 4로 각각 ½의 확률이고, 두 detector가 함께 울리는 일은 없다: HOM dip이다. 출구마다 오는 photon 수의 평균은 pair당 2 × ½ = 1로, 구별되는 photon과 같다 (2 × ¼ + ½ = 1). splitter는 photon이 어떻게 짝지어 나가는지를 바꿀 뿐, 어디로 몇 개 가는지는 바꾸지 않는다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: 0은 phase를 고른 결과인가? 실수 규약 (Lecture 2 slide 26–28)</p>
+    <div class="eq" data-tex="E_4 = -r\,E_1 + t\,E_2,\ \ t = r = \tfrac{1}{\sqrt2} \;\Rightarrow\; \hat a_1^\dagger \to t\,\hat a_3^\dagger - r\,\hat a_4^\dagger \;\Rightarrow\; \Cr{t^2 - r^2} = \tfrac12 - \tfrac12 = 0, \qquad |\text{out}\rangle = \tfrac{1}{\sqrt2}\big(|2,0\rangle - |0,2\rangle\big)"></div>
+    <div class="mean"><b>→ 뜻.</b> 많은 책은 t와 r을 실수로 두고 한쪽에서 오는 반사에 minus 부호를 준다. 그러면 "둘 다 반사"의 amplitude가 r·r 대신 (−r)·r이 되고, coincidence는 다시 지워진다. 고를 수 없는 것은 두 coincidence 길 사이의 180°다: 에너지 보존이 그것을 강제한다 (3절). HOM의 0은 부호 약속이 아니라 물리다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">상태를 만드는 순서 (한 단계씩 눌러 보라)</p><ol class="try"><li>1 → 5단계가 |out⟩을 한 조각씩 만든다. 그림 아래 글이 지금의 R 값으로 각 단계를 설명한다.</li><li>5단계, "같은 photon", R = 0.5: 빨간 (1,1) 막대가 사라지고 파란 막대가 ½. "구별되는 photon"으로 바꾸면 (1,1)이 ½로 돌아오고 파란 막대는 반이 된다.</li><li>R을 0.3으로: 같은 photon이어도 coincidence가 (T − R)² = 0.16 남는다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gSstep"><span>단계</span><button type="button" data-v="1" aria-pressed="false">1 입력</button><button type="button" data-v="2" aria-pressed="false">2 photon마다 갈라짐</button><button type="button" data-v="3" aria-pressed="false">3 네 길</button><button type="button" data-v="4" aria-pressed="false">4 더하나, 아닌가</button><button type="button" data-v="5" aria-pressed="true">5 확률</button></div>
+      <div class="seg" id="gSkind"><span>photon</span><button type="button" data-v="id" aria-pressed="true">같은 photon</button><button type="button" data-v="dis" aria-pressed="false">구별되는 photon</button></div>
+      <label>reflectance R <input type="range" id="iSr" min="0.05" max="0.95" step="0.01" value="0.5"><output id="oSr"></output></label>
+    </div>
+    <canvas id="cvS" aria-label="두 photon 출력 상태 만들기: photon pair가 갈 수 있는 네 길을 그린 beam splitter 그림, 한 줄씩 쌓이는 operator 계산, 같은 photon과 구별되는 photon의 출력 확률 막대"></canvas>
+    <div class="read" id="rS" aria-live="polite"></div>
+    <p class="src">수업 자료: Quantum Optics_Lecture 2.pptx slide 37, 44–45, Lab 2.3 HOM interferometer.pptx slide 7–8 (τ, ρ로 쓴 출력 상태와 50:50의 꼴). 숫자: tools/ch09_theory_numbers.py.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> |1,1⟩ → √2 tr (|2,0⟩ + |0,2⟩) + (t² + r²)|1,1⟩. 50:50이면 (i/√2)(|2,0⟩ + |0,2⟩): coincidence 없음, 같은 출구 사건은 독립인 photon의 두 배 (bunching).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="coupling mode: τ = cos φ"><span class="no">3</span>t와 r은 어디서 오나: 결합된 두 mode로 본 beam splitter</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>반사 amplitude는 왜 투과 amplitude와 phase가 90° 다르고, 50:50에서는 왜 coincidence가 정확히 0이 되나? 강의는 beam splitter를 Hamiltonian에서 유도하고 확인을 숙제로 남긴다 (Lecture 2 slide 24–39). 그 길을 끝까지 따라가 본다.</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>τ, ρ</dt><dd>강의 기호로 쓴 투과와 반사 amplitude (1–2절의 t와 r).</dd>
+    <dt>M<sub>12</sub></dt><dd>두 guide mode의 <b>coupling</b>. 두 mode의 가로 모양이 겹치는 정도 ∫ f₁* f₂ dx (overlap integral)로 정해진다 (Lecture 2 slide 30). 1절의 photon 겹침 M과는 다르다.</dd>
+    <dt>H, H<sub>0</sub>, H<sub>1</sub></dt><dd><b>Hamiltonian</b> (에너지 operator): H₀ = 따로 있는 두 mode, H₁ = 둘 사이의 coupling.</dd>
+    <dt>φ</dt><dd><b>coupling 각</b> |M₁₂|T/ħ. T는 빛이 coupling 구간에 머무는 시간이라 coupler가 길수록 φ가 크다.</dd>
+    <dt>Ĝ</dt><dd>a₁<sup>†</sup>a₂ + a₂<sup>†</sup>a₁: 한 mode에서 photon을 빼서 다른 mode에 넣는다 (여기서 쓰는 줄임 기호).</dd>
+  </dl></div>
+  <p class="say">0단계, quantum mechanics 전에 (Lecture 2 slide 25, Lab 2.3 slide 3): loss 없는 splitter는 두 입력 field가 어떤 phase이든 에너지를 보존해야 한다.</p>
+  <div class="eq" data-tex="\begin{gathered} E_3 = \tau E_1 + \rho E_2, \qquad E_4 = \rho E_1 + \tau E_2 \\ |E_3|^2 + |E_4|^2 = \big(|\tau|^2 + |\rho|^2\big)\big(|E_1|^2 + |E_2|^2\big) + 2\,\mathrm{Re}(\tau^*\rho)\cdot 2\,\mathrm{Re}(E_1^*E_2) \\ \Rightarrow\quad |\tau|^2 + |\rho|^2 = 1, \qquad \mathrm{Re}(\tau^*\rho) = 0\ \ (\rho\text{는 }\tau\text{와 }90^\circ\text{ 다른 방향}) \end{gathered}"></div>
+  <p class="say">쉽게 말하면: 마지막 항은 두 입력의 상대 phase에 따라 달라진다. Re(τ*ρ) = 0이 아니면, 즉 complex plane에서 ρ가 τ와 90° 다른 방향이 아니면, 이 항이 에너지를 만들거나 없앤다. τ = ρ = 1/√2 (90° 없음)이고 두 입력이 같으면 (E₁ = E₂ = 1) 2만큼 넣었는데 4만큼 나온다. 에너지 보존은 90°가 있다는 것만 말하고, 그 부호도, T를 무엇이 정하는지도 말하지 않는다. 장치의 model이 둘 다 알려 준다. waveguide coupler는 자유 공간 splitter와 같은 입출력 식을 따른다 (Lecture 2 slide 24): 두 guide가 나란히 가고, mode 모양이 겹치고, 빛이 한쪽에서 다른 쪽으로 건너간다.</p>
+  <div class="eq" data-tex="\begin{gathered} \hat H = \underbrace{\hbar\omega\,(\hat a_1^\dagger\hat a_1 + \hat a_2^\dagger\hat a_2)}_{\hat H_0} + \underbrace{M_{12}\,\hat a_1^\dagger\hat a_2 + M_{12}^*\,\hat a_2^\dagger\hat a_1}_{\hat H_1}, \qquad [\hat H_0, \hat H_1] = 0 \\ |\Psi(T)\rangle = e^{-i\hat H T/\hbar}\,|\Psi(0)\rangle = e^{-i\hat H_0 T/\hbar}\;e^{-i\varphi\hat G}\,|\Psi(0)\rangle, \qquad \varphi = \frac{M_{12}\,T}{\hbar}\ \ (M_{12}\text{는 양의 실수}) \end{gathered}"></div>
+  <p class="say">쉽게 말하면: H₀는 guide마다 photon 수에 ħω를 곱해 센다. H₁은 photon 하나를 guide 2에서 guide 1로 (a₁<sup>†</sup>a₂) 또는 거꾸로 (a₂<sup>†</sup>a₁) 옮기고, 그 세기가 M₁₂다. photon을 옮겨도 전체 수는 그대로라 H₀와 H₁은 commute하고, 시간 변화가 두 인수로 나뉜다 (Lecture 2 slide 32, "Check this for HW"). 첫 인수는 photon N개에 대해 e<sup>−iNωT</sup>, 어떤 측정에도 보이지 않는 공통 phase다. 강의는 interaction picture로 이것을 뺀다 (slide 33). M₁₂가 양의 실수가 되게 phase 기준을 잡으면 e<sup>−iφĜ</sup>만 남는다.</p>
+  <div class="eq" data-tex="\begin{gathered} \text{photon 하나:}\quad \hat G|1,0\rangle = |0,1\rangle,\ \ \hat G^2|1,0\rangle = |1,0\rangle \;\Rightarrow\; e^{-i\varphi\hat G}|1,0\rangle = \sum_{n}\frac{(-i\varphi)^n}{n!}\,\hat G^n|1,0\rangle = \Cb{\cos\varphi}\,|1,0\rangle\ \Cg{-\ i\sin\varphi}\,|0,1\rangle \\ \Rightarrow\quad \Cb{\tau = \cos\varphi}, \qquad \Cg{\rho = -i\sin\varphi}, \qquad T = \cos^2\varphi,\ \ R = \sin^2\varphi \\ \text{photon 둘:}\quad \hat G|1,1\rangle = \sqrt2\,\big(|2,0\rangle + |0,2\rangle\big),\ \ \hat G^2|1,1\rangle = 4\,|1,1\rangle \;\Rightarrow\; e^{-i\varphi\hat G}|1,1\rangle = \Cr{\cos2\varphi}\,|1,1\rangle\ \Cv{-\ i\sin2\varphi}\,\frac{|2,0\rangle + |0,2\rangle}{\sqrt2} \\ \Rightarrow\quad \Cr{P_{(1,1)} = \cos^2 2\varphi}, \qquad \Cv{P_{(2,0)} = P_{(0,2)} = \tfrac12\sin^2 2\varphi} \end{gathered}"></div>
+  <p class="say">쉽게 말하면: Ĝ는 |1,0⟩과 |0,1⟩을 맞바꾸므로, Ĝ를 짝수 번 쓰면 photon이 guide 1로 돌아오고 홀수 번 쓰면 guide 2에 있다. 지수 함수 series를 짝수 항과 홀수 항으로 나누면 cos φ와 −i sin φ가 된다 (slide 34–35). 그래서 τ = cos φ, ρ = −i sin φ: 0단계의 90°가 저절로 나오고, 50:50 splitter는 φ = 45°인 coupler다. (M₁₂가 음수면 ρ = +i sin φ, 1절의 r = i√R과 같은 부호다. 확률은 모두 같다.) photon이 둘이면 Ĝ가 |1,1⟩을 2절의 boson √2가 붙은 몰린 상태로 바꾸고, Ĝ²는 4 = 2²를 곱해 되돌리므로, 같은 짝수·홀수 나누기가 cos 2φ와 sin 2φ를 준다 (slide 38). coincidence P<sub>(1,1)</sub> = cos² 2φ는 splitter가 50:50이 되는 바로 그 coupling, φ = 45°에서 0이 된다. 2절의 상태와 같다: cos 2φ = cos²φ − sin²φ = τ² + ρ², −i sin 2φ/√2 = √2 τρ.</p>
+  <div class="calc">
+    <p class="h">예제: 짧은 coupler, φ = 22.5° (85:15 splitter)</p>
+    <div class="eq" data-tex="\begin{gathered} \Cb{\tau} = \cos22.5^\circ = 0.924, \quad \Cg{\rho} = -i\sin22.5^\circ = -0.383\,i \;\Rightarrow\; T = 0.854,\ \ R = 0.146 \\ \Cr{P_{(1,1)}} = \cos^2 45^\circ = 0.500 = (T - R)^2, \qquad \Cv{P_{(2,0)}} = P_{(0,2)} = \tfrac12\sin^2 45^\circ = 0.250 = 2RT \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 이 coupler에서 구별되는 photon은 coincidence T² + R² = 0.75, 같은 photon은 0.50: dip이 1 − 0.50/0.75 = 33%뿐이다. coupling을 두 배로 (φ = 45°) 하면 splitter가 50:50이 되고 dip이 완전해진다. φ = 90°에서는 coupler가 guide를 완전히 맞바꿔 (T = 0) 두 photon이 모두 guide를 바꾸고, P<sub>(1,1)</sub> = 1로 돌아온다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>▶을 누르라: coupler가 길어지면서 빛 (guide 1에 넣은 photon 하나나 classical 빛)이 cos²φ, sin²φ대로 guide 1에서 guide 2로 건너갔다 돌아온다.</li><li>빨간 곡선과 막대를 보라: photon 둘의 coincidence는 cos² 2φ이고, 50:50인 φ = 45°와 135°에서만 0이다.</li><li>출구의 화살표를 보라: τ = cos φ는 오른쪽, ρ = −i sin φ는 아래를 가리킨다. 어느 φ에서나 늘 90° 차이.</li></ol></div>
+    <div class="ctl">
+      <label>coupling 각 φ <input type="range" id="iKf" min="0" max="180" step="0.5" value="22.5"><output id="oKf"></output></label>
+      <div class="seg" id="gKf"><span>예</span><button type="button" data-v="22.5" aria-pressed="true">22.5° (85:15)</button><button type="button" data-v="45" aria-pressed="false">45° (50:50)</button><button type="button" data-v="90" aria-pressed="false">90° (완전 교환)</button></div>
+      <button type="button" id="bKplay" aria-pressed="false">▶ coupler 늘이기</button>
+    </div>
+    <canvas id="cvK" aria-label="coupling 길이가 각 φ를 정하는 waveguide coupler, 두 guide 사이를 오가는 빛, 화살표로 그린 출구 amplitude τ와 ρ, φ에 따른 T, R과 두 photon 확률 곡선, 지금 φ의 막대"></canvas>
+    <div class="read" id="rK" aria-live="polite"></div>
+    <p class="src">수업 자료: Quantum Optics_Lecture 2.pptx slide 23–25 (beam splitter 식과 에너지 보존), 30–39 (classical coupler, Hamiltonian, interaction picture, photon 하나와 둘의 풀이). series는 (−iφ)ⁿ/n!로 쓰고, 부호는 ρ = −i sin φ 하나로 통일했다. 숫자: tools/ch09_theory_numbers.py.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 각 φ인 coupler는 τ = cos φ, ρ = −i sin φ인 beam splitter다 (90°는 저절로). photon 둘이면 P<sub>(1,1)</sub> = cos² 2φ, 50:50인 φ = 45°에서만 0.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="dip: delay scan"><span class="no">4</span>HOM dip: delay scan</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>한 photon을 다른 것보다 조금 더 늦추면 coincidence는 어떻게 될까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>δτ</dt><dd>두 photon 도착 시간의 차 (stage 위치에서).</dd>
@@ -92,9 +166,9 @@
   <p class="key"><b>기억할 한 줄.</b> dip 폭은 ~0.44/Δν (20 nm면 48 fs). 그 밖에서는 도착 시간으로 구별된다.</p>
 </section>
 
-<!-- 3 -->
-<section id="s3">
-  <h2 data-short="Classical 한계: 50%"><span class="no">3</span>Classical 빛은 50%까지만</h2>
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Classical 한계: 50%"><span class="no">5</span>Classical 빛은 50%까지만</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>phase가 무작위로 흐르는 laser beam 두 개도 beam splitter에서 간섭한다. 그것도 dip을 만들까? 얼마나 깊게?</p></div>
   <div class="eq" data-tex="I_{3,4} = \frac{I_1 + I_2 \pm 2\sqrt{I_1I_2}\,\sin\phi}{2} \;\Rightarrow\; \frac{\langle I_3 I_4\rangle}{\langle I_3 I_4\rangle_{\text{interference 없음}}} = 1 - \frac{2I_1I_2}{(I_1+I_2)^2} \;\ge\; \frac12"></div>
   <p class="say">쉽게 말하면: 출구 3으로 간 빛은 출구 4에서 빠진다. 그래서 phase가 한쪽으로 기울 때 곱 I₃I₄(classical 빛에서 coincidence counter가 측정하는 것)가 줄어든다. 무작위 phase로 평균하면 곱은 많아야 반으로 준다(수업 노트 식 2.4.4–2.4.5). photon은 0까지 갈 수 있다. 상쇄가 electric field 세기 사이가 아니라 두 photon amplitude 전체 사이에서 일어나기 때문이다.</p>
@@ -115,9 +189,9 @@
   <p class="key"><b>기억할 한 줄.</b> classical 파동: dip ≤ 50%. 50%보다 깊으면 = 두 photon interference.</p>
 </section>
 
-<!-- 4 -->
-<section id="s4">
-  <h2 data-short="실제 data: 2025년 12월 scan"><span class="no">4</span>실제 data: 2025년 12월 scan</h2>
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="실제 data: 2025년 12월 scan"><span class="no">6</span>실제 data: 2025년 12월 scan</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>실제 dip은 얼마나 깊고 넓었나?</p></div>
   <div class="eq" data-tex="C(x) = B\Big[1 - V\exp\!\Big(-4\ln2\,\frac{(x - x_0)^2}{w^2}\Big)\Big]"></div>
   <ul class="legend"><li><b>x</b> stage 위치 (한 step 2 µm)</li><li><b>B</b> dip에서 먼 곳의 coincidence</li><li><b>w</b> FWHM (stage µm)</li></ul>
@@ -125,7 +199,7 @@
   <div class="calc">
     <p class="h">예제: scan S1 (2025년 12월)</p>
     <div class="eq" data-tex="B = 1124,\ \ C_{\min} = 238 \;\Rightarrow\; V_{\text{fit}} = 79.5\%, \qquad w = 21.2\ \mu\text{m (stage)}"></div>
-    <div class="mean"><b>→ 뜻.</b> classical 한계 50%를 훨씬 넘는다. 되풀이한 scan은 68–79% (S5 68%, S6 73%, S2 76%). 2025년 10월 31일 화면(아래)은 ~930 → ~110, 눈으로 읽어 약 88%. 우연한 coincidence는 작다(dwell이 1 s라면 점당 ≈ 11). 그러니 바닥은 불완전한 겹침에서 온다(6절).</div>
+    <div class="mean"><b>→ 뜻.</b> classical 한계 50%를 훨씬 넘는다. 되풀이한 scan은 68–79% (S5 68%, S6 73%, S2 76%). 2025년 10월 31일 화면(아래)은 ~930 → ~110, 눈으로 읽어 약 88%. 우연한 coincidence는 작다(dwell이 1 s라면 점당 ≈ 11). 그러니 바닥은 불완전한 겹침에서 온다(8절).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>scan마다 V를 50% 점선과 비교.</li><li>Ch1, Ch2(위)를 보자: dip에서도 평평.</li><li>S5와 S6는 singles가 더 높은 되풀이: dip 위치가 ~2 µm 움직였다.</li></ol></div>
@@ -140,12 +214,12 @@
   <p class="key"><b>기억할 한 줄.</b> 실제 dip: 79.5% (S1), 50%를 훨씬 넘는다. singles는 평평, coincidence만 내려간다.</p>
 </section>
 
-<!-- 5 -->
-<section id="s5">
-  <h2 data-short="dip 폭 → bandwidth"><span class="no">5</span>dip 폭에서 bandwidth로</h2>
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="dip 폭 → bandwidth"><span class="no">7</span>dip 폭에서 bandwidth로</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>맞춘 폭은 stage 21 µm다. bandwidth로는 얼마일까?</p></div>
   <div class="eq" data-tex="\delta\tau_{\text{FWHM}} = \frac{k\,w}{c}, \quad k = 1 \text{ 또는 } 2 \;(\text{stage 이동당 경로 변화}), \qquad \Delta\nu_{\text{eff}} = \frac{0.441}{\delta\tau_{\text{FWHM}}}"></div>
-  <p class="say">쉽게 말하면: stage µm를 delay로 바꾸려면 배치를 알아야 한다. stage 거울이 beam을 되돌리면 w 움직일 때 경로가 2w 바뀌고(k = 2), beam을 옆으로만 옮기면 약 w(k = 1). 그다음 2절의 Fourier 관계를 거꾸로 쓴다.</p>
+  <p class="say">쉽게 말하면: stage µm를 delay로 바꾸려면 배치를 알아야 한다. stage 거울이 beam을 되돌리면 w 움직일 때 경로가 2w 바뀌고(k = 2), beam을 옆으로만 옮기면 약 w(k = 1). 그다음 4절의 Fourier 관계를 거꾸로 쓴다.</p>
   <div class="tbl"><table>
     <thead><tr><th>가정</th><th>delay FWHM</th><th>Δν<sub>eff</sub></th><th>810 nm에서 Δλ<sub>eff</sub></th></tr></thead>
     <tbody>
@@ -158,9 +232,9 @@
   <p class="key"><b>기억할 한 줄.</b> 좁은 dip ↔ 넓은 spectrum. stage 21 µm 폭 → 유효 bandwidth 7–14 nm.</p>
 </section>
 
-<!-- 6 -->
-<section id="s6">
-  <h2 data-short="가시도 예산"><span class="no">6</span>가시도를 낮추는 것들</h2>
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="가시도 예산"><span class="no">8</span>가시도를 낮추는 것들</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>이상적인 dip은 100%다. 어떤 불완전함이 실제 dip을 70–80%로 끌어내릴까?</p></div>
   <div class="eq" data-tex="V = \underbrace{\frac{2RT}{R^2 + T^2}}_{\text{splitter}} \times \underbrace{\cos^2\Delta\theta_{\text{pol}}}_{\text{polarization}} \times \underbrace{\eta_{\text{space}}\,\eta_{\text{spec}}}_{\text{mode 겹침}} \times \underbrace{\frac{B}{B + A}}_{\text{우연}}"></div>
   <p class="say">쉽게 말하면: 인자마다 한 자유도에서 "얼마나 구별되지 않는가"다. 기운 splitter는 조금, polarization 차 Δθ는 cos²Δθ, 위치·방향·spectrum의 불완전한 겹침은 겹침 비율만큼, 우연한 coincidence A는 평평한 바닥을 더한다. 모두 곱한다.</p>
@@ -183,9 +257,9 @@
   <p class="key"><b>기억할 한 줄.</b> V = (splitter) × (polarization) × (mode 겹침) × (우연). 보통 겹침이 가장 크다.</p>
 </section>
 
-<!-- 7 -->
-<section id="s7">
-  <h2 data-short="Polarization으로 끄기"><span class="no">7</span>Polarization: dip 끄기</h2>
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Polarization으로 끄기"><span class="no">9</span>Polarization: dip 끄기</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>한 팔(beam splitter 앞)의 λ/2를 돌리면 dip은 어떻게 될까?</p></div>
   <div class="eq" data-tex="M_{\text{pol}} = \cos^2(2\varphi) \;\Rightarrow\; V(\varphi) = V_0\cos^2(2\varphi): \quad \varphi = 45^\circ \Rightarrow H \text{와 } V \Rightarrow V = 0"></div>
   <p class="say">쉽게 말하면: 판을 φ 돌리면 그 photon의 polarization이 2φ 돈다. φ = 45°면 한 photon은 H, 다른 것은 V: polarizer로 구별할 수 있으니 간섭하지 않고 dip이 사라진다. 아무도 polarization을 보지 않아도 그렇다. 10장은 바로 이 설정에서 시작해 detector 앞에 polarizer를 두어 entanglement를 만든다.</p>
@@ -198,9 +272,9 @@
   <p class="key"><b>기억할 한 줄.</b> 한 팔의 λ/2를 45°로 → H vs V → dip 없음. 10장의 출발점.</p>
 </section>
 
-<!-- 8 -->
-<section id="s8">
-  <h2 data-short="자동 scan과 오차 막대"><span class="no">8</span>자동 scan: 시간과 오차 막대</h2>
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="자동 scan과 오차 막대"><span class="no">10</span>자동 scan: 시간과 오차 막대</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>dip을 뚜렷이 보려면 점마다 얼마나 오래 세어야 할까?</p></div>
   <div class="eq" data-tex="\sigma_C = \sqrt{C}, \qquad \frac{\sigma_V}{V} \approx \frac{\sqrt{C_{\text{far}} + C_{\text{dip}}}}{C_{\text{far}} - C_{\text{dip}}}, \qquad t_{\text{scan}} = N_{\text{points}} \times t_{\text{dwell}}"></div>
   <p class="say">쉽게 말하면: coincidence 수는 Poisson이라(7장) 오차 막대는 √C다. dip 밖에서 점당 ~1000, 바닥에서 ~240이면 점 하나로도 dip이 여러 σ로 보인다. HOMScanPlot은 stage를 움직이고 counter를 읽어 바로 그린다. counter의 COM port를 묻는다(Qubitekk program이나 Windows 장치 관리자에 나온다).</p>
@@ -212,9 +286,9 @@
   <p class="key"><b>기억할 한 줄.</b> 오차 막대 √C. 흐름이 작도록 scan을 짧게.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="실험 장치"><span class="no">9</span>실험 장치 (Lab 2.3)</h2>
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="실험 장치"><span class="no">11</span>실험 장치 (Lab 2.3)</h2>
   <p class="say">8장과 같은 interferometer에서 Ronchi grating과 뺄 수 있는 거울을 빼고, 상자를 닫고, pump는 50 mA. λ/2 세 개 모두 fast axis 수직, polarizer 둘 다 수평 통과(SPDC photon은 H)라 아직 아무것도 바꾸지 않는다.</p>
   <div class="tbl"><table>
     <caption>후반에 쓰는 것</caption>
@@ -234,9 +308,9 @@
   </div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="실험 절차"><span class="no">10</span>실험 절차 (Lab 2.3 후반)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="실험 절차"><span class="no">12</span>실험 절차 (Lab 2.3 후반)</h2>
   <p class="note">instruction 2.3d의 나머지를 단계로 나눈 것이다.</p>
   <ol class="steps">
     <li class="danger"><label><input type="checkbox" data-key="1">pump 켜기, 상자 닫기</label><ul><li>위를 덮고 405 nm laser를 50 mA로, card로 확인: 상자 밖으로 새는 beam 없음.</li></ul></li>
@@ -252,9 +326,9 @@
   <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="data 분석"><span class="no">11</span>data 분석</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="data 분석"><span class="no">13</span>data 분석</h2>
   <p class="note">처음 값은 scan S1(2025년 12월)이다. 자기 scan으로 바꾼다.</p>
   <div class="tbl datain"><table>
     <caption>A. 가시도</caption>
@@ -273,27 +347,30 @@
   <p class="key"><b>기억할 한 줄.</b> V(그대로와 우연 보정)와 오차를 쓰고 50%와 비교하고, 폭을 유효 bandwidth로 바꾼다.</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="생각해 볼 질문"><span class="no">12</span>생각해 볼 질문</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="생각해 볼 질문"><span class="no">14</span>생각해 볼 질문</h2>
   <ol class="plain">
     <li>coincidence는 내려가는데 singles(Ch1, Ch2)는 왜 dip에서도 평평할까?</li>
-    <li>phase가 무작위인 같은 세기의 고전 beam 두 개는 50% dip을 준다. I₃, I₄로 보여라(3절). photon은 왜 그 아래로 갈 수 있나?</li>
+    <li>phase가 무작위인 같은 세기의 고전 beam 두 개는 50% dip을 준다. I₃, I₄로 보여라(5절). photon은 왜 그 아래로 갈 수 있나?</li>
     <li>S1 dip은 V = 79.5%다. 나머지 20%를 설명할 불완전함 세 가지와 각각을 확인할 방법을 들어 보자.</li>
     <li>stage가 경로를 x만큼 바꾸는지 2x만큼 바꾸는지 어떻게 잴까? (힌트: 8장의 1.2 mm 되살아남.)</li>
     <li>20 nm filter를 3 nm filter로 바꾸면 dip은 어떻게 바뀔까? count 비율은?</li>
     <li>한 팔의 λ/2를 22.5°로: 가시도는 얼마를 기대하나? 측정한 값이 더 낮을 수 있는 이유는?</li>
+    <li>T = 0.7이 되는 길이로 만든 coupler가 있다. coupling 각 φ를 구하고, 똑같은 photon 둘의 coincidence 확률을 2절 식 ((T − R)²)과 3절 식 (cos² 2φ)으로 한 번씩 구하라. 같은가?</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="정리와 약자 사전"><span class="no">13</span>정리와 약자 사전</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="정리와 약자 사전"><span class="no">15</span>정리와 약자 사전</h2>
   <div class="tbl"><table>
     <caption>한눈에 보기</caption>
     <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
     <tbody>
       <tr><td>BS의 두 photon</td><td>P₁₁ = T² + R² − 2RT·M</td><td>똑같고 50:50 → 0</td></tr>
+      <tr><td>두 photon 출력 상태</td><td>√2 tr (|2,0⟩ + |0,2⟩) + (t² + r²)|1,1⟩</td><td>50:50 → (i/√2)(|2,0⟩ + |0,2⟩)</td></tr>
+      <tr><td>결합된 두 mode</td><td>τ = cos φ, ρ = −i sin φ; P₁₁ = cos² 2φ</td><td>φ = 45° → 50:50, coincidence 없음</td></tr>
       <tr><td>dip 폭</td><td>0.441/Δν</td><td>20 nm → 48 fs (14.5 µm)</td></tr>
       <tr><td>classical 한계</td><td>V ≤ 2I₁I₂/(I₁+I₂)²</td><td>≤ 50%</td></tr>
       <tr><td>실제 dip</td><td>가우스 맞춤</td><td>S1: 79.5%, w = 21.2 µm (stage)</td></tr>

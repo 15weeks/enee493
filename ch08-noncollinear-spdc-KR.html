@@ -45,14 +45,19 @@
   </dl></div>
   <div class="eq" data-tex="\vec k_p = \vec k_s + \vec k_i \;\Rightarrow\; \frac{\Cv{n_e(\theta,405)}}{405} = 2\,\frac{\Cr{n_o(810)}}{810}\cos\alpha_{\text{in}} \;\Rightarrow\; \cos\alpha_{\text{in}} = \frac{\Cv{n_e(\theta,405)}}{\Cr{n_o(810)}}"></div>
   <ul class="legend"><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> pump refractive index (θ가 크면 작아진다)</li><li><b class="c-fa">n<sub>o</sub>(810)</b> signal/idler refractive index</li></ul>
-  <p class="say">쉽게 말하면: 운동량은 화살표처럼 더해져야 한다. collinear 각에서는 810 nm 화살표 두 개가 pump 방향으로 나란하다. crystal을 조금 더 기울이면 pump의 k가 2k<sub>810</sub>보다 짧아져서, 두 화살표가 벌어져야 맞는다: photon이 원뿔 위로 나간다. 반대로 기울이면 맞는 짝이 없다(7장 2절).</p>
+  <p class="say">쉽게 말하면: 운동량은 화살표처럼 더해져야 한다. collinear 각에서는 810 nm 화살표 두 개가 pump 방향으로 나란하다. crystal을 조금 더 기울이면 pump의 k가 2k<sub>810</sub>보다 짧아져서, 두 화살표가 벌어져야 맞는다: photon이 원뿔 위로 나간다. 반대로 기울이면 맞는 짝이 없다(7장 3절).</p>
   <div class="calc">
     <p class="h">예제: 수업 장치, 밖에서 α = 2.8°</p>
     <div class="eq" data-tex="\Delta\theta = +0.363^\circ\ (\text{안}) \;\Rightarrow\; \alpha_{\text{in}} = 1.68^\circ,\ \ \alpha_{\text{out}} = 2.79^\circ"></div>
     <div class="mean"><b>→ 뜻.</b> crystal을 1/3도만 기울여도 2.8° 원뿔이 열린다. pair는 원뿔의 반대편으로 나온다: 한 photon이 위 거울로 가면 짝은 아래 거울로 간다. 수업의 crystal은 405/810 nm용 3.0 mm Type I BBO다(사진).</div>
   </div>
+  <div class="calc">
+    <p class="h">예제: crystal을 29.2°로 자른 이유 (Lab 2.3 slide 13)</p>
+    <div class="eq" data-tex="\theta_{\text{cut}} = 29.2^\circ = \theta_{pm} + 0.384^\circ \;\Rightarrow\; \text{수직 입사: } \cos\alpha_{\text{in}} = \frac{n_e(29.2^\circ,405)}{n_o(810)} = \frac{1.65951}{1.66026} \;\Rightarrow\; \alpha_{\text{in}} = 1.725^\circ,\ \ \alpha_{\text{out}} = 2.864^\circ"></div>
+    <div class="mean"><b>→ 뜻.</b> optic axis는 면의 normal에서 29.2°, collinear 각 28.82°보다 0.38° 더 기울어 있다. 그래서 pump를 면에 수직으로 넣어도 원뿔이 이미 열려 있다: 밖에서 2.86°. 실험대의 2.79° 배치에는 안에서 −0.021°만 더, mount로는 약 −0.035°만 기울이면 된다: 원뿔 맞추기는 수직 입사 근처의 fine-tuning이지 큰 회전이 아니다. slide 16의 α ≈ 3°(cos α ≈ 0.9986)는 이 밖의 각이고, crystal 안에서는 α ≈ 1.7°, cos α = 0.99955이다.</div>
+  </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δθ = 0: 원뿔이 닫힌다(collinear, 7장).</li><li>α<sub>out</sub>가 2.8° 점선에 닿을 때까지 Δθ를 올린다: 약 +0.36°.</li><li>Δθ &lt; 0: degenerate pair가 전혀 없다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δθ = 0: 원뿔이 닫힌다(collinear, 7장).</li><li>α<sub>out</sub>가 2.8° 점선에 닿을 때까지 Δθ를 올린다: 약 +0.36°. 빈 점은 29.2°로 자른 crystal의 수직 입사다: +0.38°, 2.86°.</li><li>Δθ &lt; 0: degenerate pair가 전혀 없다.</li></ol></div>
     <div class="ctl"><label>crystal 기울기 Δθ (안) <input type="range" id="i1d" min="-0.1" max="1" step="0.005" value="0.2"><output id="o1d"></output></label></div>
     <canvas id="cv1" aria-label="pump, signal, idler의 운동량 화살표와 원뿔 반각; crystal 기울기에 따른 밖의 원뿔 각"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
@@ -160,31 +165,38 @@
   <h2 data-short="같은 경로: threshold 위/아래"><span class="no">5</span>같은 경로 길이: threshold 위와 아래의 laser</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>crystal에서 beam splitter까지 두 경로는 각각 수십 cm다. 어떻게 몇 µm까지 같게 할까?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>coherence length</dt><dd>fringe가 살아남는 경로 차: l<sub>c</sub> ≈ λ²/Δλ (5장 6절).</dd>
+    <dt>coherence length</dt><dd>fringe가 살아남는 경로 차: l<sub>c</sub> ≈ λ²/Δλ (5장 7절).</dd>
     <dt>되살아남</dt><dd>laser에 등간격 mode가 여러 개 있으면 경로 차 2nL마다 fringe가 돌아온다.</dd>
   </dl></div>
-  <div class="eq" data-tex="V(\Delta) = \frac{\big|\sum_k I_k\,e^{\,i2\pi\Delta/\lambda_k}\big|}{\sum_k I_k}, \qquad \text{multimode: } \Delta = 2nL \text{마다 되살아남}, \qquad \text{넓은 띠: } l_c = \frac{\lambda^2}{\Delta\lambda}"></div>
-  <p class="say">쉽게 말하면: 2장과 5장의 생각과 같다. threshold 위에서 보라 diode는 Δλ = λ²/(2nL) 간격의 mode가 몇 개 있어서 경로 2nL마다 fringe가 돌아온다: 어느 되살아남이 진짜 0인지 알려 주지 못한다. threshold 아래의 빛은 띠가 넓어서 fringe가 stage의 한 위치에만 나타난다: 두 경로가 같은 곳. 그것으로 0을 찾고 SPDC로 바꾼다.</p>
+  <div class="eq" data-tex="\begin{gathered} V(\Delta) = \frac{\big|\sum_k I_k\,e^{\,i2\pi\Delta/\lambda_k}\big|}{\sum_k I_k}, \qquad \text{multimode: } \Delta = 2nL \text{마다 되살아남}, \qquad \text{넓은 띠: } l_c = \frac{\lambda^2}{\Delta\lambda} \\ \text{threshold 아래, line width } \delta\lambda:\quad V(2nL) = e^{-\pi\,\delta\lambda\,2nL/\lambda^2} \end{gathered}"></div>
+  <p class="say">쉽게 말하면: 2장과 5장의 생각과 같다. threshold 위에서 보라 diode는 Δλ = λ²/(2nL) 간격의 mode가 몇 개 있어서 경로 2nL마다 fringe가 돌아온다: 어느 되살아남이 진짜 0인지 알려 주지 못한다. threshold 아래의 spectrum은 넓지만(약 2 nm) 여전히 같은 cavity mode의 빗이고, 다만 각 선이 넓어졌다. 넓은 envelope 때문에 fringe가 보이는 구간은 좁고(경로로 ~82 µm), 넓은 선 때문에 되살아남이 약해진다: fringe는 두 경로가 같은 stage 위치 한 곳에서 가장 세고, 양쪽 1.2 mm 떨어진 곳에서는 약하게만 보인다(slide 32). 가장 센 곳으로 0을 찾고 SPDC로 바꾼다.</p>
   <div class="calc">
     <p class="h">예제: 5장의 보라 diode (nL ≈ 1.2 mm)</p>
     <div class="eq" data-tex="\Delta\lambda = \frac{(405\ \text{nm})^2}{2\times1.2\ \text{mm}} = 0.068\ \text{nm}, \qquad \text{되살아남: } 2nL = 2.4\ \text{mm 경로} = 1.2\ \text{mm stage}"></div>
-    <div class="mean"><b>→ 뜻.</b> slide에서는 stage가 ~1.2 mm 움직일 때마다 fringe가 돌아온다. stage를 x 움직이면 경로가 2x 바뀌고(거울이 beam을 되돌린다) nL ≈ 1.2 mm라면 맞는다. 5장의 cavity와 같다(0.42–0.5 mm × n = 2.53). threshold 아래의 ~2 nm 폭 spectrum은 l<sub>c</sub> ≈ 80 µm: 한 위치뿐.</div>
+    <div class="mean"><b>→ 뜻.</b> slide에서는 stage가 ~1.2 mm 움직일 때마다 fringe가 돌아온다. stage를 x 움직이면 경로가 2x 바뀌고(거울이 beam을 되돌린다) nL ≈ 1.2 mm라면 맞는다. 5장의 cavity와 같다(0.42–0.5 mm × n = 2.53). threshold 아래의 ~2 nm 폭 spectrum은 l<sub>c</sub> ≈ 80 µm: 세고 좁은 peak 하나.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: threshold 아래의 되살아남은 얼마나 약한가? (slide 32)</p>
+    <div class="eq" data-tex="\delta\lambda = 0.026\ \text{nm (예시)}:\quad V(\pm1.2\ \text{mm stage}) = e^{-\pi\times0.026\ \text{nm}\times2.4\ \text{mm}/(405\ \text{nm})^2} = 0.30, \qquad V(\pm2.4\ \text{mm}) = 0.09"></div>
+    <div class="mean"><b>→ 뜻.</b> threshold 아래에서 cavity mode 하나하나는 넓은 선이고, 선 하나는 경로 λ²/(πδλ) ≈ 2 mm 동안만 coherent하다. 그래서 되살아남은 사라지지 않고 갈수록 약해진다. line width는 측정하지 않았다: 0.026 nm는 옆 되살아남이 slide 32처럼 희미해 보이도록 고른 예시 값이다. 그 slide에서 화면 사이는 stage 20 µm이고, 두 경로를 약 10 µm까지 같게 할 수 있다고 한다(slide 글에는 µ가 Symbol 글꼴이라 "mm"로 보인다).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>threshold 위</b>: stage를 움직이면 0, ±1.2 mm, …에서 가시도가 높다.</li><li><b>threshold 아래</b>: peak 하나뿐. 그곳이 같은 경로 위치다.</li><li><b>SPDC, 20 nm filter</b>: 더 좁은 peak(~33 µm): HOM dip이 나타날 곳(9장).</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>threshold 위</b>: stage를 움직이면 0, ±1.2 mm, …에서 가시도가 높다.</li><li><b>threshold 아래</b>: 같은 경로에서 센 peak 하나, ±1.2 mm에서 약한 되살아남. line width(slider)가 넓을수록 되살아남이 약하다.</li><li><b>SPDC, 20 nm filter</b>: 더 좁은 peak(~33 µm): HOM dip이 나타날 곳(9장).</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g5"><span>빛</span><button type="button" data-v="above" aria-pressed="true">threshold 위 laser</button><button type="button" data-v="below" aria-pressed="false">threshold 아래</button><button type="button" data-v="spdc" aria-pressed="false">SPDC, 20 nm</button></div>
       <label>stage x <input type="range" id="i5x" min="-1.5" max="1.5" step="0.002" value="0.2"><output id="o5x"></output></label>
+      <label>threshold 아래 line width δλ <input type="range" id="i5w" min="0.005" max="0.08" step="0.001" value="0.026"><output id="o5w"></output></label>
       <div class="seg" id="g5z"><span>확대</span><button type="button" data-v="wide" aria-pressed="true">±1.5 mm</button><button type="button" data-v="near" aria-pressed="false">±0.1 mm</button></div>
     </div>
     <canvas id="cv5" aria-label="고른 빛의 stage 위치에 따른 fringe 가시도와 지금 위치의 camera fringe"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
+    <p class="src">Model: threshold 위는 0.068 nm 간격 mode 5개(nL = 1.2 mm), threshold 아래는 같은 빗에 2 nm envelope과 폭 δλ인 선(예시 값, 측정 안 함), SPDC는 20 nm filter. 경로 차 = 2 × stage 이동. 숫자: tools/ch08_numbers.py, tools/ch08_theory_numbers.py.</p>
   </div>
   <div class="photos two">
     <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/above-threshold-strip.jpg" alt="stage 0.2 mm 간격의 camera 화면 9장; 둘째와 여덟째에서 fringe가 뚜렷"><figcaption>threshold 위 laser, stage 0.2 mm 간격: 0.2 mm와 1.4 mm에서 fringe가 뚜렷하다(1.2 mm 차).<span class="src">출처: Lab 2.3 slide 30</span></figcaption></figure>
-    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/below-threshold-strip.jpg" alt="camera 화면 8장; 7번만 fringe가 뚜렷"><figcaption>threshold 아래 laser, stage 여러 위치: 한 화면(7)에서만 fringe가 뚜렷하다.<span class="src">출처: Lab 2.3 slide 32</span></figcaption></figure>
+    <figure class="photo fit" style="grid-column: 1 / -1"><img style="height: auto; max-height: 320px" src="assets/img/ch08/below-threshold-strip.jpg" alt="camera 화면 8장; 7번에서 fringe가 뚜렷하고 1–4번에서 약하다"><figcaption>threshold 아래 laser, 화면 사이 stage 20 µm. 5–8번: 같은 경로 근처, 7번에서 fringe가 뚜렷하다. 1–4번: 1.2 mm 떨어진 같은 scan, 약한 fringe가 남아 있다.<span class="src">출처: Lab 2.3 slide 32</span></figcaption></figure>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> multimode laser: 2nL마다 fringe, 0을 찾는 데는 쓸모없다. 넓은 띠의 빛: 같은 경로에서만 fringe.</p>
+  <p class="key"><b>기억할 한 줄.</b> threshold 위 laser: 2nL마다 똑같이 센 fringe, 0을 찾는 데는 쓸모없다. threshold 아래: 가장 센 fringe가 같은 경로를 알려 준다(약 10 µm까지). 되살아남은 더 약하다.</p>
 </section>
 
 <!-- 6 -->
@@ -380,7 +392,7 @@
     <dt>RM</dt><dd>removable (자석) mirror. 뺄 수 있는 거울.</dd>
     <dt>SPDC</dt><dd>spontaneous parametric down-conversion.</dd>
   </dl></div>
-  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.3 Instructions - HOM.docx · Essential/Lab 2.3 HOM interferometer.pptx · Essential/Operation of Thorlabs Trans Stage.pptx · Essential/Module 2 - Quantum Optics_v2.docx (2.3) · Student-report/ENEE493 - Quantum Hardware lab/Module 2/Lab 2.3 Non-collinear SPDC Lab Report.docx와 2.3 Images (2025년 가을, 이름 없이 사용). 숫자: tools/ch08_numbers.py.</p>
+  <p class="note">원본 자료 (Y:/Teaching/UMD/ENEE493 - Quantum): 2026/2 SPDC/Essential/Lab 2.3 Instructions - HOM.docx · Essential/Lab 2.3 HOM interferometer.pptx · Essential/Operation of Thorlabs Trans Stage.pptx · Essential/Module 2 - Quantum Optics_v2.docx (2.3) · Student-report/ENEE493 - Quantum Hardware lab/Module 2/Lab 2.3 Non-collinear SPDC Lab Report.docx와 2.3 Images (2025년 가을, 이름 없이 사용). 숫자: tools/ch08_numbers.py, tools/ch08_theory_numbers.py.</p>
 </section>
 </main>
 </div>

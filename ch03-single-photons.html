@@ -15,19 +15,19 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 3 · PART I</p>
   <h1>Michelson - II</h1>
-  <p class="topic">Single photons: photons, single-photon detectors, Poisson statistics, the which-way paradox</p>
-  <p class="lead">Dim the light entering the chapter 2 interferometer by 10¹⁰. Photons then arrive one at a time, hundreds of metres apart. The interferometer almost always holds no photon or just one. Do we still see interference? If we do, a single photon went through both paths. This chapter covers that experiment (Lab 1.2) and the tools for counting photons.</p>
+  <p class="topic">Single photons: photon-number and coherent states, single-photon detectors, Poisson statistics, the quantum beam splitter, the which-way paradox</p>
+  <p class="lead">Dim the light entering the chapter 2 interferometer by 10¹⁰. Photons then arrive one at a time, hundreds of metres apart. The interferometer almost always holds no photon or just one. Do we still see interference? If we do, a single photon went through both paths. This chapter covers that experiment (Lab 1.2) and the tools for counting photons. Sections 5 and 7 add the theory from Quantum Optics Lecture 1: photon-number and coherent states (where the Poisson statistics come from) and the beam-splitter operator. Section 6 replays a real shot-noise record from the lab slides.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: dimming, counting with an SPD, Poisson statistics, single-photon interference, interpretation, experiment" style="font-family: var(--sans);">
       <defs><marker id="m3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
       <a href="#s2"><g transform="translate(16,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="14" y="62" width="40" height="8" fill="#3fbf3f"/><rect x="54" y="52" width="10" height="28" fill="#555"/><rect x="64" y="64" width="40" height="4" fill="#3fbf3f" opacity="0.35"/><circle cx="120" cy="66" r="3" fill="#3fbf3f"/><circle cx="150" cy="66" r="3" fill="#3fbf3f"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Dim by 10¹⁰</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">§2</text></g></a>
       <a href="#s3"><g transform="translate(204,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 76H40V50H44V76H90V50H94V76H156" fill="none" stroke="#c99a1a" stroke-width="2"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② SPD: one pulse each</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">efficiency, dead time · §3–4</text></g></a>
-      <a href="#s5"><g transform="translate(392,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="70" width="12" height="16" fill="var(--ok)" opacity="0.6"/><rect x="56" y="56" width="12" height="30" fill="var(--ok)" opacity="0.6"/><rect x="72" y="50" width="12" height="36" fill="var(--ok)" opacity="0.6"/><rect x="88" y="58" width="12" height="28" fill="var(--ok)" opacity="0.6"/><rect x="104" y="72" width="12" height="14" fill="var(--ok)" opacity="0.6"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Poisson, shot noise</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">variance = mean · §5</text></g></a>
-      <a href="#s1"><g transform="translate(580,0)"><rect y="34" width="184" height="94" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 80Q36 44 58 80T102 80T146 80T172 70" fill="none" stroke="var(--ok)" stroke-width="2"/><circle cx="36" cy="58" r="3" fill="var(--ok)"/><circle cx="80" cy="76" r="3" fill="var(--ok)"/><circle cx="124" cy="60" r="3" fill="var(--ok)"/><text x="92" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ One-photon interference</text><text x="92" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">§1 · quantum BS §6</text></g></a>
+      <a href="#s6"><g transform="translate(392,0)"><rect y="34" width="170" height="94" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="70" width="12" height="16" fill="var(--ok)" opacity="0.6"/><rect x="56" y="56" width="12" height="30" fill="var(--ok)" opacity="0.6"/><rect x="72" y="50" width="12" height="36" fill="var(--ok)" opacity="0.6"/><rect x="88" y="58" width="12" height="28" fill="var(--ok)" opacity="0.6"/><rect x="104" y="72" width="12" height="14" fill="var(--ok)" opacity="0.6"/><text x="85" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Poisson, shot noise</text><text x="85" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">|α⟩ → Poisson · §5–6</text></g></a>
+      <a href="#s1"><g transform="translate(580,0)"><rect y="34" width="184" height="94" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 80Q36 44 58 80T102 80T146 80T172 70" fill="none" stroke="var(--ok)" stroke-width="2"/><circle cx="36" cy="58" r="3" fill="var(--ok)"/><circle cx="80" cy="76" r="3" fill="var(--ok)"/><circle cx="124" cy="60" r="3" fill="var(--ok)"/><text x="92" y="104" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ One-photon interference</text><text x="92" y="120" font-size="10.5" text-anchor="middle" fill="var(--sig)">§1 · quantum BS §7–8</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 80H202" marker-end="url(#m3-arrow)"/><path d="M374 80H390" marker-end="url(#m3-arrow)"/><path d="M562 80H578" marker-end="url(#m3-arrow)"/></g>
-      <a href="#s8"><rect x="16" y="144" width="546" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="289" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">A photon is not on one path until it is detected</text><text x="289" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">the which-way paradox and its meaning · §8 · real recordings §7</text></a>
-      <a href="#s9"><rect x="580" y="144" width="184" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 1.2</text><text x="672" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+      <a href="#s10"><rect x="16" y="144" width="546" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="289" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">A photon is not on one path until it is detected</text><text x="289" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">the which-way paradox and its meaning · §10 · real recordings §9</text></a>
+      <a href="#s11"><rect x="580" y="144" width="184" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 1.2</text><text x="672" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §11 · procedure §12 · analysis §13</text></a>
     </svg>
   </div>
 </header>
@@ -43,10 +43,10 @@
   </dl></div>
   <div class="eq" data-tex="P(\text{D}) = \tfrac12\big(1 + \cos\Cr{\delta}\big) \qquad \Rightarrow \qquad \Cg{\text{count rate}} = \eta\,\dot N\,P(\text{D}) + R_{\text{dark}}"></div>
   <ul class="legend"><li><b class="c-fa">δ</b> phase difference of the arms (chapter 2)</li><li><b>η</b> SPD efficiency</li><li><b>Ṅ</b> incoming photons per second</li><li><b>R<sub>dark</sub></b> counts without light</li></ul>
-  <p class="say">In words: the classical intensity formula (chapter 2) becomes the probability for one photon. Collect many, and you get the same fringes.</p>
+  <p class="say">In words: the classical intensity formula (chapter 2) becomes the probability for one photon. Collect many, and you get the same fringes. Where ½(1 + cos δ) comes from: the photon can reach the detector by two paths, each with amplitude r·t (chapter 2 §4), so P(D) = |rt|²·|e<sup>iφ₁</sup> + e<sup>iφ₂</sup>|². Block one path and P(D) = |rt|² = ¼ at every phase. Mark the paths instead (for example with perpendicular polarizations in the two arms) and the two probabilities add, ¼ + ¼ = ½, with no fringes (question 6 in §14).</p>
   <div class="calc">
     <p class="h">EXAMPLE: 10⁵ photons/s entering, 50% efficiency</p>
-    <div class="eq" data-tex="\Delta z = \frac{c}{\dot N} = \frac{3\times10^{8}}{10^{5}} = 3\ \text{km}, \qquad \text{mean photons in the 0.2 m interferometer} = 6.7\times10^{-5}"></div>
+    <div class="eq" data-tex="\Delta z = \frac{c}{\dot N} = \frac{3\times10^{8}}{10^{5}} = 3\ \text{km}, \qquad \text{mean photons in the 3 cm interferometer (slide 29)} = 1.0\times10^{-5}"></div>
     <div class="eq" data-tex="\delta = 0: \ 0.5\times10^{5} = 5\times10^{4}\ /\text{s}, \qquad \delta = \pi: \ \approx 0\ (+\ \text{dark})"></div>
     <div class="eq" data-tex="\text{one arm blocked: } 0.25\times0.5\times10^{5} = 1.25\times10^{4}\ /\text{s}"></div>
     <div class="mean"><b>→ Meaning.</b> Photons are 3 km apart, so two of them never meet inside the interferometer. Yet at the dark phase the counts are near zero, and blocking an arm raises them. A single photon interferes with itself.</div>
@@ -79,7 +79,7 @@
   <div class="ask"><p class="tag">QUESTION</p><p>To bring 1 mW below the 10⁶/s an SPD can count, what dims it and by how much?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>aperture</dt><dd>The iris in front of the beam. Closing it passes only the centre.</dd>
-    <dt>OD</dt><dd><b>optical density</b>. Two ND4 ≈ OD 8 (chapter 1, §6).</dd>
+    <dt>OD</dt><dd><b>optical density</b>. Two ND4 ≈ OD 8 (chapter 1 §6).</dd>
     <dt>coupling</dt><dd>The fraction the collimator puts into the fiber (≥ 50% in Lab 1.1).</dd>
   </dl></div>
   <div class="eq" data-tex="\dot N_{\text{count}} = \frac{P}{hc/\lambda}\times a\times10^{-\text{OD}}\times T_{\text{BP}}\times\eta_{c}\times\eta_{\text{SPD}}"></div>
@@ -150,7 +150,7 @@
   <div class="photos">
     <figure class="photo fit"><img src="assets/img/ch03/spcm.jpg" alt="Excelitas SPCM-AQRH photon counting module"><figcaption>SPCM-AQRH: fiber input, a large pulse per photon. Use only with very weak light.<span class="src">Source: Labs 1.1 &amp; 1.2 slides</span></figcaption></figure>
     <figure class="photo fit"><img src="assets/img/ch03/spcm-pde.jpg" alt="SPCM-AQRH detection-efficiency plot"><figcaption>Datasheet detection efficiency: about 70% near 650 nm.<span class="src">Source: Excelitas datasheet (slide)</span></figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/spcm.jpg" alt="DANGER label on the SPCM"><figcaption>Switched off and unplugged during alignment (chapter 1, §3).<span class="src">Source: Module 1 Michelson setup slides</span></figcaption></figure>
+    <figure class="photo"><img src="assets/img/ch01/spcm.jpg" alt="DANGER label on the SPCM"><figcaption>Switched off and unplugged during alignment (chapter 1 §3).<span class="src">Source: Module 1 Michelson setup slides</span></figcaption></figure>
   </div>
   <p class="key"><b>One line to remember.</b> About 50% efficiency at 532 nm, tens of ns dead time, dark ≤ 1500/s. Counting below 10⁶/s loses at most 2%.</p>
 </section>
@@ -160,7 +160,7 @@
   <h2 data-short="Counting pulses"><span class="no">4</span>Seeing and counting pulses on a scope</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>If the scope shows 14 pulses, what is the count rate and its error?</p></div>
   <div class="eq" data-tex="\hat R = \frac{N}{T}\ \pm\ \frac{\sqrt N}{T}"></div>
-  <ul class="legend"><li><b>N</b> pulses in the window</li><li><b>T</b> window length</li><li><b>√N</b> Poisson error (§5)</li></ul>
+  <ul class="legend"><li><b>N</b> pulses in the window</li><li><b>T</b> window length</li><li><b>√N</b> Poisson error (§6)</li></ul>
   <p class="say">In words: count divided by time gives the rate. The error is √N, so few counts mean a large relative error.</p>
   <div class="calc">
     <p class="h">EXAMPLE: the screen on slide 26 (about 14 in 500 µs)</p>
@@ -185,7 +185,48 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="Poisson and shot noise"><span class="no">5</span>Poisson statistics and shot noise</h2>
+  <h2 data-short="Photon numbers, coherent state"><span class="no">5</span>Photon-number states and the laser's coherent state</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What exactly is "one photon" in the formulas of this chapter? Why are laser counts Poisson distributed, and why may a dimmed laser stand in for a single-photon source?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>mode</dt><dd>One pattern of the light field: one frequency, direction, polarization and beam shape. Each mode behaves like one harmonic oscillator.</dd>
+    <dt>â, â†</dt><dd><b>annihilation</b> and <b>creation operators</b>: remove or add one photon in the mode.</dd>
+    <dt>n̂ = â†â</dt><dd><b>number operator</b>. Its eigenvalue n is the photon number.</dd>
+    <dt>|n⟩</dt><dd><b>Fock state</b> (photon-number state): exactly n photons in the mode. |0⟩ is the vacuum.</dd>
+    <dt>|α⟩</dt><dd><b>coherent state</b>, the state of a good laser. α is a complex number, the classical field amplitude in photon units; n̄ = |α|².</dd>
+    <dt>click</dt><dd>A detector pulse. "Conditional on a click" = keep only the runs in which the detector fired (a posteriori).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \hat H = \hbar\omega\big(\hat a^{\dagger}\hat a + \tfrac12\big):\qquad E_n = \big(n + \tfrac12\big)\hbar\omega, \qquad \hat a^{\dagger}|n\rangle = \sqrt{n+1}\,|n+1\rangle, \qquad \hat a\,|n\rangle = \sqrt{n}\,|n-1\rangle \\ \Cb{\hat n\,|n\rangle = n\,|n\rangle, \qquad (\Delta n)^2 = \langle n|\hat n^2|n\rangle - \langle n|\hat n|n\rangle^2 = n^2 - n^2 = 0} \\ \Co{|\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\,|n\rangle \;\Rightarrow\; P(n) = |\langle n|\alpha\rangle|^2 = e^{-\bar n}\,\frac{\bar n^{\,n}}{n!}, \qquad \bar n = |\alpha|^2} \\ \Cg{|\alpha| \ll 1:\quad |\alpha\rangle \approx \big(1 - \tfrac{|\alpha|^2}{2}\big)|0\rangle + \alpha\,|1\rangle + \tfrac{\alpha^2}{\sqrt2}\,|2\rangle \;\xrightarrow{\ \text{click}\ }\; |1\rangle + \tfrac{\alpha}{\sqrt2}\,|2\rangle, \qquad P(2\,|\,\text{click}) \approx \tfrac{|\alpha|^2}{2} = \tfrac{\bar n}{2}} \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-sig">blue</b> Fock state: a sharp photon number</li><li><b class="c-miss">orange</b> laser: a Poisson spread of photon numbers</li><li><b class="c-ok">green</b> what is left after a click</li></ul>
+  <p class="say">In words: one mode of light obeys the same equations as a mass on a spring (Quantum Optics Lecture 1, slides 22–26): the electric field plays the position and the magnetic field the momentum. Quantum mechanics then allows only the energies (n + ½)ħω. The mode holds a whole number n of photons, each worth ħω = hν (chapter 1 §4); the extra ½ħω belongs to the vacuum and is there even with no photon. â† climbs one rung of this ladder and â goes one rung down. A Fock state |n⟩ has exactly n photons, so counting it gives n every time: zero variance. A laser is not in such a state. Its state is the vacuum shifted by the classical amplitude α (slides 36 and 41). Written in photon numbers it is a sum over all n, and squaring each coefficient gives the Poisson distribution that §6 measures. For a very weak beam almost all the weight sits on |0⟩: usually nothing is there. A click removes the |0⟩ term, and what is left is |1⟩ plus a small |2⟩ part of relative weight n̄/2 (Module 1 slide 11).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: from the shifted vacuum to Poisson (Quantum Optics Lecture 1, slide 41)</p>
+    <div class="eq" data-tex="|\alpha\rangle = \hat D(\alpha)|0\rangle = e^{-|\alpha|^2/2}\,e^{\alpha\hat a^{\dagger}}\,\underbrace{e^{-\alpha^{*}\hat a}|0\rangle}_{=\,|0\rangle} = e^{-|\alpha|^2/2}\sum_{n}\frac{\alpha^n}{n!}\,\underbrace{(\hat a^{\dagger})^n|0\rangle}_{=\,\sqrt{n!}\,|n\rangle} = e^{-|\alpha|^2/2}\sum_{n}\frac{\alpha^n}{\sqrt{n!}}\,|n\rangle"></div>
+    <div class="mean"><b>→ Meaning.</b> e<sup>−α*â</sup> does nothing to the vacuum, because â|0⟩ = 0 leaves only the 1 of its series. e<sup>αâ†</sup> then adds photons: n of them with weight αⁿ/n!, and (â†)ⁿ|0⟩ = √(n!)|n⟩ turns this into αⁿ/√(n!). Squared and multiplied by the normalisation e<sup>−|α|²</sup>, this is the Poisson distribution with mean |α|². For |α| = 0.5 (the lecture's first plot) it gives P(0) = 0.779, P(1) = 0.195, P(2) = 0.0243.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE STATES ARE BUILT (step through it)</p><ol class="try"><li>Left: press <b>â†</b> and <b>â</b> to climb the ladder. Each step multiplies by √(n+1) or √n, and the photon number stays sharp.</li><li>Right: press ▶ to add the terms of |α⟩ one at a time; the readout gives each coefficient and its probability.</li><li>Set |α| to 0.1 and press <b>Condition on a click</b>: the n = 0 bar is removed, and almost everything left is n = 1, like |1⟩ on the left.</li></ol></div>
+    <div class="ctl">
+      <button type="button" id="bFKup">â† add a photon</button>
+      <button type="button" id="bFKdn">â remove a photon</button>
+      <label>laser amplitude |α| <input type="range" id="iFKa" min="0.01" max="2.5" step="0.01" value="0.5"><output id="oFKa"></output></label>
+      <button type="button" id="bFKplay" aria-pressed="false">▶ Build |α⟩ term by term</button>
+      <button type="button" id="bFKclick" aria-pressed="false">Condition on a click</button>
+    </div>
+    <canvas id="cvFK" aria-label="Left: the energy ladder of one mode with a Fock state on one rung. Right: the photon-number probabilities of a coherent state, built term by term, with the option to keep only the runs with a click"></canvas>
+    <div class="read" id="rFK" aria-live="polite"></div>
+    <p class="src">Course source: Quantum Optics Lecture 1 slides 17–18 (Fock states, variance 0), 20 (the ladder), 22–26 (a cavity mode is an oscillator), 36 and 41 (coherent state, Poisson), 43 (|c<sub>n</sub>|² plots); Module 1 Michelson deck slides 10–11 (weak coherent state, conditional on a click). Numbers: tools/ch03_theory_numbers.py.</p>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: our interferometer (Labs 1.1 &amp; 1.2 slide 29: 10⁶ photons/s, 3 cm inside)</p>
+    <div class="eq" data-tex="\bar n = \frac{\dot N\,L}{c} = \frac{10^{6}\times0.03}{3\times10^{8}} = 1.0\times10^{-4} \;\Rightarrow\; P(0) = 0.9999,\quad P(1) = 1.0\times10^{-4},\quad P(2) = 5.0\times10^{-9} \;\Rightarrow\; \Cg{P(2\,|\,\text{click}) \approx \tfrac{\bar n}{2} = 5.0\times10^{-5}}"></div>
+    <div class="mean"><b>→ Meaning.</b> About one click in 20,000 comes from a moment with two photons inside; all the others are single photons. A true one-photon state |1⟩ has P(2) = 0 exactly; Module 2 prepares it by heralding with photon pairs (chapter 7). For this lab's question, whether a single photon interferes with itself, 5×10⁻⁵ is as good as zero. This assumes an ideal detector that fires for any n ≥ 1, as on Module 1 slide 11.</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> |n⟩ has exactly n photons (variance 0). A laser |α⟩ is Poisson with n̄ = |α|². A click on a weak beam leaves |1⟩ + (α/√2)|2⟩: one photon, with a two-photon chance n̄/2 (5×10⁻⁵ in our interferometer).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Poisson and shot noise"><span class="no">6</span>Poisson statistics and shot noise</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>If we count laser light many times with the same window, how much does the number fluctuate? Can that fluctuation be removed?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>n̄</dt><dd>(n bar). Mean count per window.</dd>
@@ -195,11 +236,11 @@
   </dl></div>
   <div class="eq" data-tex="P(n) = e^{-\Cb{\bar n}}\,\frac{\Cb{\bar n}^{\,n}}{n!}, \qquad \text{mean} = \text{variance} = \Cb{\bar n}, \qquad \frac{\text{signal}}{\text{noise}} = \frac{\Cb{\bar n}}{\sqrt{\Cb{\bar n}}} = \sqrt{\Cb{\bar n}}"></div>
   <ul class="legend"><li><b class="c-sig">n̄</b> mean count</li><li><b>n</b> one count</li></ul>
-  <p class="say">In words: the photon number of laser light (a coherent state) is Poisson distributed. The fluctuation is √n̄, so four times the light doubles the signal-to-noise ratio.</p>
+  <p class="say">In words: the photon number of laser light (a coherent state) is Poisson distributed (derived in §5). The fluctuation is √n̄, so four times the light doubles the signal-to-noise ratio.</p>
   <div class="calc">
     <p class="h">EXAMPLE: probability of two photons in a very weak pulse (n̄ = 0.01)</p>
     <div class="eq" data-tex="\frac{P(2)}{P(1)} = \frac{\bar n}{2} = 0.005"></div>
-    <div class="mean"><b>→ Meaning.</b> Given that one photon was detected, the chance that two were present is 0.5%. That is why dimmed laser light can serve as "single photons" (background eqs. 29–30). A true single-photon source (exactly n = 1) comes from SPDC in Module 2.</div>
+    <div class="mean"><b>→ Meaning.</b> Given that one photon was detected, the chance that two were present is 0.5%. That is why dimmed laser light can serve as "single photons" (background eqs. 29–30; the click argument of §5). A true single-photon source (exactly n = 1) comes from SPDC in Module 2.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>n̄ = 2: zero counts happen often (13.5%).</li><li>n̄ = 40: close to a bell shape, width ≈ √40 ≈ 6.3.</li><li><b>Redo 200</b>: variance/mean always stays near 1.</li></ol></div>
@@ -207,20 +248,83 @@
     <canvas id="cv5" aria-label="Histogram of 200 counts with the same window, and the Poisson distribution"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
+  <p class="say">Now the real thing. Slide 35 of the Lab 1.2 deck shows a stable attenuated signal (one arm blocked) counted in 100 bins of 0.5 s. The chart in the slide is a vector drawing, so its 100 points can be read exactly, to about ±2 counts. They are replayed below.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the slide-35 record (100 bins of 0.5 s)</p>
+    <div class="eq" data-tex="\bar n = 1947.0\ \text{counts per bin}\ \ (3894\ \text{/s}), \qquad \sigma^2 = 1990.4, \qquad \frac{\sigma^2}{\bar n} = 1.02 \pm 0.14, \qquad \frac{S}{N} = \sqrt{\bar n} = 44.1\ \ (2.3\%\ \text{noise})"></div>
+    <div class="mean"><b>→ Meaning.</b> The noise is what Poisson predicts. The ±0.14 is the uncertainty of a variance estimated from 100 points, √(2/99); removing the slow drift of −0.31 counts per bin gives 0.99. To see, say, a 10% excess noise at two standard errors you would need about 800 bins. This is slide 36's "Does your data agree with the formula?" for one intensity; the lab repeats it at several.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶: the 100 real bins are replayed, and the running mean and variance settle near 1947 and 1990.</li><li>The shaded band is n̄ ± √n̄: 66 of the 100 points fall inside it (green dots), as for a Gaussian (68%).</li><li>Press <b>Compare with Poisson</b>: a simulated record with the same mean looks just like the real one.</li></ol></div>
+    <div class="ctl">
+      <button type="button" id="bSNplay" aria-pressed="false">▶ Replay the record</button>
+      <button type="button" id="bSNsim" aria-pressed="false">Compare with Poisson</button>
+    </div>
+    <canvas id="cvSN" aria-label="Left: the 100 real counts of slide 35 versus measurement number with the band mean plus or minus the square root of the mean. Right: their histogram with a Gaussian of width square root of the mean"></canvas>
+    <div class="read" id="rSN" aria-live="polite"></div>
+    <p class="src">Data: Labs 1.1 &amp; 1.2 deck (ENEE493_Michelson interferometer_V2.pptx) slide 35, read from its vector chart; slide 36 (⟨(ΔN)²⟩ = N). Numbers: tools/ch03_theory_numbers.py.</p>
+  </div>
   <p class="key"><b>One line to remember.</b> Laser photon numbers are Poisson: variance = mean, noise = √n̄. You check this yourself at the end of Lab 1.2 (slides 35–36).</p>
 </section>
 
-<!-- 6 -->
-<section id="s6">
-  <h2 data-short="Quantum beam splitter"><span class="no">6</span>The beam splitter in quantum mechanics</h2>
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Deriving the quantum BS"><span class="no">7</span>From fields to photons: deriving the quantum beam splitter</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Section 8 says one photon leaves a 50:50 splitter as (|1,0⟩ + i|0,1⟩)/√2. Where does that state come from, and why are its probabilities the classical |t|² and |r|²?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>â<sub>1</sub>, â<sub>2</sub>; â<sub>3</sub>, â<sub>4</sub></dt><dd>Annihilation operators of the two input modes and the two output modes (§5).</dd>
+    <dt>|1,0⟩</dt><dd>One photon in the first mode, none in the second (= |1⟩|0⟩).</dd>
+    <dt>B̂</dt><dd><b>beam-splitter operator</b>: the unitary that turns the input state into the output state (Quantum Optics Lecture 1, slide 35).</dd>
+    <dt>Ĝ</dt><dd>Ĝ = â<sub>1</sub>†â<sub>2</sub> + â<sub>2</sub>†â<sub>1</sub>: takes one photon out of one mode and puts it into the other.</dd>
+    <dt>φ</dt><dd>Coupling strength: a coupling M acting for a time T gives φ = |M|T/ħ (slide 60). φ = π/4 (45°) is 50:50.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \text{fields:}\quad \hat a_3 = t\,\hat a_1 + r\,\hat a_2,\quad \hat a_4 = r\,\hat a_1 + t\,\hat a_2 \;\Leftrightarrow\; \hat a_1^{\dagger} = t\,\hat a_3^{\dagger} + r\,\hat a_4^{\dagger} \\ |1\rangle_1|0\rangle_2 = \hat a_1^{\dagger}|0\rangle \;\to\; \big(t\,\hat a_3^{\dagger} + r\,\hat a_4^{\dagger}\big)|0\rangle = \Cg{t\,|1\rangle_3|0\rangle_4} + \Cv{r\,|0\rangle_3|1\rangle_4} \\ \text{lecture:}\quad \hat B = e^{-i\varphi\hat G}, \qquad \hat G|1,0\rangle = |0,1\rangle, \qquad \hat G|0,1\rangle = |1,0\rangle \\ \hat B|1,0\rangle = \sum_{n=0}^{\infty}\frac{(-i\varphi)^n}{n!}\,\hat G^{\,n}|1,0\rangle = \Cg{\Big(1 - \frac{\varphi^2}{2!} + \frac{\varphi^4}{4!} - \dots\Big)}|1,0\rangle\ \Cv{-\ i\Big(\varphi - \frac{\varphi^3}{3!} + \dots\Big)}|0,1\rangle = \Cg{\cos\varphi}\,|1,0\rangle\ \Cv{-\ i\sin\varphi}\,|0,1\rangle \\ \Rightarrow\quad t = \cos\varphi,\quad r = -i\sin\varphi, \qquad P_3 = |t|^2 = \cos^2\varphi,\quad P_4 = |r|^2 = \sin^2\varphi \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-ok">green</b> the part that stays in mode 1 (output 3)</li><li><b class="c-vio">violet</b> the part moved to mode 2 (output 4)</li></ul>
+  <p class="say">In words: the photon is created in mode 1 by â<sub>1</sub>†, and the splitter rewrites â<sub>1</sub>† as a mix of the two output modes with the same t and r as the classical fields of chapter 2 §3. One line, and the state is t|1⟩<sub>3</sub>|0⟩<sub>4</sub> + r|0⟩<sub>3</sub>|1⟩<sub>4</sub>. The lecture reaches the same result from inside the splitter. A splitter is a coupling between two modes; acting for a time T it is the operator B̂. Ĝ moves the photon over, and Ĝ again moves it back, so only two states ever appear. Summing all the moves with their weights (−iφ)ⁿ/n! is the Taylor series of e<sup>−iφ</sup>: an even number of moves leaves the photon where it was (cos φ), an odd number moves it (−i sin φ). The lecture keeps the names 1 and 2 for the modes after the splitter, so its |1,0⟩ on the right is one photon in output 3. The probabilities cos²φ and sin²φ are the classical T and R. That is why single photons make exactly chapter 2's fringes (§1).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the series at φ = π/4 (a 50:50 splitter), term by term</p>
+    <div class="eq" data-tex="\begin{gathered} \frac{(-i\varphi)^n}{n!}:\quad 1,\ \ -0.7854\,i,\ \ -0.3084,\ \ +0.0807\,i,\ \ +0.0159,\ \ -0.0025\,i,\ \dots \\ \text{even: } 1 - 0.3084 + 0.0159 - \dots = \Cg{0.7071} = \cos\tfrac{\pi}{4}, \qquad \text{odd: } -0.7854\,i + 0.0807\,i - 0.0025\,i + \dots = \Cv{-0.7071\,i} = -i\sin\tfrac{\pi}{4} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Four terms already give 0.6916 and −0.7047i; eight terms agree to four digits. Each output gets probability 0.500. Slides 61–62 print the series as ((−iφ)/n!)ⁿ; the factorial belongs under the whole term, (−iφ)ⁿ/n!, as written here. Two such splitters in a row add their φ: φ = π/2 sends |1,0⟩ to −i|0,1⟩, so the photon always leaves through the output reached by one reflection, like E<sub>3</sub> of the equal-arm Mach–Zehnder in chapter 2 §4.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE SERIES IS BUILT (step through it)</p><ol class="try"><li>Press <b>+1 term</b> or ▶: each term turns by −90° and shrinks; green (even) terms build the amplitude of |1,0⟩, violet (odd) terms that of |0,1⟩.</li><li>The spiral ends on the circle at e<sup>−iφ</sup>: its two projections are cos φ and −i sin φ.</li><li>Move φ: at 45° the two output bars meet at 0.5; at 90° every photon is moved to output 4.</li></ol></div>
+    <div class="ctl">
+      <label>coupling φ <input type="range" id="iBSph" min="0" max="90" step="1" value="45"><output id="oBSph"></output></label>
+      <button type="button" id="bBSadd">+1 term</button>
+      <button type="button" id="bBSplay" aria-pressed="false">▶ Add terms</button>
+      <button type="button" id="bBSreset">Start again</button>
+    </div>
+    <canvas id="cvBS" aria-label="Left: the terms of the exponential series drawn tip to tail in the complex plane, spiralling to e to the minus i phi. Right: the amplitudes and probabilities of the two outputs as terms are added"></canvas>
+    <div class="read" id="rBS" aria-live="polite"></div>
+    <p class="src">Course source: Quantum Optics Lecture 1 slides 35 (B̂), 59–62 (coupling Hamiltonian, the series, the entangled output); numbers checked against the operator in a truncated photon-number space in tools/ch03_theory_numbers.py.</p>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: which sign does r have? (Lecture 1 slides 60–62 and 68, and this site)</p>
+    <div class="eq" data-tex="\hat B = e^{-i\varphi\hat G}\ (\text{slides 35, 61}):\ \ r = -i\sin\varphi, \qquad \hat B = e^{+i\varphi\hat G}\ (\text{slide 60's sign, slide 68}):\ \ r = +i\sin\varphi, \qquad \text{this site: } t = \tfrac{1}{\sqrt2},\ \ r = +\tfrac{i}{\sqrt2}"></div>
+    <div class="mean"><b>→ Meaning.</b> Reversing the sign of the coupling flips the sign of r only. That moves the phase reference of output 4 by 180°: |r|², every probability and every fringe stay the same, as with the two classical conventions of chapter 2 §3. This site keeps t = 1/√2, r = +i/√2 everywhere (chapter 2, chapter 9); in the formula above that is φ = −π/4.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: a laser pulse through the same splitter</p>
+    <div class="eq" data-tex="|\alpha\rangle_1|0\rangle_2 = e^{-|\alpha|^2/2}\,e^{\alpha\hat a_1^{\dagger}}|0\rangle \;\to\; e^{-|\alpha|^2/2}\,e^{\alpha t\,\hat a_3^{\dagger}}\,e^{\alpha r\,\hat a_4^{\dagger}}|0\rangle = \Cg{|t\alpha\rangle_3}\,\Cv{|r\alpha\rangle_4} \qquad (|t|^2 + |r|^2 = 1)"></div>
+    <div class="mean"><b>→ Meaning.</b> The same substitution, now inside the exponential of §5, splits a coherent state into two coherent states, one per output, with mean photon numbers |t|²n̄ and |r|²n̄. The result is a product: the two outputs know nothing about each other. For n̄ = 1 at 50:50, each output clicks with probability 0.393 and both together with 0.155 = 0.393². One photon cannot do that; §8 shows the difference.</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Write the photon as â<sub>1</sub>†|0⟩ and replace â<sub>1</sub>† by t â<sub>3</sub>† + r â<sub>4</sub>†. The lecture's B̂ = e<sup>−iφĜ</sup> gives the same: t = cos φ, r = −i sin φ (this site: r = +i/√2), and the classical probabilities T and R.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Quantum beam splitter"><span class="no">8</span>The beam splitter in quantum mechanics</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>How do we write the state of one photon after a beam splitter? What is the same as classical light, and what is different?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>|1, 0⟩</dt><dd>One photon in input 1, no photon (vacuum) in input 2.</dd>
     <dt>|α⟩</dt><dd>Coherent state (laser). §5.</dd>
     <dt>entangled</dt><dd>A state of the two outputs that cannot be written separately. Measuring one fixes the other.</dd>
+    <dt>projection</dt><dd>What a measurement does to a state: only the part that agrees with the result is kept, then renormalised (Lecture 1 slides 64–65).</dd>
+    <dt>GRA</dt><dd><b>Grangier–Roger–Aspect</b> experiment: heralded single photons on a beam splitter with two detectors, to show they never click together (Module 1 slide 10).</dd>
+    <dt>heralded</dt><dd>A photon whose presence is announced by a click on its partner from the same SPDC pair (chapter 7).</dd>
   </dl></div>
   <div class="eq" data-tex="|1\rangle_1|0\rangle_2 \;\xrightarrow{\ \text{BS}\ }\; \frac{1}{\sqrt2}\Big(|1\rangle_3|0\rangle_4 + i\,|0\rangle_3|1\rangle_4\Big) \qquad\qquad |\alpha\rangle_1|0\rangle_2 \;\xrightarrow{\ \text{BS}\ }\; |t\alpha\rangle_3\,|r\alpha\rangle_4"></div>
-  <p class="say">In words: one photon becomes a state "spread over" both outputs (entangled). Measure, and only one side clicks. Laser light splits into two laser beams with classical amplitudes tα and rα.</p>
+  <p class="say">In words: one photon becomes a state "spread over" both outputs (entangled). Measure, and only one side clicks. Laser light splits into two laser beams with classical amplitudes tα and rα. Both results are derived in §7.</p>
   <div class="stage mapstage short">
     <svg viewBox="0 0 780 170" role="img" aria-label="One photon becomes a superposition of both outputs at the beam splitter; a measurement finds it in only one" style="font-family: var(--sans);">
       <defs><marker id="m6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -235,7 +339,7 @@
       <rect x="570" y="30" width="190" height="40" rx="6" fill="var(--okwash)" stroke="var(--ok)"/><text x="665" y="55" font-size="11.5" text-anchor="middle" fill="var(--ink)">probability ½: click at output 3</text>
       <rect x="570" y="90" width="190" height="40" rx="6" fill="var(--sigwash)" stroke="var(--sig)"/><text x="665" y="115" font-size="11.5" text-anchor="middle" fill="var(--ink)">probability ½: click at output 4</text>
       <path d="M520 100H560" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m6-arrow)"/>
-      <text x="16" y="160" font-size="11" fill="var(--muted)">Both detectors never click together. The experiment that checks this (coincidences) is chapter 7.</text>
+      <text x="16" y="160" font-size="11" fill="var(--muted)">Both detectors never click together (simulation below). Testing it needs heralded photons and coincidence counting (chapter 7 §5).</text>
     </svg>
   </div>
   <div class="calc">
@@ -243,23 +347,43 @@
     <div class="eq" data-tex="P(3) = |t|^2 = \tfrac12 \ \ (\text{photon, laser, thermal light}), \qquad P(3\ \&\ 4\ \text{together}) = \begin{cases} 0 & \text{one photon} \\ P_3P_4 & \text{laser} \end{cases}"></div>
     <div class="mean"><b>→ Meaning.</b> The probability of leaving through one output does not depend on the kind of light (background document). That is why the fringes in this chapter are identical to classical ones. The difference appears in the joint statistics of the two outputs (correlations), the topic of Module 2 (chapters 6–10).</div>
   </div>
+  <p class="say">What a detector does to this state (Quantum Optics Lecture 1, slides 63–65): a measurement keeps only the part of the state that agrees with the result, then renormalises it. If detector 4 clicks, the part left is ₄⟨1|Ψ⟩ = r|0⟩<sub>3</sub>: output 3 is empty, so detector 3 cannot click as well. If detector 4 stays dark, ₄⟨0|Ψ⟩ = t|1⟩<sub>3</sub>, which renormalised is a whole photon at output 3. A laser pulse splits into two independent coherent states (§7), so its two outputs click independently. Our Lab 1.2 cannot see this difference: it has one detector, and a weak laser pulse almost never brings two photons anyway. The test sends heralded single photons to a splitter with two detectors (the GRA experiment on Module 1 slide 10); coincidence counting itself is chapter 7 §5.</p>
+  <div class="eq" data-tex="|\Psi\rangle = t\,|1\rangle_3|0\rangle_4 + r\,|0\rangle_3|1\rangle_4:\qquad {}_4\langle 1|\Psi\rangle = r\,|0\rangle_3\ \ (\text{probability } |r|^2), \qquad {}_4\langle 0|\Psi\rangle = t\,|1\rangle_3 \;\to\; |1\rangle_3\ \ (\text{probability } |t|^2)"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶ with <b>one photon</b>: every pulse clicks exactly one detector, and the "both" bar stays at 0.</li><li>Switch to <b>laser pulse</b> with n̄ = 1: each output clicks 39% of the time, and both click together 15% of the time, the product of the two.</li><li>Move R: the single-output rates follow |t|² and |r|² for both sources; only the "both" column tells them apart.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gCOsrc"><span>source</span><button type="button" data-v="1" aria-pressed="true">one photon |1⟩</button><button type="button" data-v="a" aria-pressed="false">laser pulse |α⟩</button></div>
+      <label>laser n̄ per pulse <input type="range" id="iCOn" min="0.1" max="3" step="0.1" value="1"><output id="oCOn"></output></label>
+      <label><span>reflectance R = |r|²</span> <input type="range" id="iCOr" min="0.1" max="0.9" step="0.05" value="0.5"><output id="oCOr"></output></label>
+      <button type="button" id="bCOplay" aria-pressed="false">▶ Send pulses</button>
+      <button type="button" id="bCOreset">Clear counts</button>
+    </div>
+    <canvas id="cvCO" aria-label="A beam splitter with detectors D3 and D4, a strip of the last 60 pulses showing which detectors clicked, and bars of the measured click fractions with the theory"></canvas>
+    <div class="read" id="rCO" aria-live="polite"></div>
+    <p class="src">Course source: Quantum Optics Lecture 1 slides 63–65 (no classical interpretation, projection, the conditional state); Module 1 Michelson deck slide 10 (the GRA experiment). Simulation with ideal detectors; numbers: tools/ch03_theory_numbers.py.</p>
+  </div>
   <p class="key"><b>One line to remember.</b> One photon → a superposition of both outputs. Per-output probabilities match classical light; the difference shows up in coincidences.</p>
 </section>
 
-<!-- 7 -->
-<section id="s7">
-  <h2 data-short="Real recordings"><span class="no">7</span>Real recordings: interference survives with single photons</h2>
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Real recordings"><span class="no">9</span>Real recordings: interference survives with single photons</h2>
   <p class="note">The Thorlabs Optical Parameter Monitor (OPM) records the photon counter's rate over time (slide 32: 50 points, saved). The screens below were taken in Lab 1.2.</p>
   <div class="photos two">
     <figure class="photo tall"><img src="assets/img/ch03/opm-fringes.jpg" alt="OPM screen: the count rate rises and falls while the PZT voltage is turned by hand"><figcaption>Count rate recorded while turning the PZT voltage by hand: bright and dark repeat even with single photons. Slide 33: "you should obtain the same visibility as with classical light".<span class="src">Source: Labs 1.1 &amp; 1.2 slide 33</span></figcaption></figure>
     <figure class="photo tall"><img src="assets/img/ch03/opm-dark.jpg" alt="OPM screen recording count rate over time"><figcaption>The OPM screen recording the count rate over time (200 points).<span class="src">Source: Labs 1.1 &amp; 1.2 slide 32</span></figcaption></figure>
   </div>
-  <div class="tip"><p class="tag">HOW TO READ IT</p><p>Counting long at one PZT voltage leaves only the Poisson fluctuation of §5. Changing the voltage adds the interference fringes on top. Use the max, min and laser-blocked (dark) counts in the same formula as chapter 2 to get the visibility (table B, §11). Lab 1.2 asks you to compare it with the classical visibility.</p></div>
+  <div class="tip"><p class="tag">HOW TO READ IT</p><p>Counting long at one PZT voltage leaves only the Poisson fluctuation of §6. Changing the voltage adds the interference fringes on top. Use the max, min and laser-blocked (dark) counts in the same formula as chapter 2 to get the visibility (table B, §13). Lab 1.2 asks you to compare it with the classical visibility.</p></div>
+  <div class="calc">
+    <p class="h">EXAMPLE: reading the slide-33 screen (0.5 s bins; numbers read from the photo of the screen, ±5 k)</p>
+    <div class="eq" data-tex="V = \frac{N_{\max} - N_{\min}}{N_{\max} + N_{\min}} = \frac{160\text{ k} - 60\text{ k}}{160\text{ k} + 60\text{ k}} = 0.455 \quad (320\ \text{and}\ 120\ \text{kc/s}), \qquad \text{largest dark count removed (750 per bin): } 0.458"></div>
+    <div class="mean"><b>→ Meaning.</b> Lower than the 0.938 that chapter 2 §6 measured with classical light on another day (07-07). Shot noise (√60,000 = 245 counts, 0.4%), dark counts and dead time (0.9% at the peak) are far too small to explain it. What remains is the interferometer: alignment and fiber coupling on that day, or phase jitter faster than the 0.5 s bin (vibration, air currents), which the bins average while a scope trace freezes it. As a model, a random phase of RMS σ lowers V to V·e<sup>−σ²/2</sup>; going from 0.938 to 0.455 takes σ = 1.20 rad, a mirror jitter of 51 nm RMS. The screen alone cannot tell these causes apart: measure the classical visibility the same day through the same fiber, and try shorter bins.</div>
+  </div>
 </section>
 
-<!-- 8 -->
-<section id="s8">
-  <h2 data-short="What it means"><span class="no">8</span>What it means: the which-way paradox</h2>
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="What it means"><span class="no">10</span>What it means: the which-way paradox</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>If a photon were a tiny particle, it would take one path at the beam splitter. Then why does it vanish at the dark phase and reappear when one arm is blocked?</p></div>
   <div class="tbl"><table>
     <thead><tr><th>Observation (Lab 1.2)</th><th>Prediction of "a particle on one path"</th><th>Quantum mechanics</th></tr></thead>
@@ -273,9 +397,9 @@
   <p class="key"><b>One line to remember.</b> Spreads like a wave, detected like a particle. Knowing "which way" destroys the interference.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 1.2)</h2>
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Setup"><span class="no">11</span>Setup (Lab 1.2)</h2>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 200" role="img" aria-label="Lab 1.2 layout: laser, aperture, two ND4 filters, interferometer, bandpass filter, collimator, fiber, SPD, counter and Digilent" style="font-family: var(--sans);">
       <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -305,34 +429,34 @@
   </div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 1.2)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Procedure"><span class="no">12</span>Procedure (Lab 1.2)</h2>
   <p class="note">The Lab 1.2 instructions (V3) broken into steps. Red numbers are SPD safety steps.</p>
   <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">Realign with classical light</label><ul><li>With the Lab 1.1 setup, shake the PZT and maximise the visibility on the PIN diode.</li><li>Move the stage to find at least three positions of maximum modulation (chapter 2, §8).</li></ul></li>
+    <li><label><input type="checkbox" data-key="1">Realign with classical light</label><ul><li>With the Lab 1.1 setup, shake the PZT and maximise the visibility on the PIN diode.</li><li>Move the stage to find at least three positions of maximum modulation (chapter 2 §9).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="2">Check SPD power</label><ul><li>The power strip feeding the SPD is off; the SPD power cable is unplugged.</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">Calibrate both ND4 and predict</label><ul><li>Measure each ND4's transmission with the power meter.</li><li>Without filters, couple the output into the collimator–fiber; block one arm and measure the power from the fiber.</li><li>Compute the power and photons/s with both ND4 in, and the mean number of photons in the interferometer (table A, §11).</li></ul></li>
+    <li><label><input type="checkbox" data-key="3">Calibrate both ND4 and predict</label><ul><li>Measure each ND4's transmission with the power meter.</li><li>Without filters, couple the output into the collimator–fiber; block one arm and measure the power from the fiber.</li><li>Compute the power and photons/s with both ND4 in, and the mean number of photons in the interferometer (table A, §13).</li></ul></li>
     <li><label><input type="checkbox" data-key="4">Insert filters, dim the room</label><ul><li>Both ND4 after the laser, the 532 nm bandpass before the collimator. Dim the lights near the experiment.</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="5">Connect the SPD, then switch on</label><ul><li>Fiber → SPD, SPD output → counter. Confirm the laser is attenuated and the room is dim.</li><li>Plug in the SPD power cable and switch on the strip. <b>If the count exceeds 3 MHz, switch off at once.</b></li></ul></li>
     <li><label><input type="checkbox" data-key="6">Check the dark count</label><ul><li>Block the laser and read the count. Above 1 kHz, cover with a black cloth or box.</li></ul></li>
     <li><label><input type="checkbox" data-key="7">Count with one arm blocked</label><ul><li>Compare with the prediction (step 3).</li></ul></li>
     <li><label><input type="checkbox" data-key="8">Counts versus PZT DC voltage</label><ul><li>Record the count rate with the OPM while changing the DC voltage. Compare the visibility with classical light.</li></ul></li>
     <li><label><input type="checkbox" data-key="9">See the pulses on the scope</label><ul><li>Connect the SPD output to the Digilent, record pulses at the max and min phase, estimate the rate from the screen and compare with the counter (§4).</li></ul></li>
-    <li><label><input type="checkbox" data-key="10">Which way</label><ul><li>Set the DC for minimum count and block one arm. Measure the increase and compare with classical light (chapter 2, §7).</li></ul></li>
-    <li><label><input type="checkbox" data-key="11">Shot noise (slides 35–36)</label><ul><li>With one arm blocked and a stable signal, take several readings at several intensities (below 10⁶/s). Compare variance and mean (table C, §11).</li></ul></li>
+    <li><label><input type="checkbox" data-key="10">Which way</label><ul><li>Set the DC for minimum count and block one arm. Measure the increase and compare with classical light (chapter 2 §8).</li></ul></li>
+    <li><label><input type="checkbox" data-key="11">Shot noise (slides 35–36)</label><ul><li>With one arm blocked and a stable signal, take several readings at several intensities (below 10⁶/s). Compare variance and mean (table C, §13).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="12">Switch off</label><ul><li>Switch off the SPD and unplug it. Prepare the report.</li></ul></li>
   </ol>
   <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Data analysis"><span class="no">13</span>Data analysis</h2>
   <p class="note">The numbers in the tables are examples. Replace them with your own and everything recalculates.</p>
   <div class="tbl datain"><table>
     <caption>A. Expected photon rate and photons in the interferometer</caption>
-    <thead><tr><th>λ (nm)</th><th>fiber output P (µW, no filters, one arm)</th><th>ND4 #1 T</th><th>ND4 #2 T</th><th>coupling</th><th>expected power</th><th>photons/s</th><th>mean in 0.2 m</th></tr></thead>
+    <thead><tr><th>λ (nm)</th><th>fiber output P (µW, no filters, one arm)</th><th>ND4 #1 T</th><th>ND4 #2 T</th><th>coupling</th><th>expected power</th><th>photons/s</th><th>mean in 3 cm</th></tr></thead>
     <tbody><tr><td><input type="number" id="a_lam" value="532" step="any"></td><td><input type="number" id="a_p" value="200" step="any"></td><td><input type="number" id="a_t1" value="1.03e-4" step="any"></td><td><input type="number" id="a_t2" value="9.36e-5" step="any"></td><td><input type="number" id="a_cp" value="1" step="any"></td><td class="out" id="a_pf"></td><td class="out" id="a_n"></td><td class="out" id="a_in"></td></tr></tbody>
   </table></div>
   <div class="tbl datain"><table>
@@ -350,9 +474,9 @@
   <p class="key"><b>One line to remember.</b> Report predicted and measured counts, single-photon and classical visibility, the blocked-arm increase, and variance/mean, all with errors.</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="Questions"><span class="no">14</span>Questions</h2>
   <ol class="plain">
     <li>At a count rate of 5×10⁵/s, estimate the probability that two photons are in the interferometer at once. Why may we call this a "single-photon" experiment?</li>
     <li>The single-photon visibility came out lower than the classical one. How would you tell whether dark counts, room light or PZT drift is the biggest cause?</li>
@@ -360,12 +484,14 @@
     <li>When one arm is blocked, where does half of the photons go? Did those photons "take the blocked path"?</li>
     <li>A shot-noise measurement gave variance/mean = 1.4. What does that mean?</li>
     <li>If you could find out the path without blocking it (e.g. make the two arms' polarizations perpendicular), what would happen to the interference? (Preview of chapters 4 and 10.)</li>
+    <li>Apply the beam-splitter operator of §7 twice with φ = π/4 (two 50:50 splitters in a row). Where does the photon go? Compare with the equal-arm Mach–Zehnder of chapter 2 §4.</li>
+    <li>The slide-35 record (§6) gave variance/mean = 1.02 ± 0.14 from 100 bins. How many bins would you need to tell a 5% excess noise from Poisson?</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="Summary and dictionary"><span class="no">15</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
@@ -375,13 +501,19 @@
       <tr><td>Dead time</td><td>R/(1 + Rτ)</td><td>τ ≈ 28 ns (datasheet correction factors)</td></tr>
       <tr><td>SPD efficiency</td><td>PDE(λ)</td><td>532 nm ≈ 50%, 650 nm ≈ 70%</td></tr>
       <tr><td>Rate from pulses</td><td>N/T ± √N/T</td><td>14/500 µs = 28 ± 7.5 kc/s</td></tr>
-      <tr><td>Poisson</td><td>variance = mean, S/N = √n̄</td><td>n̄ = 0.01 → P(2)/P(1) = 0.005</td></tr>
+      <tr><td>Photon-number state</td><td>n̂|n⟩ = n|n⟩, (Δn)² = 0</td><td>E<sub>n</sub> = (n + ½)ħω, ħω = 2.331 eV at 532 nm</td></tr>
+      <tr><td>Coherent state</td><td>|α⟩ = e<sup>−|α|²/2</sup>Σ αⁿ/√(n!)|n⟩ → Poisson</td><td>10⁶/s in 3 cm: P(2|click) = 5.0×10⁻⁵</td></tr>
+      <tr><td>Poisson</td><td>variance = mean, S/N = √n̄</td><td>n̄ = 0.01 → P(2)/P(1) = 0.005; slide 35: 1.02 ± 0.14</td></tr>
       <tr><td>Quantum BS</td><td>|1,0⟩ → (|1,0⟩ + i|0,1⟩)/√2</td><td>output probabilities match classical light</td></tr>
+      <tr><td>BS operator</td><td>e<sup>−iφ(â₁†â₂ + â₂†â₁)</sup> → t = cos φ, r = −i sin φ</td><td>50:50 at φ = π/4; single photon: no coincidences</td></tr>
+      <tr><td>Single-photon visibility</td><td>(N<sub>max</sub> − N<sub>min</sub>)/(N<sub>max</sub> + N<sub>min</sub>)</td><td>slide 33: 0.455 (classical 0.938)</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
     <dt>APD</dt><dd>avalanche photodiode.</dd>
     <dt>BP</dt><dd>bandpass filter.</dd>
+    <dt>Fock state</dt><dd>photon-number state |n⟩.</dd>
+    <dt>GRA</dt><dd>Grangier–Roger–Aspect anticorrelation experiment.</dd>
     <dt>LC</dt><dd>Lucent connector. A quick-connect fiber connector.</dd>
     <dt>OPM</dt><dd>Optical Parameter Monitor (Thorlabs). Count-rate recording program.</dd>
     <dt>PDE</dt><dd>photon detection efficiency.</dd>

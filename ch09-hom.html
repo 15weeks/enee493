@@ -15,20 +15,20 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 9 · PART II</p>
   <h1>HOM - II</h1>
-  <p class="topic">Two-photon interference, indistinguishability, and the Hong-Ou-Mandel dip</p>
-  <p class="lead">With the interferometer aligned (chapter 8), scan the path delay and watch the coincidences. Where the two photons arrive together they stop producing coincidences: both leave the beam splitter through the same port. Classical waves can at most halve the coincidences; the course setup goes far below half. We use the real scans of December 2025 (MATLAB/S8.mat) and the 31 October 2025 screen.</p>
+  <p class="topic">Two-photon interference, indistinguishability, and the Hong-Ou-Mandel dip; the two-photon output state and the beam splitter as two coupled modes</p>
+  <p class="lead">With the interferometer aligned (chapter 8), scan the path delay and watch the coincidences. Where the two photons arrive together they stop producing coincidences: both leave the beam splitter through the same port. Classical waves can at most halve the coincidences; the course setup goes far below half. We use the real scans of December 2025 (MATLAB/S8.mat) and the 31 October 2025 screen. Sections 2–3 add the theory of the course lecture: the output state written with creation operators (where the bosonic √2 comes from), and the beam splitter derived from two coupled modes, τ = cos φ and ρ = −i sin φ.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: two photons at a beam splitter, the dip, classical 50% limit, real scans, width, visibility budget, polarization, automated scans, experiment" style="font-family: var(--sans);">
       <defs><marker id="m9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
-      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M40 50L100 98" stroke="var(--muted)" stroke-width="3"/><circle cx="70" cy="48" r="6" fill="#a01818"/><circle cx="48" cy="74" r="6" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Two photons, one BS</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">r² + t² = 0 · §1</text></g></a>
-      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M16 52H50Q60 52 66 88Q70 96 74 88Q80 52 90 52H124" fill="none" stroke="var(--fa)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② The dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">delay scan · §2</text></g></a>
-      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 72H120" stroke="var(--miss)" stroke-width="2" stroke-dasharray="5 4"/><text x="70" y="66" font-size="11" text-anchor="middle" fill="var(--miss)">classical ≤ 50%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ The 50% line</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§3</text></g></a>
-      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="70" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">79.5%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Real Dec 2025 dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§4–5</text></g></a>
-      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="20" y="54" width="20" height="40" fill="var(--ok)"/><rect x="48" y="62" width="20" height="32" fill="var(--sig)"/><rect x="76" y="70" width="20" height="24" fill="var(--vio)"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ What limits V</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§6–7</text></g></a>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M40 50L100 98" stroke="var(--muted)" stroke-width="3"/><circle cx="70" cy="48" r="6" fill="#a01818"/><circle cx="48" cy="74" r="6" fill="#a01818"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Two photons, one BS</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">t² + r² = 0, √2 · §1–3</text></g></a>
+      <a href="#s4"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M16 52H50Q60 52 66 88Q70 96 74 88Q80 52 90 52H124" fill="none" stroke="var(--fa)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② The dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">delay scan · §4</text></g></a>
+      <a href="#s5"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 72H120" stroke="var(--miss)" stroke-width="2" stroke-dasharray="5 4"/><text x="70" y="66" font-size="11" text-anchor="middle" fill="var(--miss)">classical ≤ 50%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ The 50% line</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§5</text></g></a>
+      <a href="#s6"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="70" y="70" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">79.5%</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Real Dec 2025 dip</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§6–7</text></g></a>
+      <a href="#s8"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="20" y="54" width="20" height="40" fill="var(--ok)"/><rect x="48" y="62" width="20" height="32" fill="var(--sig)"/><rect x="76" y="70" width="20" height="24" fill="var(--vio)"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ What limits V</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§8–9</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m9a)"/><path d="M310 82H322" marker-end="url(#m9a)"/><path d="M464 82H476" marker-end="url(#m9a)"/><path d="M618 82H630" marker-end="url(#m9a)"/></g>
-      <a href="#s8"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Automated scans: how long, how many counts</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">HOMScanPlot, √N error bars · §8</text></a>
-      <a href="#s9"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 2.3 part 2</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+      <a href="#s10"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Automated scans: how long, how many counts</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">HOMScanPlot, √N error bars · §10</text></a>
+      <a href="#s11"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 2.3 part 2</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §11 · procedure §12 · analysis §13</text></a>
     </svg>
   </div>
 </header>
@@ -48,7 +48,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: an imperfect 45:55 beam splitter</p>
     <div class="eq" data-tex="R = 0.45:\ \ P_{(1,1)}^{\text{identical}} = (0.55 - 0.45)^2 = 0.010, \quad P_{(1,1)}^{\text{distinguishable}} = 0.55^2 + 0.45^2 = 0.505 \;\Rightarrow\; V = 98\%"></div>
-    <div class="mean"><b>→ Meaning.</b> A slightly unbalanced splitter costs only 2% of visibility. Most of the loss in practice comes from M &lt; 1 (§6).</div>
+    <div class="mean"><b>→ Meaning.</b> A slightly unbalanced splitter costs only 2% of visibility. Most of the loss in practice comes from M &lt; 1 (§8).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>M = 1, R = 0.5: the (1,1) bar vanishes; (2,0) and (0,2) are ½ each.</li><li>M = 0: (1,1) = ½, like two coins.</li><li>R = 0.3 with M = 1: identical photons still give some coincidences.</li></ol></div>
@@ -64,7 +64,81 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="The dip: scanning the delay"><span class="no">2</span>The HOM dip: scanning the delay</h2>
+  <h2 data-short="Two-photon output state"><span class="no">2</span>The two-photon state: why both photons leave together</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>§1 added two amplitudes by hand. Which quantum state actually leaves the beam splitter, and why do two identical photons end up in the same output twice as often as two independent ones?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>a<sub>j</sub><sup>†</sup></dt><dd><b>creation operator</b>: adds one photon to mode j (inputs 1, 2; outputs 3, 4): a<sup>†</sup>|n⟩ = √(n+1) |n+1⟩.</dd>
+    <dt>|n<sub>3</sub>, n<sub>4</sub>⟩</dt><dd><b>Fock state</b> (photon-number state): n₃ photons in output 3 and n₄ in output 4. |0⟩ is the vacuum, no photon anywhere.</dd>
+    <dt>boson</dt><dd>A particle whose two-particle state stays the same when the two are swapped. Photons are bosons; the √2 below is the mark of it.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} |1,1\rangle_{\text{in}} = \hat a_1^\dagger\,\hat a_2^\dagger\,|0\rangle, \qquad \hat a_1^\dagger \to t\,\hat a_3^\dagger + r\,\hat a_4^\dagger, \qquad \hat a_2^\dagger \to r\,\hat a_3^\dagger + t\,\hat a_4^\dagger \\ \hat a_1^\dagger\hat a_2^\dagger \to \Cb{tr}\,(\hat a_3^\dagger)^2 + \Cr{(t^2 + r^2)}\,\hat a_3^\dagger\hat a_4^\dagger + \Cb{rt}\,(\hat a_4^\dagger)^2, \qquad (\hat a^\dagger)^2|0\rangle = \hat a^\dagger|1\rangle = \sqrt2\,|2\rangle \\ |\text{out}\rangle = \Cb{\sqrt2\,tr}\,\big(|2,0\rangle + |0,2\rangle\big) + \Cr{(t^2 + r^2)}\,|1,1\rangle \;\Rightarrow\; P_{(2,0)} = P_{(0,2)} = \Cb{2RT}, \qquad P_{(1,1)} = \Cr{(T - R)^2} \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-sig">√2 tr</b> both photons in the same output</li><li><b class="c-fa">t² + r²</b> one photon in each output (a coincidence)</li></ul>
+  <p class="say">In words: a photon entering port 1 is created in output 3 with amplitude t and in output 4 with amplitude r, the same numbers that carry a classical field from port 1 to those outputs (chapter 2 §3). For two photons, multiply the two combinations, as in (x + y)(y + x): four terms, one for each way the pair can travel. Both transmit (t·t) and both reflect (r·r) end in the same state |1,1⟩, so their amplitudes add to t² + r². Both photons in output 3 (t·r) or both in output 4 (r·t) are two other states; there the square of a creation operator gives (a<sup>†</sup>)²|0⟩ = √2|2⟩, because adding a photon to a mode that already holds one brings √(n + 1) = √2. Square the amplitudes: with r = i√R, t² + r² = T − R, so P<sub>(1,1)</sub> = (T − R)² and P<sub>(2,0)</sub> = P<sub>(0,2)</sub> = 2RT. They add to (T + R)² = 1.</p>
+  <p class="say">For distinguishable photons (for instance, one arrives later) the four ways end in four different states, so probabilities add instead: P<sub>(1,1)</sub> = T² + R², P<sub>(2,0)</sub> = P<sub>(0,2)</sub> = RT. Identical photons lose 2RT of the coincidences, and each "same output" event becomes twice as likely (2RT instead of RT): the photons bunch. These two cases are the M = 1 and M = 0 ends of the formula in §1.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the 50:50 splitter, t = 1/√2, r = i/√2 (Lab 2.3 slide 7)</p>
+    <div class="eq" data-tex="\Cb{\sqrt2\,tr} = \sqrt2\cdot\tfrac{1}{\sqrt2}\cdot\tfrac{i}{\sqrt2} = \tfrac{i}{\sqrt2} = 0.707\,i, \qquad \Cr{t^2 + r^2} = \tfrac12 - \tfrac12 = 0 \;\Rightarrow\; |\text{out}\rangle = \tfrac{i}{\sqrt2}\big(|2,0\rangle + |0,2\rangle\big)"></div>
+    <div class="mean"><b>→ Meaning.</b> The two photons always leave together, through output 3 or output 4 with probability ½ each, and the two detectors never fire together: the HOM dip. Each output still receives on average 2 × ½ = 1 photon per pair, the same as for distinguishable photons (2 × ¼ + ½ = 1). The splitter changes how the photons pair up, not how many go where.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: is the zero a choice of phase? The real convention (Lecture 2 slides 26–28)</p>
+    <div class="eq" data-tex="E_4 = -r\,E_1 + t\,E_2,\ \ t = r = \tfrac{1}{\sqrt2} \;\Rightarrow\; \hat a_1^\dagger \to t\,\hat a_3^\dagger - r\,\hat a_4^\dagger \;\Rightarrow\; \Cr{t^2 - r^2} = \tfrac12 - \tfrac12 = 0, \qquad |\text{out}\rangle = \tfrac{1}{\sqrt2}\big(|2,0\rangle - |0,2\rangle\big)"></div>
+    <div class="mean"><b>→ Meaning.</b> Many books keep t and r real and give the reflection from one side a minus sign. Then the "both reflect" amplitude is (−r)·r instead of r·r, and the coincidences cancel again. What cannot be chosen is the 180° between the two coincidence paths: energy conservation forces it (§3). The HOM zero is physics, not bookkeeping.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE STATE IS BUILT (step through it)</p><ol class="try"><li>Steps 1 → 5 build |out⟩ one piece at a time; the text under the figure explains each step with the numbers of the current R.</li><li>Step 5, "identical", R = 0.5: the red (1,1) bar is gone and the blue bars are ½. Switch to "distinguishable": (1,1) comes back to ½ and the blue bars halve.</li><li>Move R to 0.3: identical photons still give (T − R)² = 0.16 coincidences.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gSstep"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 input</button><button type="button" data-v="2" aria-pressed="false">2 each photon splits</button><button type="button" data-v="3" aria-pressed="false">3 four ways</button><button type="button" data-v="4" aria-pressed="false">4 add or not</button><button type="button" data-v="5" aria-pressed="true">5 probabilities</button></div>
+      <div class="seg" id="gSkind"><span>photons</span><button type="button" data-v="id" aria-pressed="true">identical</button><button type="button" data-v="dis" aria-pressed="false">distinguishable</button></div>
+      <label>reflectance R <input type="range" id="iSr" min="0.05" max="0.95" step="0.01" value="0.5"><output id="oSr"></output></label>
+    </div>
+    <canvas id="cvS" aria-label="Building the two-photon output state: beam-splitter sketches of the four ways the photon pair can travel, the operator algebra line by line, and bars of the output probabilities for identical and distinguishable photons"></canvas>
+    <div class="read" id="rS" aria-live="polite"></div>
+    <p class="src">Course source: Quantum Optics_Lecture 2.pptx slides 37 and 44–45, Lab 2.3 HOM interferometer.pptx slides 7–8 (the output state with τ, ρ and its 50:50 form). Numbers: tools/ch09_theory_numbers.py.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> |1,1⟩ → √2 tr (|2,0⟩ + |0,2⟩) + (t² + r²)|1,1⟩. At 50:50 this is (i/√2)(|2,0⟩ + |0,2⟩): no coincidences, and same-output events twice as frequent as for independent photons (bunching).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Coupled modes: τ = cos φ"><span class="no">3</span>Where t and r come from: the beam splitter as two coupled modes</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why is the reflected amplitude 90° out of phase with the transmitted one, and why does the 50:50 point give exactly zero coincidences? The lecture derives the beam splitter from a Hamiltonian and leaves the check as homework (Lecture 2 slides 24–39). Here is the whole route.</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>τ, ρ</dt><dd>Transmission and reflection amplitudes in the lecture's notation (the t and r of §1–2).</dd>
+    <dt>M<sub>12</sub></dt><dd><b>coupling</b> of the two guided modes, set by the overlap integral ∫ f₁* f₂ dx of their transverse profiles (Lecture 2 slide 30). Not the photon overlap M of §1.</dd>
+    <dt>H, H<sub>0</sub>, H<sub>1</sub></dt><dd><b>Hamiltonian</b> (energy operator): H₀ = the two modes on their own, H₁ = the coupling between them.</dd>
+    <dt>φ</dt><dd><b>coupling angle</b> |M₁₂|T/ħ, where T is the time the light spends in the coupling region: a longer coupler means a larger φ.</dd>
+    <dt>Ĝ</dt><dd>a₁<sup>†</sup>a₂ + a₂<sup>†</sup>a₁: takes a photon out of one mode and puts it into the other (our shorthand).</dd>
+  </dl></div>
+  <p class="say">Step 0, before any quantum mechanics (Lecture 2 slide 25, Lab 2.3 slide 3): a lossless splitter must conserve energy for every pair of input fields, whatever their phases.</p>
+  <div class="eq" data-tex="\begin{gathered} E_3 = \tau E_1 + \rho E_2, \qquad E_4 = \rho E_1 + \tau E_2 \\ |E_3|^2 + |E_4|^2 = \big(|\tau|^2 + |\rho|^2\big)\big(|E_1|^2 + |E_2|^2\big) + 2\,\mathrm{Re}(\tau^*\rho)\cdot 2\,\mathrm{Re}(E_1^*E_2) \\ \Rightarrow\quad |\tau|^2 + |\rho|^2 = 1, \qquad \mathrm{Re}(\tau^*\rho) = 0\ \ (\rho \text{ points } 90^\circ \text{ away from } \tau) \end{gathered}"></div>
+  <p class="say">In words: the last term depends on the relative phase of the two inputs. It would create or destroy energy unless Re(τ*ρ) = 0, that is, unless ρ points 90° away from τ in the complex plane. With τ = ρ = 1/√2 (no 90°) and two equal inputs E₁ = E₂ = 1, the outputs would carry 4 units of power for 2 put in. Energy conservation says that there is a 90°, but not its sign, and not what sets T. A model of the device does both. A waveguide coupler obeys the same input–output equations as a free-space splitter (Lecture 2 slide 24): two guides run side by side, their mode profiles overlap, and light hops from one to the other.</p>
+  <div class="eq" data-tex="\begin{gathered} \hat H = \underbrace{\hbar\omega\,(\hat a_1^\dagger\hat a_1 + \hat a_2^\dagger\hat a_2)}_{\hat H_0} + \underbrace{M_{12}\,\hat a_1^\dagger\hat a_2 + M_{12}^*\,\hat a_2^\dagger\hat a_1}_{\hat H_1}, \qquad [\hat H_0, \hat H_1] = 0 \\ |\Psi(T)\rangle = e^{-i\hat H T/\hbar}\,|\Psi(0)\rangle = e^{-i\hat H_0 T/\hbar}\;e^{-i\varphi\hat G}\,|\Psi(0)\rangle, \qquad \varphi = \frac{M_{12}\,T}{\hbar}\ \ (M_{12} \text{ real}, > 0) \end{gathered}"></div>
+  <p class="say">In words: H₀ counts the photons in each guide times ħω; H₁ moves one photon from guide 2 to guide 1 (a₁<sup>†</sup>a₂) or back (a₂<sup>†</sup>a₁), with strength M₁₂. Moving a photon does not change the total number, so H₀ and H₁ commute and the evolution splits into two factors (Lecture 2 slide 32, "Check this for HW"). The first factor is e<sup>−iNωT</sup> for N photons, a common phase that no measurement sees; the lecture drops it by working in the interaction picture (slide 33). Choosing the phase reference so that M₁₂ is real and positive leaves e<sup>−iφĜ</sup>.</p>
+  <div class="eq" data-tex="\begin{gathered} \text{one photon:}\quad \hat G|1,0\rangle = |0,1\rangle,\ \ \hat G^2|1,0\rangle = |1,0\rangle \;\Rightarrow\; e^{-i\varphi\hat G}|1,0\rangle = \sum_{n}\frac{(-i\varphi)^n}{n!}\,\hat G^n|1,0\rangle = \Cb{\cos\varphi}\,|1,0\rangle\ \Cg{-\ i\sin\varphi}\,|0,1\rangle \\ \Rightarrow\quad \Cb{\tau = \cos\varphi}, \qquad \Cg{\rho = -i\sin\varphi}, \qquad T = \cos^2\varphi,\ \ R = \sin^2\varphi \\ \text{two photons:}\quad \hat G|1,1\rangle = \sqrt2\,\big(|2,0\rangle + |0,2\rangle\big),\ \ \hat G^2|1,1\rangle = 4\,|1,1\rangle \;\Rightarrow\; e^{-i\varphi\hat G}|1,1\rangle = \Cr{\cos2\varphi}\,|1,1\rangle\ \Cv{-\ i\sin2\varphi}\,\frac{|2,0\rangle + |0,2\rangle}{\sqrt2} \\ \Rightarrow\quad \Cr{P_{(1,1)} = \cos^2 2\varphi}, \qquad \Cv{P_{(2,0)} = P_{(0,2)} = \tfrac12\sin^2 2\varphi} \end{gathered}"></div>
+  <p class="say">In words: Ĝ swaps |1,0⟩ and |0,1⟩, so even powers of Ĝ return the photon to guide 1 and odd powers put it in guide 2. Splitting the exponential series into its even and odd terms gives cos φ and −i sin φ (slides 34–35). So τ = cos φ and ρ = −i sin φ: the 90° of step 0 comes out by itself, and a 50:50 splitter is a coupler with φ = 45°. (A negative M₁₂ gives ρ = +i sin φ, the sign used for r = i√R in §1; every probability is the same.) For two photons, Ĝ turns |1,1⟩ into the bunched states with the bosonic √2 of §2, and Ĝ² brings them back with a factor 4 = 2², so the same even/odd split gives cos 2φ and sin 2φ (slide 38). The coincidences P<sub>(1,1)</sub> = cos² 2φ vanish exactly at φ = 45°, the coupling that makes the splitter 50:50. It is the state of §2 again: cos 2φ = cos²φ − sin²φ = τ² + ρ², and −i sin 2φ/√2 = √2 τρ.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: a short coupler, φ = 22.5° (an 85:15 splitter)</p>
+    <div class="eq" data-tex="\begin{gathered} \Cb{\tau} = \cos22.5^\circ = 0.924, \quad \Cg{\rho} = -i\sin22.5^\circ = -0.383\,i \;\Rightarrow\; T = 0.854,\ \ R = 0.146 \\ \Cr{P_{(1,1)}} = \cos^2 45^\circ = 0.500 = (T - R)^2, \qquad \Cv{P_{(2,0)}} = P_{(0,2)} = \tfrac12\sin^2 45^\circ = 0.250 = 2RT \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Distinguishable photons on this coupler would give T² + R² = 0.75 coincidences, identical ones 0.50: a dip of only 1 − 0.50/0.75 = 33%. Doubling the coupling to φ = 45° makes the splitter 50:50 and the dip complete. At φ = 90° the coupler swaps the guides completely (T = 0), both photons change guide, and P<sub>(1,1)</sub> = 1 again.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶: the coupler grows and light (one photon, or classical light, into guide 1) swaps from guide 1 to guide 2 and back as cos²φ and sin²φ.</li><li>Watch the red curve and bar: two photons give coincidences cos² 2φ, which vanish only at the 50:50 points φ = 45° and 135°.</li><li>Look at the output arrows: τ = cos φ points right, ρ = −i sin φ points down, always 90° apart, at every φ.</li></ol></div>
+    <div class="ctl">
+      <label>coupling angle φ <input type="range" id="iKf" min="0" max="180" step="0.5" value="22.5"><output id="oKf"></output></label>
+      <div class="seg" id="gKf"><span>preset</span><button type="button" data-v="22.5" aria-pressed="true">22.5° (85:15)</button><button type="button" data-v="45" aria-pressed="false">45° (50:50)</button><button type="button" data-v="90" aria-pressed="false">90° (full swap)</button></div>
+      <button type="button" id="bKplay" aria-pressed="false">▶ Grow the coupler</button>
+    </div>
+    <canvas id="cvK" aria-label="A waveguide coupler whose coupling length sets the angle phi, the light swapping between the two guides, the output amplitudes tau and rho drawn as arrows, curves of T, R and the two-photon probabilities versus phi, and bars at the current phi"></canvas>
+    <div class="read" id="rK" aria-live="polite"></div>
+    <p class="src">Course source: Quantum Optics_Lecture 2.pptx slides 23–25 (beam-splitter equations and energy conservation), 30–39 (classical coupler, Hamiltonian, interaction picture, the one- and two-photon solutions). The series is written (−iφ)ⁿ/n!, and one sign, ρ = −i sin φ, is used throughout. Numbers: tools/ch09_theory_numbers.py.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> A coupler of angle φ is a beam splitter with τ = cos φ and ρ = −i sin φ (the 90° is automatic). Two photons give P<sub>(1,1)</sub> = cos² 2φ, zero only at the 50:50 point φ = 45°.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="The dip: scanning the delay"><span class="no">4</span>The HOM dip: scanning the delay</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>What happens to the coincidences as one photon is delayed a little more than the other?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>δτ</dt><dd>Delay between the photons' arrival times (from the stage position).</dd>
@@ -92,9 +166,9 @@
   <p class="key"><b>One line to remember.</b> The dip width is ~0.44/Δν (48 fs for 20 nm). Outside it the photons are distinguishable by arrival time.</p>
 </section>
 
-<!-- 3 -->
-<section id="s3">
-  <h2 data-short="Classical limit: 50%"><span class="no">3</span>Classical light can only reach 50%</h2>
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Classical limit: 50%"><span class="no">5</span>Classical light can only reach 50%</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Two laser beams with a randomly drifting phase also interfere at a beam splitter. Can they produce a dip too? How deep?</p></div>
   <div class="eq" data-tex="I_{3,4} = \frac{I_1 + I_2 \pm 2\sqrt{I_1I_2}\,\sin\phi}{2} \;\Rightarrow\; \frac{\langle I_3 I_4\rangle}{\langle I_3 I_4\rangle_{\text{no interference}}} = 1 - \frac{2I_1I_2}{(I_1+I_2)^2} \;\ge\; \frac12"></div>
   <p class="say">In words: whatever light goes to output 3 is missing from output 4, so the product I₃I₄ (what a coincidence counter measures for classical light) drops when the phase favours one side. Averaged over a random phase, the product falls at most to half (course notes, eqs. 2.4.4–2.4.5). Photons can reach zero because the cancellation is between whole two-photon amplitudes, not between field intensities.</p>
@@ -115,9 +189,9 @@
   <p class="key"><b>One line to remember.</b> Classical waves: dip ≤ 50%. Deeper than 50% = two-photon interference.</p>
 </section>
 
-<!-- 4 -->
-<section id="s4">
-  <h2 data-short="Real data: Dec 2025 scans"><span class="no">4</span>Real data: the December 2025 scans</h2>
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Real data: Dec 2025 scans"><span class="no">6</span>Real data: the December 2025 scans</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>How deep and how wide was the real dip?</p></div>
   <div class="eq" data-tex="C(x) = B\Big[1 - V\exp\!\Big(-4\ln2\,\frac{(x - x_0)^2}{w^2}\Big)\Big]"></div>
   <ul class="legend"><li><b>x</b> stage position (2 µm per step)</li><li><b>B</b> coincidences far from the dip</li><li><b>w</b> FWHM (stage µm)</li></ul>
@@ -125,7 +199,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: scan S1 (December 2025)</p>
     <div class="eq" data-tex="B = 1124,\ \ C_{\min} = 238 \;\Rightarrow\; V_{\text{fit}} = 79.5\%, \qquad w = 21.2\ \mu\text{m of stage}"></div>
-    <div class="mean"><b>→ Meaning.</b> Well past the 50% classical limit. Repeated scans gave 68–79% (S5 68%, S6 73%, S2 76%). The 31 October 2025 screen (below) shows ~930 → ~110, about 88% read by eye. Accidentals are small here (≈ 11 per point if the dwell was 1 s), so the floor comes from imperfect overlap (§6).</div>
+    <div class="mean"><b>→ Meaning.</b> Well past the 50% classical limit. Repeated scans gave 68–79% (S5 68%, S6 73%, S2 76%). The 31 October 2025 screen (below) shows ~930 → ~110, about 88% read by eye. Accidentals are small here (≈ 11 per point if the dwell was 1 s), so the floor comes from imperfect overlap (§8).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Each scan: compare V with the dashed 50% line.</li><li>Look at Ch1 and Ch2 (top): flat through the dip.</li><li>S5 and S6 are repeats at higher singles: the dip position moves by ~2 µm between them.</li></ol></div>
@@ -140,12 +214,12 @@
   <p class="key"><b>One line to remember.</b> Real dip: 79.5% (S1), well past 50%. Singles flat, coincidences dip.</p>
 </section>
 
-<!-- 5 -->
-<section id="s5">
-  <h2 data-short="Dip width → bandwidth"><span class="no">5</span>From dip width to bandwidth</h2>
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Dip width → bandwidth"><span class="no">7</span>From dip width to bandwidth</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>The fitted width is 21 µm of stage. What bandwidth does that imply?</p></div>
   <div class="eq" data-tex="\delta\tau_{\text{FWHM}} = \frac{k\,w}{c}, \quad k = 1 \text{ or } 2 \;(\text{path change per stage move}), \qquad \Delta\nu_{\text{eff}} = \frac{0.441}{\delta\tau_{\text{FWHM}}}"></div>
-  <p class="say">In words: turning stage micrometres into a delay needs the geometry. If the stage mirror folds the beam back, moving it by w changes the path by 2w (k = 2); if it only shifts the beam sideways, by about w (k = 1). Then invert the Fourier relation of §2.</p>
+  <p class="say">In words: turning stage micrometres into a delay needs the geometry. If the stage mirror folds the beam back, moving it by w changes the path by 2w (k = 2); if it only shifts the beam sideways, by about w (k = 1). Then invert the Fourier relation of §4.</p>
   <div class="tbl"><table>
     <thead><tr><th>Assumption</th><th>Delay FWHM</th><th>Δν<sub>eff</sub></th><th>Δλ<sub>eff</sub> at 810 nm</th></tr></thead>
     <tbody>
@@ -158,9 +232,9 @@
   <p class="key"><b>One line to remember.</b> Narrow dip ↔ broad spectrum. Width 21 µm of stage → an effective bandwidth of 7–14 nm.</p>
 </section>
 
-<!-- 6 -->
-<section id="s6">
-  <h2 data-short="Visibility budget"><span class="no">6</span>What limits the visibility?</h2>
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Visibility budget"><span class="no">8</span>What limits the visibility?</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>The ideal dip is 100%. Which imperfections pull the real one to 70–80%?</p></div>
   <div class="eq" data-tex="V = \underbrace{\frac{2RT}{R^2 + T^2}}_{\text{splitter}} \times \underbrace{\cos^2\Delta\theta_{\text{pol}}}_{\text{polarization}} \times \underbrace{\eta_{\text{space}}\,\eta_{\text{spec}}}_{\text{mode overlap}} \times \underbrace{\frac{B}{B + A}}_{\text{accidentals}}"></div>
   <p class="say">In words: every factor is "how indistinguishable" in one degree of freedom. Unbalanced splitting costs a little; a polarization mismatch of Δθ costs cos²Δθ; imperfect overlap of position, direction or spectrum costs the overlap fraction; accidental coincidences A add a flat floor. Multiply them.</p>
@@ -183,9 +257,9 @@
   <p class="key"><b>One line to remember.</b> V = (splitter) × (polarization) × (mode overlap) × (accidentals). Overlap usually dominates.</p>
 </section>
 
-<!-- 7 -->
-<section id="s7">
-  <h2 data-short="Polarization switches it off"><span class="no">7</span>Polarization: switching the dip off</h2>
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Polarization switches it off"><span class="no">9</span>Polarization: switching the dip off</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Turn the λ/2 plate in one arm (before the beam splitter). What happens to the dip?</p></div>
   <div class="eq" data-tex="M_{\text{pol}} = \cos^2(2\varphi) \;\Rightarrow\; V(\varphi) = V_0\cos^2(2\varphi): \quad \varphi = 45^\circ \Rightarrow H \text{ and } V \Rightarrow V = 0"></div>
   <p class="say">In words: turning the plate by φ turns that photon's polarization by 2φ. At φ = 45° one photon is H and the other V: a polarizer could tell them apart, so they never interfere and the dip disappears, even though no one looks at the polarization. Chapter 10 uses exactly this setting, then puts polarizers in front of the detectors to create entanglement.</p>
@@ -198,9 +272,9 @@
   <p class="key"><b>One line to remember.</b> λ/2 at 45° in one arm → H vs V → no dip. The setting chapter 10 starts from.</p>
 </section>
 
-<!-- 8 -->
-<section id="s8">
-  <h2 data-short="Automated scans and error bars"><span class="no">8</span>Automated scans: time and error bars</h2>
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Automated scans and error bars"><span class="no">10</span>Automated scans: time and error bars</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>How long should each point be counted to see the dip clearly?</p></div>
   <div class="eq" data-tex="\sigma_C = \sqrt{C}, \qquad \frac{\sigma_V}{V} \approx \frac{\sqrt{C_{\text{far}} + C_{\text{dip}}}}{C_{\text{far}} - C_{\text{dip}}}, \qquad t_{\text{scan}} = N_{\text{points}} \times t_{\text{dwell}}"></div>
   <p class="say">In words: each coincidence count is Poisson (chapter 7), so its error bar is √C. With ~1000 counts per point far from the dip and ~240 at the bottom, a single point already shows the dip at many sigma. HOMScanPlot steps the stage, reads the counter and plots as it goes; it asks for the counter's COM port (shown in the Qubitekk program or the Windows Device Manager).</p>
@@ -212,9 +286,9 @@
   <p class="key"><b>One line to remember.</b> Error bar √C. Keep scans short so drifts stay small.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 2.3)</h2>
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Setup"><span class="no">11</span>Setup (Lab 2.3)</h2>
   <p class="say">Same interferometer as chapter 8, with the Ronchi grating and the removable mirror taken out, the box closed and the pump at 50 mA. All three λ/2 plates have their fast axis vertical and both polarizers pass horizontal (SPDC photons are H), so they do not change anything yet.</p>
   <div class="tbl"><table>
     <caption>What is used in part 2</caption>
@@ -234,9 +308,9 @@
   </div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 2.3, part 2)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Procedure"><span class="no">12</span>Procedure (Lab 2.3, part 2)</h2>
   <p class="note">The rest of instruction 2.3d broken into steps.</p>
   <ol class="steps">
     <li class="danger"><label><input type="checkbox" data-key="1">Pump on, box closed</label><ul><li>Top covered, 405 nm laser to 50 mA, card check: no beam leaves the box.</li></ul></li>
@@ -252,9 +326,9 @@
   <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Data analysis"><span class="no">13</span>Data analysis</h2>
   <p class="note">Starting values come from scan S1 (December 2025). Replace them with your own scan.</p>
   <div class="tbl datain"><table>
     <caption>A. Visibility</caption>
@@ -273,27 +347,30 @@
   <p class="key"><b>One line to remember.</b> Report V (raw and accidental-corrected) with its error, compare with 50%, and turn the width into an effective bandwidth.</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="Questions"><span class="no">14</span>Questions</h2>
   <ol class="plain">
     <li>Why do the singles (Ch1, Ch2) stay flat through the dip while the coincidences drop?</li>
-    <li>Two equally bright classical beams with random phase give a 50% dip. Show it from I₃ and I₄ (§3). Why can photons go below that?</li>
+    <li>Two equally bright classical beams with random phase give a 50% dip. Show it from I₃ and I₄ (§5). Why can photons go below that?</li>
     <li>The S1 dip has V = 79.5%. List three imperfections that could explain the remaining 20%, and how you would test each.</li>
     <li>How would you measure whether the stage moves the path by x or 2x? (Hint: the 1.2 mm revival of chapter 8.)</li>
     <li>If you replaced the 20 nm filters with 3 nm filters, how would the dip change? What would happen to the count rate?</li>
     <li>A λ/2 plate in one arm at 22.5°: what visibility do you expect? Why might the measured value be lower?</li>
+    <li>A coupler is made long enough that T = 0.7. Find its coupling angle φ, then the coincidence probability for two identical photons, once from §2 ((T − R)²) and once from §3 (cos² 2φ). Do they agree?</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="Summary and dictionary"><span class="no">15</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
     <tbody>
       <tr><td>Two photons at a BS</td><td>P₁₁ = T² + R² − 2RT·M</td><td>identical, 50:50 → 0</td></tr>
+      <tr><td>Two-photon output state</td><td>√2 tr (|2,0⟩ + |0,2⟩) + (t² + r²)|1,1⟩</td><td>50:50 → (i/√2)(|2,0⟩ + |0,2⟩)</td></tr>
+      <tr><td>Coupled modes</td><td>τ = cos φ, ρ = −i sin φ; P₁₁ = cos² 2φ</td><td>φ = 45° → 50:50, no coincidences</td></tr>
       <tr><td>Dip width</td><td>0.441/Δν</td><td>20 nm → 48 fs (14.5 µm)</td></tr>
       <tr><td>Classical limit</td><td>V ≤ 2I₁I₂/(I₁+I₂)²</td><td>≤ 50%</td></tr>
       <tr><td>Real dip</td><td>Gaussian fit</td><td>S1: 79.5%, w = 21.2 µm (stage)</td></tr>

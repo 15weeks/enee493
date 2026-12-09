@@ -15,19 +15,19 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 10 · PART II</p>
   <h1>Entanglement</h1>
-  <p class="topic">Bell states, polarization correlations, the CHSH inequality and the S parameter</p>
-  <p class="lead">Rotate one photon of the HOM pair to vertical (chapter 9 §7) and the dip disappears. Now put a polarizer in front of each detector: whenever the two photons leave through different outputs they are in the entangled state ψ⁻. Each photon alone is perfectly random, yet the pair always disagrees, at any angle. This chapter measures those correlations (Lab 2.4) and turns them into the CHSH number S, which no local hidden-variable theory can push above 2. The class data of 24 October 2025 give S ≈ 2.5.</p>
+  <p class="topic">Bell states, ψ⁻ in a rotated basis, polarization correlations, classical and pre-set-polarization models, the CHSH inequality and the S parameter</p>
+  <p class="lead">Rotate one photon of the HOM pair to vertical (chapter 9 §9) and the dip disappears. Now put a polarizer in front of each detector: whenever the two photons leave through different outputs they are in the entangled state ψ⁻. Each photon alone is perfectly random, yet the pair always disagrees, at any angle. This chapter measures those correlations (Lab 2.4) and turns them into the CHSH number S, which no local hidden-variable theory can push above 2. The class data of 24 October 2025 give S ≈ 2.5. From the course lectures, §2 derives the correlation by writing ψ⁻ in a rotated basis, and §5 tests classical waves and pairs with pre-set polarizations against the data.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: Bell states, making psi minus, correlation fringes, delay scans, hidden variables, CHSH, S from visibilities, experiment" style="font-family: var(--sans);">
       <defs><marker id="m10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
-      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="74" font-size="14" text-anchor="middle" fill="var(--ink)">(|HV⟩ − |VH⟩)/√2</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Bell states</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§1–2</text></g></a>
-      <a href="#s3"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M18 92Q44 40 70 92T122 92" fill="none" stroke="var(--sig)" stroke-width="2"/><path d="M18 60Q44 96 70 60T122 60" fill="none" stroke="var(--vio)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Correlations</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">real 2025-10-24 · §3</text></g></a>
-      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M18 60H56Q64 60 70 90Q76 60 84 60H122" fill="none" stroke="var(--fa)" stroke-width="2"/><path d="M18 80H56Q64 80 70 46Q76 80 84 80H122" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ D-D dip, A-D bump</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">real Dec 2025 · §4</text></g></a>
-      <a href="#s5"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)">|S| ≤ 2</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Hidden variables</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">CHSH · §5–6</text></g></a>
-      <a href="#s7"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)">S ≈ 2.5</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Bell violated</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§7–8</text></g></a>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="74" font-size="14" text-anchor="middle" fill="var(--ink)">(|HV⟩ − |VH⟩)/√2</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Bell states</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§1–3</text></g></a>
+      <a href="#s4"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M18 92Q44 40 70 92T122 92" fill="none" stroke="var(--sig)" stroke-width="2"/><path d="M18 60Q44 96 70 60T122 60" fill="none" stroke="var(--vio)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Correlations</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">real 2025-10-24 · §4–5</text></g></a>
+      <a href="#s6"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M18 60H56Q64 60 70 90Q76 60 84 60H122" fill="none" stroke="var(--fa)" stroke-width="2"/><path d="M18 80H56Q64 80 70 46Q76 80 84 80H122" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ D-D dip, A-D bump</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">real Dec 2025 · §6</text></g></a>
+      <a href="#s7"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)">|S| ≤ 2</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Hidden variables</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">CHSH · §7–8</text></g></a>
+      <a href="#s9"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)">S ≈ 2.5</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Bell violated</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">§9–10</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m10a)"/><path d="M310 82H322" marker-end="url(#m10a)"/><path d="M464 82H476" marker-end="url(#m10a)"/><path d="M618 82H630" marker-end="url(#m10a)"/></g>
-      <a href="#s9"><rect x="16" y="144" width="748" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="390" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 2.4 (same table as Lab 2.3; wp0 at 45°, wp1 and wp2 choose the analyzer angles)</text><text x="390" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §9 · procedure §10 · analysis §11</text></a>
+      <a href="#s11"><rect x="16" y="144" width="748" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="390" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: Lab 2.4 (same table as Lab 2.3; wp0 at 45°, wp1 and wp2 choose the analyzer angles)</text><text x="390" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §11 · procedure §12 · analysis §13</text></a>
     </svg>
   </div>
 </header>
@@ -45,8 +45,13 @@
   <p class="say">In words: a product state like |HV⟩ gives each photon its own polarization. An entangled state cannot be split that way: in ψ⁻ neither photon has a polarization of its own (each one alone is 50/50 at any angle), but measured together they are always opposite. ψ⁻ is special: it looks the same in every basis, so "opposite" holds for H/V, for D/A, for any θ.</p>
   <div class="calc">
     <p class="h">EXAMPLE: ψ⁻ measured with both polarizers at 45° (D)</p>
-    <div class="eq" data-tex="|\psi^-\rangle = \frac{|DA\rangle - |AD\rangle}{\sqrt2} \;\Rightarrow\; P(D,D) = 0,\quad P(D,A) = \tfrac12"></div>
-    <div class="mean"><b>→ Meaning.</b> Rewriting ψ⁻ in the diagonal basis gives the same form. A classical source of "H or V, opposite" pairs would give P(D,D) = ¼, not 0: that difference is what §3 measures.</div>
+    <div class="eq" data-tex="|\psi^-\rangle = \frac{|AD\rangle - |DA\rangle}{\sqrt2} \;\Rightarrow\; P(D,D) = 0,\quad P(D,A) = \tfrac12"></div>
+    <div class="mean"><b>→ Meaning.</b> Rewriting ψ⁻ in the diagonal basis gives the same form, up to an overall sign that changes nothing measurable (§2 derives it). A classical source of "H or V, opposite" pairs would give P(D,D) = ¼, not 0: that difference is what §4 measures.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: two photons as one 4-component vector (Lab 2.4 slides 2–4)</p>
+    <div class="eq" data-tex="\begin{gathered} |H\rangle = \begin{pmatrix}1\\0\end{pmatrix},\ \ |V\rangle = \begin{pmatrix}0\\1\end{pmatrix}, \qquad \begin{pmatrix}a\\b\end{pmatrix}\otimes\begin{pmatrix}c\\d\end{pmatrix} = \begin{pmatrix}ac\\ad\\bc\\bd\end{pmatrix} \\ |HV\rangle = \begin{pmatrix}0\\1\\0\\0\end{pmatrix}, \qquad |\psi^-\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\-1\\0\end{pmatrix}: \quad c_1c_4 - c_2c_3 = 0\cdot0 - \tfrac{1}{\sqrt2}\cdot\big(-\tfrac{1}{\sqrt2}\big) = \tfrac12 \neq 0 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The four products |HH⟩, |HV⟩, |VH⟩, |VV⟩ are the unit vectors of a 4-dimensional space, and every two-photon polarization state is a combination (c₁, c₂, c₃, c₄) of them. The four Bell states, φ<sup>±</sup> = (1, 0, 0, ±1)/√2 and ψ<sup>±</sup> = (0, 1, ±1, 0)/√2, are another basis of the same space. A product state (a, b) ⊗ (c, d) always has c₁c₄ = ac·bd = ad·bc = c₂c₃. For ψ⁻ the difference is ½, so it cannot be split into "photon 1's polarization × photon 2's": it is entangled. For |D⟩ ⊗ |H⟩ = (1, 0, 1, 0)/√2 the difference is 0.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>ψ⁻, θ = φ: P(same) = 0 at every angle.</li><li>Mixture (HV or VH, 50/50): perfect at θ = φ = 0, but 50/50 at θ = φ = 45°.</li><li>Look at the marginals: each photon alone is always 50%.</li></ol></div>
@@ -63,7 +68,46 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="ψ⁻ from a beam splitter"><span class="no">2</span>Making ψ⁻ with a beam splitter</h2>
+  <h2 data-short="ψ⁻ in a rotated basis"><span class="no">2</span>ψ⁻ in any basis: deriving E(θ, φ) = −cos 2(θ − φ)</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>§1 said that ψ⁻ looks the same in every basis and that its correlation is −cos 2(θ − φ). Where do these come from? (Lecture 3 slides 22–26 and 31; Lab 2.4 slide 19: "We'll derive this equation".)</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>|θ⟩, |θ<sup>⊥</sup>⟩</dt><dd>Polarization at θ and at θ + 90°: cos θ|H⟩ + sin θ|V⟩ and −sin θ|H⟩ + cos θ|V⟩.</dd>
+    <dt>R(θ)</dt><dd>The <b>rotation matrix</b> that turns (|H⟩, |V⟩) into (|θ⟩, |θ<sup>⊥</sup>⟩). Its inverse is its transpose: rotate back by −θ.</dd>
+    <dt>E(θ, φ)</dt><dd><b>correlation</b>: P(same) − P(different), where "same" means (θ, φ) or (θ<sup>⊥</sup>, φ<sup>⊥</sup>).</dd>
+    <dt>₁⟨m|ψ⟩</dt><dd><b>partial projection</b>: what is left of photon 2 once photon 1 is found in state m. Its squared length is the probability of m; divided by its length it is photon 2's new state.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \begin{pmatrix} |\theta\rangle \\ |\theta^\perp\rangle \end{pmatrix} = \begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} |H\rangle \\ |V\rangle \end{pmatrix} \;\Rightarrow\; |H\rangle = \cos\theta\,|\theta\rangle - \sin\theta\,|\theta^\perp\rangle, \quad |V\rangle = \sin\theta\,|\theta\rangle + \cos\theta\,|\theta^\perp\rangle \\ |\psi^-\rangle = \tfrac{1}{\sqrt2}\big(|H\rangle_1|V\rangle_2 - |V\rangle_1|H\rangle_2\big) = \tfrac{1}{\sqrt2}\Big[\Cb{\sin(\varphi-\theta)}\,|\theta\,\varphi\rangle + \Co{\cos(\theta-\varphi)}\,|\theta\,\varphi^\perp\rangle - \Co{\cos(\theta-\varphi)}\,|\theta^\perp\varphi\rangle + \Cb{\sin(\varphi-\theta)}\,|\theta^\perp\varphi^\perp\rangle\Big] \\ E(\theta,\varphi) = \underbrace{\Cb{\sin^2(\theta-\varphi)}}_{P(\theta,\varphi)\,+\,P(\theta^\perp,\varphi^\perp)} - \underbrace{\Co{\cos^2(\theta-\varphi)}}_{P(\theta,\varphi^\perp)\,+\,P(\theta^\perp,\varphi)} = -\cos 2(\theta-\varphi) \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-sig">sin(φ − θ)</b> both photons give the same result</li><li><b class="c-miss">cos(θ − φ)</b> the results differ</li></ul>
+  <p class="say">In words: step 1 is a change of axes, exactly like writing a vector in rotated x′, y′ coordinates; going back means rotating by −θ, which is the transpose of the matrix (Lecture 3 slide 24). Step 2: write photon 1's |H⟩ and |V⟩ with |θ⟩, |θ<sup>⊥</sup>⟩, photon 2's with |φ⟩, |φ<sup>⊥</sup>⟩, multiply out and collect the four products (slide 25). The identities sin(a − b) = sin a cos b − cos a sin b and cos(a − b) = cos a cos b + sin a sin b leave coefficients that depend only on the angle difference: the absolute orientation has dropped out. That is rotational invariance. Set θ = φ and the "same" terms vanish: ψ⁻ = (|θ⟩|θ<sup>⊥</sup>⟩ − |θ<sup>⊥</sup>⟩|θ⟩)/√2, the same form in every basis (slide 26). Step 3: square the coefficients (Born rule, chapter 4 §11) and add them with signs (slide 31). Checks: θ − φ = 0 gives E = −1 (always opposite), 45° gives 0 (no correlation), 90° gives +1 (always "same", because the analyzers are crossed as well).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: θ = 0, φ = 22.5° (one of the CHSH settings)</p>
+    <div class="eq" data-tex="\sin22.5^\circ = 0.383:\quad \Cb{P(\theta,\varphi)} = P(\theta^\perp,\varphi^\perp) = \tfrac12(0.383)^2 = 0.0732, \qquad \Co{P(\theta,\varphi^\perp)} = P(\theta^\perp,\varphi) = \tfrac12\cos^2 22.5^\circ = 0.4268 \;\Rightarrow\; E = 2(0.0732) - 2(0.4268) = -0.707 = -\cos45^\circ"></div>
+    <div class="mean"><b>→ Meaning.</b> Each of the four CHSH terms at the course angles is ±0.707 = ±1/√2; §7 adds them to 2√2.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: Alice measures first. What is left for Bob? (Lab 2.4 slides 8–9, Lecture 3 slides 16–17)</p>
+    <div class="eq" data-tex="\theta = \varphi:\ |\psi^-\rangle = \tfrac{1}{\sqrt2}\big(|\theta\rangle_1|\theta^\perp\rangle_2 - |\theta^\perp\rangle_1|\theta\rangle_2\big) \;\Rightarrow\; {}_1\langle\theta|\psi^-\rangle = \tfrac{1}{\sqrt2}\,|\theta^\perp\rangle_2: \quad {}_1\langle H|\psi^-\rangle = \tfrac{1}{\sqrt2}|V\rangle_2,\ \ {}_1\langle V|\psi^-\rangle = -\tfrac{1}{\sqrt2}|H\rangle_2,\ \ {}_1\langle D|\psi^-\rangle = -\tfrac{1}{\sqrt2}|A\rangle_2,\ \ {}_1\langle A|\psi^-\rangle = \tfrac{1}{\sqrt2}|D\rangle_2"></div>
+    <div class="mean"><b>→ Meaning.</b> Whatever angle Alice picks, her photon passes half the time (the squared length of what is left is ½), and then Bob's photon is in the orthogonal polarization (divide by the length 1/√2). The minus signs come from |45°<sup>⊥</sup>⟩ = −|A⟩ and change nothing measurable. A source of "HV or VH" pairs behaves differently: if Alice finds D, Bob's photon is still H or V, so he finds A only half the time.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE CORRELATION IS BUILT (step through it)</p><ol class="try"><li>Steps 1 → 4: turn the axes, read the four coefficients, square them, subtract "different" from "same". The text under the figure follows each step with the current numbers.</li><li>Press ▶ with ψ⁻: both analyzers turn together and the bars do not move. Switch to ψ⁺: now they change, and E follows θ + φ instead of θ − φ.</li><li>Set θ − φ = 45° (for example θ = 10°, φ = 55°): all four probabilities are ¼ and E = 0.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gBstep"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 axes</button><button type="button" data-v="2" aria-pressed="false">2 coefficients</button><button type="button" data-v="3" aria-pressed="false">3 probabilities</button><button type="button" data-v="4" aria-pressed="true">4 E</button></div>
+      <div class="seg" id="gBst"><span>state</span><button type="button" data-v="psim" aria-pressed="true">ψ⁻</button><button type="button" data-v="psip" aria-pressed="false">ψ⁺</button></div>
+      <label>θ (photon 1) <input type="range" id="iBt" min="0" max="180" step="1" value="30"><output id="oBt"></output></label>
+      <label>φ (photon 2) <input type="range" id="iBf" min="0" max="180" step="1" value="50"><output id="oBf"></output></label>
+      <button type="button" id="bBplay" aria-pressed="false">▶ Turn both together</button>
+    </div>
+    <canvas id="cvB" aria-label="Writing psi minus in a rotated basis: the two analyzers' rotated axes, the four coefficients or probabilities as bars, and the correlation E versus the angle difference with the current point"></canvas>
+    <div class="read" id="rB" aria-live="polite"></div>
+    <p class="src">Course source: Quantum Optics_Lecture 3 (1).pptx slides 22–26 (rotation, inverse rotation, ψ⁻ in the |θ⟩, |φ⟩ basis, rotational invariance), 31–32 (the correlation function); CHSH.pptx slides 5–9, 14–15 (same slides). Numbers: tools/ch10_theory_numbers.py.</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> In any rotated basis, ψ⁻'s coefficients depend only on θ − φ; squaring them gives E(θ, φ) = sin² − cos² = −cos 2(θ − φ), and at θ = φ the photons are always opposite.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="ψ⁻ from a beam splitter"><span class="no">3</span>Making ψ⁻ with a beam splitter</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>The HOM pair enters the splitter as H and V. Where does the entanglement come from?</p></div>
   <div class="eq" data-tex="|H\rangle_a|V\rangle_b \xrightarrow{\text{50:50}} \tfrac12\big(|H\rangle_3 + i|H\rangle_4\big)\big(i|V\rangle_3 + |V\rangle_4\big) \;\xrightarrow{\text{one photon per output}}\; \frac{|H\rangle_3|V\rangle_4 - |V\rangle_3|H\rangle_4}{\sqrt2} = |\psi^-\rangle"></div>
   <p class="say">In words: either photon can end up in either output. Keep only the cases with one photon per output (a coincidence) and two possibilities remain: "H went to 3 and V to 4" or "V went to 3 and H to 4". If nothing else tells them apart, the state is their superposition, with the minus sign from the two reflections (i·i = −1). This is the same HOM alignment of chapters 8–9: if the arrival times differ, the two possibilities become distinguishable and the state becomes a classical mixture instead.</p>
@@ -81,9 +125,9 @@
   <p class="key"><b>One line to remember.</b> H + V into a beam splitter, keep coincidences → ψ⁻. It only works at the HOM delay (equal paths).</p>
 </section>
 
-<!-- 3 -->
-<section id="s3">
-  <h2 data-short="Real data: correlation fringes"><span class="no">3</span>Polarization correlations: real data (24 October 2025)</h2>
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Real data: correlation fringes"><span class="no">4</span>Polarization correlations: real data (24 October 2025)</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Fix analyzer 1 at θ and turn analyzer 2 through φ. How do the coincidences change, for θ = 0 and for θ = 45°?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>wp1, wp2</dt><dd>λ/2 plates before the polarizers (which pass H). Setting a plate to θ/2 makes that receiver detect polarization θ.</dd>
@@ -95,7 +139,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: the 24 October 2025 data (counts per second, read from the class records)</p>
     <div class="eq" data-tex="\theta = 0:\ V_0 = \frac{480 - 0}{480 + 0} = 1.00, \qquad \theta = 45^\circ:\ V_{45} = \frac{420 - 50}{420 + 50} = 0.787"></div>
-    <div class="mean"><b>→ Meaning.</b> The H/V correlation is perfect; the D/A one is 79%. A least-squares fit gives 1.00 and 0.79 (the course file used V = 0.8). Both are needed for S (§7).</div>
+    <div class="mean"><b>→ Meaning.</b> The H/V correlation is perfect; the D/A one is 79%. A least-squares fit gives 1.00 and 0.79 (the course file used V = 0.8). Both are needed for S (§9).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Compare the dots (real) with the curves (model).</li><li>V₄₅ → 0: the θ = 45° curve goes flat (a classical H/V mixture).</li><li>V₀ = V₄₅ = 1: the ideal ψ⁻.</li></ol></div>
@@ -107,12 +151,46 @@
     <div class="read" id="r3" aria-live="polite"></div>
     <p class="src">Data: Y:/Teaching/UMD/ENEE493 - Quantum/2026/2 SPDC/MATLAB/ENEE493_Lab_2p4.m ("Data from October 24 2025": wp1a/dataa, wp1b/datab; φ = 2 × plate angle). Numbers: tools/ch10_data.py.</p>
   </div>
-  <p class="key"><b>One line to remember.</b> H/V fringe alone could be classical; the D/A fringe (V₄₅ = 0.79) shows entanglement.</p>
+  <p class="key"><b>One line to remember.</b> The H/V fringe alone could come from pairs with pre-set polarizations; adding the D/A fringe (V₀ + V₄₅ = 1.79 &gt; 1, §5) shows entanglement.</p>
 </section>
 
-<!-- 4 -->
-<section id="s4">
-  <h2 data-short="Real data: D-D dip, A-D bump"><span class="no">4</span>Delay scans: D-D dip, A-D bump (December 2025)</h2>
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Classical models vs the data"><span class="no">5</span>Could classical light, or pairs with pre-set polarizations, make these fringes?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The H/V fringe of §4 swings from 0 to 480 and the D/A fringe has V₄₅ = 0.79. Could two ordinary light waves, or photon pairs that leave the crystal with definite polarizations, produce the same two fringes? (Lecture 3 slides 11–14, Lecture 2 slide 61.)</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>δ</dt><dd>Random relative phase of the two classical beams (it drifts, as between two independent lasers).</dd>
+    <dt>I₃, I₄</dt><dd>Intensities behind the polarizers at outputs 3 and 4. For classical light the coincidence rate follows the product I₃I₄.</dd>
+    <dt>pre-set polarization</dt><dd>Each photon leaves the source already polarized, at angles λ₁ and λ₂ that may change from pair to pair (a hidden variable), and passes an analyzer by Malus's law, cos²(θ − λ) (chapter 4 §2).</dd>
+    <dt>V<sub>0</sub>, V<sub>45</sub></dt><dd>As in §4, read here as −E(0°, 0°) and −E(45°, 45°), the anti-correlation at equal analyzer angles. The two readings agree when the single-photon rates do not change with the analyzer angle, as in our data.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} E_1 = \hat x\,E_0,\ \ E_2 = \hat y\,E_0\,e^{i\delta} \;\Rightarrow\; E_{3,4} = \tfrac{E_0}{\sqrt2}\big(\hat x \pm \hat y\,e^{i\delta}\big), \qquad I_3 = \tfrac{E_0^2}{2}\big(1 + \sin2\theta\cos\delta\big), \quad I_4 = \tfrac{E_0^2}{2}\big(1 - \sin2\varphi\cos\delta\big) \\ \langle I_3 I_4\rangle_\delta = \tfrac{E_0^4}{4}\Big(1 - \tfrac12\sin2\theta\,\sin2\varphi\Big): \qquad \theta = 0:\ \text{flat}\ (\Cb{V_0 = 0}), \qquad \theta = 45^\circ:\ \tfrac{E_0^4}{4}\big(1 - \tfrac12\sin2\varphi\big)\ (\Cv{V_{45} = 0.5}) \end{gathered}"></div>
+  <p class="say">In words: two equally bright laser-like beams enter, H in one port and V in the other, with a phase δ that wanders at random. Behind the 50:50 splitter each output carries both polarizations (Lecture 3 slide 11). A polarizer at θ = 0 passes only the H part, whose intensity does not depend on δ, so the averaged product I₃I₄ (with ⟨cos δ⟩ = 0, ⟨cos²δ⟩ = ½) does not change at all as analyzer 2 turns: no H/V fringe, while the data swing from 0 to 480. Lecture 3 slide 14 calls this a "total discrepancy". At θ = 45° the two parts interfere: I₃ and I₄ swing with δ in opposite directions, and the average follows a fringe with its minimum at D-D, the right place, but only 50% deep (slide 13), against the measured 0.79. The phase is right; the depth is not.</p>
+  <div class="eq" data-tex="\begin{gathered} \text{one pair, photon 1 at } \lambda_1,\ \text{photon 2 at } \lambda_2:\quad \langle A(\theta)\rangle = \cos^2(\theta-\lambda_1) - \sin^2(\theta-\lambda_1) = \cos2(\theta-\lambda_1), \qquad E(\theta,\varphi) = \cos2(\theta-\lambda_1)\,\cos2(\varphi-\lambda_2) \\ \Cb{V_0} + \Cv{V_{45}} = -E(0,0) - E(45^\circ,45^\circ) = -\big[\cos2\lambda_1\cos2\lambda_2 + \sin2\lambda_1\sin2\lambda_2\big] = -\cos2(\lambda_1 - \lambda_2) \;\le\; 1 \end{gathered}"></div>
+  <p class="say">In words: a photon polarized at λ₁ passes an analyzer at θ with probability cos²(θ − λ₁) (Malus), so its ±1 result averages to cos 2(θ − λ₁). If each photon carries its own polarization, the two results are independent and the correlation is a product. Adding the H/V and the D/A anti-correlations gives −cos 2(λ₁ − λ₂), never more than 1, and averaging over pairs with any mix of λ₁ and λ₂ cannot raise it. Only perpendicular pairs (λ₂ = λ₁ + 90°) reach the line V₀ + V₄₅ = 1: "HV or VH at random" sits at (1, 0), and pairs with a random common axis at (½, ½), 50% in every fringe. That is the statement of Lecture 2 slide 61: visibility above 50% in all four fringes is not possible if the photons of a pair have predetermined polarizations. Elliptical polarizations obey the same bound (a check over 20,000 random pairs is in the numbers script). These hidden variables follow Malus's law; the hidden variables of §7 may decide each answer in any way. They can reach V = 1 in both bases, but only with triangle-shaped fringes, and still |S| ≤ 2.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the 24 October 2025 data against both bounds</p>
+    <div class="eq" data-tex="\Cb{V_0} + \Cv{V_{45}} = 1.00 + 0.787 = 1.787 \;>\; 1\ \ (\text{pre-set polarizations}), \qquad 1.787 \;>\; \sqrt2 = 1.414 \;\Rightarrow\; S = \sqrt2 \times 1.787 = 2.53 > 2"></div>
+    <div class="mean"><b>→ Meaning.</b> The H/V fringe alone (V₀ = 1) is something pre-set pairs can do: "HV or VH at random" does it. Both fringes together are not: the sum is 0.79 above the bound, about 28 times the Poisson error of V₄₅ (± 0.028 from the counts 420 and 50). Before they are measured, the photons do not carry polarizations of their own: they are entangled. The sum also beats √2; with sinusoidal fringes this means S &gt; 2 (§9), which no local hidden-variable model can give.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pick each model and compare its two curves with the dots of 24 October 2025: only ψ⁻ fits both.</li><li>Press ▶ with "classical waves" or "random common axis": random phases or random axes, one pair at a time, build the model fringes (squares), and the square marker on the right settles on its point.</li><li>Move the ψ⁻ slider V₄₅ down and watch the right panel: below 0.414 the point leaves the "S &gt; 2" corner; at 0 it reaches the corner of the green triangle, where "HV or VH at random" sits.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gM"><span>model</span><button type="button" data-v="psi" aria-pressed="true">ψ⁻ (entangled)</button><button type="button" data-v="hvvh" aria-pressed="false">HV/VH pairs</button><button type="button" data-v="axis" aria-pressed="false">random common axis</button><button type="button" data-v="wave" aria-pressed="false">classical waves</button></div>
+      <label><span>ψ⁻ model V<sub>45</sub></span> <input type="range" id="iMv" min="0" max="1" step="0.01" value="0.79"><output id="oMv"></output></label>
+      <button type="button" id="bMplay" aria-pressed="false">▶ Send pairs</button>
+      <button type="button" id="bMreset">Clear</button>
+    </div>
+    <canvas id="cvM" aria-label="Left: coincidences versus analyzer 2 angle for analyzer 1 at 0 and 45 degrees, the 24 October 2025 data, the chosen model and a pair-by-pair simulation. Right: the plane of the two visibilities with the pre-set-polarization triangle, the CHSH line and the points of each model and of the data"></canvas>
+    <div class="read" id="rM" aria-live="polite"></div>
+    <p class="src">Course source: Quantum Optics_Lecture 3 (1).pptx slides 11–14 (classical model for orthogonally polarized beams, "Total discrepancy"), Lecture 2 slide 61 (predetermined polarizations). Data: ENEE493_Lab_2p4.m, 24 October 2025 (§4). Numbers: tools/ch10_theory_numbers.py (Monte Carlo over 200,000 phases, 20,000 random product states).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Classical waves give V₀ = 0 and V₄₅ = 0.5; any pairs with pre-set polarizations give V₀ + V₄₅ ≤ 1. The data give 1.79: a D/A fringe on top of a perfect H/V fringe is the mark of entanglement.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Real data: D-D dip, A-D bump"><span class="no">6</span>Delay scans: D-D dip, A-D bump (December 2025)</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>With wp0 at 45° (H and V inputs) and both analyzers diagonal, what happens as the stage scans through the HOM position?</p></div>
   <p class="say">In words: far from the HOM position the photons are labelled by their arrival time, so the state is a mixture and the D/A analyzers see no correlation: D-D and A-D give the same rate. At the HOM position the labels disappear, ψ⁻ appears, and D-D coincidences drop (a dip) while A-D coincidences rise (a bump). The course slides call this a "quantum eraser": the diagonal polarizers erase the H/V which-path information and the HOM dip comes back, at a quarter of the rate.</p>
   <div class="calc">
@@ -130,9 +208,9 @@
   <p class="key"><b>One line to remember.</b> Entanglement appears only where the photons are indistinguishable: D-D dips and A-D bumps at the HOM position.</p>
 </section>
 
-<!-- 5 -->
-<section id="s5">
-  <h2 data-short="Hidden variables vs QM"><span class="no">5</span>Hidden variables versus quantum mechanics</h2>
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Hidden variables vs QM"><span class="no">7</span>Hidden variables versus quantum mechanics</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Could each pair carry a secret instruction set (a "hidden variable") that decides both results in advance?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>A(θ), B(φ)</dt><dd>Results ±1 (pass / blocked) of the two analyzers.</dd>
@@ -145,7 +223,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: the course angles θ = 0, θ′ = 45°, φ = 22.5°, φ′ = −22.5°</p>
     <div class="eq" data-tex="S_{\text{QM}} = \Big|-\tfrac{1}{\sqrt2} - \tfrac{1}{\sqrt2} - \tfrac{1}{\sqrt2} - \tfrac{1}{\sqrt2}\Big| = 2\sqrt2 = 2.83, \qquad S_{\text{LHV model}} = 2.00"></div>
-    <div class="mean"><b>→ Meaning.</b> The simple hidden-variable model reaches exactly the bound 2 at these angles; quantum mechanics goes 41% further. Freedman and Clauser (1972) first measured S &gt; 2.</div>
+    <div class="mean"><b>→ Meaning.</b> The simple hidden-variable model reaches exactly the bound 2 at these angles; quantum mechanics goes 41% further. Freedman and Clauser (1972, "Experimental test of local hidden-variable theories", Lab 2.4 slide 16) were the first to observe a violation of a Bell inequality (a CHSH-type form).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Settings θ = 0, θ′ = 2α, φ = α, φ′ = −α. α = 22.5°: QM 2.83, LHV 2.00.</li><li>α = 0 or 45°: both models agree; no violation possible.</li><li>Left: the QM curve is a cosine, the LHV curve a straight-line zigzag.</li></ol></div>
@@ -156,9 +234,9 @@
   <p class="key"><b>One line to remember.</b> Local hidden variables: |S| ≤ 2. Quantum ψ⁻: up to 2√2 = 2.83.</p>
 </section>
 
-<!-- 6 -->
-<section id="s6">
-  <h2 data-short="E from four counts"><span class="no">6</span>Measuring E from four coincidence counts</h2>
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="E from four counts"><span class="no">8</span>Measuring E from four coincidence counts</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>A detector only says "photon" or "no photon". How do we get a ±1 correlation out of it?</p></div>
   <div class="eq" data-tex="E(\theta,\varphi) = \frac{C(\theta,\varphi) + C(\theta^\perp,\varphi^\perp) - C(\theta,\varphi^\perp) - C(\theta^\perp,\varphi)}{C(\theta,\varphi) + C(\theta^\perp,\varphi^\perp) + C(\theta,\varphi^\perp) + C(\theta^\perp,\varphi)}"></div>
   <p class="say">In words: "+1" means both photons passed analyzers at θ and φ, or both at θ+90° and φ+90°; "−1" means one at the original angle and one at +90°. Each receiver sets its angle with its λ/2 plate: wp1 = θ/2 or (90° + θ)/2, wp2 = φ/2 or (90° + φ)/2 (Lab 2.4 figure). Four settings per E, four E for S: 16 coincidence measurements (table B).</p>
@@ -170,16 +248,21 @@
   <p class="key"><b>One line to remember.</b> E = (same − different)/(total) from four counts. Plate angle = half the analyzer angle.</p>
 </section>
 
-<!-- 7 -->
-<section id="s7">
-  <h2 data-short="S from visibilities"><span class="no">7</span>S from the visibilities: is Bell violated?</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>From the two fringes of §3, can we already compute S?</p></div>
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="S from visibilities"><span class="no">9</span>S from the visibilities: is Bell violated?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>From the two fringes of §4, can we already compute S?</p></div>
   <div class="eq" data-tex="S = \sqrt2\,\big(\Cb{V_0} + \Cv{V_{45}}\big) \quad(\theta = 0,\ \theta' = 45^\circ,\ \varphi = \pm22.5^\circ), \qquad S > 2 \iff V_0 + V_{45} > \sqrt2"></div>
-  <p class="say">In words: put the model E of §3 into the CHSH sum at the course angles: each term is ±V/√2, giving √2(V₀ + V₄₅). With a perfect H/V fringe, any D/A visibility above 0.414 violates Bell. The course slides point out that V₄₅ should equal the HOM dip visibility, because both measure how indistinguishable the two photons are.</p>
+  <p class="say">In words: put the model E of §4 into the CHSH sum at the course angles: each term is ±V/√2, giving √2(V₀ + V₄₅). With a perfect H/V fringe, any D/A visibility above 0.414 violates Bell. The course slides point out that V₄₅ should equal the HOM dip visibility, because both measure how indistinguishable the two photons are.</p>
   <div class="calc">
     <p class="h">EXAMPLE: the class values</p>
     <div class="eq" data-tex="\text{2025-10-24: } S = \sqrt2\,(1.00 + 0.787) = 2.53, \qquad \text{scan1.mat: } S = \sqrt2\,(1 + 0.724) = 2.44"></div>
     <div class="mean"><b>→ Meaning.</b> Both are well above 2 and below 2√2 = 2.83: Bell's inequality is violated. The 0.72–0.79 range of V₄₅ matches the 68–80% HOM dips of chapter 9, as predicted. (These S values assume the error of each visibility is a few percent; with single readings per angle, add √C errors in your report.)</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: "We generate the Bell state about 80% of the time" (Lecture 3 slide 19)</p>
+    <div class="eq" data-tex="\begin{gathered} \rho = p\,|\psi^-\rangle\langle\psi^-| + (1-p)\,\tfrac12\big(|HV\rangle\langle HV| + |VH\rangle\langle VH|\big) = \begin{pmatrix} 0&0&0&0 \\ 0&\tfrac12&-\tfrac{p}{2}&0 \\ 0&-\tfrac{p}{2}&\tfrac12&0 \\ 0&0&0&0 \end{pmatrix} \;\Rightarrow\; \Cb{V_0 = 1}, \quad \Cv{V_{45} = p}, \quad S = \sqrt2\,(1 + p) \\ p = 0.787:\ S = 2.53, \qquad V_{45} = V_{\text{HOM}}:\ 0.681 \to 2.38,\ \ 0.795 \to 2.54 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The matrix uses the order HH, HV, VH, VV. Its diagonal (½ on HV and on VH) says every detected pair is "H and V, opposite": V₀ = 1. The off-diagonal −p/2 is the coherence between HV and VH, the part that makes ψ⁻ a superposition. Arrival-time labels destroy it exactly as they destroy the HOM dip (chapter 9 §1, overlap M), which is why V₄₅ should track the HOM visibility; "about 80% of the time" means p ≈ 0.8. A Werner state (ψ⁻ mixed with white noise) would lower V₀ as much as V₄₅ (p = 0.787 would give V₀ = 0.787 and S = 2.23); the measured V₀ = 1.00 points to the time-label model instead.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The shaded band is S &gt; 2. All class points are inside.</li><li>V₀ = 0.9: the line drops; V₄₅ must now exceed 0.51.</li><li>Compare with the HOM visibilities of chapter 9 (open circles).</li></ol></div>
@@ -190,9 +273,9 @@
   <p class="key"><b>One line to remember.</b> S = √2(V₀ + V₄₅) ≈ 2.44–2.53 &gt; 2: Bell violated with the course setup.</p>
 </section>
 
-<!-- 8 -->
-<section id="s8">
-  <h2 data-short="Loopholes and meaning"><span class="no">8</span>What the violation does and does not show</h2>
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Loopholes and meaning"><span class="no">10</span>What the violation does and does not show</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Does S = 2.5 on our table prove that local hidden variables are impossible?</p></div>
   <div class="tbl"><table>
     <thead><tr><th>Assumption behind |S| ≤ 2</th><th>In our setup</th></tr></thead>
@@ -206,9 +289,9 @@
   <p class="key"><b>One line to remember.</b> Our S &gt; 2 agrees with QM and rules out fair-sampling local models; loophole-free tests need more.</p>
 </section>
 
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 2.4)</h2>
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Setup"><span class="no">11</span>Setup (Lab 2.4)</h2>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 250" role="img" aria-label="Lab 2.4 layout: the HOM interferometer of Lab 2.3 with wp0 at 45 degrees in one arm, and wp1 and wp2 with polarizers in front of the two detectors" style="font-family: var(--sans);">
       <defs><marker id="m9b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -241,9 +324,9 @@
   </div>
 </section>
 
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="Procedure"><span class="no">10</span>Procedure (Lab 2.4)</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Procedure"><span class="no">12</span>Procedure (Lab 2.4)</h2>
   <p class="note">The Lab 2.4 instructions broken into steps.</p>
   <ol class="steps">
     <li><label><input type="checkbox" data-key="1">Check the HOM dip</label><ul><li>Run a position scan (chapter 9). If the visibility is much worse than before: SPD power off, re-check near and far field with the Ronchi grating and removable mirrors (chapter 8), remove them, SPDs on, scan again.</li></ul></li>
@@ -252,15 +335,15 @@
     <li><label><input type="checkbox" data-key="4">H/V fringe</label><ul><li>wp2 at 0°, 22.5°, 45° (φ = 0°, 45°, 90°), plus extra angles to find the maximum and minimum. At least 10 readings per angle; average (table A).</li></ul></li>
     <li><label><input type="checkbox" data-key="5">D/A fringe</label><ul><li>wp1 to 22.5° (receiver 1 detects D). Vary wp2 to find the minimum and maximum. Visibility V₄₅.</li></ul></li>
     <li><label><input type="checkbox" data-key="6">CHSH (optional, full)</label><ul><li>Measure the 16 coincidence rates for θ = 0, 45° and φ = ±22.5° with their orthogonal partners (table B).</li></ul></li>
-    <li><label><input type="checkbox" data-key="7">Delay scans (if time)</label><ul><li>With diagonal analyzers, scan the stage with HOMScanPlot: bumps and dips at the HOM position (§4).</li></ul></li>
+    <li><label><input type="checkbox" data-key="7">Delay scans (if time)</label><ul><li>With diagonal analyzers, scan the stage with HOMScanPlot: bumps and dips at the HOM position (§6).</li></ul></li>
     <li class="danger"><label><input type="checkbox" data-key="8">Finish</label><ul><li>SPD power off and unplugged; 405 nm laser off.</li></ul></li>
   </ol>
   <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
 </section>
 
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Data analysis"><span class="no">13</span>Data analysis</h2>
   <p class="note">Table A holds the 24 October 2025 maxima and minima. Table B holds model counts made from those visibilities (V₀ = 1, V₄₅ = 0.787, C<sub>max</sub> = 480); replace them with your 16 measured rates.</p>
   <div class="tbl datain"><table>
     <caption>A. Visibilities → S</caption>
@@ -287,11 +370,12 @@
   <p class="key"><b>One line to remember.</b> Report V₀, V₄₅, S with its √C-based error, and compare V₄₅ with your HOM dip visibility.</p>
 </section>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+<!-- 14 -->
+<section id="s14">
+  <h2 data-short="Questions"><span class="no">14</span>Questions</h2>
   <ol class="plain">
-    <li>Show that ψ⁻ written in the D/A basis is again (|DA⟩ − |AD⟩)/√2. Why is this not true for φ⁺?</li>
+    <li>Show that ψ⁻ written in the D/A basis has the same form again, (|AD⟩ − |DA⟩)/√2. Why is this not true for ψ⁺? (Hint: §2.)</li>
+    <li>Two classical beams, H and V with a random phase, enter the splitter. Which fringes do they give at θ = 0 and θ = 45° (§5), and which feature of the data can they not explain?</li>
     <li>A source that emits HV or VH at random (no entanglement): what are V₀ and V₄₅? What S does it give?</li>
     <li>Why does the D/A visibility vanish when the stage is far from the HOM position?</li>
     <li>From the 24 October data, estimate the error of V₄₅ assuming Poisson counts at 420 and 50. Is S &gt; 2 by many standard deviations?</li>
@@ -300,15 +384,17 @@
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+<!-- 15 -->
+<section id="s15">
+  <h2 data-short="Summary and dictionary"><span class="no">15</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
     <tbody>
       <tr><td>Singlet</td><td>ψ⁻ = (|HV⟩ − |VH⟩)/√2</td><td>P(same) = 0 at any angle</td></tr>
+      <tr><td>Rotated basis</td><td>ψ⁻ coefficients depend on θ − φ only</td><td>E = −cos 2(θ − φ); θ = 0, φ = 22.5° → −0.707</td></tr>
       <tr><td>Correlation</td><td>E = −[V₀cos2θcos2φ + V₄₅sin2θsin2φ]</td><td>V₀ = 1.00, V₄₅ = 0.787 (2025-10-24)</td></tr>
+      <tr><td>Classical / pre-set models</td><td>waves: V₀ = 0, V₄₅ = 0.5; pre-set: V₀ + V₄₅ ≤ 1</td><td>data: 1.79</td></tr>
       <tr><td>Delay scans</td><td>D-D dip, A-D bump</td><td>V₄₅ = 0.73 at the centre, 0.11 far away</td></tr>
       <tr><td>CHSH</td><td>|S| ≤ 2 (LHV), 2√2 (QM)</td><td>angles 0, 45°, ±22.5°</td></tr>
       <tr><td>S from visibilities</td><td>√2(V₀ + V₄₅)</td><td>2.53 (Oct 24), 2.44 (scan1.mat)</td></tr>

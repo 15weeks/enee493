@@ -70,7 +70,106 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.lp = +$("i1p").value; S.t1 = +$("i1t1").value; S.t2 = +$("i1t2").value; upd();
 })();
 
-/* ───────────── 2절: SPDC spectrum과 crystal 각 / §2 SPDC spectrum and crystal angle ───────────── */
+/* ───────────── 2절: SPDC의 quantum model, 두 mode 상태와 pair / §2 quantum model of SPDC, the two-mode state and pairs ───────────── */
+/* 긴 글을 폭에 맞게 여러 줄로 (ch12.js와 같은 도구) / wrap a long label to a width (same helper as ch12.js) */
+function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
+  ctx.save(); ctx.font = (o.w || "400") + " " + (o.size || 11.5) + "px " + (o.mono ? FM : FS);
+  const words = s.split(" "); let cur = "", n = 0;
+  words.forEach(wd => { const t = cur ? cur + " " + wd : wd; if (ctx.measureText(t).width > maxW && cur) { txt(ctx, cur, x, y + n * lh, o); n++; cur = wd; } else cur = t; });
+  if (cur) { txt(ctx, cur, x, y + n * lh, o); n++; }
+  ctx.restore(); return n;
+}
+/* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다 (ch12.js와 같은 도구)
+   Press to run, press again to pause; rests while off screen; with reduced motion one big step instead (same helper as ch12.js) */
+function playLoop(f, btn, step, labels) {
+  let on = false, raf = 0, last = 0, vis = true;
+  const setLab = () => { btn.textContent = on ? labels[1] : labels[0]; setPressed(btn, on); };
+  const loop = t => { const dt = Math.min(0.05, (t - last) / 1000); last = t; if (step(dt) === false) on = false; paint(f); raf = on && vis ? requestAnimationFrame(loop) : 0; if (!on) setLab(); };
+  const go = () => { if (on && vis && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; go(); })).observe(f.cv);
+  btn.addEventListener("click", () => {
+    if (REDUCED) { for (let i = 0; i < 60; i++) if (step(0.05) === false) break; paint(f); return; }
+    on = !on; setLab(); go();
+  });
+  setLab();
+  return { stop() { on = false; setLab(); }, get on() { return on; } };
+}
+(function () {
+  const S = { r: 0.5, q: true, ev: [], acc: 0, rng: makeRng(7202) };
+  /* tools/ch07_theory_numbers.py 1번: 6장 10절과 같은 가정 (405 nm 20 mW, w = 0.3 mm, d_eff 2 pm/V, L 3 mm)
+     item 1 of tools/ch07_theory_numbers.py: same assumptions as chapter 6 §10 (20 mW at 405 nm, w = 0.3 mm, d_eff 2 pm/V, L 3 mm) */
+  const EPS0 = 8.8541878128e-12, wO = 2 * Math.PI * PL_C / 810e-9, Ip = 0.02 / (Math.PI * 0.3e-3 ** 2);
+  const rC = Math.sqrt(2 * wO * wO * 4e-24 * Ip / (NO810 ** 3 * EPS0 * PL_C ** 3)) * 3e-3;
+  const Pnn = (r, k) => Math.tanh(r) ** (2 * k) / Math.cosh(r) ** 2, sh2 = r => Math.sinh(r) ** 2;
+  const P = (ns, ni) => (!S.q ? (ns === 0 && ni === 0 ? 1 : 0) : ns === ni ? Pnn(S.r, ns) : 0);
+  const fv = v => (v === 0 ? "0" : v >= 0.001 ? v.toFixed(3) : sci(v, 1));
+  const f = fig("cvQ", w => (w >= 640 ? 400 : 680), (ctx, w, h, c) => {
+    const wide = w >= 640, stripH = 104, top = wide ? [{ x: 0, y: 0, w: w * 0.44 - 10, h: h - stripH - 10 }, { x: w * 0.44 + 10, y: 0, w: w * 0.56 - 10, h: h - stripH - 10 }]
+      : [{ x: 0, y: 0, w, h: 290 }, { x: 0, y: 300, w, h: h - stripH - 310 }];
+    /* (가) 4×4 표: P(n_s, n_i) / (a) the 4×4 grid P(n_s, n_i) */
+    { const p = top[0];
+      txt(ctx, tr("출력 상태의 확률 P(n_s, n_i)", "probability P(n_s, n_i) of the output state"), p.x + 4, p.y + 13, { color: c.ink, size: 11, w: "600" });
+      const cs = Math.min((p.w - 70) / 4, (p.h - 70) / 4), gx = p.x + 52 + (p.w - 60 - 4 * cs) / 2, gy = p.y + 44;
+      txt(ctx, tr("n_i (idler) →", "n_i (idler) →"), gx + 2 * cs, gy - 18, { color: c.muted, size: 10.5, align: "center" });
+      ctx.save(); ctx.translate(gx - 30, gy + 2 * cs); ctx.rotate(-Math.PI / 2); txt(ctx, tr("n_s (signal) →", "n_s (signal) →"), 0, 0, { color: c.muted, size: 10.5, align: "center" }); ctx.restore();
+      for (let a = 0; a < 4; a++) {
+        txt(ctx, String(a), gx + (a + 0.5) * cs, gy - 4, { color: c.muted, size: 10.5, align: "center", mono: true });
+        txt(ctx, String(a), gx - 8, gy + (a + 0.5) * cs + 4, { color: c.muted, size: 10.5, align: "right", mono: true });
+        for (let b = 0; b < 4; b++) { const v = P(a, b), x = gx + b * cs, y = gy + a * cs;
+          ctx.save(); ctx.fillStyle = c.bg; ctx.fillRect(x + 1, y + 1, cs - 2, cs - 2);
+          if (v > 0) { ctx.globalAlpha = Math.max(0.1, Math.min(1, (LOG10(v) + 17) / 17)); ctx.fillStyle = c.vio; ctx.fillRect(x + 1, y + 1, cs - 2, cs - 2); }
+          ctx.restore(); ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, cs - 1, cs - 1);
+          const dark = v > 0 && (LOG10(v) + 17) / 17 > 0.55;
+          txt(ctx, fv(v), x + cs / 2, y + cs / 2 + 4, { color: v > 0 ? (dark ? "#fff" : c.ink) : c.muted, size: cs > 56 ? 10.5 : 9.5, align: "center", mono: true, w: v > 0 ? "600" : "400" }); } }
+      wrapTxt(ctx, S.q ? tr("대각선 |n, n⟩만 켜진다: photon은 pair로만 생긴다", "only the diagonal |n, n⟩ lights up: photons are made only in pairs") : tr("classical, 씨앗 없음: 상태가 |0,0⟩을 떠나지 않는다", "classical, no seed: the state never leaves |0,0⟩"), p.x + 4, gy + 4 * cs + 20, p.w - 8, 13, { color: S.q ? c.vio : c.fa, size: 10.5, w: "600" });
+    }
+    /* (나) r에 따른 확률 (log-log) / (b) probabilities versus r (log-log) */
+    { const p = top[1], lo = -16, x1 = LOG10(1.5);
+      const nl = wrapTxt(ctx, tr("빨강 P(1,1), 주황 P(2,2), 보라 점선 ⟨n⟩ = sinh²r", "red P(1,1), orange P(2,2), violet dashed ⟨n⟩ = sinh²r"), p.x + 4, p.y + 13, p.w - 8, 13, { color: c.ink, size: 11, w: "600" });
+      const box = { l: p.x + 50, t: p.y + 14 + nl * 13 + 6, w: p.w - 62, h: p.h - 14 - nl * 13 - 6 - 40 };
+      const { X, Y } = axes(ctx, c, box, [-4, x1], [lo, 0.5], { xt: decades(-4, 0), yt: decades(lo, 0).filter((_, i) => i % 4 === 0), xlabel: tr("이득 r (log)", "gain r (log)") });
+      clipBox(ctx, box);
+      const a = [], b = [], m = []; for (let i = 0; i <= 300; i++) { const lx = -4 + i / 300 * (x1 + 4), r = 10 ** lx; a.push([X(lx), Y(LOG10(Pnn(r, 1)))]); b.push([X(lx), Y(Math.max(lo - 1, LOG10(Pnn(r, 2))))]); m.push([X(lx), Y(LOG10(sh2(r)))]); }
+      if (S.q) { line(ctx, b, c.miss, 2); line(ctx, a, c.fa, 2.2); line(ctx, m, c.vio, 1.6, [6, 4]); }
+      const lr = LOG10(S.r); line(ctx, [[X(lr), box.t], [X(lr), box.t + box.h]], c.ink, 1, [3, 3]);
+      ctx.restore();
+      if (S.q) { const lc = LOG10(rC);
+        dot(ctx, X(lc), Y(LOG10(Pnn(rC, 1))), 5.5, c.ok, c.ink); dot(ctx, X(lc), Y(LOG10(Pnn(rC, 2))), 4.5, c.ok, c.ink);
+        wrapTxt(ctx, tr(`우리 crystal (20 mW 가정): r = ${sci(rC, 2)}`, `our crystal (20 mW assumed): r = ${sci(rC, 2)}`), X(lc) + 9, Y(LOG10(Pnn(rC, 1))) + 20, Math.min(108, box.l + box.w - X(lc) - 12), 13, { color: c.ok, size: 10.5, w: "600" });
+        txt(ctx, tr("기울기 2: r² ∝ pump power", "slope 2: r² ∝ pump power"), X(-3.6), Y(-1.4), { color: c.fa, size: 10.5 });
+        txt(ctx, tr("기울기 4: r⁴", "slope 4: r⁴"), X(-1.2), Y(-12.5), { color: c.miss, size: 10.5 });
+      } else txt(ctx, tr("classical: 0 (그릴 것이 없다)", "classical: 0 (nothing to draw)"), box.l + box.w / 2, box.t + box.h / 2, { color: c.fa, size: 12, align: "center", w: "700" });
+    }
+    /* (다) 두 detector 시간선: pair 발사 (만화) / (c) two detector time lines: firing pairs (cartoon) */
+    { const y0 = h - stripH + 8, l = 70, rgt = w - 10, ys = y0 + 28, yi = y0 + 70;
+      txt(ctx, tr("signal", "signal"), l - 8, ys + 4, { color: c.fa, size: 11, align: "right", w: "600" });
+      txt(ctx, tr("idler", "idler"), l - 8, yi + 4, { color: c.miss, size: 11, align: "right", w: "600" });
+      line(ctx, [[l, ys], [rgt, ys]], c.line, 1.2); line(ctx, [[l, yi], [rgt, yi]], c.line, 1.2);
+      txt(ctx, tr("시간 → (만화: 비율은 실제와 다름)", "time → (cartoon: rates not to scale)"), rgt, y0 + 4, { color: c.muted, size: 10, align: "right" });
+      S.ev.forEach(e => { const x = l + e.x * (rgt - l); if (x < l) return;
+        line(ctx, [[x, ys + 9], [x, yi - 9]], c.ok, 1, [2, 3]);
+        for (let k = 0; k < e.k; k++) { const xx = x + k * 7; line(ctx, [[xx, ys - 9], [xx, ys + 9]], c.fa, 2.4); line(ctx, [[xx, yi - 9], [xx, yi + 9]], c.miss, 2.4); } });
+      if (!S.ev.length) txt(ctx, S.q ? tr("▶을 누르면 pair가 나온다", "press ▶ to fire pairs") : tr("씨앗이 없으면 아무것도 오지 않는다", "no seed: nothing ever arrives"), (l + rgt) / 2, (ys + yi) / 2 + 4, { color: c.muted, size: 11, align: "center" });
+    }
+  });
+  function step(dt) {
+    S.ev.forEach(e => { e.x -= 0.16 * dt; }); S.ev = S.ev.filter(e => e.x > -0.02);
+    if (S.q) { S.acc += 2.2 * dt; while (S.acc >= 1) { S.acc -= 1 + 0.6 * S.rng.u(); S.ev.push({ x: 1, k: S.rng.u() < Math.tanh(S.r) ** 2 ? 2 : 1 }); } }
+    return true;
+  }
+  function upd() { const r = S.r;
+    $("rQ").textContent = (S.q ? tr(`r = ${r >= 0.01 ? r.toFixed(3) : sci(r, 2)}: P(0,0) = ${Pnn(r, 0) > 0.9999 ? (1 - sh2(r) / (1 + sh2(r))).toPrecision(9) : Pnn(r, 0).toFixed(3)}, P(1,1) = ${fv(Pnn(r, 1))}, P(2,2) = ${fv(Pnn(r, 2))}, ⟨n_s⟩ = ⟨n_i⟩ = sinh²r = ${fv(sh2(r))}. 대각선 밖은 모두 정확히 0.`,
+                                       `r = ${r >= 0.01 ? r.toFixed(3) : sci(r, 2)}: P(0,0) = ${Pnn(r, 0) > 0.9999 ? (1 - sh2(r) / (1 + sh2(r))).toPrecision(9) : Pnn(r, 0).toFixed(3)}, P(1,1) = ${fv(Pnn(r, 1))}, P(2,2) = ${fv(Pnn(r, 2))}, ⟨n_s⟩ = ⟨n_i⟩ = sinh²r = ${fv(sh2(r))}. Every off-diagonal cell is exactly 0.`)
+      : tr(`classical, 씨앗 없음: 모든 r에서 electric field가 0이고 상태는 |0,0⟩에 머문다 (P(0,0) = 1).`, `classical, no seed: the fields stay zero for every r and the state stays |0,0⟩ (P(0,0) = 1).`)) +
+      "\n" + tr(`우리 crystal: r = ${sci(rC, 2)} → P(1,1) ≈ r² = ${sci(Pnn(rC, 1), 1)}, P(2,2) ≈ r⁴ = ${sci(Pnn(rC, 2), 1)} (20 mW 가정).`, `our crystal: r = ${sci(rC, 2)} → P(1,1) ≈ r² = ${sci(Pnn(rC, 1), 1)}, P(2,2) ≈ r⁴ = ${sci(Pnn(rC, 2), 1)} (20 mW assumed).`);
+    paint(f); }
+  playLoop(f, $("bQplay"), step, [tr("▶ pair 발사", "▶ Fire pairs"), tr("❚❚ 멈춤", "❚❚ Pause")]);
+  bindRange("iQr", "oQr", v => (10 ** v >= 0.01 ? (10 ** v).toFixed(3) : sci(10 ** v, 1)), v => { S.r = 10 ** v; upd(); });
+  bindSeg("gQm", v => { S.q = v === "q"; if (!S.q) S.ev = []; upd(); });
+  S.r = 10 ** +$("iQr").value; upd();
+})();
+
+/* ───────────── 3절: SPDC spectrum과 crystal 각 / §3 SPDC spectrum and crystal angle ───────────── */
 (function () {
   const S = { d: 0, L: 3 };
   let curve = null, curveL = null;
@@ -105,7 +204,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.d = +$("i2d").value; S.L = +$("i2L").value; upd();
 })();
 
-/* ───────────── 3절: pump polarization과 λ/2 / §3 pump polarization and the half-wave plate ───────────── */
+/* ───────────── 4절: pump polarization과 λ/2 / §4 pump polarization and the half-wave plate ───────────── */
 (function () {
   const S = { phi: 10, set: "hwp45" };
   const f = fig("cv3", w => (stacked(w, 260, 2, 20) ? 560 : 280), (ctx, w, h, c) => {
@@ -137,7 +236,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.phi = +$("i3a").value; upd();
 })();
 
-/* ───────────── 4절: coincidence 시간선 (만화) / §4 coincidence timeline (cartoon) ───────────── */
+/* ───────────── 5절: coincidence 시간선 (만화) / §5 coincidence timeline (cartoon) ───────────── */
 (function () {
   const S = { src: "spdc", d: 0, seed: 77 };
   let ev = null;
@@ -176,7 +275,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.d = +$("i4d").value; sample(); upd();
 })();
 
-/* ───────────── 5절: delay에 따른 coincidence / §5 coincidences versus delay ───────────── */
+/* ───────────── 6절: delay에 따른 coincidence / §6 coincidences versus delay ───────────── */
 (function () {
   const S = { src: "spdc", tau: 1 }, SIG = 0.35;
   const win = (d, tau) => 0.5 * (erf((tau - d) / (Math.SQRT2 * SIG)) + erf((tau + d) / (Math.SQRT2 * SIG)));
@@ -203,7 +302,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.tau = +$("i5t").value; upd();
 })();
 
-/* ───────────── 6절: 2025 실제 기록의 통계 / §6 statistics of the real 2025 recordings ───────────── */
+/* ───────────── 7절: 2025 실제 기록의 통계 / §7 statistics of the real 2025 recordings ───────────── */
 (function () {
   const S = { set: "d0" };
   const lnFact = n => { let s = 0; for (let k = 2; k <= n; k++) s += Math.log(k); return s; };
@@ -240,7 +339,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   upd();
 })();
 
-/* ───────────── 7절: g(2)와 CAR, pump power / §7 g(2), CAR and pump power ───────────── */
+/* ───────────── 8절: g(2)와 CAR, pump power / §8 g(2), CAR and pump power ───────────── */
 (function () {
   const S = { lx: 0, tau: 1 };
   const accAt = (x, tau) => 2 * tau * 1e-9 * R25.r1 * R25.r2 * x * x;
@@ -269,7 +368,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   S.lx = +$("i7p").value; S.tau = +$("i7t").value; upd();
 })();
 
-/* ───────────── 8절: pump 전류 계단 / §8 pump-current steps ───────────── */
+/* ───────────── 9절: pump 전류 계단 / §9 pump-current steps ───────────── */
 (function () {
   const S = { view: "r2" }, d = D7.pow, M = CH07_DATA.powMeans, bg = M[M.length - 1];
   const f = fig("cv8", w => (stacked(w, 260, 2, 20) ? 580 : 290), (ctx, w, h, c) => {
@@ -304,7 +403,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
   upd();
 })();
 
-/* ───────────── 11절: data 분석 / §11 data analysis ───────────── */
+/* ───────────── 12절: data 분석 / §12 data analysis ───────────── */
 (function () {
   const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
   let F = null;
@@ -348,7 +447,7 @@ const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9
     $("r11").textContent = out.join("\n");
     paint(f);
   }
-  document.querySelectorAll("#s11 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s11 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
+  document.querySelectorAll("#s12 input").forEach(el => el.addEventListener("input", upd));
+  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s12 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
   upd();
 })();
