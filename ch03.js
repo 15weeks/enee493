@@ -194,7 +194,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
   upd();
 })();
 
-/* ───────────── 5–12절 공통: 재생 button, 긴 글 줄바꿈 (12장과 같은 방식), Poisson 확률 / §5–9 shared: play button, label wrapping (as in chapter 12), Poisson probability ───────────── */
+/* ───────────── 5–8절 공통: 재생 button, 긴 글 줄바꿈 (12장과 같은 방식), Poisson 확률 / §5–8 shared: play button, label wrapping (as in chapter 12), Poisson probability ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead */
 function playLoop(f, btn, step, labels) {
@@ -323,56 +323,6 @@ const sci2 = v => (v === 0 ? "0" : v >= 0.01 ? v.toFixed(v >= 0.1 ? 3 : 4) : sci
   $("b5new").addEventListener("click", () => { S.seed++; draw(); upd(); });
   S.m = +$("i5m").value; draw(); upd();
 })();
-/* ───────────── 12절: 실제 shot noise 기록 / §12 the real shot-noise record ───────────── */
-/* Lab 1.2 기록의 vector 그림 (EMF)에서 읽은 0.5 s bin 100개 (±2 count). tools/ch03_theory_numbers.py가 같은지 확인한다
-   100 bins of 0.5 s read from the vector chart (EMF) of the Lab 1.2 record (±2 counts); tools/ch03_theory_numbers.py checks this table */
-const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 1961, 1950, 1975, 1917, 1885, 1931, 1989, 1953, 1915, 1974, 2041, 2018, 1884, 1940, 1942, 1992, 1993, 1993, 1984, 1964, 1952, 1931, 1969, 1925, 1915, 2009, 1994, 1963, 1898, 2001, 1975, 1945, 2001, 1917, 1974, 1909, 1974, 1979, 2002, 2011, 1888, 1984, 1953, 1993, 1909, 2037, 1937, 1968, 1909, 1918, 1997, 1971, 1907, 1984, 1925, 1903, 1936, 1933, 1999, 1954, 2022, 1927, 1874, 1813, 1885, 1905, 1951, 1923, 1998, 1935, 2011, 1983, 1979, 2032, 1932, 1952, 1909, 1925, 1897, 1950, 1834, 1912, 1875, 1881, 1995, 1877, 1908, 1897, 1922];
-(function () {
-  const S = { k: SN35.length, sim: false, tAcc: 0 }, NB = SN35.length;
-  const rng = makeRng(3535), MU = SN35.reduce((a, b) => a + b, 0) / NB;
-  const SIM = Array.from({ length: NB }, () => poisson(rng, MU));
-  const stats = a => { const n = a.length; if (n < 2) return { m: n ? a[0] : NaN, v: NaN }; const m = a.reduce((x, y) => x + y, 0) / n; return { m, v: a.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1) }; };
-  const Y0 = 1780, Y1 = 2080;
-  const f = fig("cvSN", w => (w >= 640 ? 300 : 520), (ctx, w, h, c) => {
-    const wide = w >= 640;
-    const A = wide ? { l: 58, t: 26, w: w * 0.64 - 70, h: h - 66 } : { l: 58, t: 26, w: w - 74, h: 250 };
-    const B = wide ? { l: w * 0.64 + 26, t: 26, w: w * 0.36 - 40, h: h - 66 } : { l: 58, t: 330, w: w - 74, h: h - 370 };
-    const shown = SN35.slice(0, S.k), st = stats(shown), sd = Math.sqrt(MU);
-    const g = axes(ctx, c, A, [0, NB + 1], [Y0, Y1], { xt: [0, 20, 40, 60, 80, 100].map(v => [v, String(v)]), yt: [1800, 1850, 1900, 1950, 2000, 2050].map(v => [v, String(v)]), xlabel: tr("측정 번호 (bin 0.5 s)", "measurement # (0.5 s bins)"), ylabel: tr("count / bin", "counts per bin") });
-    ctx.save(); ctx.fillStyle = c.sigwash; ctx.fillRect(A.l, g.Y(MU + sd), A.w, g.Y(MU - sd) - g.Y(MU + sd)); ctx.restore();
-    line(ctx, [[A.l, g.Y(MU)], [A.l + A.w, g.Y(MU)]], c.sig, 1.2, [5, 4]);
-    if (S.sim) line(ctx, SIM.map((v, i) => [g.X(i + 1), g.Y(v)]), c.muted, 1.2, [3, 2]);
-    if (shown.length) { line(ctx, shown.map((v, i) => [g.X(i + 1), g.Y(v)]), wlColor(532), 1.6); shown.forEach((v, i) => dot(ctx, g.X(i + 1), g.Y(v), 2.2, Math.abs(v - MU) <= sd ? c.ok : c.miss)); }
-    txt(ctx, tr("띠 = n̄ ± √n̄", "band = n̄ ± √n̄"), A.l + A.w - 4, g.Y(MU + sd) - 5, { color: c.sig, size: 10.5, align: "right", w: "600" });
-    if (S.sim) txt(ctx, tr("회색 점선 = 같은 평균의 Poisson simulation", "grey dashed = Poisson simulation, same mean"), A.l + 4, A.t - 8, { color: c.muted, size: 10.5 });
-    /* 오른쪽: histogram (가로 막대)과 폭 √n̄의 Gaussian / right: histogram (horizontal bars) and the Gaussian of width √n̄ */
-    const bw = 20, nbins = Math.round((Y1 - Y0) / bw), cnt = new Array(nbins).fill(0), cs = new Array(nbins).fill(0);
-    shown.forEach(v => { const j = Math.floor((v - Y0) / bw); if (j >= 0 && j < nbins) cnt[j]++; });
-    if (S.sim) SIM.forEach(v => { const j = Math.floor((v - Y0) / bw); if (j >= 0 && j < nbins) cs[j]++; });
-    const xm = 28, h2 = axes(ctx, c, B, [0, xm], [Y0, Y1], { xt: [0, 10, 20].map(v => [v, String(v)]), yt: [], xlabel: tr("bin 수", "number of bins") });
-    cnt.forEach((n, j) => { if (!n) return; ctx.save(); ctx.fillStyle = c.ok; ctx.globalAlpha = 0.55; ctx.fillRect(B.l, h2.Y(Y0 + (j + 1) * bw), h2.X(n) - B.l, h2.Y(Y0 + j * bw) - h2.Y(Y0 + (j + 1) * bw) - 1); ctx.restore(); });
-    if (S.sim) cs.forEach((n, j) => { if (!n) return; ctx.save(); ctx.strokeStyle = c.muted; ctx.setLineDash([3, 2]); ctx.strokeRect(B.l, h2.Y(Y0 + (j + 1) * bw), h2.X(n) - B.l, h2.Y(Y0 + j * bw) - h2.Y(Y0 + (j + 1) * bw) - 1); ctx.restore(); });
-    const gp = []; for (let i = 0; i <= 120; i++) { const y = Y0 + (Y1 - Y0) * i / 120, ge = S.k * bw / (sd * Math.sqrt(2 * Math.PI)) * Math.exp(-((y - MU) ** 2) / (2 * MU)); gp.push([h2.X(Math.min(ge, xm)), h2.Y(y)]); }
-    line(ctx, gp, c.sig, 2);
-    txt(ctx, tr("파랑 = 폭 √n̄인 Gaussian", "blue = Gaussian, width √n̄"), B.l + 4, B.t - 8, { color: c.sig, size: 10.5 });
-  });
-  const pl = playLoop(f, $("bSNplay"), dt => {
-    if (REDUCED) { S.k = NB; upd(false); return false; }
-    if (S.k >= NB) { S.k = 0; S.tAcc = 0; }
-    S.tAcc += dt; const add = Math.floor(S.tAcc * 20); if (add > 0) { S.tAcc -= add / 20; S.k = Math.min(NB, S.k + add); }
-    upd(false); return S.k < NB;
-  }, [tr("▶ 기록 다시 보기", "▶ Replay the record"), tr("❚❚ 멈춤", "❚❚ Pause")]);
-  function upd(repaint = true) {
-    const st = stats(SN35.slice(0, S.k)), sm = stats(SIM);
-    let s = S.k >= 2 ? tr(`처음 ${S.k}개 bin: 평균 ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/평균 = ${(st.v / st.m).toFixed(2)} (Poisson이면 1; 100개면 ±0.14)`, `First ${S.k} bins: mean ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/mean = ${(st.v / st.m).toFixed(2)} (Poisson: 1; ±0.14 for 100 bins)`) : tr("▶를 누르면 기록의 bin이 하나씩 그려진다", "Press ▶ to draw the recorded bins one by one");
-    s += "\n" + tr(`신호 n̄ = ${MU.toFixed(0)}, noise √n̄ = ${Math.sqrt(MU).toFixed(1)} → S/N = ${Math.sqrt(MU).toFixed(1)} (${(100 / Math.sqrt(MU)).toFixed(1)}%)`, `Signal n̄ = ${MU.toFixed(0)}, noise √n̄ = ${Math.sqrt(MU).toFixed(1)} → S/N = ${Math.sqrt(MU).toFixed(1)} (${(100 / Math.sqrt(MU)).toFixed(1)}%)`);
-    if (S.sim) s += "\n" + tr(`Poisson simulation (같은 평균): variance/평균 = ${(sm.v / sm.m).toFixed(2)}`, `Poisson simulation (same mean): variance/mean = ${(sm.v / sm.m).toFixed(2)}`);
-    $("rSN").textContent = s; if (repaint) paint(f);
-  }
-  $("bSNsim").addEventListener("click", e => { S.sim = !S.sim; setPressed(e.currentTarget, S.sim); upd(); });
-  void pl; upd();
-})();
-
 /* ───────────── 7절: beam splitter operator의 series / §7 the beam-splitter series ───────────── */
 (function () {
   const NT = 10, S = { ph: 45, N: 3, tAcc: 0 };
@@ -508,22 +458,30 @@ const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 
   void pl; upd();
 })();
 
-
-/* ───────────── 13절: data 분석 계산기 / §13 data-analysis calculator ───────────── */
+/* ───────────── 12절 1주차: 실제 기록의 visibility (2장 실험 부분 보관본의 그림을 옮김) / §12 week 1: visibility of a real recording (figure moved from the archived chapter 2 lab part) ───────────── */
+/* assets/data/ch02_data.js (CH02_DATA)를 쓴다 / uses assets/data/ch02_data.js (CH02_DATA) */
 (function () {
-  const num = id => parseFloat($(id).value);
+  const NAMES = { jul_good: () => tr("2026-07-07 잘 정렬", "2026-07-07 well aligned"), jul_poor: () => tr("2026-07-07 덜 정렬", "2026-07-07 poorly aligned") };
+  const S = { set: "jul_good" };
+  const f = fig("cvMI", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
+    const D = CH02_DATA.sets[S.set], n = D.det.length, tEnd = D.t0_ms + (n - 1) * D.dt_ms;
+    const top = D.hi * 1.12, box = { l: 56, t: 26, w: w - 76, h: h - 66 };
+    const { X, Y } = axes(ctx, c, box, [D.t0_ms, tEnd], [0, top], { xt: niceTicks(D.t0_ms, tEnd, 6, v => v.toFixed(0) + " ms"), yt: niceTicks(0, top, 4, v => v.toFixed(0)), xlabel: tr("시간", "time"), ylabel: "detector (mV)" });
+    // 구동 전압 (회색, 높이만 맞춤) / drive voltage (grey, rescaled)
+    const dmin = Math.min(...D.drive), dmax = Math.max(...D.drive);
+    line(ctx, D.drive.map((v, i) => [X(D.t0_ms + i * D.dt_ms), Y(top * (0.05 + 0.25 * (v - dmin) / (dmax - dmin || 1)))]), c.muted, 1.2, [3, 2]);
+    line(ctx, D.det.map((v, i) => [X(D.t0_ms + i * D.dt_ms), Y(v)]), wlColor(532), 1.6);
+    // 선 이름: 최대·최소는 오른쪽 위, laser 막음은 왼쪽 위 (두 선이 가까워 겹치지 않게)
+    // line labels: max and min on the right, laser-blocked on the left (the two lowest lines are close together)
+    [[D.hi, "I_max", c.ok, 0], [D.lo, "I_min", c.fa, 0], [D.base, tr("laser 막음", "laser blocked"), c.muted, 1]].forEach(([v, s_, col_, left]) => { line(ctx, [[box.l, Y(v)], [box.l + box.w, Y(v)]], col_, 1.2, [6, 3]); txt(ctx, s_ + " " + v.toFixed(1), left ? box.l + 4 : box.l + box.w - 4, Y(v) - 4, { color: col_, size: 10.8, align: left ? "left" : "right", w: "600" }); });
+    txt(ctx, tr("점선 회색 = PZT 구동 (모양만)", "grey dashed = PZT drive (shape only)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
+  });
   function upd() {
-    const P = num("a_p") * 1e-6, T1 = num("a_t1"), T2 = num("a_t2"), cp = num("a_cp"), lam = num("a_lam");
-    const Pf = P * T1 * T2 * cp, N = Pf / photonJ(lam);
-    $("a_pf").textContent = isFinite(Pf) ? fmtP(Pf) : "–"; $("a_n").textContent = isFinite(N) ? sci(N) + "/s" : "–";
-    $("a_in").textContent = isFinite(N) ? sci(0.03 / (PL_C / (P * T1 * T2 / photonJ(lam)))) : "–";  /* 3 cm interferometer */
-    const mx = num("b_mx"), mn = num("b_mn"), dk = num("b_dk"), V = (mx - mn) / (mx + mn - 2 * dk);
-    const dV = Math.sqrt((2 * (mn - dk) / (mx + mn - 2 * dk) ** 2) ** 2 * mx + (2 * (mx - dk) / (mx + mn - 2 * dk) ** 2) ** 2 * mn);
-    $("b_V").textContent = isFinite(V) ? `${V.toFixed(3)} ± ${dV.toFixed(3)}` : "–";
-    const xs = [0, 1, 2, 3, 4, 5].map(i => num("c_" + i)).filter(isFinite);
-    if (xs.length >= 2) { const m = xs.reduce((a, b) => a + b, 0) / xs.length, v = xs.reduce((a, b) => a + (b - m) ** 2, 0) / (xs.length - 1); $("c_m").textContent = m.toFixed(1); $("c_v").textContent = v.toFixed(1); $("c_f").textContent = (v / m).toFixed(2); }
+    const D = CH02_DATA.sets[S.set];
+    $("rMI").textContent = `${NAMES[S.set]()} (${D.f0} Hz ${tr("구동", "drive")})\n` +
+      `V = (I_max − I_min)/(I_max + I_min − 2·I_dark) = (${D.hi} − ${D.lo})/(${D.hi} + ${D.lo} − 2×${D.base}) = ${D.V.toFixed(3)}`;
+    paint(f);
   }
-  document.querySelectorAll("#s13 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s13 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
+  bindSeg("gMI", v => { S.set = v; upd(); });
   upd();
 })();

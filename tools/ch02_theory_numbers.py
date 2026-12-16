@@ -118,3 +118,26 @@ dl = 0.2e-9
 print(f"  modes 0.2 nm apart at 532 nm: revival dz = lambda^2/(2 dlambda) = {lam ** 2 / (2 * dl) * 1e3:.3f} mm, dnu = c dlambda/lambda^2 = {2.998e8 * dl / lam ** 2 / 1e9:.0f} GHz")
 n, L = 2.5, 0.5e-3
 print(f"  violet diode n = 2.5, L = 0.5 mm: dz = nL = {n * L * 1e3:.2f} mm, dnu = c/(2nL) = {2.998e8 / (2 * n * L) / 1e9:.0f} GHz")
+
+# ── labs 2026-12-16: 실험 부분을 지우며 이론으로 옮긴 숫자 (DP Teaching msgs 743, 745) ──
+# ── labs 2026-12-16: numbers moved into theory when the lab part was removed (DP Teaching msgs 743, 745) ──
+print("== 10. §2 visibility with a dark level: top 60, bottom 4, dark 2 (mV)")
+hi, lo, dk = 60.0, 4.0, 2.0
+print(f"  V = ({hi:.0f} - {lo:.0f})/({hi:.0f} + {lo:.0f} - 2x{dk:.0f}) = {hi - lo:.0f}/{hi + lo - 2 * dk:.0f} = {(hi - lo) / (hi + lo - 2 * dk):.3f};"
+      f" without the dark level {hi - lo:.0f}/{hi + lo:.0f} = {(hi - lo) / (hi + lo):.3f}")
+
+
+def besselJ(n, x, terms=40):
+    # Bessel function J_n(x) by its power series
+    return sum((-1) ** k / (math.factorial(k) * math.factorial(k + n)) * (x / 2) ** (2 * k + n) for k in range(terms))
+
+
+print("== 11. §10 PZT phase modulation at 532 nm, phi0 = 90 deg (odd harmonics only)")
+for d0 in (10, 100):
+    b = 4 * math.pi * d0 / 532
+    print(f"  d0 = {d0} nm: beta = {b:.4f} rad -> {b:.3f}; 2 beta = {2 * b:.2f} rad (pi = {math.pi:.2f});"
+          f" J1 = {besselJ(1, b):.4f}, J3 = {besselJ(3, b):.4f}, J3/J1 = {besselJ(3, b) / besselJ(1, b):.4f}")
+print(f"  folding starts at 2 beta = pi -> d0 = lambda/8 = {532 / 8:.1f} nm")
+b = 2.8
+print(f"  question 2: beta = {b}: J3/J1 = {besselJ(3, b) / besselJ(1, b):.3f} (about two thirds); at phi0 = 90 deg the even harmonics carry cos(phi0) = 0")
+print(f"  question 3: doubling the voltage: beta = {2 * 2.3621:.2f} rad, J1..J5 = " + ", ".join(f"{besselJ(n, 2 * 2.3621):.3f}" for n in range(1, 6)))

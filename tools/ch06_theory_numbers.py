@@ -176,3 +176,38 @@ for _ in range(60):
     if half_dkL(0.810 + mid_ * 1e-3, th0, 3) < math.pi: lo_ = mid_
     else: hi_ = mid_
 print(f"first zero of sinc² at Δλ = {lo_:.2f} nm (signal at +2.0 nm: {sinc2(half_dkL(0.812, th0, 3))*100:.2f}%)")
+
+print("\n=== 12. 3절: log-log 축의 P² 법칙과 배경 (교과서 예) / §3 the P² law on log-log axes and a background (textbook example) ===")
+# 2026-12-16 실험 절을 지우며 실험 절 (실제 data)에만 있던 일반 이론을 3절로 옮김 (DP Teaching msgs 743/745)
+# 2026-12-16 the lab sections were removed; the general theory that lived only in the real-data section moved to §3
+def slope_fit(xs, ys):
+    lx = [math.log10(x) for x in xs]; ly = [math.log10(y) for y in ys]
+    mx = sum(lx) / len(lx); my = sum(ly) / len(ly)
+    return sum((a - mx) * (b - my) for a, b in zip(lx, ly)) / sum((a - mx) ** 2 for a in lx)
+Ps = [5, 10, 20]
+N_true = [1.0e4, 4.0e4, 1.6e5]
+print(f"true counts {N_true} at {Ps} mW: ratios {N_true[1]/N_true[0]:.2f}, {N_true[2]/N_true[1]:.2f}; log-log slope {slope_fit(Ps, N_true):.3f}")
+for B in (2000,):
+    raw = [n + B for n in N_true]
+    print(f"background {B}/s left in: raw {raw}; ratios {raw[1]/raw[0]:.3f}, {raw[2]/raw[1]:.3f}; fitted slope {slope_fit(Ps, raw):.3f}")
+
+print("\n=== 13. 3절: photon 예산 (교과서 숫자: 분리 광학 50%, fiber 2%, SPD 10%) / §3 photon budget (textbook numbers) ===")
+made = P2_formula / Eph405
+T_sep, T_fib, eta_det = 0.5, 0.02, 0.10
+cnt = made * T_sep * T_fib * eta_det
+print(f"made at 20 mW, w = 0.3 mm: {made:.3e} /s; × {T_sep} × {T_fib} × {eta_det} = {T_sep*T_fib*eta_det:.1e} → counted {cnt:.3e} /s")
+print(f"counts per pump photon: {cnt/n_pump:.2e} (1 per {n_pump/cnt:.2e})")
+print(f"w = 0.1 mm instead of 0.3 mm: × {(0.3/0.1)**2:.0f} → made {made*9:.2e} /s")
+print("random losses thin a Poisson stream into a Poisson stream: variance = mean (Fano factor 1)")
+
+print("\n=== 14. 14절 문제의 답 (교과서 숫자) / answers to the §14 questions (textbook numbers) ===")
+print(f"Q1: pump turned 45° → o-component power cos²45° = {math.cos(math.radians(45))**2:.2f} → SHG × {math.cos(math.radians(45))**4:.2f}")
+for dl in (0.5, 1.5, 2.0):
+    print(f"Q4: Δλ = +{dl} nm, no re-tilt: signal left {sinc2(half_dkL(0.810 + dl*1e-3, th0, 3))*100:.2f}%")
+tick = 0.3 / 50
+print(f"Q5: tick = 0.3°/50 = {tick:.3f}°; 0.10° peak = {0.10/tick:.1f} ticks; 1 nm drift (0.059° outside) = {0.059/tick:.1f} ticks")
+ratio = n_pump / made
+print(f"Q6: pump/SH photons = {n_pump:.2e}/{made:.2e} = {ratio:.2e} → OD {math.log10(ratio):.1f} just to equal them; OD {math.log10(ratio*100):.1f} for leaked pump 100× below the SH")
+c_q7, eta_q7 = 2.0e5, 0.10
+reach = c_q7 / eta_q7
+print(f"Q7: {c_q7:.1e} counts/s at {eta_q7:.0%} → {reach:.1e} photons/s reach the SPD; of {made:.2e} made that is {reach/made:.1e} (lost before it: {100*(1-reach/made):.1f}%)")

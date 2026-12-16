@@ -1,7 +1,7 @@
 # ENEE493 Quantum Lab: a 15-chapter book / 양자 실험 15장
 
-Fifteen chapters, each with the theory and its lab, in English and Korean: light and measurement, interferometers, single photons, polarization, spectra, nonlinear optics, SPDC, Hong–Ou–Mandel, entanglement, QKD, NV-diamond magnetometry, the vector network analyzer and the SQUID.
-이론과 실험을 함께 담은 15장 (한국어 + English): 빛과 측정, 간섭계, 단일 photon, 편광, spectrum, 비선형 광학, SPDC, Hong–Ou–Mandel, 얽힘, QKD, NV diamond, VNA, SQUID.
+Fifteen theory chapters in English and Korean: light and measurement, interferometers, single photons, polarization, spectra, nonlinear optics, SPDC, Hong–Ou–Mandel, entanglement, QKD, NV-diamond magnetometry, the vector network analyzer and the SQUID. Each lab is one short section at the end of a chapter: what it measures and how, the setup and a real result.
+이론 15장 (한국어 + English): 빛과 측정, 간섭계, 단일 photon, 편광, spectrum, 비선형 광학, SPDC, Hong–Ou–Mandel, 얽힘, QKD, NV diamond, VNA, SQUID. 실험은 장 끝의 짧은 절 하나: 무엇을 어떻게 재는지, 장비 구성, 실제 결과.
 
 - Website / 웹사이트: https://15weeks.github.io/enee493/ (Korean / 한국어: https://15weeks.github.io/enee493/index-KR.html)
 - Source / 원본 파일: https://github.com/15weeks/enee493
@@ -13,7 +13,7 @@ Fifteen chapters, each with the theory and its lab, in English and Korean: light
 - 사이트 전체: 이 repository를 **Fork**하거나 **Code → Download ZIP**으로 받아 `index.html`을 연다 (인터넷 없이도 열린다).
 
 ## Data and credits / 데이터와 출처
-- Measurements: class data of the ENEE493 quantum lab (2025–2026), without student names. Photos: course lab slides.
-- 측정값: ENEE493 양자 실험 수업 data (2025–2026), 학생 이름 없음. 사진: 수업 실험 slide.
+- Measurements and photos: the ENEE493 quantum lab (2025–2026), without student names.
+- 측정값과 사진: ENEE493 양자 실험 수업 (2025–2026), 학생 이름 없음.
 - `tools/chNN_*.py` reproduce the numbers shown in each chapter from the original data files (the data files themselves are not included).
 - KaTeX (MIT license) is bundled in `assets/katex/` for offline formulas.

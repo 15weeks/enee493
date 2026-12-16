@@ -287,52 +287,6 @@ const LOG10 = Math.log10;
   upd();
 })();
 
-/* ───────────── 8절: laser class 지도 / §8 laser-class map ───────────── */
-(function () {
-  const LAS = [
-    { id: "g532", nm: 532, P: 1e-3, name: tr("532 nm 초록 pointer (DPSS)", "532 nm green pointer (DPSS)"), cls: "2", info: tr("Class 2 (보이는 빛, ≤ 1 mW). 눈 깜빡임(약 0.25 s)이 보호해 준다. 그래도 일부러 보지 말고, 반사면에 겨누지 않는다. 쓰는 곳: Lab 1.1–1.4.", "Class 2 (visible, ≤ 1 mW). The blink reflex (about 0.25 s) protects you. Still, never stare and never aim at reflective surfaces. Used in Labs 1.1–1.4.") },
-    { id: "ff650", nm: 650, P: 1e-3, name: tr("650 nm fault finder (빨간 정렬용)", "650 nm fault finder (red, for alignment)"), cls: "2–3R", info: tr("Class 2 또는 3R. fiber 끝을 들여다보지 않는다. fiber에 꽂은 뒤 켜고, 끈 뒤 뺀다. 쓰는 곳: collimator 정렬.", "Class 2 or 3R. Never look into a fiber end. Connect before switching on; switch off before disconnecting. Used to align collimators.") },
-    { id: "g520", nm: 520, P: 5e-3, name: tr("520 nm 초록 (< 5 mW)", "520 nm green (< 5 mW)"), cls: "3R", info: tr("Class 3R (1–5 mW). 눈에 바로 들어가면 위험할 수 있다. 직접 보지 않는다.", "Class 3R (1–5 mW). Can be hazardous straight into the eye. Avoid direct exposure.") },
-    { id: "v405", nm: 405, P: 20e-3, name: tr("405 nm 보라 diode (< 20 mW)", "405 nm violet diode (< 20 mW)"), cls: "3B", info: tr("Class 3B (5–500 mW). 직접 빛과 거울 반사 모두 눈을 다치게 한다. 정렬은 1 mW 이하로 낮춰서 하고, 20 mW로 올릴 때는 상자를 닫는다(Lab 2.3). 쓰는 곳: SHG 정렬, SPDC pump.", "Class 3B (5–500 mW). Direct and mirror-reflected beams injure the eye. Align below 1 mW; close the box before raising to 20 mW (Lab 2.3). Used for SHG alignment and as the SPDC pump.") },
-    { id: "ir810", nm: 810, P: 20e-3, name: tr("810 nm 근적외선 diode (< 20 mW)", "810 nm near-IR diode (< 20 mW)"), cls: tr("3B, 안 보임", "3B, invisible"), info: tr("Class 3B이고 눈에 안 보인다. 그래서 눈을 감는 반사가 일어나지 않는다. card(IR viewer)나 camera로 경로를 확인한다. 쓰는 곳: SHG pump (Lab 2.1).", "Class 3B and invisible, so the blink reflex never triggers. Track it with a viewer card or a camera. Used as the SHG pump (Lab 2.1).") },
-    { id: "q800", nm: 800, P: 3e-3, name: tr("QKD 800 nm (fiber 안, 수 mW)", "QKD 800 nm (in fiber, a few mW)"), cls: tr("fiber 안", "in fiber"), info: tr("모든 빛이 fiber 안에 있다. air gap attenuator에서만 빠르게 퍼지는 약한 빛이 나온다(눈에 안전한 수준). 켜진 fiber 끝을 몇 inch 안에서 보지 않는다. 쓰는 곳: Lab 3.", "All light stays in fiber; only the air-gap attenuator exposes a fast-diverging, eye-safe beam. Do not view a live fiber end from closer than a few inches. Used in Lab 3.") }
-  ];
-  const S = { sel: "v405" };
-  const ZONES = [
-    { a: -7, b: LOG10(0.4e-6), k: "1", c: "muted" }, { a: LOG10(0.4e-6), b: -3, k: "2", c: "ok" }, { a: -3, b: LOG10(5e-3), k: "3R", c: "miss" },
-    { a: LOG10(5e-3), b: LOG10(0.5), k: "3B", c: "fa" }, { a: LOG10(0.5), b: 0, k: "4", c: "vio" }
-  ];
-  const f = fig("cv4", w => (w >= 640 ? 280 : 330), (ctx, w, h, c) => {
-    const box = { l: 18, t: 40, w: w - 36, h: 40 };
-    const X = v => box.l + (v + 7) / 7 * box.w;
-    txt(ctx, tr("laser class (ANSI Z136.1), CW 출력 기준", "Laser class (ANSI Z136.1), by CW output power"), box.l, 18, { color: c.ink, w: "600", size: 12.5 });
-    ZONES.forEach(z => { ctx.save(); ctx.globalAlpha = 0.2; ctx.fillStyle = c[z.c]; ctx.fillRect(X(z.a), box.t, X(z.b) - X(z.a), box.h); ctx.restore(); txt(ctx, "Class " + z.k, (X(z.a) + X(z.b)) / 2, box.t + 25, { color: c[z.c], w: "700", size: X(z.b) - X(z.a) > 60 ? 12 : 10.5, align: "center" }); });
-    [[-6, "1 µW"], [-5, "10 µW"], [-4, "0.1 mW"], [-3, "1 mW"], [-2, "10 mW"], [-1, "0.1 W"], [0, "1 W"]].forEach(([v, s]) => { line(ctx, [[X(v), box.t + box.h], [X(v), box.t + box.h + 5]], c.muted, 1); txt(ctx, s, X(v), box.t + box.h + 17, { color: c.muted, align: "center", mono: true, size: 10.3 }); });
-    // laser 표시 / laser markers
-    LAS.forEach((L, i) => {
-      const x = X(LOG10(L.P)), y = box.t + box.h + 34 + i * (w >= 640 ? 26 : 30), on = L.id === S.sel;
-      line(ctx, [[x, box.t + box.h], [x, y - 8]], on ? c.ink : c.line, on ? 2 : 1);
-      dot(ctx, x, y - 4, on ? 7 : 5, visible(L.nm) ? wlColor(L.nm) : null, visible(L.nm) ? (on ? c.ink : null) : wlColor(L.nm));
-      const right = x < w * 0.6;
-      txt(ctx, L.name, x + (right ? 10 : -10), y, { color: on ? c.ink : c.muted, w: on ? "700" : "400", size: 11, align: right ? "left" : "right" });
-      L._hit = { x, y: y - 4 };
-    });
-  });
-  function upd() {
-    const L = LAS.find(x => x.id === S.sel);
-    $("r4").textContent = `${L.name} → ${tr("class", "class")} ${L.cls}\n${L.info}`;
-    paint(f);
-    document.querySelectorAll("#g4 button").forEach(b => setPressed(b, b.dataset.v === S.sel));
-  }
-  bindSeg("g4", v => { S.sel = v; upd(); });
-  f.cv.addEventListener("click", ev => {
-    const r = f.cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-    let best = null, bd = 400; LAS.forEach(L => { if (!L._hit) return; const d = (L._hit.x - x) ** 2 + (L._hit.y - y) ** 2; if (d < bd) { bd = d; best = L; } });
-    if (best) { S.sel = best.id; upd(); }
-  });
-  upd();
-})();
-
 /* ───────────── 3절: photon 하나의 에너지 / §3 energy of one photon ───────────── */
 (function () {
   const S = { lam: 532, lp: -3 };
@@ -558,7 +512,7 @@ const LOG10 = Math.log10;
   S.lp = +$("i9p").value; upd();
 })();
 
-/* ───────────── 7절: 실제 Digilent 기록 / §7 real Digilent recordings ───────────── */
+/* ───────────── 10절: 실제 Digilent 기록 / §10 real Digilent recordings ───────────── */
 (function () {
   const B = CH01_DATA.blocked, Lg = CH01_DATA.light;
   const S = { view: "both" };
@@ -587,58 +541,5 @@ const LOG10 = Math.log10;
     paint(f);
   }
   bindSeg("g10", v => { S.view = v; upd(); });
-  upd();
-})();
-
-/* ───────────── 11절: data 분석 계산기 / §11 data-analysis calculator ───────────── */
-(function () {
-  const num = id => parseFloat($(id).value);
-  const rowsND = ["a", "b", "c"];
-  const rowsV = [0, 1, 2, 3, 4];
-  function fit(xs, ys) {
-    const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-    let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
-    const m = sxy / sxx, b = my - m * mx; return { m, b, r2: sxy * sxy / (sxx * syy) };
-  }
-  let F = null;
-  const f = fig("cv11", w => (w >= 640 ? 240 : 230), (ctx, w, h, c) => {
-    if (!F) return;
-    const box = { l: 52, t: 22, w: w - 72, h: h - 62 };
-    const xmax = Math.max(...F.xs, 1) * 1.1, ymax = Math.max(...F.ys, 1) * 1.15;
-    // 1, 2, 5 × 10ⁿ 눈금 / ticks at 1, 2, 5 × 10ⁿ
-    const nice = (m, n) => { const r = m / n, e = Math.pow(10, Math.floor(Math.log10(r))), k = r / e; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 5 ? 5 : 10) * e; };
-    const ticks = (m, n) => { const st = nice(m, n), out = []; for (let v = 0; v <= m + 1e-9; v += st) out.push([v, +v.toFixed(6) + ""]); return out; };
-    const { X, Y } = axes(ctx, c, box, [0, xmax], [0, ymax], { xt: ticks(xmax, 5), yt: ticks(ymax, 4), xlabel: "P (µW)", ylabel: "V (mV)" });
-    line(ctx, [[X(0), Y(F.fit.b)], [X(xmax), Y(F.fit.b + F.fit.m * xmax)]], c.sig, 1.8);
-    F.xs.forEach((x, i) => dot(ctx, X(x), Y(F.ys[i]), 5, c.miss, c.ink));
-  });
-  function upd() {
-    // A. ND 보정 / ND calibration
-    let ods = [];
-    rowsND.forEach(k => {
-      const pin = num("nd_in_" + k), pout = num("nd_out_" + k), T = pout / pin, od = -Math.log10(T);
-      $("nd_T_" + k).textContent = isFinite(T) && T > 0 ? sci(T) : "–";
-      $("nd_od_" + k).textContent = isFinite(od) ? od.toFixed(2) : "–";
-      ods.push(isFinite(od) ? od : NaN);
-    });
-    // B. 예측 / prediction
-    const lam = num("pr_lam"), P = num("pr_p") * 1e-6, eff = num("pr_eff"), odSum = ods[0] + ods[1];
-    const Pf = P * Math.pow(10, -odSum) * eff, N = Pf / photonJ(lam);
-    $("pr_od").textContent = isFinite(odSum) ? odSum.toFixed(2) : "–";
-    $("pr_out").textContent = isFinite(N) ? `${fmtP(Pf)} → ${sci(N)} /s` : "–";
-    $("pr_st").textContent = !isFinite(N) ? "" : N > 3e6 ? tr("SPD 금지: 더 줄인다", "SPD not allowed: dim further") : N > 1e6 ? tr("한계 근처", "near the limit") : tr("SPD로 셀 수 있음", "countable with the SPD");
-    // C. photodiode 직선성 / photodiode linearity
-    const xs = [], ys = [];
-    rowsV.forEach(i => { const x = num("lv_p_" + i), y = num("lv_v_" + i); if (isFinite(x) && isFinite(y)) { xs.push(x); ys.push(y); } });
-    if (xs.length >= 2) {
-      const ft = fit(xs, ys); F = { xs, ys, fit: ft };
-      $("r11").textContent = `${tr("직선 맞춤", "Line fit")}: V = ${ft.m.toFixed(3)} mV/µW × P + ${ft.b.toFixed(2)} mV, R² = ${ft.r2.toFixed(4)}\n` +
-        `${tr("기울기", "slope")} ${ft.m.toFixed(3)} mV/µW = ${(ft.m * 1e3).toFixed(0)} V/W · ${tr("절편 = 빛이 없을 때의 offset", "intercept = offset with no light")}\n` +
-        `${tr("R(532 nm) = 0.20 A/W로 나누면 transimpedance gain", "Divide by R(532 nm) = 0.20 A/W → transimpedance gain")} ≈ ${(ft.m * 1e3 / 0.202).toFixed(0)} V/A`;
-    }
-    paint(f);
-  }
-  document.querySelectorAll("#s11 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s11 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
   upd();
 })();

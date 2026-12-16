@@ -246,5 +246,27 @@ for lab, lam_, dl in (("green 0.14 nm at 532", 532.0, 0.14), ("violet §4 diode 
     P(f"§7–8 {lab}: Δν GHz, T ps, cT mm, Δz_rev mm", (round(dnu / 1e9, 1), round(T * 1e12, 2), round(C0 * T * 1e3, 2), round((lam_ * 1e-9) ** 2 / (2 * dl * 1e-9) * 1e3, 3)))
 P("§8 carrier c/532 nm THz, period fs", (round(C0 / 532e-9 / 1e12, 1), round(532e-9 / C0 * 1e15, 3)))
 
+# 10. 실험 절 정리 (2026-12-16 오후): 새 11절 threshold 이론과 14절 질문 3–6 (교과서 숫자)
+# Lab restructure (2026-12-16 afternoon): new §11 threshold theory and §14 questions 3–6 (textbook numbers)
+P("— §11 threshold and §14 questions (textbook) —")
+(I1, P1), (I2, P2) = (32.0, 2.0), (36.0, 6.0)
+eta = (P2 - P1) / (I2 - I1); Ith = I1 - P1 / eta
+hnu = 6.62607015e-34 * C0 / 405e-9 / 1.602176634e-19
+P("§11 two points: η_s mW/mA, I_th mA, hν(405) eV, η_d", (eta, Ith, round(hnu, 3), round(eta / hnu, 3)))
+Pm = lambda I: 0.0005 * min(I, 30) + 1.0 * max(0, I - 30)
+P("§11 model: P(24) µW, P(29) µW, P(31) mW, P(33) mW, I/I_th at 24", (round(Pm(24) * 1e3, 1), round(Pm(29) * 1e3, 1), round(Pm(31), 3), round(Pm(33), 3), round(24 / 30, 2)))
+P("§14 Q4: η_s (33 − 30) mW", 1.0 * (33 - 30))
+lam_q3 = np.array([655.000, 655.122, 655.359, 655.478, 655.841])
+P("§14 Q3 gaps nm", np.round(np.diff(lam_q3), 3).tolist())
+for lab, qq in (("q = 0,1,3,4,7", [0, 1, 3, 4, 7]), ("q = 0..4 (no gaps)", [0, 1, 2, 3, 4])):
+    qq = np.array(qq, float)
+    A = np.vstack([qq, np.ones_like(qq)]).T
+    (sl, ic), *_ = np.linalg.lstsq(A, lam_q3, rcond=None)
+    r = lam_q3 - (sl * qq + ic)
+    P(f"§14 Q3 fit {lab}: slope nm/mode, max |residual| pm", (round(sl, 4), round(float(np.max(np.abs(r))) * 1e3, 1)))
+P("§14 Q5: nL = λ²/(2Δλ), 532 nm, 0.14 nm (mm)", round(532e-9 ** 2 / (2 * 0.14e-9) * 1e3, 3))
+dlq6 = 532e-9 ** 2 / (2 * 1.0e-3) * 1e9
+P("§14 Q6: Δλ from 1.0 mm revivals (nm), D = 12 px / Δλ (px/nm)", (round(dlq6, 4), round(12 / dlq6, 1)))
+
 for k, v in out:
     print(f"{k}: {v}" if v is not None else k)

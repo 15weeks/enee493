@@ -129,10 +129,25 @@ P("§8 q=2% cells: t00, t01, I, H(A,B), H(A|B)", (p00 * math.log2(p00 / 0.25), p
   2 * p00 * math.log2(p00 / 0.25) + 2 * p01 * math.log2(p01 / 0.25), -2 * p00 * math.log2(p00) - 2 * p01 * math.log2(p01), -2 * p00 * math.log2(p00) - 2 * p01 * math.log2(p01) - 1))
 P("§9 step 6: q=2% I_AB, f=4q, I_AE=2q, margin; q=20% I_AB, I_AE", (1 - h(qt), 4 * qt, 2 * qt, 1 - h(qt) - 2 * qt, 1 - h(0.2), 0.4))
 P("§10/§11 q=2%: r = 1-2h, secret bits of 10,000; Q=10%: r", (1 - 2 * h(qt), 10000 * (1 - 2 * h(qt)), 1 - 2 * h(0.10)))
-# 8. 실험 부분 7절의 run 표 (p는 XOR 짝에서) / the run table of lab §7 (p from the XOR pairs)
-for nm, n_, m_ in (("2025-10-27", 8470, 8159), ("2025-09-22", 6713, 6267), ("Fall run 1", 8402, 8212), ("Fall run 2", 9990, 9762), ("Fall run 5", 9867, 9733), ("Fall polarizer", 2683, 1361)):
-    pp = pf(1 - m_ / n_)
-    P(f"§7 lab run {nm}: d, p, I_AB, r (0 above 11%)", (1 - m_ / n_, pp, 1 - h(pp), max(0.0, 1 - 2 * h(pp)) if pp < 0.11 else 0.0))
+# 8. 문제 절 (2026-12-16: 실제 run 대신 교과서 숫자) / the questions (2026-12-16: textbook numbers instead of real runs)
+q3 = 0.03
+P("Q3 p=3%: d, p_after, character error 1-(1-p)^8", (2 * q3 * (1 - q3), res(q3), 1 - (1 - q3) ** 8))
+P("Q3 4,700 of 5,000 XORs agree: d, p exact, d/2", (1 - 4700 / 5000, pf(1 - 4700 / 5000), (1 - 4700 / 5000) / 2))
+P("Q5 d=0.49: p exact, p_after", (pf(0.49), res(pf(0.49))))
+P("Q7 q=3%: h, I_AB, f=4q, I_AE=2q, margin", (h(q3), 1 - h(q3), 4 * q3, 2 * q3, 1 - h(q3) - 2 * q3))
+# 9. 실험 절 (LAB) 그림 설명의 숫자 / numbers in the captions of the lab section (LAB)
+#    11장 data (assets/data/ch11_data.js, 2025-10-27): 보낸 × 측정 표 / sent × detected table
+conf = [[2031, 24, 2395, 683], [209, 4851, 3206, 4394], [2967, 1113, 6465, 46], [821, 1985, 52, 4263]]
+hv_ok, hv_bad = conf[0][0] + conf[1][1], conf[0][1] + conf[1][0]
+da_ok, da_bad = conf[2][2] + conf[3][3], conf[2][3] + conf[3][2]
+P("LAB wk1: all detections, same-basis detections", (sum(map(sum, conf)), hv_ok + hv_bad + da_ok + da_bad))
+for nm, ok, bad in (("H/V", hv_ok, hv_bad), ("D/A", da_ok, da_bad)):
+    e = bad / (ok + bad)
+    P(f"LAB wk1 {nm}: error, delta = asin(sqrt(error)) deg", (e, math.degrees(math.asin(math.sqrt(e)))))
+P("LAB wk1 QBER 331/17,941", 331 / 17941)
+#    12장 data (assets/data/ch12_data.js runs): bit 깔때기 / bit funnel
+P("LAB wk2 2025-10-27: sifted/single, BER1000, key/clocks", (17941 / 35505, 18 / 1000, 16318 / 135245))
+P("LAB wk2 polarizer: BER1000 (Step 6), p from XOR pairs", (0.47, pf(1 - 1361 / 2683)))
 
 for k, v in out:
     if isinstance(v, tuple):

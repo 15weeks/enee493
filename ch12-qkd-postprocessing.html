@@ -16,7 +16,7 @@
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 12 · PART III</p>
   <h1>QKD - II</h1>
   <p class="topic">Turning raw detections into a secret key over a public channel: sifting, estimating the error rate from a sample, the one-time pad, finding errors with pair parities, never reusing the pad; then how much Eve can know (entropy, mutual information; the 17%, 14.6% and 11% limits) and the secret fraction</p>
-  <p class="lead">Chapter 11 ended with Bob's raw detections. Alice and Bob now turn them into a shared secret key while talking only over an open (public) channel, and the key bits never cross it: they keep the bits measured in the same basis (sifting), sacrifice a sample to estimate the error rate, find and drop the errors with pair parities (XOR), and use the key once as a one-time pad. §6–8 count information in bits to ask how much Eve can know: the mutual-information graph for intercept-resend, built step by step, and the limits for stronger attacks (17%, 14.6%, 11%); §9 turns this into the secret fraction of a real system. The lab part (§10–14) runs the thirteen Python programs of the course on recorded keys: the 27 October 2025 sample run, five more runs, and a run with a polarizer playing Eve.</p>
+  <p class="lead">In BB84 (chapter 11) Bob ends up with a list of raw detections, each measured in a random basis. Alice and Bob now turn them into a shared secret key while talking only over an open (public) channel, and the key bits never cross it: they keep the bits measured in the same basis (sifting), sacrifice a sample to estimate the error rate, find and drop the errors with pair parities (XOR), and use the key once as a one-time pad. §6–8 count information in bits to ask how much Eve can know: the mutual-information graph for intercept-resend, built step by step, and the limits for stronger attacks (17%, 14.6%, 11%); §9 turns this into the secret fraction of a real system. The last section (§12) says what the experiment measures and how.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: sifting, BER from a sample, one-time pad, XOR pairs, key reuse, information in bits, how much Eve knows, secret fraction, lab part" style="font-family: var(--sans);">
       <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -30,7 +30,7 @@
       <a href="#s6"><rect x="16" y="144" width="168" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="100" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑥ Information in bits</text><text x="100" y="192" font-size="10.5" text-anchor="middle" fill="var(--vio)">I_AB = 1 − h(q) · §6</text></a>
       <a href="#s7"><rect x="196" y="144" width="204" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="298" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ How much Eve knows</text><text x="298" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)">I/R 17% · best 14.6% · 11% · §7–8</text></a>
       <a href="#s9"><rect x="412" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="487" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ Secret fraction</text><text x="487" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">1 − 2h(Q) · §9</text></a>
-      <a href="#s10"><rect x="574" y="144" width="190" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="669" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Lab: the 13 programs</text><text x="669" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">recorded keys · §10–14</text></a>
+      <a href="#s12"><rect x="574" y="144" width="190" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="669" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Lab: BB84 QKD</text><text x="669" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">2 weeks · §12</text></a>
     </svg>
   </div>
 </header>
@@ -326,289 +326,155 @@
   <p class="key"><b>One line to remember.</b> Secret fraction r = 1 − 2h(Q) → 0 at 11%. Real QKD adds privacy amplification and authentication.</p>
 </section>
 
-<div class="partdiv" id="part-lab"><p class="pt">Lab</p><p class="ps">The experiment that goes with the theory: equipment, setup, procedure and real data.</p></div>
+<div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
 
 <!-- 10 -->
 <section id="s10">
-  <h2 data-short="Setup"><span class="no">10</span>Setup (Lab 3.2)</h2>
-  <div class="warn"><p class="tag">CARE</p><p>The programs write fixed file names to C:/Temp and overwrite them on every run. Copy each run's files to its own folder before starting the next run. Hardware as in chapter 11; keep the fibers untouched between calibration and the last recording.</p></div>
-  <div class="tbl"><table>
-    <caption>Software and files</caption>
-    <thead><tr><th>Item</th><th>Use</th></tr></thead>
-    <tbody>
-      <tr><td>Python 3.13 (VS Code) with numpy, pandas, tkinter, TimeTagger (Swabian)</td><td>Runs the 13 programs; TimeTagger reads .ttbin</td></tr>
-      <tr><td>Bob Post Processing: Step1, 2, 4, 6, 8, 10, 13</td><td>Bob's side</td></tr>
-      <tr><td>Alice Post Processing: Step3, 5, 7, 9, 11, 12 + 512bitrandom.csv</td><td>Alice's side (the pattern stays with Alice)</td></tr>
-      <tr><td>Time tag file TimeTags_…​.1.ttbin (the larger file with the .1 suffix)</td><td>Input to Step 1</td></tr>
-      <tr><td>E-mail or USB stick</td><td>The public channel for the exchanged files</td></tr>
-      <tr><td>More Random Patterns for Alice (Random512Pattern1–5.csv)</td><td>Optional: other 512-step patterns (rename to 512bitrandom.csv)</td></tr>
-    </tbody>
-  </table></div>
+  <h2 data-short="Questions"><span class="no">10</span>Questions</h2>
+  <ol class="plain">
+    <li>List everything that crosses the public channel in §1–4 (bases, clock numbers, the BER sample, pair parities, the ciphertext). For each, explain why it does not reveal the remaining key bits.</li>
+    <li>Why must the bits revealed for the BER sample (§2) be removed from the key afterwards?</li>
+    <li>With p = 3%, predict the dropped-pair fraction, the error after XOR correction and the character error rate. A 10,000-bit key (5,000 pairs) shows 4,700 agreeing XORs: what p does the exact inversion give, and what does d/2 give?</li>
+    <li>The XOR of a pair is public. How many secret bits does a kept pair really carry? How would you change the correction so that only secret bits are kept?</li>
+    <li>A key shows d = 0.49: almost half the pairs disagree. What is p? Why can XOR correction never fix such a key, whatever you do?</li>
+    <li>Two messages are encrypted with the same first key bits (once with the raw key, once with a corrected key that starts with the same bits). Show what Eve learns from the two ciphertexts, and how to make sure no key bit is used twice.</li>
+    <li>A key has q = 3%. Compute I<sub>AB</sub> = 1 − h(q). If every error came from intercept-resend, what fraction f did Eve intercept, and what is I<sub>AE</sub>?</li>
+    <li>Show that I<sub>AB</sub> = 1 − h(q) and I<sub>AE</sub> = 2q cross near q = 17%. Why does the intercept-resend line stop at q = 25%?</li>
+    <li>After sifting, why does Eve know which of her bits are right? What would her information be at f = 1 if she could not tell (treat her as a BSC)?</li>
+    <li>A key shows q = 12%. Is a key possible against (a) intercept-resend, (b) the best individual attack, (c) coherent attacks? Use the figures of §8.</li>
+  </ol>
 </section>
 
 <!-- 11 -->
 <section id="s11">
-  <h2 data-short="Procedure"><span class="no">11</span>Procedure (Lab 3.2: post-processing)</h2>
-  <p class="note">Lab 3.2 as a checklist. Play Alice and Bob on two computers if you can, and only pass the files that §12 shows crossing the public channel.</p>
-  <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">Step 1 (Bob)</label><ul><li>Step1_BobBitRecovery.py → pick the .1 .ttbin file. Record total tags, clocks, single, null, multiples. Output BobDetections.csv.</li></ul></li>
-    <li><label><input type="checkbox" data-key="2">Step 2 (Bob → Alice)</label><ul><li>Step2_BobClockBasis.py → BobClockBasis.csv. Send it to Alice.</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">Step 3 (Alice → Bob)</label><ul><li>Step3_AliceBasisCompare.py with BobClockBasis.csv and 512bitrandom.csv → ClockKeeper.csv (send) and AliceKey.csv (keep). Record keeper clocks.</li></ul></li>
-    <li><label><input type="checkbox" data-key="4">Step 4 (Bob)</label><ul><li>Step4_BobExtractKey.py → BobKey.csv.</li></ul></li>
-    <li><label><input type="checkbox" data-key="5">Steps 5–6 (BER)</label><ul><li>Alice: Step5 → AliceBERKey.csv (send), AliceKeyMod.csv. Bob: Step6 → raw key BER (send to Alice), BobKeyMod.csv. Record the BER; above 13% = not secure.</li></ul></li>
-    <li><label><input type="checkbox" data-key="6">Steps 7–8 (message)</label><ul><li>Alice types a message (Step 7) → AliceEncrypted.bin. Bob decrypts (Step 8). Record the text and count wrong characters.</li></ul></li>
-    <li><label><input type="checkbox" data-key="7">Steps 9–11 (XOR)</label><ul><li>Alice: Step9 → AliceKeyXOR.csv (send). Bob: Step10 → KeeperXOR.csv (send), BobKeyEC.csv. Alice: Step11 → AliceKeyEC.csv. Record pairs and common XORs.</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">Steps 12–13 (message again)</label><ul><li>Alice encrypts with AliceKeyEC (Step 12); Bob decrypts with BobKeyEC (Step 13). Record the text.</li></ul></li>
-    <li><label><input type="checkbox" data-key="9">Repeat</label><ul><li>All three Alice → Bob recordings of chapter 11 through Step 13, copying the C:/Temp files after each.</li></ul></li>
-    <li><label><input type="checkbox" data-key="10">Eve</label><ul><li>The polarizer recording through Step 6 (and, to see it fail, through Step 13).</li></ul></li>
-  </ol>
-  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
-</section>
-
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Real data: the 13 steps"><span class="no">12</span>Real data: the 13 programs on the 27 October 2025 run</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>Which files do Alice and Bob send each other in the open, and what happens to the recorded key at each of the thirteen steps?</p></div>
-  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>public channel</dt><dd>Any open link (here: files sent by e-mail or USB). Eve can read it but, in BB84, must not be able to change it (it must be authenticated).</dd>
-    <dt>raw / sifted key</dt><dd>Bits from same-basis clocks, before error correction.</dd>
-    <dt>EC</dt><dd><b>error correction</b> (Steps 9–11).</dd>
-  </dl></div>
-  <div class="stage mapstage">
-    <svg viewBox="0 0 780 300" role="img" aria-label="Alice and Bob lanes with the 13 steps; files that cross the public channel in the middle: BobClockBasis, ClockKeeper, AliceBERKey, BER, AliceEncrypted, AliceKeyXOR, KeeperXOR, AliceEncryptedEC" style="font-family: var(--sans);">
-      <defs><marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sig)"/></marker></defs>
-      <rect x="16" y="10" width="250" height="282" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="141" y="30" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Alice (keeps her pattern)</text>
-      <rect x="514" y="10" width="250" height="282" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="639" y="30" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Bob (keeps his detections)</text>
-      <rect x="290" y="10" width="200" height="282" rx="8" fill="var(--sigwash)" stroke="var(--sig)" stroke-dasharray="5 4"/><text x="390" y="30" font-size="12" font-weight="700" text-anchor="middle" fill="var(--sig)">public channel (Eve reads)</text>
-      <g font-size="10.5" fill="var(--ink)">
-        <text x="526" y="56">1 time tags → (clock, pol)</text><text x="526" y="76">2 list (clock, basis)</text>
-        <text x="28" y="96">3 compare bases → keepers, AliceKey</text><text x="526" y="116">4 BobKey from keepers</text>
-        <text x="28" y="136">5 reveal first 1000 bits</text><text x="526" y="156">6 BER of those 1000; drop them</text>
-        <text x="28" y="176">7 encrypt message (OTP)</text><text x="526" y="196">8 decrypt (errors!)</text>
-        <text x="28" y="216">9 XOR of each bit pair</text><text x="526" y="236">10 compare XORs, keep agreeing pairs</text>
-        <text x="28" y="256">11 keep the same pairs · 12 encrypt</text><text x="526" y="276">13 decrypt: clean text</text>
-      </g>
-      <g font-size="10" fill="var(--sig)" font-family="var(--mono)" text-anchor="middle">
-        <text x="390" y="70">BobClockBasis.csv ←</text><path d="M470 74H310" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="110">→ ClockKeeper.csv</text><path d="M310 114H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="150">→ AliceBERKey.csv</text><path d="M310 154H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="168">BER ←</text>
-        <text x="390" y="190">→ AliceEncrypted.bin</text><path d="M310 194H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="230">→ AliceKeyXOR.csv</text><path d="M310 234H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="250">KeeperXOR.csv ←</text>
-        <text x="390" y="276">→ AliceEncryptedEC.bin</text>
-      </g>
-    </svg>
-  </div>
-  <p class="say">In words: only bases, clock numbers, a sacrificed sample of 1000 bits, pair parities and the encrypted message travel in the open. Alice's pattern, Bob's detected polarizations and the remaining key bits never do. Each step shrinks the bit count; the figure follows the shrinkage for six real runs.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: the 27 October 2025 sample run</p>
-    <div class="eq" data-tex="135{,}245 \xrightarrow{\text{single}} 35{,}505 \xrightarrow{\text{sift}} 17{,}941 \xrightarrow{-1000} 16{,}941 \xrightarrow{\text{XOR}} 16{,}318 \text{ bits}"></div>
-    <div class="mean"><b>→ Meaning.</b> 12% of the clocks end up as key bits. The two big losses are physical (most pulses give no single detection) and protocol (half the bases differ). The checks and correction cost only 9%.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Compare the runs: the Fall 2025 runs had more single detections but also more multiples (chapter 11 §6).</li><li>Polarizer run: few detections, and XOR "correction" throws away half of what is left.</li></ol></div>
-    <div class="ctl"><div class="seg" id="g1"><span>run</span><button type="button" data-v="0" aria-pressed="true">2025-10-27</button><button type="button" data-v="1" aria-pressed="false">2025-09-22</button><button type="button" data-v="2" aria-pressed="false">Fall run 1</button><button type="button" data-v="3" aria-pressed="false">Fall run 2</button><button type="button" data-v="5" aria-pressed="false">Fall run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
-    <canvas id="cv1" aria-label="Bit counts after each stage for the chosen run: clocks, single detections, sifted key, after the BER sample, after XOR correction"></canvas>
-    <div class="read" id="r1" aria-live="polite"></div>
-    <p class="note">Data: the step printouts of the 2025-10-27 sample run, the 2025-09-22 run and the Fall 2025 class runs.</p>
-  </div>
-  <p class="say">Steps 1–4, sifting on the file (§1): Step 1 turns the time tags into Bob's list of single detections, clock number k and detector 1–4 (chapter 11 §10). Step 2 strips the polarization and sends only (k, basis). Alice looks up what she sent at clock k (her 512-step pattern loops, so step k mod 512), keeps the clocks whose bases match (Step 3), and Bob turns the kept detections into bits (Step 4).</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: the first detections of the file</p>
-    <div class="eq" data-tex="k = 1, 4, 5, \dots \;\Rightarrow\; 17{,}941 \text{ of } 35{,}505 \text{ kept}; \quad \text{AliceKey} \ne \text{BobKey at } 331 \text{ places } (1.84\%)"></div>
-    <div class="mean"><b>→ Meaning.</b> Recomputing Steps 2–4 from BobDetections.csv and 512bitrandom.csv reproduces ClockKeeper.csv, AliceKey.csv and BobKey.csv exactly. The 331 differences are the calibration errors of chapter 11 §9.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move through the file: about half the rows are kept.</li><li>Press <b>next error</b> to jump to a kept row where the bits differ.</li></ol></div>
-    <div class="ctl">
-      <label>first row <input type="range" id="i2s" min="0" max="380" step="1" value="0"><output id="o2s"></output></label>
-      <button type="button" id="b2err">Next error</button>
-    </div>
-    <canvas id="cv2" aria-label="Twenty real detections: clock, pattern step, Alice's polarization, Bob's polarization, kept or not, the two bits, and errors"></canvas>
-    <div class="read" id="r2" aria-live="polite"></div>
-    <p class="note">Data: BobDetections.csv (first 400 detections) with Alice's pattern 512bitrandom.csv.</p>
-  </div>
-  <p class="say">Steps 5–6, the BER test (§2): Alice reveals the first 1000 key bits (AliceBERKey.csv), Bob counts the errors, and both drop those bits (AliceKeyMod.csv, BobKeyMod.csv).</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: Step 6 of the sample run</p>
-    <div class="eq" data-tex="\hat p = \frac{18}{1000} = 0.018 \pm 0.004, \qquad \text{rest of the key: } \frac{313}{16{,}941} = 0.0185"></div>
-    <div class="mean"><b>→ Meaning.</b> The sample agrees with the rest of the key within its error. Against the 13% alarm, 1.8% is 27σ away; even 50 bits would put it 6σ away. The 1000 bits are a generous safety margin.</div>
-  </div>
-  <p class="say">Steps 7–8, the one-time pad (§3): Alice encrypts a message with the raw key, Bob decrypts it with his.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: the sample run's message, decrypted by Bob with the raw key</p>
-    <div class="eq" data-tex="776 \text{ key bits}, \ 11 \text{ wrong} \;\Rightarrow\; 10 \text{ of } 97 \text{ characters wrong } (10\%; \ \text{predicted } 1 - 0.9815^8 = 14\%)"></div>
-    <div class="mean"><b>→ Meaning.</b> Bob reads "Thå woods are lovely äark and$deep. But I havm Promisses$to keep, and iiles to gk before·I slcep." Readable, but not acceptable for a key. Steps 9–11 fix it (§13).</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Type your own message: it is encrypted with Alice's real key and decrypted with Bob's real key.</li><li>Switch to the corrected key (Steps 12–13): the text comes out clean.</li><li>Add Eve's errors: at 25% almost every character breaks, even after correction.</li></ol></div>
-    <div class="ctl">
-      <label style="flex: 1 1 100%">message <input type="text" id="i4m" maxlength="400" style="width: 100%; max-width: 640px" value="The woods are lovely dark and deep. But I have promisses to keep, and miles to go before I sleep."></label>
-      <div class="seg" id="g4"><span>Bob's key</span><button type="button" data-v="raw" aria-pressed="true">raw (Steps 7–8)</button><button type="button" data-v="ec" aria-pressed="false">corrected (Steps 12–13)</button></div>
-      <label>extra error (Eve) <input type="range" id="i4e" min="0" max="0.3" step="0.01" value="0"><output id="o4e"></output></label>
-    </div>
-    <div class="read" id="t4" aria-live="polite"></div>
-    <div class="read" id="r4" aria-live="polite"></div>
-    <p class="note">Keys: AliceKeyMod.csv / BobKeyMod.csv (raw) and the XOR-corrected keys (same as AliceKeyEC.csv / BobKeyEC.csv) of 2025-10-27. Wrong characters are highlighted; unprintable bytes show as ·.</p>
-  </div>
-  <p class="key"><b>One line to remember.</b> Bases, keeper lists, a 1000-bit sample and pair parities are public; the key bits are not. On the sample run 12% of the clocks become key bits, the 1000-bit BER is 1.8 ± 0.4%, and the raw key garbles 10 of 97 characters.</p>
-</section>
-
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Real data: correction and Eve"><span class="no">13</span>Real data: XOR correction, key reuse and Eve (the polarizer run)</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>What do the XOR step and the reused pad look like on the recorded keys, how much of the key is secret, and what does a polarizer playing Eve do to the numbers?</p></div>
-  <p class="say">Steps 9–11, XOR pairs (§4): Alice publishes the pair XORs (AliceKeyXOR.csv), Bob keeps the pairs whose XORs agree (KeeperXOR.csv, BobKeyEC.csv), and Alice keeps the same pairs (AliceKeyEC.csv).</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: the sample run's 8,470 pairs</p>
-    <div class="eq" data-tex="\begin{gathered}8{,}158 \text{ clean} + 311 \text{ one error (dropped)} + 1 \text{ two errors (kept)}  \\ \Rightarrow\; 16{,}318 \text{ bits, } 2 \text{ wrong } (0.012\%)\end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The error rate fell from 1.85% to 0.012%, about 150 times lower, at the cost of 3.7% of the bits. The one pair with two errors left exactly the two wrong bits found in AliceKeyEC vs BobKeyEC.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press <b>next disagreement</b>: a pair with one wrong bit, XORs differ, dropped.</li><li>Press <b>double error</b>: the one pair in the file with two wrong bits. XORs agree, so it is kept.</li></ol></div>
-    <div class="ctl">
-      <label>first pair <input type="range" id="i5s" min="0" max="8458" step="1" value="0"><output id="o5s"></output></label>
-      <button type="button" id="b5next">Next disagreement</button>
-      <button type="button" id="b5dbl">Double error</button>
-    </div>
-    <canvas id="cv5" aria-label="Twelve real key pairs: Alice's and Bob's bits, their XORs, and whether each pair is kept"></canvas>
-    <div class="read" id="r5" aria-live="polite"></div>
-    <p class="note">Data: AliceKeyMod.csv, BobKeyMod.csv; the agreeing pairs equal KeeperXOR.csv (8,159 pairs).</p>
-  </div>
-  <div class="calc">
-    <p class="h">EXAMPLE: how much of the sample-run key is shared and secret (§6, §9)</p>
-    <div class="eq" data-tex="\begin{gathered} q = \frac{313}{16{,}941} = 1.85\% \;\Rightarrow\; h(q) = 0.133,\ \ I_{AB} = 2(0.4776) + 2(-0.0440) = 0.867 \;\Rightarrow\; 0.867 \times 16{,}941 \approx 14{,}690\ \text{shared bits} \\ \text{error correction must reveal} \ge 0.133 \times 16{,}941 \approx 2{,}250\ \text{bits; the XOR step reveals } 8{,}470 \\ Q = 0.0187:\ r = 1 - 2h = 0.73 \;\Rightarrow\; \approx 12{,}400 \text{ secret bits (ideal)}; \ \ \text{XOR-corrected: at most } 8{,}159 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The XOR step reveals almost four times Shannon's minimum; real error correction (Cascade, LDPC) gets close to 2,250. Even a careful real system would keep about 12,400 of the 16,941 bits; the lab's 16,318 corrected bits contain at most 8,159 secret ones (one per pair), before privacy amplification.</div>
-  </div>
-  <p class="say">Steps 12–13, the clean message and the reused pad (§5): Step 13 gives Bob the exact text. But Steps 7 and 12 both start at the beginning of the key, and the corrected key begins with the same bits as the raw key until the first dropped pair, so the same key bits encrypt two messages.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: identical bytes in the two ciphertexts</p>
-    <div class="eq" data-tex="\begin{gathered}\text{2025-10-27: first } 2 \text{ bytes } (\texttt{e9 2b} = \text{“Th”}) \\ \text{2025-09-22: first } 7 \text{ bytes } (\text{“Now is ”})\end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Where the same plaintext met the same key bits, Eve sees the same ciphertext, and she learns that the two messages start alike. In a real system each key bit is used once and then deleted.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Compare the two runs: equal bytes (green) at the start, then the keys part ways.</li></ol></div>
-    <div class="ctl"><div class="seg" id="g6"><span>run</span><button type="button" data-v="a" aria-pressed="true">2025-10-27</button><button type="button" data-v="b" aria-pressed="false">2025-09-22</button></div></div>
-    <canvas id="cv6" aria-label="First bytes of the two ciphertexts from Steps 7 and 12, with identical bytes highlighted"></canvas>
-    <div class="read" id="r6" aria-live="polite"></div>
-    <p class="note">Data: AliceEncrypted.bin and AliceEncryptedEC.bin (2025-10-27); for 2025-09-22, the bytes printed by the programs.</p>
-  </div>
-  <p class="say">Eve in the numbers: in one Fall 2025 run a polarizer sat in the air gap. The BER test and the dropped-pair fraction d of the XOR step (inverted exactly, §4) give two independent error rates.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: Fall 2025, polarizer in the air gap</p>
-    <div class="eq" data-tex="\text{BER}_{1000} = 0.47, \quad d = 1 - \frac{1361}{2683} = 0.493 \;\Rightarrow\; p = 0.44 \ (\text{not } d/2 = 0.25), \quad p_{\text{after}} = 0.38"></div>
-    <div class="mean"><b>→ Meaning.</b> Both methods agree: the key is nearly random. XOR "correction" cannot help: 38% of the kept bits are still wrong, and the class report shows all 142 characters wrong after correction. The BER test (Step 6) already says stop: 47% ≫ 13%.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move p: the dropped fraction d rises and saturates at ½.</li><li>Compare the dashed d/2 with the true p above ~10%.</li><li>Real runs sit on the curve; the polarizer run is far to the right.</li></ol></div>
-    <div class="ctl"><label>BER p <input type="range" id="i7p" min="0" max="0.5" step="0.0005" value="0.0185"><output id="o7p"></output></label></div>
-    <canvas id="cv7" aria-label="Dropped pair fraction, its half, and the error after XOR correction versus the bit error rate, with the six real runs"></canvas>
-    <div class="read" id="r7" aria-live="polite"></div>
-    <p class="note">Data: XOR pair counts from the Step 9–10 printouts of all six runs.</p>
-  </div>
-  <div class="calc">
-    <p class="h">EXAMPLE: the six runs on the information graphs of §6–9 (p from the XOR pairs)</p>
-    <div class="tbl"><table>
-      <thead><tr><th>run</th><th>p</th><th>I<sub>AB</sub> = 1 − h(p)</th><th>secret fraction 1 − 2h(p)</th></tr></thead>
-      <tbody>
-        <tr><td>2025-10-27</td><td>1.87%</td><td>0.866</td><td>0.732</td></tr>
-        <tr><td>2025-09-22</td><td>3.44%</td><td>0.784</td><td>0.568</td></tr>
-        <tr><td>Fall 2025 run 1</td><td>1.14%</td><td>0.910</td><td>0.820</td></tr>
-        <tr><td>Fall 2025 run 2</td><td>1.15%</td><td>0.909</td><td>0.818</td></tr>
-        <tr><td>Fall 2025 run 5</td><td>0.68%</td><td>0.941</td><td>0.882</td></tr>
-        <tr><td>Fall 2025 polarizer</td><td>44%</td><td>0.011</td><td>0 (above 11%)</td></tr>
-      </tbody>
-    </table></div>
-    <div class="mean"><b>→ Meaning.</b> Every normal run is far below the 11% limit. Even if every error of the sample run (q = 1.8%) came from intercept-resend, Eve would have intercepted f = 7.4% and know I<sub>AE</sub> = 0.037 bit per bit, leaving up to 0.83 secret bit per bit (§7). The polarizer run has nothing left: by its 1000-bit BER (47%), I<sub>AB</sub> = 0.003.</div>
-  </div>
-  <p class="key"><b>One line to remember.</b> Normal runs: p ≈ 0.7–3.4%, secret fraction 0.57–0.88. The polarizer run: d = 0.49 → p ≈ 0.44, a random key that XOR correction cannot save.</p>
-</section>
-
-<!-- 14 -->
-<section id="s14">
-  <h2 data-short="Data analysis"><span class="no">14</span>Data analysis</h2>
-  <p class="note">Starting values: the 27 October 2025 sample run. Replace them with each of your runs.</p>
-  <div class="tbl datain"><table>
-    <caption>A. Sifting and the BER test</caption>
-    <thead><tr><th>single detections</th><th>keeper clocks</th><th>errors in 1000</th><th>sifted fraction</th><th>BER ± σ</th></tr></thead>
-    <tbody><tr><td><input type="number" id="a_s" value="35505" step="any"></td><td><input type="number" id="a_k" value="17941" step="any"></td><td><input type="number" id="a_e" value="18" step="any"></td><td class="out" id="a_f"></td><td class="out" id="a_b"></td></tr></tbody>
-  </table></div>
-  <div class="tbl datain"><table>
-    <caption>B. XOR correction</caption>
-    <thead><tr><th>pairs (XORs)</th><th>common XORs</th><th>d</th><th>p (exact)</th><th>p after</th><th>secret fraction</th></tr></thead>
-    <tbody><tr><td><input type="number" id="b_n" value="8470" step="any"></td><td><input type="number" id="b_c" value="8159" step="any"></td><td class="out" id="b_d"></td><td class="out" id="b_p"></td><td class="out" id="b_a"></td><td class="out" id="b_r"></td></tr></tbody>
-  </table></div>
-  <div class="tbl datain"><table>
-    <caption>C. Message</caption>
-    <thead><tr><th>characters</th><th>wrong (Step 8)</th><th>wrong (Step 13)</th><th>measured rate</th><th>predicted 1 − (1−p)⁸</th></tr></thead>
-    <tbody><tr><td><input type="number" id="c_n" value="97" step="any"></td><td><input type="number" id="c_w" value="10" step="any"></td><td><input type="number" id="c_x" value="0" step="any"></td><td class="out" id="c_m"></td><td class="out" id="c_p"></td></tr></tbody>
-  </table></div>
-  <div class="stage">
-    <div class="ctl"><button type="button" id="b11reset">Reset to the starting values</button></div>
-    <div class="read" id="r11" aria-live="polite"></div>
-  </div>
-  <p class="key"><b>One line to remember.</b> Report the BER twice (1000-bit sample and XOR pairs) and check they agree; then compare character errors with 8p.</p>
-</section>
-
-<div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
-
-<!-- 15 -->
-<section id="s15">
-  <h2 data-short="Questions"><span class="no">15</span>Questions</h2>
-  <ol class="plain">
-    <li>List every file that crosses the public channel. For each, explain why it does not reveal key bits.</li>
-    <li>Why must the 1000 BER bits be removed from the key afterwards?</li>
-    <li>With p = 3.4% (2025-09-22), predict the dropped-pair fraction, the error after XOR correction and the character error rate. Compare with that run's 6,713 pairs and 6,267 common XORs.</li>
-    <li>The XOR of a pair is public. How many secret bits does a kept pair really carry? How would you change Step 11 to keep only secret bits?</li>
-    <li>Why can XOR correction never fix the polarizer run, whatever you do?</li>
-    <li>Steps 7 and 12 reuse the start of the key. Show what Eve learns from the two ciphertexts, and change the steps so no key bit is used twice.</li>
-    <li>Compute I<sub>AB</sub> = 1 − h(q) for each of your runs. If every error came from intercept-resend, what fraction f did Eve intercept, and what is I<sub>AE</sub>?</li>
-    <li>Show that I<sub>AB</sub> = 1 − h(q) and I<sub>AE</sub> = 2q cross near q = 17%. Why does the intercept-resend line stop at q = 25%?</li>
-    <li>After sifting, why does Eve know which of her bits are right? What would her information be at f = 1 if she could not tell (treat her as a BSC)?</li>
-    <li>A run shows q = 12%. Is a key possible against (a) intercept-resend, (b) the best individual attack, (c) coherent attacks? Use the figures of §8.</li>
-  </ol>
-</section>
-
-<!-- 16 -->
-<section id="s16">
-  <h2 data-short="Summary and dictionary"><span class="no">16</span>Summary and dictionary</h2>
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
     <tbody>
-      <tr><td>Bit funnel</td><td>clocks → single → sifted → −1000 → XOR</td><td>135,245 → 35,505 → 17,941 → 16,941 → 16,318</td></tr>
-      <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>18/1000 = 1.8 ± 0.4%</td></tr>
-      <tr><td>Character errors</td><td>1 − (1−p)⁸ ≈ 8p</td><td>10 of 97 wrong (raw key)</td></tr>
-      <tr><td>XOR pairs</td><td>d = 2p(1−p), p_after ≈ p²</td><td>311 dropped, 1 double; 2 wrong bits left</td></tr>
-      <tr><td>Exact BER from d</td><td>p = (1 − √(1−2d))/2</td><td>polarizer: d 0.49 → p 0.44</td></tr>
-      <tr><td>Key reuse</td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂</td><td>2 (and 7) identical bytes</td></tr>
+      <tr><td>Sifting</td><td>keep clock k if the bases match; kept ≈ ½</td><td>10 detections → 6 kept, 1 error</td></tr>
+      <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>20/1000 = 2.0 ± 0.4%</td></tr>
+      <tr><td>Character errors</td><td>1 − (1−p)⁸ ≈ 8p</td><td>p = 2% → 14.9% of characters wrong</td></tr>
+      <tr><td>XOR pairs</td><td>d = 2p(1−p), p_after ≈ p²</td><td>p = 2% → d = 3.9%, p_after = 0.04%</td></tr>
+      <tr><td>Exact BER from d</td><td>p = (1 − √(1−2d))/2</td><td>d = 0.30 → p = 0.184 (not 0.15)</td></tr>
+      <tr><td>Key reuse</td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂</td><td>k = 5A: c₁ ⊕ c₂ = T ⊕ N = 1A</td></tr>
       <tr><td>Entropy</td><td>H = −Σ p log₂ p; h(p) for two symbols</td><td>fair coin 1 bit; 0.2/0.8 → 0.722 bit</td></tr>
-      <tr><td>Mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 1.85% → 0.867 bit per key bit</td></tr>
+      <tr><td>Mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 2% → 0.859 bit per key bit</td></tr>
       <tr><td>Intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>key possible below q = 17.05%</td></tr>
       <tr><td>Best individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>limit 14.64%</td></tr>
       <tr><td>Coherent attack</td><td>I<sub>AE</sub> + I<sub>AB</sub> ≤ 1</td><td>limit 11.00% (the 13% alarm is above it)</td></tr>
-      <tr><td>Secret fraction</td><td>1 − 2h(Q), 0 at 11%</td><td>0.73 for Q = 1.87%</td></tr>
+      <tr><td>Secret fraction</td><td>1 − 2h(Q), 0 at 11%</td><td>0.72 for Q = 2%</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
     <dt>ASCII</dt><dd>American Standard Code for Information Interchange: 8 bits per character here.</dd>
     <dt>BER</dt><dd>bit error rate.</dd>
     <dt>BSC</dt><dd>binary symmetric channel.</dd>
-    <dt>EC</dt><dd>error correction.</dd>
     <dt>I/R</dt><dd>intercept-resend.</dd>
     <dt>LDPC</dt><dd>low-density parity-check (error-correcting code).</dd>
     <dt>OTP</dt><dd>one-time pad.</dd>
     <dt>PA</dt><dd>privacy amplification.</dd>
+    <dt>PBS</dt><dd>polarizing beam splitter.</dd>
     <dt>QBER</dt><dd>quantum bit error rate (= BER of the sifted key).</dd>
+    <dt>SPD</dt><dd>single-photon detector.</dd>
     <dt>XOR</dt><dd>exclusive OR, ⊕.</dd>
   </dl></div>
+</section>
+
+<div class="partdiv" id="part-lab"><p class="pt">Lab</p><p class="ps">What the experiment measures and how, with the setup and a real result.</p></div>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Lab: BB84 QKD"><span class="no">12</span>Lab: BB84 key distribution</h2>
+  <p>A two-week lab that runs all of BB84 on real hardware. In week 1 Alice sends weak laser pulses in the four BB84 states through a fiber and Bob records every detection (the protocol of chapter 11 §2, the weak pulses of chapter 11 §6). In week 2 Alice and Bob turn that recording into a key with the steps of this chapter: sifting (§1), the BER sample (§2), a message with the one-time pad (§3) and XOR correction (§4); a run with a polarizer in the line plays Eve (§7–8).</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 262" role="img" aria-label="Setup: Alice's pattern generator fires four polarized 800 nm lasers (H, V, D, A) through fiber paddles and a 4 to 1 coupler into an attenuator, where Eve's polarizer can go, and the quantum fiber to Bob; Bob's 50 to 50 splitter, two polarizing beam splitters and four single-photon detectors feed a time tagger, which also gets the clock from a fifth laser over a second fiber" style="font-family: var(--sans);">
+      <defs><marker id="m12L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e46c1a"/></marker></defs>
+      <rect x="10" y="8" width="326" height="214" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="20" y="26" font-size="13" font-weight="700" fill="var(--ink)">Alice (transmitter)</text>
+      <rect x="444" y="8" width="326" height="214" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="454" y="26" font-size="13" font-weight="700" fill="var(--ink)">Bob (receiver)</text>
+      <rect x="20" y="40" width="80" height="170" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="60" y="108" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">pattern</text><text x="60" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">generator</text>
+      <text x="60" y="140" font-size="9.5" text-anchor="middle" fill="var(--muted)">512-step list</text><text x="60" y="153" font-size="9.5" text-anchor="middle" fill="var(--muted)">25 kHz, loops</text>
+      <path d="M100 52H112M100 82H112M100 112H112M100 142H112M100 196H112" stroke="var(--ink)" stroke-width="1.2"/>
+      <g font-size="10" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="112" y="42" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="56">H laser</text>
+        <rect x="112" y="72" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="86">V laser</text>
+        <rect x="112" y="102" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="116">D laser</text>
+        <rect x="112" y="132" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="146">A laser</text>
+        <rect x="112" y="186" width="50" height="20" rx="3" fill="var(--sig)" opacity="0.85"/><text x="137" y="200">clock</text>
+      </g>
+      <text x="152" y="172" font-size="9.5" text-anchor="middle" fill="var(--muted)">800 nm lasers + paddles</text>
+      <g fill="none" stroke="#e46c1a" stroke-width="2"><path d="M162 52H173M162 82H173M162 112H173M162 142H173"/><path d="M187 52L206 92M187 82L206 94M187 112L206 100M187 142L206 102"/></g>
+      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="180" cy="52" r="7"/><circle cx="180" cy="82" r="7"/><circle cx="180" cy="112" r="7"/><circle cx="180" cy="142" r="7"/></g>
+      <rect x="206" y="83" width="36" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="224" y="101" font-size="10" text-anchor="middle" fill="var(--ink)">4:1</text>
+      <path d="M242 97H252" stroke="#e46c1a" stroke-width="2"/>
+      <rect x="252" y="77" width="76" height="40" rx="5" fill="var(--sigwash)" stroke="var(--sig)"/><text x="290" y="94" font-size="10" text-anchor="middle" fill="var(--ink)" font-weight="700">attenuator</text><text x="290" y="108" font-size="9.5" text-anchor="middle" fill="var(--muted)">air gap, ND 2.5</text>
+      <text x="290" y="66" font-size="9.5" text-anchor="middle" fill="var(--fa)" font-weight="700">Eve: polarizer here</text>
+      <path d="M328 97H468" stroke="#e46c1a" stroke-width="2" marker-end="url(#m12L)"/><text x="398" y="76" font-size="10" text-anchor="middle" fill="var(--ink)">quantum fiber</text><text x="398" y="89" font-size="10" text-anchor="middle" fill="var(--muted)">weak pulses</text>
+      <path d="M162 196H590" stroke="var(--sig)" stroke-width="1.5"/><text x="390" y="190" font-size="10" text-anchor="middle" fill="var(--sig)">clock fiber</text>
+      <rect x="470" y="83" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="490" y="101" font-size="10" text-anchor="middle" fill="var(--ink)">50:50</text>
+      <g fill="none" stroke="#e46c1a" stroke-width="2"><path d="M510 90L548 56"/><path d="M510 104L548 138"/><path d="M588 50L606 40M588 62L606 72M588 132L606 122M588 144L606 154"/></g>
+      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="529" cy="73" r="6"/><circle cx="529" cy="121" r="6"/></g>
+      <rect x="548" y="42" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="568" y="60" font-size="10" text-anchor="middle" fill="var(--ink)">PBS</text><text x="568" y="37" font-size="10" text-anchor="middle" fill="var(--sig)" font-weight="700">H/V</text>
+      <rect x="548" y="124" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="568" y="142" font-size="10" text-anchor="middle" fill="var(--ink)">PBS</text><text x="568" y="166" font-size="10" text-anchor="middle" fill="var(--vio)" font-weight="700">D/A</text>
+      <text x="632" y="24" font-size="9.5" text-anchor="middle" fill="var(--muted)">4 SPDs (gated)</text>
+      <g font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="606" y="30" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="44">H · ch1</text>
+        <rect x="606" y="62" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="76">V · ch2</text>
+        <rect x="606" y="112" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="126">D · ch3</text>
+        <rect x="606" y="144" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="158">A · ch4</text>
+      </g>
+      <path d="M658 40H676M658 72H676M658 122H676M658 154H676" stroke="var(--ink)" stroke-width="1"/>
+      <rect x="676" y="34" width="86" height="130" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="719" y="88" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">time</text><text x="719" y="102" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">tagger</text>
+      <text x="719" y="122" font-size="9" text-anchor="middle" fill="var(--muted)">ch1–4 photons</text><text x="719" y="135" font-size="9" text-anchor="middle" fill="var(--muted)">ch5 clock</text>
+      <rect x="590" y="186" width="72" height="20" rx="3" fill="var(--sig)" opacity="0.85"/><text x="626" y="200" font-size="9.5" text-anchor="middle" fill="#fff" font-weight="700">clock receiver</text>
+      <path d="M662 196H719V164" fill="none" stroke="var(--sig)" stroke-width="1.5"/><path d="M626 186V166" stroke="var(--sig)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="632" y="180" font-size="9" fill="var(--sig)">gate</text>
+      <text x="16" y="240" font-size="10.5" fill="var(--muted)">Week 1 uses this hardware: set H, V, D and A, then record every detection and clock pulse as (channel, time).</text>
+      <text x="16" y="255" font-size="10.5" fill="var(--muted)">Week 2 needs only the recorded file and Alice's list: sifting, BER, message and XOR correction on two computers.</text>
+    </svg>
+  </div>
+
+  <h3 id="lab-w1">Week 1: sending and recording</h3>
+  <ol class="plain">
+    <li><b>Set Alice's four states.</b> One laser at a time goes into a polarimeter (chapter 4); turn its fiber paddles until the state sits on H, V, D or A.</li>
+    <li><b>Make the pulses weak.</b> The attenuator in the air gap brings them to well below one photon per clock (Poisson statistics, chapter 11 §6); the link fiber carries them to Bob.</li>
+    <li><b>Align Bob to Alice.</b> While Alice sends H, Bob turns his H/V paddles until the V detector is nearly dark; while she sends D, his D/A paddles until the A detector is nearly dark. A leftover rotation δ gives errors sin²δ. After this nobody touches the fibers.</li>
+    <li><b>Record.</b> Alice runs her random 512-step list; the time tagger stores every detection (detector 1–4) and every clock pulse with its time. Take three runs.</li>
+    <li><b>Eve.</b> Put a polarizer in the air gap and record one more run.</li>
+  </ol>
+  <div class="stage">
+    <div class="ctl">
+      <div class="seg" id="gL1"><span>show</span><button type="button" data-v="n" aria-pressed="true">counts</button><button type="button" data-v="f" aria-pressed="false">row fractions</button></div>
+      <label>model δ <input type="range" id="iL1d" min="0" max="20" step="0.5" value="10"><output id="oL1d"></output></label>
+    </div>
+    <canvas id="cvL1" aria-label="Sent versus detected polarization table of the 27 October 2025 run, and the same-basis error versus misalignment curve"></canvas>
+    <div class="read" id="rL1" aria-live="polite"></div>
+    <p class="note"><b>Real result</b> (Fall 2025 class data, 27 October 2025 run): each row is the state Alice sent, each column the detector that clicked, for all 35,505 single detections. Inside the same-basis blocks the error is 3.3% for H/V and 0.9% for D/A, leftover rotations of about 10° and 5°, and the sifted key has a QBER of 1.84% (331 of 17,941), far below the 11% limit of §8.</p>
+  </div>
+
+  <h3 id="lab-w2">Week 2: post-processing</h3>
+  <p>Alice and Bob work on two computers and pass each other only public files: bases and clock numbers, the BER sample, pair parities and the ciphertext. Short Python programs, some for Alice and some for Bob, do the steps.</p>
+  <ol class="plain">
+    <li><b>Sifting (§1).</b> Bob turns the time tags into single detections (clock number, detector) and announces only the basis of each; Alice compares with her list, and both keep the same-basis clocks as bits.</li>
+    <li><b>Error rate (§2).</b> Alice reveals the first 1000 key bits, Bob counts the errors, and both drop those bits. Above the 13% alarm, stop.</li>
+    <li><b>Message (§3).</b> Alice encrypts a short text with her key; Bob decrypts it with his and counts the wrong characters.</li>
+    <li><b>XOR correction (§4–5).</b> Alice publishes the parity of every bit pair, both keep the pairs whose parities agree, and the message is sent again: now it arrives clean, but it reuses the first key bits.</li>
+    <li><b>Eve (§7–8).</b> Take the polarizer run through the same steps and compare its error rate with the 11% and 17% limits.</li>
+  </ol>
+  <div class="stage">
+    <div class="ctl"><div class="seg" id="gL2"><span>run</span><button type="button" data-v="0" aria-pressed="true">2025-10-27</button><button type="button" data-v="1" aria-pressed="false">2025-09-22</button><button type="button" data-v="2" aria-pressed="false">Fall run 1</button><button type="button" data-v="3" aria-pressed="false">Fall run 2</button><button type="button" data-v="5" aria-pressed="false">Fall run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
+    <canvas id="cvL2" aria-label="Bit counts after each step for the chosen run: clocks, single detections, sifted key, after the BER sample, after XOR correction"></canvas>
+    <div class="read" id="rL2" aria-live="polite"></div>
+    <p class="note"><b>Real result</b> (Fall 2025 class data): the bits left after each step. In the 27 October 2025 run, 135,245 clocks give 35,505 single detections, 17,941 sifted bits (50.5%), a 1000-bit BER of 1.8% and 16,318 bits after XOR correction, 12% of the clocks. With the polarizer in the line the BER is 47%, far above the 11% limit: no key.</p>
+  </div>
 </section>
 </main>
 </div>
 <script src="assets/plan.js"></script>
 <script src="assets/ql.js"></script>
 <script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch11_data.js"></script>
 <script src="assets/data/ch12_data.js"></script>
 <script src="assets/qlfig.js"></script>
 <script src="ch12.js"></script>

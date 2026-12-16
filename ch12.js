@@ -2,68 +2,12 @@
    Chapter 12 QKD - II figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 const D12 = CH12_DATA, rad = d => d * Math.PI / 180, pct = (v, d = 1) => (100 * v).toFixed(d) + "%", fmt = v => v.toLocaleString("en-US");
-/* 실제 key (AliceKeyMod, BobKeyMod) / the real keys */
-const KA = Uint8Array.from(D12.amod, ch => +ch), KB = Uint8Array.from(D12.bmod, ch => +ch), NK = KA.length;
 const H2 = q => (q <= 0 || q >= 1 ? 0 : -q * Math.log2(q) - (1 - q) * Math.log2(1 - q));
-const pFromD = d => (1 - Math.sqrt(Math.max(0, 1 - 2 * d))) / 2, resid = p => p * p / (p * p + (1 - p) ** 2);
-/* run: [이름, clock, single, keeper, BER1000, 짝, 같은 XOR, 새 key] / [name, clocks, single, keepers, BER1000, pairs, common, new key] */
-const RUNS = D12.runs.map(r => ({ nm: r[0], c: r[1], s: r[2], k: r[3], b: r[4], n: r[5], m: r[6], e: r[7], p: pFromD(1 - r[6] / r[5]) }));
+/* 실제 run (12절 2주차): [이름, clock, single, keeper, BER1000, 짝, 같은 XOR, 새 key] / real runs (§12 week 2): [name, clocks, single, keepers, BER1000, pairs, common, new key] */
+const RUNS = D12.runs.map(r => ({ nm: r[0], c: r[1], s: r[2], k: r[3], b: r[4], n: r[5], m: r[6], e: r[7] }));
 const runName = nm => nm.replace("Fall 2025", tr("2025 가을", "Fall 2025"));
-const ANG = { 1: 0, 2: 90, 3: 45, 4: -45 }, PL = { 1: "H", 2: "V", 3: "D", 4: "A" };
+const ANG = { 1: 0, 2: 90, 3: 45, 4: -45 };
 function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x - r * Math.cos(a), y + r * Math.sin(a)], [x + r * Math.cos(a), y - r * Math.sin(a)]], color, 2.4); }
-/* 짝 XOR error correction (Step 9–11) / pairwise XOR correction */
-function xorFix(a, b) {
-  const n2 = Math.floor(a.length / 2), oa = [], ob = [];
-  for (let i = 0; i < n2; i++) { const x = a[2 * i], y = a[2 * i + 1], u = b[2 * i], v = b[2 * i + 1]; if ((x ^ y) === (u ^ v)) { oa.push(x, y); ob.push(u, v); } }
-  return [Uint8Array.from(oa), Uint8Array.from(ob)];
-}
-const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i < n; i++) { let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[8 * i + j]; out[i] = v; } return out; };
-
-/* ───────────── 12절: bit 깔때기 / §12 bit funnel ───────────── */
-(function () {
-  const S = { r: 0 };
-  const f = fig("cv1", 5 * 46 + 30, (ctx, w, h, c) => {
-    const r = RUNS[S.r], st = [[tr("clock", "clocks"), r.c, c.muted], [tr("single detection", "single detections"), r.s, c.sig], [tr("sifting한 key", "sifted key"), r.k, c.vio], [tr("BER sample 1000 뺌", "minus 1000 BER bits"), r.k - 1000, c.vio], [tr("XOR 정정 뒤", "after XOR correction"), r.e, c.ok]];
-    const L = Math.min(170, w * 0.34), W = w - L - 12, mx = RUNS[0].c * 1.05;
-    st.forEach(([nm, v, col], i) => { const y = 10 + i * 46;
-      txt(ctx, nm, L - 8, y + 21, { color: c.ink, size: 11.5, align: "right", w: "600" });
-      ctx.fillStyle = col; ctx.globalAlpha = 0.8; ctx.fillRect(L, y + 6, Math.max(2, W * v / mx), 24); ctx.globalAlpha = 1;
-      const lab = `${fmt(v)} · ${pct(v / r.c)}`, x = L + W * v / mx + 6, inside = x + 120 > w;
-      txt(ctx, lab, inside ? L + W * v / mx - 6 : x, y + 23, { color: inside ? "#fff" : c.ink, size: 11, align: inside ? "right" : "left", mono: true, w: "600" }); });
-    txt(ctx, tr("막대 = bit 수, % = clock 대비", "bars = bit counts, % = of all clocks"), L, h - 6, { color: c.muted, size: 10.5 });
-  });
-  function upd() { const r = RUNS[S.r];
-    $("r1").textContent = `${runName(r.nm)}: sifted ${fmt(r.k)} / ${fmt(r.s)} = ${pct(r.k / r.s)} · BER(1000) ${pct(r.b)} · XOR ${tr("짝", "pairs")} ${fmt(r.n)} → ${tr("같음", "agree")} ${fmt(r.m)} → key ${fmt(r.e)} bits (${pct(r.e / (r.k - 1000))} ${tr("남음", "kept")})`; paint(f); }
-  bindSeg("g1", v => { S.r = +v; upd(); });
-  upd();
-})();
-
-/* ───────────── 1절: 실제 detection 표 / §1 real detection table ───────────── */
-(function () {
-  const S = { s: 0 }, N = 20, RH = 22, DT = D12.det;
-  const row = d => { const [k, a, b] = d, keep = ((a - 1) >> 1) === ((b - 1) >> 1), ba = +(a === 1 || a === 3), bb = +(b === 1 || b === 3); return { k, a, b, keep, ba, bb, err: keep && ba !== bb }; };
-  const R = DT.map(row);
-  const f = fig("cv2", N * RH + 40, (ctx, w, h, c) => {
-    const cols = [tr("clock k", "clock k"), "k mod 512", "Alice", "Bob", tr("basis", "basis"), "bit A", "bit B", ""], cw = w / cols.length;
-    cols.forEach((t, j) => txt(ctx, t, (j + 0.5) * cw, 16, { color: c.muted, size: 10.5, align: "center", w: "600" }));
-    for (let i = 0; i < N; i++) { const d = R[S.s + i]; if (!d) break; const y = 26 + i * RH;
-      if (d.keep) { ctx.fillStyle = d.err ? "rgba(214,69,65,0.18)" : c.okwash; ctx.fillRect(0, y, w, RH - 2); }
-      const cy = y + RH / 2;
-      txt(ctx, fmt(d.k), 0.5 * cw, cy + 4, { color: c.ink, size: 11, align: "center", mono: true });
-      txt(ctx, String(d.k % 512), 1.5 * cw, cy + 4, { color: c.muted, size: 11, align: "center", mono: true });
-      polGlyph(ctx, 2.5 * cw - 8, cy, d.a, 7, c.ink); txt(ctx, PL[d.a], 2.5 * cw + 6, cy + 4, { color: c.ink, size: 10.5 });
-      polGlyph(ctx, 3.5 * cw - 8, cy, d.b, 7, c.ink); txt(ctx, PL[d.b], 3.5 * cw + 6, cy + 4, { color: c.ink, size: 10.5 });
-      txt(ctx, d.keep ? tr("같음", "same") : tr("다름", "differ"), 4.5 * cw, cy + 4, { color: d.keep ? c.ok : c.muted, size: 10.5, align: "center", w: d.keep ? "700" : "400" });
-      txt(ctx, d.keep ? String(d.ba) : "·", 5.5 * cw, cy + 4, { color: c.ink, size: 12, align: "center", mono: true, w: "600" });
-      txt(ctx, d.keep ? String(d.bb) : "·", 6.5 * cw, cy + 4, { color: d.err ? c.fa : c.ink, size: 12, align: "center", mono: true, w: "600" });
-      txt(ctx, d.err ? tr("오류", "error") : d.keep ? "✓" : "", 7.5 * cw, cy + 4, { color: d.err ? c.fa : c.ok, size: 11, align: "center", w: "700" }); }
-  });
-  function upd() { const win = R.slice(S.s, S.s + N), k = win.filter(d => d.keep).length, e = win.filter(d => d.err).length, K = R.filter(d => d.keep).length, E = R.filter(d => d.err).length;
-    $("r2").textContent = `${tr("이 20줄", "these 20 rows")}: ${tr("남김", "kept")} ${k}, ${tr("오류", "errors")} ${e} · ${tr("처음 400줄", "first 400 rows")}: ${K} ${tr("남김", "kept")}, ${E} ${tr("오류", "errors")} · ${tr("전체 file", "whole file")}: 17,941 / 35,505 ${tr("남김", "kept")}, 331 ${tr("오류", "errors")}`; paint(f); }
-  const sl = bindRange("i2s", "o2s", v => String(v), v => { S.s = v; upd(); });
-  $("b2err").addEventListener("click", () => { let i = R.findIndex((d, j) => j > S.s && d.err); if (i < 0) i = R.findIndex(d => d.err); if (i < 0) return; S.s = Math.max(0, Math.min(380, i - 3)); sl.value = S.s; $("o2s").textContent = S.s; upd(); });
-  S.s = +$("i2s").value; upd();
-})();
 
 /* ───────────── 2절: BER sample의 퍼짐 / §2 spread of the BER sample ───────────── */
 (function () {
@@ -89,109 +33,6 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
   $("b3eve").addEventListener("click", e => { S.eve = !S.eve; setPressed(e.currentTarget, S.eve); upd(); });
   $("b3new").addEventListener("click", () => { S.seed = newSeed(); upd(); });
   S.n = Math.round(10 ** +$("i3n").value); upd();
-})();
-
-/* ───────────── 3절: 실제 key로 one-time pad / §3 one-time pad with the real keys ───────────── */
-(function () {
-  const S = { key: "raw", e: 0 };
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const show = v => (v >= 32 && v <= 126 ? String.fromCharCode(v) : "·");
-  function upd() {
-    const msg = Array.from($("i4m").value).map(ch => (ch.charCodeAt(0) < 128 ? ch : "?")).join(""), m = Uint8Array.from(msg, ch => ch.charCodeAt(0));
-    // Eve의 오류를 Bob의 key에 더한다 (고정 seed) / add Eve's errors to Bob's key (fixed seed)
-    const r = makeRng(4242), kb = Uint8Array.from(KB, v => (r.u() < S.e ? v ^ 1 : v));
-    const [ka, kbb] = S.key === "ec" ? xorFix(KA, kb) : [KA, kb];
-    const n = Math.min(m.length, Math.floor(ka.length / 8)), A = toBytes(ka, n), B = toBytes(kbb, n);
-    let html = "", bad = 0, wb = 0;
-    for (let i = 0; i < n; i++) { const cph = m[i] ^ A[i], d = cph ^ B[i]; for (let j = 0; j < 8; j++) wb += ka[8 * i + j] !== kbb[8 * i + j] ? 1 : 0;
-      if (d !== m[i]) { bad++; html += `<span style="background: var(--fa); color: #fff; border-radius: 2px">${esc(show(d))}</span>`; } else html += esc(show(d)); }
-    $("t4").innerHTML = (tr("Bob이 읽는 글: ", "Bob reads: ")) + html;
-    const p = n ? wb / (8 * n) : 0, cph = Array.from(m.slice(0, 8), (v, i) => (v ^ A[i]).toString(16).padStart(2, "0")).join(" ");
-    $("r4").textContent = `${tr("Alice의 ciphertext", "Alice's ciphertext")}: ${cph} … · ${tr("쓴 key bit", "key bits used")} ${8 * n}, ${tr("그중 틀린 것", "wrong")} ${wb} (${pct(p, 2)}) · ${tr("틀린 글자", "wrong characters")} ${bad}/${n} = ${pct(n ? bad / n : 0)} (${tr("예측", "predicted")} 1 − (1−p)⁸ = ${pct(1 - (1 - p) ** 8)})` + (S.key === "ec" ? ` · ${tr("고친 key 길이", "corrected key length")} ${fmt(ka.length)}` : "");
-  }
-  $("i4m").addEventListener("input", upd);
-  bindSeg("g4", v => { S.key = v; upd(); });
-  bindRange("i4e", "o4e", v => pct(v, 0), v => { S.e = v; upd(); });
-  S.e = +$("i4e").value; upd();
-})();
-
-/* ───────────── 4절: XOR 짝 / §4 XOR pairs ───────────── */
-(function () {
-  const S = { s: 0 }, NP = Math.floor(NK / 2);
-  const pair = i => { const a = [KA[2 * i], KA[2 * i + 1]], b = [KB[2 * i], KB[2 * i + 1]]; return { a, b, xa: a[0] ^ a[1], xb: b[0] ^ b[1], ne: (a[0] !== b[0]) + (a[1] !== b[1]) }; };
-  const ncol = w => (w < 560 ? 7 : 12), RH = 28;
-  const f = fig("cv5", 6 * RH + 34, (ctx, w, h, c) => {
-    const n = ncol(w), LW = 92, cw = (w - LW) / n;
-    const lab = [tr("짝 번호", "pair #"), tr("Alice bit", "Alice bits"), tr("Bob bit", "Bob bits"), "XOR A", "XOR B", tr("남김?", "kept?")];
-    lab.forEach((t, i) => txt(ctx, t, 4, 6 + i * RH + RH / 2 + 4, { color: c.ink, size: 11, w: "600" }));
-    for (let j = 0; j < n; j++) { const i = S.s + j; if (i >= NP) break; const d = pair(i), x = LW + (j + 0.5) * cw, keep = d.xa === d.xb;
-      ctx.fillStyle = !keep ? "rgba(214,69,65,0.16)" : d.ne === 2 ? "rgba(214,69,65,0.30)" : c.okwash; ctx.fillRect(LW + j * cw + 1, 6, cw - 2, 6 * RH);
-      const cy = k => 6 + k * RH + RH / 2 + 4;
-      txt(ctx, String(i + 1), x, cy(0), { color: c.muted, size: 10.5, align: "center", mono: true });
-      txt(ctx, `${d.a[0]} ${d.a[1]}`, x, cy(1), { color: c.ink, size: 13, align: "center", mono: true, w: "600" });
-      [0, 1].forEach(k => txt(ctx, String(d.b[k]), x + (k ? 7.8 : -7.8), cy(2), { color: d.b[k] !== d.a[k] ? c.fa : c.ink, size: 13, align: "center", mono: true, w: "700" }));
-      txt(ctx, String(d.xa), x, cy(3), { color: c.sig, size: 13, align: "center", mono: true, w: "600" });
-      txt(ctx, String(d.xb), x, cy(4), { color: d.xa !== d.xb ? c.fa : c.sig, size: 13, align: "center", mono: true, w: "600" });
-      txt(ctx, keep ? (d.ne === 2 ? "✓!" : "✓") : "✗", x, cy(5), { color: keep ? (d.ne === 2 ? c.fa : c.ok) : c.fa, size: 13, align: "center", w: "700" }); }
-    txt(ctx, tr("빨간 숫자 = Bob의 틀린 bit · ✗ = XOR가 달라 버림 · ✓! = 둘 다 틀려 못 찾고 남김", "red digit = Bob's wrong bit · ✗ = XORs differ, dropped · ✓! = both wrong, undetected, kept"), 4, h - 6, { color: c.muted, size: 10.5 });
-  });
-  let cnt = [0, 0, 0]; for (let i = 0; i < NP; i++) cnt[pair(i).ne]++;
-  function upd() { $("r5").textContent = `${tr("전체", "all")} ${fmt(NP)} ${tr("짝", "pairs")}: ${tr("오류 0개", "0 errors")} ${fmt(cnt[0])}, ${tr("1개 (버림)", "1 error (dropped)")} ${fmt(cnt[1])}, ${tr("2개 (남음)", "2 errors (kept)")} ${fmt(cnt[2])} → ${tr("남은 key", "key left")} ${fmt(2 * (cnt[0] + cnt[2]))} ${tr("bit", "bits")}, ${tr("틀린 bit", "wrong bits")} ${2 * cnt[2]}`; paint(f); }
-  const sl = bindRange("i5s", "o5s", v => String(v + 1), v => { S.s = v; upd(); });
-  const go = i => { if (i < 0) return; S.s = Math.max(0, Math.min(NP - 12, i - 2)); sl.value = S.s; $("o5s").textContent = S.s + 1; upd(); };
-  $("b5next").addEventListener("click", () => { let i = -1; for (let k = S.s + 3; k < NP; k++) if (pair(k).xa !== pair(k).xb) { i = k; break; } if (i < 0) for (let k = 0; k < NP; k++) if (pair(k).xa !== pair(k).xb) { i = k; break; } go(i); });
-  $("b5dbl").addEventListener("click", () => { for (let k = 0; k < NP; k++) if (pair(k).ne === 2) { go(k); break; } });
-  S.s = +$("i5s").value; upd();
-})();
-
-/* ───────────── 5절: key 재사용 / §5 key reuse ───────────── */
-(function () {
-  const S = { run: "a" };
-  const hb = h => Array.from({ length: h.length / 2 }, (_, i) => parseInt(h.substr(2 * i, 2), 16));
-  const RUN = { a: { m1: D12.m7, m2: D12.m12, c1: hb(D12.c7), c2: hb(D12.c12) }, b: { m1: D12.m09, m2: D12.m09, c1: hb(D12.c09[0]), c2: hb(D12.c09[1]) } };
-  const f = fig("cv6", 6 * 26 + 34, (ctx, w, h, c) => {
-    const R = RUN[S.run], LW = Math.min(150, w * 0.3), n = Math.max(6, Math.min(16, Math.floor((w - LW) / 34))), cw = (w - LW) / n;
-    const m1 = Array.from(R.m1, ch => ch.charCodeAt(0)), m2 = Array.from(R.m2, ch => ch.charCodeAt(0));
-    const rows = [[tr("메시지 1 (Step 7)", "message 1 (Step 7)"), i => R.m1[i], false], [tr("ciphertext 1", "ciphertext 1"), i => R.c1[i].toString(16).padStart(2, "0"), true],
-      [tr("ciphertext 2", "ciphertext 2"), i => R.c2[i].toString(16).padStart(2, "0"), true], [tr("메시지 2 (Step 12)", "message 2 (Step 12)"), i => R.m2[i], false],
-      ["c₁ ⊕ c₂", i => (R.c1[i] ^ R.c2[i]).toString(16).padStart(2, "0"), true], ["m₁ ⊕ m₂", i => (m1[i] ^ m2[i]).toString(16).padStart(2, "0"), true]];
-    rows.forEach(([nm, fn, mono], r) => { const y = 6 + r * 26;
-      txt(ctx, nm, 4, y + 17, { color: c.ink, size: 11, w: "600" });
-      for (let i = 0; i < n; i++) { const x = LW + i * cw, same = R.c1[i] === R.c2[i], keyEq = (R.c1[i] ^ R.c2[i]) === (m1[i] ^ m2[i]);
-        if ((r === 1 || r === 2) && same) { ctx.fillStyle = c.okwash; ctx.fillRect(x + 1, y, cw - 2, 24); }
-        if (r >= 4 && keyEq) { ctx.fillStyle = c.sigwash; ctx.fillRect(x + 1, y, cw - 2, 24); }
-        const s = fn(i); txt(ctx, s === " " ? "␣" : s, x + cw / 2, y + 17, { color: c.ink, size: mono ? 11 : 12.5, align: "center", mono: true }); } });
-    txt(ctx, tr("초록 = 두 ciphertext가 같은 byte · 파랑 = c₁ ⊕ c₂ = m₁ ⊕ m₂ (같은 key byte)", "green = identical ciphertext bytes · blue = c₁ ⊕ c₂ = m₁ ⊕ m₂ (same key byte)"), 4, h - 6, { color: c.muted, size: 10.5 });
-  });
-  function upd() { const R = RUN[S.run]; let k = 0; while (k < R.c1.length && R.c1[k] === R.c2[k]) k++;
-    let q = 0; for (let i = 0; i < R.c1.length; i++) if ((R.c1[i] ^ R.c2[i]) === (R.m1.charCodeAt(i) ^ R.m2.charCodeAt(i))) q++; else break;
-    $("r6").textContent = `${tr("처음", "first")} ${k} ${tr("byte가 같다", "bytes identical")} ("${R.m1.slice(0, k)}") · ${tr("key가 같은 byte", "key bytes equal")}: ${tr("처음", "first")} ${q} · ${tr("메시지 길이", "message length")} ${R.c1.length}`; paint(f); }
-  bindSeg("g6", v => { S.run = v; upd(); });
-  upd();
-})();
-
-/* ───────────── 13절: 짝 비율로 BER, Eve / §13 BER from the pair fraction, Eve ───────────── */
-(function () {
-  const S = { p: 0.0185 };
-  const f = fig("cv7", w => (stacked(w, 240, 2, 24) ? 600 : 310), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240);
-    [[P[0], 0.05, [0, 0.01, 0.02, 0.03, 0.04, 0.05], 0.1], [P[1], 0.5, [0, 0.1, 0.2, 0.3, 0.4, 0.5], 0.55]].forEach(([p, xm, xt, ym]) => {
-      const box = { l: p.x + 46, t: p.y + 44, w: p.w - 56, h: p.h - 84 };
-      const { X, Y } = axes(ctx, c, box, [0, xm], [0, ym], { xt: xt.map(v => [v, pct(v, 0)]), yt: niceTicks(0, ym, 5, v => pct(v, 0)), xlabel: tr("실제 BER p", "true BER p"), ylabel: tr("비율", "fraction") });
-      const a = [], b = [], r = [];
-      for (let i = 0; i <= 200; i++) { const x = i / 200 * xm, d = 2 * x * (1 - x); a.push([X(x), Y(d)]); b.push([X(x), Y(d / 2)]); r.push([X(x), Y(resid(x))]); }
-      line(ctx, a, c.fa, 2.2); line(ctx, b, c.muted, 1.6, [5, 4]); line(ctx, r, c.ok, 2.2);
-      RUNS.forEach(u => { if (u.p <= xm) { const d = 1 - u.m / u.n; dot(ctx, X(u.p), Y(d), 5, c.fa, c.ink); if (xm > 0.1 || u.nm === "2025-10-27") txt(ctx, xm > 0.1 && u.p > 0.1 ? tr("polarizer", "polarizer") : "", X(u.p) - 6, Y(d) - 8, { color: c.fa, size: 10.5, align: "right" }); } });
-      if (S.p <= xm) { line(ctx, [[X(S.p), box.t], [X(S.p), box.t + box.h]], c.vio, 1.2, [4, 3]); dot(ctx, X(S.p), Y(2 * S.p * (1 - S.p)), 4.5, c.vio); dot(ctx, X(S.p), Y(resid(S.p)), 4.5, c.vio); }
-      txt(ctx, xm < 0.1 ? tr("확대: 0–5%", "zoom: 0–5%") : tr("전체: 0–50%", "full: 0–50%"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
-    });
-    txt(ctx, tr("빨강 d = 2p(1−p) · 점선 d/2 · 초록 정정 뒤 오류 · 점 = 실제 run", "red d = 2p(1−p) · dashed d/2 · green error after correction · dots = real runs"), 4, 12, { color: c.muted, size: 10.5 });
-  });
-  function upd() { const d = 2 * S.p * (1 - S.p);
-    $("r7").textContent = `p = ${pct(S.p, 1)} → d = ${pct(d, 2)}, d/2 = ${pct(d / 2, 2)}, ${tr("정정 뒤", "after correction")} ${pct(resid(S.p), 3)}, ${tr("남는 bit", "bits kept")} ${pct(1 - d, 1)}\n` +
-      RUNS.map(u => `${runName(u.nm)}: d ${pct(1 - u.m / u.n, 1)} → p ${pct(u.p, 1)}`).join(" · "); paint(f); }
-  bindRange("i7p", "o7p", v => pct(v, 1), v => { S.p = v; upd(); });
-  S.p = +$("i7p").value; upd();
 })();
 
 /* ───────────── 6절, 7절, 8절 공통: 재생 button, 정보 곡선 / shared by §6, §7, §8: play button, information curves ───────────── */
@@ -418,7 +259,7 @@ const QEX = 0.02;                                             /* 이론 절의 �
 /* ───────────── 7절 (2): photon 하나씩 I/R 시뮬레이션 / §7 (2) intercept-resend, photon by photon ───────────── */
 (function () {
   const S = { f: 1, rng: makeRng(9091), rows: [], sent: 0, sift: 0, err: 0, know: 0, acc: 0 };
-  const POL = (basis, bit) => (basis === 0 ? (bit ? 1 : 2) : (bit ? 3 : 4)); /* H=1, V=0, D=1, A=0 (BobExtractKey.py) */
+  const POL = (basis, bit) => (basis === 0 ? (bit ? 1 : 2) : (bit ? 3 : 4)); /* H=1, V=0, D=1, A=0 (1절의 bit 규칙 / the bit rule of §1) */
   function photon() { const R = S.rng;
     const aB = R.u() < 0.5 ? 0 : 1, aBit = R.u() < 0.5 ? 0 : 1, eve = R.u() < S.f;
     let ph = [aB, aBit], eB = -1, eBit = -1;
@@ -578,25 +419,59 @@ const QEX = 0.02;                                             /* 이론 절의 �
   S.q = +$("i8q").value; upd();
 })();
 
-/* ───────────── 14절: data 분석 / §14 data analysis ───────────── */
+/* ───────────── 12절 1주차: 보낸 × 측정한 polarization 표 (2025-10-27, 11장 보관본 code를 옮김) / §12 week 1: sent × detected table (27 October 2025; code moved from the chapter 11 archive) ───────────── */
 (function () {
-  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
+  /* 같은 basis 오류 (실제 data, assets/data/ch11_data.js) / same-basis errors from the real data */
+  const D11 = CH11_DATA, C = D11.conf, HV = { ok: C[0][0] + C[1][1], bad: C[0][1] + C[1][0] }, DA = { ok: C[2][2] + C[3][3], bad: C[2][3] + C[3][2] };
+  HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
+  const S = { mode: "n", d: 10 }, L = ["H", "V", "D", "A"];
+  const f = fig("cvL1", w => (stacked(w, 260, 2, 24) ? 600 : 300), (ctx, w, h, c) => {
+    const P = panels(w, h, 2, 24, 260);
+    { const p = P[0], cell = Math.min((p.w - 70) / 4, (p.h - 70) / 4), x0 = p.x + 54, y0 = p.y + 42;
+      txt(ctx, tr("측정한 polarization (Bob)", "detected (Bob)"), x0 + 2 * cell, y0 - 26, { color: c.muted, size: 10.5, align: "center" });
+      txt(ctx, tr("보냄", "sent"), p.x + 4, y0 - 8, { color: c.muted, size: 10.5 });
+      for (let i = 0; i < 4; i++) {
+        txt(ctx, L[i], x0 + (i + 0.5) * cell, y0 - 8, { color: c.ink, size: 12, align: "center", w: "700" });
+        txt(ctx, L[i], x0 - 10, y0 + (i + 0.5) * cell + 4, { color: c.ink, size: 12, align: "right", w: "700" });
+        const rs = C[i].reduce((s, v) => s + v, 0);
+        for (let j = 0; j < 4; j++) { const v = C[i][j], fr = v / rs, sameB = (i >> 1) === (j >> 1), x = x0 + j * cell, y = y0 + i * cell;
+          ctx.fillStyle = !sameB ? c.muted : i === j ? c.ok : c.fa; ctx.globalAlpha = !sameB ? 0.08 + 0.3 * fr : 0.12 + 0.75 * Math.min(1, fr * 1.4); ctx.fillRect(x + 2, y + 2, cell - 4, cell - 4); ctx.globalAlpha = 1;
+          txt(ctx, S.mode === "n" ? v.toLocaleString("en-US") : pct(fr), x + cell / 2, y + cell / 2 + 4, { color: c.ink, size: cell > 60 ? 12 : 10.5, align: "center", mono: true, w: "600" }); }
+      }
+      ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x0 + 1, y0 + 1, 2 * cell - 2, 2 * cell - 2); ctx.strokeRect(x0 + 2 * cell + 1, y0 + 2 * cell + 1, 2 * cell - 2, 2 * cell - 2);
+      txt(ctx, tr("굵은 칸 = 같은 basis (남김) · 초록 맞음, 빨강 오류, 회색 버림", "bold boxes = same basis (kept) · green right, red error, grey discarded"), p.x + 4, y0 + 4 * cell + 22, { color: c.muted, size: 10 }); }
+    { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
+      const { X, Y } = axes(ctx, c, box, [0, 20], [0, 0.12], { xt: [0, 5, 10, 15, 20].map(v => [v, v + "°"]), yt: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12].map(v => [v, pct(v, 0)]), xlabel: tr("남은 회전 δ", "residual rotation δ"), ylabel: tr("같은 basis 오류", "same-basis error") });
+      const q = []; for (let i = 0; i <= 200; i++) { const d = i / 10; q.push([X(d), Y(Math.sin(rad(d)) ** 2)]); } line(ctx, q, c.vio, 2.2);
+      [[HV.q, "H/V", c.sig], [DA.q, "D/A", c.ok]].forEach(([e, nm, col]) => { const d = Math.asin(Math.sqrt(e)) * 180 / Math.PI;
+        line(ctx, [[box.l, Y(e)], [X(d), Y(e)], [X(d), Y(0)]], col, 1.3, [4, 3]); dot(ctx, X(d), Y(e), 5, col, c.ink); txt(ctx, `${nm} ${pct(e)} → δ ≈ ${d.toFixed(1)}°`, box.l + 6, Y(e) - 5, { color: col, size: 10.5, w: "600" }); });
+      const em = Math.sin(rad(S.d)) ** 2; if (em <= 0.12) dot(ctx, X(S.d), Y(em), 6, c.vio, c.ink); }
+  });
   function upd() {
-    const out = [], s = num("a_s"), k = num("a_k"), e = num("a_e");
-    let p1 = NaN;
-    if ([s, k].every(isFinite) && s > 0) $("a_f").textContent = pct(k / s); else $("a_f").textContent = "–";
-    if (isFinite(e) && e >= 0 && e <= 1000) { p1 = e / 1000; $("a_b").textContent = `${pct(p1, 1)} ± ${pct(Math.sqrt(p1 * (1 - p1) / 1000), 1)}`; } else $("a_b").textContent = "–";
-    const n = num("b_n"), m = num("b_c");
-    let p2 = NaN;
-    if ([n, m].every(isFinite) && n > 0 && m <= n) { const d = 1 - m / n; p2 = pFromD(d); $("b_d").textContent = pct(d, 2); $("b_p").textContent = pct(p2, 2) + (d > 0.5 ? " (d > ½)" : ""); $("b_a").textContent = pct(resid(p2), 3); $("b_r").textContent = Math.max(0, 1 - 2 * H2(p2)).toFixed(3); }
-    else ["b_d", "b_p", "b_a", "b_r"].forEach(id => { $(id).textContent = "–"; });
-    if (isFinite(p1) && isFinite(p2)) out.push(`${tr("BER 두 번", "BER twice")}: ${tr("1000 bit sample", "1000-bit sample")} ${pct(p1, 2)} vs XOR ${pct(p2, 2)} → ${tr("차이", "difference")} ${((p2 - p1) / Math.max(1e-9, Math.sqrt(p1 * (1 - p1) / 1000))).toFixed(1)} σ` + (p1 > 0.13 ? tr(" · 13% 넘음: 안전하지 않음", " · above 13%: not secure") : ""));
-    const cn = num("c_n"), cw = num("c_w"), cx = num("c_x"), pp = isFinite(p2) ? p2 : p1;
-    if ([cn, cw].every(isFinite) && cn > 0) { $("c_m").textContent = pct(cw / cn) + (isFinite(cx) ? ` → ${pct(cx / cn)}` : ""); } else $("c_m").textContent = "–";
-    $("c_p").textContent = isFinite(pp) ? `${pct(1 - (1 - pp) ** 8)} → ${pct(1 - (1 - resid(pp)) ** 8, 2)}` : "–";
-    $("r11").textContent = out.join("\n");
+    const e = Math.sin(rad(S.d)) ** 2, dHV = Math.asin(Math.sqrt(HV.q)) * 180 / Math.PI, dDA = Math.asin(Math.sqrt(DA.q)) * 180 / Math.PI;
+    $("rL1").textContent = `${tr("model", "model")} δ = ${S.d}° → sin²δ = ${pct(e, 2)} · ${tr("측정", "measured")} (2025-10-27): H/V ${HV.bad}/${HV.ok + HV.bad} = ${pct(HV.q, 2)} → δ ≈ ${dHV.toFixed(1)}°, D/A ${DA.bad}/${DA.ok + DA.bad} = ${pct(DA.q, 2)} → δ ≈ ${dDA.toFixed(1)}° · ${tr("전체", "all")} QBER ${pct(D11.qberAll, 2)}`;
+    paint(f);
   }
-  document.querySelectorAll("#s14 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s14 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
+  bindSeg("gL1", v => { S.mode = v; upd(); });
+  bindRange("iL1d", "oL1d", v => v + "°", v => { S.d = v; upd(); });
+  S.d = +$("iL1d").value; upd();
+})();
+
+/* ───────────── 12절 2주차: 실제 run의 bit 깔때기 / §12 week 2: bit funnel of the real runs ───────────── */
+(function () {
+  const S = { r: 0 };
+  const f = fig("cvL2", 5 * 46 + 30, (ctx, w, h, c) => {
+    const r = RUNS[S.r], st = [[tr("clock", "clocks"), r.c, c.muted], [tr("single detection", "single detections"), r.s, c.sig], [tr("sifting한 key", "sifted key"), r.k, c.vio], [tr("BER sample 1000 뺌", "minus 1000 BER bits"), r.k - 1000, c.vio], [tr("XOR 정정 뒤", "after XOR correction"), r.e, c.ok]];
+    const L = Math.min(170, w * 0.34), W = w - L - 12, mx = RUNS[0].c * 1.05;
+    st.forEach(([nm, v, col], i) => { const y = 10 + i * 46;
+      txt(ctx, nm, L - 8, y + 21, { color: c.ink, size: 11.5, align: "right", w: "600" });
+      ctx.fillStyle = col; ctx.globalAlpha = 0.8; ctx.fillRect(L, y + 6, Math.max(2, W * v / mx), 24); ctx.globalAlpha = 1;
+      const lab = `${fmt(v)} · ${pct(v / r.c)}`, x = L + W * v / mx + 6, inside = x + 120 > w;
+      txt(ctx, lab, inside ? L + W * v / mx - 6 : x, y + 23, { color: inside ? "#fff" : c.ink, size: 11, align: inside ? "right" : "left", mono: true, w: "600" }); });
+    txt(ctx, tr("막대 = bit 수, % = clock 대비", "bars = bit counts, % = of all clocks"), L, h - 6, { color: c.muted, size: 10.5 });
+  });
+  function upd() { const r = RUNS[S.r];
+    $("rL2").textContent = `${runName(r.nm)}: sifted ${fmt(r.k)} / ${fmt(r.s)} = ${pct(r.k / r.s)} · BER(1000) ${pct(r.b)} · XOR ${tr("짝", "pairs")} ${fmt(r.n)} → ${tr("같음", "agree")} ${fmt(r.m)} → key ${fmt(r.e)} ${tr("bit", "bits")} (${pct(r.e / (r.k - 1000))} ${tr("남음", "kept")})`; paint(f); }
+  bindSeg("gL2", v => { S.r = +v; upd(); });
   upd();
 })();

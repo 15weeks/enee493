@@ -312,83 +312,46 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   S.th = +$("i4th").value; S.ph = +$("i4ph").value; upd();
 })();
 
-/* ───────────── 9절: 실제 기록의 visibility / §9 visibility of real recordings ───────────── */
-const CH02_NAMES = {
-  jul_good: () => tr("2026-07-07 잘 정렬", "2026-07-07 well aligned"), jul_poor: () => tr("2026-07-07 덜 정렬", "2026-07-07 poorly aligned"),
-  jun_good: () => tr("2026-06-25 기록 1", "2026-06-25 recording 1"), jun_poor: () => tr("2026-06-25 기록 2", "2026-06-25 recording 2")
-};
+/* ───────────── 7절: PZT phase modulation model / §7 PZT phase-modulation model ───────────── */
+/* Bessel function J_n(x), 급수 (x ≤ 4에서 30항이면 충분)
+   Bessel function J_n(x) by its series (30 terms are plenty for x ≤ 4) */
+function besselJ(n, x) {
+  let s = 0, term = Math.pow(x / 2, n); for (let k = 1; k <= n; k++) term /= k;
+  for (let k = 0; k < 30; k++) { s += term; term *= -(x / 2) * (x / 2) / ((k + 1) * (k + 1 + n)); }
+  return s;
+}
 (function () {
-  const S = { set: "jul_good" };
-  const f = fig("cv5", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
-    const D = CH02_DATA.sets[S.set], n = D.det.length, tEnd = D.t0_ms + (n - 1) * D.dt_ms;
-    const top = D.hi * 1.12, box = { l: 56, t: 26, w: w - 76, h: h - 66 };
-    const { X, Y } = axes(ctx, c, box, [D.t0_ms, tEnd], [0, top], { xt: niceTicks(D.t0_ms, tEnd, 6, v => v.toFixed(0) + " ms"), yt: niceTicks(0, top, 4, v => v.toFixed(0)), xlabel: tr("시간", "time"), ylabel: "detector (mV)" });
-    // 구동 전압 (회색, 높이만 맞춤) / drive voltage (grey, rescaled)
-    const dmin = Math.min(...D.drive), dmax = Math.max(...D.drive);
-    line(ctx, D.drive.map((v, i) => [X(D.t0_ms + i * D.dt_ms), Y(top * (0.05 + 0.25 * (v - dmin) / (dmax - dmin || 1)))]), c.muted, 1.2, [3, 2]);
-    line(ctx, D.det.map((v, i) => [X(D.t0_ms + i * D.dt_ms), Y(v)]), wlColor(532), 1.6);
-    [[D.hi, "I_max", c.ok], [D.lo, "I_min", c.fa], [D.base, tr("laser 막음", "laser blocked"), c.muted]].forEach(([v, s, col_]) => { line(ctx, [[box.l, Y(v)], [box.l + box.w, Y(v)]], col_, 1.2, [6, 3]); txt(ctx, s + " " + v.toFixed(1), box.l + box.w - 4, Y(v) - 4, { color: col_, size: 10.8, align: "right", w: "600" }); });
-    txt(ctx, tr("점선 회색 = PZT 구동 (모양만)", "grey dashed = PZT drive (shape only)"), box.l + 4, box.t - 8, { color: c.muted, size: 10.5 });
+  const S = { beta: 2.36, phi: 1.57 };
+  const NH = 5;
+  // n번째 harmonic의 크기 (b = 1 기준) / size of the n-th harmonic (for b = 1)
+  const harm = n => 2 * Math.abs(besselJ(n, S.beta) * (n % 2 ? Math.sin(S.phi) : Math.cos(S.phi)));
+  const f = fig("cv6", w => (w >= 640 ? 280 : 470), (ctx, w, h, c) => {
+    const wide = w >= 640;
+    const A = wide ? { l: 52, t: 26, w: w * 0.66 - 64, h: h - 66 } : { l: 52, t: 26, w: w - 68, h: 230 };
+    const B = wide ? { l: w * 0.66 + 34, t: 26, w: w * 0.34 - 50, h: h - 66 } : { l: 52, t: 318, w: w - 68, h: h - 358 };
+    const g = axes(ctx, c, A, [0, 2], [-0.05, 1.12], { xt: [[0, "0"], [0.5, "½"], [1, "1"], [1.5, "1½"], [2, "2"]], yt: [[0, "0"], [0.5, "0.5"], [1, "1"]], xlabel: tr("시간 (구동 주기 단위)", "time (drive periods)"), ylabel: tr("출력 / 최대", "output / max") });
+    const drv = [], out = [];
+    for (let i = 0; i <= 400; i++) { const t = i / 200, ph = 2 * Math.PI * t; drv.push([g.X(t), g.Y(0.5 + 0.18 * Math.sin(ph))]); out.push([g.X(t), g.Y(0.5 * (1 + Math.cos(S.phi + S.beta * Math.sin(ph))))]); }
+    line(ctx, drv, c.muted, 1.3, [4, 3]);
+    line(ctx, out, c.sig, 2.2);
+    txt(ctx, tr("회색 점선 = 구동 · 파랑 = 출력", "grey dashed = drive · blue = output"), A.l + A.w, A.t - 8, { color: c.muted, size: 10.5, align: "right" });
+    const hb = axes(ctx, c, B, [0.4, NH + 0.6], [0, 1.25], { xt: Array.from({ length: NH }, (_, k) => [k + 1, (k + 1) + "ω"]), yt: [[0, "0"], [0.5, "0.5"], [1, "1"]], grid: false, ylabel: tr("harmonic 크기", "harmonic size") });
+    for (let n = 1; n <= NH; n++) {
+      const v = harm(n), x0 = hb.X(n - 0.32), x1 = hb.X(n + 0.32);
+      ctx.save(); ctx.fillStyle = n % 2 ? c.sig : c.vio; ctx.globalAlpha = 0.8; ctx.fillRect(x0, hb.Y(v), x1 - x0, hb.Y(0) - hb.Y(v)); ctx.restore();
+      txt(ctx, v.toFixed(2), (x0 + x1) / 2, hb.Y(v) - 5, { color: c.ink, size: 10.5, align: "center", mono: true });
+    }
   });
   function upd() {
-    const D = CH02_DATA.sets[S.set];
-    $("r5").textContent = `${CH02_NAMES[S.set]()} (${D.file}, ${D.f0} Hz ${tr("구동", "drive")})\n` +
-      `V = (I_max − I_min)/(I_max + I_min − 2·I_dark) = (${D.hi} − ${D.lo})/(${D.hi} + ${D.lo} − 2×${D.base}) = ${D.V.toFixed(3)}`;
+    const d0 = S.beta * 532 / (4 * Math.PI), h1 = harm(1), h3 = harm(3), h2 = harm(2);
+    $("r6").textContent = `β = ${S.beta.toFixed(2)} rad → ${tr("거울 amplitude", "mirror amplitude")} d₀ = βλ/(4π) = ${d0.toFixed(0)} nm (532 nm) · φ₀ = ${S.phi.toFixed(2)} rad\n` +
+      `${tr("harmonic 크기", "harmonic sizes")} 2|J_n(β)·(sin φ₀ ${tr("또는", "or")} cos φ₀)|: 1ω ${h1.toFixed(2)}, 2ω ${h2.toFixed(2)}, 3ω ${h3.toFixed(2)}` + (h1 > 1e-3 ? ` · 3ω/1ω = ${(h3 / h1).toFixed(2)}` : "") + "\n" +
+      (2 * S.beta > Math.PI ? tr("2β > π: 한 번 흔들 때 밝음과 어둠을 모두 지나 모양이 꺾인다", "2β > π: each shake passes both bright and dark, so the trace folds over") : tr("2β < π: 꺾이지 않는다", "2β < π: no folding"));
     paint(f);
   }
-  bindSeg("g5", v => { S.set = v; upd(); });
-  upd();
-})();
-
-/* ───────────── 10절: phase modulation model과 data / §10 phase-modulation model versus data ───────────── */
-(function () {
-  const S = { set: "jul_good", beta: 1, phi: 0 };
-  const model = (D, t) => D.fit.a + D.fit.b * Math.cos(S.phi + S.beta * Math.sin(2 * Math.PI * D.f0 * t / 1000 + D.fit.psi));
-  function rms(D) { let s = 0; D.det.forEach((v, i) => { const t = D.t0_ms + i * D.dt_ms; s += (model(D, t) - v) ** 2; }); return Math.sqrt(s / D.det.length); }
-  const f = fig("cv6", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
-    const D = CH02_DATA.sets[S.set], n = D.det.length, tEnd = D.t0_ms + (n - 1) * D.dt_ms, top = D.hi * 1.12;
-    const box = { l: 56, t: 26, w: w - 76, h: h - 66 };
-    const { X, Y } = axes(ctx, c, box, [D.t0_ms, tEnd], [0, top], { xt: niceTicks(D.t0_ms, tEnd, 6, v => v.toFixed(0) + " ms"), yt: niceTicks(0, top, 4, v => v.toFixed(0)), xlabel: tr("시간", "time"), ylabel: "detector (mV)" });
-    line(ctx, D.det.map((v, i) => [X(D.t0_ms + i * D.dt_ms), Y(v)]), wlColor(532, 0.75), 1.4);
-    const pts = []; for (let i = 0; i <= 600; i++) { const t = D.t0_ms + i / 600 * (tEnd - D.t0_ms); pts.push([X(t), Y(model(D, t))]); }
-    line(ctx, pts, c.sig, 2.2);
-    txt(ctx, tr("초록 = 실제 · 파랑 = model", "green = data · blue = model"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.8, align: "right" });
-  });
-  function setRange(id, v) { const el = $(id); el.value = v; el.dispatchEvent(new Event("input")); }
-  function upd() {
-    const D = CH02_DATA.sets[S.set], amp = S.beta * 532 / (4 * Math.PI);
-    $("r6").textContent = `${CH02_NAMES[S.set]()} · ${tr("model", "model")} I(t) = a + b·cos(φ₀ + β·sin ωt)\n` +
-      `β = ${S.beta.toFixed(2)} rad → ${tr("거울 amplitude", "mirror amplitude")} βλ/(4π) = ${amp.toFixed(0)} nm · φ₀ = ${S.phi.toFixed(2)} rad · ${tr("어긋남 (RMS)", "misfit (RMS)")} ${rms(D).toFixed(1)} mV\n` +
-      `${tr("맞춘 값", "Best fit")}: β = ${D.fit.beta.toFixed(2)}, φ₀ = ${D.fit.phi0.toFixed(2)}, RMS ${D.fit.rms.toFixed(1)} mV`;
-    paint(f);
-  }
-  bindSeg("g6", v => { S.set = v; upd(); });
   bindRange("i6b", "o6b", v => v.toFixed(2) + " rad", v => { S.beta = v; upd(); });
   bindRange("i6p", "o6p", v => v.toFixed(2) + " rad", v => { S.phi = v; upd(); });
-  $("b6fit").addEventListener("click", () => { const D = CH02_DATA.sets[S.set]; setRange("i6b", D.fit.beta); setRange("i6p", D.fit.phi0); });
   S.beta = +$("i6b").value; S.phi = +$("i6p").value; upd();
-})();
-
-/* ───────────── 11절: 한 팔을 막으면 / §11 blocking one arm ───────────── */
-(function () {
-  const DC = CH02_DATA.dc;
-  const f = fig("cv7", w => (w >= 640 ? 240 : 260), (ctx, w, h, c) => {
-    const box = { l: 56, t: 24, w: w - 76, h: h - 64 };
-    const bars = [[tr("최대 (DC)", "max (DC)"), DC.max, 1, c.ok], [tr("최소 (DC)", "min (DC)"), DC.min, 0, c.fa], [tr("최소 + 한 팔 막음", "min + one arm blocked"), DC.min_blocked, 0.25, c.miss], [tr("laser 막음", "laser blocked"), DC.dark, null, c.muted]];
-    const { X, Y } = axes(ctx, c, box, [0, bars.length], [0, 75], { yt: [0, 20, 40, 60], ylabel: "detector (mV)", grid: true });
-    bars.forEach(([s, v, th, col_], i) => {
-      const x = X(i + 0.18), bw = X(i + 0.82) - x;
-      ctx.save(); ctx.fillStyle = col_; ctx.globalAlpha = 0.8; ctx.fillRect(x, Y(v), bw, Y(0) - Y(v)); ctx.restore();
-      txt(ctx, v.toFixed(2), x + bw / 2, Y(v) - 6, { color: c.ink, size: 11.5, align: "center", w: "700", mono: true });
-      txt(ctx, s, x + bw / 2, Y(0) + 15, { color: c.muted, size: w < 520 ? 9.5 : 11, align: "center" });
-      if (th !== null) { const yv = DC.dark + th * (DC.max - DC.dark); line(ctx, [[x - 4, Y(yv)], [x + bw + 4, Y(yv)]], c.ink, 1.5, [4, 3]); }
-    });
-    txt(ctx, tr("점선 = 이론 (최대의 100%, 0%, 25%)", "dashed = theory (100%, 0%, 25% of max)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.8, align: "right" });
-  });
-  const frac = (DC.min_blocked - DC.dark) / (DC.max - DC.dark), fmin = (DC.min - DC.dark) / (DC.max - DC.dark);
-  $("r7").textContent = `${tr("laser 막음을 뺀 값", "after subtracting the dark level")}: ${tr("최대", "max")} ${(DC.max - DC.dark).toFixed(2)} mV, ${tr("최소", "min")} ${(DC.min - DC.dark).toFixed(2)} mV (${(fmin * 100).toFixed(1)}%), ${tr("한 팔 막음", "one arm blocked")} ${(DC.min_blocked - DC.dark).toFixed(2)} mV = ${(frac * 100).toFixed(1)}% ${tr("of 최대 (이론 25%)", "of max (theory 25%)")}\n` +
-    tr("기록: 2026-07-07 DC_max.csv, DC_min.csv, DC_min_blocked.csv, laser blocked.csv", "Recordings: 2026-07-07 DC_max.csv, DC_min.csv, DC_min_blocked.csv, laser blocked.csv");
-  void f;
 })();
 
 /* ───────────── 6절: 여러 laser mode와 visibility / §6 several laser modes and visibility ───────────── */
@@ -424,24 +387,4 @@ const CH02_NAMES = {
   bindRange("i8dl", "o8dl", v => v.toFixed(2) + " nm", v => { S.dl = v; upd(); });
   bindRange("i8z", "o8z", v => v.toFixed(3) + " mm", v => { S.z = v; upd(); });
   S.dl = +$("i8dl").value; S.z = +$("i8z").value; upd();
-})();
-
-/* ───────────── 12절: data 분석 계산기 / §12 data-analysis calculator ───────────── */
-(function () {
-  const num = id => parseFloat($(id).value);
-  function upd() {
-    const hi = num("a_hi"), lo = num("a_lo"), dk = num("a_dk"), V = (hi - lo) / (hi + lo - 2 * dk);
-    $("a_V").textContent = isFinite(V) ? V.toFixed(3) : "–";
-    const xs = ["b_x1", "b_x2", "b_x3"].map(num).filter(isFinite).sort((p, q) => p - q);
-    let sp = NaN; if (xs.length >= 2) sp = (xs[xs.length - 1] - xs[0]) / (xs.length - 1);
-    const lam = num("b_lam") * 1e-9, dlam = lam * lam / (2 * sp * 1e-3), dnu = PL_C / (2 * sp * 1e-3);
-    $("b_sp").textContent = isFinite(sp) ? sp.toFixed(3) + " mm" : "–";
-    $("b_dl").textContent = isFinite(dlam) ? (dlam * 1e9).toFixed(3) + " nm" : "–";
-    $("b_nu").textContent = isFinite(dnu) ? (dnu / 1e9).toFixed(0) + " GHz" : "–";
-    const mx = num("c_mx"), mn = num("c_mn"), bl = num("c_bl"), d2 = num("c_dk"), fr = (bl - d2) / (mx - d2);
-    $("c_fr").textContent = isFinite(fr) ? (fr * 100).toFixed(1) + " %" : "–";
-  }
-  document.querySelectorAll("#s12 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s12 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
 })();

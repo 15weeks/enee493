@@ -22,7 +22,7 @@
     if (i < QL_PARTS.length - 1) svg += `<path d="M${x + colW + 1} ${top + boxH / 2}H${x + colW + gapX - 1}" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#mh-arrow)"/>`;
   });
   svg += `<rect x="12" y="242" width="756" height="30" rx="6" fill="var(--wash)"/>`;
-  svg += `<text x="390" y="262" font-size="11.3" text-anchor="middle" fill="var(--muted)">${esc(tr("파란 상자 = 만든 장 (누르면 열린다) · 회색 = 계획 (누르면 아래 계획으로) · 장마다 이론, 그 뒤에 실험", "Blue = written (click to open) · grey = planned (click for the plan below) · every chapter = theory, then its lab"))}</text></svg>`;
+  svg += `<text x="390" y="262" font-size="11.3" text-anchor="middle" fill="var(--muted)">${esc(tr("파란 상자 = 만든 장 (누르면 열린다) · 회색 = 계획 (누르면 아래 계획으로) · 실험은 장 끝의 한 절", "Blue = written (click to open) · grey = planned (click for the plan below) · each lab = one section at the end of a chapter"))}</text></svg>`;
   document.getElementById("homeMap").innerHTML = svg;
 
   // 장 계획: 장마다 접히는 상자 하나
@@ -32,7 +32,7 @@
     const d = document.createElement("details"); d.id = `ch-${c.n}`; if (c.ready) d.open = true;
     let h = `<summary><span class="n">${c.n}</span><span class="t">${esc(c.name[LANG])} <span class="badge ${c.ready ? "ready" : "todo"}">${c.ready ? tr("완성", "ready") : tr("계획", "planned")}</span></span></summary><div class="body">`;
     h += `<p class="lab">${tr("다루는 것", "COVERS")}</p><p>${esc(c.topic[LANG])}</p><p class="lab">${tr("목표", "GOAL")}</p><p>${esc(c.goal[LANG])}</p>`;
-    h += `<p class="lab">${tr("실험", "EXPERIMENT")}</p><p>${esc(c.lab[LANG])}</p>`;
+    h += `<p class="lab">${tr("실험", "LAB")}</p><p>${esc(c.lab[LANG])}</p>`;
     if (c.ready) h += `<p><a class="open-link" href="${pageFile(c.file)}">${tr("이 장 열기 →", "Open this chapter →")}</a></p>`;
     h += `<p class="lab">${tr("절", "SECTIONS")}</p><ol>` + c.sections.map(s => `<li>${esc(s[LANG === "en" ? 1 : 0])}</li>`).join("") + `</ol>`;
     if (c.figures.length) h += `<p class="lab">${tr("interactive 그림", "INTERACTIVE FIGURES")}</p><ul>` + c.figures.map(s => `<li>${esc(s[LANG === "en" ? 1 : 0])}</li>`).join("") + `</ul>`;

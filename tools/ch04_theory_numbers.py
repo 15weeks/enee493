@@ -198,5 +198,29 @@ for t in np.linspace(0, np.pi, 37):
 P("§5 path of H through a turning λ/4 = (cos²2θ, cos2θ sin2θ, sin2θ)", ok)
 P("§5 path at θ = 0, 45, 90, 135°", [np.round(stokes(Wpage(np.pi / 2, t * deg) @ H)[1:], 3).tolist() for t in (0, 45, 90, 135)])
 
+# 10. 실험 절 정리 (2026-12-16 오후): 8절 화면 각도, 15절 질문 1, 2 (교과서 숫자)
+# Lab restructure (2026-12-16 afternoon): §8 screen angles, §15 questions 1 and 2 (textbook numbers)
+psi, phi = 30 * deg, 60 * deg
+J6 = np.array([c(psi), s(psi) * np.exp(1j * phi)])
+s6 = stokes(J6)[1:]
+alpha = 0.5 * np.degrees(np.arctan2(s6[1], s6[0])); chi = 0.5 * np.degrees(np.arcsin(s6[2] / np.linalg.norm(s6)))
+P("§8 §6 state: s, 2α, α, 2χ, χ (deg), tan|χ|", (np.round(s6, 3).tolist(), round(2 * alpha, 1), round(alpha, 1), round(2 * chi, 1), round(chi, 1), round(np.tan(abs(chi) * deg), 3)))
+# 타원 축 비를 직접: 시간에 따른 field 끝의 가장 긴/짧은 반지름 / axis ratio directly from the field tip over one period
+tt = np.linspace(0, 2 * np.pi, 20001)
+Ex, Ey = np.real(J6[0] * np.exp(-1j * tt)), np.real(J6[1] * np.exp(-1j * tt))
+r = np.hypot(Ex, Ey); k = np.argmax(r)
+P("§8 field tip: long-axis tilt (deg), short/long", (round(float(np.degrees(np.arctan2(Ey[k], Ex[k])) % 180), 1), round(float(r.min() / r.max()), 3)))
+P("§8 R: χ (deg)", round(0.5 * np.degrees(np.arcsin(stokes(Rc)[3])), 1))
+# 질문 1: 25% D + 75% unpolarized / Q1
+S_q1 = 0.25 * np.array([1, 0, 1, 0]) + 0.75 * np.array([1, 0, 0, 0])
+P("§15 Q1: 25% D + 75% unpolarized: S, DOP", (S_q1.tolist(), float(np.linalg.norm(S_q1[1:]) / S_q1[0])))
+# 질문 2: J = (cos20°, i sin20°) / Q2
+Jq = np.array([c(20 * deg), 1j * s(20 * deg)])
+P("§15 Q2: s of (cos20, i sin20)", np.round(stokes(Jq)[1:], 3).tolist())
+for th in (0, 90):
+    o = Wpage(np.pi / 2, th * deg) @ Jq
+    o = o * np.exp(-1j * np.angle(o[0]))
+    P(f"§15 Q2: after λ/4 fast axis {th}°: Jones (global phase removed), s, linear angle (deg)", (np.round(o, 3).tolist(), np.round(stokes(o)[1:], 3).tolist(), round(float(np.degrees(np.arctan2(np.real(o[1]), np.real(o[0])))), 1)))
+
 for k, v in out:
     print(f"{k}: {v}" if v is not None else k)

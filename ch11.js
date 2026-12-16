@@ -1,13 +1,10 @@
 /* 11장 QKD - I 그림 (한·영 두 page가 같이 쓴다). assets/qlfig.js 다음에 읽는다
    Chapter 11 QKD - I figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
-const D11 = CH11_DATA, rad = d => d * Math.PI / 180, pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
+const rad = d => d * Math.PI / 180, pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
 /* polarization 기호: H 0°, V 90°, D 45°, A −45° / polarization glyphs */
 const ANG = { H: 0, V: 90, D: 45, A: -45 };
 function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x - r * Math.cos(a), y + r * Math.sin(a)], [x + r * Math.cos(a), y - r * Math.sin(a)]], color, 2.4); }
-/* 같은 basis 오류 (실제 data) / same-basis errors from the real data */
-const C = D11.conf, HV = { ok: C[0][0] + C[1][1], bad: C[0][1] + C[1][0] }, DA = { ok: C[2][2] + C[3][3], bad: C[2][3] + C[3][2] };
-HV.q = HV.bad / (HV.ok + HV.bad); DA.q = DA.bad / (DA.ok + DA.bad);
 
 /* ───────────── 2절: BB84 한 줄씩 / §2 BB84 clock by clock ───────────── */
 (function () {
@@ -289,7 +286,7 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
         `Step 4 · Any angle θ: ψ = (cos θ, sin θ). Machine: (cos θ, 0, 0, sin θ). Two copies: (cos²θ, cos θ sin θ, cos θ sin θ, sin²θ). The HV and VH bars can only agree where cos θ sin θ = 0: θ = 0°, 90°, 180°.`) +
         `\nθ = ${th}°: ${tr("기계", "machine")} ${v4(a.m)}, ${tr("복사", "copies")} ${v4(a.q)} → fidelity (cos³θ + sin³θ)² = ${a.fj.toFixed(3)}, ${tr("photon 하나씩", "each photon alone")} cos⁴θ + sin⁴θ = ${a.f1.toFixed(3)}` +
         (Math.abs(th - 135) < 0.5 ? tr(" · A: (HH − VV)/√2 = (DA + AD)/√2라 AA가 전혀 없다", " · A: (HH − VV)/√2 = (DA + AD)/√2 contains no AA at all") : ""); },
-    5: () => tr("5단계 · Eve가 이 기계를 line에 넣고 photon 2를 갖는다. H, V: Bob의 photon은 그대로 (오류 0%), Eve의 복사는 완벽하다. D, A: Bob의 photon만 보면 unpolarized라 D/A에서 절반이 틀리고, Eve의 photon은 Alice의 bit에 대해 아무것도 알려 주지 않는다. sifting한 key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit. 모두 가로채 다시 보내기와 같은 점이다 (12장 5절). 13% 경보가 울린다.",
+    5: () => tr("5단계 · Eve가 이 기계를 line에 넣고 photon 2를 갖는다. H, V: Bob의 photon은 그대로 (오류 0%), Eve의 복사는 완벽하다. D, A: Bob의 photon만 보면 unpolarized라 D/A에서 절반이 틀리고, Eve의 photon은 Alice의 bit에 대해 아무것도 알려 주지 않는다. sifting한 key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit. 모두 가로채 다시 보내기와 같은 점이다 (12장 7절). 13% 경보가 울린다.",
       "Step 5 · Eve puts the machine on the line and keeps photon 2. H, V: Bob's photon is untouched (0% error) and Eve's copy is perfect. D, A: Bob's photon alone is unpolarized, so in D/A he is wrong half the time, and Eve's photon tells her nothing about Alice's bit. Sifted key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit, the same point as full intercept-resend (chapter 12 §7). The 13% alarm goes off.")
   };
   function grow() { /* 4단계 곡선은 그려지듯 나타난다 / the step-4 curves appear as if being drawn */
@@ -409,40 +406,37 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   S.f = +$("i3f").value; S.a = +$("i3a").value; S.p = +$("i3b").value; upd();
 })();
 
-/* ───────────── 6절: Poisson 통계 / §6 Poisson statistics ───────────── */
+/* ───────────── 6절: Poisson 통계 (model, 교과서 숫자) / §6 Poisson statistics (model, textbook numbers) ───────────── */
 (function () {
-  const S = { run: 0, mu: 0.42 };
+  const S = { mu: 0.1 };
   const P0 = m => Math.exp(-m), P1 = m => m * Math.exp(-m), P2 = m => 1 - Math.exp(-m) * (1 + m);
-  const R = () => { const [nm, c, n0, s, m] = D11.runs[S.run]; return { nm, c, p0: n0 / c, p1: s / c, p2: m / c, mu: -Math.log(n0 / c) }; };
   const f = fig("cv4", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240), r = R();
+    const P = panels(w, h, 2, 24, 240), m = S.mu;
+    /* (가) 고른 μ의 세 비율 / (a) the three fractions at the chosen μ */
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 3], [0, 1], { xt: [[0.5, tr("0개", "none")], [1.5, tr("1개", "one")], [2.5, tr("2개 이상", "two or more")]], yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), grid: true, xlabel: tr("한 clock의 detection 수", "detections in one clock"), ylabel: tr("clock 비율", "fraction of clocks") });
-      [[r.p0, P0(r.mu), c.muted], [r.p1, P1(r.mu), c.sig], [r.p2, P2(r.mu), c.fa]].forEach(([m, th, col], i) => {
-        const bw = box.w / 3 * 0.5, x0 = X(i + 0.5) - bw / 2; ctx.fillStyle = col; ctx.globalAlpha = 0.75; ctx.fillRect(x0, Y(m), bw, Y(0) - Y(m)); ctx.globalAlpha = 1;
-        txt(ctx, pct(m), X(i + 0.5), Y(m) - 6, { color: c.ink, size: 10.5, align: "center", mono: true });
-        dot(ctx, X(i + 0.5) + bw / 2 + 8, Y(th), 5, c.bg, c.ink); });
-      txt(ctx, `μ = ${r.mu.toFixed(2)} · ${tr("막대 측정, ○ Poisson", "bars measured, ○ Poisson")}`, box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" }); }
+      [[P0(m), c.muted], [P1(m), c.sig], [P2(m), c.fa]].forEach(([v, col], i) => {
+        const bw = box.w / 3 * 0.5, x0 = X(i + 0.5) - bw / 2; ctx.fillStyle = col; ctx.globalAlpha = 0.75; ctx.fillRect(x0, Y(v), bw, Y(0) - Y(v)); ctx.globalAlpha = 1;
+        txt(ctx, pct(v), X(i + 0.5), Y(v) - 6, { color: c.ink, size: 10.5, align: "center", mono: true }); });
+      txt(ctx, `μ = ${m.toFixed(2)} · Poisson`, box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" }); }
+    /* (나) μ에 따른 세 비율 / (b) the three fractions versus μ */
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 2], [0, 1], { xt: [0, 0.5, 1, 1.5, 2].map(v => [v, v.toFixed(1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), xlabel: tr("평균 detection 수 μ", "mean detections μ"), ylabel: tr("clock 비율", "fraction of clocks") });
-      [[P0, c.muted], [P1, c.sig], [P2, c.fa]].forEach(([fn, col]) => { const q = []; for (let i = 0; i <= 200; i++) { const m = i / 100; q.push([X(m), Y(fn(m))]); } line(ctx, q, col, 2); });
-      line(ctx, [[X(S.mu), box.t], [X(S.mu), box.t + box.h]], c.vio, 1.2, [4, 3]);
-      [P0, P1, P2].forEach(fn => dot(ctx, X(S.mu), Y(fn(S.mu)), 4.5, c.vio));
-      [[r.p0, c.muted], [r.p1, c.sig], [r.p2, c.fa]].forEach(([m, col]) => dot(ctx, X(r.mu), Y(m), 5.5, col, c.ink));
+      [[P0, c.muted], [P1, c.sig], [P2, c.fa]].forEach(([fn, col]) => { const q = []; for (let i = 0; i <= 200; i++) { const x = i / 100; q.push([X(x), Y(fn(x))]); } line(ctx, q, col, 2); });
+      line(ctx, [[X(m), box.t], [X(m), box.t + box.h]], c.vio, 1.2, [4, 3]);
+      [[P0, c.muted], [P1, c.sig], [P2, c.fa]].forEach(([fn, col]) => dot(ctx, X(m), Y(fn(m)), 5, col, c.ink));
       txt(ctx, tr("회색 0개, 파랑 1개, 빨강 2개 이상", "grey none, blue one, red two or more"), box.l + box.w - 4, box.t + 10, { color: c.muted, size: 10.5, align: "right" }); }
   });
   function upd() {
-    const r = R();
-    $("r4").textContent = `${r.nm}: ${r.c.toLocaleString("en-US")} clocks · ${tr("측정", "measured")} ${pct(r.p0)} / ${pct(r.p1)} / ${pct(r.p2)} · μ = −ln P0 = ${r.mu.toFixed(3)} → Poisson ${pct(P1(r.mu))} / ${pct(P2(r.mu))}` +
-      `\n${tr("model", "model")} μ = ${S.mu.toFixed(2)}: ${tr("0개", "none")} ${pct(P0(S.mu))}, ${tr("1개", "one")} ${pct(P1(S.mu))}, ${tr("2개 이상", "two or more")} ${pct(P2(S.mu))} · ${tr("검출된 clock 중 여러 개", "multiples among clocks with a detection")} ${pct(P2(S.mu) / (1 - P0(S.mu)))}`;
+    const m = S.mu;
+    $("r4").textContent = `μ = ${m.toFixed(2)}: ${tr("0개", "none")} ${pct(P0(m))}, ${tr("1개", "one")} ${pct(P1(m))}, ${tr("2개 이상", "two or more")} ${pct(P2(m))} · ${tr("검출된 clock 중 여러 개", "multiples among clocks with a detection")} ${pct(P2(m) / (1 - P0(m)))}`;
     paint(f);
   }
-  bindSeg("g4", v => { S.run = +v; upd(); });
   bindRange("i4m", "o4m", v => v.toFixed(2), v => { S.mu = v; upd(); });
   S.mu = +$("i4m").value; upd();
 })();
 
-/* ───────────── 8절: λ/2 plate + PBS = D/A analyzer / §8 a half-wave plate in front of a PBS analyzes D/A ───────────── */
+/* ───────────── 2절 (끝): λ/2 plate + PBS = D/A analyzer / §2 (end) a half-wave plate in front of a PBS analyzes D/A ───────────── */
 (function () {
   const S = { th: 22.5, inp: "D" }, PHI = { H: 0, V: 90, D: 45, A: -45 };
   const norm = a => { let x = ((a % 180) + 180) % 180; if (x > 90) x -= 180; return x; };   /* 선의 방향은 180° 주기 / a line's direction repeats every 180° */
@@ -468,7 +462,7 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     const bx = R.x + 20, by = R.y + 54, bs = 40;
     ctx.fillStyle = c.wash; ctx.fillRect(bx, by, bs, bs); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.4; ctx.strokeRect(bx, by, bs, bs); line(ctx, [[bx, by + bs], [bx + bs, by]], c.ink, 1.2);
     txt(ctx, "PBS", bx + bs / 2, by - 6, { color: c.ink, size: 11, w: "700", align: "center" });
-    const rows = [[tr("H 출구 → D detector (ch3)", "H port → D detector (ch3)"), pH, S.inp === "D"], [tr("V 출구 → A detector (ch4)", "V port → A detector (ch4)"), pV, S.inp === "A"]];
+    const rows = [[tr("H 출구 → D detector", "H port → D detector"), pH, S.inp === "D"], [tr("V 출구 → A detector", "V port → A detector"), pV, S.inp === "A"]];
     const x0 = bx + bs + 14, bw = R.w - (x0 - R.x) - 70;
     rows.forEach(([s, p, right], i) => { const y = by + 4 + i * 62;
       txt(ctx, s, x0, y + 8, { color: c.ink, size: 11 });
@@ -481,8 +475,8 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     const out = outA(), phi = PHI[S.inp], pH = Math.cos(rad(out)) ** 2, off = Math.abs(S.th - 22.5);
     let s = tr(`λ/2 축 θ = ${S.th}°: 입력 ${S.inp} (${phi}°) → 출력 2θ − φ = ${out.toFixed(1)}° → PBS: H 출구 (D detector) ${pct(pH)}, V 출구 (A detector) ${pct(1 - pH)}`,
       `λ/2 axis θ = ${S.th}°: input ${S.inp} (${phi}°) → output 2θ − φ = ${out.toFixed(1)}° → PBS: H port (D detector) ${pct(pH)}, V port (A detector) ${pct(1 - pH)}`);
-    if ((S.inp === "D" || S.inp === "A") && off > 0.01) s += "\n" + tr(`축이 22.5°에서 ${off.toFixed(1)}° 벗어나 출력이 ${(2 * off).toFixed(1)}° 틀어진다 → 틀린 detector sin²(${(2 * off).toFixed(1)}°) = ${pct(Math.sin(rad(2 * off)) ** 2, 2)}: calibration 오류 sin²δ`,
-      `The axis is ${off.toFixed(1)}° off 22.5°, so the output is ${(2 * off).toFixed(1)}° off → wrong detector sin²(${(2 * off).toFixed(1)}°) = ${pct(Math.sin(rad(2 * off)) ** 2, 2)}: the sin²δ calibration error`);
+    if ((S.inp === "D" || S.inp === "A") && off > 0.01) s += "\n" + tr(`축이 22.5°에서 ${off.toFixed(1)}° 벗어나 출력이 ${(2 * off).toFixed(1)}° 틀어진다 → 틀린 detector sin²(${(2 * off).toFixed(1)}°) = ${pct(Math.sin(rad(2 * off)) ** 2, 2)}: 돌아간 frame의 sin²δ 오류 (3절)`,
+      `The axis is ${off.toFixed(1)}° off 22.5°, so the output is ${(2 * off).toFixed(1)}° off → wrong detector sin²(${(2 * off).toFixed(1)}°) = ${pct(Math.sin(rad(2 * off)) ** 2, 2)}: the sin²δ error of a turned frame (§3)`);
     else if (S.inp === "D" || S.inp === "A") s += "\n" + tr("22.5°: D → H, A → V. 같은 PBS가 이제 D와 A를 가른다.", "22.5°: D → H and A → V. The same PBS now sorts D from A.");
     $("rW").textContent = s; paint(f);
   }
@@ -491,58 +485,39 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   S.th = +$("iWt").value; upd();
 })();
 
-/* ───────────── 9절: 보낸 × 측정한 polarization 표 / §9 sent × detected table ───────────── */
+/* ───────────── 3절 (끝): Bob의 frame이 δ만큼 돌아갔을 때 보낸 × 측정한 표 (model) / §3 (end) sent × detected table when Bob's frame is turned by δ (model) ───────────── */
 (function () {
-  const S = { mode: "n", d: 10 }, L = ["H", "V", "D", "A"];
+  const S = { d: 10 }, L = ["H", "V", "D", "A"], ANGL = [0, 90, 45, -45];
+  /* passive receiver: arm을 ½로 고르고, 결과 b의 analyzer는 φ_b + δ에 있다 / passive receiver: arm picked with ½, the analyzer of result b sits at φ_b + δ */
+  const M = () => ANGL.map(a => ANGL.map(b => 0.5 * Math.cos(rad(a - b - S.d)) ** 2));
   const f = fig("cv7", w => (stacked(w, 260, 2, 24) ? 600 : 300), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 260);
+    const P = panels(w, h, 2, 24, 260), C = M();
     { const p = P[0], cell = Math.min((p.w - 70) / 4, (p.h - 70) / 4), x0 = p.x + 54, y0 = p.y + 42;
-      txt(ctx, tr("측정한 polarization (Bob)", "detected (Bob)"), x0 + 2 * cell, y0 - 26, { color: c.muted, size: 10.5, align: "center" });
+      txt(ctx, tr("Bob이 측정한 polarization", "detected (Bob)"), x0 + 2 * cell, y0 - 26, { color: c.muted, size: 10.5, align: "center" });
       txt(ctx, tr("보냄", "sent"), p.x + 4, y0 - 8, { color: c.muted, size: 10.5 });
       for (let i = 0; i < 4; i++) {
         txt(ctx, L[i], x0 + (i + 0.5) * cell, y0 - 8, { color: c.ink, size: 12, align: "center", w: "700" });
         txt(ctx, L[i], x0 - 10, y0 + (i + 0.5) * cell + 4, { color: c.ink, size: 12, align: "right", w: "700" });
-        const rs = C[i].reduce((s, v) => s + v, 0);
-        for (let j = 0; j < 4; j++) { const v = C[i][j], fr = v / rs, sameB = (i >> 1) === (j >> 1), x = x0 + j * cell, y = y0 + i * cell;
+        for (let j = 0; j < 4; j++) { const fr = C[i][j], sameB = (i >> 1) === (j >> 1), x = x0 + j * cell, y = y0 + i * cell;
           ctx.fillStyle = !sameB ? c.muted : i === j ? c.ok : c.fa; ctx.globalAlpha = !sameB ? 0.08 + 0.3 * fr : 0.12 + 0.75 * Math.min(1, fr * 1.4); ctx.fillRect(x + 2, y + 2, cell - 4, cell - 4); ctx.globalAlpha = 1;
-          txt(ctx, S.mode === "n" ? v.toLocaleString("en-US") : pct(fr), x + cell / 2, y + cell / 2 + 4, { color: c.ink, size: cell > 60 ? 12 : 10.5, align: "center", mono: true, w: "600" }); }
+          txt(ctx, pct(fr), x + cell / 2, y + cell / 2 + 4, { color: c.ink, size: cell > 60 ? 12 : 10.5, align: "center", mono: true, w: "600" }); }
       }
       ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x0 + 1, y0 + 1, 2 * cell - 2, 2 * cell - 2); ctx.strokeRect(x0 + 2 * cell + 1, y0 + 2 * cell + 1, 2 * cell - 2, 2 * cell - 2);
-      txt(ctx, tr("굵은 칸 = 같은 basis (남김) · 초록 맞음, 빨강 오류, 회색 버림", "bold boxes = same basis (kept) · green right, red error, grey discarded"), p.x + 4, y0 + 4 * cell + 22, { color: c.muted, size: 10 }); }
+      txt(ctx, tr("굵은 칸 = 같은 basis (남김) · 초록 맞음, 빨강 오류, 회색 버림 · 줄마다 합 100%", "bold boxes = same basis (kept) · green right, red error, grey discarded · each row adds to 100%"), p.x + 4, y0 + 4 * cell + 22, { color: c.muted, size: 10 }); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 20], [0, 0.12], { xt: [0, 5, 10, 15, 20].map(v => [v, v + "°"]), yt: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12].map(v => [v, pct(v, 0)]), xlabel: tr("남은 회전 δ", "residual rotation δ"), ylabel: tr("같은 basis 오류", "same-basis error") });
-      const q = []; for (let i = 0; i <= 200; i++) { const d = i / 10; q.push([X(d), Y(Math.sin(rad(d)) ** 2)]); } line(ctx, q, c.vio, 2.2);
-      [[HV.q, "H/V", c.sig], [DA.q, "D/A", c.ok]].forEach(([e, nm, col]) => { const d = Math.asin(Math.sqrt(e)) * 180 / Math.PI;
-        line(ctx, [[box.l, Y(e)], [X(d), Y(e)], [X(d), Y(0)]], col, 1.3, [4, 3]); dot(ctx, X(d), Y(e), 5, col, c.ink); txt(ctx, `${nm} ${pct(e)} → δ ≈ ${d.toFixed(1)}°`, box.l + 6, Y(e) - 5, { color: col, size: 10.5, w: "600" }); });
-      const em = Math.sin(rad(S.d)) ** 2; if (em <= 0.12) dot(ctx, X(S.d), Y(em), 6, c.vio, c.ink); }
+      const { X, Y } = axes(ctx, c, box, [0, 25], [0, 0.2], { xt: [0, 5, 10, 15, 20, 25].map(v => [v, v + "°"]), yt: [0, 0.05, 0.1, 0.15, 0.2].map(v => [v, pct(v, 0)]), xlabel: tr("frame 회전 δ", "frame turned by δ"), ylabel: tr("같은 basis 오류", "same-basis error") });
+      line(ctx, [[box.l, Y(0.11)], [box.l + box.w, Y(0.11)]], c.fa, 1.2, [5, 4]); txt(ctx, tr("보안 한계 11%", "security limit 11%"), box.l + 6, Y(0.11) - 5, { color: c.fa, size: 10 });
+      const q = []; for (let i = 0; i <= 250; i++) { const d = i / 10; q.push([X(d), Y(Math.sin(rad(d)) ** 2)]); } line(ctx, q, c.vio, 2.2);
+      const e = Math.sin(rad(S.d)) ** 2, right = S.d > 15;
+      line(ctx, [[box.l, Y(e)], [X(S.d), Y(e)], [X(S.d), Y(0)]], c.vio, 1.2, [4, 3]); dot(ctx, X(S.d), Y(e), 6, c.vio, c.ink);
+      txt(ctx, `δ = ${S.d}° → ${pct(e, 2)}`, X(S.d) + (right ? -10 : 10), Y(e) + (right ? -10 : 4), { color: c.vio, size: 10.5, w: "600", align: right ? "right" : "left" }); }
   });
   function upd() {
-    const e = Math.sin(rad(S.d)) ** 2, dHV = Math.asin(Math.sqrt(HV.q)) * 180 / Math.PI, dDA = Math.asin(Math.sqrt(DA.q)) * 180 / Math.PI;
-    $("r7").textContent = `${tr("model", "model")} δ = ${S.d}° → sin²δ = ${pct(e, 2)} · ${tr("측정", "measured")} (2025-10-27): H/V ${HV.bad}/${HV.ok + HV.bad} = ${pct(HV.q, 2)} → δ ≈ ${dHV.toFixed(1)}°, D/A ${DA.bad}/${DA.ok + DA.bad} = ${pct(DA.q, 2)} → δ ≈ ${dDA.toFixed(1)}° · ${tr("전체", "all")} QBER ${pct(D11.qberAll, 2)}`;
+    const e = Math.sin(rad(S.d)) ** 2, cr = Math.sin(rad(2 * S.d));
+    $("r7").textContent = `δ = ${S.d}°: ${tr("같은 basis 오류", "same-basis error")} sin²δ = ${pct(e, 2)} · ${tr("D/A arm에 간 H photon", "H photons in the D/A arm")}: D ${pct((1 - cr) / 2)}, A ${pct((1 + cr) / 2)} (${tr("50:50 대신", "instead of 50:50")})` +
+      (e > 0.11 ? tr(" · 보안 한계 11%를 넘는다", " · above the 11% security limit") : "");
     paint(f);
   }
-  bindSeg("g7", v => { S.mode = v; upd(); });
   bindRange("i7d", "o7d", v => v + "°", v => { S.d = v; upd(); });
   S.d = +$("i7d").value; upd();
-})();
-
-/* ───────────── 13절: data 분석 / §13 data analysis ───────────── */
-(function () {
-  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
-  function upd() {
-    const out = [], c = num("a_c"), n0 = num("a_0"), n1 = num("a_1"), n2 = num("a_2");
-    if ([c, n0].every(isFinite) && c > 0 && n0 > 0 && n0 <= c) { const mu = -Math.log(n0 / c), p1 = mu * Math.exp(-mu), p2 = 1 - Math.exp(-mu) * (1 + mu);
-      $("a_mu").textContent = mu.toFixed(3); $("a_p1").textContent = pct(p1); $("a_p2").textContent = pct(p2);
-      if ([n1, n2].every(isFinite)) out.push(`A. ${tr("측정", "measured")} P(1) = ${pct(n1 / c)}, P(≥2) = ${pct(n2 / c)} vs Poisson ${pct(p1)}, ${pct(p2)} · ${tr("합 확인", "sum check")}: ${(n0 + n1 + n2).toLocaleString("en-US")} / ${c.toLocaleString("en-US")}`); }
-    else ["a_mu", "a_p1", "a_p2"].forEach(id => { $(id).textContent = "–"; });
-    const q = [];
-    for (let i = 0; i < 2; i++) { const r = num("b_r" + i), w = num("b_w" + i);
-      if ([r, w].every(isFinite) && r + w > 0) { const e = w / (r + w); q[i] = [e, r + w, w]; $("b_e" + i).textContent = `${pct(e, 2)} ± ${pct(Math.sqrt(e * (1 - e) / (r + w)), 2)}`; $("b_d" + i).textContent = (Math.asin(Math.sqrt(e)) * 180 / Math.PI).toFixed(1) + "°"; }
-      else { $("b_e" + i).textContent = "–"; $("b_d" + i).textContent = "–"; } }
-    if (q[0] && q[1]) { const N = q[0][1] + q[1][1], W = q[0][2] + q[1][2]; out.push(`B. ${tr("전체 QBER", "overall QBER")} = ${W.toLocaleString("en-US")} / ${N.toLocaleString("en-US")} = ${pct(W / N, 2)} · ${W / N > 0.13 ? tr("13% 넘음: 안전하지 않음", "above 13%: not secure") : tr("13% 아래", "below 13%")}`); }
-    $("r11").textContent = out.join("\n");
-  }
-  document.querySelectorAll("#s13 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s13 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
 })();

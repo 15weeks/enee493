@@ -14,13 +14,13 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM HARDWARE LAB · CONTENTS</p>
   <h1>Measuring light and quantum systems yourself</h1>
-  <p class="lead">ENEE 493 Quantum Hardware Laboratory as a 15-chapter book. Every chapter is theory first, with its experiment attached at the end: the theory part stands on its own, and the lab part applies it to real equipment and data. We go from a 1 mW laser down to single photons, then on to entanglement, quantum communication, NV diamond, microwaves and the SQUID. The lab parts use the lab's own photos and real measurement data. Click 한국어 at the top of the left menu for the Korean version.</p>
+  <p class="lead">ENEE 493 Quantum Hardware Laboratory as a 15-chapter book. The chapters are theory, and each one reads on its own. A chapter whose topic has an experiment ends with one short lab section that says what the experiment measures and how, with the setup and a real result. Two-week topics put it at the end of the second chapter, and the nonlinear optics, SPDC and HOM labs are gathered at the end of chapter 9. We go from a 1 mW laser down to single photons, then on to entanglement, quantum communication, NV diamond, microwaves and the SQUID. Click 한국어 at the top of the left menu for the Korean version.</p>
   <div class="stage mapstage" id="homeMap"></div>
 </header>
 
 <section id="plan">
   <h2 data-short="The 15-chapter plan"><span class="no">§</span>The 15-chapter plan</h2>
-  <p class="note">Click a chapter name to see what it covers, its goal, the experiment and the sections.</p>
+  <p class="note">Click a chapter name to see what it covers, its goal, where its lab is and the sections.</p>
   <div class="ctl"><button id="toggleAll" type="button">Expand all</button></div>
   <div class="plan" id="planList"></div>
 </section>
@@ -34,7 +34,6 @@
       <tr><td>Switch language</td><td>The English / 한국어 button at the top of the left menu.</td></tr>
       <tr><td>Move between chapters and sections</td><td>The left menu. The current chapter's sections unfold, and the section you are reading turns blue. The ☰ button at the top left folds the menu.</td></tr>
       <tr><td>Enlarge a photo</td><td>Click it. Esc or a click outside closes it.</td></tr>
-      <tr><td>Tick off procedure steps</td><td>The procedure check boxes are remembered in this browser only.</td></tr>
       <tr><td>Change the plan</td><td>Chapter names, topics, sections and figure plans all live in <code>assets/plan.js</code>.</td></tr>
       <tr><td>Check the numbers</td><td><code>python3 tools/ch01_numbers.py</code> recomputes chapter 1's numbers. <code>tools/ch01_data.py</code> builds the real measurement data from the original csv files.</td></tr>
     </tbody>

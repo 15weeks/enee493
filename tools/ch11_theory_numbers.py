@@ -213,3 +213,36 @@ for _mu in (0.1, 1.0):
     _p0 = _np.exp(-_mu); _p1 = _mu * _p0; _p2 = 1 - _p0 - _p1
     print(f"§6 mu={_mu}: P0={_p0:.3f} P1={_p1:.4f} P>=2={_p2:.4f} multiples among non-empty={100 * _p2 / (1 - _p0):.1f}%")
 print("§6 non-empty ratio mu=1 / mu=0.1:", round((1 - _np.exp(-1)) / (1 - _np.exp(-0.1)), 2))
+
+# ── 2026-12-16 오후 (DP msgs 743, 745): 실험 절 (7–13절)을 지우고 일반 이론을 2, 3, 6절로 옮긴 계산 예와 바꾼 문제
+# ── 2026-12-16 afternoon (DP msgs 743, 745): lab §7–13 removed; worked examples moved into §2, §3, §6 and the rewritten questions
+print("\n=== moved into theory (2026-12-16 afternoon) ===")
+_s2 = lambda d: math.sin(math.radians(d)) ** 2
+# 3절: 돌아간 reference frame / §3: a turned reference frame
+print(f"§3 frame: sin^2(5°) = {100 * _s2(5):.2f}%, sin^2(10°) = {100 * _s2(10):.2f}%, sin^2 δ = 11% at δ = {math.degrees(math.asin(math.sqrt(0.11))):.1f}°")
+for _d in (5, 10):
+    _c = math.sin(math.radians(2 * _d))
+    print(f"§3 frame δ={_d}°: H in the D/A arm → D {100 * (1 - _c) / 2:.1f}%, A {100 * (1 + _c) / 2:.1f}%; table cells (×½): same-basis wrong {100 * _s2(_d) / 2:.2f}%, right {100 * (1 - _s2(_d)) / 2:.2f}%, cross {100 * (1 - _c) / 4:.1f}% / {100 * (1 + _c) / 4:.1f}%")
+# 질문 5: 3.0%와 0.76%에서 δ / question 5: δ from 3.0% and 0.76%
+print(f"Q5: δ(3.0%) = {math.degrees(math.asin(math.sqrt(0.030))):.1f}°, δ(0.76%) = {math.degrees(math.asin(math.sqrt(0.0076))):.1f}°")
+# 2절 그림, 질문 10: plate 25°, 24° / §2 figure, question 10
+print(f"§2 plate 25°: D → 5° off → sin^2 = {100 * _s2(5):.2f}%; Q10 plate 24°: 3° off → {100 * _s2(3):.2f}%")
+# 6절: photon budget / §6: photon budget
+_h, _c0 = 6.62607015e-34, 2.99792458e8
+_hv = _h * _c0 / 800e-9
+for _P, _f, _mu in ((1e-6, 1e6, 0.1), (2e-6, 1e6, 0.5)):
+    _N = _P / (_f * _hv); _eta = _mu / _N
+    print(f"§6 budget: P = {_P * 1e6:.0f} uW, f = {_f / 1e6:.0f} MHz, hν = {_hv:.3e} J → N = {_N:.3e} photons/pulse; μ = {_mu} → η = {_eta:.3e} ({10 * math.log10(_eta):.1f} dB)")
+# 6절: Poisson 그림 / §6 figure
+print(f"§6 figure: P(1) peaks at μ = 1: {100 * math.exp(-1):.1f}%; μ = 0.1: P0 = {100 * math.exp(-0.1):.1f}%")
+# 질문 4: μ = 0.5 / question 4
+_p0 = math.exp(-0.5)
+print(f"Q4 μ = 0.5: P(>=2) = {100 * (1 - _p0 * 1.5):.1f}% of clocks, {100 * (1 - _p0 * 1.5) / (1 - _p0):.1f}% of non-empty clocks")
+# 6절: dark count와 window, 질문 11 / §6: dark counts and the window, question 11
+def _dark(Rd, tau, mu):
+    d = 4 * Rd * tau
+    return d, d / (2 * (mu + d)), d / (mu + d)
+for _lab, _Rd, _tau in (("§6 no window", 500, 1 / 100e3), ("§6 5 ns", 500, 5e-9), ("Q11 no window", 200, 1 / 100e3), ("Q11 10 ns", 200, 10e-9)):
+    _d, _q, _sh = _dark(_Rd, _tau, 0.1)
+    print(f"{_lab}: R_d = {_Rd}/s, τ = {_tau:.1e} s → d = {_d:.2e}, dark share of detections {_sh:.3f}, QBER ≈ {100 * _q:.4f}%")
+print(f"§6 window ratio 10 µs / 5 ns = {1e-5 / 5e-9:.0f}")

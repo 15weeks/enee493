@@ -190,3 +190,23 @@ print(f"§11 1.3 = 3√3/4 = {k:.4f} (largest |dL/dx| of a Lorentzian of FWHM w 
 sg, ww, CC = 0.1e-2, 4.0, 2.0e-2
 df = sg * ww / (k * CC)
 print(f"  σ = 0.1%, w = 4 MHz, C = 2%: δf = {df*1e3:.0f} kHz → δB = {df/G*1e3:.2f} µT per point = 1/{50/(df/G*1e3):.1f} of 50 µT")
+# 13절 (2026-12-16, 실험 절에서 이론으로): solenoid 공식과 그 magnetic field가 만드는 dip (예시 coil: 100회, 길이 20 mm, 반지름 10 mm, 0.5 A)
+# §13 (2026-12-16, moved from the lab into theory): the solenoid formula and the dips its field makes (example coil: 100 turns, 20 mm long, radius 10 mm, 0.5 A)
+mu0 = 4e-7 * math.pi
+def coilB(N, a, L, r, I):
+    # 짧은 solenoid 축 위의 B (T): 중심에서 거리 r / on-axis field of a short solenoid at distance r from its centre
+    n, l = N / L, L / 2
+    return mu0 * n * I / 2 * ((r + l) / math.hypot(r + l, a) - (r - l) / math.hypot(r - l, a))
+Nc, ac, Lc, Ic = 100, 10e-3, 20e-3, 0.5
+Binf = mu0 * Nc / Lc * Ic
+B0c, B20 = coilB(Nc, ac, Lc, 0.0, Ic), coilB(Nc, ac, Lc, 20e-3, Ic)
+print(f"§13 n = N/2l = {Nc/Lc:.0f} turns/m; long coil μ0 n I = {Binf*1e3:.4f} mT; centre factor l/√(l²+a²) = {(Lc/2)/math.hypot(Lc/2, ac):.4f} → B(0) = {B0c*1e3:.4f} mT ({B0c/Ic*1e3:.3f} mT/A)")
+print(f"    20 mm from the centre on the axis: factor {B20/Binf:.4f} → {B20*1e3:.4f} mT = {100*B20/B0c:.1f}% of the centre field")
+Bm = B0c * 1e3
+fo1, fo2, _ = lines(Bm, 0.0); fi1, fi2, _ = lines(Bm, th_in)
+print(f"    {Bm:.3f} mT along NV1: outer {fo1:.1f} / {fo2:.1f} (Δf {fo2 - fo1:.1f} MHz, linear 2γB = {2*G*Bm:.1f}); inner exact {fi1:.1f} / {fi2:.1f} (Δf {fi2 - fi1:.1f} MHz, linear 2γB/3 = {2*G*Bm/3:.1f})")
+print(f"    read back: Δf/2γ = {(fo2 - fo1)/(2*G):.3f} mT (outer), 3 × Δf_inner/2γ = {3*(fi2 - fi1)/(2*G):.3f} mT (inner, linear rule)")
+print(f"    per ampere: {B0c/Ic*1e3:.3f} mT/A → outer splitting {2*G*B0c/Ic*1e3:.0f} MHz per A")
+print(f"    inner exact vs linear D ± γB/3: {fi1:.3f} / {fi2:.3f} vs {2870 - G*Bm/3:.3f} / {2870 + G*Bm/3:.3f} → +{fi1 - (2870 - G*Bm/3):.3f} / +{fi2 - (2870 + G*Bm/3):.3f} MHz; midpoint {(fi1 + fi2)/2:.3f}")
+# 실험 절 caption: 이 장치 axial coil (92회, 반지름 12 mm, 길이 12 mm)의 0.25 A / lab caption: the setup's axial coil at 0.25 A
+print(f"LAB caption: axial coil 92 turns, a = 12 mm, 2l = 12 mm: {coilB(92, 12e-3, 12e-3, 0, 1)*1e3:.3f} mT/A → 0.25 A: {coilB(92, 12e-3, 12e-3, 0, 0.25)*1e3:.3f} mT; cursor pair 2839.5/2899.0 → {59.5/(2*G):.3f} mT")

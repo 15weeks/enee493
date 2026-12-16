@@ -550,37 +550,3 @@ function sphDrag(f, view, geo) {
   $("b6send").addEventListener("click", () => { const rng = makeRng(70 + S.seed++), p = prob(S.st, BASES[S.basis][0]); S.res = Array.from({ length: 20 }, () => (rng.u() < p ? 0 : 1)); upd(); });
   upd();
 })();
-
-/* ───────────── 14절: data 분석 / §14 data analysis ───────────── */
-(function () {
-  const num = id => parseFloat($(id).value);
-  let F = null;
-  const f = fig("cv11", w => (w >= 640 ? 230 : 230), (ctx, w, h, c) => {
-    if (!F) return;
-    const box = { l: 52, t: 20, w: w - 68, h: h - 56 }, top = Math.max(...F.ys) * 1.15;
-    const { X, Y } = axes(ctx, c, box, [0, 180], [0, top], { xt: [0, 45, 90, 135, 180].map(v => [v, v + "°"]), yt: niceTicks(0, top, 4, v => +v.toFixed(2) + ""), xlabel: tr("polarizer 각도 (°)", "polarizer angle (°)"), ylabel: "P (µW)" });
-    const pts = []; for (let i = 0; i <= 180; i++) { const a = i * Math.PI / 180; pts.push([X(i), Y(F.A + F.B * Math.cos(2 * a) + F.Cc * Math.sin(2 * a))]); }
-    line(ctx, pts, c.sig, 2); F.xs.forEach((x, i) => dot(ctx, X(x), Y(F.ys[i]), 5, c.miss, c.ink));
-  });
-  function upd() {
-    // A. Malus 맞춤: P = A + B cos2θ + C sin2θ (선형 최소제곱) / Malus fit by linear least squares
-    const xs = [], ys = []; for (let i = 0; i < 7; i++) { const x = num("m_a" + i), y = num("m_p" + i); if (isFinite(x) && isFinite(y)) { xs.push(x); ys.push(y); } }
-    if (xs.length >= 3) {
-      let S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], r = [0, 0, 0];
-      xs.forEach((x, i) => { const a = x * Math.PI / 180, v = [1, Math.cos(2 * a), Math.sin(2 * a)]; for (let p = 0; p < 3; p++) { r[p] += v[p] * ys[i]; for (let q = 0; q < 3; q++) S[p][q] += v[p] * v[q]; } });
-      const det = m => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
-      const D = det(S), sol = [0, 1, 2].map(k => det(S.map((row, i) => row.map((v, j) => (j === k ? r[i] : v)))) / D);
-      const amp = Math.hypot(sol[1], sol[2]), th0 = 0.5 * Math.atan2(sol[2], sol[1]) * 180 / Math.PI, Pmax = sol[0] + amp, Pmin = sol[0] - amp;
-      F = { xs, ys, A: sol[0], B: sol[1], Cc: sol[2] };
-      $("r11").textContent = `${tr("맞춤", "fit")}: P = ${Pmin.toFixed(2)} + ${(2 * amp).toFixed(2)}·cos²(θ − ${th0.toFixed(1)}°) µW · P_max ${Pmax.toFixed(2)}, P_min ${Pmin.toFixed(3)} → ${tr("소광비", "extinction ratio")} P_min/P_max = ${sci(Pmin / Pmax, 1)}`;
-    }
-    // B. 여섯 power → Stokes / six powers → Stokes
-    const H = num("s_h"), V = num("s_v"), Dd = num("s_d"), A = num("s_a"), Rr = num("s_r"), L = num("s_l"), S0 = H + V;
-    const s1 = (H - V) / S0, s2 = (Dd - A) / S0, s3 = (Rr - L) / S0, dop = Math.hypot(s1, s2, s3);
-    $("s_out").textContent = isFinite(dop) ? `S = (${s1.toFixed(2)}, ${s2.toFixed(2)}, ${s3.toFixed(2)}), DOP ${(dop * 100).toFixed(0)}%, ${tr("방위각", "azimuth")} ${(0.5 * Math.atan2(s2, s1) * 180 / Math.PI).toFixed(1)}°, ${tr("타원율각", "ellipticity")} ${(0.5 * Math.asin(Math.max(-1, Math.min(1, s3 / (dop || 1)))) * 180 / Math.PI).toFixed(1)}°` : "–";
-    paint(f);
-  }
-  document.querySelectorAll("#s14 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s14 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
-})();

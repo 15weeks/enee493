@@ -16,7 +16,7 @@
   <p class="kicker">ENEE493 QUANTUM LAB · 4장 · PART I</p>
   <h1>Polarization</h1>
   <p class="topic">polarization: Jones vector, polarizer, waveplate, rotation matrix, Stokes vector, 부분 polarization, Poincaré sphere, 회전 waveplate polarimeter, qubit과 fidelity</p>
-  <p class="lead">빛의 electric field가 어느 방향으로 흔들리나가 polarization이다. 복소수 두 개(Jones vector)로 나타내고, polarizer와 waveplate는 그 위에 2×2 matrix로 작용하며, 모든 polarization은 Poincaré sphere 위의 한 점이다. 빛이 일부만 polarized되어 있으면 점은 구 안에 있다. photon 하나에도 polarization이 있어서 가장 간단한 qubit이 되고, waveplate는 그 qubit을 돌리는 gate다. fidelity |⟨φ|ψ⟩|²는 만든 상태가 원하던 상태에 얼마나 가까운지를 말해 준다. 10장의 entanglement와 11–12장의 QKD가 모두 이 위에 선다. 실험 부분(11–14절)은 회전 waveplate polarimeter로 polarization을 측정하고, waveplate를 돌릴 때 Poincaré sphere 위의 trajectory를 기록한다.</p>
+  <p class="lead">빛의 electric field가 어느 방향으로 흔들리나가 polarization이다. 복소수 두 개(Jones vector)로 나타내고, polarizer와 waveplate는 그 위에 2×2 matrix로 작용하며, 모든 polarization은 Poincaré sphere 위의 한 점이다. 빛이 일부만 polarized되어 있으면 점은 구 안에 있다. photon 하나에도 polarization이 있어서 가장 간단한 qubit이 되고, waveplate는 그 qubit을 돌리는 gate다. fidelity |⟨φ|ψ⟩|²는 만든 상태가 원하던 상태에 얼마나 가까운지를 말해 준다. 10장의 entanglement와 11–12장의 QKD가 모두 이 위에 선다. 마지막 절(13절)은 실험에서 무엇을 어떻게 재는지 말한다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: polarization state, polarizer, waveplate, Poincaré sphere, polarimeter, qubit" style="font-family: var(--sans);">
       <defs><marker id="m4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -28,7 +28,7 @@
       <a href="#s8"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="48" width="52" height="34" rx="6" fill="var(--fa)" opacity="0.85"/><text x="66" y="70" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">↻ λ/4</text><text x="66" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ polarimeter</text><text x="66" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">4θ, 2θ · 8절</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m4-arrow)"/><path d="M310 82H322" marker-end="url(#m4-arrow)"/><path d="M464 82H476" marker-end="url(#m4-arrow)"/><path d="M618 82H630" marker-end="url(#m4-arrow)"/></g>
       <a href="#s10"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">photon polarization = qubit, 다른 기준으로 측정하면 50/50</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">10절 fidelity |⟨φ|ψ⟩|² → 10–11장 · fiber, 3D 안경 9절</text></a>
-      <a href="#s11"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험 부분: Lab 1.3</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">장치 11절 · 절차 12절 · 화면 13절 · 분석 14절</text></a>
+      <a href="#s13"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">실험: polarization</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">polarimeter로 구 위의 점 읽기 · 13절</text></a>
     </svg>
   </div>
 </header>
@@ -241,7 +241,7 @@
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="부분 polarization"><span class="no">7</span>부분 polarization: 왜 Jones가 아니라 Stokes인가</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>polarimeter를 방 조명에 대면 DOP가 1보다 훨씬 작게 나온다(실험에서는 13절에서 측정한다). Jones vector로는 늘 DOP = 1이다. DOP &lt; 1인 빛은 어떤 빛이고, 구 위의 어디에 있나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>polarimeter를 방 조명에 대면 DOP가 1보다 훨씬 작게 나온다(실험에서 측정한다, 13절). Jones vector로는 늘 DOP = 1이다. DOP &lt; 1인 빛은 어떤 빛이고, 구 위의 어디에 있나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>monochromatic</dt><dd>frequency가 하나뿐인 빛. 그러면 a와 b는 고정된 숫자이고 빛은 완전히 polarized다.</dd>
     <dt>⟨ ⟩</dt><dd>detector가 반응하는 시간 동안의 평균 (nanosecond 이상. 532 nm 빛의 한 주기는 1.8 fs).</dd>
@@ -253,7 +253,7 @@
   <div class="calc">
     <p class="h">예제: H + V를 coherent하게, incoherent하게 더하기; 일부만 polarized된 beam</p>
     <div class="eq" data-tex="\begin{gathered} \text{coherent, 같은 phase: } \tfrac{1}{\sqrt2}\Big[\begin{pmatrix}1\\0\end{pmatrix} + \begin{pmatrix}0\\1\end{pmatrix}\Big] = D \;\Rightarrow\; \mathbf{s} = (0,\ 1,\ 0),\ \text{DOP} = 1 \\ \text{incoherent: } \tfrac12\,(1,\ 1,\ 0,\ 0) + \tfrac12\,(1,\ -1,\ 0,\ 0) = (1,\ 0,\ 0,\ 0) \;\Rightarrow\; \text{DOP} = 0 \\ \text{H 20\%} + \text{unpolarized 80\%: } 0.2\,(1,\ 1,\ 0,\ 0) + 0.8\,(1,\ 0,\ 0,\ 0) = (1,\ 0.2,\ 0,\ 0) \;\Rightarrow\; \text{DOP} = 0.2 \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 같은 두 beam이 D가 되기도 하고 polarization이 전혀 없기도 하다. 두 beam의 phase difference가 가만히 있느냐 아니냐만 다르다. DOP = 0.2라는 것은 unpolarized 배경 위에 power의 20%가 정해진 polarization을 가진다는 뜻이다(방 조명에서 그런 부분이 어디서 오는지는 15절 질문 1).</div>
+    <div class="mean"><b>→ 뜻.</b> 같은 두 beam이 D가 되기도 하고 polarization이 전혀 없기도 하다. 두 beam의 phase difference가 가만히 있느냐 아니냐만 다르다. DOP = 0.2라는 것은 unpolarized 배경 위에 power의 20%가 정해진 polarization을 가진다는 뜻이다(방 조명에서 그런 부분이 어디서 오는지는 11절 질문 1).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>"polarized + unpolarized", p = 0.2에서 ▶: 무작위 wave(점)가 구 전체에 떨어지고, 그중 1/5이 H에 떨어진다. 평균(화살표)은 길이 0.2에 자리 잡는다.</li><li>"H + V, phase가 흔들림": ±0°면 합은 D(DOP 1). 흔들림을 ±180°까지 넓히면 화살표가 중심으로 줄어든다.</li><li>8절의 polarimeter에는 DOP slider가 있다. 그것을 낮추면 여기서 화살표가 줄듯이 신호의 흔들림이 줄어든다.</li></ol></div>
@@ -275,7 +275,8 @@
   <h2 data-short="polarimeter의 원리"><span class="no">8</span>polarimeter는 어떻게 측정하나</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>polarimeter는 detector 하나로 어떻게 S1, S2, S3를 다 측정할 수 있나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>회전 waveplate polarimeter</dt><dd>λ/4 판이 계속 돌고, 그 뒤에 고정된 polarizer와 photodiode가 있다. 실험의 Thorlabs PAX1000이 이 방식이다(11절).</dd>
+    <dt>회전 waveplate polarimeter</dt><dd>λ/4 판이 계속 돌고, 그 뒤에 고정된 polarizer와 photodiode가 있다. 실험의 Thorlabs PAX1000이 이 방식이다(13절).</dd>
+    <dt>α, χ</dt><dd>(alpha) <b>azimuth</b>: 타원의 긴 축이 H에서 기운 각도. (chi) <b>ellipticity angle</b>: tan χ = 짧은 축 / 긴 축, 부호는 S3의 부호.</dd>
   </dl></div>
   <div class="eq" data-tex="I(\theta) = \tfrac12\Big[S_0 + \tfrac{S_1}{2} + \tfrac{\Cb{S_1}}{2}\cos 4\theta + \tfrac{\Cg{S_2}}{2}\sin 4\theta - \Cr{S_3}\sin 2\theta\Big]"></div>
   <ul class="legend"><li><b class="c-sig">S1</b>, <b class="c-ok">S2</b> 4θ로 흔들리는 component</li><li><b class="c-fa">S3</b> 2θ로 흔들리는 component (빼기 부호는 이 page의 W(Γ, θ)와 S3 = 2 Im(ab*)에서. 반대 약속을 쓰는 책은 +로 쓴다)</li></ul>
@@ -289,7 +290,14 @@
     <canvas id="cv5" aria-label="회전하는 λ/4 판 뒤 detector 신호"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> 회전 λ/4 + polarizer + detector. 4θ component → 선형(S1, S2), 2θ component → 원(S3).</p>
+  <p class="say">polarimeter 화면은 보통 점을 DOP와 타원의 두 각도로 보여 준다: azimuth α(긴 축이 H에서 얼마나 기울었나)와 ellipticity angle χ(타원이 얼마나 둥근가, 어느 쪽으로 도나). 둘은 구 위 점의 경도의 절반, 위도의 절반이다.</p>
+  <div class="eq" data-tex="2\Cb{\alpha} = \operatorname{atan2}(S_2,\ S_1), \qquad \sin 2\Cr{\chi} = \frac{S_3}{\text{DOP}}, \qquad \tan\Cr{\chi} = \pm\frac{\text{짧은 축}}{\text{긴 축}}"></div>
+  <div class="calc">
+    <p class="h">예제: 6절의 상태 (ψ = 30°, φ = 60°)를 polarimeter 화면으로</p>
+    <div class="eq" data-tex="(S_1, S_2, S_3) = (0.500,\ 0.433,\ -0.750): \quad \Cb{\alpha} = \tfrac12\operatorname{atan2}(0.433,\ 0.500) = \tfrac12\,(40.9^\circ) = 20.4^\circ, \qquad \Cr{\chi} = \tfrac12\arcsin(-0.750) = \tfrac12\,(-48.6^\circ) = -24.3^\circ"></div>
+    <div class="mean"><b>→ 뜻.</b> 타원은 H에서 20.4° 기울었고, 짧은 축은 긴 축의 tan 24.3° = 0.45배다. 빼기 부호는 점이 적도 아래, L 쪽에 있다는 뜻이다. linear polarization은 χ = 0(적도 위), R은 χ = +45°(북극)다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 회전 λ/4 + polarizer + detector. 4θ component → 선형(S1, S2), 2θ component → 원(S3). 화면은 점을 azimuth α = ½ atan2(S2, S1)과 ellipticity angle χ = ½ asin(S3/DOP)으로 읽는다.</p>
 </section>
 
 <!-- 9 -->
@@ -302,8 +310,8 @@
     <dt>squeezer</dt><dd>fiber를 눌러 세기를 바꿀 수 있는 waveplate를 만드는 장치.</dd>
   </dl></div>
   <div class="idea"><ul>
-    <li><b>fiber</b>: fiber 전체가 여러 waveplate를 이은 것과 같다. 움직이면 그 waveplate들이 바뀌어 출력 점이 구 위를 떠돈다(실험에서는 13절에서 기록한다). paddle이나 squeezer로 다시 원하는 점에 맞춘다. QKD는 실험마다 먼저 이 calibration을 한다(11장).</li>
-    <li><b>3D 안경</b>: lens마다 λ/4 판 + 선형 polarizer(원 편광 filter). 화면은 왼쪽 눈과 오른쪽 눈 영상을 R과 L로 보낸다. circular polarization은 머리를 기울여도 바뀌지 않아서 선형보다 좋다. lens 반대쪽에서 빛을 보내면 결과가 다르다(그 까닭은 15절 질문 4).</li>
+    <li><b>fiber</b>: fiber 전체가 여러 waveplate를 이은 것과 같다. 움직이면 그 waveplate들이 바뀌어 출력 점이 구 위를 떠돈다(실험에서 기록한다, 13절). paddle이나 squeezer로 다시 원하는 점에 맞춘다. QKD는 실험마다 먼저 이 calibration을 한다(11장).</li>
+    <li><b>3D 안경</b>: lens마다 λ/4 판 + 선형 polarizer(원 편광 filter). 화면은 왼쪽 눈과 오른쪽 눈 영상을 R과 L로 보낸다. circular polarization은 머리를 기울여도 바뀌지 않아서 선형보다 좋다. lens 반대쪽에서 빛을 보내면 결과가 다르다(그 까닭은 11절 질문 4).</li>
   </ul></div>
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch04/paddles.jpg" alt="세 개의 paddle로 된 fiber polarization 조절기"><figcaption>paddle polarization 조절기 (λ/4, λ/2, λ/4).</figcaption></figure>
@@ -378,102 +386,14 @@
   <p class="key"><b>기억할 한 줄.</b> 같은 기준 → 확실, 다른 기준 → 50/50. fidelity F = |⟨φ|ψ⟩|²: 원하는 상태를 conjugate하고, component끼리 곱해서 더하고, 크기를 제곱한다. Stokes 변수 = Pauli matrix의 expected value (이 page의 R에서는 S3 = −⟨σ<sub>y</sub>⟩).</p>
 </section>
 
-<div class="partdiv" id="part-lab"><p class="pt">실험</p><p class="ps">이론을 확인하는 실험: 장비, setup, 절차, 실제 data.</p></div>
+<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
 
 <!-- 11 -->
 <section id="s11">
-  <h2 data-short="실험 장치"><span class="no">11</span>실험 장치 (Lab 1.3)</h2>
-  <div class="stage mapstage">
-    <svg viewBox="0 0 780 170" role="img" aria-label="Lab 1.3 배치: 초록 laser, polarizer, waveplate, 3D 안경, single mode fiber, polarimeter, PC" style="font-family: var(--sans);">
-      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <rect x="16" y="64" width="64" height="26" rx="3" fill="var(--ink)"/><text x="48" y="81" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
-      <path d="M80 77H560" stroke="#3fbf3f" stroke-width="3"/>
-      <rect x="130" y="50" width="16" height="54" rx="3" fill="var(--wash)" stroke="var(--muted)"/><path d="M138 54V100" stroke="var(--sig)" stroke-width="2"/><text x="138" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">polarizer</text>
-      <rect x="220" y="50" width="20" height="54" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M222 98L238 56" stroke="var(--fa)" stroke-width="2"/><text x="230" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">λ/4 or λ/2</text>
-      <rect x="310" y="56" width="44" height="42" rx="8" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="332" y="122" font-size="10.5" text-anchor="middle" fill="var(--muted)">3D 안경 / fiber</text>
-      <rect x="560" y="56" width="70" height="42" rx="8" fill="var(--fa)" opacity="0.85"/><text x="595" y="81" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">PAX1000</text>
-      <path d="M630 77H690" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/><text x="660" y="70" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
-      <rect x="694" y="58" width="70" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="729" y="82" font-size="10.5" text-anchor="middle" fill="var(--ink)">PC</text>
-      <text x="16" y="24" font-size="11" fill="var(--muted)">부품을 하나씩 넣고 빼며 polarimeter 화면을 기록한다. wavelength 설정 600 nm, trace length 1000–10000.</text>
-      <text x="16" y="156" font-size="11" fill="var(--fa)">laser &lt; 1 mW: 켤 때 power meter로 확인, beam은 실험 영역 안에, 직접 보지 않는다.</text>
-    </svg>
-  </div>
-  <div class="photos">
-    <figure class="photo"><img src="assets/img/ch04/setup-polarimeter.jpg" alt="laser, polarizer, polarimeter가 놓인 breadboard"><figcaption>laser와 polarimeter(오른쪽 빨간 상자).</figcaption></figure>
-    <figure class="photo fit"><img src="assets/img/ch04/pax1000.jpg" alt="Thorlabs PAX1000 polarimeter"><figcaption>Thorlabs PAX1000IR1: 회전 waveplate polarimeter(8절).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/fiber-setup.jpg" alt="laser를 single mode fiber에 넣고 polarimeter로 보는 setup"><figcaption>fiber 단계: laser → single mode fiber → polarimeter.</figcaption></figure>
-  </div>
-</section>
-
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="실험 절차"><span class="no">12</span>실험 절차 (Lab 1.3)</h2>
-  <p class="note">측정 순서. 끝낸 단계마다 check 표시를 한다.</p>
-  <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">polarimeter 켜기</label><ul><li>USB 연결, PAX1000 program 실행. wavelength 600 nm (532에 가장 가까운 설정). 보기: polarization 타원 + Poincaré sphere, trace length 1000.</li></ul></li>
-    <li><label><input type="checkbox" data-key="2">방 조명</label><ul><li>power, DOP, S 변수를 기록. 무엇을 뜻하나, 서로 맞나?</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">film polarizer 네 방향</label><ul><li>H, V, D, A로 두고 각각 변수와 화면을 기록.</li></ul></li>
-    <li class="danger"><label><input type="checkbox" data-key="4">초록 laser</label><ul><li>power meter로 &lt; 1 mW 확인 후 polarimeter로 바로 보낸다. 기록.</li><li>선형이 아니면 polarizer를 넣고 최대 투과로 돌린 뒤 기록.</li></ul></li>
-    <li><label><input type="checkbox" data-key="5">λ/4 판 돌리기</label><ul><li>polarizer를 H로. 그 뒤에 λ/4를 넣고 각도마다 기록. 구 위의 trajectory를 설명하라(5절).</li></ul></li>
-    <li><label><input type="checkbox" data-key="6">λ/2 판 돌리기</label><ul><li>같은 방법으로 λ/2. 선이 2θ로 도는가?</li></ul></li>
-    <li><label><input type="checkbox" data-key="7">3D 안경</label><ul><li>linear polarization 초록 beam 앞에 둔다. 양쪽 방향으로 보내고, 돌려 본다. 어떤 부품이 들어 있나? 왜 선형 polarizer를 쓰지 않나?</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">single mode fiber</label><ul><li>laser를 SMF에 넣고 출력 polarization을 본다. fiber를 움직이면? squeezer를 돌려 H로 만든다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="9">저장</label><ul><li>모든 data를 USB나 개인 drive에. 보고서에 data와 설명.</li></ul></li>
-  </ol>
-  <div class="ctl"><button type="button" data-clear-steps>check 모두 지우기</button></div>
-</section>
-
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="실제 polarimeter 화면"><span class="no">13</span>실제 측정: 2025년 Lab 1.3 화면</h2>
-  <p class="note">왼쪽 원 = polarization 타원 (H가 가로), 오른쪽 구 = Poincaré sphere. 아래 숫자(DOP, 방위각, 타원율)도 함께 기록한다.</p>
-  <div class="photos two">
-    <figure class="photo"><img src="assets/img/ch04/pax-room-light.jpg" alt="방 조명: degree of polarization이 낮다"><figcaption>방 조명(polarizer 없음): DOP 10–30%로 흔들린다(학생 기록). 거의 무편광: unpolarized 배경 위의 작은 polarized 부분(7절).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-horizontal.jpg" alt="H polarizer 뒤: 가로 선"><figcaption>polarizer를 H로: 가로 선, 구의 H 점.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-antidiagonal.jpg" alt="polarimeter 화면: A 방향 polarizer 뒤의 빛"><figcaption>polarizer를 A(−45°)로: 기운 선, 적도 위의 한 점(2절, 6절).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-green-laser.jpg" alt="초록 laser pointer: 기운 타원"><figcaption>초록 laser pointer 그대로: 기운 타원(완전한 선형이 아니다).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-qwp38.jpg" alt="λ/4 판 38°: 타원"><figcaption>H 뒤에 λ/4를 38°로: 둥근 타원 (구의 위쪽).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-qwp-trace.jpg" alt="λ/4를 돌릴 때 구 위의 8자 trajectory"><figcaption>λ/4를 돌리며 trace를 남긴 화면: 5절 그림의 8자와 같다. 이 화면은 wavelength 설정이 980 nm였다. 맞는 설정은 532 nm에 가장 가까운 600 nm다(12절).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-hwp-trace.jpg" alt="λ/2를 돌릴 때 적도 위 trajectory"><figcaption>λ/2를 돌릴 때: 선이 돌고, 점은 적도 위를 움직인다.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-3d-glasses.jpg" alt="3D 안경을 통과한 빛의 polarimeter 화면"><figcaption>초록 laser를 3D 안경 한쪽에 통과시킨 빛: 원에 가까운 타원(9절).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-fiber-coil.jpg" alt="감은 fiber를 움직일 때 구 위를 마구 떠도는 trajectory"><figcaption>감은 single mode fiber를 움직일 때: 점이 구 전체를 떠돈다(9절).</figcaption></figure>
-  </div>
-</section>
-
-<!-- 14 -->
-<section id="s14">
-  <h2 data-short="data 분석"><span class="no">14</span>data 분석</h2>
-  <p class="note">표의 숫자는 예시다. 자기 값으로 바꾸면 바로 계산된다.</p>
-  <div class="tbl datain"><table>
-    <caption>A. Malus 법칙: polarizer 각도와 power (µW)</caption>
-    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
-    <tbody>
-      <tr><td>θ (°)</td><td><input type="number" id="m_a0" value="0" step="any"></td><td><input type="number" id="m_a1" value="30" step="any"></td><td><input type="number" id="m_a2" value="45" step="any"></td><td><input type="number" id="m_a3" value="60" step="any"></td><td><input type="number" id="m_a4" value="90" step="any"></td><td><input type="number" id="m_a5" value="120" step="any"></td><td><input type="number" id="m_a6" value="150" step="any"></td></tr>
-      <tr><td>P</td><td><input type="number" id="m_p0" value="402" step="any"></td><td><input type="number" id="m_p1" value="318" step="any"></td><td><input type="number" id="m_p2" value="226" step="any"></td><td><input type="number" id="m_p3" value="125" step="any"></td><td><input type="number" id="m_p4" value="22" step="any"></td><td><input type="number" id="m_p5" value="73" step="any"></td><td><input type="number" id="m_p6" value="276" step="any"></td></tr>
-    </tbody>
-  </table></div>
-  <div class="stage">
-    <canvas id="cv11" aria-label="polarizer 각도에 따른 power와 맞춘 cos² 곡선"></canvas>
-    <div class="read" id="r11" aria-live="polite"></div>
-  </div>
-  <div class="tbl datain"><table>
-    <caption>B. 여섯 방향의 power로 Stokes (같은 단위)</caption>
-    <thead><tr><th>I<sub>H</sub></th><th>I<sub>V</sub></th><th>I<sub>D</sub></th><th>I<sub>A</sub></th><th>I<sub>R</sub></th><th>I<sub>L</sub></th><th>결과</th></tr></thead>
-    <tbody><tr><td><input type="number" id="s_h" value="0.82" step="any"></td><td><input type="number" id="s_v" value="0.18" step="any"></td><td><input type="number" id="s_d" value="0.61" step="any"></td><td><input type="number" id="s_a" value="0.39" step="any"></td><td><input type="number" id="s_r" value="0.55" step="any"></td><td><input type="number" id="s_l" value="0.45" step="any"></td><td class="out" id="s_out"></td></tr></tbody>
-  </table></div>
-  <div class="ctl"><button type="button" id="b11reset">예시 값으로 되돌리기</button></div>
-  <p class="note">R, L 세기는 λ/4 @ 45° 뒤에 H, V polarizer로 측정한다(3절). 방위각 = ½ atan2(S2, S1), 타원율각 = ½ asin(S3/DOP).</p>
-  <p class="key"><b>기억할 한 줄.</b> Malus 맞춤으로 polarizer의 소광비를, 여섯 세기로 Stokes와 DOP를 구해 polarimeter 값과 비교한다.</p>
-</section>
-
-<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
-
-<!-- 15 -->
-<section id="s15">
-  <h2 data-short="생각해 볼 질문"><span class="no">15</span>생각해 볼 질문</h2>
+  <h2 data-short="생각해 볼 질문"><span class="no">11</span>생각해 볼 질문</h2>
   <ol class="plain">
-    <li>방 조명의 DOP가 0이 아니라 10–30%로 나온다. 무엇 때문일까?</li>
-    <li>초록 laser pointer의 polarization이 완전한 선형이 아닌 이유는? (1장의 DPSS 구조를 떠올려 보라)</li>
+    <li>방 조명은 대부분 unpolarized인데도 polarimeter를 대면 DOP가 0보다 크게 나온다. polarized 부분은 어디서 올까(창문이나 반짝이는 표면의 반사를 떠올려 보라)? D polarized 25%와 unpolarized 75%인 빛이라면 (S1, S2, S3)와 DOP는 얼마이고, 점은 어디에 있나(7절)?</li>
+    <li>초록 DPSS pointer(1장)는 빛을 birefringent crystal(Nd:YVO₄, KTP)에 통과시키므로, 출력이 완전한 선형이 아닐 수 있다. J = (cos 20°, i sin 20°)라고 하자. 6절로 (S1, S2, S3)를 구하라: 점은 R에 가까운가, L에 가까운가? 어떤 waveplate를, 빠른 축을 몇 도로 두면 다시 linear polarization이 되나(3절, 5절)?</li>
     <li>λ/4를 돌릴 때 구 위의 trajectory가 왜 8자인지, 축이 2θ로 돈다는 사실로 설명하라.</li>
     <li>3D 안경을 laser가 들어오는 방향과 반대로 돌려 놓으면 결과가 왜 달라지나?</li>
     <li>QKD 장비는 fiber를 쓰는데, 왜 실험 중에 fiber를 건드리면 안 되나? 건드렸다면 무엇을 다시 해야 하나?</li>
@@ -483,9 +403,9 @@
   </ol>
 </section>
 
-<!-- 16 -->
-<section id="s16">
-  <h2 data-short="정리와 약자 사전"><span class="no">16</span>정리와 약자 사전</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="정리와 약자 사전"><span class="no">12</span>정리와 약자 사전</h2>
   <div class="tbl"><table>
     <caption>한눈에 보기</caption>
     <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
@@ -498,7 +418,7 @@
       <tr><td>Jones → Stokes</td><td>S1 = |a|² − |b|², S2 = 2 Re(a*b), S3 = 2 Im(ab*)</td><td>실험실 각도 θ → 구 위 2θ, H와 V는 정반대</td></tr>
       <tr><td>부분 polarization</td><td>incoherent 부분의 Stokes vector를 더한다</td><td>H 20% + unpolarized 80%: DOP 0.2</td></tr>
       <tr><td>Poincaré</td><td>waveplate = 축 2θ 둘레 Γ 회전</td><td>λ/4 회전: 8자 trajectory</td></tr>
-      <tr><td>polarimeter</td><td>회전 λ/4: 4θ → S1, S2, 2θ → S3</td><td>R: 2θ 항만, 실험: 방 조명 DOP 10–30% (13절)</td></tr>
+      <tr><td>polarimeter</td><td>회전 λ/4: 4θ → S1, S2, 2θ → S3</td><td>R: 2θ 항만, 6절 상태의 화면: α = 20.4°, χ = −24.3°</td></tr>
       <tr><td>qubit</td><td>P(m) = |⟨m|ψ⟩|²</td><td>D를 H/V로: 50/50</td></tr>
       <tr><td>fidelity</td><td>F = |⟨φ|ψ⟩|²: 원하는 상태를 conjugate, 곱해서 더하고, 제곱</td><td>D를 원했는데 H: ½, R을 원했는데 R: 1 (conjugate 없이는 0)</td></tr>
     </tbody>
@@ -511,6 +431,39 @@
     <dt>PBS</dt><dd>polarizing beam splitter.</dd>
     <dt>SMF</dt><dd>single mode fiber.</dd>
   </dl></div>
+</section>
+
+<div class="partdiv" id="part-lab"><p class="pt">실험</p><p class="ps">실험에서 무엇을 어떻게 재는지, 장비 구성과 실제 결과.</p></div>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="실험: polarization"><span class="no">13</span>실험: polarization</h2>
+  <p>1주 실험이다. 회전 waveplate polarimeter(8절)가 초록 laser beam의 polarization을 Poincaré sphere 위의 점으로 읽는 동안, polarizer, waveplate, 3D 안경, single mode fiber를 하나씩 beam에 넣는다. Malus 법칙과 polarizer(2절), 구의 회전으로서의 waveplate(3절, 5절), 실험실 각도가 구 위에서 두 배가 되는 것(6절), 부분 polarization(7절), fiber와 3D 안경(9절)을 확인한다.</p>
+  <div class="howto"><p class="tag">어떻게</p><ol>
+    <li>polarimeter를 방 조명에, 그다음 아무것도 거치지 않은 초록 laser에 대고 DOP와 구 위의 점을 읽는다(7절).</li>
+    <li>polarizer를 H, V, D, A로 둔다: 점은 적도 위의 네 점으로, polarizer 각도의 두 배만큼씩 떨어져 옮겨 가야 한다(2절, 6절).</li>
+    <li>H polarizer 뒤에서 λ/4 판을, 그다음 λ/2 판을 돌리며 점의 trajectory를 기록한다(5절).</li>
+    <li>beam을 3D 안경 한쪽 lens에 앞에서, 그리고 뒤에서 통과시킨다(9절).</li>
+    <li>laser를 single mode fiber에 넣고 fiber를 움직인 뒤, paddle이나 squeezer로 출력을 다시 H로 맞춘다(9절).</li>
+  </ol></div>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 170" role="img" aria-label="실험 장치: 초록 laser, polarizer, waveplate, 그다음 3D 안경이나 single mode fiber, polarimeter, PC" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="16" y="64" width="64" height="26" rx="3" fill="var(--ink)"/><text x="48" y="81" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
+      <path d="M80 77H560" stroke="#3fbf3f" stroke-width="3"/>
+      <rect x="130" y="50" width="16" height="54" rx="3" fill="var(--wash)" stroke="var(--muted)"/><path d="M138 54V100" stroke="var(--sig)" stroke-width="2"/><text x="138" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">polarizer</text>
+      <rect x="220" y="50" width="20" height="54" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M222 98L238 56" stroke="var(--fa)" stroke-width="2"/><text x="230" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">λ/4 또는 λ/2</text>
+      <rect x="310" y="56" width="44" height="42" rx="8" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="332" y="122" font-size="10.5" text-anchor="middle" fill="var(--muted)">3D 안경 / fiber</text>
+      <rect x="560" y="56" width="70" height="42" rx="8" fill="var(--fa)" opacity="0.85"/><text x="595" y="81" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">PAX1000</text><text x="595" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">polarimeter (8절)</text>
+      <path d="M630 77H690" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/><text x="660" y="70" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
+      <rect x="694" y="58" width="70" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="729" y="82" font-size="10.5" text-anchor="middle" fill="var(--ink)">PC</text>
+      <text x="16" y="24" font-size="11" fill="var(--muted)">부품을 하나씩 beam에 넣는다. polarimeter는 상태마다 타원과 구 위의 점으로 보여 준다.</text>
+      <text x="16" y="156" font-size="11" fill="var(--fa)">laser &lt; 1 mW: beam은 실험 영역 안에 두고, 직접 보지 않는다.</text>
+    </svg>
+  </div>
+  <div class="photos" style="grid-template-columns: minmax(0, 620px);">
+    <figure class="photo"><img src="assets/img/ch04/pax-qwp-trace.jpg" alt="polarimeter 화면: H polarizer 뒤에서 λ/4 판을 돌릴 때 Poincaré sphere 위에 남은 8자 trajectory" style="height: auto;"><figcaption><b>실제 결과</b> (2025년 수업 기록): H polarizer 뒤에서 λ/4 판을 손으로 돌렸다. 점이 5절의 8자를 그린다: H에서 엇갈리는 두 고리가 위로는 R 쪽, 아래로는 L 쪽까지 가고, 화면의 DOP는 98%다. 이 화면은 wavelength 설정이 532 nm가 아니라 980 nm였으므로 숫자는 대략의 값이다.</figcaption></figure>
+  </div>
 </section>
 </main>
 </div>

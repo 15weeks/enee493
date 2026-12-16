@@ -119,3 +119,21 @@ print(f"§9: B_Φ = Φ0/A_eff: 1 µT/Φ0 ↔ A_eff = {PHI0/1e-6*1e12:.0f} µm² 
 print(f"§9: B_Φ = 1 µT/Φ0, {cal:.3f} V/Φ0 → {1/cal:.3f} µT/V; 0.1 V_pp → {0.1/cal*1e3:.0f} nT_pp")
 # 10절: L_J와 전류 비 / §10: L_J and the current ratio
 print(f"§10: I_c = 20 µA: L_J = Φ0/(2π I_c) = {PHI0/(2*math.pi*Ict*1e-6)*1e12:.2f} pH; 20 µA / 30 nA = {20e-6/30e-9:.0f}")
+
+print("\n=== 실험 절에서 이론으로 옮긴 숫자 (2026-12-16 오후) / numbers moved from the lab into theory (2026-12-16 afternoon) ===")
+# 1절: 규소 diode 온도계, diode 식 (E_g = 1.17 eV, 300 K에서 0.52 V, 일정 전류; 예시 값) / §1: silicon diode thermometer, diode equation (example values)
+Egt, Tr, Vr = 1.17, 300.0, 0.52
+Ct = (Egt - Vr) / (2 * k * Tr) - 2.5 * math.log(Tr)     # C = ln α − ln I_f
+Vt = lambda T: Egt - 2 * k * T * (Ct + 2.5 * math.log(T))
+dVt_ = lambda T: -2 * k * (Ct + 2.5 * math.log(T) + 2.5)
+V77 = Vt(77.0)
+print(f"§1 diode: E_g = {Egt} eV, V(300 K) = {Vr} V → C = {Ct:.3f}; V(77 K) = {V77:.4f} V; dV/dT = {1e3*dVt_(300):.3f} mV/K (300 K), {1e3*dVt_(77):.3f} mV/K (77 K); line {1e3*(V77 - Vr)/(77 - 300):.3f} mV/K")
+Tline = lambda v: Tr + (v - Vr) * (77.0 - Tr) / (V77 - Vr)
+for Ttrue in (90.0, 150.0, 200.0):
+    v = Vt(Ttrue)
+    print(f"    true {Ttrue:.0f} K: V = {v:.4f} V → two-point line reads {Tline(v):.1f} K ({Tline(v) - Ttrue:+.1f} K)")
+# 5절: modulation coil의 M과 V–Φ 주기 (M = 30 pH, 예시 값) / §5: modulation-coil M and the V–Φ period (example value)
+Mt = 30e-12
+print(f"§5: M = 30 pH → one V–Φ period ΔI = Φ0/M = {PHI0/Mt*1e6:.2f} µA; Φ0/2 → {PHI0/Mt/2*1e6:.2f} µA; {Mt/PHI0*1e-6:.4f} Φ0 per µA")
+# 14절 질문: 지구 magnetic field 50 µT, B_Φ = 1 µT/Φ0 / §14 question: Earth's 50 µT with B_Φ = 1 µT/Φ0
+print(f"Q: 50 µT / (1 µT/Φ0) = {50/1:.0f} Φ0")

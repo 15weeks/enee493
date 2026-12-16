@@ -130,5 +130,27 @@ P("§6 lab budget for S1: cos²10° × 0.82", round(math.cos(math.radians(10)) *
 dnu20 = 2.99792458e8 * 20e-9 / 810e-9 ** 2
 P("§9 ideal dip: 20 nm → Δν (THz), FWHM (fs); M at φ = 22.5°", (round(dnu20 / 1e12, 3), round(0.441 / dnu20 * 1e15, 1), round(math.cos(math.radians(45)) ** 2, 3)))
 
+# 11절 (실험에서 이론으로, 2026-12-16 오후): dip 폭 → bandwidth, 깊이의 Poisson 오차 (교과서 숫자)
+# §11 (lab → theory, 2026-12-16 afternoon): dip width → bandwidth, Poisson error of the depth (textbook numbers)
+c0, lam11, w11 = 2.99792458e8, 810e-9, 20e-6
+for k11 in (1, 2):
+    dt = k11 * w11 / c0; dnu = 0.441 / dt
+    P(f"§11 w = 20 µm stage, k = {k11}: delay FWHM (fs), Δν_eff (THz), Δλ_eff (nm)", (round(dt * 1e15, 1), round(dnu / 1e12, 2), round(lam11 ** 2 * dnu / c0 * 1e9, 2)))
+P("§11 20 nm filter: delay FWHM (fs), path (µm)", (round(0.441 / dnu20 * 1e15, 1), round(c0 * 0.441 / dnu20 * 1e6, 2)))
+Cf, Cd = 1000, 200
+V11 = 1 - Cd / Cf
+sV = (Cd / Cf) * math.sqrt(1 / Cd + 1 / Cf)                 # V = 1 − C_dip/C_far 의 오차 전파 / error propagation of V = 1 − C_dip/C_far
+sV_old = V11 * math.sqrt(Cf + Cd) / (Cf - Cd)               # 옛 실험 절의 근사 (분모의 C_far 상관을 무시) / old lab approximation (ignores C_far in the denominator)
+P("§11 C_far = 1000, C_dip = 200: V, σ_V exact, σ_V old approx, (V − 0.5)/σ_V", (V11, round(sV, 4), round(sV_old, 4), round((V11 - 0.5) / sV, 1)))
+# 몬테카를로 확인 / Monte Carlo check
+rng = np.random.default_rng(1)
+vs = 1 - rng.poisson(Cd, 200000) / rng.poisson(Cf, 200000)
+P("§11 Monte Carlo σ_V (200k draws)", round(float(vs.std()), 4))
+P("§11 scan time: 50 points × 1 s (s)", 50 * 1)
+# 14절 새 문제 (11절 연습): 폭 30 µm, k = 2, 900과 150 / §14 new question (practice for §11): width 30 µm, k = 2, 900 and 150
+dtq = 2 * 30e-6 / c0; dnuq = 0.441 / dtq
+Vq = 1 - 150 / 900; sVq = (150 / 900) * math.sqrt(1 / 150 + 1 / 900)
+P("§14 question: delay FWHM (fs), Δν (THz), Δλ (nm); V, σ_V", (round(dtq * 1e15, 1), round(dnuq / 1e12, 2), round(lam11 ** 2 * dnuq / c0 * 1e9, 2), round(Vq, 3), round(sVq, 4)))
+
 for k, v in out:
     print(f"{k:70s} {v}")

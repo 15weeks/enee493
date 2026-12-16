@@ -16,9 +16,9 @@
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 1 · PART I</p>
   <h1>Light &amp; Measurement</h1>
   <p class="topic">The basics: how a laser makes light, photon energy and photon rate, detectors, ND filters, lenses, signals in time</p>
-  <p class="lead">Quantum-optics experiments often start with a milliwatt laser and end up counting single photons, a change in intensity of more than 10¹². This chapter covers the physics of the tools for crossing that range: how a laser makes light, the energy of one photon, how a detector turns light into current, how ND filters and lenses dim and focus a beam, and how a detector signal looks in time. Move the figures yourself and check the numbers in the grey boxes. The lab part (§8–11) covers laser safety, the setup, the procedure and the analysis of real recordings.</p>
+  <p class="lead">Quantum-optics experiments often start with a milliwatt laser and end up counting single photons, a change in intensity of more than 10¹². This chapter covers the physics of the tools for crossing that range: how a laser makes light, the energy of one photon, how a detector turns light into current, how ND filters and lenses dim and focus a beam, and how a detector signal looks in time. Move the figures yourself and check the numbers in the grey boxes. The last section (§10) says what the experiment measures and how.</p>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 222" role="img" aria-label="Chapter map: laser, dim and focus, measure, look in time. Below: the photon-number ladder and the lab part." style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 222" role="img" aria-label="Chapter map: laser, dim and focus, measure, look in time. Below: the photon-number ladder and the lab section." style="font-family: var(--sans);">
       <defs><marker id="m1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
       <g transform="translate(0,-34)">
@@ -28,7 +28,7 @@
       <a href="#s7"><g transform="translate(598,0)"><rect y="70" width="166" height="104" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="18" y="82" width="130" height="44" rx="4" fill="var(--wash)"/><path d="M24 116H50V92H84V116H118V92H142" fill="none" stroke="var(--sig)" stroke-width="2"/><text x="83" y="140" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Look in time</text><text x="83" y="160" font-size="10.5" text-anchor="middle" fill="var(--sig)">oscilloscope §7</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M180 122H208" marker-end="url(#m1-arrow)"/><path d="M374 122H402" marker-end="url(#m1-arrow)"/><path d="M568 122H596" marker-end="url(#m1-arrow)"/></g>
       <a href="#s1"><rect x="16" y="190" width="536" height="54" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="284" y="213" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">1 mW (532 nm) = 2.7×10¹⁵ photons/s → OD 8 → 2.7×10⁷ /s</text><text x="284" y="233" font-size="10.5" text-anchor="middle" fill="var(--muted)">photon-number ladder · §1, §3 → chapter 3 counts photons one by one</text></a>
-      <a href="#s8"><rect x="568" y="190" width="196" height="54" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="666" y="213" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Lab part · §8–11</text><text x="666" y="233" font-size="10.5" text-anchor="middle" fill="var(--muted)">safety · setup · procedure · data</text></a>
+      <a href="#s10"><rect x="568" y="190" width="196" height="54" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="666" y="213" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Lab · §10</text><text x="666" y="233" font-size="10.5" text-anchor="middle" fill="var(--muted)">power · ND filters · scope signals</text></a>
       </g>
     </svg>
   </div>
@@ -54,7 +54,7 @@
     <div class="eq" data-tex="\dot N_0 = \frac{\Cb{10^{-3}\,\text{W}}}{\Cg{3.73\times10^{-19}\,\text{J}}} = 2.68\times10^{15}\ \text{/s}"></div>
     <p>OD 8 is one part in 10⁸. The spacing is the inverse; the distance is that time times the speed of light.</p>
     <div class="eq" data-tex="\dot N = 2.68\times10^{15}\times10^{-8} = 2.68\times10^{7}\ \text{/s} \quad\Rightarrow\quad \Delta t = 37.3\ \text{ns}, \quad \Delta z = 11.2\ \text{m}"></div>
-    <div class="mean"><b>→ Meaning.</b> Photons are 11 m apart on average. A 0.2 m interferometer holds 0.018 photons on average: it is almost always empty. This is the starting point of chapter 3, "interference of single photons". But 2.7×10⁷/s is still more than a silicon SPD can take (about 3×10⁶/s, chapter 3 §3). What dims it further? See question 1 in §12.</div>
+    <div class="mean"><b>→ Meaning.</b> Photons are 11 m apart on average. A 0.2 m interferometer holds 0.018 photons on average: it is almost always empty. This is the starting point of chapter 3, "interference of single photons". But 2.7×10⁷/s is still more than a silicon SPD can take (about 3×10⁶/s, chapter 3 §3). What dims it further? See question 1 in §8.</div>
   </div>
   <div class="stage">
     <div class="guide">
@@ -241,7 +241,12 @@
     <div class="eq" data-tex="\Cg{T} = \frac{\Co{0.120\ \mu\text{W}}}{\Cb{1.00\ \text{mW}}} = 1.20\times10^{-4} \quad\Rightarrow\quad \Cr{\text{OD}} = -\log_{10}(1.20\times10^{-4}) = 3.92"></div>
     <p>The second filter measures OD 4.05. Stacked, the ODs add:</p>
     <div class="eq" data-tex="\Cr{\text{OD}_{\text{total}}} = 3.92 + 4.05 = 7.97 \quad\Rightarrow\quad \Co{P_{\text{out}}} = 1.00\ \text{mW}\times10^{-7.97} = 10.7\ \text{pW}"></div>
-    <div class="mean"><b>→ Meaning.</b> A filter labelled ND4 is not exactly OD 4 (here 3.92 and 4.05), and the OD also depends on wavelength. So each filter is measured on its own. The stack leaves only about 10 pW, too little for a power meter, so its OD is predicted by adding the measured values. The lab measures this in §11.</div>
+    <div class="mean"><b>→ Meaning.</b> A filter labelled ND4 is not exactly OD 4 (here 3.92 and 4.05), and the OD also depends on wavelength. So each filter is measured on its own. The stack leaves only about 10 pW, too little for a power meter, so its OD is predicted by adding the measured values. The lab measures this (§10).</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: the error of a measured OD (each power known to 1%)</p>
+    <div class="eq" data-tex="\delta(\Cr{\text{OD}}) = \frac{1}{\ln 10}\sqrt{\left(\frac{\delta \Cb{P_{\text{in}}}}{\Cb{P_{\text{in}}}}\right)^{2} + \left(\frac{\delta \Co{P_{\text{out}}}}{\Co{P_{\text{out}}}}\right)^{2}} = 0.434\times\sqrt{0.01^{2} + 0.01^{2}} = 0.006"></div>
+    <div class="mean"><b>→ Meaning.</b> OD = −log₁₀(P<sub>out</sub>/P<sub>in</sub>), so each relative power error becomes an OD error divided by ln 10, and the two add in quadrature. δP is the spread of repeated readings (for example three). A stack of two filters adds their OD errors in quadrature too: 0.006 × √2 = 0.009.</div>
   </div>
   <div class="stage">
     <div class="guide">
@@ -278,7 +283,7 @@
     <div class="eq" data-tex="\frac{1}{\Cr{s'}} = \frac{1}{\Cb{50}} - \frac{1}{\Cg{75}} \Rightarrow \Cr{s'} = 150\ \text{mm}, \qquad M = -\frac{150}{75} = -2"></div>
     <p class="h">EXAMPLE 2: a 2 mm green beam focused by f = 25 mm</p>
     <div class="eq" data-tex="2w_0 = \frac{4\times532\ \text{nm}\times\Cb{25\ \text{mm}}}{\pi\times\Co{2\ \text{mm}}} = 8.5\ \mu\text{m}"></div>
-    <div class="mean"><b>→ Meaning.</b> A real, inverted image twice the size. And 1 mW focused to 8.5 µm is what happens in the eye in §8. Coupling light into a fiber core (the collimator) uses this small spot too.</div>
+    <div class="mean"><b>→ Meaning.</b> A real, inverted image twice the size. And 1 mW focused to 8.5 µm is what happens in the eye (end of this section). Coupling light into a fiber core (the collimator) uses this small spot too.</div>
   </div>
   <div class="stage">
     <div class="guide">
@@ -298,6 +303,37 @@
     <canvas id="cv8" aria-label="Thin-lens ray diagram: object, three rays and image; or a parallel beam focused at the focal point"></canvas>
     <div class="read" id="r8" aria-live="polite"></div>
   </div>
+  <h3 id="s6b" data-short="Why 1 mW hurts the eye">The eye is a lens too: why 1 mW can hurt</h3>
+  <div class="abbr"><p class="tag">ABBREVIATIONS</p><dl>
+    <dt>NIR</dt><dd><b>near infrared</b>. Invisible, but it reaches the retina. 810 nm and 800 nm are here.</dd>
+    <dt>ANSI Z136.1</dt><dd>The laser-safety standard of the <b>American National Standards Institute</b>. Classes 1, 2, 3R, 3B, 4.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\frac{\Cr{I_{\text{retina}}}}{\Cb{I_{\text{cornea}}}} \approx \left(\frac{d_{\text{beam}}}{d_{\text{spot}}}\right)^{2}"></div>
+  <ul class="legend"><li><b class="c-fa">I<sub>retina</sub></b> intensity at the retina (W/cm²)</li><li><b class="c-sig">I<sub>cornea</sub></b> intensity entering the eye</li><li><b>d</b> beam diameter, retinal spot diameter</li></ul>
+  <p class="say">In words: the eye's lens focuses a parallel beam to one point on the retina, just like the focusing view above. A diameter 100× smaller means 10⁴× the intensity.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 1 mW in a 2 mm beam entering the eye</p>
+    <div class="eq" data-tex="\Cb{I_{\text{cornea}}} = \frac{10^{-3}\ \text{W}}{\pi\,(0.1\ \text{cm})^2} = 0.032\ \tfrac{\text{W}}{\text{cm}^2} \quad\Rightarrow\quad \Cr{I_{\text{retina}}} = \frac{10^{-3}\ \text{W}}{\pi\,(10\ \mu\text{m})^2} = 318\ \tfrac{\text{W}}{\text{cm}^2}"></div>
+    <div class="mean"><b>→ Meaning.</b> Even with a generous 20 µm retinal spot, that is 10⁴×, or 3000 times sunlight on the ground (about 0.1 W/cm²). The real spot can be smaller (the focusing formula above gives a few µm).</div>
+  </div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 200" role="img" aria-label="A parallel laser beam is focused by the eye's lens to a point on the retina" style="font-family: var(--sans);">
+      <rect x="16" y="86" width="250" height="18" fill="#3fbf3f" opacity="0.55"/>
+      <text x="20" y="74" font-size="12" fill="var(--ink)" font-weight="600">2 mm beam · 0.032 W/cm²</text>
+      <circle cx="400" cy="95" r="70" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>
+      <ellipse cx="344" cy="95" rx="9" ry="28" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/>
+      <path d="M266 86L344 86L468 95L344 104L266 104Z" fill="#3fbf3f" opacity="0.35"/>
+      <path d="M344 86L468 95M344 104L468 95" stroke="#2e9e2e" stroke-width="1.5"/>
+      <circle cx="468" cy="95" r="5" fill="var(--fa)"/>
+      <text x="300" y="140" font-size="11" text-anchor="middle" fill="var(--sig)">eye's lens →</text>
+      <text x="490" y="60" font-size="12" font-weight="700" fill="var(--fa)">retinal spot ≈ 20 µm</text>
+      <text x="490" y="78" font-size="12" font-weight="700" fill="var(--fa)">318 W/cm² (×10⁴)</text>
+      <text x="490" y="120" font-size="11" fill="var(--muted)">compare: sunlight ≈ 0.1 W/cm²</text>
+      <text x="490" y="138" font-size="11" fill="var(--muted)">blink reflex ≈ 0.25 s (what Class 2 relies on)</text>
+      <text x="16" y="190" font-size="11" fill="var(--muted)">NIR (810 nm) follows the same path to the retina, but it is invisible, so you never blink.</text>
+    </svg>
+  </div>
+  <p class="say">Laser-safety classes (ANSI Z136.1) follow from this, by CW output power. Class 2 is visible light up to 1 mW, where the blink reflex (about 0.25 s) protects the eye. Class 3R reaches 5 mW, Class 3B 0.5 W, and Class 4 is above that. Direct and mirror-reflected Class 3B beams injure the eye. Invisible NIR gets no blink at all, so an 810 nm beam is more dangerous than a green one of the same power.</p>
   <p class="key"><b>One line to remember.</b> 1/s + 1/s′ = 1/f. Parallel light focuses at f to 4λf/(πD). That is why it fits into a fiber, and why it is dangerous to the eye.</p>
 </section>
 
@@ -364,227 +400,30 @@
     <canvas id="cv9" aria-label="Chopped light (dashed) and the TIA output voltage (blue)"></canvas>
     <div class="read" id="r9" aria-live="polite"></div>
   </div>
-  <p class="say">The lab measures a real detector signal, its offset and its noise in §11.</p>
+  <p class="say">The lab records a real detector signal, its offset and its noise (§10).</p>
   <p class="key"><b>One line to remember.</b> V = R<sub>f</sub>·R·P. More gain means slower and easier to saturate. Record the no-light offset first and subtract it.</p>
-</section>
-
-<div class="partdiv" id="part-lab"><p class="pt">Lab</p><p class="ps">The experiment that goes with the theory: equipment, setup, procedure and real data.</p></div>
-
-<!-- 8 -->
-<section id="s8">
-  <h2 data-short="Laser safety"><span class="no">8</span>Laser safety</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>1 mW is ten thousand times weaker than a light bulb (tens of W). Why can it hurt your eye?</p></div>
-  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>ANSI Z136.1</dt><dd>The laser-safety standard of the <b>American National Standards Institute</b>. Classes 1, 2, 3R, 3B, 4.</dd>
-    <dt>NIR</dt><dd><b>near infrared</b>. Invisible but reaches the retina. 810 nm and 800 nm are here.</dd>
-    <dt>specular</dt><dd>Mirror-like reflection. Watches, rings and metal tools send the beam somewhere unexpected.</dd>
-  </dl></div>
-  <div class="eq" data-tex="\frac{\Cr{I_{\text{retina}}}}{\Cb{I_{\text{cornea}}}} \approx \left(\frac{d_{\text{beam}}}{d_{\text{spot}}}\right)^{2}"></div>
-  <ul class="legend"><li><b class="c-fa">I<sub>retina</sub></b> intensity at the retina (W/cm²)</li><li><b class="c-sig">I<sub>cornea</sub></b> intensity entering the eye</li><li><b>d</b> beam diameter, retinal spot diameter</li></ul>
-  <p class="say">In words: the eye's lens focuses a parallel beam to one point on the retina. A diameter 100× smaller means 10⁴× the intensity.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: 1 mW in a 2 mm beam entering the eye</p>
-    <div class="eq" data-tex="\Cb{I_{\text{cornea}}} = \frac{10^{-3}\ \text{W}}{\pi\,(0.1\ \text{cm})^2} = 0.032\ \tfrac{\text{W}}{\text{cm}^2} \quad\Rightarrow\quad \Cr{I_{\text{retina}}} = \frac{10^{-3}\ \text{W}}{\pi\,(10\ \mu\text{m})^2} = 318\ \tfrac{\text{W}}{\text{cm}^2}"></div>
-    <div class="mean"><b>→ Meaning.</b> Even with a generous 20 µm retinal spot, that is 10⁴×, or 3000 times sunlight on the ground (about 0.1 W/cm²). The real spot can be smaller (§6 gives a few µm).</div>
-  </div>
-  <div class="stage mapstage short">
-    <svg viewBox="0 0 780 200" role="img" aria-label="A parallel laser beam is focused by the eye's lens to a point on the retina" style="font-family: var(--sans);">
-      <rect x="16" y="86" width="250" height="18" fill="#3fbf3f" opacity="0.55"/>
-      <text x="20" y="74" font-size="12" fill="var(--ink)" font-weight="600">2 mm beam · 0.032 W/cm²</text>
-      <circle cx="400" cy="95" r="70" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>
-      <ellipse cx="344" cy="95" rx="9" ry="28" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/>
-      <path d="M266 86L344 86L468 95L344 104L266 104Z" fill="#3fbf3f" opacity="0.35"/>
-      <path d="M344 86L468 95M344 104L468 95" stroke="#2e9e2e" stroke-width="1.5"/>
-      <circle cx="468" cy="95" r="5" fill="var(--fa)"/>
-      <text x="300" y="140" font-size="11" text-anchor="middle" fill="var(--sig)">eye's lens →</text>
-      <text x="490" y="60" font-size="12" font-weight="700" fill="var(--fa)">retinal spot ≈ 20 µm</text>
-      <text x="490" y="78" font-size="12" font-weight="700" fill="var(--fa)">318 W/cm² (×10⁴)</text>
-      <text x="490" y="120" font-size="11" fill="var(--muted)">compare: sunlight ≈ 0.1 W/cm²</text>
-      <text x="490" y="138" font-size="11" fill="var(--muted)">blink reflex ≈ 0.25 s (what Class 2 relies on)</text>
-      <text x="16" y="190" font-size="11" fill="var(--muted)">NIR (810 nm) follows the same path to the retina, but it is invisible, so you never blink.</text>
-    </svg>
-  </div>
-  <div class="stage">
-    <div class="guide">
-      <p class="tag">THINGS TO TRY</p>
-      <ol class="try">
-        <li>Click each laser in our lab: its class and the rules for using it appear.</li>
-        <li>405 nm and 810 nm are both Class 3B. 810 nm is also invisible.</li>
-      </ol>
-    </div>
-    <div class="ctl"><div class="seg" id="g4"><span>laser</span><button type="button" data-v="g532" aria-pressed="false">532</button><button type="button" data-v="ff650" aria-pressed="false">650 fault finder</button><button type="button" data-v="g520" aria-pressed="false">520</button><button type="button" data-v="v405" aria-pressed="true">405</button><button type="button" data-v="ir810" aria-pressed="false">810</button><button type="button" data-v="q800" aria-pressed="false">QKD 800</button></div></div>
-    <canvas id="cv4" aria-label="Laser-class regions and the maximum power of each laser in our lab"></canvas>
-    <div class="read" id="r4" aria-live="polite"></div>
-    <p class="note">Class limits follow the ANSI Z136.1 laser-safety standard.</p>
-  </div>
-  <div class="warn">
-    <p class="tag">LASER-SAFETY RULES IN THE LAB</p>
-    <ol class="plain">
-      <li>Turn on every laser <b>with a power meter in front of it</b>. Set the power before doing anything else.</li>
-      <li>Even below 1 mW, keep <b>every beam confined to the setup</b>. A beam-blocking enclosure surrounds the experiment.</li>
-      <li>View beams with <b>cards, a phone camera or a digital camera</b>. Never put specular objects (watches, rings, metal tools) in the beam.</li>
-      <li>Never look into a beam. Wear eyewear if your head must go down to beam height.</li>
-      <li>Fault finder: <b>connect before switching on, switch off before disconnecting</b>. Never look into a live fiber end.</li>
-      <li>Equipment safety: during alignment the SPD is <b>switched off and unplugged</b>. Turn it on only after confirming the alignment laser is off. Switch it off at once if the count exceeds 3×10⁶/s (permanent damage).</li>
-    </ol>
-  </div>
-  <div class="photos two">
-    <figure class="photo"><img src="assets/img/ch01/fault-finder.jpg" alt="Aligning a collimator with a red fault finder connected to the fiber"><figcaption>Aligning a collimator with the red fault finder (650 nm). Connect it to the fiber before switching on.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/spcm.jpg" alt="Excelitas SPCM-AQRH-10-FC photon counting module with a DANGER label"><figcaption>The SPD (Excelitas SPCM-AQRH-10-FC). Too much light damages it permanently.</figcaption></figure>
-  </div>
-  <p class="key"><b>One line to remember.</b> The eye concentrates a beam 10⁴× or more. Switch on in front of a power meter, confine the beam, remove reflectors, and keep the SPD off during alignment.</p>
-</section>
-
-<!-- 9 -->
-<section id="s9">
-  <h2 data-short="Setup"><span class="no">9</span>Setup (Lab 0)</h2>
-  <div class="tip"><p class="tag">ABOUT THIS LAB</p><p>This lab covers lasers and basic optics: the optical power meter, neutral density filters, lenses and imaging, and recording time-varying signals with a photodiode and an oscilloscope. It has no instruction sheet of its own yet, so the procedure in §10 is a <b>draft</b>.</p></div>
-  <div class="stage mapstage">
-    <svg viewBox="0 0 780 230" role="img" aria-label="Layout on the breadboard: laser, aperture, ND-filter slot, lens, detector, Digilent, PC, surrounded by a beam-blocking wall" style="font-family: var(--sans);">
-      <defs><pattern id="holes" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="var(--line)"/></pattern><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <rect x="16" y="20" width="560" height="170" rx="6" fill="var(--surface)" stroke="var(--muted)"/>
-      <rect x="16" y="20" width="560" height="170" rx="6" fill="url(#holes)"/>
-      <rect x="22" y="26" width="548" height="158" rx="4" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/>
-      <text x="30" y="42" font-size="10.5" fill="var(--fa)">beam-blocking wall (all around)</text>
-      <rect x="40" y="94" width="70" height="26" rx="3" fill="var(--ink)"/><text x="75" y="111" font-size="10.5" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
-      <rect x="110" y="104" width="400" height="6" fill="#3fbf3f" opacity="0.8"/>
-      <circle cx="150" cy="107" r="14" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="150" y="140" font-size="10.5" text-anchor="middle" fill="var(--ink)">aperture</text>
-      <rect x="200" y="86" width="12" height="42" fill="#555" opacity="0.75"/><rect x="220" y="86" width="12" height="42" fill="#555" opacity="0.35" stroke="var(--muted)" stroke-dasharray="3 2"/><text x="216" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">ND-filter slot</text>
-      <ellipse cx="300" cy="107" rx="6" ry="26" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/><text x="300" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">lens</text>
-      <rect x="360" y="98" width="10" height="20" fill="var(--wash)" stroke="var(--muted)"/><text x="365" y="80" font-size="10.5" text-anchor="middle" fill="var(--muted)">card / camera</text>
-      <rect x="470" y="88" width="46" height="38" rx="4" fill="var(--fa)" opacity="0.85"/><text x="493" y="111" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">detector</text>
-      <text x="493" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">power meter or</text><text x="493" y="162" font-size="10.5" text-anchor="middle" fill="var(--ink)">PDA36A2</text>
-      <path d="M516 107H600" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/><text x="560" y="98" font-size="10" text-anchor="middle" fill="var(--muted)">BNC</text>
-      <rect x="604" y="86" width="80" height="42" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="644" y="104" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="600">Digilent</text><text x="644" y="119" font-size="10" text-anchor="middle" fill="var(--muted)">scope</text>
-      <path d="M684 107H712" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/><text x="698" y="98" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
-      <rect x="716" y="86" width="50" height="42" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="741" y="111" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="600">PC</text>
-      <text x="16" y="214" font-size="11" fill="var(--muted)">Top view (not to scale). Keep the beam at one height; fix every part to the breadboard with posts and clamps.</text>
-    </svg>
-  </div>
-  <div class="tbl"><table>
-    <caption>Equipment</caption>
-    <thead><tr><th>Item</th><th>What it does</th><th>Watch out</th></tr></thead>
-    <tbody>
-      <tr><td>532 nm laser + supply</td><td>Light source (&lt; 1 mW, DPSS)</td><td>Switch on in front of the power meter; IR check with a 532 nm filter</td></tr>
-      <tr><td>Thorlabs power meter</td><td>Power (W)</td><td>Set the wavelength (§4). With the head set to 530 nm, 405 nm light reads only about 50% of its true power</td></tr>
-      <tr><td>ND filters (ND1–ND4), 532 nm bandpass</td><td>Dim light; block other colours</td><td>Don't touch the faces</td></tr>
-      <tr><td>Aperture (iris)</td><td>Centre the beam; dim it</td><td>Centre on the beam</td></tr>
-      <tr><td>Lens, microscope objective</td><td>Imaging; expanding the beam</td><td>Keep eyes and hands out of the focus</td></tr>
-      <tr><td>PDA36A2 (Si detector)</td><td>Light → voltage</td><td>Start at low gain; saturates at 10 V</td></tr>
-      <tr><td>Digilent Analog Discovery</td><td>Oscilloscope, signal generator</td><td>Save as csv (WaveForms)</td></tr>
-      <tr><td>Cards, phone camera</td><td>Locate the beam</td><td>Remove reflective objects</td></tr>
-      <tr><td>Posts, post holders, clamps</td><td>Mounting</td><td>¼-20 screws into the breadboard</td></tr>
-    </tbody>
-  </table></div>
-  <div class="photos">
-    <figure class="photo"><img src="assets/img/ch01/setup-overview.jpg" alt="Optical setup on a breadboard surrounded by beam-blocking walls"><figcaption>A breadboard enclosed by walls.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/laser-power-meter.jpg" alt="Laser and power meter"><figcaption>Switch the laser on with the power-meter head in front of it. The 0.884 mW on the display is the laser power used in the example values of §11.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/aperture.jpg" alt="Green beam on an aperture in front of the laser"><figcaption>Aperture centred on the beam in front of the laser.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/nd4-filters.jpg" alt="Two ND4 filters"><figcaption>Two ND4 filters in the ND-filter slot, right after the laser.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/bandpass-filter.jpg" alt="532 nm bandpass filter in front of the collimator"><figcaption>532 nm bandpass filter in front of the collimator: it blocks other colours such as room light.</figcaption></figure>
-    <figure class="photo fit"><img src="assets/img/ch01/pda36a2.jpg" alt="Thorlabs PDA36A2 amplified Si detector"><figcaption>PDA36A2: Si photodiode + amplifier. Gain switches from 0 to 70 dB in eight 10 dB steps. §7.</figcaption></figure>
-    <figure class="photo fit"><img src="assets/img/ch01/analog-discovery.jpg" alt="Digilent Analog Discovery with BNC adapter"><figcaption>Digilent Analog Discovery: signal generator and oscilloscope. It takes the detector output through BNC.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/camera.jpg" alt="Viewing the beam with a Thorlabs camera"><figcaption>To see space (the beam shape) instead of time, use a camera.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/microscope-objective.jpg" alt="A microscope objective expands the beam onto a card showing fringes"><figcaption>A microscope objective (a very short-f lens) expands the beam onto a card. Chapter 2 looks at fringes this way.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch01/fiber-detector.jpg" alt="A collimator and fiber carry light to the detector"><figcaption>A collimator focuses the beam into a multimode fiber, and the fiber carries it to the detector.</figcaption></figure>
-  </div>
-</section>
-
-<!-- 10 -->
-<section id="s10">
-  <h2 data-short="Procedure"><span class="no">10</span>Procedure</h2>
-  <p class="note">Do one step at a time and tick it off. Ticks are remembered in this browser only. Red numbers are safety steps.</p>
-  <ol class="steps">
-    <li class="danger"><label><input type="checkbox" data-key="1">Safety check before you start</label><ul><li>SPD power off and unplugged (not used in this lab).</li><li>Take off watches and rings. Keep metal tools away from beam height.</li><li>Check that the beam-blocking wall surrounds the setup.</li></ul></li>
-    <li class="danger"><label><input type="checkbox" data-key="2">Switch the laser on in front of the power meter</label><ul><li>Clamp the laser to the breadboard. Put the power-meter head in front of the output.</li><li>Set the power meter to 532 nm. Switch on and record P₀ (is it &lt; 1 mW?).</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">IR check</label><ul><li>Put the 532 nm bandpass filter in front of the power meter and measure again. Under 5% change is OK (figure in §2).</li></ul></li>
-    <li><label><input type="checkbox" data-key="4">Align the aperture</label><ul><li>Fix the aperture in front of the laser and centre it on the beam. Follow the beam with a card and check that its height stays constant.</li></ul></li>
-    <li><label><input type="checkbox" data-key="5">Calibrate the ND filters</label><ul><li>One filter at a time: P<sub>in</sub> before, P<sub>out</sub> with the filter. Three readings each; mean and standard deviation.</li><li>Enter them in table A of §11 to get the OD. If a combination falls below the power-meter range, predict it instead of measuring.</li></ul></li>
-    <li><label><input type="checkbox" data-key="6">Focal length of a lens</label><ul><li>Focus the parallel beam with the lens; move a card back and forth to find the smallest spot. Lens-to-spot distance = f.</li><li>Expand the beam with the microscope objective onto a card (or camera). The farther the card, the larger the image (how chapter 2 looks at fringes).</li></ul></li>
-    <li><label><input type="checkbox" data-key="7">Connect the photodiode to the Digilent</label><ul><li>PDA36A2 output → BNC → Digilent channel. Start at low gain.</li><li>Block the laser and record the offset (voltage with no light). Real example: 2.24 mV.</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">Signal and gain</label><ul><li>Unblock and record the voltage. Raise the gain one step at a time, recording each, and stop before 10 V (saturation).</li></ul></li>
-    <li><label><input type="checkbox" data-key="9">Linearity (5 P–V points)</label><ul><li>Change the power with ND filters or the aperture; at the same position measure P with the power meter and V with the photodiode. Table C in §11.</li></ul></li>
-    <li><label><input type="checkbox" data-key="10">Save time signals</label><ul><li>Block and unblock the beam quickly with a card and watch the signal shape. With the laser blocked, switch the room lights on and off and watch the background (light flicker may show).</li><li>Save as csv from WaveForms (time, channel voltages).</li></ul></li>
-    <li class="danger"><label><input type="checkbox" data-key="11">Clean up</label><ul><li>Laser off, detector power off. Back up the data to a USB stick or your own drive.</li></ul></li>
-  </ol>
-  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
-</section>
-
-<!-- 11 -->
-<section id="s11">
-  <h2 data-short="Data analysis"><span class="no">11</span>Data analysis</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>How do we get the OD, the expected photon rate and the detector gain from our numbers, and how do we attach errors?</p></div>
-  <p class="note">The numbers in the tables are examples. Replace them with your own and everything recalculates. A report needs graphs with labelled axes and titles, errors on every measurement, a comparison with theory and an explanation of the differences.</p>
-  <div class="eq" data-tex="\delta(\Cr{\text{OD}}) = \frac{1}{\ln 10}\sqrt{\left(\frac{\delta \Cb{P_{\text{in}}}}{\Cb{P_{\text{in}}}}\right)^{2} + \left(\frac{\delta \Co{P_{\text{out}}}}{\Co{P_{\text{out}}}}\right)^{2}}"></div>
-  <ul class="legend"><li><b>δ</b> standard deviation of three readings</li><li><b class="c-fa">OD</b> §5</li></ul>
-  <p class="say">In words: square the relative errors, add, take the root and divide by ln 10. Example: if each power wobbles by 1%, δOD ≈ 0.006.</p>
-  <div class="tbl datain"><table>
-    <caption>A. ND filter calibration (power in µW)</caption>
-    <thead><tr><th>filter</th><th>P<sub>in</sub></th><th>P<sub>out</sub></th><th>T</th><th>OD</th></tr></thead>
-    <tbody>
-      <tr><td>ND4 #1</td><td><input type="number" id="nd_in_a" value="884" step="any"></td><td><input type="number" id="nd_out_a" value="0.0912" step="any"></td><td class="out" id="nd_T_a"></td><td class="out" id="nd_od_a"></td></tr>
-      <tr><td>ND4 #2</td><td><input type="number" id="nd_in_b" value="884" step="any"></td><td><input type="number" id="nd_out_b" value="0.0827" step="any"></td><td class="out" id="nd_T_b"></td><td class="out" id="nd_od_b"></td></tr>
-      <tr><td>ND2</td><td><input type="number" id="nd_in_c" value="884" step="any"></td><td><input type="number" id="nd_out_c" value="8.62" step="any"></td><td class="out" id="nd_T_c"></td><td class="out" id="nd_od_c"></td></tr>
-    </tbody>
-  </table></div>
-  <div class="calc">
-    <p class="h">EXAMPLE: the first row of table A (ND4 #1)</p>
-    <div class="eq" data-tex="\Cg{T} = \frac{\Co{0.0912\ \mu\text{W}}}{\Cb{884\ \mu\text{W}}} = 1.03\times10^{-4} \quad\Rightarrow\quad \Cr{\text{OD}} = -\log_{10}(1.03\times10^{-4}) = 3.99"></div>
-    <div class="mean"><b>→ Meaning.</b> A filter labelled ND4 differs a little from OD 4, and the OD depends on wavelength. That is why step 5 of the procedure (§10) measures each ND4 separately. Two stacked (OD about 8) leave about 9 pW, too little for the power meter, so we predict by adding the measured ODs.</div>
-  </div>
-  <div class="tbl datain"><table>
-    <caption>B. Expected photon rate after two ND4 filters and fiber coupling</caption>
-    <thead><tr><th>λ (nm)</th><th>laser P (µW)</th><th>fiber coupling efficiency</th><th>OD sum (#1 + #2)</th><th>expected</th><th>verdict</th></tr></thead>
-    <tbody><tr><td><input type="number" id="pr_lam" value="532" step="any"></td><td><input type="number" id="pr_p" value="884" step="any"></td><td><input type="number" id="pr_eff" value="0.5" step="any"></td><td class="out" id="pr_od"></td><td class="out" id="pr_out"></td><td class="out" id="pr_st"></td></tr></tbody>
-  </table></div>
-  <div class="tbl datain"><table>
-    <caption>C. Photodiode linearity (P in µW, V in mV)</caption>
-    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
-    <tbody>
-      <tr><td>P</td><td><input type="number" id="lv_p_0" value="0" step="any"></td><td><input type="number" id="lv_p_1" value="20" step="any"></td><td><input type="number" id="lv_p_2" value="40" step="any"></td><td><input type="number" id="lv_p_3" value="60" step="any"></td><td><input type="number" id="lv_p_4" value="80" step="any"></td></tr>
-      <tr><td>V</td><td><input type="number" id="lv_v_0" value="2.2" step="any"></td><td><input type="number" id="lv_v_1" value="8.3" step="any"></td><td><input type="number" id="lv_v_2" value="14.2" step="any"></td><td><input type="number" id="lv_v_3" value="20.3" step="any"></td><td><input type="number" id="lv_v_4" value="26.1" step="any"></td></tr>
-    </tbody>
-  </table></div>
-  <div class="stage">
-    <div class="ctl"><button type="button" id="b11reset">Reset to example values</button></div>
-    <canvas id="cv11" aria-label="Photodiode voltage versus power with the fitted line"></canvas>
-    <div class="read" id="r11" aria-live="polite"></div>
-  </div>
-  <p class="key"><b>One line to remember.</b> OD = −log₁₀(P<sub>out</sub>/P<sub>in</sub>) ± error. If the predicted photon rate exceeds the SPD limit, dim further before the chapter 3 lab.</p>
-  <h3 id="s8b" data-short="Real recordings">Real recordings: laser blocked and light on</h3>
-  <p class="note">The detector channel of two csv files (laser blocked.csv, DC_max.csv) saved with Digilent WaveForms during the Michelson lab on 2026-07-07. Without light the reading is not 0 V.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: signal and noise from the real numbers</p>
-    <div class="eq" data-tex="\text{signal} = 65.61 - 2.24 = 63.37\ \text{mV}, \qquad \text{S/N} \approx \frac{63.37}{0.25} \approx 250"></div>
-    <div class="mean"><b>→ Meaning.</b> The 2.24 mV is an offset (the value without light) and must be subtracted. The 0.25 mV spread is the noise. Zoom in and you see steps: the oscilloscope converts voltage into numbers on a fixed grid (quantization).</div>
-  </div>
-  <div class="stage">
-    <div class="ctl"><div class="seg" id="g10"><span>view</span><button type="button" data-v="both" aria-pressed="true">Both</button><button type="button" data-v="zoom" aria-pressed="false">Zoom on blocked</button></div></div>
-    <canvas id="cv10" aria-label="Real Digilent recordings: about 66 mV with light, about 2 mV with the laser blocked"></canvas>
-    <div class="read" id="r10" aria-live="polite"></div>
-  </div>
 </section>
 
 <div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
 
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Questions"><span class="no">12</span>Questions</h2>
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Questions"><span class="no">8</span>Questions</h2>
   <ol class="plain">
-    <li>532 nm, 1 mW dimmed by two ND4 filters gives 2.7×10⁷/s, above the SPD limit (3×10⁶/s). What else dims it in Lab 1.2 (aperture, fiber coupling, bandpass filter, detector efficiency)? How much does each need to contribute to get below 10⁶/s?</li>
+    <li>532 nm, 1 mW dimmed by two ND4 filters gives 2.7×10⁷/s, above the SPD limit (3×10⁶/s). What else on the way to the detector dims it (aperture, fiber coupling, bandpass filter, detector efficiency)? How much does each need to contribute to get below 10⁶/s?</li>
     <li>If you measure 810 nm light with the 532 nm setting, is the reading higher or lower than the truth? Answer with the figure in §4.</li>
-    <li>A 1 mW green pointer and a 20 mW 405 nm diode: what retinal intensity does each give (formula in §8)? Why is the 405 nm laser turned below 1 mW for alignment?</li>
+    <li>A 1 mW green pointer and a 20 mW 405 nm diode: what retinal intensity does each give (formula in §6)? Why is the 405 nm laser turned below 1 mW for alignment?</li>
     <li>Why is 810 nm called more dangerous even at the same power?</li>
     <li>To see the edges of light chopped at 1 MHz, what is the largest R<sub>f</sub> you can use (C<sub>f</sub> = 10 pF)? How many mV does 1 µW give then?</li>
-    <li>In the real recording, 2.24 mV remains with the laser blocked. What could cause it? How would you check and remove it?</li>
+    <li>An amplified photodiode still reads 2 mV with the laser blocked. What could cause it? How would you check and remove it?</li>
     <li>Do the ODs of two stacked ND filters add exactly? What problem can reflections between the filters cause?</li>
     <li>(Preview of chapter 2) If an interferometer mirror is shaken at 100 Hz, the detector sees the signal swing between bright and dark. Roughly what bandwidth do you need to see it?</li>
   </ol>
 </section>
 
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Summary and dictionary"><span class="no">13</span>Summary and dictionary</h2>
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">9</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
@@ -596,10 +435,10 @@
       <tr><td>Focusing by the eye</td><td>(d<sub>beam</sub>/d<sub>spot</sub>)²</td><td>×10⁴, 318 W/cm²</td></tr>
       <tr><td>Responsivity</td><td>I = R(λ)P, R = ηλ/1240</td><td>532 nm: 0.20 A/W, η = 0.47</td></tr>
       <tr><td>ND filter</td><td>T = 10<sup>−OD</sup>, ODs add</td><td>ND4 label → OD 3.92; 3.92 + 4.05 = 7.97</td></tr>
+      <tr><td>OD error</td><td>δOD = (1/ln 10)·√((δP<sub>in</sub>/P<sub>in</sub>)² + (δP<sub>out</sub>/P<sub>out</sub>)²)</td><td>1% each → 0.006</td></tr>
       <tr><td>Thin lens</td><td>1/s + 1/s′ = 1/f</td><td>f 50, s 75 → s′ 150, M −2</td></tr>
       <tr><td>Focal spot</td><td>2w₀ = 4λf/(πD)</td><td>8.5 µm</td></tr>
       <tr><td>TIA</td><td>V = R<sub>f</sub>RP, f<sub>3dB</sub> = 1/(2πR<sub>f</sub>C<sub>f</sub>)</td><td>2.0 V, 1.59 MHz</td></tr>
-      <tr><td>Real recording (lab, §11)</td><td>signal = V<sub>light</sub> − V<sub>blocked</sub></td><td>63.37 mV, S/N ≈ 250</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
@@ -623,10 +462,53 @@
     <dt>PIN</dt><dd>p-intrinsic-n photodiode.</dd>
     <dt>S/N</dt><dd>signal-to-noise ratio.</dd>
     <dt>Si</dt><dd>silicon.</dd>
-    <dt>SPCM</dt><dd>single photon counting module (Excelitas). The SPD in our lab.</dd>
     <dt>SPD</dt><dd>single photon detector.</dd>
     <dt>TIA</dt><dd>transimpedance amplifier. Current → voltage.</dd>
   </dl></div>
+</section>
+
+<div class="partdiv" id="part-lab"><p class="pt">Lab</p><p class="ps">What the experiment measures and how, with the setup and a real result.</p></div>
+
+<!-- 10 -->
+<section id="s10"><h2 data-short="Lab: light and measurement"><span class="no">10</span>Lab: light and measurement</h2>
+  <p>A one-week lab with a 532 nm laser below 1 mW. It measures the laser power with a power meter (§3, §4), calibrates ND filters and predicts the photon rate after them (§1, §5), finds the focal length of a lens (§6), and records a photodiode signal in time on an oscilloscope (§7).</p>
+  <div class="warn"><p class="tag">LASER SAFETY</p><p>Switch every laser on in front of the power meter, keep the beam inside the enclosure and at one height, take off watches and rings, and never look into the beam (§6 shows why).</p></div>
+  <p><b>How</b></p>
+  <ol class="plain">
+    <li>Switch the laser on in front of the power meter set to its wavelength and record the power. Check for leaking IR with a 532 nm bandpass filter (§2, §4).</li>
+    <li>Measure the power before and after each ND filter, three readings each, and get its OD with an error (§5). Predict the photon rate behind two stacked filters (§1).</li>
+    <li>Focus the beam with a lens and find the focal length from the smallest spot; expand it with a microscope objective onto a card (§6).</li>
+    <li>Connect the photodiode to the oscilloscope. Record the offset with the laser blocked, then the signal at several gains below saturation and at several powers (§7).</li>
+    <li>Block and unblock the beam and record the signal in time; switch the room lights to see the background.</li>
+  </ol>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 230" role="img" aria-label="Layout on the breadboard: laser, aperture, ND-filter slot, lens, detector, oscilloscope, PC, surrounded by a beam-blocking wall" style="font-family: var(--sans);">
+      <defs><pattern id="mL-holes" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="var(--line)"/></pattern><marker id="mL-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="16" y="20" width="560" height="170" rx="6" fill="var(--surface)" stroke="var(--muted)"/>
+      <rect x="16" y="20" width="560" height="170" rx="6" fill="url(#mL-holes)"/>
+      <rect x="22" y="26" width="548" height="158" rx="4" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/>
+      <text x="30" y="42" font-size="10.5" fill="var(--fa)">beam-blocking wall (all around)</text>
+      <rect x="40" y="94" width="70" height="26" rx="3" fill="var(--ink)"/><text x="75" y="111" font-size="10.5" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
+      <rect x="110" y="104" width="400" height="6" fill="#3fbf3f" opacity="0.8"/>
+      <circle cx="150" cy="107" r="14" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="150" y="140" font-size="10.5" text-anchor="middle" fill="var(--ink)">aperture</text>
+      <rect x="200" y="86" width="12" height="42" fill="#555" opacity="0.75"/><rect x="220" y="86" width="12" height="42" fill="#555" opacity="0.35" stroke="var(--muted)" stroke-dasharray="3 2"/><text x="216" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">ND-filter slot</text>
+      <ellipse cx="300" cy="107" rx="6" ry="26" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/><text x="300" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">lens</text>
+      <rect x="360" y="98" width="10" height="20" fill="var(--wash)" stroke="var(--muted)"/><text x="365" y="80" font-size="10.5" text-anchor="middle" fill="var(--muted)">card / camera</text>
+      <rect x="470" y="88" width="46" height="38" rx="4" fill="var(--fa)" opacity="0.85"/><text x="493" y="111" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">detector</text>
+      <text x="493" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">power meter or</text><text x="493" y="162" font-size="10.5" text-anchor="middle" fill="var(--ink)">photodiode</text>
+      <path d="M516 107H600" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#mL-arrow)"/><text x="560" y="98" font-size="10" text-anchor="middle" fill="var(--muted)">BNC</text>
+      <rect x="604" y="86" width="80" height="42" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="644" y="104" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="600">Digilent</text><text x="644" y="119" font-size="10" text-anchor="middle" fill="var(--muted)">scope</text>
+      <path d="M684 107H712" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#mL-arrow)"/><text x="698" y="98" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
+      <rect x="716" y="86" width="50" height="42" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="741" y="111" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="600">PC</text>
+      <text x="16" y="214" font-size="11" fill="var(--muted)">Top view (not to scale). One beam height; every part fixed to the breadboard with posts and clamps.</text>
+    </svg>
+  </div>
+  <div class="stage">
+    <div class="ctl"><div class="seg" id="g10"><span>view</span><button type="button" data-v="both" aria-pressed="true">Both</button><button type="button" data-v="zoom" aria-pressed="false">Zoom on blocked</button></div></div>
+    <canvas id="cv10" aria-label="Real oscilloscope recordings of the photodiode: about 66 mV with light, about 2 mV with the laser blocked"></canvas>
+    <div class="read" id="r10" aria-live="polite"></div>
+    <p class="note">Real result (recorded in this lab, July 2026). With the laser blocked the photodiode still reads 2.24 mV: an offset to subtract, as §7 says. Light gives 65.61 mV, so the signal is 63.37 mV against 0.25 mV of noise, S/N ≈ 250.</p>
+  </div>
 </section>
 </main>
 </div>

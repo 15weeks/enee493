@@ -458,3 +458,56 @@ for nm, kap13, A13 in (("narrow", 4.0, 0.4), ("wide", 40.0, 0.8)):
         d = 2 * A13 * x / (1 + x * x)
         print(f"§13 {nm}: kappa {kap13:.0f} MHz, A {A13}, chi {chi:.0f} MHz: theta0 = {math.degrees(math.atan(x)):.2f} deg; "
               f"|S_e - S_g| at f0 = {d:.3f} = {d / A13:.3f} A")
+
+# ───────── 실험 절을 줄이며 이론으로 옮긴 숫자 (2026-12-16 오후, DP msgs 743/745) ─────────
+# ───────── numbers moved into theory when the lab part was cut to one section (2026-12-16 afternoon, DP msgs 743/745) ─────────
+head("lab sections removed: textbook numbers now in §10, §11 and the questions")
+
+
+def two_port(Qi, Qe1, Qe2):
+    # 내부 Q와 port Q 둘 → Q_L, 몫, resonance에서 S11 (부호 포함), S21
+    # Internal Q and two port Qs → Q_L, shares, S11 at f0 (with sign), S21
+    G = 1 / Qi + 1 / Qe1 + 1 / Qe2
+    k1, k2, ki = (1 / Qe1) / G, (1 / Qe2) / G, (1 / Qi) / G
+    return 1 / G, k1, k2, ki, 1 - 2 * k1, 2 * math.sqrt(k1 * k2)
+
+
+# 10절: S11 원과 coupling (Q_i 2000, Q_e2 6000 → port 1이 보는 loss Q = 1500)
+# §10: the S11 circle and the coupling (Q_i 2000, Q_e2 6000 → the loss seen from port 1 has Q = 1500)
+print(f"§10: Q_i 2000, Q_e2 6000 -> 1/(1/2000 + 1/6000) = {1 / (1 / 2000 + 1 / 6000):.0f} (what port 1 sees as loss)")
+for nm, Qe1 in (("under", 4500.0), ("critical", 1500.0), ("over", 500.0)):
+    QL, k1, k2, ki, s11, s21 = two_port(2000.0, Qe1, 6000.0)
+    # S11 원: 중심 1 − κ1/κ, 반지름 κ1/κ; 원점을 품는가 / S11 circle: centre 1 − κ1/κ, radius κ1/κ; does it enclose the origin
+    ph = [ang(1 - 2 * k1 / (1 + 1j * y)) for y in np.linspace(-200, 200, 40001)]
+    span = max(ph) - min(ph)
+    print(f"§10 {nm}: Q_e1 {Qe1:.0f}: Q_L = {QL:.0f} (FWHM at 4000 MHz {4000 / QL:.2f} MHz); k1 : k2 : ki = {k1:.3f} : {k2:.3f} : {ki:.3f}; "
+          f"S11(f0) = {s11:+.3f}, |S21(f0)| = {s21:.3f}; S11 circle centre {1 - k1:.3f}, radius {k1:.3f}, "
+          f"encloses 0: {k1 > 0.5}; S11 phase range over the sweep {span:.0f} deg")
+
+# 11절: 같은 sample (η = 1.67%)의 loss와 이동 → tan δ (η가 빠진다)
+# §11: loss and shift of the same sample (η = 1.67%) → tan δ (η cancels)
+eta11 = 2 * 50 / 4000 / (er11 - 1)
+for td in (0.001, 0.01):
+    dinv = eta11 * er11 * td
+    print(f"§11: er {er11}, eta {100 * eta11:.2f}%, tan d {td}: d(1/Q_i) = {dinv:.3e}; Q_i 2000 -> {1 / (1 / 2000 + dinv):.0f}; "
+          f"ratio d(1/Q_i)/(|df|/f0) = {dinv / (50 / 4000):.4f} = 2 er tan d/(er - 1) = {2 * er11 * td / (er11 - 1):.4f}")
+# 11절: 끝 위 rod 끝의 에너지 밀도 (TM01, 반지름 4 mm) / §11: energy density at a rod end above the tip (TM01, radius 4 mm)
+a01 = math.sqrt((2.404826 / R11) ** 2 - k11 ** 2)
+for z in (2.0, 3.0, 5.0):
+    print(f"§11: TM01, R 4 mm: energy density {z:.0f} mm above the tip = {100 * math.exp(-2 * a01 * z * 1e-3):.2f}% of the tip value")
+# 11절 그림: 50 Ω 공기 coax, 바깥 반지름 4 mm → 기둥 반지름 / §11 figure: 50 Ω air coax with outer radius 4 mm → post radius
+print(f"§11 figure: post radius = 4 mm / exp(50/60) = {4 / math.exp(50 / 60):.3f} mm")
+# 11절 그림의 sample 단추: 끝-부하 line을 정확히 풀어 −50, −100 MHz가 되는 ΔC
+# §11 figure sample buttons: ΔC that gives −50 and −100 MHz from the exact tip-loaded line
+for fs in (3950.0, 3900.0):
+    ws = 2 * math.pi * fs * 1e6
+    dC = 1 / (ws * Z11 * math.tan(ws * l11 / C0)) - Ct
+    print(f"§11 figure: f = {fs:.0f} MHz: exact dC = {dC * 1e15:.2f} fF; LC form C_eq((f0/f)^2 - 1) = {Ceq11 * ((4000 / fs) ** 2 - 1) * 1e15:.2f} fF")
+
+# 문제 / questions
+print(f"Q2: 720 deg over 400 MHz -> tau = {720 / 360 / 400e6 * 1e9:.2f} ns -> at 0.70c {720 / 360 / 400e6 * 0.70 * C0:.2f} m")
+print(f"Q3: f0 4000 MHz, Q_L 400 (FWHM 10 MHz), 1.0 ns left: extra phase across the FWHM = {360 * 1e-9 * 10e6:.1f} deg; across +-3.5 FWHM = {360 * 1e-9 * 70e6:.1f} deg")
+print(f"Q5: er 2.7, -60 MHz at 4000 MHz: eta = 2 x {60 / 4000:.4f} / 1.7 = {100 * 2 * 60 / 4000 / 1.7:.2f}%")
+print(f"Q6: chi 1 MHz, kappa 10 MHz: theta0 = {math.degrees(math.atan(2 * 1 / 10)):.1f} deg; 45 deg needs chi = kappa/2 = 5 MHz")
+print(f"Q10: -100 MHz from 4000 MHz with C_eq {Ceq11 * 1e12:.3f} pF: dC = {Ceq11 * ((4000 / 3900) ** 2 - 1) * 1e12:.4f} pF; "
+      f"TM01 energy 3 mm above the tip: {100 * math.exp(-2 * a01 * 3e-3):.1f}%")

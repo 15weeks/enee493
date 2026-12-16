@@ -25,16 +25,6 @@ const sinc2 = x => (Math.abs(x) < 1e-9 ? 1 : (Math.sin(x) / x) ** 2);
 const NO810 = bbo(0.810)[0], TH0 = thetaPM(0.810), E405 = photonJ(405), E810 = photonJ(810);
 const DEG = 180 / Math.PI;
 
-/* 2025년 가을 Lab 2.1 보고서의 실제 값 (2025-09-24)
-   Real values from the Fall 2025 Lab 2.1 report (2025-09-24) */
-const D25 = { P: [5, 10, 20], N: [12e3, 45e3, 173e3], bg: 400, LI: { I: [55.5, 64.7, 68.5, 73.7, 84.3], P: [0.98, 1.99, 5.03, 10, 20] }, a2: 432.5, slope: 0.927, ith: 62.8 };
-
-/* 선 맞춤 (least squares) / least-squares line */
-function fitLine(xs, ys) {
-  const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-  let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
-  const m = sxy / sxx; return { m, b: my - m * mx };
-}
 /* 로그 축 눈금 (10의 거듭제곱) / log-axis ticks (powers of ten) */
 const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e <= b + 1e-9; e++) out.push([e, "10" + String(e).split("").map(ch => SUP[ch]).join("")]); return out; };
 
@@ -205,6 +195,34 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
   $("b3run").addEventListener("click", e => { S.run = !S.run; setPressed(e.currentTarget, S.run); e.currentTarget.textContent = S.run ? tr("멈춤", "Pause") : tr("재생", "Run"); A.kick(); });
   $("b3run").textContent = tr("멈춤", "Pause");
   S.P = +$("i3p").value; upd();
+})();
+
+/* ───────────── 3절 (2): photon 예산 (model, 교과서 숫자; tools/ch06_theory_numbers.py 13번) / §3 (2) photon budget (model, textbook numbers; item 13 of tools/ch06_theory_numbers.py) ───────────── */
+(function () {
+  const S = { w: 0.3, t: 0.5, c: 0.02, d: 0.1, P: 20 };
+  const K = 2 * (2 * Math.PI * PL_C / 810e-9) ** 2 * (2e-12) ** 2 * (3e-3) ** 2 / (8.8541878128e-12 * PL_C ** 3 * NO810 ** 3);
+  const stages = () => { const pump = S.P * 1e-3 / E810, made = K * (S.P * 1e-3) ** 2 / (Math.PI * (S.w * 1e-3) ** 2) / E405; return [
+    [tr("pump photon (810)", "pump photons (810)"), pump, c => c.fa], [tr("crystal이 만든 405", "405 made in crystal"), made, c => c.vio],
+    [tr("prism + filter 뒤", "after prism + filter"), made * S.t, c => c.vio], [tr("fiber 뒤", "after the fiber"), made * S.t * S.c, c => c.vio], [tr("SPD가 셈", "counted by the SPD"), made * S.t * S.c * S.d, c => c.ok]]; };
+  const f = fig("cv3b", w => (w >= 640 ? 250 : 290), (ctx, w, h, c) => {
+    const lw = Math.min(170, w * 0.34), box = { l: lw, t: 34, w: w - lw - 18, h: h - 68 }, st = stages();
+    const { X } = axes(ctx, c, box, [3, 18], [0, st.length], { xt: decades(3, 18).filter((_, i) => i % 3 === 0), yt: [], xlabel: tr("photon/s (log)", "photons/s (log)") });
+    const bh = box.h / st.length;
+    st.forEach(([lab, v, col], i) => { const y = box.t + i * bh + bh * 0.18, lv = Math.max(3, LOG10(v));
+      ctx.fillStyle = col(c); ctx.globalAlpha = 0.85; ctx.fillRect(X(3), y, X(lv) - X(3), bh * 0.64); ctx.globalAlpha = 1;
+      txt(ctx, lab, box.l - 6, y + bh * 0.42, { color: c.ink, size: 10.5, align: "right" });
+      txt(ctx, sci(v), Math.min(X(lv) + 4, box.l + box.w - 40), y + bh * 0.46, { color: c.ink, size: 10, mono: true }); });
+  });
+  function upd() { const st = stages(), pred = st[4][1];
+    $("r3b").textContent = `${tr("20 mW에서", "At 20 mW")}: ${tr("crystal이 만든 405 nm", "405 nm made in the crystal")} ${sci(st[1][1])}/s (w = ${S.w.toFixed(2)} mm, d_eff 2 pm/V, L 3 mm) · ${tr("SPD가 세는 수", "counted by the SPD")} ${sci(pred)}/s\n` +
+      `${tr("전체 수집 × detection efficiency", "overall collection × detection")} = ${sci(S.t * S.c * S.d)} · ${tr("pump photon", "one count per")} ${sci(st[0][1] / pred)}${tr("개에 count 하나", " pump photons")}` +
+      (pred >= 0.995e6 ? `\n${tr("10⁶/s 이상: single-photon counting의 상한 (dead time, 3장 3절)", "10⁶/s or more: the limit of single-photon counting (dead time, chapter 3 §3)")}` : "");
+    paint(f); }
+  bindRange("i3w", "o3w", v => v.toFixed(2) + " mm", v => { S.w = v; upd(); });
+  bindRange("i3t", "o3t", v => (v * 100).toFixed(0) + "%", v => { S.t = v; upd(); });
+  bindRange("i3c", "o3c", v => (v * 100).toFixed(1) + "%", v => { S.c = v; upd(); });
+  bindRange("i3d", "o3d", v => (v * 100).toFixed(0) + "%", v => { S.d = v; upd(); });
+  S.w = +$("i3w").value; S.t = +$("i3t").value; S.c = +$("i3c").value; S.d = +$("i3d").value; upd();
 })();
 
 /* ───────────── 4절: Maxwell 방정식에서 coupled-amplitude 식까지 (단계별) / §4 from Maxwell's equations to the coupled-amplitude equation (step by step) ───────────── */
@@ -498,68 +516,6 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
   S.dl = +$("i6dl").value; S.L = +$("i6L").value; upd();
 })();
 
-/* ───────────── 12절: 실제 data, P² 법칙 / §12 real data, the P² law ───────────── */
-(function () {
-  const S = { view: "p" };
-  const f = fig("cv7", w => (w >= 640 ? 280 : 290), (ctx, w, h, c) => {
-    const box = { l: 56, t: 24, w: w - 72, h: h - 62 }, N = D25.N.map(n => n - D25.bg);
-    if (S.view === "p") {
-      const { X, Y } = axes(ctx, c, box, [0, LOG10(40)], [3, 6], { xt: [1, 2, 5, 10, 20, 40].map(v => [LOG10(v), v + ""]), yt: decades(3, 6), xlabel: tr("pump power P (mW, log)", "pump power P (mW, log)"), ylabel: tr("SHG − 배경 (counts/s, log)", "SHG − background (counts/s, log)") });
-      const fit = fitLine(D25.P.map(LOG10), N.map(LOG10)), y10 = LOG10(N[1]);
-      clipBox(ctx, box);
-      line(ctx, [[X(0), Y(y10 - 1)], [X(LOG10(40)), Y(y10 + LOG10(4))]], c.muted, 1.2, [4, 4]);
-      line(ctx, [[X(0), Y(y10 - 2)], [X(LOG10(40)), Y(y10 + 2 * LOG10(4))]], c.ok, 1.4, [6, 3]);
-      line(ctx, [[X(0), Y(fit.b)], [X(LOG10(40)), Y(fit.b + fit.m * LOG10(40))]], c.vio, 2);
-      ctx.restore();
-      D25.P.forEach((p, i) => { dot(ctx, X(LOG10(p)), Y(LOG10(N[i])), 6, c.miss, c.ink); txt(ctx, `${(D25.N[i] / 1e3).toFixed(0)}k`, X(LOG10(p)) + 8, Y(LOG10(N[i])) + 14, { color: c.ink, size: 10.5, mono: true }); });
-      txt(ctx, tr("회색 점선 = 기울기 1, 초록 점선 = 기울기 2, 보라 = 맞춤", "grey = slope 1, green = slope 2, violet = fit"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
-    } else {
-      const { X, Y } = axes(ctx, c, box, [55, 90], [0, 200], { xt: [55, 60, 65, 70, 75, 80, 85, 90].map(v => [v, v + ""]), yt: [0, 50, 100, 150, 200].map(v => [v, v + "k"]), xlabel: tr("laser 전류 I (mA)", "laser current I (mA)"), ylabel: tr("SHG (counts/s)", "SHG (counts/s)") });
-      const cur = []; for (let I = D25.ith; I <= 90; I += 0.25) cur.push([X(I), Y(D25.a2 * (D25.slope * (I - D25.ith)) ** 2 / 1e3)]);
-      clipBox(ctx, box); line(ctx, cur, c.vio, 2); ctx.restore();
-      [68.5, 73.7, 84.3].forEach((I, i) => dot(ctx, X(I), Y(D25.N[i] / 1e3), 6, c.miss, c.ink));
-      line(ctx, [[X(D25.ith), box.t], [X(D25.ith), box.t + box.h]], c.fa, 1, [4, 3]); txt(ctx, `I_th ${D25.ith} mA`, X(D25.ith) + 4, box.t + 12, { color: c.fa, size: 10.5, mono: true });
-      txt(ctx, tr("선 = a·[η_s(I − I_th)]²", "line = a·[η_s(I − I_th)]²"), box.l + box.w, box.t + 12, { color: c.vio, size: 10.5, align: "right" });
-    }
-  });
-  function upd() {
-    const N = D25.N.map(n => n - D25.bg), fit = fitLine(D25.P.map(LOG10), N.map(LOG10));
-    $("r7").textContent = S.view === "p" ? `${tr("log-log 기울기", "log-log slope")} k = ${fit.m.toFixed(2)} (${tr("이론", "theory")} 2) · N = ${Math.pow(10, fit.b).toFixed(0)} × P^${fit.m.toFixed(2)} · ${tr("비", "ratios")} 45/12 = 3.75, 173/45 = 3.84`
-      : `${tr("전류에 대해서는 곡선", "versus current it curves")}: P = ${D25.slope} mW/mA × (I − ${D25.ith} mA) ${tr("이므로", "so")} N ∝ (I − I_th)² · ${tr("L–I: 2025 표 1 (4점 맞춤)", "L–I: 2025 table 1 (4-point fit)")}`;
-    paint(f);
-  }
-  bindSeg("g7", v => { S.view = v; upd(); });
-  upd();
-})();
-
-/* ───────────── 12절 (2): photon 예산 / §12 (2) photon budget ───────────── */
-(function () {
-  const S = { w: 0.3, t: 0.5, c: 0.05, d: 0.08, P: 20 };
-  const K = 2 * (2 * Math.PI * PL_C / 810e-9) ** 2 * (2e-12) ** 2 * (3e-3) ** 2 / (8.8541878128e-12 * PL_C ** 3 * NO810 ** 3);
-  const stages = () => { const pump = S.P * 1e-3 / E810, made = K * (S.P * 1e-3) ** 2 / (Math.PI * (S.w * 1e-3) ** 2) / E405; return [
-    [tr("pump photon (810)", "pump photons (810)"), pump, c => c.fa], [tr("crystal이 만든 405", "405 made in crystal"), made, c => c.vio],
-    [tr("prism + filter 뒤", "after prism + filter"), made * S.t, c => c.vio], [tr("fiber 뒤", "after the fiber"), made * S.t * S.c, c => c.vio], [tr("SPD가 셈", "counted by the SPD"), made * S.t * S.c * S.d, c => c.ok]]; };
-  const f = fig("cv7b", w => (w >= 640 ? 250 : 290), (ctx, w, h, c) => {
-    const lw = Math.min(170, w * 0.34), box = { l: lw, t: 34, w: w - lw - 18, h: h - 68 }, st = stages();
-    const { X } = axes(ctx, c, box, [3, 18], [0, st.length], { xt: decades(3, 18).filter((_, i) => i % 3 === 0), yt: [], xlabel: tr("photon/s (log)", "photons/s (log)") });
-    const bh = box.h / st.length;
-    st.forEach(([lab, v, col], i) => { const y = box.t + i * bh + bh * 0.18, lv = Math.max(3, LOG10(v));
-      ctx.fillStyle = col(c); ctx.globalAlpha = 0.85; ctx.fillRect(X(3), y, X(lv) - X(3), bh * 0.64); ctx.globalAlpha = 1;
-      txt(ctx, lab, box.l - 6, y + bh * 0.42, { color: c.ink, size: 10.5, align: "right" });
-      txt(ctx, sci(v), Math.min(X(lv) + 4, box.l + box.w - 40), y + bh * 0.46, { color: c.ink, size: 10, mono: true }); });
-    const xm = X(LOG10(1.73e5)); line(ctx, [[xm, box.t], [xm, box.t + box.h]], c.miss, 2, [6, 3]);
-    txt(ctx, tr("2025 측정 1.73×10⁵", "2025 measured 1.73×10⁵"), xm, box.t - 10, { color: c.miss, size: 10.5, w: "600", align: "center" });
-  });
-  function upd() { const st = stages(), pred = st[4][1];
-    $("r7b").textContent = `${tr("20 mW에서", "At 20 mW")}: ${tr("crystal이 만든 405 nm", "405 nm made in the crystal")} ${sci(st[1][1])}/s (w = ${S.w.toFixed(2)} mm, d_eff 2 pm/V, L 3 mm) · ${tr("예상 count", "predicted counts")} ${sci(pred)}/s\n` +
-      `${tr("측정 / 예상", "measured / predicted")} = ${(1.73e5 / pred).toFixed(2)} · ${tr("전체 수집 × detection efficiency", "overall collection × detection")} = ${sci(S.t * S.c * S.d)}`;
-    paint(f); }
-  bindRange("i7w", "o7w", v => v.toFixed(2) + " mm", v => { S.w = v; upd(); });
-  bindRange("i7t", "o7t", v => (v * 100).toFixed(0) + "%", v => { S.t = v; upd(); });
-  bindRange("i7c", "o7c", v => (v * 100).toFixed(1) + "%", v => { S.c = v; upd(); });
-  bindRange("i7d", "o7d", v => (v * 100).toFixed(0) + "%", v => { S.d = v; upd(); });
-  S.w = +$("i7w").value; S.t = +$("i7t").value; S.c = +$("i7c").value; S.d = +$("i7d").value; upd();
-})();
 /* ───────────── 9절: parametric amplifier, 씨앗과 vacuum / §9 the parametric amplifier, seed and vacuum ───────────── */
 (function () {
   const S = { m: "seed", g: 1.5, zf: 1, t: 0 };
@@ -634,48 +590,4 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
   bindSeg("gAm", v => { S.m = v; upd(); });
   bindRange("iAg", "oAg", v => fmtX(10 ** v), v => { S.g = 10 ** v; upd(); });
   S.g = 10 ** +$("iAg").value; upd();
-})();
-
-
-/* ───────────── 13절: data 분석 / §13 data analysis ───────────── */
-(function () {
-  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
-  let F = null;
-  const f = fig("cv11", w => (w >= 640 ? 250 : 260), (ctx, w, h, c) => {
-    if (!F || F.P.length < 1) return;
-    const box = { l: 56, t: 20, w: w - 72, h: h - 58 };
-    const x0 = Math.floor(Math.min(...F.P.map(LOG10)) - 0.2), x1 = Math.ceil(Math.max(...F.P.map(LOG10)) + 0.2), y0 = Math.floor(Math.min(...F.N.map(LOG10)) - 0.3), y1 = Math.ceil(Math.max(...F.N.map(LOG10)) + 0.3);
-    const { X, Y } = axes(ctx, c, box, [x0, x1], [y0, y1], { xt: [0.5, 1, 2, 5, 10, 20, 50, 100].filter(v => LOG10(v) >= x0 && LOG10(v) <= x1).map(v => [LOG10(v), v + ""]), yt: decades(y0, y1), xlabel: tr("P (mW, log)", "P (mW, log)"), ylabel: tr("N − 배경 (log)", "N − background (log)") });
-    if (F.fit) { clipBox(ctx, box); line(ctx, [[X(x0), Y(F.fit.b + F.fit.m * x0)], [X(x1), Y(F.fit.b + F.fit.m * x1)]], c.vio, 2); ctx.restore(); }
-    F.P.forEach((p, i) => dot(ctx, X(LOG10(p)), Y(LOG10(F.N[i])), 5.5, c.miss, c.ink));
-  });
-  function upd() {
-    const out = [];
-    // A. L–I: 최대의 8%가 넘는 점으로 직선 / L–I: line through points above 8% of max
-    const I = [], P = []; for (let i = 0; i < 5; i++) { const a = num("a_i" + i), b = num("a_p" + i); if (isFinite(a) && isFinite(b)) { I.push(a); P.push(b); } }
-    if (I.length >= 2) { const pm = Math.max(...P), xs = I.filter((_, i) => P[i] >= 0.08 * pm), ys = P.filter(p => p >= 0.08 * pm);
-      if (xs.length >= 2) { const L = fitLine(xs, ys); out.push(`A. ${tr("최대의 8% 넘는", "points above 8% of max")} ${xs.length}${tr("점", "")}: ${tr("기울기", "slope")} ${L.m.toFixed(3)} mW/mA, I_th = ${(-L.b / L.m).toFixed(1)} mA`); } }
-    // B. log-log 기울기 / log-log slope
-    const bg = isFinite(num("b_bg")) ? num("b_bg") : 0, BP = [], BN = [];
-    for (let i = 0; i < 5; i++) { const p = num("b_p" + i), n = num("b_n" + i); if (isFinite(p) && isFinite(n) && p > 0 && n - bg > 0) { BP.push(p); BN.push(n - bg); } }
-    F = { P: BP, N: BN, fit: BP.length >= 2 ? fitLine(BP.map(LOG10), BN.map(LOG10)) : null };
-    out.push(F.fit ? `B. ${tr("log-log 기울기", "log-log slope")} k = ${F.fit.m.toFixed(2)} (${tr("이론", "theory")} 2), N = ${sci(Math.pow(10, F.fit.b))} × P^${F.fit.m.toFixed(2)}` : tr("B. 점이 2개 이상 필요", "B. need at least 2 points"));
-    // C. 기울기 변화 / tilt change
-    const tk = num("c_t"), dpr = num("c_d"), tpr = num("c_n"), dl = num("c_l");
-    if ([tk, dpr, tpr, dl].every(isFinite) && tpr > 0) {
-      const meas = tk / tpr * dpr, pred = Math.abs(thetaPM(0.810 + dl * 1e-3) - TH0) * DEG * NO810;
-      let lo = 0, hi = 0.08; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (Math.abs(thetaPM(0.810 + m) - TH0) * DEG * NO810 < meas) lo = m; else hi = m; }
-      $("c_m").textContent = meas.toFixed(3) + "°"; $("c_p").textContent = pred.toFixed(3) + "°"; $("c_i").textContent = (lo * 1000).toFixed(2) + " nm";
-      out.push(`C. ${tr("측정", "measured")} ${meas.toFixed(3)}° vs ${tr("예상", "predicted")} ${pred.toFixed(3)}° (${tr("비", "ratio")} ${(meas / pred).toFixed(2)})`);
-    } else { ["c_m", "c_p", "c_i"].forEach(id => { $(id).textContent = "–"; }); }
-    // D. Poisson 확인 / Poisson check
-    const D = []; for (let i = 0; i < 10; i++) { const v = num("d_" + i); if (isFinite(v)) D.push(v); }
-    if (D.length >= 2) { const m = D.reduce((a, b) => a + b, 0) / D.length, v = D.reduce((a, b) => a + (b - m) ** 2, 0) / (D.length - 1);
-      out.push(`D. ${tr("평균", "mean")} ${m.toFixed(1)}, ${tr("variance", "variance")} ${v.toFixed(1)}, Fano = ${(v / m).toFixed(2)} (Poisson 1; ${tr("10개면 ±0.45 정도 흔들린다", "with 10 values expect about ±0.45 scatter")})`); }
-    $("r11").textContent = out.join("\n");
-    paint(f);
-  }
-  document.querySelectorAll("#s13 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s13 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
 })();

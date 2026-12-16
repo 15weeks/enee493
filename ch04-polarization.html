@@ -16,7 +16,7 @@
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 4 · PART I</p>
   <h1>Polarization</h1>
   <p class="topic">Jones vectors, polarizers, waveplates, rotation matrices, Stokes vectors, partial polarization, the Poincaré sphere, the rotating-waveplate polarimeter, qubits and fidelity</p>
-  <p class="lead">Polarization is the direction in which light's electric field oscillates. Two complex numbers (a Jones vector) describe it, polarizers and waveplates act on it as 2×2 matrices, and every polarization is a point on the Poincaré sphere, or a point inside it when the light is only partly polarized. Even a single photon has a polarization, which makes it the simplest qubit, and a waveplate is a gate that rotates it; the fidelity |⟨φ|ψ⟩|² says how close a made state is to the wanted one. Entanglement in chapter 10 and QKD in chapters 11–12 build on this. The lab part (§11–14) measures polarization with a rotating-waveplate polarimeter and records the path on the Poincaré sphere as a waveplate turns.</p>
+  <p class="lead">Polarization is the direction in which light's electric field oscillates. Two complex numbers (a Jones vector) describe it, polarizers and waveplates act on it as 2×2 matrices, and every polarization is a point on the Poincaré sphere, or a point inside it when the light is only partly polarized. Even a single photon has a polarization, which makes it the simplest qubit, and a waveplate is a gate that rotates it; the fidelity |⟨φ|ψ⟩|² says how close a made state is to the wanted one. Entanglement in chapter 10 and QKD in chapters 11–12 build on this. The last section (§13) says what the experiment measures and how.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: polarization states, polarizers, waveplates, Poincaré sphere, polarimeter, qubits" style="font-family: var(--sans);">
       <defs><marker id="m4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -28,7 +28,7 @@
       <a href="#s8"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="40" y="48" width="52" height="34" rx="6" fill="var(--fa)" opacity="0.85"/><text x="66" y="70" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">↻ λ/4</text><text x="66" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Polarimeter</text><text x="66" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">4θ, 2θ · §8</text></g></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m4-arrow)"/><path d="M310 82H322" marker-end="url(#m4-arrow)"/><path d="M464 82H476" marker-end="url(#m4-arrow)"/><path d="M618 82H630" marker-end="url(#m4-arrow)"/></g>
       <a href="#s10"><rect x="16" y="144" width="448" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="240" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Photon polarization = qubit; another basis gives 50/50</text><text x="240" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">§10 fidelity |⟨φ|ψ⟩|² → chapters 10–11 · fibers, 3D glasses §9</text></a>
-      <a href="#s11"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Lab part: Lab 1.3</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">setup §11 · steps §12 · screens §13 · analysis §14</text></a>
+      <a href="#s13"><rect x="478" y="144" width="286" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="621" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Lab: polarization</text><text x="621" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">polarimeter readings on the sphere · §13</text></a>
     </svg>
   </div>
 </header>
@@ -183,7 +183,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: the path of H as a λ/4 plate turns</p>
     <div class="eq" data-tex="\theta: 0 \to 180^\circ \;\Rightarrow\; \text{axis } 2\theta: 0 \to 360^\circ \;\Rightarrow\; \text{the point traces a figure eight}"></div>
-    <div class="mean"><b>→ Meaning.</b> A quarter turn about the axis at 2θ takes H to (S1, S2, S3) = (cos²2θ, cos 2θ sin 2θ, sin 2θ): the point starts at H, reaches R (north pole) at θ = 45°, comes back to H at 90° and reaches L (south pole) at 135°. Two loops that cross at H make the figure eight. With a λ/2 plate the point goes twice around the equator. The lab records this path on the polarimeter screen in §13.</div>
+    <div class="mean"><b>→ Meaning.</b> A quarter turn about the axis at 2θ takes H to (S1, S2, S3) = (cos²2θ, cos 2θ sin 2θ, sin 2θ): the point starts at H, reaches R (north pole) at θ = 45°, comes back to H at 90° and reaches L (south pole) at 135°. Two loops that cross at H make the figure eight. With a λ/2 plate the point goes twice around the equator. The lab records this path on a polarimeter screen (§13).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Drag the sphere to rotate it. Blue path = θ turning from 0 → 180°.</li><li>λ/4, input H: figure eight. λ/2: the equator.</li><li>Input R + λ/4: a different figure eight. An input on the axis (θ matched) does not move.</li></ol></div>
@@ -241,7 +241,7 @@
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="Partially polarized light"><span class="no">7</span>Partially polarized light: why Stokes and not Jones</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>A polarimeter pointed at room light reads a DOP far below 1 (the lab measures it in §13). A Jones vector always gives DOP = 1. What is light with DOP &lt; 1, and where is it on the sphere?</p></div>
+  <div class="ask"><p class="tag">QUESTION</p><p>A polarimeter pointed at room light reads a DOP far below 1 (the lab measures it, §13). A Jones vector always gives DOP = 1. What is light with DOP &lt; 1, and where is it on the sphere?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>monochromatic</dt><dd>One single frequency. Then a and b are fixed numbers and the light is fully polarized.</dd>
     <dt>⟨ ⟩</dt><dd>Average over the detector's response time (nanoseconds or longer; one optical cycle at 532 nm lasts 1.8 fs).</dd>
@@ -253,7 +253,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: H + V, coherent and incoherent; a partly polarized beam</p>
     <div class="eq" data-tex="\begin{gathered} \text{coherent, in phase: } \tfrac{1}{\sqrt2}\Big[\begin{pmatrix}1\\0\end{pmatrix} + \begin{pmatrix}0\\1\end{pmatrix}\Big] = D \;\Rightarrow\; \mathbf{s} = (0,\ 1,\ 0),\ \text{DOP} = 1 \\ \text{incoherent: } \tfrac12\,(1,\ 1,\ 0,\ 0) + \tfrac12\,(1,\ -1,\ 0,\ 0) = (1,\ 0,\ 0,\ 0) \;\Rightarrow\; \text{DOP} = 0 \\ \text{20\% H} + \text{80\% unpolarized: } 0.2\,(1,\ 1,\ 0,\ 0) + 0.8\,(1,\ 0,\ 0,\ 0) = (1,\ 0.2,\ 0,\ 0) \;\Rightarrow\; \text{DOP} = 0.2 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The same two beams give D or no polarization at all, depending only on whether their phase difference holds still. A reading of DOP = 0.2 means that 20% of the power has a definite polarization on top of an unpolarized background (§15 Q1 asks where such a part comes from in room light).</div>
+    <div class="mean"><b>→ Meaning.</b> The same two beams give D or no polarization at all, depending only on whether their phase difference holds still. A reading of DOP = 0.2 means that 20% of the power has a definite polarization on top of an unpolarized background (§11 Q1 asks where such a part comes from in room light).</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>"Polarized + unpolarized", p = 0.2, press ▶: random waves (dots) land all over the sphere, a fifth of them at H; their average (the arrow) settles at length 0.2.</li><li>"H + V, wandering phase": with ±0° the sum is D (DOP 1); widen the wander to ±180° and the arrow shrinks to the centre.</li><li>The polarimeter of §8 has a DOP slider: lowering it shrinks the signal's oscillation as the arrow shrinks here.</li></ol></div>
@@ -275,7 +275,8 @@
   <h2 data-short="How a polarimeter works"><span class="no">8</span>How a polarimeter measures</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>How can a polarimeter measure S1, S2 and S3 with a single detector?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>rotating-waveplate polarimeter</dt><dd>A λ/4 plate spins continuously in front of a fixed polarizer and a photodiode. The lab's Thorlabs PAX1000 works this way (§11).</dd>
+    <dt>rotating-waveplate polarimeter</dt><dd>A λ/4 plate spins continuously in front of a fixed polarizer and a photodiode. The lab's Thorlabs PAX1000 works this way (§13).</dd>
+    <dt>α, χ</dt><dd>(alpha) <b>azimuth</b>: tilt of the ellipse's long axis from H. (chi) <b>ellipticity angle</b>: tan χ = short axis / long axis, with the sign of S3.</dd>
   </dl></div>
   <div class="eq" data-tex="I(\theta) = \tfrac12\Big[S_0 + \tfrac{S_1}{2} + \tfrac{\Cb{S_1}}{2}\cos 4\theta + \tfrac{\Cg{S_2}}{2}\sin 4\theta - \Cr{S_3}\sin 2\theta\Big]"></div>
   <ul class="legend"><li><b class="c-sig">S1</b>, <b class="c-ok">S2</b> components oscillating at 4θ</li><li><b class="c-fa">S3</b> component at 2θ (the minus sign holds for this page's W(Γ, θ) and S3 = 2 Im(ab*); with the opposite convention books write +)</li></ul>
@@ -289,7 +290,14 @@
     <canvas id="cv5" aria-label="Detector signal behind a rotating λ/4 plate"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="key"><b>One line to remember.</b> Rotating λ/4 + polarizer + detector. 4θ components → linear (S1, S2); 2θ component → circular (S3).</p>
+  <p class="say">A polarimeter screen usually shows the point as the DOP and two angles of the ellipse: the azimuth α (how far the long axis leans from H) and the ellipticity angle χ (how round the ellipse is, and which way it turns). They are half the longitude and half the latitude of the point on the sphere.</p>
+  <div class="eq" data-tex="2\Cb{\alpha} = \operatorname{atan2}(S_2,\ S_1), \qquad \sin 2\Cr{\chi} = \frac{S_3}{\text{DOP}}, \qquad \tan\Cr{\chi} = \pm\frac{\text{short axis}}{\text{long axis}}"></div>
+  <div class="calc">
+    <p class="h">EXAMPLE: the state of §6 (ψ = 30°, φ = 60°) on a polarimeter screen</p>
+    <div class="eq" data-tex="(S_1, S_2, S_3) = (0.500,\ 0.433,\ -0.750): \quad \Cb{\alpha} = \tfrac12\operatorname{atan2}(0.433,\ 0.500) = \tfrac12\,(40.9^\circ) = 20.4^\circ, \qquad \Cr{\chi} = \tfrac12\arcsin(-0.750) = \tfrac12\,(-48.6^\circ) = -24.3^\circ"></div>
+    <div class="mean"><b>→ Meaning.</b> The ellipse leans 20.4° from H, its short axis is tan 24.3° = 0.45 of the long one, and the minus sign puts the point below the equator, on the L side. Linear light has χ = 0 (on the equator); R has χ = +45° (north pole).</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Rotating λ/4 + polarizer + detector. 4θ components → linear (S1, S2); 2θ component → circular (S3). The screen reads the point as azimuth α = ½ atan2(S2, S1) and ellipticity angle χ = ½ asin(S3/DOP).</p>
 </section>
 
 <!-- 9 -->
@@ -302,8 +310,8 @@
     <dt>squeezer</dt><dd>A device that presses the fiber to make a waveplate of adjustable strength.</dd>
   </dl></div>
   <div class="idea"><ul>
-    <li><b>Fiber</b>: a whole fiber acts like a chain of waveplates. Move it and those plates change, so the output point wanders over the sphere (the lab records this in §13). Paddles or a squeezer bring it back to the desired point; QKD does this calibration before every run (chapter 11).</li>
-    <li><b>3D glasses</b>: each lens is a λ/4 plate + linear polarizer (a circular-polarization filter). The screen sends the left-eye and right-eye images as R and L. Circular polarization does not change when you tilt your head, which beats linear. Light sent through a lens from the other side gives a different result (§15 Q4 asks why).</li>
+    <li><b>Fiber</b>: a whole fiber acts like a chain of waveplates. Move it and those plates change, so the output point wanders over the sphere (the lab records this, §13). Paddles or a squeezer bring it back to the desired point; QKD does this calibration before every run (chapter 11).</li>
+    <li><b>3D glasses</b>: each lens is a λ/4 plate + linear polarizer (a circular-polarization filter). The screen sends the left-eye and right-eye images as R and L. Circular polarization does not change when you tilt your head, which beats linear. Light sent through a lens from the other side gives a different result (§11 Q4 asks why).</li>
   </ul></div>
   <div class="photos">
     <figure class="photo"><img src="assets/img/ch04/paddles.jpg" alt="Three-paddle fiber polarization controller"><figcaption>Paddle polarization controller (λ/4, λ/2, λ/4).</figcaption></figure>
@@ -378,102 +386,14 @@
   <p class="key"><b>One line to remember.</b> Matching basis → certain; other basis → 50/50. Fidelity F = |⟨φ|ψ⟩|²: conjugate the wanted state, multiply entry by entry and add, take the squared magnitude. Stokes parameters = expectation values of the Pauli matrices (S3 = −⟨σ<sub>y</sub>⟩ with this page's R).</p>
 </section>
 
-<div class="partdiv" id="part-lab"><p class="pt">Lab</p><p class="ps">The experiment that goes with the theory: equipment, setup, procedure and real data.</p></div>
+<div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
 
 <!-- 11 -->
 <section id="s11">
-  <h2 data-short="Setup"><span class="no">11</span>Setup (Lab 1.3)</h2>
-  <div class="stage mapstage">
-    <svg viewBox="0 0 780 170" role="img" aria-label="Lab 1.3 layout: green laser, polarizer, waveplate, 3D glasses, single-mode fiber, polarimeter, PC" style="font-family: var(--sans);">
-      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <rect x="16" y="64" width="64" height="26" rx="3" fill="var(--ink)"/><text x="48" y="81" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
-      <path d="M80 77H560" stroke="#3fbf3f" stroke-width="3"/>
-      <rect x="130" y="50" width="16" height="54" rx="3" fill="var(--wash)" stroke="var(--muted)"/><path d="M138 54V100" stroke="var(--sig)" stroke-width="2"/><text x="138" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">polarizer</text>
-      <rect x="220" y="50" width="20" height="54" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M222 98L238 56" stroke="var(--fa)" stroke-width="2"/><text x="230" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">λ/4 or λ/2</text>
-      <rect x="310" y="56" width="44" height="42" rx="8" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="332" y="122" font-size="10.5" text-anchor="middle" fill="var(--muted)">3D glasses / fiber</text>
-      <rect x="560" y="56" width="70" height="42" rx="8" fill="var(--fa)" opacity="0.85"/><text x="595" y="81" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">PAX1000</text>
-      <path d="M630 77H690" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/><text x="660" y="70" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
-      <rect x="694" y="58" width="70" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="729" y="82" font-size="10.5" text-anchor="middle" fill="var(--ink)">PC</text>
-      <text x="16" y="24" font-size="11" fill="var(--muted)">Insert and remove parts one at a time and record the polarimeter screen. Wavelength setting 600 nm, trace length 1000–10000.</text>
-      <text x="16" y="156" font-size="11" fill="var(--fa)">Laser &lt; 1 mW: check with the power meter when switching on, keep the beam in the experiment area, never look into it.</text>
-    </svg>
-  </div>
-  <div class="photos">
-    <figure class="photo"><img src="assets/img/ch04/setup-polarimeter.jpg" alt="Laser, polarizer and polarimeter on the breadboard"><figcaption>Laser and polarimeter (red box on the right).</figcaption></figure>
-    <figure class="photo fit"><img src="assets/img/ch04/pax1000.jpg" alt="Thorlabs PAX1000 polarimeter"><figcaption>Thorlabs PAX1000IR1: a rotating-waveplate polarimeter (§8).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/fiber-setup.jpg" alt="Laser coupled into a single-mode fiber and viewed with the polarimeter"><figcaption>Fiber step: laser → single-mode fiber → polarimeter.</figcaption></figure>
-  </div>
-</section>
-
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="Procedure"><span class="no">12</span>Procedure (Lab 1.3)</h2>
-  <p class="note">The measurements in order. Tick each step when it is done.</p>
-  <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">Start the polarimeter</label><ul><li>Connect USB and run the PAX1000 program. Wavelength 600 nm (the closest setting to 532). View: polarization ellipse + Poincaré sphere, trace length 1000.</li></ul></li>
-    <li><label><input type="checkbox" data-key="2">Room light</label><ul><li>Record power, DOP and the S parameters. What do they mean, and are they consistent?</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">Film polarizer in four orientations</label><ul><li>H, V, D, A: record the parameters and the screens for each.</li></ul></li>
-    <li class="danger"><label><input type="checkbox" data-key="4">Green laser</label><ul><li>Confirm &lt; 1 mW with the power meter, then send it straight into the polarimeter. Record.</li><li>If it isn't linear, insert a polarizer, rotate for maximum transmission and record.</li></ul></li>
-    <li><label><input type="checkbox" data-key="5">Turn a λ/4 plate</label><ul><li>Polarizer at H, then the λ/4 plate; record at several angles. Explain the path on the sphere (§5).</li></ul></li>
-    <li><label><input type="checkbox" data-key="6">Turn a λ/2 plate</label><ul><li>Same with λ/2. Does the line rotate by 2θ?</li></ul></li>
-    <li><label><input type="checkbox" data-key="7">3D glasses</label><ul><li>Put them in front of the linearly polarized green beam. Send light both ways and rotate them. What components are inside? Why not simple linear polarizers?</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">Single-mode fiber</label><ul><li>Couple the laser into the SMF and look at the output polarization. What happens when you move the fiber? Turn the squeezer to make it H.</li></ul></li>
-    <li><label><input type="checkbox" data-key="9">Save</label><ul><li>All data to a USB stick or your own drive. Report all data with explanations.</li></ul></li>
-  </ol>
-  <div class="ctl"><button type="button" data-clear-steps>Clear all ticks</button></div>
-</section>
-
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="Real polarimeter screens"><span class="no">13</span>Real measurements: Lab 1.3 screens from 2025</h2>
-  <p class="note">Left circle = polarization ellipse (H horizontal); right sphere = Poincaré sphere. Record the numbers below them too (DOP, azimuth, ellipticity).</p>
-  <div class="photos two">
-    <figure class="photo"><img src="assets/img/ch04/pax-room-light.jpg" alt="Room light: low degree of polarization"><figcaption>Room light (no polarizer): DOP fluctuating between 10 and 30% (student record). Almost unpolarized: a small polarized part on an unpolarized background (§7).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-horizontal.jpg" alt="After an H polarizer: a horizontal line"><figcaption>Polarizer set to H: a horizontal line, the H point on the sphere.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-antidiagonal.jpg" alt="Polarimeter screen after an A polarizer"><figcaption>Polarizer set to A (−45°): a tilted line, one point on the equator (§2, §6).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-green-laser.jpg" alt="Green laser pointer: a tilted ellipse"><figcaption>The green laser pointer as it comes: a tilted ellipse (not perfectly linear).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-qwp38.jpg" alt="λ/4 plate at 38°: an ellipse"><figcaption>λ/4 at 38° after H: a rounder ellipse (upper half of the sphere).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-qwp-trace.jpg" alt="Figure-eight path on the sphere as the λ/4 plate turns"><figcaption>Trace left while turning λ/4: the same figure eight as in §5. On this screen the wavelength was set to 980 nm; the correct setting is 600 nm, the closest to 532 nm (§12).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-hwp-trace.jpg" alt="Path along the equator as the λ/2 plate turns"><figcaption>Turning λ/2: the line rotates and the point moves along the equator.</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-3d-glasses.jpg" alt="Polarimeter screen of light through 3D glasses"><figcaption>Green laser through one lens of 3D glasses: an ellipse close to a circle (§9).</figcaption></figure>
-    <figure class="photo"><img src="assets/img/ch04/pax-fiber-coil.jpg" alt="Path wandering over the whole sphere when a coiled fiber is moved"><figcaption>Moving a coiled single-mode fiber: the point wanders all over the sphere (§9).</figcaption></figure>
-  </div>
-</section>
-
-<!-- 14 -->
-<section id="s14">
-  <h2 data-short="Data analysis"><span class="no">14</span>Data analysis</h2>
-  <p class="note">The numbers in the tables are examples. Replace them with your own and everything recalculates.</p>
-  <div class="tbl datain"><table>
-    <caption>A. Malus's law: polarizer angle and power (µW)</caption>
-    <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
-    <tbody>
-      <tr><td>θ (°)</td><td><input type="number" id="m_a0" value="0" step="any"></td><td><input type="number" id="m_a1" value="30" step="any"></td><td><input type="number" id="m_a2" value="45" step="any"></td><td><input type="number" id="m_a3" value="60" step="any"></td><td><input type="number" id="m_a4" value="90" step="any"></td><td><input type="number" id="m_a5" value="120" step="any"></td><td><input type="number" id="m_a6" value="150" step="any"></td></tr>
-      <tr><td>P</td><td><input type="number" id="m_p0" value="402" step="any"></td><td><input type="number" id="m_p1" value="318" step="any"></td><td><input type="number" id="m_p2" value="226" step="any"></td><td><input type="number" id="m_p3" value="125" step="any"></td><td><input type="number" id="m_p4" value="22" step="any"></td><td><input type="number" id="m_p5" value="73" step="any"></td><td><input type="number" id="m_p6" value="276" step="any"></td></tr>
-    </tbody>
-  </table></div>
-  <div class="stage">
-    <canvas id="cv11" aria-label="Power versus polarizer angle with the fitted cos² curve"></canvas>
-    <div class="read" id="r11" aria-live="polite"></div>
-  </div>
-  <div class="tbl datain"><table>
-    <caption>B. Stokes from six powers (same units)</caption>
-    <thead><tr><th>I<sub>H</sub></th><th>I<sub>V</sub></th><th>I<sub>D</sub></th><th>I<sub>A</sub></th><th>I<sub>R</sub></th><th>I<sub>L</sub></th><th>result</th></tr></thead>
-    <tbody><tr><td><input type="number" id="s_h" value="0.82" step="any"></td><td><input type="number" id="s_v" value="0.18" step="any"></td><td><input type="number" id="s_d" value="0.61" step="any"></td><td><input type="number" id="s_a" value="0.39" step="any"></td><td><input type="number" id="s_r" value="0.55" step="any"></td><td><input type="number" id="s_l" value="0.45" step="any"></td><td class="out" id="s_out"></td></tr></tbody>
-  </table></div>
-  <div class="ctl"><button type="button" id="b11reset">Reset to example values</button></div>
-  <p class="note">Measure the R and L intensities with an H and a V polarizer after a λ/4 plate at 45° (§3). Azimuth = ½ atan2(S2, S1); ellipticity angle = ½ asin(S3/DOP).</p>
-  <p class="key"><b>One line to remember.</b> The Malus fit gives the polarizer's extinction ratio; six intensities give Stokes and DOP to compare with the polarimeter.</p>
-</section>
-
-<div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
-
-<!-- 15 -->
-<section id="s15">
-  <h2 data-short="Questions"><span class="no">15</span>Questions</h2>
+  <h2 data-short="Questions"><span class="no">11</span>Questions</h2>
   <ol class="plain">
-    <li>Room light shows a DOP of 10–30%, not 0. Why?</li>
-    <li>Why is the green laser pointer's polarization not perfectly linear? (Think of the DPSS structure in chapter 1.)</li>
+    <li>Room light is mostly unpolarized, yet a polarimeter pointed at it reads a DOP above 0. Where can a polarized part come from (think of reflections from windows and shiny surfaces)? If a beam is 25% D-polarized and 75% unpolarized, what are (S1, S2, S3) and the DOP, and where is its point (§7)?</li>
+    <li>A green DPSS pointer (chapter 1) sends its light through birefringent crystals (Nd:YVO₄, KTP), so its output need not be perfectly linear. Suppose J = (cos 20°, i sin 20°). Find (S1, S2, S3) with §6: is the point nearer R or L? Which waveplate, with its fast axis at which angle, makes the light linear again (§3, §5)?</li>
     <li>Explain the figure-eight path of a turning λ/4 plate using the fact that its axis turns at 2θ.</li>
     <li>Why does flipping the 3D glasses relative to the incoming laser change the result?</li>
     <li>The QKD hardware uses fibers. Why must you not touch them during a run? If you did, what must be redone?</li>
@@ -483,9 +403,9 @@
   </ol>
 </section>
 
-<!-- 16 -->
-<section id="s16">
-  <h2 data-short="Summary and dictionary"><span class="no">16</span>Summary and dictionary</h2>
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="Summary and dictionary"><span class="no">12</span>Summary and dictionary</h2>
   <div class="tbl"><table>
     <caption>At a glance</caption>
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
@@ -498,7 +418,7 @@
       <tr><td>Jones → Stokes</td><td>S1 = |a|² − |b|², S2 = 2 Re(a*b), S3 = 2 Im(ab*)</td><td>lab angle θ → 2θ on the sphere; H, V opposite</td></tr>
       <tr><td>Partial polarization</td><td>Stokes vectors of incoherent parts add</td><td>20% H + 80% unpolarized: DOP 0.2</td></tr>
       <tr><td>Poincaré</td><td>waveplate = rotation by Γ about axis 2θ</td><td>turning λ/4: figure-eight path</td></tr>
-      <tr><td>Polarimeter</td><td>rotating λ/4: 4θ → S1, S2; 2θ → S3</td><td>R: only the 2θ term; lab: room light DOP 10–30% (§13)</td></tr>
+      <tr><td>Polarimeter</td><td>rotating λ/4: 4θ → S1, S2; 2θ → S3</td><td>R: only the 2θ term; §6 state on the screen: α = 20.4°, χ = −24.3°</td></tr>
       <tr><td>Qubit</td><td>P(m) = |⟨m|ψ⟩|²</td><td>D measured in H/V: 50/50</td></tr>
       <tr><td>Fidelity</td><td>F = |⟨φ|ψ⟩|²: conjugate the wanted state, multiply and add, square</td><td>wanted D, made H: ½; wanted R, made R: 1 (0 without the conjugate)</td></tr>
     </tbody>
@@ -511,6 +431,39 @@
     <dt>PBS</dt><dd>polarizing beam splitter.</dd>
     <dt>SMF</dt><dd>single mode fiber.</dd>
   </dl></div>
+</section>
+
+<div class="partdiv" id="part-lab"><p class="pt">Lab</p><p class="ps">What the experiment measures and how, with the setup and a real result.</p></div>
+
+<!-- 13 -->
+<section id="s13">
+  <h2 data-short="Lab: polarization"><span class="no">13</span>Lab: polarization</h2>
+  <p>A one-week lab. A rotating-waveplate polarimeter (§8) reads the polarization of a green laser beam as a point on the Poincaré sphere while polarizers, waveplates, 3D glasses and a single-mode fiber go into the beam one at a time. It tests Malus's law and the polarizer (§2), waveplates as rotations of the sphere (§3, §5), the angle doubling from the lab to the sphere (§6), partial polarization (§7) and the fiber and 3D glasses (§9).</p>
+  <div class="howto"><p class="tag">HOW</p><ol>
+    <li>Point the polarimeter at room light, then at the bare green laser, and read the DOP and the point on the sphere (§7).</li>
+    <li>Set a polarizer to H, V, D and A: the point should jump to the four equator points, twice the polarizer angle apart (§2, §6).</li>
+    <li>After an H polarizer, turn a λ/4 plate, then a λ/2 plate, and record the path of the point (§5).</li>
+    <li>Send the beam through one lens of 3D glasses, from the front and from the back (§9).</li>
+    <li>Couple the laser into a single-mode fiber, move the fiber, then bring the output back to H with the paddles or the squeezer (§9).</li>
+  </ol></div>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 170" role="img" aria-label="Lab setup: green laser, polarizer, waveplate, then 3D glasses or a single-mode fiber, the polarimeter and a PC" style="font-family: var(--sans);">
+      <defs><marker id="m9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="16" y="64" width="64" height="26" rx="3" fill="var(--ink)"/><text x="48" y="81" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
+      <path d="M80 77H560" stroke="#3fbf3f" stroke-width="3"/>
+      <rect x="130" y="50" width="16" height="54" rx="3" fill="var(--wash)" stroke="var(--muted)"/><path d="M138 54V100" stroke="var(--sig)" stroke-width="2"/><text x="138" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">polarizer</text>
+      <rect x="220" y="50" width="20" height="54" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M222 98L238 56" stroke="var(--fa)" stroke-width="2"/><text x="230" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">λ/4 or λ/2</text>
+      <rect x="310" y="56" width="44" height="42" rx="8" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="332" y="122" font-size="10.5" text-anchor="middle" fill="var(--muted)">3D glasses / fiber</text>
+      <rect x="560" y="56" width="70" height="42" rx="8" fill="var(--fa)" opacity="0.85"/><text x="595" y="81" font-size="10.5" text-anchor="middle" fill="#fff" font-weight="700">PAX1000</text><text x="595" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)">polarimeter (§8)</text>
+      <path d="M630 77H690" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m9-arrow)"/><text x="660" y="70" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
+      <rect x="694" y="58" width="70" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="729" y="82" font-size="10.5" text-anchor="middle" fill="var(--ink)">PC</text>
+      <text x="16" y="24" font-size="11" fill="var(--muted)">Parts go into the beam one at a time; the polarimeter shows each state as an ellipse and a point on the sphere.</text>
+      <text x="16" y="156" font-size="11" fill="var(--fa)">Laser &lt; 1 mW: keep the beam in the experiment area and never look into it.</text>
+    </svg>
+  </div>
+  <div class="photos" style="grid-template-columns: minmax(0, 620px);">
+    <figure class="photo"><img src="assets/img/ch04/pax-qwp-trace.jpg" alt="Polarimeter screen: a figure-eight path on the Poincaré sphere left while a λ/4 plate turns after an H polarizer" style="height: auto;"><figcaption><b>Real result</b> (2025 class record): an H polarizer, then a λ/4 plate turned by hand. The point traces the figure eight of §5, two loops that cross at H and reach up toward R and down toward L, with DOP 98% on the screen. The wavelength on this screen was set to 980 nm instead of 532 nm, so its numbers are only approximate.</figcaption></figure>
+  </div>
 </section>
 </main>
 </div>

@@ -16,7 +16,7 @@
   <p class="kicker">ENEE493 QUANTUM LAB · 12장 · PART III</p>
   <h1>QKD - II</h1>
   <p class="topic">공개 channel로 raw detection을 비밀 key로 바꾸기: sifting, sample로 error rate 추정, one-time pad, 짝 parity로 오류 찾기, pad를 다시 쓰지 않기; 그리고 Eve가 알 수 있는 양 (entropy, mutual information; 17%, 14.6%, 11%의 한계)과 비밀 비율</p>
-  <p class="lead">11장은 Bob의 raw detection으로 끝났다. Alice와 Bob은 이제 공개된 channel로만 이야기하면서 그것을 함께 가진 비밀 key로 바꾸고, key bit는 그 channel을 건너지 않는다: 같은 basis로 측정한 bit만 남기고(sifting), sample을 희생해 error rate를 추정하고, 짝 parity(XOR)로 오류를 찾아 버리고, key를 one-time pad로 한 번만 쓴다. 6–8절은 정보를 bit로 세어 Eve가 얼마나 알 수 있는지 묻는다: intercept-resend의 mutual information 그래프를 한 단계씩, 그리고 더 강한 공격의 한계(17%, 14.6%, 11%). 9절은 이것을 실제 system의 비밀 비율로 바꾼다. 실험 부분(10–14절)은 수업의 Python program 13개를 기록된 key에 돌린다: 2025년 10월 27일 sample run, 다른 run 다섯 개, polarizer가 Eve 역할을 한 run.</p>
+  <p class="lead">BB84 (11장)에서 Bob은 무작위 basis로 측정한 raw detection 목록을 갖게 된다. Alice와 Bob은 이제 공개된 channel로만 이야기하면서 그것을 함께 가진 비밀 key로 바꾸고, key bit는 그 channel을 건너지 않는다: 같은 basis로 측정한 bit만 남기고(sifting), sample을 희생해 error rate를 추정하고, 짝 parity(XOR)로 오류를 찾아 버리고, key를 one-time pad로 한 번만 쓴다. 6–8절은 정보를 bit로 세어 Eve가 얼마나 알 수 있는지 묻는다: intercept-resend의 mutual information 그래프를 한 단계씩, 그리고 더 강한 공격의 한계(17%, 14.6%, 11%). 9절은 이것을 실제 system의 비밀 비율로 바꾼다. 마지막 절 (12절)은 실험에서 무엇을 어떻게 재는지 말한다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: sifting, sample로 BER, one-time pad, XOR 짝, key 재사용, bit로 세는 정보, Eve는 얼마나 아나, 비밀 비율, 실험 부분" style="font-family: var(--sans);">
       <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -30,7 +30,7 @@
       <a href="#s6"><rect x="16" y="144" width="168" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="100" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑥ bit로 세는 정보</text><text x="100" y="192" font-size="10.5" text-anchor="middle" fill="var(--vio)">I_AB = 1 − h(q) · 6절</text></a>
       <a href="#s7"><rect x="196" y="144" width="204" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="298" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ Eve는 얼마나 아나</text><text x="298" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)">I/R 17% · 최선 14.6% · 11% · 7–8절</text></a>
       <a href="#s9"><rect x="412" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="487" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ 비밀 비율</text><text x="487" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">1 − 2h(Q) · 9절</text></a>
-      <a href="#s10"><rect x="574" y="144" width="190" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="669" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실험: program 13개</text><text x="669" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">기록된 key · 10–14절</text></a>
+      <a href="#s12"><rect x="574" y="144" width="190" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="669" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실험: BB84 QKD</text><text x="669" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">2주 · 12절</text></a>
     </svg>
   </div>
 </header>
@@ -326,289 +326,155 @@
   <p class="key"><b>기억할 한 줄.</b> 비밀 비율 r = 1 − 2h(Q), 11%에서 0. 실제 QKD는 privacy amplification과 authentication을 더한다.</p>
 </section>
 
-<div class="partdiv" id="part-lab"><p class="pt">실험</p><p class="ps">이론을 확인하는 실험: 장비, setup, 절차, 실제 data.</p></div>
+<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
 
 <!-- 10 -->
 <section id="s10">
-  <h2 data-short="실험 장치"><span class="no">10</span>실험 장치 (Lab 3.2)</h2>
-  <div class="warn"><p class="tag">주의</p><p>program은 정해진 file 이름으로 C:/Temp에 쓰고, 돌릴 때마다 덮어쓴다. 다음 run을 시작하기 전에 run마다 file을 따로 폴더에 복사한다. 장치는 11장과 같다. calibration부터 마지막 기록까지 fiber를 건드리지 않는다.</p></div>
-  <div class="tbl"><table>
-    <caption>software와 file</caption>
-    <thead><tr><th>항목</th><th>쓰임</th></tr></thead>
-    <tbody>
-      <tr><td>Python 3.13 (VS Code) with numpy, pandas, tkinter, TimeTagger (Swabian)</td><td>program 13개를 돌린다; TimeTagger가 .ttbin을 읽는다</td></tr>
-      <tr><td>Bob Post Processing: Step1, 2, 4, 6, 8, 10, 13</td><td>Bob 쪽</td></tr>
-      <tr><td>Alice Post Processing: Step3, 5, 7, 9, 11, 12 + 512bitrandom.csv</td><td>Alice 쪽 (pattern은 Alice에게만 있다)</td></tr>
-      <tr><td>time tag file TimeTags_…​.1.ttbin (.1이 붙은 큰 file)</td><td>Step 1의 입력</td></tr>
-      <tr><td>e-mail이나 USB</td><td>주고받는 file의 공개 channel</td></tr>
-      <tr><td>More Random Patterns for Alice (Random512Pattern1–5.csv)</td><td>선택: 다른 512단계 pattern (이름을 512bitrandom.csv로)</td></tr>
-    </tbody>
-  </table></div>
+  <h2 data-short="생각해 볼 질문"><span class="no">10</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>1–4절에서 공개 channel을 건너는 것을 모두 적어라 (basis, clock 번호, BER sample, 짝 parity, ciphertext). 각각이 왜 남은 key bit를 드러내지 않는지 설명하라.</li>
+    <li>BER sample (2절)로 공개한 bit는 왜 그 뒤 key에서 빼야 하나?</li>
+    <li>p = 3%일 때 버리는 짝 비율, XOR 정정 뒤 오류, 글자 error rate를 예측하라. 10,000 bit key (짝 5,000개)에서 XOR가 같은 짝이 4,700개다: 정확한 역산으로 p는 얼마이고, d/2로는 얼마인가?</li>
+    <li>짝의 XOR는 공개된다. 남긴 짝은 실제로 비밀 bit를 몇 개 갖고 있나? 비밀 bit만 남기려면 정정 방법을 어떻게 바꾸겠나?</li>
+    <li>어떤 key에서 d = 0.49다: 짝의 거의 절반이 다르다. p는 얼마인가? XOR 정정은 무엇을 해도 왜 이런 key를 고칠 수 없나?</li>
+    <li>두 메시지를 같은 처음 key bit로 암호화했다 (한 번은 raw key로, 한 번은 같은 bit로 시작하는 고친 key로). 두 ciphertext에서 Eve가 무엇을 아는지 보이고, key bit를 두 번 쓰지 않게 하는 방법을 말하라.</li>
+    <li>q = 3%인 key가 있다. I<sub>AB</sub> = 1 − h(q)를 계산하라. 오류가 모두 intercept-resend 때문이라면 Eve가 가로챈 비율 f와 I<sub>AE</sub>는 얼마인가?</li>
+    <li>I<sub>AB</sub> = 1 − h(q)와 I<sub>AE</sub> = 2q가 q ≈ 17%에서 만남을 보여라. intercept-resend 선은 왜 q = 25%에서 끝나나?</li>
+    <li>sifting 뒤 Eve는 왜 자기 bit 중 어느 것이 맞는지 아나? 구별하지 못한다면 (BSC로 보면) f = 1에서 Eve의 정보는 얼마인가?</li>
+    <li>어떤 key의 q = 12%다. (a) intercept-resend, (b) 최선 individual attack, (c) coherent attack에 대해 key가 가능한가? 8절의 그림을 쓰라.</li>
+  </ol>
 </section>
 
 <!-- 11 -->
 <section id="s11">
-  <h2 data-short="실험 절차"><span class="no">11</span>실험 절차 (Lab 3.2: post-processing)</h2>
-  <p class="note">Lab 3.2를 checklist로. 되도록 computer 두 대로 Alice와 Bob을 나눠 맡고, 12절에서 공개 channel을 건너는 file만 넘긴다.</p>
-  <ol class="steps">
-    <li><label><input type="checkbox" data-key="1">Step 1 (Bob)</label><ul><li>Step1_BobBitRecovery.py → .1 .ttbin file 고르기. 전체 tag, clock, single, null, multiple을 적는다. 출력 BobDetections.csv.</li></ul></li>
-    <li><label><input type="checkbox" data-key="2">Step 2 (Bob → Alice)</label><ul><li>Step2_BobClockBasis.py → BobClockBasis.csv. Alice에게 보낸다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="3">Step 3 (Alice → Bob)</label><ul><li>BobClockBasis.csv와 512bitrandom.csv로 Step3_AliceBasisCompare.py → ClockKeeper.csv(보냄), AliceKey.csv(보관). keeper clock 수를 적는다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="4">Step 4 (Bob)</label><ul><li>Step4_BobExtractKey.py → BobKey.csv.</li></ul></li>
-    <li><label><input type="checkbox" data-key="5">Step 5–6 (BER)</label><ul><li>Alice: Step5 → AliceBERKey.csv(보냄), AliceKeyMod.csv. Bob: Step6 → raw key BER(Alice에게 보냄), BobKeyMod.csv. BER을 적는다; 13% 넘으면 안전하지 않음.</li></ul></li>
-    <li><label><input type="checkbox" data-key="6">Step 7–8 (메시지)</label><ul><li>Alice가 메시지를 친다(Step 7) → AliceEncrypted.bin. Bob이 푼다(Step 8). 글을 적고 틀린 글자를 센다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="7">Step 9–11 (XOR)</label><ul><li>Alice: Step9 → AliceKeyXOR.csv(보냄). Bob: Step10 → KeeperXOR.csv(보냄), BobKeyEC.csv. Alice: Step11 → AliceKeyEC.csv. 짝 수와 같은 XOR 수를 적는다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="8">Step 12–13 (메시지 다시)</label><ul><li>Alice가 AliceKeyEC로 암호화(Step 12), Bob이 BobKeyEC로 푼다(Step 13). 글을 적는다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="9">반복</label><ul><li>11장의 Alice → Bob 기록 세 개를 모두 Step 13까지. 매번 C:/Temp file을 복사한다.</li></ul></li>
-    <li><label><input type="checkbox" data-key="10">Eve</label><ul><li>polarizer 기록은 Step 6까지 (실패하는 모습을 보려면 Step 13까지).</li></ul></li>
-  </ol>
-  <div class="ctl"><button type="button" data-clear-steps>표시 모두 지우기</button></div>
-</section>
-
-<!-- 12 -->
-<section id="s12">
-  <h2 data-short="실제 data: 13단계"><span class="no">12</span>실제 data: 2025년 10월 27일 run에 돌린 program 13개</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>Alice와 Bob은 공개적으로 어떤 file을 주고받고, 기록된 key에는 13단계마다 무슨 일이 생기나?</p></div>
-  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>public channel</dt><dd>공개된 연결 (여기서는 e-mail이나 USB로 보내는 file). Eve가 읽을 수는 있지만, BB84에서는 바꿀 수 없어야 한다 (authentication 필요).</dd>
-    <dt>raw / sifted key</dt><dd>같은 basis clock에서 나온 bit, error correction 전.</dd>
-    <dt>EC</dt><dd><b>error correction</b> (error correction, Step 9–11).</dd>
-  </dl></div>
-  <div class="stage mapstage">
-    <svg viewBox="0 0 780 300" role="img" aria-label="13단계가 적힌 Alice와 Bob 줄; 가운데 공개 channel을 건너는 file: BobClockBasis, ClockKeeper, AliceBERKey, BER, AliceEncrypted, AliceKeyXOR, KeeperXOR, AliceEncryptedEC" style="font-family: var(--sans);">
-      <defs><marker id="m1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sig)"/></marker></defs>
-      <rect x="16" y="10" width="250" height="282" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="141" y="30" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Alice (pattern을 가진다)</text>
-      <rect x="514" y="10" width="250" height="282" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="639" y="30" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Bob (detection 기록을 가진다)</text>
-      <rect x="290" y="10" width="200" height="282" rx="8" fill="var(--sigwash)" stroke="var(--sig)" stroke-dasharray="5 4"/><text x="390" y="30" font-size="12" font-weight="700" text-anchor="middle" fill="var(--sig)">공개 channel (Eve가 읽는다)</text>
-      <g font-size="10.5" fill="var(--ink)">
-        <text x="526" y="56">1 time tag → (clock, polarization)</text><text x="526" y="76">2 (clock, basis) 목록</text>
-        <text x="28" y="96">3 basis 비교 → keeper, AliceKey</text><text x="526" y="116">4 keeper로 BobKey</text>
-        <text x="28" y="136">5 처음 1000 bit 공개</text><text x="526" y="156">6 그 1000 bit의 BER; 버린다</text>
-        <text x="28" y="176">7 메시지 암호화 (OTP)</text><text x="526" y="196">8 복호화 (오류!)</text>
-        <text x="28" y="216">9 bit 짝마다 XOR</text><text x="526" y="236">10 XOR 비교, 같은 짝만 남김</text>
-        <text x="28" y="256">11 같은 짝 남김 · 12 암호화</text><text x="526" y="276">13 복호화: 깨끗한 글</text>
-      </g>
-      <g font-size="10" fill="var(--sig)" font-family="var(--mono)" text-anchor="middle">
-        <text x="390" y="70">BobClockBasis.csv ←</text><path d="M470 74H310" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="110">→ ClockKeeper.csv</text><path d="M310 114H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="150">→ AliceBERKey.csv</text><path d="M310 154H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="168">BER ←</text>
-        <text x="390" y="190">→ AliceEncrypted.bin</text><path d="M310 194H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="230">→ AliceKeyXOR.csv</text><path d="M310 234H470" stroke="var(--sig)" marker-end="url(#m1a)"/>
-        <text x="390" y="250">KeeperXOR.csv ←</text>
-        <text x="390" y="276">→ AliceEncryptedEC.bin</text>
-      </g>
-    </svg>
-  </div>
-  <p class="say">쉽게 말하면: basis, clock 번호, 희생하는 1000 bit sample, 짝의 parity, 암호 메시지만 공개적으로 오간다. Alice의 pattern, Bob이 측정한 polarization, 나머지 key bit는 절대 건너지 않는다. 단계마다 bit 수가 줄어든다. 그림은 실제 run 여섯 개에서 그 줄어듦을 따라간다.</p>
-  <div class="calc">
-    <p class="h">예제: 2025년 10월 27일 sample run</p>
-    <div class="eq" data-tex="135{,}245 \xrightarrow{\text{single}} 35{,}505 \xrightarrow{\text{sifting}} 17{,}941 \xrightarrow{-1000} 16{,}941 \xrightarrow{\text{XOR}} 16{,}318 \text{ bit}"></div>
-    <div class="mean"><b>→ 뜻.</b> clock의 12%가 key bit가 된다. 큰 loss 둘은 물리(대부분의 pulse에서 single detection이 없음)와 protocol(basis 절반이 다름)에서 온다. 검사와 정정에 드는 비용은 9%뿐이다.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>run을 비교하라: 2025년 가을 run은 single detection이 많았지만 multiple도 많았다 (11장 5절).</li><li>polarizer run: detection이 적고, XOR "정정"이 남은 것의 절반을 버린다.</li></ol></div>
-    <div class="ctl"><div class="seg" id="g1"><span>run</span><button type="button" data-v="0" aria-pressed="true">2025-10-27</button><button type="button" data-v="1" aria-pressed="false">2025-09-22</button><button type="button" data-v="2" aria-pressed="false">가을 run 1</button><button type="button" data-v="3" aria-pressed="false">가을 run 2</button><button type="button" data-v="5" aria-pressed="false">가을 run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
-    <canvas id="cv1" aria-label="고른 run의 단계별 bit 수: clock, single detection, sifting한 key, BER sample 뒤, XOR 정정 뒤"></canvas>
-    <div class="read" id="r1" aria-live="polite"></div>
-    <p class="note">Data: 2025-10-27 sample run, 2025-09-22 run, 2025년 가을 수업 run의 단계별 출력.</p>
-  </div>
-  <p class="say">Step 1–4, file로 보는 sifting(1절): Step 1은 time tag를 Bob의 single detection 목록, 즉 clock 번호 k와 detector 1–4로 바꾼다 (11장 10절). Step 2는 polarization을 지우고 (k, basis)만 보낸다. Alice는 clock k에 무엇을 보냈는지 찾고(512단계 pattern이 반복되므로 k mod 512단계), basis가 같은 clock을 남긴다(Step 3). Bob은 남은 detection을 bit로 바꾼다(Step 4).</p>
-  <div class="calc">
-    <p class="h">예제: file의 첫 detection들</p>
-    <div class="eq" data-tex="k = 1, 4, 5, \dots \;\Rightarrow\; 35{,}505 \text{ 중 } 17{,}941 \text{ 남김}; \quad \text{AliceKey} \ne \text{BobKey: } 331 \text{ 곳 } (1.84\%)"></div>
-    <div class="mean"><b>→ 뜻.</b> BobDetections.csv와 512bitrandom.csv로 Step 2–4를 다시 계산하면 ClockKeeper.csv, AliceKey.csv, BobKey.csv가 그대로 나온다. 다른 331곳은 11장 9절의 calibration 오류다.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>file을 넘겨 보라: 줄의 절반쯤이 남는다.</li><li><b>다음 오류</b>를 누르면 남았는데 bit가 다른 줄로 간다.</li></ol></div>
-    <div class="ctl">
-      <label>첫 줄 <input type="range" id="i2s" min="0" max="380" step="1" value="0"><output id="o2s"></output></label>
-      <button type="button" id="b2err">다음 오류</button>
-    </div>
-    <canvas id="cv2" aria-label="실제 detection 20개: clock, pattern 단계, Alice의 polarization, Bob의 polarization, 남김 여부, 두 bit, 오류"></canvas>
-    <div class="read" id="r2" aria-live="polite"></div>
-    <p class="note">Data: BobDetections.csv (처음 검출 400개)와 Alice의 pattern 512bitrandom.csv.</p>
-  </div>
-  <p class="say">Step 5–6, BER 시험(2절): Alice가 처음 key bit 1000개를 공개하고(AliceBERKey.csv), Bob이 오류를 센 뒤, 둘 다 그 bit를 버린다(AliceKeyMod.csv, BobKeyMod.csv).</p>
-  <div class="calc">
-    <p class="h">예제: sample run의 Step 6</p>
-    <div class="eq" data-tex="\hat p = \frac{18}{1000} = 0.018 \pm 0.004, \qquad \text{key의 나머지: } \frac{313}{16{,}941} = 0.0185"></div>
-    <div class="mean"><b>→ 뜻.</b> sample은 오차 안에서 key의 나머지와 맞는다. 13% 경보에 비해 1.8%는 27σ 떨어져 있고, 50 bit만 써도 6σ 떨어진다. 1000 bit는 넉넉한 안전 여유다.</div>
-  </div>
-  <p class="say">Step 7–8, one-time pad(3절): Alice가 raw key로 메시지를 암호화하고, Bob이 자기 key로 푼다.</p>
-  <div class="calc">
-    <p class="h">예제: Bob이 raw key로 푼 sample run의 메시지</p>
-    <div class="eq" data-tex="776 \text{ key bit}, \ 11 \text{ 틀림} \;\Rightarrow\; 97 \text{ 글자 중 } 10 \text{ 틀림 } (10\%; \ \text{예측 } 1 - 0.9815^8 = 14\%)"></div>
-    <div class="mean"><b>→ 뜻.</b> Bob이 읽은 글: "Thå woods are lovely äark and$deep. But I havm Promisses$to keep, and iiles to gk before·I slcep." 읽을 수는 있지만 key로는 받아들일 수 없다. Step 9–11이 고친다(13절).</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>자기 메시지를 쳐 보라: Alice의 실제 key로 암호화하고 Bob의 실제 key로 푼다.</li><li>고친 key(Step 12–13)로 바꾸면: 글이 깨끗하게 나온다.</li><li>Eve의 오류를 더하면: 25%에서는 정정한 뒤에도 거의 모든 글자가 깨진다.</li></ol></div>
-    <div class="ctl">
-      <label style="flex: 1 1 100%">메시지 (ASCII만) <input type="text" id="i4m" maxlength="400" style="width: 100%; max-width: 640px" value="The woods are lovely dark and deep. But I have promisses to keep, and miles to go before I sleep."></label>
-      <div class="seg" id="g4"><span>Bob의 key</span><button type="button" data-v="raw" aria-pressed="true">raw (Step 7–8)</button><button type="button" data-v="ec" aria-pressed="false">고친 key (Step 12–13)</button></div>
-      <label>더한 오류 (Eve) <input type="range" id="i4e" min="0" max="0.3" step="0.01" value="0"><output id="o4e"></output></label>
-    </div>
-    <div class="read" id="t4" aria-live="polite"></div>
-    <div class="read" id="r4" aria-live="polite"></div>
-    <p class="note">Key: 2025-10-27의 AliceKeyMod.csv / BobKeyMod.csv (raw)와 XOR로 고친 key (AliceKeyEC.csv / BobKeyEC.csv와 같음). 틀린 글자는 강조하고, 찍을 수 없는 byte는 ·로 보인다.</p>
-  </div>
-  <p class="key"><b>기억할 한 줄.</b> basis, keeper 목록, 1000-bit sample, 짝 parity는 공개된다. key bit는 아니다. sample run에서는 clock의 12%가 key bit가 되고, 1000-bit BER은 1.8 ± 0.4%, raw key로는 97글자 중 10글자가 깨진다.</p>
-</section>
-
-<!-- 13 -->
-<section id="s13">
-  <h2 data-short="실제 data: 정정과 Eve"><span class="no">13</span>실제 data: XOR 정정, key 재사용, Eve (polarizer run)</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>기록된 key에서 XOR 단계와 다시 쓴 pad는 어떻게 보이고, key의 얼마가 비밀이며, Eve 역할을 한 polarizer는 숫자에 무엇을 하나?</p></div>
-  <p class="say">Step 9–11, XOR 짝(4절): Alice가 짝 XOR를 공개하고(AliceKeyXOR.csv), Bob은 XOR가 같은 짝을 남기고(KeeperXOR.csv, BobKeyEC.csv), Alice도 같은 짝을 남긴다(AliceKeyEC.csv).</p>
-  <div class="calc">
-    <p class="h">예제: sample run의 짝 8,470개</p>
-    <div class="eq" data-tex="\begin{gathered}8{,}158 \text{ 깨끗} + 311 \text{ 오류 1개 (버림)} + 1 \text{ 오류 2개 (남음)}  \\ \Rightarrow\; 16{,}318 \text{ bit, } 2 \text{ 틀림 } (0.012\%)\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> error rate가 1.85%에서 0.012%로, 약 150배 줄었다. 대가는 bit의 3.7%다. 오류가 둘인 짝 하나가 AliceKeyEC와 BobKeyEC 사이에서 찾은 틀린 bit 두 개를 정확히 남겼다.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>다음 불일치</b>를 누르면: bit 하나가 틀린 짝, XOR가 달라 버린다.</li><li><b>이중 오류</b>를 누르면: file에서 둘 다 틀린 유일한 짝. XOR가 같아서 남는다.</li></ol></div>
-    <div class="ctl">
-      <label>첫 짝 <input type="range" id="i5s" min="0" max="8458" step="1" value="0"><output id="o5s"></output></label>
-      <button type="button" id="b5next">다음 불일치</button>
-      <button type="button" id="b5dbl">이중 오류</button>
-    </div>
-    <canvas id="cv5" aria-label="실제 key 짝 12개: Alice와 Bob의 bit, 그 XOR, 남김 여부"></canvas>
-    <div class="read" id="r5" aria-live="polite"></div>
-    <p class="note">Data: AliceKeyMod.csv, BobKeyMod.csv; XOR가 같은 짝은 KeeperXOR.csv(짝 8,159개)와 같다.</p>
-  </div>
-  <div class="calc">
-    <p class="h">예제: sample run의 key는 얼마나 공유되고 얼마나 비밀인가 (6절, 9절)</p>
-    <div class="eq" data-tex="\begin{gathered} q = \frac{313}{16{,}941} = 1.85\% \;\Rightarrow\; h(q) = 0.133,\ \ I_{AB} = 2(0.4776) + 2(-0.0440) = 0.867 \;\Rightarrow\; 0.867 \times 16{,}941 \approx 14{,}690\ \text{bit 공유} \\ \text{error correction이 알려야 하는 양} \ge 0.133 \times 16{,}941 \approx 2{,}250\ \text{bit; XOR 단계는 } 8{,}470 \text{ bit를 알림} \\ Q = 0.0187:\ r = 1 - 2h = 0.73 \;\Rightarrow\; \approx 12{,}400 \text{ 비밀 bit (이상적)}; \ \ \text{XOR로 고친 key: 많아야 } 8{,}159 \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> XOR 단계는 Shannon의 최소의 거의 네 배를 알린다; 실제 error correction(Cascade, LDPC)은 2,250에 가깝게 간다. 꼼꼼한 실제 system도 16,941 bit 중 약 12,400을 남길 것이다; 실험의 고친 bit 16,318개에는, privacy amplification 전에, 비밀 bit가 많아야 8,159개(짝마다 하나) 들어 있다.</div>
-  </div>
-  <p class="say">Step 12–13, 깨끗한 메시지와 다시 쓴 pad(5절): Step 13은 Bob에게 정확한 글을 준다. 그런데 Step 7과 12는 둘 다 key의 처음부터 쓰고, 고친 key는 처음 버린 짝까지 raw key와 같은 bit로 시작하므로, 같은 key bit가 메시지 두 개를 암호화한다.</p>
-  <div class="calc">
-    <p class="h">예제: 두 ciphertext에서 같은 byte</p>
-    <div class="eq" data-tex="\begin{gathered}\text{2025-10-27: 처음 } 2 \text{ byte } (\texttt{e9 2b} = \text{“Th”}) \\ \text{2025-09-22: 처음 } 7 \text{ byte } (\text{“Now is ”})\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 같은 평문이 같은 key bit를 만난 곳에서 Eve는 같은 ciphertext를 보고, 두 메시지가 같게 시작한다는 것을 안다. 실제 system에서는 key bit를 한 번 쓰고 지운다.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>두 run을 비교하라: 처음에 같은 byte(초록)가 있고, 그 뒤로 key가 갈라진다.</li></ol></div>
-    <div class="ctl"><div class="seg" id="g6"><span>run</span><button type="button" data-v="a" aria-pressed="true">2025-10-27</button><button type="button" data-v="b" aria-pressed="false">2025-09-22</button></div></div>
-    <canvas id="cv6" aria-label="Step 7과 12 ciphertext의 첫 byte들, 같은 byte 강조"></canvas>
-    <div class="read" id="r6" aria-live="polite"></div>
-    <p class="note">Data: AliceEncrypted.bin과 AliceEncryptedEC.bin (2025-10-27); 2025-09-22는 program이 출력한 byte.</p>
-  </div>
-  <p class="say">숫자로 보는 Eve: 2025년 가을 run 하나에서는 air gap에 polarizer가 있었다. BER 시험과 XOR 단계에서 버린 짝의 비율 d(정확히 거꾸로 풂, 4절)가 서로 독립된 error rate 두 개를 준다.</p>
-  <div class="calc">
-    <p class="h">예제: 2025년 가을, air gap에 polarizer</p>
-    <div class="eq" data-tex="\text{BER}_{1000} = 0.47, \quad d = 1 - \frac{1361}{2683} = 0.493 \;\Rightarrow\; p = 0.44 \ (d/2 = 0.25 \text{ 아님}), \quad p_{\text{after}} = 0.38"></div>
-    <div class="mean"><b>→ 뜻.</b> 두 방법이 같은 답을 낸다: key는 거의 무작위다. XOR "정정"은 도움이 안 된다. 남긴 bit의 38%가 여전히 틀리고, 수업 report에서도 정정 뒤 142글자가 모두 틀렸다. BER 시험(Step 6)이 이미 멈추라고 한다: 47% ≫ 13%.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>p를 움직여 보라: 버린 비율 d가 오르다가 ½에서 멈춘다.</li><li>~10% 위에서 점선 d/2와 실제 p를 비교하라.</li><li>실제 run은 곡선 위에 있고, polarizer run은 멀리 오른쪽에 있다.</li></ol></div>
-    <div class="ctl"><label>BER p <input type="range" id="i7p" min="0" max="0.5" step="0.0005" value="0.0185"><output id="o7p"></output></label></div>
-    <canvas id="cv7" aria-label="bit error rate에 따른 버린 짝 비율, 그 절반, XOR 정정 뒤 오류, 실제 run 여섯 개"></canvas>
-    <div class="read" id="r7" aria-live="polite"></div>
-    <p class="note">Data: run 여섯 개의 Step 9–10 출력에 있는 XOR 짝 수.</p>
-  </div>
-  <div class="calc">
-    <p class="h">예제: 6–9절의 정보 그래프 위의 run 여섯 개 (p는 XOR 짝에서)</p>
-    <div class="tbl"><table>
-      <thead><tr><th>run</th><th>p</th><th>I<sub>AB</sub> = 1 − h(p)</th><th>비밀 비율 1 − 2h(p)</th></tr></thead>
-      <tbody>
-        <tr><td>2025-10-27</td><td>1.87%</td><td>0.866</td><td>0.732</td></tr>
-        <tr><td>2025-09-22</td><td>3.44%</td><td>0.784</td><td>0.568</td></tr>
-        <tr><td>2025년 가을 run 1</td><td>1.14%</td><td>0.910</td><td>0.820</td></tr>
-        <tr><td>2025년 가을 run 2</td><td>1.15%</td><td>0.909</td><td>0.818</td></tr>
-        <tr><td>2025년 가을 run 5</td><td>0.68%</td><td>0.941</td><td>0.882</td></tr>
-        <tr><td>2025년 가을 polarizer</td><td>44%</td><td>0.011</td><td>0 (11% 넘음)</td></tr>
-      </tbody>
-    </table></div>
-    <div class="mean"><b>→ 뜻.</b> 정상 run은 모두 11% 한계보다 훨씬 아래다. sample run(q = 1.8%)의 오류가 모두 intercept-resend 때문이라고 해도 Eve는 f = 7.4%를 가로챘고 bit당 I<sub>AE</sub> = 0.037을 알며, bit당 0.83 bit까지 비밀로 남는다(7절). polarizer run에는 남는 것이 없다: 1000-bit BER(47%)로 보면 I<sub>AB</sub> = 0.003.</div>
-  </div>
-  <p class="key"><b>기억할 한 줄.</b> 정상 run: p ≈ 0.7–3.4%, 비밀 비율 0.57–0.88. polarizer run: d = 0.49 → p ≈ 0.44, XOR 정정으로 살릴 수 없는 무작위 key.</p>
-</section>
-
-<!-- 14 -->
-<section id="s14">
-  <h2 data-short="Data 분석"><span class="no">14</span>Data 분석</h2>
-  <p class="note">처음 값: 2025년 10월 27일 sample run. run마다 자기 값으로 바꿔 넣는다.</p>
-  <div class="tbl datain"><table>
-    <caption>A. Sifting과 BER 시험</caption>
-    <thead><tr><th>single detection</th><th>keeper clock</th><th>1000 중 오류</th><th>sifting 비율</th><th>BER ± σ</th></tr></thead>
-    <tbody><tr><td><input type="number" id="a_s" value="35505" step="any"></td><td><input type="number" id="a_k" value="17941" step="any"></td><td><input type="number" id="a_e" value="18" step="any"></td><td class="out" id="a_f"></td><td class="out" id="a_b"></td></tr></tbody>
-  </table></div>
-  <div class="tbl datain"><table>
-    <caption>B. XOR 정정</caption>
-    <thead><tr><th>짝 (XOR 수)</th><th>같은 XOR</th><th>d</th><th>p (정확)</th><th>정정 뒤 p</th><th>비밀 비율</th></tr></thead>
-    <tbody><tr><td><input type="number" id="b_n" value="8470" step="any"></td><td><input type="number" id="b_c" value="8159" step="any"></td><td class="out" id="b_d"></td><td class="out" id="b_p"></td><td class="out" id="b_a"></td><td class="out" id="b_r"></td></tr></tbody>
-  </table></div>
-  <div class="tbl datain"><table>
-    <caption>C. 메시지</caption>
-    <thead><tr><th>글자 수</th><th>틀림 (Step 8)</th><th>틀림 (Step 13)</th><th>측정 비율</th><th>예측 1 − (1−p)⁸</th></tr></thead>
-    <tbody><tr><td><input type="number" id="c_n" value="97" step="any"></td><td><input type="number" id="c_w" value="10" step="any"></td><td><input type="number" id="c_x" value="0" step="any"></td><td class="out" id="c_m"></td><td class="out" id="c_p"></td></tr></tbody>
-  </table></div>
-  <div class="stage">
-    <div class="ctl"><button type="button" id="b11reset">처음 값으로 되돌리기</button></div>
-    <div class="read" id="r11" aria-live="polite"></div>
-  </div>
-  <p class="key"><b>기억할 한 줄.</b> BER을 두 번(1000-bit sample과 XOR 짝) 쓰고 서로 맞는지 본다. 그다음 글자 오류를 8p와 비교한다.</p>
-</section>
-
-<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
-
-<!-- 15 -->
-<section id="s15">
-  <h2 data-short="생각해 볼 질문"><span class="no">15</span>생각해 볼 질문</h2>
-  <ol class="plain">
-    <li>공개 channel을 건너는 file을 모두 적어라. 각각이 왜 key bit를 드러내지 않는지 설명하라.</li>
-    <li>BER에 쓴 1000 bit는 왜 그 뒤 key에서 빼야 하나?</li>
-    <li>p = 3.4% (2025-09-22)일 때 버리는 짝 비율, XOR 정정 뒤 오류, 글자 error rate를 예측하라. 그 run의 짝 6,713개, 같은 XOR 6,267개와 비교하라.</li>
-    <li>짝의 XOR는 공개된다. 남긴 짝은 실제로 비밀 bit를 몇 개 갖고 있나? 비밀 bit만 남기려면 Step 11을 어떻게 바꾸겠나?</li>
-    <li>XOR 정정은 무엇을 해도 왜 polarizer run을 고칠 수 없나?</li>
-    <li>Step 7과 12는 key의 처음을 다시 쓴다. 두 ciphertext에서 Eve가 무엇을 아는지 보이고, key bit를 두 번 쓰지 않도록 단계를 바꿔라.</li>
-    <li>자기 run마다 I<sub>AB</sub> = 1 − h(q)를 계산하라. 오류가 모두 intercept-resend 때문이라면 Eve가 가로챈 비율 f와 I<sub>AE</sub>는 얼마인가?</li>
-    <li>I<sub>AB</sub> = 1 − h(q)와 I<sub>AE</sub> = 2q가 q ≈ 17%에서 만남을 보여라. intercept-resend 선은 왜 q = 25%에서 끝나나?</li>
-    <li>sifting 뒤 Eve는 왜 자기 bit 중 어느 것이 맞는지 아나? 구별하지 못한다면 (BSC로 보면) f = 1에서 Eve의 정보는 얼마인가?</li>
-    <li>어떤 run의 q = 12%다. (a) intercept-resend, (b) 최선 individual attack, (c) coherent attack에 대해 key가 가능한가? 8절의 그림을 쓰라.</li>
-  </ol>
-</section>
-
-<!-- 16 -->
-<section id="s16">
-  <h2 data-short="정리와 약자 사전"><span class="no">16</span>정리와 약자 사전</h2>
+  <h2 data-short="정리와 약자 사전"><span class="no">11</span>정리와 약자 사전</h2>
   <div class="tbl"><table>
     <caption>한눈에 보기</caption>
     <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
     <tbody>
-      <tr><td>bit 깔때기</td><td>clock → single → sifting → −1000 → XOR</td><td>135,245 → 35,505 → 17,941 → 16,941 → 16,318</td></tr>
-      <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>18/1000 = 1.8 ± 0.4%</td></tr>
-      <tr><td>글자 오류</td><td>1 − (1−p)⁸ ≈ 8p</td><td>97 중 10 틀림 (raw key)</td></tr>
-      <tr><td>XOR 짝</td><td>d = 2p(1−p), p_after ≈ p²</td><td>311 버림, 이중 1; 틀린 bit 2개 남음</td></tr>
-      <tr><td>d로 정확한 BER</td><td>p = (1 − √(1−2d))/2</td><td>polarizer: d 0.49 → p 0.44</td></tr>
-      <tr><td>key 재사용</td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂</td><td>같은 byte 2개 (와 7개)</td></tr>
+      <tr><td>sifting</td><td>basis가 같으면 clock k를 남김; 남는 비율 ≈ ½</td><td>detection 10개 → 6개 남김, 오류 1개</td></tr>
+      <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>20/1000 = 2.0 ± 0.4%</td></tr>
+      <tr><td>글자 오류</td><td>1 − (1−p)⁸ ≈ 8p</td><td>p = 2% → 글자의 14.9%가 틀림</td></tr>
+      <tr><td>XOR 짝</td><td>d = 2p(1−p), p_after ≈ p²</td><td>p = 2% → d = 3.9%, p_after = 0.04%</td></tr>
+      <tr><td>d로 정확한 BER</td><td>p = (1 − √(1−2d))/2</td><td>d = 0.30 → p = 0.184 (0.15가 아님)</td></tr>
+      <tr><td>key 재사용</td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂</td><td>k = 5A: c₁ ⊕ c₂ = T ⊕ N = 1A</td></tr>
       <tr><td>entropy</td><td>H = −Σ p log₂ p; 기호 둘이면 h(p)</td><td>공정한 동전 1 bit; 0.2/0.8 → 0.722 bit</td></tr>
-      <tr><td>mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 1.85% → key bit당 0.867 bit</td></tr>
+      <tr><td>mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 2% → key bit당 0.859 bit</td></tr>
       <tr><td>intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>q = 17.05% 아래에서 key 가능</td></tr>
       <tr><td>최선 individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>한계 14.64%</td></tr>
       <tr><td>coherent attack</td><td>I<sub>AE</sub> + I<sub>AB</sub> ≤ 1</td><td>한계 11.00% (13% 경보는 그 위)</td></tr>
-      <tr><td>비밀 비율</td><td>1 − 2h(Q), 11%에서 0</td><td>Q = 1.87%에서 0.73</td></tr>
+      <tr><td>비밀 비율</td><td>1 − 2h(Q), 11%에서 0</td><td>Q = 2%에서 0.72</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
     <dt>ASCII</dt><dd>American Standard Code for Information Interchange: 여기서는 글자당 8 bit.</dd>
     <dt>BER</dt><dd>bit error rate.</dd>
     <dt>BSC</dt><dd>binary symmetric channel.</dd>
-    <dt>EC</dt><dd>error correction.</dd>
     <dt>I/R</dt><dd>intercept-resend.</dd>
     <dt>LDPC</dt><dd>low-density parity-check (오류 정정 code).</dd>
     <dt>OTP</dt><dd>one-time pad. 한 번만 쓰는 무작위 key로 XOR하는 암호.</dd>
     <dt>PA</dt><dd>privacy amplification. key를 줄여 Eve의 정보를 없애는 단계.</dd>
+    <dt>PBS</dt><dd>polarizing beam splitter.</dd>
     <dt>QBER</dt><dd>quantum bit error rate (= sifting한 key의 BER).</dd>
+    <dt>SPD</dt><dd>single-photon detector.</dd>
     <dt>XOR</dt><dd>exclusive OR, ⊕. 두 bit가 다르면 1.</dd>
   </dl></div>
+</section>
+
+<div class="partdiv" id="part-lab"><p class="pt">실험</p><p class="ps">실험에서 무엇을 어떻게 재는지, 장비 구성과 실제 결과.</p></div>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="실험: BB84 QKD"><span class="no">12</span>실험: BB84 key distribution</h2>
+  <p>BB84 전체를 실제 hardware로 돌리는 2주 실험이다. 1주차에는 Alice가 BB84 상태 넷의 약한 laser pulse를 fiber로 보내고 Bob이 모든 detection을 기록한다 (protocol은 11장 2절, 약한 pulse는 11장 6절). 2주차에는 Alice와 Bob이 그 기록을 이 장의 단계로 key로 바꾼다: sifting (1절), BER sample (2절), one-time pad로 보내는 메시지 (3절), XOR 정정 (4절). line에 polarizer를 넣은 run이 Eve 역할을 한다 (7–8절).</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 262" role="img" aria-label="장비 구성: Alice의 pattern generator가 polarization이 다른 800 nm laser 넷 (H, V, D, A)을 쏘고, fiber paddle과 4:1 coupler를 지나 Eve의 polarizer가 들어갈 수 있는 attenuator와 quantum fiber로 Bob에게 간다. Bob의 50:50 splitter, polarizing beam splitter 둘, single-photon detector 넷이 time tagger로 이어지고, time tagger는 다섯째 laser가 다른 fiber로 보내는 clock도 받는다" style="font-family: var(--sans);">
+      <defs><marker id="m12L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e46c1a"/></marker></defs>
+      <rect x="10" y="8" width="326" height="214" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="20" y="26" font-size="13" font-weight="700" fill="var(--ink)">Alice의 transmitter</text>
+      <rect x="444" y="8" width="326" height="214" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="454" y="26" font-size="13" font-weight="700" fill="var(--ink)">Bob의 receiver</text>
+      <rect x="20" y="40" width="80" height="170" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="60" y="108" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">pattern</text><text x="60" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">generator</text>
+      <text x="60" y="140" font-size="9.5" text-anchor="middle" fill="var(--muted)">512단계 목록</text><text x="60" y="153" font-size="9.5" text-anchor="middle" fill="var(--muted)">25 kHz, 반복</text>
+      <path d="M100 52H112M100 82H112M100 112H112M100 142H112M100 196H112" stroke="var(--ink)" stroke-width="1.2"/>
+      <g font-size="10" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="112" y="42" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="56">H laser</text>
+        <rect x="112" y="72" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="86">V laser</text>
+        <rect x="112" y="102" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="116">D laser</text>
+        <rect x="112" y="132" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="146">A laser</text>
+        <rect x="112" y="186" width="50" height="20" rx="3" fill="var(--sig)" opacity="0.85"/><text x="137" y="200">clock</text>
+      </g>
+      <text x="152" y="172" font-size="9.5" text-anchor="middle" fill="var(--muted)">800 nm laser + paddle</text>
+      <g fill="none" stroke="#e46c1a" stroke-width="2"><path d="M162 52H173M162 82H173M162 112H173M162 142H173"/><path d="M187 52L206 92M187 82L206 94M187 112L206 100M187 142L206 102"/></g>
+      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="180" cy="52" r="7"/><circle cx="180" cy="82" r="7"/><circle cx="180" cy="112" r="7"/><circle cx="180" cy="142" r="7"/></g>
+      <rect x="206" y="83" width="36" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="224" y="101" font-size="10" text-anchor="middle" fill="var(--ink)">4:1</text>
+      <path d="M242 97H252" stroke="#e46c1a" stroke-width="2"/>
+      <rect x="252" y="77" width="76" height="40" rx="5" fill="var(--sigwash)" stroke="var(--sig)"/><text x="290" y="94" font-size="10" text-anchor="middle" fill="var(--ink)" font-weight="700">attenuator</text><text x="290" y="108" font-size="9.5" text-anchor="middle" fill="var(--muted)">air gap, ND 2.5</text>
+      <text x="290" y="66" font-size="9.5" text-anchor="middle" fill="var(--fa)" font-weight="700">Eve: 여기에 polarizer</text>
+      <path d="M328 97H468" stroke="#e46c1a" stroke-width="2" marker-end="url(#m12L)"/><text x="398" y="76" font-size="10" text-anchor="middle" fill="var(--ink)">quantum fiber</text><text x="398" y="89" font-size="10" text-anchor="middle" fill="var(--muted)">약한 pulse</text>
+      <path d="M162 196H590" stroke="var(--sig)" stroke-width="1.5"/><text x="390" y="190" font-size="10" text-anchor="middle" fill="var(--sig)">clock fiber</text>
+      <rect x="470" y="83" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="490" y="101" font-size="10" text-anchor="middle" fill="var(--ink)">50:50</text>
+      <g fill="none" stroke="#e46c1a" stroke-width="2"><path d="M510 90L548 56"/><path d="M510 104L548 138"/><path d="M588 50L606 40M588 62L606 72M588 132L606 122M588 144L606 154"/></g>
+      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="529" cy="73" r="6"/><circle cx="529" cy="121" r="6"/></g>
+      <rect x="548" y="42" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="568" y="60" font-size="10" text-anchor="middle" fill="var(--ink)">PBS</text><text x="568" y="37" font-size="10" text-anchor="middle" fill="var(--sig)" font-weight="700">H/V</text>
+      <rect x="548" y="124" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="568" y="142" font-size="10" text-anchor="middle" fill="var(--ink)">PBS</text><text x="568" y="166" font-size="10" text-anchor="middle" fill="var(--vio)" font-weight="700">D/A</text>
+      <text x="632" y="24" font-size="9.5" text-anchor="middle" fill="var(--muted)">SPD 4개 (gate)</text>
+      <g font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="606" y="30" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="44">H · ch1</text>
+        <rect x="606" y="62" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="76">V · ch2</text>
+        <rect x="606" y="112" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="126">D · ch3</text>
+        <rect x="606" y="144" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="158">A · ch4</text>
+      </g>
+      <path d="M658 40H676M658 72H676M658 122H676M658 154H676" stroke="var(--ink)" stroke-width="1"/>
+      <rect x="676" y="34" width="86" height="130" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="719" y="88" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">time</text><text x="719" y="102" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">tagger</text>
+      <text x="719" y="122" font-size="9" text-anchor="middle" fill="var(--muted)">ch1–4 photon</text><text x="719" y="135" font-size="9" text-anchor="middle" fill="var(--muted)">ch5 clock</text>
+      <rect x="590" y="186" width="72" height="20" rx="3" fill="var(--sig)" opacity="0.85"/><text x="626" y="200" font-size="9.5" text-anchor="middle" fill="#fff" font-weight="700">clock receiver</text>
+      <path d="M662 196H719V164" fill="none" stroke="var(--sig)" stroke-width="1.5"/><path d="M626 186V166" stroke="var(--sig)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="632" y="180" font-size="9" fill="var(--sig)">gate</text>
+      <text x="16" y="240" font-size="10.5" fill="var(--muted)">1주차는 이 hardware를 쓴다: H, V, D, A를 맞추고 모든 detection과 clock pulse를 (channel, 시각)으로 기록한다.</text>
+      <text x="16" y="255" font-size="10.5" fill="var(--muted)">2주차는 기록한 file과 Alice의 목록만 쓴다: computer 두 대에서 sifting, BER, 메시지, XOR 정정.</text>
+    </svg>
+  </div>
+
+  <h3 id="lab-w1">1주차: 보내기와 기록</h3>
+  <ol class="plain">
+    <li><b>Alice의 상태 넷 맞추기.</b> laser를 하나씩 polarimeter (4장)에 넣고, 상태가 H, V, D, A에 놓일 때까지 그 fiber paddle을 돌린다.</li>
+    <li><b>pulse를 약하게.</b> air gap의 attenuator가 pulse를 clock당 photon 하나보다 훨씬 적게 줄이고 (Poisson 통계, 11장 6절), 연결 fiber가 Bob에게 나른다.</li>
+    <li><b>Bob을 Alice에 맞추기.</b> Alice가 H를 보내는 동안 Bob은 V detector가 거의 조용해질 때까지 H/V paddle을 돌리고, D를 보내는 동안 A detector가 거의 조용해질 때까지 D/A paddle을 돌린다. 남은 회전 δ는 오류 sin²δ를 낸다. 그 뒤로는 아무도 fiber를 건드리지 않는다.</li>
+    <li><b>기록.</b> Alice가 512단계 무작위 목록을 돌리고, time tagger가 모든 detection (detector 1–4)과 모든 clock pulse를 시각과 함께 저장한다. run 세 개를 기록한다.</li>
+    <li><b>Eve.</b> air gap에 polarizer를 넣고 run 하나를 더 기록한다.</li>
+  </ol>
+  <div class="stage">
+    <div class="ctl">
+      <div class="seg" id="gL1"><span>보기</span><button type="button" data-v="n" aria-pressed="true">count</button><button type="button" data-v="f" aria-pressed="false">줄마다 비율</button></div>
+      <label>model δ <input type="range" id="iL1d" min="0" max="20" step="0.5" value="10"><output id="oL1d"></output></label>
+    </div>
+    <canvas id="cvL1" aria-label="2025년 10월 27일 run의 보낸 × 측정한 polarization 표와, 어긋난 각도에 따른 같은 basis 오류 곡선"></canvas>
+    <div class="read" id="rL1" aria-live="polite"></div>
+    <p class="note"><b>실제 결과</b> (2025년 가을 수업 data, 2025년 10월 27일 run): 줄은 Alice가 보낸 상태, 칸은 울린 detector이고, single detection 35,505개 전부다. 같은 basis 칸 안의 오류는 H/V 3.3%, D/A 0.9%로 남은 회전 약 10°와 5°에 해당하고, sifting한 key의 QBER은 1.84% (17,941개 중 331개)로 8절의 11% 한계보다 훨씬 낮다.</p>
+  </div>
+
+  <h3 id="lab-w2">2주차: post-processing</h3>
+  <p>Alice와 Bob은 computer 두 대에서 일하고, 공개 file만 주고받는다: basis와 clock 번호, BER sample, 짝 parity, ciphertext. Alice용과 Bob용 짧은 Python program들이 단계를 처리한다.</p>
+  <ol class="plain">
+    <li><b>Sifting (1절).</b> Bob이 time tag를 single detection (clock 번호, detector)으로 바꾸고 각각의 basis만 알린다. Alice는 자기 목록과 비교하고, 둘 다 basis가 같은 clock을 bit로 남긴다.</li>
+    <li><b>error rate (2절).</b> Alice가 처음 key bit 1000개를 공개하고, Bob이 오류를 세고, 둘 다 그 bit를 버린다. 13% 경보를 넘으면 멈춘다.</li>
+    <li><b>메시지 (3절).</b> Alice가 자기 key로 짧은 글을 암호화하고, Bob이 자기 key로 풀어 틀린 글자를 센다.</li>
+    <li><b>XOR 정정 (4–5절).</b> Alice가 bit 짝마다 parity를 공개하고, 둘 다 parity가 같은 짝을 남긴 뒤 메시지를 다시 보낸다: 이제 깨끗하게 오지만, 처음 key bit를 다시 쓴다.</li>
+    <li><b>Eve (7–8절).</b> polarizer run을 같은 단계로 처리하고, 그 error rate를 11%와 17% 한계와 비교한다.</li>
+  </ol>
+  <div class="stage">
+    <div class="ctl"><div class="seg" id="gL2"><span>run</span><button type="button" data-v="0" aria-pressed="true">2025-10-27</button><button type="button" data-v="1" aria-pressed="false">2025-09-22</button><button type="button" data-v="2" aria-pressed="false">가을 run 1</button><button type="button" data-v="3" aria-pressed="false">가을 run 2</button><button type="button" data-v="5" aria-pressed="false">가을 run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
+    <canvas id="cvL2" aria-label="고른 run의 단계별 bit 수: clock, single detection, sifting한 key, BER sample 뒤, XOR 정정 뒤"></canvas>
+    <div class="read" id="rL2" aria-live="polite"></div>
+    <p class="note"><b>실제 결과</b> (2025년 가을 수업 data): 단계마다 남는 bit 수. 2025년 10월 27일 run에서는 clock 135,245개가 single detection 35,505개, sifting한 bit 17,941개 (50.5%), 1000-bit BER 1.8%, XOR 정정 뒤 16,318 bit (clock의 12%)가 된다. line에 polarizer를 넣으면 BER이 47%로 11% 한계보다 훨씬 높다: key가 없다.</p>
+  </div>
 </section>
 </main>
 </div>
 <script src="assets/plan.js"></script>
 <script src="assets/ql.js"></script>
 <script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch11_data.js"></script>
 <script src="assets/data/ch12_data.js"></script>
 <script src="assets/qlfig.js"></script>
 <script src="ch12.js"></script>

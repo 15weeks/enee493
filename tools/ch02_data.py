@@ -1,5 +1,7 @@
 # 2장 그림의 실제 자료: Michelson 실험의 Digilent 기록과 위상 변조 모형 맞춤
 # Real data for chapter 2: Digilent recordings from the Michelson lab and a phase-modulation fit
+#  2026-12-16부터 이 자료는 3장 LAB절 (1주차 실제 결과)이 쓴다; 2장에는 실험 그림이 없다 (DP Teaching msgs 743, 745)
+#  Since 2026-12-16 the data is used by chapter 3 §LAB (week-1 real result); chapter 2 has no lab figures (DP Teaching msgs 743, 745)
 #  channel 1 = PZT 구동 전압 감시, channel 2 = detector
 #  channel 1 = PZT drive monitor, channel 2 = detector
 # 실행 / run: /opt/anaconda3/envs/cellpose-marsnet/bin/python tools/ch02_data.py

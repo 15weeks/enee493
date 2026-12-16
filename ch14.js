@@ -12,7 +12,6 @@ const freqs = s => s.db.map((_, i) => s.f0s + i * s.dfs);
 /* 맞춘 model (상수 phase와 지연을 뺀 꼴) / fitted model in canonical form (constant phase and delay removed) */
 const canon = (s, f, z) => cmul(z, cexp(-rad(s.fit.ph) + 2 * Math.PI * f / 1000 * s.fit.tau));
 const gCan = (ft, f) => cdiv([ft.A, 0], [1, 2 * ft.Q * (f - ft.f0) / ft.f0]);
-const MAT = { PLA: "fa", ABS: "ok", PET: "sig", "screw in": "vio", "screw half": "vio", cover: "muted" };
 
 /* ───────────── 2절: standing wave / §2 standing waves ───────────── */
 (function () {
@@ -34,25 +33,6 @@ const MAT = { PLA: "fa", ABS: "ok", PET: "sig", "screw in": "vio", "screw half":
   bindRange("i2r", "o2r", v => (10 ** v).toFixed(0) + " Ω", v => { S.R = 10 ** v; if (S.load === "r") upd(); });
   bindRange("i2t", "o2t", v => v + "°", v => { S.t = v; upd(); });
   S.R = 10 ** +$("i2r").value; S.t = +$("i2t").value; upd();
-})();
-
-/* ───────────── 3절: 넓은 scan / §3 wide scan ───────────── */
-(function () {
-  const W = D14.wide, F = W.s21.map((_, i) => W.f0 + i * W.df);
-  const loss = F.map((_, i) => 1 - lin(W.s11[i]) ** 2 - lin(W.s21[i]) ** 2);
-  const f = fig("cv3", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240);
-    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [1000, 6000], [-70, 5], { xt: [1000, 2000, 3000, 4000, 5000, 6000].map(v => [v, v / 1000 + ""]), yt: [-60, -40, -20, 0].map(v => [v, v + ""]), xlabel: tr("frequency (GHz)", "frequency (GHz)"), ylabel: "dB" });
-      line(ctx, F.map((x, i) => [X(x), Y(W.s21[i])]), c.sig, 1.5); line(ctx, F.map((x, i) => [X(x), Y(W.s11[i])]), c.fa, 1.5);
-      txt(ctx, "S21", X(4300), Y(-8), { color: c.sig, size: 11, w: "700" }); txt(ctx, "S11", X(1200), Y(-6), { color: c.fa, size: 11, w: "700" }); }
-    { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [3500, 4500], [0, 0.4], { xt: [3500, 3750, 4000, 4250, 4500].map(v => [v, v + ""]), yt: [0, 0.1, 0.2, 0.3, 0.4].map(v => [v, v.toFixed(1)]), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("잃은 몫 1 − |S11|² − |S21|²", "lost fraction 1 − |S11|² − |S21|²") });
-      line(ctx, F.map((x, i) => [X(x), Y(Math.max(0, loss[i]))]).filter((_, i) => F[i] >= 3500 && F[i] <= 4500), c.vio, 2); }
-  });
-  const i0 = W.s21.indexOf(Math.max(...W.s21));
-  $("r3").textContent = `${tr("resonance", "resonance")} ${F[i0].toFixed(0)} MHz: |S21| = ${lin(W.s21[i0]).toFixed(3)} (${W.s21[i0].toFixed(1)} dB), |S11| = ${lin(W.s11[i0]).toFixed(3)} (${W.s11[i0].toFixed(1)} dB) → ${tr("잃은 몫", "lost")} ${(100 * loss[i0]).toFixed(1)}% · ${tr("resonance 밖", "off resonance")}: S21 ${W.s21[0].toFixed(0)} dB (1 GHz), S11 ${W.s11[0].toFixed(1)} dB`;
-  paint(f);
 })();
 
 /* ───────────── 새 이론 절 공통: 재생 button, 글 줄바꿈, 복소수 / shared by the new theory sections: play button, wrapped text, complex numbers ───────────── */
@@ -191,38 +171,6 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
   bindRange("iNaS", "oNaS", v => v + "°", v => { S.dr = v; upd(); });
   playLoop14(f, $("bNaPlay"), dt => { S.t += dt; return true; }, [tr("▶ 파 보내기", "▶ Send waves"), tr("❚❚ 멈춤", "❚❚ Pause")]);
   S.df = +$("iNaF").value; S.dr = +$("iNaS").value; upd();
-})();
-
-/* ───────────── 5절: 보정 전후 / §5 raw vs calibrated ───────────── */
-(function () {
-  const S = { p: "21" }, o = SC14.open, F = o.udb.map((_, i) => o.f0s + i * o.dfs);
-  const unwrap = a => { const u = [a[0]]; for (let i = 1; i < a.length; i++) { let x = a[i]; while (x - u[i - 1] > 180) x -= 360; while (x - u[i - 1] < -180) x += 360; u.push(x); } return u; };
-  /* S12 보기: 보정 전후의 S21과 S12를 함께 (reciprocity) / S12 view: raw and calibrated S21 and S12 together (reciprocity) */
-  const SER = () => (S.p === "12"
-    ? [[o.udb, o.udeg, "muted", [5, 4]], [o.us12db, o.us12deg, "miss", null], [o.db, o.deg, "sig", [5, 4]], [o.s12db, o.s12deg, "vio", null]]
-    : S.p === "21" ? [[o.udb, o.udeg, "muted", null], [o.db, o.deg, "sig", null]] : [[o.us11db, o.us11deg, "muted", null], [o.s11db, o.s11deg, "sig", null]]);
-  const f = fig("cv4", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240), L = SER();
-    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 64 }, lo = Math.min(...L.flatMap(q => q[0])) - 2;
-      const { X, Y } = axes(ctx, c, box, [3700, 4300], [lo, 2], { xt: [3700, 3850, 4000, 4150, 4300].map(v => [v, v + ""]), yt: niceTicks(lo, 2, 5, v => v.toFixed(0)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: S.p === "12" ? "|S21|, |S12| (dB)" : `|S${S.p}| (dB)` });
-      L.forEach(([db, , k, dash]) => line(ctx, F.map((x, i) => [X(x), Y(db[i])]), c[k], k === "muted" || k === "miss" ? 1.6 : 2, dash));
-      txt(ctx, S.p === "12" ? tr("점선 S21, 실선 S12 · 회색·주황 보정 전, 파랑·보라 보정 후", "dashed S21, solid S12 · grey/orange raw, blue/violet calibrated") : tr("회색 보정 전, 파랑 보정 후", "grey raw, blue calibrated"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
-    { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [3700, 4300], [-180, 180], { xt: [3700, 3850, 4000, 4150, 4300].map(v => [v, v + ""]), yt: [-180, -90, 0, 90, 180].map(v => [v, v + "°"]), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("phase", "phase") });
-      L.forEach(([, dg, k]) => F.forEach((x, i) => dot(ctx, X(x), Y(dg[i]), k === "muted" || k === "miss" ? 1.4 : 1.6, c[k]))); }
-  });
-  function upd() {
-    if (S.p === "12") {
-      const i0 = F.reduce((b, x, i) => (Math.abs(x - o.fit.f0) < Math.abs(F[b] - o.fit.f0) ? i : b), 0), dph = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
-      $("r4").textContent = `${F[i0].toFixed(1)} MHz: ${tr("보정 전", "raw")} S21 ${o.udb[i0].toFixed(1)} dB, S12 ${o.us12db[i0].toFixed(1)} dB, ${tr("phase 차", "phases")} ${dph(o.udeg[i0], o.us12deg[i0]).toFixed(1)}°${tr("", " apart")} → ${tr("보정 후", "calibrated")} |S21| ${lin(o.db[i0]).toFixed(3)}, |S12| ${lin(o.s12db[i0]).toFixed(3)}, ${tr("phase 차", "phases")} ${dph(o.deg[i0], o.s12deg[i0]).toFixed(1)}°${tr("", " apart")}` +
-        `\n${tr("보정 전 forward와 reverse 경로는 다른 hardware다. 보정 후 둘이 겹친다: 수동 cavity는 reciprocal (S12 = S21).", "The raw forward and reverse paths are different hardware. After calibration the two coincide: a passive cavity is reciprocal (S12 = S21).")}`;
-      paint(f); return;
-    }
-    const ur = unwrap(S.p === "21" ? o.udeg : o.us11deg), uc = unwrap(S.p === "21" ? o.deg : o.s11deg), sl = (ur[ur.length - 1] - ur[0]) / (F[F.length - 1] - F[0]);
-    const cal = S.p === "21" ? o.db : o.s11db, raw = S.p === "21" ? o.udb : o.us11db, i0 = S.p === "21" ? cal.indexOf(Math.max(...cal)) : cal.indexOf(Math.min(...cal));
-    $("r4").textContent = `S${S.p} ${tr("resonance에서", "at resonance")}: ${tr("보정 전", "raw")} ${raw[i0].toFixed(1)} dB → ${tr("보정 후", "calibrated")} ${cal[i0].toFixed(1)} dB (${(cal[i0] - raw[i0]).toFixed(1)} dB) · ${tr("보정 전 phase 기울기", "raw phase slope")} ${sl.toFixed(2)}°/MHz → τ = ${(-sl / 360 * 1e3).toFixed(2)} ns · ${tr("보정 후 phase 전체 변화", "calibrated phase total change")} ${(uc[uc.length - 1] - uc[0]).toFixed(0)}°`; paint(f); }
-  bindSeg("g4", v => { S.p = v; upd(); });
-  upd();
 })();
 
 /* ───────────── 6절: 1-port error box를 한 단계씩 / §6 the one-port error box, step by step ───────────── */
@@ -456,17 +404,11 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
 /* ───────────── 8절: 단순 model / §8 the simple model ───────────── */
 (function () {
   /* 예시 값 ω0 = 100, γ = 10 (Q = 10), F = 1 (tools/ch14_theory_numbers.py) / example values ω0 = 100, γ = 10, F = 1 */
-  const S = { m: "x", lq: 1, d: "none", u: 0.5 }, W0 = 100;
+  const S = { m: "x", lq: 1, u: 0.5 }, W0 = 100;
   const Qv = () => 10 ** S.lq, gam = () => W0 / Qv();
   const amp = (w, g) => cdiv([1, 0], [W0 * W0 - w * w, g * w]), cur = (w, g) => cmul([0, w], amp(w, g));
   const resp = (w, g) => (S.m === "x" ? amp(w, g) : cur(w, g));
   const span = g => { const hw = Math.min(W0, 10 * g); return [Math.max(0.5, W0 - hw), W0 + hw]; };
-  /* 측정 S21 (9절의 꼴: 상수 phase와 지연을 뺌), peak = 1/γ가 되게 맞춤 / measured S21 in the §9 form, scaled so the peak is 1/γ */
-  function dataPts(g) {
-    if (S.d === "none") return [];
-    const s = SC14[S.d], ft = s.fit, k = (1 / g) / ft.A;
-    return freqs(s).map((fr, i) => [W0 * fr / ft.f0, csc(canon(s, fr, polar(s.db[i], s.deg[i])), k)]);
-  }
   /* |z|²의 반값 폭 / full width at half maximum of |z|² */
   function fwhm(g) {
     const wp = S.m === "x" && W0 * W0 > g * g / 2 ? Math.sqrt(W0 * W0 - g * g / 2) : W0, half = cabs(resp(wp, g)) ** 2 / 2, F = w => cabs(resp(w, g)) ** 2 - half;
@@ -475,26 +417,26 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
   }
   const f = fig("cvOs", w => (w >= 760 ? 310 : stacked(w, 220, 2, 20) ? 860 : 600), (ctx, w, h, c) => {
     const g = gam(), [lo, hi] = span(g), N = 700, ws = Array.from({ length: N + 1 }, (_, i) => lo + (hi - lo) * i / N), zs = ws.map(x => resp(x, g));
-    const D = dataPts(g).filter(p => p[0] >= lo && p[0] <= hi), wd = Math.max(lo, Math.min(hi, W0 + S.u * g)), zd = resp(wd, g);
+    const wd = Math.max(lo, Math.min(hi, W0 + S.u * g)), zd = resp(wd, g);
     let P; if (w >= 760) P = panels(w, h, 3, 20, 220); else if (stacked(w, 220, 2, 20)) P = [0, 1, 2].map(i => ({ x: 0, y: i * h / 3, w, h: h / 3 }));
     else { const t = panels(w, h * 0.5, 2, 20, 220); P = [t[0], t[1], { x: w / 2 - Math.min(w, h * 0.5) / 2, y: h * 0.5, w: Math.min(w, h * 0.5), h: h * 0.5 }]; }
     const xt = niceTicks(lo, hi, 4, v => (hi - lo < 20 ? v.toFixed(1) : v.toFixed(0)));
-    const mag = Math.max(...zs.map(cabs), ...D.map(p => cabs(p[1]))) * 1.12;
+    const mag = Math.max(...zs.map(cabs)) * 1.12;
     { const p = P[0], box = { l: p.x + 68, t: p.y + 26, w: p.w - 80, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [lo, hi], [0, mag], { xt, yt: niceTicks(0, mag, 4, v => sci(v, 1)), xlabel: "ω", ylabel: S.m === "x" ? tr("|A| (변위)", "|A| (displacement)") : tr("|iωA| (전류)", "|iωA| (current)") });
-      clipBox(ctx, box); D.forEach(q => dot(ctx, X(q[0]), Y(cabs(q[1])), 1.8, c.sig)); line(ctx, ws.map((x, i) => [X(x), Y(cabs(zs[i]))]), c.fa, 2); ctx.restore();
+      clipBox(ctx, box); line(ctx, ws.map((x, i) => [X(x), Y(cabs(zs[i]))]), c.fa, 2); ctx.restore();
       line(ctx, [[X(wd), box.t], [X(wd), box.t + box.h]], c.vio, 1.2, [4, 3]); dot(ctx, X(wd), Y(cabs(zd)), 5.5, c.vio, c.ink); }
     { const p = P[1], box = { l: p.x + 50, t: p.y + 26, w: p.w - 64, h: p.h - 64 }, pr = S.m === "x" ? [-190, 10] : [-100, 100];
       const { X, Y } = axes(ctx, c, box, [lo, hi], pr, { xt, yt: (S.m === "x" ? [0, -45, -90, -135, -180] : [90, 45, 0, -45, -90]).map(v => [v, v + "°"]), xlabel: "ω", ylabel: "phase" });
       const ph = z => cang(z) + (S.m === "x" && cang(z) > 5 ? -360 : 0);
-      clipBox(ctx, box); D.forEach(q => dot(ctx, X(q[0]), Y(cang(q[1])), 1.8, c.sig)); line(ctx, ws.map((x, i) => [X(x), Y(ph(zs[i]))]), c.fa, 2); ctx.restore();
+      clipBox(ctx, box); line(ctx, ws.map((x, i) => [X(x), Y(ph(zs[i]))]), c.fa, 2); ctx.restore();
       line(ctx, [[X(wd), box.t], [X(wd), box.t + box.h]], c.vio, 1.2, [4, 3]); dot(ctx, X(wd), Y(ph(zd)), 5.5, c.vio, c.ink); }
-    { const p = P[2], all = zs.concat(D.map(q => q[1]), [[0, 0]]), x0 = Math.min(...all.map(z => z[0])), x1 = Math.max(...all.map(z => z[0])), y0 = Math.min(...all.map(z => z[1])), y1 = Math.max(...all.map(z => z[1]));
+    { const p = P[2], all = zs.concat([[0, 0]]), x0 = Math.min(...all.map(z => z[0])), x1 = Math.max(...all.map(z => z[0])), y0 = Math.min(...all.map(z => z[1])), y1 = Math.max(...all.map(z => z[1]));
       const half = 0.56 * Math.max(x1 - x0, y1 - y0), cx_ = (x0 + x1) / 2, cy_ = (y0 + y1) / 2, sz = Math.min(p.w - 64, p.h - 64), box = { l: p.x + (p.w - sz) / 2 + 18, t: p.y + 26, w: sz, h: sz };
       const tx = niceTicks(cx_ - half, cx_ + half, 3, v => sci(v, 1)), ty = niceTicks(cy_ - half, cy_ + half, 3, v => sci(v, 1));
       const { X, Y } = axes(ctx, c, box, [cx_ - half, cx_ + half], [cy_ - half, cy_ + half], { xt: tx, yt: ty, xlabel: "Re", ylabel: "Im" });
       line(ctx, [[X(0), box.t], [X(0), box.t + box.h]], c.line, 1); line(ctx, [[box.l, Y(0)], [box.l + box.w, Y(0)]], c.line, 1);
-      clipBox(ctx, box); D.forEach(q => dot(ctx, X(q[1][0]), Y(q[1][1]), 1.8, c.sig)); line(ctx, zs.map(z => [X(z[0]), Y(z[1])]), c.fa, 2); ctx.restore();
+      clipBox(ctx, box); line(ctx, zs.map(z => [X(z[0]), Y(z[1])]), c.fa, 2); ctx.restore();
       line(ctx, [[X(0), Y(0)], [X(zd[0]), Y(zd[1])]], c.vio, 1.4); dot(ctx, X(zd[0]), Y(zd[1]), 5.5, c.vio, c.ink);
       const cc = S.m === "x" ? csc(amp(W0, g), 0.5) : [0.5 / g, 0]; txt(ctx, "+", X(cc[0]), Y(cc[1]) + 4, { color: c.muted, size: 13, align: "center" }); }
   });
@@ -506,132 +448,123 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
     else circ = tr(`전류: 정확한 원, 중심 1/2γ = ${sci(0.5 / g, 3)}, 반지름 ${sci(0.5 / g, 3)}`, `current: exact circle, centre 1/2γ = ${sci(0.5 / g, 3)}, radius ${sci(0.5 / g, 3)}`);
     let s = `Q = ${Q.toFixed(Q < 100 ? 1 : 0)} (γ = ${g.toPrecision(3)}), ω₀ = 100: ω = ${wd.toFixed(2)} → ${S.m === "x" ? "|A|" : "|iωA|"} = ${sci(cabs(z), 3)}, phase ${cang(z).toFixed(1)}°\n` +
       `${tr("|z|²의 FWHM", "FWHM of |z|²")} = ${isNaN(fw) ? "–" : fw.toPrecision(4)} (γ = ${g.toPrecision(4)}) · ${circ}`;
-    if (S.d !== "none") { const ft = SC14[S.d].fit; s += `\n${S.d === "open" ? tr("screw 없음", "no screw") : tr("screw 뺌", "screw out")} data: f₀ = ${ft.f0.toFixed(2)} MHz, Q_L = ${ft.Q.toFixed(1)}, ${tr("맞춤 남은 차이", "fit residual")} ${(100 * ft.res).toFixed(3)}% · ${tr("점이 전류 model의 원 위에 놓인다", "the dots sit on the current model's circle")}`; }
     $("rOs").textContent = s; paint(f);
   }
-  const qs = bindRange("iOsQ", "oOsQ", v => (10 ** v).toFixed(10 ** v < 100 ? 1 : 0), v => { S.lq = v; S.d = "none"; document.querySelectorAll("#gOsD button").forEach(b => setPressed(b, b.dataset.v === "none")); upd(); });
+  const qs = bindRange("iOsQ", "oOsQ", v => (10 ** v).toFixed(10 ** v < 100 ? 1 : 0), v => { S.lq = v; upd(); });
   bindRange("iOsW", "oOsW", v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2) + " γ", v => { S.u = v; upd(); });
-  bindSeg("gOsM", v => { S.m = v; if (v === "x" && S.d !== "none") { S.d = "none"; document.querySelectorAll("#gOsD button").forEach(b => setPressed(b, b.dataset.v === "none")); } upd(); });
-  bindSeg("gOsD", v => { S.d = v; if (v !== "none") { S.lq = Math.log10(SC14[v].fit.Q); qs.value = S.lq; $("oOsQ").textContent = SC14[v].fit.Q.toFixed(0); S.m = "v"; document.querySelectorAll("#gOsM button").forEach(b => setPressed(b, b.dataset.v === "v")); } upd(); });
+  bindSeg("gOsM", v => { S.m = v; upd(); });
   const wsl = $("iOsW");
   playLoop14(f, $("bOsPlay"), dt => { S.u += dt * 1.6; if (S.u > 5) S.u = -5; wsl.value = S.u; $("oOsW").textContent = (S.u >= 0 ? "+" : "−") + Math.abs(S.u).toFixed(2) + " γ"; upd(); return true; }, [tr("▶ ω 훑기", "▶ Sweep ω"), tr("❚❚ 멈춤", "❚❚ Pause")]);
   S.lq = +qs.value; S.u = +wsl.value; upd();
 })();
 
-/* ───────────── 9절: resonance, Q, 원 / §9 resonance, Q, circle ───────────── */
+/* ───────────── 10절: coupling과 S11 원 / §10 coupling and the S11 circle ───────────── */
 (function () {
-  const S = { k: "open", m: 0.5 };
-  const f = fig("cv5", w => (w >= 760 ? 300 : stacked(w, 220, 2, 20) ? 820 : 560), (ctx, w, h, c) => {
-    const s = SC14[S.k], ft = s.fit, kap = ft.f0 / ft.Q, F = freqs(s), sel = F.map((x, i) => [x, i]).filter(([x]) => Math.abs(x - ft.f0) < 3.5 * kap);
-    const z = sel.map(([x, i]) => canon(s, x, polar(s.db[i], s.deg[i]))), mf = ft.f0 + S.m * kap, mz = gCan(ft, mf);
-    let P; if (w >= 760) P = panels(w, h, 3, 20, 220); else if (stacked(w, 220, 2, 20)) P = [0, 1, 2].map(i => ({ x: 0, y: i * h / 3, w, h: h / 3 })); else { const t = panels(w, h * 0.5, 2, 20, 220); P = [t[0], t[1], { x: w / 2 - Math.min(w, h * 0.5) / 2, y: h * 0.5, w: Math.min(w, h * 0.5), h: h * 0.5 }]; }
-    const x0 = ft.f0 - 3.5 * kap, x1 = ft.f0 + 3.5 * kap, xt = niceTicks(x0, x1, 4, v => v.toFixed(0));
-    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 62 };
-      const { X, Y } = axes(ctx, c, box, [x0, x1], [0, ft.A * 1.12], { xt, yt: niceTicks(0, ft.A * 1.12, 4, v => v.toFixed(2)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: "|S21|" });
-      z.forEach((q, j) => dot(ctx, X(sel[j][0]), Y(cabs(q)), 2, c.sig));
-      const m = []; for (let i = 0; i <= 300; i++) { const x = x0 + i / 300 * (x1 - x0); m.push([X(x), Y(cabs(gCan(ft, x)))]); } line(ctx, m, c.fa, 2);
-      line(ctx, [[X(mf), box.t], [X(mf), box.t + box.h]], c.vio, 1.2, [4, 3]); }
-    { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 62 };
-      const { X, Y } = axes(ctx, c, box, [x0, x1], [-100, 100], { xt, yt: [-90, -45, 0, 45, 90].map(v => [v, v + "°"]), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("phase (상수·지연 뺌)", "phase (constant, delay removed)") });
-      z.forEach((q, j) => dot(ctx, X(sel[j][0]), Y(wrap(deg(Math.atan2(q[1], q[0])))), 2, c.sig));
-      const m = []; for (let i = 0; i <= 300; i++) { const x = x0 + i / 300 * (x1 - x0), q = gCan(ft, x); m.push([X(x), Y(deg(Math.atan2(q[1], q[0])))]); } line(ctx, m, c.fa, 2);
-      line(ctx, [[X(mf), box.t], [X(mf), box.t + box.h]], c.vio, 1.2, [4, 3]); }
-    { const p = P[2], R = ft.A * 0.6, sz = Math.min(p.w - 60, p.h - 60), box = { l: p.x + (p.w - sz) / 2 + 14, t: p.y + 22, w: sz, h: sz };
-      const { X, Y } = axes(ctx, c, box, [-0.1 * ft.A, 1.1 * ft.A], [-R, R], { xt: [0, ft.A / 2, ft.A].map(v => [v, v.toFixed(2)]), yt: [-ft.A / 2, 0, ft.A / 2].map(v => [v, v.toFixed(2)]), xlabel: "I = Re S21′", ylabel: "Q = Im S21′" });
-      z.forEach(q => dot(ctx, X(q[0]), Y(q[1]), 2, c.sig));
-      const m = []; for (let i = 0; i <= 360; i++) { const a = rad(i); m.push([X(ft.A / 2 + ft.A / 2 * Math.cos(a)), Y(ft.A / 2 * Math.sin(a))]); } line(ctx, m, c.fa, 1.8);
-      dot(ctx, X(mz[0]), Y(mz[1]), 6, c.vio, c.ink); line(ctx, [[X(0), Y(0)], [X(mz[0]), Y(mz[1])]], c.vio, 1.2); }
+  /* 예시 값: f0 = 4000 MHz, Q_i = 2000, Q_e2 = 6000, Q_e1을 바꿈 (tools/ch14_theory_numbers.py)
+     EXAMPLE VALUES: f0 = 4000 MHz, Q_i = 2000, Q_e2 = 6000, Q_e1 varied */
+  const F0 = 4000, QI = 2000, QE2 = 6000, X0 = 30, S = { qe1: 1500 };
+  /* 감쇠율 (MHz): κ = f0/Q / decay rates in MHz: κ = f0/Q */
+  const rates = () => { const k1 = F0 / S.qe1, k2 = F0 / QE2, ki = F0 / QI; return { k1, k2, ki, K: k1 + k2 + ki }; };
+  /* df = f − f0 (MHz): S11 = 1 − κ1/(κ/2 + i df), S21 = √(κ1κ2)/(κ/2 + i df) */
+  const sp = (r, df) => { const den = [r.K / 2, df], a = cdiv([r.k1, 0], den); return { s11: [1 - a[0], -a[1]], s21: cdiv([Math.sqrt(r.k1 * r.k2), 0], den) }; };
+  const regime = r => { const x = r.k1 / r.K; return Math.abs(x - 0.5) < 0.004 ? "crit" : x < 0.5 ? "under" : "over"; };
+  const f = fig("cv6", w => (stacked(w, 240, 2, 24) ? 620 : 310), (ctx, w, h, c) => {
+    const P = panels(w, h, 2, 24, 240), r = rates(), z = sp(r, 0);
+    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 64 };
+      const { X, Y } = axes(ctx, c, box, [-X0, X0], [0, 1.05], { xt: [-30, -20, -10, 0, 10, 20, 30].map(v => [v, v + ""]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("f − f₀ (MHz)", "f − f₀ (MHz)"), ylabel: tr("크기 (선형)", "magnitude (linear)") });
+      [["s11", c.fa], ["s21", c.sig]].forEach(([k, col]) => { const m = []; for (let i = 0; i <= 400; i++) { const d = -X0 + 2 * X0 * i / 400; m.push([X(d), Y(cabs(sp(r, d)[k]))]); } line(ctx, m, col, 2); });
+      dot(ctx, X(0), Y(cabs(z.s11)), 4.5, c.fa, c.ink); dot(ctx, X(0), Y(cabs(z.s21)), 4.5, c.sig, c.ink);
+      txt(ctx, tr("빨강 |S11|, 파랑 |S21|, 점 = f₀", "red |S11|, blue |S21|, dots = f₀"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" }); }
+    { const p = P[1], sz = Math.min(p.w - 60, p.h - 56), box = { l: p.x + (p.w - sz) / 2 + 14, t: p.y + 22, w: sz, h: sz };
+      const { X, Y } = axes(ctx, c, box, [-1.1, 1.1], [-1.1, 1.1], { xt: [-1, -0.5, 0, 0.5, 1].map(v => [v, String(v)]), yt: [-1, -0.5, 0, 0.5, 1].map(v => [v, String(v)]), xlabel: "Re S", ylabel: "Im S" });
+      line(ctx, [[X(0), box.t], [X(0), box.t + box.h]], c.line, 1); line(ctx, [[box.l, Y(0)], [box.l + box.w, Y(0)]], c.line, 1);
+      const uc = []; for (let i = 0; i <= 360; i++) uc.push([X(Math.cos(rad(i))), Y(Math.sin(rad(i)))]); line(ctx, uc, c.muted, 1, [4, 4]);
+      /* S11 원: 중심 1 − κ1/κ, 반지름 κ1/κ; S21 원: 중심 = 반지름 = √(κ1κ2)/κ / S11 circle: centre 1 − κ1/κ, radius κ1/κ; S21 circle: centre = radius = √(κ1κ2)/κ */
+      const a = r.k1 / r.K, t = Math.sqrt(r.k1 * r.k2) / r.K, c11 = [], c21 = [];
+      for (let i = 0; i <= 360; i++) { const q = rad(i); c11.push([X(1 - a + a * Math.cos(q)), Y(a * Math.sin(q))]); c21.push([X(t + t * Math.cos(q)), Y(t * Math.sin(q))]); }
+      line(ctx, c21, c.sig, 2); line(ctx, c11, c.fa, 2.4);
+      dot(ctx, X(0), Y(0), 3.5, c.ink); dot(ctx, X(1), Y(0), 3, c.fa);
+      dot(ctx, X(z.s11[0]), Y(z.s11[1]), 5.5, c.fa, c.ink); dot(ctx, X(z.s21[0]), Y(z.s21[1]), 5.5, c.sig, c.ink);
+      txt(ctx, "S11", X(1 - a), Y(a) - 7, { color: c.fa, size: 11.5, align: "center", w: "700" });
+      txt(ctx, "S21", X(t), Y(-t) + 16, { color: c.sig, size: 11.5, align: "center", w: "700" }); }
   });
-  function upd() { const s = SC14[S.k], ft = s.fit, mz = gCan(ft, ft.f0 + S.m * ft.f0 / ft.Q);
-    $("r5").textContent = `${s.lab}: f₀ = ${ft.f0.toFixed(2)} MHz, Q_L = ${ft.Q.toFixed(0)}, FWHM = ${(ft.f0 / ft.Q).toFixed(2)} MHz, |S21|max = ${ft.A.toFixed(3)} (${dB(ft.A).toFixed(1)} dB), τ = ${ft.tau.toFixed(2)} ns, ${tr("남은 차이", "residual")} ${(100 * ft.res).toFixed(2)}%` +
-      `\n${tr("표시", "marker")} f₀ ${S.m >= 0 ? "+" : "−"} ${Math.abs(S.m).toFixed(2)} × FWHM: |S21| = ${cabs(mz).toFixed(3)}, ${tr("phase", "phase")} ${deg(Math.atan2(mz[1], mz[0])).toFixed(1)}°`; paint(f); }
-  bindSeg("g5", v => { S.k = v; upd(); });
-  bindRange("i5m", "o5m", v => (v >= 0 ? "+" : "") + v.toFixed(2), v => { S.m = v; upd(); });
-  S.m = +$("i5m").value; upd();
-})();
-
-/* ───────────── 10절: coupling / §10 coupling ───────────── */
-(function () {
-  const S = { k: "open", v: 0 };
-  const model = (ft, sc, df) => { const kap = ft.f0 / ft.Q, k1 = ft.k1 * kap / sc, k2 = ft.k2 * kap / sc, ki = ft.ki * kap, K = k1 + k2 + ki, den = [K / 2, df];
-    return { s21: cabs(cdiv([Math.sqrt(k1 * k2), 0], den)), s11: cabs([1 - cdiv([k1, 0], den)[0], -cdiv([k1, 0], den)[1]]), s22: cabs([1 - cdiv([k2, 0], den)[0], -cdiv([k2, 0], den)[1]]), K, k1, k2, ki }; };
-  const f = fig("cv6", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240), s = SC14[S.k], ft = s.fit, kap = ft.f0 / ft.Q, F = freqs(s), sc = 10 ** S.v;
-    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 64 }, x0 = -3 * kap, x1 = 3 * kap;
-      const { X, Y } = axes(ctx, c, box, [x0, x1], [0, 1.05], { xt: niceTicks(x0, x1, 5, v => v.toFixed(0)), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("f − f₀ (MHz)", "f − f₀ (MHz)"), ylabel: tr("크기 (선형)", "magnitude (linear)") });
-      F.forEach((x, i) => { const d = x - ft.f0; if (Math.abs(d) > 3 * kap) return; dot(ctx, X(d), Y(lin(s.db[i])), 1.8, c.sig); dot(ctx, X(d), Y(lin(s.s11[i])), 1.8, c.fa); dot(ctx, X(d), Y(lin(s.s22[i])), 1.8, c.ok); });
-      [["s21", c.sig], ["s11", c.fa], ["s22", c.ok]].forEach(([k, col]) => { const m = []; for (let i = 0; i <= 300; i++) { const d = x0 + i / 300 * (x1 - x0); m.push([X(d), Y(model(ft, sc, d)[k])]); } line(ctx, m, col, 2); });
-      txt(ctx, tr("파랑 S21, 빨강 S11, 초록 S22 · 점 측정, 선 model", "blue S21, red S11, green S22 · dots data, lines model"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
-    { const p = P[1], m0 = model(ft, sc, 0), sh = [[m0.k1 / m0.K, "κ1 (port 1)", c.sig], [m0.k2 / m0.K, "κ2 (port 2)", c.ok], [m0.ki / m0.K, tr("κi (내부)", "κi (internal)"), c.fa]];
-      const bx = p.x + 20, bw = p.w - 40; let x = bx; const y = p.y + 60;
-      txt(ctx, tr("attenuation rate κ의 몫", "shares of the decay rate κ"), bx, p.y + 40, { color: c.ink, size: 11.5, w: "600" });
-      sh.forEach(([v, lab, col], i) => { ctx.fillStyle = col; ctx.globalAlpha = 0.8; ctx.fillRect(x, y, bw * v, 34); ctx.globalAlpha = 1; if (bw * v > 30) txt(ctx, (100 * v).toFixed(0) + "%", x + bw * v / 2, y + 22, { color: "#fff", size: 11, align: "center", w: "700" }); txt(ctx, lab + ": " + (100 * v).toFixed(0) + "%", bx, y + 62 + i * 18, { color: col, size: 11, w: "600" }); x += bw * v; });
-      const QL = ft.f0 / m0.K; txt(ctx, `Q_L = ${QL.toFixed(0)}, Q_i = ${(ft.f0 / m0.ki).toFixed(0)}, Q_e1 = ${(ft.f0 / m0.k1).toFixed(0)}, Q_e2 = ${(ft.f0 / m0.k2).toFixed(0)}`, bx, y + 132, { color: c.ink, size: 11, mono: true });
-      txt(ctx, m0.k1 + m0.k2 > m0.ki ? tr("overcoupled: port가 지배", "overcoupled: ports dominate") : tr("undercoupled: 내부 loss가 지배", "undercoupled: internal loss dominates"), bx, y + 154, { color: c.muted, size: 11 }); }
-  });
-  function upd() { const ft = SC14[S.k].fit, m0 = model(ft, 10 ** S.v, 0);
-    $("r6").textContent = `${SC14[S.k].lab}: ${tr("측정", "measured")} |S21| ${ft.A.toFixed(3)}, |S11| ${ft.s11.toFixed(3)}, |S22| ${ft.s22.toFixed(3)} → κ1 : κ2 : κi = ${ft.k1.toFixed(2)} : ${ft.k2.toFixed(2)} : ${ft.ki.toFixed(2)} (${tr("확인 오차", "check error")} ${ft.chk.toFixed(3)})` +
-      `\nQ_e × ${(10 ** S.v).toFixed(2)}: ${tr("resonance에서", "at resonance")} |S21| ${m0.s21.toFixed(3)}, |S11| ${m0.s11.toFixed(3)}, |S22| ${m0.s22.toFixed(3)}, ${tr("line width", "linewidth")} ${m0.K.toFixed(2)} MHz`; paint(f); }
-  bindSeg("g6", v => { S.k = v; upd(); });
-  bindRange("i6e", "o6e", v => "× " + (10 ** v).toFixed(2), v => { S.v = v; upd(); });
-  S.v = +$("i6e").value; upd();
+  function upd() {
+    const r = rates(), z = sp(r, 0), g = regime(r);
+    const RG = {
+      under: tr("port 1 undercoupled (κ1 < κ2 + κi): S11 원이 원점을 비켜 가고 phase는 앞뒤로만 흔들린다", "port 1 undercoupled (κ1 < κ2 + κi): the S11 circle misses the origin and its phase only swings"),
+      crit: tr("critical coupling (κ1 = κ2 + κi): S11 원이 원점을 지나고 f₀에서 반사가 없다", "critical coupling (κ1 = κ2 + κi): the S11 circle passes through the origin, no reflection at f₀"),
+      over: tr("port 1 overcoupled (κ1 > κ2 + κi): S11 원이 원점을 품고 phase가 360° 돈다", "port 1 overcoupled (κ1 > κ2 + κi): the S11 circle encloses the origin and its phase turns by 360°") };
+    $("r6").textContent = `Q_e1 = ${S.qe1.toFixed(0)}, Q_e2 = ${QE2}, Q_i = ${QI} → Q_L = ${(F0 / r.K).toFixed(0)} (FWHM ${r.K.toFixed(2)} MHz) · κ1 : κ2 : κi = ${(r.k1 / r.K).toFixed(2)} : ${(r.k2 / r.K).toFixed(2)} : ${(r.ki / r.K).toFixed(2)}\n` +
+      `${tr("f₀에서", "at f₀")}: S11 = ${(z.s11[0] >= 0 ? "+" : "−") + Math.abs(z.s11[0]).toFixed(3)}, |S21| = ${cabs(z.s21).toFixed(3)} · ${RG[g]}`;
+    paint(f);
+  }
+  const sl = bindRange("i6e", "o6e", v => (10 ** v).toFixed(0), v => { S.qe1 = 10 ** v; document.querySelectorAll("#g6 button").forEach(b => setPressed(b, Math.abs(+b.dataset.v - S.qe1) < 0.5)); upd(); });
+  bindSeg("g6", v => { S.qe1 = +v; sl.value = Math.log10(+v); $("o6e").textContent = v; upd(); });
+  sl.value = Math.log10(S.qe1); $("o6e").textContent = S.qe1.toFixed(0); upd();
 })();
 
 /* ───────────── 11절: λ/4 cavity를 회로로 / §11 the λ/4 cavity as a circuit ───────────── */
 (function () {
-  /* 도면 (Ø4 × 16.5 mm 기둥, Ø10 × 28 mm 구멍)과 tools/ch14_theory_numbers.py: Z0 = 54.98 Ω, βl = 79.0°, C_tip = 0.142 pF, C_eq = 0.590 pF, TM01 1/α = 2.11 mm
-     Drawing (Ø4 × 16.5 mm post, Ø10 × 28 mm bore) and tools/ch14_theory_numbers.py: the same numbers */
+  /* 예시 값 (tools/ch14_theory_numbers.py): 50 Ω 공기 coax 위의 15.0 mm 기둥, f0 = 4.00 GHz → βl = 72.0°, C_tip = 0.258 pF, C_eq = 0.682 pF;
+     구멍 반지름 4 mm (기둥 반지름 1.74 mm), 끝 위 빈 구멍 10 mm, TM01 1/α = 1.68 mm
+     EXAMPLE VALUES: a 15.0 mm post on a 50 Ω air line, f0 = 4.00 GHz; bore radius 4 mm (post radius 1.74 mm), 10 mm of empty bore above the tip */
   const S = { k: "none", dC: 0, gap: 2, bare: false };
-  const CL = PL_C, l = 16.5e-3, Z0 = 60 * Math.log(2.5), f0 = SC14.open.fit.f0 * 1e6, w0 = 2 * Math.PI * f0, bl0 = w0 * l / CL;
+  const CL = PL_C, LP = 15.0, l = LP * 1e-3, Z0 = 50, RB = 4, RP = RB / Math.exp(Z0 / 60), f0 = 4.00e9, w0 = 2 * Math.PI * f0, bl0 = w0 * l / CL;
+  /* 단면의 높이 (mm): 바닥 0–4, 기둥 4–19, 빈 구멍 19–29, 덮개 29–32; 반폭: 구멍 4, 벽 바깥 9, connector 13
+     heights in the cut (mm): floor 0–4, post 4–19, empty bore 19–29, cover 29–32; half widths: bore 4, outer wall 9, connector 13 */
+  const FL = 4, TIP = FL + LP, BT = TIP + 10, CV = BT + 3, WO = RB + 5, CN = WO + 4;
   const Ct = 1 / (w0 * Z0 * Math.tan(bl0)), Ceq = 0.5 * (Ct + (l / CL) / (Z0 * Math.sin(bl0) ** 2)), Leq = 1 / (w0 * w0 * Ceq), fq = CL / (4 * l);
-  const fcTM = 2.404826 * CL / (2 * Math.PI * 5e-3), alpha = 2 * Math.PI / CL * Math.sqrt(fcTM ** 2 - f0 ** 2), amm = alpha / 1000, bmm = bl0 / 16.5;
-  /* sample의 ΔC: 측정한 f에서 끝-부하 line을 정확히 푼 값 / a sample's ΔC from the exact tip-loaded line at the measured f */
-  const dCof = k => { const wk = 2 * Math.PI * SC14[k].fit.f0 * 1e6; return 1 / (wk * Z0 * Math.tan(wk * l / CL)) - Ct; };
-  const SMP = { none: 0, r6: dCof("r6"), pet: dCof("pet"), r4: dCof("r4"), r2: dCof("r2") };
-  const NAME = { none: tr("빈 cavity", "empty cavity"), r6: "ABS rod 6", pet: "PET", r4: "PLA rod 4", r2: "PLA rod 2", custom: tr("직접 고른 ΔC", "chosen ΔC") };
+  const fcTM = 2.404826 * CL / (2 * Math.PI * RB * 1e-3), alpha = 2 * Math.PI / CL * Math.sqrt(fcTM ** 2 - f0 ** 2), amm = alpha / 1000, bmm = bl0 / LP;
+  /* sample의 ΔC: 그 frequency가 되게 끝-부하 line을 정확히 푼 값 / a sample's ΔC from the exact tip-loaded line at the target frequency */
+  const dCat = fHz => { const wk = 2 * Math.PI * fHz; return 1 / (wk * Z0 * Math.tan(wk * l / CL)) - Ct; };
+  const SMP = { none: 0, s50: dCat(3.95e9), s100: dCat(3.90e9) }, TARGET = { s50: 3950, s100: 3900 };
+  const NAME = { none: tr("빈 cavity", "empty cavity"), s50: "sample −50 MHz", s100: "sample −100 MHz", custom: tr("직접 고른 ΔC", "chosen ΔC") };
   function fres(C) {
     if (C <= 0) return fq; let lo = 1e8, hi = fq * (1 - 1e-12);
     for (let i = 0; i < 90; i++) { const m = (lo + hi) / 2, v = 2 * Math.PI * m * C * Z0 * Math.tan(2 * Math.PI * m * l / CL) - 1; if (v < 0) lo = m; else hi = m; }
     return (lo + hi) / 2;
   }
   const Ctot = () => (S.bare ? 0 : Ct + S.dC);
-  /* 단면: x −14…14 mm (connector 포함), y 0…35 mm (덮개 포함) / cut: x −14…14 mm with connectors, y 0…35 mm with the cover */
+  /* 단면: x −13…13 mm (connector 포함), y 0…32 mm (덮개 포함) / cut: x −13…13 mm with connectors, y 0…32 mm with the cover */
   function cavity(ctx, c, P) {
-    const sc = Math.max(3, Math.min((P.w - 170) / 28, (P.h - 44) / 35)), cx = P.x + 14 * sc + 8, top = P.y + 30;
-    const X = x => cx + x * sc, Y = y => top + (35 - y) * sc;
+    const sc = Math.max(3, Math.min((P.w - 170) / (2 * CN), (P.h - 44) / CV)), cx = P.x + CN * sc + 8, top = P.y + 30;
+    const X = x => cx + x * sc, Y = y => top + (CV - y) * sc;
     txt(ctx, tr("단면: |E| 색 지도 (MODEL)", "cut: |E| colour map (MODEL)"), P.x + 4, P.y + 13, { color: c.ink, size: 11.5, w: "600" });
-    ctx.fillStyle = c.wash; ctx.fillRect(X(-10), Y(32), 20 * sc, 32 * sc); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.4; ctx.strokeRect(X(-10), Y(32), 20 * sc, 32 * sc);
-    ctx.fillStyle = c.bg; ctx.fillRect(X(-5), Y(32), 10 * sc, 28 * sc);
+    ctx.fillStyle = c.wash; ctx.fillRect(X(-WO), Y(BT), 2 * WO * sc, BT * sc); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.4; ctx.strokeRect(X(-WO), Y(BT), 2 * WO * sc, BT * sc);
+    ctx.fillStyle = c.bg; ctx.fillRect(X(-RB), Y(BT), 2 * RB * sc, (BT - FL) * sc);
     /* 장 지도 / field map */
     const d = 0.25;
     ctx.save(); ctx.fillStyle = c.fa;
-    for (let y = 4; y < 32; y += d) for (let x = -5; x < 5; x += d) {
+    for (let y = FL; y < BT; y += d) for (let x = -RB; x < RB; x += d) {
       const xm = x + d / 2, ym = y + d / 2, r = Math.abs(xm); let E;
-      if (ym <= 20.5) { if (r < 2) continue; E = Math.sin(bmm * (ym - 4)) / Math.sin(bl0) * (2 / r); }
-      else E = (r <= 2 ? 0.9 : 0.9 * 2 / r) * Math.exp(-amm * (ym - 20.5));
+      if (ym <= TIP) { if (r < RP) continue; E = Math.sin(bmm * (ym - FL)) / Math.sin(bl0) * (RP / r); }
+      else E = (r <= RP ? 0.9 : 0.9 * RP / r) * Math.exp(-amm * (ym - TIP));
       ctx.globalAlpha = Math.min(0.85, 0.04 + 0.8 * Math.pow(Math.max(0, E), 0.7)); ctx.fillRect(X(x), Y(y + d), d * sc + 0.6, d * sc + 0.6);
     }
     ctx.restore();
-    line(ctx, [[X(-5), Y(32)], [X(-5), Y(4)], [X(5), Y(4)], [X(5), Y(32)]], c.ink, 1.4);
+    line(ctx, [[X(-RB), Y(BT)], [X(-RB), Y(FL)], [X(RB), Y(FL)], [X(RB), Y(BT)]], c.ink, 1.4);
     /* 기둥 / post */
-    ctx.save(); ctx.globalAlpha = 0.6; ctx.fillStyle = c.muted; ctx.fillRect(X(-2), Y(20.5), 4 * sc, 16.5 * sc); ctx.restore();
-    ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.strokeRect(X(-2), Y(20.5), 4 * sc, 16.5 * sc);
-    /* SMA pin: 기둥 끝 높이 / SMA pins at the height of the post tip */
-    [-1, 1].forEach(sg => { ctx.fillStyle = c.miss; ctx.fillRect(sg < 0 ? X(-14) : X(10), Y(21.7), 4 * sc, 2.4 * sc); line(ctx, [[X(10 * sg), Y(20.5)], [X(5.6 * sg), Y(20.5)]], c.miss, 2.2); });
+    ctx.save(); ctx.globalAlpha = 0.6; ctx.fillStyle = c.muted; ctx.fillRect(X(-RP), Y(TIP), 2 * RP * sc, LP * sc); ctx.restore();
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.strokeRect(X(-RP), Y(TIP), 2 * RP * sc, LP * sc);
+    /* coupling pin: 기둥 끝 높이 / coupling pins at the height of the post tip */
+    [-1, 1].forEach(sg => { ctx.fillStyle = c.miss; ctx.fillRect(sg < 0 ? X(-CN) : X(WO), Y(TIP + 1.2), 4 * sc, 2.4 * sc); line(ctx, [[X(WO * sg), Y(TIP)], [X((RB + 0.6) * sg), Y(TIP)]], c.miss, 2.2); });
     /* 덮개와 rod (MODEL) / cover and rod (MODEL) */
-    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = c.muted; ctx.strokeRect(X(-10), Y(35), 20 * sc, 3 * sc); ctx.restore();
-    const yr = 20.5 + S.gap; ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = c.sig; ctx.fillRect(X(-1), Y(34.5), 2 * sc, (34.5 - yr) * sc); ctx.restore();
-    ctx.strokeStyle = c.sig; ctx.lineWidth = 1.4; ctx.strokeRect(X(-1), Y(34.5), 2 * sc, (34.5 - yr) * sc);
+    ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = c.muted; ctx.strokeRect(X(-WO), Y(CV), 2 * WO * sc, 3 * sc); ctx.restore();
+    const yr = TIP + S.gap; ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = c.sig; ctx.fillRect(X(-1), Y(CV - 0.5), 2 * sc, (CV - 0.5 - yr) * sc); ctx.restore();
+    ctx.strokeStyle = c.sig; ctx.lineWidth = 1.4; ctx.strokeRect(X(-1), Y(CV - 0.5), 2 * sc, (CV - 0.5 - yr) * sc);
     /* 오른쪽 label / labels on the right */
-    const lx = X(14) + 8, lw = P.x + P.w - lx - 4, lab = (y, s, col_) => wrapTxt14(ctx, s, lx, Y(y) + 4, lw, 13, { color: col_, size: 10.5 });
-    lab(34.6, tr("덮개 (rod가 달림)", "cover (holds the rod)"), c.muted);
-    lab(28.5, tr("끝 위 11.5 mm: cutoff 아래, 장이 줄어듦", "11.5 mm above the tip: below cutoff, the field decays"), c.ink);
-    lab(21.6, tr("E가 가장 셈 (끝), SMA pin", "E strongest at the tip; SMA pins"), c.fa);
-    lab(13, tr("16.5 mm 기둥, 55 Ω 공기 coax", "16.5 mm post: 55 Ω air coax"), c.ink);
-    lab(5.6, tr("바닥 단락: H (전류)가 가장 셈", "shorted base: H (current) strongest"), c.ink);
+    const lx = X(CN) + 8, lw = P.x + P.w - lx - 4, lab = (y, s, col_) => wrapTxt14(ctx, s, lx, Y(y) + 4, lw, 13, { color: col_, size: 10.5 });
+    lab(CV - 0.4, tr("덮개 (rod가 달림)", "cover (holds the rod)"), c.muted);
+    lab(TIP + 6.5, tr("끝 위 10 mm: cutoff 아래, 장이 줄어듦", "10 mm above the tip: below cutoff, the field decays"), c.ink);
+    lab(TIP + 0.6, tr("E가 가장 셈 (끝), coupling pin", "E strongest at the tip; coupling pins"), c.fa);
+    lab(FL + 8, tr("15.0 mm 기둥, 50 Ω 공기 coax", "15.0 mm post: 50 Ω air coax"), c.ink);
+    lab(FL + 1.6, tr("바닥 단락: H (전류)가 가장 셈", "shorted base: H (current) strongest"), c.ink);
     const pct = 100 * Math.exp(-2 * alpha * S.gap * 1e-3);
-    line(ctx, [[X(-5), Y(yr)], [X(5), Y(yr)]], c.sig, 1, [3, 3]);
-    txt(ctx, `${pct.toFixed(pct < 10 ? 1 : 0)}%`, X(-1) - 4, Y(yr) - 4, { color: c.sig, size: 10.5, align: "right", w: "700" });
+    line(ctx, [[X(-RB), Y(yr)], [X(RB), Y(yr)]], c.sig, 1, [3, 3]);
+    /* 퍼센트 글자 뒤에 바탕을 깔아 벽 선 위에서도 읽히게 / a backing box so the percentage stays readable over the wall line */
+    const pl = `${pct.toFixed(pct < 10 ? 1 : 0)}%`; ctx.save(); ctx.font = "700 10.5px " + FS; const tw = ctx.measureText(pl).width; ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = c.bg; ctx.fillRect(X(-1) - 6 - tw, Y(yr) - 15, tw + 4, 13); ctx.restore();
+    txt(ctx, pl, X(-1) - 4, Y(yr) - 4, { color: c.sig, size: 10.5, align: "right", w: "700" });
   }
   /* 그림 풀이: line reactance = 끝 reactance / graphical solution: line reactance = tip reactance */
   function graph(ctx, c, P) {
@@ -644,9 +577,9 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
     if (C > 0) { const blue = []; for (let i = 0; i <= 300; i++) { const fg = 2 + 3.2 * i / 300; blue.push([X(fg), Y(Math.min(Xmax * 1.2, 1 / (2 * Math.PI * fg * 1e9 * C)))]); } line(ctx, blue, c.sig, 2.2); }
     ctx.restore();
     line(ctx, [[X(fq / 1e9), box.t], [X(fq / 1e9), box.t + box.h]], c.muted, 1.2, [5, 4]);
-    txt(ctx, `λ/4: ${(fq / 1e6).toFixed(0)} MHz`, X(fq / 1e9) + 4, box.t + 12, { color: c.muted, size: 10.5 });
+    txt(ctx, `λ/4: ${(fq / 1e6).toFixed(0)} MHz`, X(fq / 1e9) - 4, Y(40), { color: c.muted, size: 10.5, align: "right" });
     dot(ctx, X(fq / 2e9), Y(Z0), 4, c.fa, c.ink); txt(ctx, "λ/8: X = Z₀", X(fq / 2e9) + 8, Y(Z0) + 16, { color: c.fa, size: 10.5 });
-    if (S.k !== "none" && S.k !== "custom" && !S.bare) { const fm = SC14[S.k].fit.f0 / 1000; ctx.fillStyle = c.ink; ctx.beginPath(); ctx.moveTo(X(fm), box.t + box.h - 1); ctx.lineTo(X(fm) - 5, box.t + box.h - 10); ctx.lineTo(X(fm) + 5, box.t + box.h - 10); ctx.closePath(); ctx.fill(); }
+    if (TARGET[S.k] && !S.bare) { const fm = TARGET[S.k] / 1000; ctx.fillStyle = c.ink; ctx.beginPath(); ctx.moveTo(X(fm), box.t + box.h - 1); ctx.lineTo(X(fm) - 5, box.t + box.h - 10); ctx.lineTo(X(fm) + 5, box.t + box.h - 10); ctx.closePath(); ctx.fill(); }
     const xr = C > 0 ? 1 / (2 * Math.PI * fr * C) : Xmax;
     line(ctx, [[X(fr / 1e9), Y(Math.min(xr, Xmax))], [X(fr / 1e9), box.t + box.h]], c.ok, 1.4, [3, 3]);
     if (C > 0) dot(ctx, X(fr / 1e9), Y(xr), 6, c.ok, c.ink);
@@ -660,8 +593,7 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
   function upd() {
     const C = Ctot(), fr = fres(C), pct = 100 * Math.exp(-2 * alpha * S.gap * 1e-3);
     let s = S.bare ? tr(`끝 capacitance 없음 → f = c/4l = ${(fq / 1e6).toFixed(0)} MHz (λ/4, βl = 90°)`, `no tip capacitance → f = c/4l = ${(fq / 1e6).toFixed(0)} MHz (λ/4, βl = 90°)`)
-      : `${NAME[S.k]}: C_tip = ${(Ct * 1e12).toFixed(3)} pF + ΔC ${(S.dC * 1e12).toFixed(4)} pF → f = ${(fr / 1e6).toFixed(1)} MHz (βl = ${deg(2 * Math.PI * fr * l / CL).toFixed(1)}°)` +
-        (SC14[S.k] ? ` · ${tr("측정", "measured")} ${SC14[S.k].fit.f0.toFixed(1)} MHz` : "");
+      : `${NAME[S.k]}: C_tip = ${(Ct * 1e12).toFixed(3)} pF + ΔC ${(S.dC * 1e12).toFixed(4)} pF → f = ${(fr / 1e6).toFixed(1)} MHz (βl = ${deg(2 * Math.PI * fr * l / CL).toFixed(1)}°)`;
     s += `\nC_eq = ${(Ceq * 1e12).toFixed(3)} pF, L_eq = ${(Leq * 1e9).toFixed(2)} nH` + (S.bare ? "" : ` · ΔC/C_eq = ${(100 * S.dC / Ceq).toFixed(2)}% · ${tr("LC 식", "LC formula")} C_eq[(f₀/f)² − 1] = ${(Ceq * ((f0 / fr) ** 2 - 1) * 1e12).toFixed(4)} pF`);
     s += `\n${tr("rod 끝이 기둥 끝 위", "rod end")} ${S.gap.toFixed(1)} mm${tr("", " above the tip")}: ${tr("에너지 밀도가 끝의", "energy density")} ${pct.toFixed(pct < 10 ? 1 : 0)}%${tr("", " of the tip value")} (TM01, 1/α = ${(1e3 / alpha).toFixed(2)} mm, MODEL)`;
     $("rLc").textContent = s; paint(f);
@@ -670,27 +602,6 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
   bindRange("iLcR", "oLcR", v => v.toFixed(1) + " mm", v => { S.gap = v; upd(); });
   bindSeg("gLc", v => { if (v === "bare") S.bare = true; else { S.bare = false; S.k = v; S.dC = SMP[v]; cs.value = (S.dC * 1e12).toFixed(4); $("oLcC").textContent = (S.dC * 1e12).toFixed(4) + " pF"; } upd(); });
   S.gap = +$("iLcR").value; upd();
-})();
-
-/* ───────────── 15절: 조율 / §15 tuning ───────────── */
-(function () {
-  const S = { k: "r1" }, ref = k => (k.startsWith("s") && k !== "sin" ? "sout" : k === "sin" ? "sout" : "open");
-  const pts = D14.scans.filter(s => !["open", "sout", "cov"].includes(s.k)).map(s => { const r = SC14[ref(s.k)].fit; return { k: s.k, kind: s.kind, df: s.fit.f0 - r.f0, dl: 1e4 * (1 / s.fit.Qi - 1 / r.Qi), cav: ref(s.k) }; });
-  const f = fig("cv7", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240), s = SC14[S.k], r = SC14[ref(S.k)], F = freqs(r), Fs = freqs(s);
-    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 64 }, lo = Math.min(...r.db, ...s.db);
-      const { X, Y } = axes(ctx, c, box, [3700, 4300], [Math.max(-60, lo), 1], { xt: [3700, 3850, 4000, 4150, 4300].map(v => [v, v + ""]), yt: niceTicks(Math.max(-60, lo), 1, 5, v => v.toFixed(0)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: "|S21| (dB)" });
-      line(ctx, F.map((x, i) => [X(x), Y(Math.max(-60, r.db[i]))]), c.muted, 1.6); line(ctx, Fs.map((x, i) => [X(x), Y(Math.max(-60, s.db[i]))]), c[MAT[s.kind] || "fa"], 2);
-      txt(ctx, tr(`회색 ${ref(S.k) === "open" ? "빈 cavity" : "screw 뺀 cavity"}, 색 = ${s.lab}`, `grey ${ref(S.k) === "open" ? "empty cavity" : "screw out"}, colour = ${s.lab}`), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
-    { const p = P[1], box = { l: p.x + 48, t: p.y + 24, w: p.w - 58, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 13], [-230, 10], { xt: [0, 2, 4, 6, 8, 10, 12].map(v => [v, v + ""]), yt: [-200, -150, -100, -50, 0].map(v => [v, v + ""]), xlabel: tr("더해진 내부 loss Δ(1/Q_i) × 10⁴", "added internal loss Δ(1/Q_i) × 10⁴"), ylabel: "Δf (MHz)" });
-      pts.forEach(q => { const col = c[MAT[q.kind] || "fa"]; if (q.cav === "sout") { ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.strokeRect(X(q.dl) - 4, Y(q.df) - 4, 8, 8); } else dot(ctx, X(q.dl), Y(q.df), q.k === S.k ? 7 : 4.5, col, q.k === S.k ? c.ink : null); if (q.k === S.k && q.cav === "sout") { ctx.strokeStyle = c.ink; ctx.strokeRect(X(q.dl) - 6, Y(q.df) - 6, 12, 12); } });
-      txt(ctx, tr("빨강 PLA, 초록 ABS, 파랑 PET, 보라 screw · ● 빈 cavity, □ screw cavity", "red PLA, green ABS, blue PET, violet screw · ● no-screw cavity, □ screw cavity"), box.l + box.w - 4, box.t + 10, { color: c.muted, size: 10, align: "right" }); }
-  });
-  function upd() { const s = SC14[S.k], r = SC14[ref(S.k)];
-    $("r7").textContent = `${s.lab}: f₀ ${s.fit.f0.toFixed(1)} MHz (Δf = ${(s.fit.f0 - r.fit.f0).toFixed(1)} MHz, ${(100 * (s.fit.f0 / r.fit.f0 - 1)).toFixed(2)}%), Q_L ${s.fit.Q.toFixed(0)} (${tr("기준", "ref.")} ${r.fit.Q.toFixed(0)}), Q_i ${s.fit.Qi} (${tr("기준", "ref.")} ${r.fit.Qi})`; paint(f); }
-  bindSeg("g7", v => { S.k = v; upd(); });
-  upd();
 })();
 
 /* ───────────── 12절: dispersive readout / §12 dispersive readout ───────────── */
@@ -722,30 +633,34 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
   S.chi = +$("i8c").value; S.p = +$("i8p").value; upd();
 })();
 
-/* ───────────── 16절: data 분석 / §16 data analysis ───────────── */
+/* ───────────── 15절: 측정한 resonance, 맞춤과 원 (REAL DATA, 2025년 12월 3일 수업 scan) / §15 the measured resonance, fit and circle (REAL DATA, class scans of 3 December 2025) ───────────── */
 (function () {
-  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
-  function upd() {
-    const out = [], f0 = num("a_f"), w = num("a_w"), s21 = lin(num("a_21")), s11 = lin(num("a_11")), s22 = lin(num("a_22"));
-    if ([f0, w].every(isFinite) && w > 0) { const Q = f0 / w; $("a_q").textContent = Q.toFixed(0);
-      let best = null; for (const k1 of [0.5 * (1 - s11), 0.5 * (1 + s11)]) for (const k2 of [0.5 * (1 - s22), 0.5 * (1 + s22)]) { const ki = 1 - k1 - k2; if (ki < 0) continue; const e = Math.abs(2 * Math.sqrt(k1 * k2) - s21); if (!best || e < best[0]) best = [e, k1, k2, ki]; }
-      if (best && [s21, s11, s22].every(isFinite)) { const [e, k1, k2, ki] = best; $("a_k").textContent = `${(Q / ki).toFixed(0)}, ${(Q / k1).toFixed(0)}, ${(Q / k2).toFixed(0)}`;
-        out.push(`A. Q_L = ${f0} / ${w} = ${Q.toFixed(1)} · κ1 : κ2 : κi = ${k1.toFixed(2)} : ${k2.toFixed(2)} : ${ki.toFixed(2)} → Q_i ${(Q / ki).toFixed(0)}, Q_e1 ${(Q / k1).toFixed(0)}, Q_e2 ${(Q / k2).toFixed(0)} (${tr("확인 오차", "check error")} ${e.toFixed(3)})`); }
-      else $("a_k").textContent = "–"; }
-    else ["a_q", "a_k"].forEach(id => { $(id).textContent = "–"; });
-    const f1 = num("b_f1"), p1 = num("b_p1"), f2 = num("b_f2"), p2 = num("b_p2");
-    if ([f1, p1, f2, p2].every(isFinite) && f2 !== f1) { const tau = -(p2 - p1) / (360 * (f2 - f1)) * 1e3; $("b_t").textContent = tau.toFixed(2) + " ns"; $("b_l").textContent = (tau * 1e-9 * 0.69 * 2.998e8).toFixed(2) + " m"; out.push(`B. τ = −Δφ / (360° Δf) = ${tau.toFixed(2)} ns`); }
-    else ["b_t", "b_l"].forEach(id => { $(id).textContent = "–"; });
-    const c0 = num("c_f0"), c1 = num("c_f1"), er = num("c_e");
-    if ([c0, c1, er].every(isFinite) && c0 > 0 && er > 1) { const r = c1 / c0 - 1, eta = 2 * Math.abs(r) / (er - 1); $("c_d").textContent = (100 * r).toFixed(2) + "%"; $("c_h").textContent = (100 * eta).toFixed(1) + "%"; out.push(`C. η = 2|Δf/f| / (ε_r − 1) = ${(100 * eta).toFixed(1)}% ${tr("(ε_r는 가정 값)", "(ε_r assumed)")}`); }
-    else ["c_d", "c_h"].forEach(id => { $(id).textContent = "–"; });
-    /* D: 이동 → 더해진 capacitance, ΔC = C_eq[(f0/f)² − 1] (11절) / D: shift → added capacitance (§11) */
-    const d0 = num("d_f0"), d1 = num("d_f1"), dc = num("d_c");
-    if ([d0, d1, dc].every(isFinite) && d1 > 0 && dc > 0) { const r = (d0 / d1) ** 2 - 1; $("d_r").textContent = r.toFixed(4); $("d_dc").textContent = (dc * r).toFixed(4); out.push(`D. ΔC = C_eq[(f₀/f)² − 1] = ${dc} × ${r.toFixed(4)} = ${(dc * r).toFixed(4)} pF ${tr("(C_eq는 11절의 회로 model)", "(C_eq from the circuit model of §11)")}`); }
-    else ["d_r", "d_dc"].forEach(id => { $(id).textContent = "–"; });
-    $("r11").textContent = out.join("\n");
-  }
-  document.querySelectorAll("#s16 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s16 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
+  const S = { k: "open", m: 0.5 };
+  const f = fig("cv5", w => (w >= 760 ? 300 : stacked(w, 220, 2, 20) ? 820 : 560), (ctx, w, h, c) => {
+    const s = SC14[S.k], ft = s.fit, kap = ft.f0 / ft.Q, F = freqs(s), sel = F.map((x, i) => [x, i]).filter(([x]) => Math.abs(x - ft.f0) < 3.5 * kap);
+    const z = sel.map(([x, i]) => canon(s, x, polar(s.db[i], s.deg[i]))), mf = ft.f0 + S.m * kap, mz = gCan(ft, mf);
+    let P; if (w >= 760) P = panels(w, h, 3, 20, 220); else if (stacked(w, 220, 2, 20)) P = [0, 1, 2].map(i => ({ x: 0, y: i * h / 3, w, h: h / 3 })); else { const t = panels(w, h * 0.5, 2, 20, 220); P = [t[0], t[1], { x: w / 2 - Math.min(w, h * 0.5) / 2, y: h * 0.5, w: Math.min(w, h * 0.5), h: h * 0.5 }]; }
+    const x0 = ft.f0 - 3.5 * kap, x1 = ft.f0 + 3.5 * kap, xt = niceTicks(x0, x1, 4, v => v.toFixed(0));
+    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 62 };
+      const { X, Y } = axes(ctx, c, box, [x0, x1], [0, ft.A * 1.12], { xt, yt: niceTicks(0, ft.A * 1.12, 4, v => v.toFixed(2)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: "|S21|" });
+      z.forEach((q, j) => dot(ctx, X(sel[j][0]), Y(cabs(q)), 2, c.sig));
+      const m = []; for (let i = 0; i <= 300; i++) { const x = x0 + i / 300 * (x1 - x0); m.push([X(x), Y(cabs(gCan(ft, x)))]); } line(ctx, m, c.fa, 2);
+      line(ctx, [[X(mf), box.t], [X(mf), box.t + box.h]], c.vio, 1.2, [4, 3]); }
+    { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 64, h: p.h - 62 };
+      const { X, Y } = axes(ctx, c, box, [x0, x1], [-100, 100], { xt, yt: [-90, -45, 0, 45, 90].map(v => [v, v + "°"]), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("phase (상수·지연 뺌)", "phase (constant, delay removed)") });
+      z.forEach((q, j) => dot(ctx, X(sel[j][0]), Y(wrap(deg(Math.atan2(q[1], q[0])))), 2, c.sig));
+      const m = []; for (let i = 0; i <= 300; i++) { const x = x0 + i / 300 * (x1 - x0), q = gCan(ft, x); m.push([X(x), Y(deg(Math.atan2(q[1], q[0])))]); } line(ctx, m, c.fa, 2);
+      line(ctx, [[X(mf), box.t], [X(mf), box.t + box.h]], c.vio, 1.2, [4, 3]); }
+    { const p = P[2], R = ft.A * 0.6, sz = Math.min(p.w - 60, p.h - 60), box = { l: p.x + (p.w - sz) / 2 + 14, t: p.y + 22, w: sz, h: sz };
+      const { X, Y } = axes(ctx, c, box, [-0.1 * ft.A, 1.1 * ft.A], [-R, R], { xt: [0, ft.A / 2, ft.A].map(v => [v, v.toFixed(2)]), yt: [-ft.A / 2, 0, ft.A / 2].map(v => [v, v.toFixed(2)]), xlabel: "I = Re S21′", ylabel: "Q = Im S21′" });
+      z.forEach(q => dot(ctx, X(q[0]), Y(q[1]), 2, c.sig));
+      const m = []; for (let i = 0; i <= 360; i++) { const a = rad(i); m.push([X(ft.A / 2 + ft.A / 2 * Math.cos(a)), Y(ft.A / 2 * Math.sin(a))]); } line(ctx, m, c.fa, 1.8);
+      dot(ctx, X(mz[0]), Y(mz[1]), 6, c.vio, c.ink); line(ctx, [[X(0), Y(0)], [X(mz[0]), Y(mz[1])]], c.vio, 1.2); }
+  });
+  function upd() { const s = SC14[S.k], ft = s.fit, mz = gCan(ft, ft.f0 + S.m * ft.f0 / ft.Q);
+    $("r5").textContent = `${s.lab}: f₀ = ${ft.f0.toFixed(2)} MHz, Q_L = ${ft.Q.toFixed(0)}, FWHM = ${(ft.f0 / ft.Q).toFixed(2)} MHz, |S21|max = ${ft.A.toFixed(3)} (${dB(ft.A).toFixed(1)} dB), τ = ${ft.tau.toFixed(2)} ns, ${tr("남은 차이", "residual")} ${(100 * ft.res).toFixed(2)}%` +
+      `\n${tr("표시", "marker")} f₀ ${S.m >= 0 ? "+" : "−"} ${Math.abs(S.m).toFixed(2)} × FWHM: |S21| = ${cabs(mz).toFixed(3)}, ${tr("phase", "phase")} ${deg(Math.atan2(mz[1], mz[0])).toFixed(1)}°`; paint(f); }
+  bindSeg("g5", v => { S.k = v; upd(); });
+  bindRange("i5m", "o5m", v => (v >= 0 ? "+" : "") + v.toFixed(2), v => { S.m = v; upd(); });
+  S.m = +$("i5m").value; upd();
 })();

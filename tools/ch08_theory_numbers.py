@@ -57,3 +57,20 @@ print(f"δλ = {dl} nm: revival visibility {v1:.3f} at ±1.2 mm stage, {v1**2:.3
 # 3절: polarization이 θ만큼 어긋난 두 photon의 겹침 cos²θ / §3: overlap cos²θ of two photons whose polarizations differ by θ
 for th in (5, 10, 45, 90):
     print(f"polarization mismatch {th}°: M_pol = cos²θ = {math.cos(math.radians(th))**2:.4f}")
+
+print("\n=== 4. 실험 절에서 옮긴 일반 이론 (2026-12-16 오후, 실험 → 9장 LAB절) / general theory moved out of the lab part (2026-12-16 afternoon, lab → chapter 9 §LAB) ===")
+# 4절: 두 camera가 보는 것 (405 nm, beam 반지름 1 mm, far field lens f = 200 mm)
+# §4: what the two cameras see (405 nm, beam radius 1 mm, far-field lens f = 200 mm)
+lam_m, w_m, f_m = 405e-9, 1e-3, 0.200
+th, off = 0.2e-3, 0.5e-3
+shift = f_m * th
+wf = lam_m * f_m / (math.pi * w_m)
+print(f"tilt {th*1e3:.1f} mrad: far-field shift fθ = {shift*1e6:.1f} µm; focused spot radius λf/(πw) = {wf*1e6:.1f} µm; shift/radius = {shift/wf:.2f}")
+print(f"same tilt: fringe spacing λ/θ = {lam_m/th*1e3:.2f} mm across a 2 mm spot; offset {off*1e3:.1f} mm moves the near-field spot only")
+# 5절: stage 간격 (SPDC, 20 nm filter, 810 nm; 경로 = 2 × stage)
+# §5: stage step size (SPDC, 20 nm filter, 810 nm; path = 2 × stage)
+lc = 810.0**2 / 20.0 / 1e3          # µm
+dip = 0.441 * lc                    # µm of path (= c × 0.441/Δν)
+print(f"l_c = λ²/Δλ = {lc:.2f} µm of path; HOM dip FWHM 0.441 l_c = {dip:.2f} µm of path = {dip/2:.2f} µm of stage")
+for s in (1, 2, 10):
+    print(f"stage step {s} µm → path step {2*s} µm: {lc/(2*s):.1f} points across l_c, {dip/(2*s):.1f} across the dip FWHM")

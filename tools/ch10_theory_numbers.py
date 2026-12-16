@@ -168,5 +168,16 @@ P("§3 zero delay: P(D,D), P(A,D) per pair = ½ × ψ⁻", (round(0.5 * Pj(np.ou
 P("§3 HOM far level without analyzers (distinguishable photons): P(one per output)", 0.5)
 P("§3 D-D far level / HOM far level", round(0.5 * Pj(rho_mix, Dv, Dv) / 0.5, 4))
 
+# 11. 실험 절을 지운 뒤 (2026-12-16 오후) 바꾼 문제의 답 / answers of the questions rewritten after the lab sections were removed
+# 문제 5: 4절의 fringe (500/0, 450/50)에서 Poisson 오차 / question 5: Poisson errors from the §4 fringes
+vis_err = lambda x, n: 2 * math.sqrt(x * n * (x + n)) / (x + n) ** 2
+sV0q, sV45q = vis_err(500, 0), vis_err(450, 50)
+Sq = math.sqrt(2) * (1.0 + 0.8)
+sSq = math.sqrt(2) * math.hypot(sV0q, sV45q)
+P("Q5: sigma(V0) at 500/0, sigma(V45) at 450/50", (round(sV0q, 4), round(sV45q, 4)))
+P("Q5: S, sigma(S), (S - 2)/sigma(S)", (round(Sq, 3), round(sSq, 4), round((Sq - 2) / sSq, 1)))
+# 문제 6: HOM 가시도 0.75 → V45 = 0.75, S = √2(1 + 0.75) / question 6
+P("Q6: V45 = V_HOM = 0.75 with V0 = 1: S", round(math.sqrt(2) * 1.75, 3))
+
 for k, v in out:
     print(f"{k:74s} {v}")

@@ -73,9 +73,15 @@ if "--from-deck" in sys.argv:
     got = from_deck()
     print("  re-extracted from the deck:", "identical" if got == SN35 else f"DIFFERENT ({sum(a != b for a, b in zip(got, SN35))} values)")
 # ch03.js의 표가 이 표와 같은지 / the table in ch03.js must equal this one
-js = open(os.path.join(HERE, "..", "ch03.js"), encoding="utf8").read()
-m = re.search(r"const SN35 = \[([^\]]*)\]", js)
-print("  ch03.js SN35:", "missing" if not m else ("identical" if [int(v) for v in m.group(1).split(",")] == SN35 else "DIFFERENT"))
+# 2026-12-16부터 이 그림은 page에서 빠지고 보관본에만 있다 / since 2026-12-16 the figure is off the page and lives in the archive only
+for name in ("ch03.js", os.path.join("notes", "lab-drafts", "2026-12-16-snapshot", "ch03.js")):
+    js = open(os.path.join(HERE, "..", name), encoding="utf8").read()
+    m = re.search(r"const SN35 = \[([^\]]*)\]", js)
+    if m:
+        print(f"  {name} SN35:", "identical" if [int(v) for v in m.group(1).split(",")] == SN35 else "DIFFERENT")
+        break
+else:
+    print("  SN35 table not found in ch03.js or the archive")
 N = len(SN35)
 mean = sum(SN35) / N
 var = sum((v - mean) ** 2 for v in SN35) / (N - 1)
@@ -178,3 +184,15 @@ for Np, T in ((20, 500e-6), (14, 500e-6)):
     print(f"  N = {Np} in {T * 1e6:.0f} us: R = {Np / T / 1e3:.1f} kc/s +/- {math.sqrt(Np) / T / 1e3:.2f} kc/s ({100 / math.sqrt(Np):.1f}%)"
           f"; counting 1 s at that rate: N = {Np / T:.0f}, error {100 / math.sqrt(Np / T):.2f}%")
 print(f"  20 pulses expected: +/- 1 standard deviation = {20 - math.sqrt(20):.1f} ... {20 + math.sqrt(20):.1f}")
+
+# ── labs 2026-12-16: 실험 절을 장 끝 한 절로 줄이며 이론으로 옮긴 숫자 (DP Teaching msgs 743, 745) ──
+# ── labs 2026-12-16: numbers moved into theory when the lab became one last section (DP Teaching msgs 743, 745) ──
+print("== labs 2026-12-16: §1 visibility of counted fringes (50 000/s top, 2 500/s bottom, 500/s dark) and phase jitter")
+mx, mn, dk = 50000.0, 2500.0, 500.0
+print(f"  V = {mx - mn:.0f}/{mx + mn - 2 * dk:.0f} = {(mx - mn) / (mx + mn - 2 * dk):.4f}; without the dark count {mx - mn:.0f}/{mx + mn:.0f} = {(mx - mn) / (mx + mn):.4f}")
+sg = 0.5
+print(f"  jitter sigma = {sg} rad: exp(-sigma^2/2) = {math.exp(-sg * sg / 2):.4f} (loss {100 * (1 - math.exp(-sg * sg / 2)):.1f}%), mirror RMS = sigma lambda/(4 pi) = {sg * 532 / (4 * math.pi):.1f} nm")
+print("== labs 2026-12-16: §6 standard error of a variance from N bins, sqrt(2/(N-1))")
+print(f"  N = 100: {math.sqrt(2 / 99):.4f}")
+for x in (0.10, 0.05):
+    print(f"  {100 * x:.0f}% excess at two standard errors: N - 1 = 2/({x / 2})^2 = {2 / (x / 2) ** 2:.0f} -> N = {2 / (x / 2) ** 2 + 1:.0f}")

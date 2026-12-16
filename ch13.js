@@ -2,7 +2,7 @@
    Chapter 13 NV Diamond figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 const D13 = CH13_DATA, GM = D13.G, rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI, fmt = (v, d = 1) => v.toFixed(d);
-const SC = Object.fromEntries(D13.scans.map(s => [s.k, s])), Z = SC.z.fit;
+const SC = Object.fromEntries(D13.scans.map(s => [s.k, s]));
 const DT = 2870;   /* 이론 절 그림의 교과서 D (MHz, E = 0); 실험 절 그림은 맞춘 D13.D, D13.E / textbook D for the theory figures; the lab figures use the fitted D13.D, D13.E */
 const S2 = Math.SQRT2, r23 = Math.sqrt(2 / 3);
 /* NV 네 축: NV1 = z = [111] / four NV axes: NV1 = z = [111] (same as tools/ch13_data.py) */
@@ -30,16 +30,6 @@ const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 /* 네 방향의 선 [[f−, f+] × 4] / lines of the four orientations */
 const nvLines = (B, th, ph, D, E) => { const b = bvec(th, ph); return NAX.map(n => nvPair(B, dot3(b, n), D, E)); };
 const lor = (x, w) => 1 / (1 + (2 * x / w) ** 2);
-/* 방향마다 깊이를 least squares로 / per-orientation depths by least squares */
-function fitAmps(f, y, lines, w) {
-  const L = lines.map(([a, b]) => f.map(x => lor(x - a, w) + lor(x - b, w))), g = y.map(v => 1 - v);
-  const A = [0, 1, 2, 3].map(i => [0, 1, 2, 3].map(j => L[i].reduce((s, v, k) => s + v * L[j][k], 0) + (i === j ? 1e-6 : 0))), bb = L.map(r => r.reduce((s, v, k) => s + v * g[k], 0));
-  for (let i = 0; i < 4; i++) for (let k = i + 1; k < 4; k++) { const m = A[k][i] / A[i][i]; for (let j = i; j < 4; j++) A[k][j] -= m * A[i][j]; bb[k] -= m * bb[i]; }
-  const a = [0, 0, 0, 0]; for (let i = 3; i >= 0; i--) { let s = bb[i]; for (let j = i + 1; j < 4; j++) s -= A[i][j] * a[j]; a[i] = s / A[i][i]; }
-  const ac = a.map(v => Math.max(0, v)), model = f.map((x, k) => 1 - ac.reduce((s, v, i) => s + v * L[i][k], 0));
-  const gm = g.reduce((s, v) => s + v, 0) / g.length, ss = g.reduce((s, v) => s + (v - gm) ** 2, 0), rs = g.reduce((s, v, k) => s + (v - (1 - model[k])) ** 2, 0);
-  return { a: ac, model, R2: 1 - rs / ss };
-}
 const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
 
 /* ───────────── 새 이론 절 공통: 재생 button, 긴 글 줄바꿈 (12장 ch12.js에서 가져옴) / shared by the new theory sections: play button, label wrapping (from ch12.js) ───────────── */
@@ -238,23 +228,6 @@ function nvLadder(ctx, c, p, hl) {
   S.a = +$("i2a").value; S.B = +$("i2b").value; upd();
 })();
 
-/* ───────────── 12절 A: magnetic field 0 scan, 출력 넓어짐 (REAL DATA + 4절 model) / §12 A: zero-field scan, power broadening (REAL DATA + §4 model) ───────────── */
-(function () {
-  const S = { s: 2, E: 2.5 }, s0 = 2, Cinf = Z.a * (1 + s0) / s0, w0 = Z.w / Math.sqrt(1 + s0), { f: F, y: Yd } = scanXY(SC.z);
-  const f = fig("cv3", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
-    const C = Cinf * S.s / (1 + S.s), W = w0 * Math.sqrt(1 + S.s), box = { l: 54, t: 24, w: w - 70, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [0.94, 1.01], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: [0.94, 0.96, 0.98, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
-    F.forEach((x, i) => dot(ctx, X(x), Y(Yd[i]), 1.8, c.sig));
-    const m = []; for (let i = 0; i <= 400; i++) { const x = F[0] + i / 400 * (F[F.length - 1] - F[0]); m.push([X(x), Y(1 - C * (lor(x - (Z.D - S.E), W) + lor(x - (Z.D + S.E), W)))]); } line(ctx, m, c.fa, 2.2);
-    txt(ctx, tr("점 = 0 A 실제 scan (2025-10-22), 빨강 = model", "dots = real 0 A scan (2025-10-22), red = model"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
-  });
-  function upd() { const C = Cinf * S.s / (1 + S.s), W = w0 * Math.sqrt(1 + S.s), dB = SC.z.noise * W / (1.299 * C) / GM * 1e3;
-    $("r3").textContent = `s = ${S.s.toFixed(2)}: ${tr("깊이", "depth")} C = ${(100 * C).toFixed(2)}% ${tr("(선 하나)", "(per line)")}, ${tr("폭", "width")} w = ${W.toFixed(2)} MHz, ${tr("선", "lines")} ${fmt(Z.D - S.E, 1)} / ${fmt(Z.D + S.E, 1)} MHz · δB ≈ ${dB.toFixed(1)} µT ${tr("(점 하나)", "per point")} · ${tr("맞춤", "fit")}: C ${(100 * Z.a).toFixed(2)}%, w ${Z.w} MHz, E ${Z.E} MHz, R² ${Z.R2}`; paint(f); }
-  bindRange("i3p", "o3p", v => "× " + (10 ** v).toFixed(2), v => { S.s = 10 ** v; upd(); });
-  bindRange("i3e", "o3e", v => v.toFixed(1) + " MHz", v => { S.E = v; upd(); });
-  S.s = 10 ** +$("i3p").value; S.E = +$("i3e").value; upd();
-})();
-
 /* ───────────── 5절: optical pumping, 한 주기씩 / §5 optical pumping, cycle by cycle ───────────── */
 (function () {
   const ND = 24, NMAX = 16, TC = 1.7, R_MW = 0.5;   /* NV 점 수, 최대 주기, 한 주기 초, microwave 섞임 / dots, max cycles, seconds per cycle, microwave mixing */
@@ -374,7 +347,7 @@ function nvLadder(ctx, c, p, hl) {
   S.q = +$("iPuQ").value; S.p = +$("iPuP").value; reset(); upd();
 })();
 
-/* ───────────── 12절 B: 커서로 Δf 측정하기 (REAL DATA) / §12 B: measure Δf with cursors (REAL DATA) ───────────── */
+/* ───────────── 13절: 커서로 Δf 측정하기 (REAL DATA, 실험 절) / §13: measure Δf with cursors (REAL DATA, lab section) ───────────── */
 (function () {
   const S = { k: "a1", c: { a1: [2839.5, 2899.0], t2: [2828.5, 2912.5] } };
   let Xf = null, Xi = null;
@@ -418,132 +391,6 @@ function nvLadder(ctx, c, p, hl) {
   const sb = bindRange("i5b", "o5b", v => v.toFixed(2) + " mT", v => { S.B = v; upd(); }), st = bindRange("i5t", "o5t", v => v + "°", v => { S.th = v; upd(); }), sp = bindRange("i5p", "o5p", v => v + "°", v => { S.ph = v; upd(); });
   bindSeg("g5", v => { [S.th, S.ph] = PRE[v]; st.value = S.th; sp.value = S.ph; $("o5t").textContent = S.th + "°"; $("o5p").textContent = S.ph + "°"; upd(); });
   S.B = +sb.value; S.th = +st.value; S.ph = +sp.value; upd();
-})();
-
-/* ───────────── 12절: 실제 scan 맞추기 / §12 fit the real scans ───────────── */
-(function () {
-  const S = { k: "a1", B: 1.11, th: 9.5, ph: 35.5, w: 5 };
-  let res = null;
-  const f = fig("cv6", w => (w >= 640 ? 320 : 340), (ctx, w, h, c) => {
-    const { f: F, y } = scanXY(SC[S.k]), L = nvLines(S.B, S.th, S.ph), col = NVCOL(c);
-    if (!res) calc();
-    const ymin = Math.min(...y, ...res.model), box = { l: 54, t: 24, w: w - 70, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: niceTicks(F[0], F[F.length - 1], 6, v => v.toFixed(0)), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
-    F.forEach((x, i) => dot(ctx, X(x), Y(y[i]), 1.5, c.sig));
-    line(ctx, F.map((x, i) => [X(x), Y(res.model[i])]), c.fa, 2);
-    L.forEach(([a, b], i) => [a, b].forEach(v => { if (v >= F[0] && v <= F[F.length - 1]) line(ctx, [[X(v), Y(1.004)], [X(v), Y(1.004) + 12]], col[i], 3); }));
-    txt(ctx, tr("점 = 실제, 빨강 = model, 위 눈금 = NV1–4의 선", "dots = data, red = model, top ticks = lines of NV1–4"), box.l + 6, box.t + 24, { color: c.muted, size: 10.5 });
-  });
-  // 맞춤은 그림과 따로 계산한다 (canvas가 숨어 있어도 읽기 값이 나오게) / compute the fit apart from drawing (works when the canvas is hidden)
-  function calc() { const { f: F, y } = scanXY(SC[S.k]); res = fitAmps(F, y, nvLines(S.B, S.th, S.ph), S.w); }
-  function upd() { calc(); paint(f); const s = SC[S.k], ft = s.fit, b = bvec(S.th, S.ph), ang = NAX.map(n => deg(Math.acos(Math.min(1, Math.abs(dot3(b, n)))))).sort((x, y) => x - y);
-    $("r6").textContent = `${tr(s.lab.replace("axial", "axial").replace("transverse", "transverse"), s.lab)}: |B| = ${S.B.toFixed(2)} mT, θ ${S.th}°, φ ${S.ph}°, w ${S.w} MHz → R² = ${res.R2.toFixed(3)} · ${tr("NV 축과의 각", "angles to the NV axes")} ${ang.map(v => v.toFixed(0) + "°").join(", ")} · ${tr("깊이", "depths")} ${res.a.map(v => (100 * v).toFixed(2) + "%").join(", ")}` +
-      `\n${tr("프로그램의 최적 맞춤", "program's best fit")}: |B| ${ft.B.toFixed(2)} mT (${(ft.B / s.I).toFixed(2)} mT/A), R² ${ft.R2}${ft.fixed ? tr(" (방향은 0.25 A와 같게 고정)", " (direction fixed to the 0.25 A fit)") : ""}`; }
-  const sl = { b: bindRange("i6b", "o6b", v => v.toFixed(2) + " mT", v => { S.B = v; upd(); }), t: bindRange("i6t", "o6t", v => v + "°", v => { S.th = v; upd(); }),
-    p: bindRange("i6p", "o6p", v => v + "°", v => { S.ph = v; upd(); }), w: bindRange("i6w", "o6w", v => v + " MHz", v => { S.w = v; upd(); }) };
-  function best() { const ft = SC[S.k].fit; S.B = ft.B; S.th = ft.th; S.ph = ft.ph; S.w = ft.w;
-    [["b", S.B, v => v.toFixed(2) + " mT"], ["t", S.th, v => v + "°"], ["p", S.ph, v => v + "°"], ["w", S.w, v => v + " MHz"]].forEach(([k, v, fm]) => { sl[k].value = v; $("o6" + k).textContent = fm(+sl[k].value); }); upd(); }
-  bindSeg("g6", v => { S.k = v; best(); });
-  $("b6fit").addEventListener("click", best);
-  best();
-})();
-
-/* ───────────── 12절 D: 맞춘 dip 깊이와 구동 그림 (REAL DATA) / §12 D: fitted dip depths against the drive picture (REAL DATA) ───────────── */
-(function () {
-  const S = { st: 1, tm: 0 }, S0 = 2, EQ = Z.a / 4;           /* s₀ (4절 그림 기본값), 같을 때 방향 하나의 몫 / s₀ (default of the §4 figure), equal share per orientation */
-  const FA = SC.a1.fit, FT = SC.t2.fit, GOOD = ["a1", "t1", "t2", "t3"];
-  /* B_mw 방향 (beam = NV1에서 tm만큼, φ = 0 쪽으로 기울임) → 방향마다 sin β와 model 깊이 / B_mw tilted tm from the beam (NV1) toward φ = 0 → sin β and model depth per orientation */
-  function drive(tm) {
-    const b = bvec(tm, 0), sb = NAX.map(n => Math.sqrt(Math.max(0, 1 - dot3(b, n) ** 2)));
-    const sh = sb.map(v => S0 * v * v / (1 + S0 * v * v)), tot = sh.reduce((a, v) => a + v, 0) || 1;
-    return { sb, a: sh.map(v => v / tot * Z.a) };
-  }
-  /* 단계마다: magnetic field, line width, 깊이, 보여 줄 scan / per step: field, width, depths, scan to show */
-  function cfg() {
-    if (S.st === 1) return { B: 0, th: 0, ph: 0, w: Z.w, a: [EQ, EQ, EQ, EQ], scan: SC.z, faint: false };
-    if (S.st === 2) return { B: FA.B, th: FA.th, ph: FA.ph, w: FA.w, a: [EQ, EQ, EQ, EQ], scan: SC.a1, faint: true };
-    if (S.st === 3) return { B: FA.B, th: FA.th, ph: FA.ph, w: FA.w, a: drive(S.tm).a, scan: SC.a1, faint: true };
-    if (S.st === 4) return { B: FA.B, th: FA.th, ph: FA.ph, w: FA.w, a: FA.a, scan: SC.a1, faint: false };
-    return { B: FT.B, th: FT.th, ph: FT.ph, w: FT.w, a: FT.a, scan: SC.t2, faint: false };
-  }
-  /* 좋은 맞춤 네 개의 방향 16개: (선이 D에서 떨어진 거리, 깊이 %) / the 16 orientations of the four good fits */
-  const PTS = GOOD.flatMap(k => { const ft = SC[k].fit; return nvLines(ft.B, ft.th, ft.ph).map(([lo, hi], i) => ({ k, i, off: (hi - lo) / 2, dep: 100 * ft.a[i] })); });
-  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
-  const near = mean(PTS.filter(p => p.off < 8).map(p => p.dep)), far = mean(PTS.filter(p => p.off > 25).map(p => p.dep));
-  const H = w => (w >= 640 ? 360 : 600);
-  const f = fig("cvDp", H, (ctx, w, h, c) => {
-    const side = w >= 640, Lp = side ? { x: 0, y: 0, w: Math.min(300, w * 0.38), h } : { x: 0, y: 0, w, h: 250 };
-    const Rp = side ? { x: Lp.w + 18, y: 0, w: w - Lp.w - 18, h } : { x: 0, y: 262, w, h: h - 262 };
-    const col = NVCOL(c), C = cfg(), st = S.st;
-    /* (가) NV 네 축, B, B_mw / (a) four NV axes, B, B_mw */
-    const vh = Lp.h * 0.6, cx = Lp.x + Lp.w / 2, cy = Lp.y + vh / 2 + 10, Rr = Math.min(Lp.w * 0.34, vh * 0.36), az = rad(60), el = rad(18);   /* 60°: 네 축이 모두 보이게 / so all four axes show */
-    const pr = v => { const X = v[0] * Math.cos(az) - v[1] * Math.sin(az), Yp = v[0] * Math.sin(az) + v[1] * Math.cos(az); return [cx + Rr * X, cy - Rr * (v[2] * Math.cos(el) - Yp * Math.sin(el))]; };
-    ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, Rr, 0, 2 * Math.PI); ctx.stroke();
-    NAX.forEach((n, i) => { const [x, y] = pr(n), [x2, y2] = pr(n.map(v => -v)); line(ctx, [[x2, y2], [x, y]], col[i], 2.2); txt(ctx, "NV" + (i + 1), x + 4, y - 4, { color: col[i], size: 11, w: "700" }); });
-    if (C.B > 0 && st !== 6) { const b = bvec(C.th, C.ph), [bx, by] = pr(b); arrow(ctx, cx, cy, cx + (bx - cx) * 1.2, cy + (by - cy) * 1.2, c.ink, 2.4); txt(ctx, "B", cx + (bx - cx) * 1.3 - 4, cy + (by - cy) * 1.3, { color: c.ink, size: 13, w: "700" }); }
-    if (st >= 3 && st <= 5) { const m = bvec(S.tm, 0), [mx, my] = pr(m); arrow(ctx, cx, cy, cx + (mx - cx) * 0.85, cy + (my - cy) * 0.85, c.vio, 2.4); txt(ctx, "B_mw", cx + (mx - cx) * 0.85 + 6, cy + (my - cy) * 0.85 + 12, { color: c.vio, size: 11.5, w: "700" }); }
-    txt(ctx, tr("NV1 = beam 축 [111]", "NV1 = beam axis [111]"), Lp.x + 4, Lp.y + 13, { color: c.muted, size: 10.5 });
-    /* 방향마다 깊이 막대 / one depth bar per orientation */
-    if (st !== 6) {
-      const by0 = Lp.y + Lp.h - 22, bh = Lp.h - vh - 46, top = 1.2, bx0 = Lp.x + 30, bw = (Lp.w - 40) / 4;
-      line(ctx, [[bx0 - 4, by0], [Lp.x + Lp.w - 6, by0]], c.muted, 1);
-      const ye = by0 - EQ * 100 / top * bh; line(ctx, [[bx0 - 4, ye], [Lp.x + Lp.w - 6, ye]], c.muted, 1, [3, 3]);
-      txt(ctx, tr("같을 때", "equal"), Lp.x + Lp.w - 6, ye - 3, { color: c.muted, size: 9.5, align: "right" });
-      C.a.forEach((v, i) => { const hh = Math.min(1, v * 100 / top) * bh, x = bx0 + i * bw + bw * 0.2;
-        ctx.fillStyle = col[i]; ctx.globalAlpha = st === 4 || st === 5 ? 0.9 : 0.55; ctx.fillRect(x, by0 - hh, bw * 0.6, hh); ctx.globalAlpha = 1;
-        txt(ctx, (100 * v).toFixed(2), x + bw * 0.3, by0 - hh - 3, { color: c.ink, size: 10, mono: true, align: "center" });
-        txt(ctx, "NV" + (i + 1), x + bw * 0.3, by0 + 13, { color: col[i], size: 10, w: "700", align: "center" }); });
-      txt(ctx, tr(st >= 4 ? "맞춘 깊이 (%)" : "깊이 (%, model)", st >= 4 ? "fitted depth (%)" : "depth (%, model)"), Lp.x + 4, by0 - bh - 6, { color: c.muted, size: 10.5 });
-    } else wrapTxt(ctx, tr("오른쪽: 좋은 맞춤 넷 (axial 0.25 A, transverse 0.5 A, 1 A 30°, 1 A 90°)의 방향 16개", "right: the 16 orientations of the four good fits (axial 0.25 A, transverse 0.5 A, 1 A 30°, 1 A 90°)"), Lp.x + 4, Lp.y + vh + 30, Lp.w - 8, 14, { color: c.muted, size: 10.5 });
-    /* (나) spectrum 또는 깊이 대 거리 / (b) spectrum, or depth versus distance */
-    if (st <= 5) {
-      const { f: F, y } = scanXY(C.scan), L = nvLines(C.B, C.th, C.ph), x0 = F[0], x1 = F[F.length - 1];
-      const model = x => 1 - C.a.reduce((s, a, i) => s + a * (lor(x - L[i][0], C.w) + lor(x - L[i][1], C.w)), 0);
-      let ymin = Math.min(...y); for (let i = 0; i <= 200; i++) ymin = Math.min(ymin, model(x0 + (x1 - x0) * i / 200));
-      const box = { l: Rp.x + 50, t: Rp.y + 52, w: Rp.w - 62, h: Rp.h - 92 };
-      const { X, Y } = axes(ctx, c, box, [x0, x1], [ymin - 0.002, 1.004], { xt: niceTicks(x0, x1, 5, v => v.toFixed(0)), yt: niceTicks(ymin - 0.002, 1.004, 4, v => v.toFixed(3)), xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
-      ctx.save(); ctx.globalAlpha = C.faint ? 0.35 : 1; F.forEach((x, i) => dot(ctx, X(x), Y(y[i]), 1.5, C.faint ? c.muted : c.sig)); ctx.restore();
-      const m = []; for (let i = 0; i <= 400; i++) { const x = x0 + (x1 - x0) * i / 400; m.push([X(x), Y(model(x))]); } line(ctx, m, c.fa, 2.2);
-      L.forEach(([a, b], i) => [a, b].forEach(v => { if (v >= x0 && v <= x1) line(ctx, [[X(v), Y(1.004)], [X(v), Y(1.004) + 11]], col[i], 3); }));
-      const lab = st === 1 ? tr("점 = 0 A 실제 scan, 빨강 = 넷이 같은 model", "dots = real 0 A scan, red = four equal shares")
-        : st <= 3 ? tr("회색 점 = 실제 0.25 A scan, 빨강 = model", "grey dots = real 0.25 A scan, red = model")
-        : tr("점 = 실제 scan, 빨강 = 맞춘 깊이의 model (REAL DATA)", "dots = real scan, red = model with the fitted depths (REAL DATA)");
-      wrapTxt(ctx, lab, Rp.x + 4, Rp.y + 12, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
-      if (st >= 2 && st <= 4) { const r = (C.a[1] + C.a[2] + C.a[3]) / C.a[0];
-        txt(ctx, tr(`안쪽/바깥 = ${isFinite(r) ? r.toFixed(1) : "∞"}`, `inner/outer = ${isFinite(r) ? r.toFixed(1) : "∞"}`), box.l + box.w - 4, box.t + box.h - 8, { color: c.ink, size: 12, mono: true, w: "600", align: "right" }); }
-    } else {
-      const box = { l: Rp.x + 50, t: Rp.y + 52, w: Rp.w - 62, h: Rp.h - 92 }, MK = { a1: c.sig, t1: c.ok, t2: c.fa, t3: c.vio };
-      const { X, Y } = axes(ctx, c, box, [0, 50], [0, 1.05], { xt: [0, 10, 20, 30, 40, 50].map(v => [v, String(v)]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("선이 D에서 떨어진 거리 (MHz)", "distance of the lines from D (MHz)"), ylabel: tr("맞춘 깊이 a_i (%)", "fitted depth a_i (%)") });
-      line(ctx, [[X(0), Y(100 * EQ)], [X(50), Y(100 * EQ)]], c.muted, 1, [3, 3]); txt(ctx, tr("같을 때 0.52%", "equal share 0.52%"), X(50) - 2, Y(100 * EQ) - 4, { color: c.muted, size: 10, align: "right" });
-      line(ctx, [[X(0), Y(near)], [X(8), Y(near)]], c.ink, 2.4); line(ctx, [[X(25), Y(far)], [X(50), Y(far)]], c.ink, 2.4);
-      txt(ctx, `${near.toFixed(2)}%`, X(8) + 4, Y(near) + 4, { color: c.ink, size: 10.5, mono: true }); txt(ctx, `${far.toFixed(2)}%`, X(25) + 2, Y(far) - 6, { color: c.ink, size: 10.5, mono: true });
-      PTS.forEach(p => dot(ctx, X(p.off), Y(p.dep), 5, MK[p.k], c.ink));
-      const lg = [["a1", tr("axial 0.25 A", "axial 0.25 A")], ["t1", tr("trans. 0.5 A", "trans. 0.5 A")], ["t2", tr("trans. 1 A, 30°", "trans. 1 A, 30°")], ["t3", tr("trans. 1 A, 90°", "trans. 1 A, 90°")]];
-      lg.forEach(([k, s], i) => { const lx = box.l + box.w - 112, ly = box.t + 10 + 15 * i; dot(ctx, lx, ly - 4, 4.5, MK[k], c.ink); txt(ctx, s, lx + 9, ly, { color: c.ink, size: 10.5 }); });
-      wrapTxt(ctx, tr("점 = 방향 하나 (REAL DATA 맞춤), 검은 선 = 8 MHz 안과 25 MHz 밖의 평균", "dot = one orientation (fits to REAL DATA), black bars = mean within 8 MHz and beyond 25 MHz"), Rp.x + 4, Rp.y + 12, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
-    }
-  });
-  function upd() {
-    const C = cfg(), d = drive(S.tm), pc = v => (100 * v).toFixed(2), r = (C.a[1] + C.a[2] + C.a[3]) / C.a[0];
-    const T = {
-      1: tr(`1단계 · magnetic field 0. 네 방향 모두 D ± E = ${(D13.D - D13.E).toFixed(1)}, ${(D13.D + D13.E).toFixed(1)} MHz에서 흡수하므로 dip 둘이 저마다 넷을 다 담는다: 수업 scan에서 선 하나 ${pc(Z.a)}% (점), 넷이 같다면 방향 하나 ${pc(EQ)}%.`,
-            `Step 1 · Zero field. All four orientations absorb at D ± E = ${(D13.D - D13.E).toFixed(1)} and ${(D13.D + D13.E).toFixed(1)} MHz, so each of the two dips holds all four: ${pc(Z.a)}% per line in the class scan (dots), ${pc(EQ)}% per orientation if equal.`),
-      2: tr(`2단계 · 같은 깊이로 나누기. axial 0.25 A scan의 magnetic field (${FA.B} mT, NV1에서 ${FA.th}°)는 NV1을 바깥 짝에, NV2–4를 안쪽 짝에 놓는다. 저마다 ${pc(EQ)}%이면 안쪽 dip은 바깥의 3배 (${pc(3 * EQ)}% 대 ${pc(EQ)}%). 실제 scan (회색 점)의 바깥 dip은 훨씬 얕다.`,
-            `Step 2 · Split with equal depths. The field of the axial 0.25 A scan (${FA.B} mT, ${FA.th}° from NV1) puts NV1 on the outer pair and NV2–4 on the inner one. With ${pc(EQ)}% each the inner dip is 3 × the outer (${pc(3 * EQ)}% vs ${pc(EQ)}%). The real scan (grey dots) has much shallower outer dips.`),
-      3: tr(`3단계 · 구동 각. B_mw가 beam에서 ${S.tm}° 기울면 sin β = ${d.sb.map(v => v.toFixed(2)).join(", ")} → 깊이 ${d.a.map(pc).join(", ")}% (s₀ = ${S0}, 합은 ${pc(Z.a)}%로 둠) → 안쪽/바깥 = ${isFinite(r) ? r.toFixed(1) : "∞"}. 0°에서는 NV1이 구동되지 않는다.`,
-            `Step 3 · Drive angle. With B_mw tilted ${S.tm}° from the beam: sin β = ${d.sb.map(v => v.toFixed(2)).join(", ")} → depths ${d.a.map(pc).join(", ")}% (s₀ = ${S0}, total kept at ${pc(Z.a)}%) → inner/outer = ${isFinite(r) ? r.toFixed(1) : "∞"}. At 0° NV1 is not driven at all.`),
-      4: tr(`4단계 · axial 0.25 A 맞춤 (REAL DATA). a = ${FA.a.map(pc).join(", ")}% → 안쪽/바깥 = ${r.toFixed(1)}. B_mw가 beam 가까이를 향하는 구동 model처럼 NV1이 약하다.`,
-            `Step 4 · Axial 0.25 A fit (REAL DATA). a = ${FA.a.map(pc).join(", ")}% → inner/outer = ${r.toFixed(1)}. As in the drive model with B_mw close to the beam, NV1 is weak.`),
-      5: tr(`5단계 · transverse 1 A, 30° 맞춤 (REAL DATA). beam 축 NV (B에서 88.5°)가 가운데 선을 만들고 가장 깊다, ${pc(FT.a[0])}%. 바깥 선 (32°, 39°)은 ${pc(FT.a[1])}, ${pc(FT.a[3])}%. B_mw가 beam 방향이면 beam 축 NV가 가장 약해야 한다: 구동 model만으로는 여기서 틀린다.`,
-            `Step 5 · Transverse 1 A, 30° fit (REAL DATA). The beam-axis NV (88.5° from B) makes the central lines and is the deepest, ${pc(FT.a[0])}%; the outer lines (32° and 39°) are ${pc(FT.a[1])} and ${pc(FT.a[3])}%. A B_mw along the beam would make the beam-axis NV the weakest: the drive model alone fails here.`),
-      6: tr(`6단계 · 좋은 맞춤 넷 (R² ≥ 0.93, 방향 16개). 선이 D에서 떨어진 거리에 따른 깊이: 8 MHz 안은 평균 ${near.toFixed(2)}%, 25 MHz 밖은 ${far.toFixed(2)}%. scan마다 D에서 25 MHz보다 먼 선은, 어느 NV가 만들든, 그 scan의 더 가까운 선 모두보다 얕다: 가장 단순한 공통 설명은 frequency 효과다 (시험해 볼 것).`,
-            `Step 6 · All four good fits (R² ≥ 0.93, 16 orientations). Depth against the distance of the lines from D: within 8 MHz the mean is ${near.toFixed(2)}%, beyond 25 MHz ${far.toFixed(2)}%. In each scan the lines more than 25 MHz from D are shallower than all of its closer lines, whichever NV makes them: a frequency effect is the simplest common explanation (to be tested).`)
-    };
-    $("rDp").textContent = T[S.st]; paint(f);
-  }
-  bindSeg("gDpStep", v => { S.st = +v; upd(); });
-  bindRange("iDpT", "oDpT", v => v + "°", v => { S.tm = v; upd(); });
-  S.tm = +$("iDpT").value; upd();
 })();
 
 /* ───────────── 8절: 구동 각 model (이론, 예시 값) / §8 drive-angle model (theory, EXAMPLE VALUES) ───────────── */
@@ -606,33 +453,41 @@ function nvLadder(ctx, c, p, hl) {
   S.tm = +$("iDrT").value; upd();
 })();
 
-/* ───────────── 13절: coil 공식과 맞춤 / §13 coil formula vs fits ───────────── */
+/* ───────────── 10절: coil의 magnetic field와 그것이 주는 dip (MODEL, 예시 값) / §10 a coil's field and the dips it gives (MODEL, EXAMPLE VALUES) ───────────── */
 (function () {
-  const S = { r: 13.75 }, mu0 = 4e-7 * Math.PI;
-  const sol = (turns, a, len, r) => { const n = turns / len, l = len / 2; return mu0 * n / 2 * ((r + l) / Math.hypot(r + l, a) - (r - l) / Math.hypot(r - l, a)) * 1e3; };   // mT/A
-  const one = r => sol(150, 8e-3, 15e-3, r * 1e-3);
-  const pts = co => D13.scans.filter(s => s.coil === co).map(s => [s.I, s.fit.B]);
-  const slope = P => P.reduce((s, [i, b]) => s + i * b, 0) / P.reduce((s, [i]) => s + i * i, 0);
-  const rFor = target => { let lo = 6, hi = 60; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (2 * one(m) > target) lo = m; else hi = m; } return (lo + hi) / 2; };
-  const f = fig("cv7", w => (stacked(w, 240, 2, 24) ? 580 : 300), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240), ax = pts("axial"), tv = pts("transverse"), ka = slope(ax), kt = slope(tv);
-    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 1.6], [0, 7], { xt: [0, 0.5, 1, 1.5].map(v => [v, v + ""]), yt: [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, v + ""]), xlabel: tr("coil 전류 (A)", "coil current (A)"), ylabel: "|B| (mT)" });
-      [[D13.coil.ax2, c.sig, null, "4.31", 8, 4], [D13.coil.ax1, c.sig, [5, 4], "4.68", -26, -4], [D13.coil.tr2, c.fa, [5, 4], "4.02", 8, 14], [D13.coil.tr1, c.fa, [2, 3], "2.01", -2, -4]].forEach(([k, col, ds, lab, dx, dy]) => { const xe = Math.min(1.6, 6.8 / k); line(ctx, [[X(0), Y(0)], [X(xe), Y(k * xe)]], col, 1.4, ds); txt(ctx, lab, Math.min(X(xe) + dx, box.l + box.w + 4), Y(k * xe) + dy, { color: col, size: 10, align: "right" }); });
-      ax.forEach(([i, b]) => dot(ctx, X(i), Y(b), 5.5, c.sig, c.ink)); tv.forEach(([i, b]) => dot(ctx, X(i), Y(b), 5.5, c.fa, c.ink));
-      txt(ctx, tr(`파랑 axial (맞춤 ${ka.toFixed(2)} mT/A)`, `blue axial (fit ${ka.toFixed(2)} mT/A)`), box.l + 6, box.t + 12, { color: c.sig, size: 10 }); txt(ctx, tr(`빨강 transverse (맞춤 ${kt.toFixed(2)})`, `red transverse (fit ${kt.toFixed(2)})`), box.l + 6, box.t + 26, { color: c.fa, size: 10 }); }
-    { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [6, 30], [0, 14], { xt: [6, 10, 15, 20, 25, 30].map(v => [v, v + ""]), yt: [0, 2, 4, 6, 8, 10, 12, 14].map(v => [v, v + ""]), xlabel: tr("coil 중심 – diamond 거리 r (mm)", "coil centre to diamond r (mm)"), ylabel: tr("transverse B / A (mT/A)", "transverse B per A (mT/A)") });
-      const a = [], b = []; for (let i = 0; i <= 240; i++) { const r = 6 + i / 10; a.push([X(r), Y(one(r))]); b.push([X(r), Y(2 * one(r))]); }
-      line(ctx, b, c.fa, 2.2); line(ctx, a, c.fa, 1.6, [5, 4]);
-      line(ctx, [[box.l, Y(kt)], [box.l + box.w, Y(kt)]], c.ok, 1.4, [4, 3]); txt(ctx, tr(`맞춤 ${kt.toFixed(2)} mT/A`, `fit ${kt.toFixed(2)} mT/A`), box.l + box.w - 4, Y(kt) - 5, { color: c.ok, size: 10, align: "right" });
-      line(ctx, [[X(S.r), box.t], [X(S.r), box.t + box.h]], c.vio, 1.2, [4, 3]); dot(ctx, X(S.r), Y(2 * one(S.r)), 5, c.fa, c.ink); dot(ctx, X(S.r), Y(one(S.r)), 4, c.bg, c.fa);
-      txt(ctx, tr("실선 두 coil, 점선 한 coil", "solid pair, dashed one coil"), box.l + box.w - 4, box.t + 10, { color: c.muted, size: 10.5, align: "right" }); }
+  const S = { I: 0.5, r: 0 }, mu0 = 4e-7 * Math.PI, NT = 100, AC = 10, LC = 20;   /* 예시 coil: 100회, 반지름 10 mm, 길이 20 mm (tools/ch13_theory_numbers.py) / example coil */
+  const nT = NT / (LC * 1e-3);                                                       /* m당 감은 수 / turns per metre */
+  const Bat = (r, I) => { const l = LC / 2; return mu0 * nT * I / 2 * ((r + l) / Math.hypot(r + l, AC) - (r - l) / Math.hypot(r - l, AC)) * 1e3; };   /* mT, r in mm */
+  const Binf = I => mu0 * nT * I * 1e3;                                              /* 긴 coil μ0 n I (mT) / long coil */
+  const f = fig("cv7", w => (stacked(w, 240, 2, 24) ? 600 : 310), (ctx, w, h, c) => {
+    const P = panels(w, h, 2, 24, 240), col = NVCOL(c);
+    /* (가) 축 위의 B(z) / (a) B(z) on the axis */
+    { const p = P[0], box = { l: p.x + 46, t: p.y + 30, w: p.w - 58, h: p.h - 72 };
+      const { X, Y } = axes(ctx, c, box, [-40, 40], [0, 7], { xt: [-40, -20, -10, 0, 10, 20, 40].map(v => [v, v + ""]), yt: [0, 1, 2, 3, 4, 5, 6, 7].map(v => [v, v + ""]), xlabel: tr("coil 축 위 위치 z (mm)", "position on the coil axis z (mm)"), ylabel: "B (mT)" });
+      ctx.save(); ctx.fillStyle = c.sigwash; ctx.fillRect(X(-LC / 2), box.t, X(LC / 2) - X(-LC / 2), box.h); ctx.restore();
+      txt(ctx, tr("coil (2l = 20 mm, a = 10 mm)", "coil (2l = 20 mm, a = 10 mm)"), X(0), box.t + box.h - 6, { color: c.sig, size: 10, align: "center" });
+      const yi = Binf(S.I); if (yi <= 7) { line(ctx, [[box.l, Y(yi)], [box.l + box.w, Y(yi)]], c.muted, 1.2, [5, 4]); txt(ctx, tr(`긴 coil μ₀nI = ${yi.toFixed(2)} mT`, `long coil μ₀nI = ${yi.toFixed(2)} mT`), box.l + box.w - 4, Y(yi) - 5, { color: c.muted, size: 10, align: "right" }); }
+      const m = []; for (let i = 0; i <= 320; i++) { const z = -40 + i / 4; m.push([X(z), Y(Bat(z, S.I))]); } line(ctx, m, c.sig, 2.4);
+      line(ctx, [[X(S.r), box.t], [X(S.r), box.t + box.h]], c.vio, 1.2, [4, 3]); dot(ctx, X(S.r), Y(Bat(S.r, S.I)), 6, c.fa, c.ink);
+      txt(ctx, tr(`diamond: ${Bat(S.r, S.I).toFixed(2)} mT`, `diamond: ${Bat(S.r, S.I).toFixed(2)} mT`), Math.min(X(S.r) + 8, box.l + box.w - 90), box.t + 12, { color: c.vio, size: 10.5, w: "600" }); }
+    /* (나) 전류에 따른 dip 위치 (NV1 방향 magnetic field) / (b) dip positions versus current (field along NV1) */
+    { const p = P[1], box = { l: p.x + 50, t: p.y + 30, w: p.w - 60, h: p.h - 72 };
+      const { X, Y } = axes(ctx, c, box, [0, 1], [2700, 3040], { xt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v + ""]), yt: [2700, 2800, 2870, 2950, 3040].map(v => [v, v + ""]), xlabel: tr("coil 전류 I (A)", "coil current I (A)"), ylabel: tr("dip frequency (MHz)", "dip frequency (MHz)") });
+      const o = [[], []], n = [[], []];
+      for (let i = 0; i <= 100; i++) { const I = i / 100, B = Bat(S.r, I), a = nvPair(B, 1, DT, 0), b = nvPair(B, 1 / 3, DT, 0); o[0].push([X(I), Y(a[0])]); o[1].push([X(I), Y(a[1])]); n[0].push([X(I), Y(b[0])]); n[1].push([X(I), Y(b[1])]); }
+      o.forEach(q => line(ctx, q, col[0], 2.4)); n.forEach(q => line(ctx, q, col[1], 2.4));
+      const B = Bat(S.r, S.I), a = nvPair(B, 1, DT, 0), b = nvPair(B, 1 / 3, DT, 0);
+      line(ctx, [[X(S.I), box.t], [X(S.I), box.t + box.h]], c.vio, 1.2, [4, 3]);
+      [...a].forEach(v => dot(ctx, X(S.I), Y(v), 5, col[0], c.ink)); [...b].forEach(v => dot(ctx, X(S.I), Y(v), 5, col[1], c.ink));
+      txt(ctx, tr("바깥 짝 (NV1)", "outer pair (NV1)"), box.l + 6, box.t + 12, { color: col[0], size: 10.5, w: "600" });
+      txt(ctx, tr("안쪽 짝 (NV2–4)", "inner pair (NV2–4)"), box.l + 6, box.t + 26, { color: col[1], size: 10.5, w: "600" }); }
   });
-  function upd() { const kt = slope(pts("transverse"));
-    $("r7").textContent = `r = ${S.r} mm: ${tr("한 coil", "one coil")} ${one(S.r).toFixed(2)}, ${tr("두 coil", "pair")} ${(2 * one(S.r)).toFixed(2)} mT/A · ${tr("두 coil이 맞춤", "the pair gives the fitted")} ${kt.toFixed(2)} mT/A ${tr("이 되려면", "at")} r ≈ ${rFor(kt).toFixed(1)} mm · axial: ${tr("맞춤", "fit")} ${slope(pts("axial")).toFixed(2)} vs ${D13.coil.ax2.toFixed(2)} (92 turns) / ${D13.coil.ax1.toFixed(2)} (100 turns) mT/A`; paint(f); }
+  function upd() { const B = Bat(S.r, S.I), a = nvPair(B, 1, DT, 0), b = nvPair(B, 1 / 3, DT, 0);
+    $("r7").textContent = `I = ${S.I.toFixed(2)} A, r = ${S.r} mm: B = ${B.toFixed(3)} mT (${tr("긴 coil", "long coil")} μ₀nI = ${Binf(S.I).toFixed(3)} mT)` +
+      `\n${tr("바깥 짝", "outer pair")} ${fmt(a[0])} / ${fmt(a[1])} MHz (Δf = ${fmt(a[1] - a[0])} MHz) · ${tr("안쪽 짝", "inner pair")} ${fmt(b[0])} / ${fmt(b[1])} MHz (Δf = ${fmt(b[1] - b[0])} MHz) · Δf/2γ = ${((a[1] - a[0]) / (2 * GM)).toFixed(3)} mT`; paint(f); }
+  bindRange("i7i", "o7i", v => v.toFixed(2) + " A", v => { S.I = v; upd(); });
   bindRange("i7r", "o7r", v => v + " mm", v => { S.r = v; upd(); });
-  S.r = +$("i7r").value; upd();
+  S.I = +$("i7i").value; S.r = +$("i7r").value; upd();
 })();
 
 /* ───────────── 9절: hyperfine과 감도 (MODEL, 예시 값) / §9 hyperfine and sensitivity (MODEL, EXAMPLE VALUES) ───────────── */
@@ -653,35 +508,3 @@ function nvLadder(ctx, c, p, hl) {
   S.w = +$("i8w").value; upd();
 })();
 
-/* ───────────── 14절: 2026-08-14 자동 sweep (REAL DATA) / §14 the automated sweep of 2026-08-14 (REAL DATA) ───────────── */
-(function () {
-  const f = fig("cv8b", w => (w >= 640 ? 260 : 280), (ctx, w, h, c) => {
-    const box = { l: 56, t: 24, w: w - 74, h: h - 64 };
-    if (!D13.hs) return;
-    const F = D13.hs.y.map((_, i) => D13.hs.f0 + i * D13.hs.df), y = D13.hs.y, ymin = Math.min(...y);
-    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: [2700, 2800, 2900, 3000].map(v => [v, v + ""]), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("PL (95% 값 = 1)", "PL (95th pct = 1)") });
-    line(ctx, F.map((x, i) => [X(x), Y(y[i])]), c.sig, 1.4); txt(ctx, tr("2026-08-14 자동 sweep, 1 MHz 간격", "2026-08-14 automated sweep, 1 MHz steps"), box.l + box.w, box.t - 8, { color: c.muted, size: 10, align: "right" });
-  });
-  paint(f);
-})();
-
-/* ───────────── 14절: data 분석 / §14 data analysis ───────────── */
-(function () {
-  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); }, mu0 = 4e-7 * Math.PI;
-  function upd() {
-    const out = [], lo = num("a_l"), hi = num("a_h");
-    if ([lo, hi].every(isFinite)) { const d = Math.abs(hi - lo); $("a_m").textContent = ((lo + hi) / 2).toFixed(2) + " MHz"; $("a_d").textContent = d.toFixed(2) + " MHz"; $("a_b").textContent = (d / (2 * GM)).toFixed(3) + " mT"; out.push(`A. B∥ = ${d.toFixed(2)} / (2 × 28.024) = ${(d / (2 * GM)).toFixed(3)} mT = ${(10 * d / (2 * GM)).toFixed(2)} G`); }
-    else ["a_m", "a_d", "a_b"].forEach(id => { $(id).textContent = "–"; });
-    const n = num("b_n"), a = num("b_a") * 1e-3, len = num("b_l") * 1e-3, r = num("b_r") * 1e-3, I = num("b_i");
-    if ([n, a, len, r, I].every(isFinite) && len > 0 && a > 0) { const l = len / 2, B = mu0 * (n / len) * I / 2 * ((r + l) / Math.hypot(r + l, a) - (r - l) / Math.hypot(r - l, a)) * 1e3;
-      $("b_b").textContent = B.toFixed(3) + " mT"; out.push(`B. ${tr("한 coil", "one coil")}: ${B.toFixed(3)} mT at ${I} A (${(B / I).toFixed(3)} mT/A) → ${tr("맞춤과 비교", "compare with your fitted |B|")}`); }
-    else $("b_b").textContent = "–";
-    const C = num("c_c") / 100, w = num("c_w"), s = num("c_s") / 100;
-    if ([C, w, s].every(isFinite) && C > 0) { const df = s * w / (1.299 * C); $("c_f").textContent = (df * 1e3).toFixed(0) + " kHz"; $("c_b").textContent = (df / GM * 1e3).toFixed(2) + " µT"; out.push(`C. δf = σw/(1.3C) = ${(df * 1e3).toFixed(0)} kHz → δB = ${(df / GM * 1e3).toFixed(2)} µT ${tr("(점 하나)", "per point")}`); }
-    else ["c_f", "c_b"].forEach(id => { $(id).textContent = "–"; });
-    $("r11").textContent = out.join("\n");
-  }
-  document.querySelectorAll("#s14 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s14 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
-})();

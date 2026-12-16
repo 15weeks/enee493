@@ -159,7 +159,7 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
   S.F = +$("iPhF").value; S.r = +$("iPhR").value; upd();
 })();
 
-/* ───────────── 11절: 냉각 중 R(T) / §11 R(T) while cooling ───────────── */
+/* ───────────── 11절 Part 1: 냉각 중 R(T) (REAL DATA, 실험 절) / §11 Part 1: R(T) while cooling (REAL DATA, lab section) ───────────── */
 /* diode 식을 두 보정점에 맞추고 전압 → 온도로 푼다 (tools/ch15_theory_numbers.py와 같다)
    fit the diode equation to two calibration points and invert voltage → temperature (as in tools/ch15_theory_numbers.py) */
 function diodeModel(V1, T1, V2, T2) {
@@ -187,29 +187,10 @@ function diodeModel(V1, T1, V2, T2) {
       dot(ctx, X(294.45), Y(D15.air), 5, c.bg, c.muted); txt(ctx, tr(`공기 중 probe ${D15.air} Ω`, `probe in air ${D15.air} Ω`), X(294.45) - 8, Y(D15.air) - 8, { color: c.muted, size: 10, align: "right" }); }
   });
   function upd() { const v = VI[S.k];
-    $("r2").textContent = `${v.k} (${v.file}): ${tr("다이오드", "diode")} ${v.vd.toFixed(3)} V → T ≈ ${v.T.toFixed(1)} K ${tr("(직선)", "(line)")}, ${DM.T(v.vd).toFixed(1)} K ${tr("(diode 식 model)", "(diode equation, model)")} · R(0) = ${v.R0.toFixed(2)} Ω` + (isFinite(v.Rhi) && v.Rhi ? ` · ${tr("큰 전류 기울기", "slope at large |I|")} ${v.Rhi.toFixed(2)} Ω` : tr(" · (화면 범위에서 잘림)", " · (clipped by the display range)")); paint(f); }
+    $("r2").textContent = `${v.k}: ${tr("다이오드", "diode")} ${v.vd.toFixed(3)} V → T ≈ ${v.T.toFixed(1)} K ${tr("(직선)", "(line)")}, ${DM.T(v.vd).toFixed(1)} K ${tr("(diode 식 model)", "(diode equation, model)")} · R(0) = ${v.R0.toFixed(2)} Ω` + (isFinite(v.Rhi) && v.Rhi ? ` · ${tr("큰 전류 기울기", "slope at large |I|")} ${v.Rhi.toFixed(2)} Ω` : tr(" · (화면 범위에서 잘림)", " · (clipped by the display range)")); paint(f); }
   bindRange("i2s", "o2s", v => VI[v].k, v => { S.k = v; upd(); });
   bindSeg("g3scale", v => { S.sc = v; upd(); });
   S.k = +$("i2s").value; upd();
-})();
-
-/* ───────────── 11절 (실험, 77 K data): Josephson junction V–I / §11 (lab, 77 K data) junction V–I ───────────── */
-(function () {
-  const S = { Ic: 37, R: 1.15, n: 6 }, d = D15.vi.find(q => q.k === "M10");
-  const smooth = (I) => { if (S.n < 0.3) return rsj(I, S.Ic, S.R); let s = 0, w = 0; for (let k = -3; k <= 3; k += 0.25) { const g = Math.exp(-k * k / 2); s += g * rsj(I + k * S.n, S.Ic, S.R); w += g; } return s / w; };
-  const f = fig("cv3", w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
-    const box = { l: 50, t: 24, w: w - 66, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [-210, 220], [-250, 250], { xt: [-200, -100, -37, 0, 37, 100, 200].map(x => [x, x + ""]), yt: [-200, -100, 0, 100, 200].map(x => [x, x + ""]), xlabel: tr("전류 I (µA)", "current I (µA)"), ylabel: tr("전압 V (µV, offset 뺌)", "voltage V (µV, offset removed)") });
-    d.I.forEach((x, i) => dot(ctx, X(x), Y(d.V[i] - SQ.voff), 1.6, c.sig));
-    const m = []; for (let i = 0; i <= 430; i++) { const I = -210 + i; m.push([X(I), Y(smooth(I))]); } line(ctx, m, c.fa, 2.2);
-    txt(ctx, tr("점 = 77 K 측정 (step 10), 빨강 = RSJ model", "dots = 77 K data (step 10), red = RSJ model"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
-  });
-  function upd() { const Icj = S.Ic / 2, RN = 2 * S.R;
-    $("r3").textContent = `SQUID I_c = ${S.Ic.toFixed(1)} µA → ${tr("junction", "junction")} I_c = ${Icj.toFixed(2)} µA · R_N/2 = ${S.R.toFixed(2)} Ω → R_N = ${RN.toFixed(2)} Ω · I_cR_N = ${(Icj * RN).toFixed(1)} µV · ${tr("ac Josephson", "ac Josephson")}: 50 µV → ${(483.6 * 50 / 1000).toFixed(1)} GHz · ${tr("맞춤", "fit")}: ${SQ.IcS} µA, ${SQ.Rhalf} Ω`; paint(f); }
-  bindRange("i3i", "o3i", v => v.toFixed(1) + " µA", v => { S.Ic = v; upd(); });
-  bindRange("i3r", "o3r", v => v.toFixed(2) + " Ω", v => { S.R = v; upd(); });
-  bindRange("i3n", "o3n", v => "σ " + v.toFixed(1) + " µA", v => { S.n = v; upd(); });
-  S.Ic = +$("i3i").value; S.R = +$("i3r").value; S.n = +$("i3n").value; upd();
 })();
 
 /* ───────────── 4절: Josephson 관계 둘 / §4 the two Josephson relations ───────────── */
@@ -333,7 +314,7 @@ function diodeModel(V1, T1, V2, T2) {
   S.f = +$("i4f").value; S.b = +$("i4b").value; S.I = +$("i4i").value; upd();
 })();
 
-/* ───────────── 12절: 측정한 V–Φ / §12 measured V–Φ ───────────── */
+/* ───────────── 11절 Part 2: 측정한 V–Φ (REAL DATA, 실험 절) / §11 Part 2: measured V–Φ (REAL DATA, lab section) ───────────── */
 (function () {
   const S = { m: 0.25 }, V = D15.vphi, fitV = x => V.mean + V.amp * Math.cos(2 * Math.PI * x / V.P + V.ph);
   const x0 = Math.min(...V.x), x1 = Math.max(...V.x);
@@ -425,27 +406,3 @@ function diodeModel(V1, T1, V2, T2) {
   S.li = +$("i8i").value; S.C = +$("i8c").value; S.lt = +$("i8t").value; upd();
 })();
 
-/* ───────────── 13절: data 분석 / §13 data analysis ───────────── */
-(function () {
-  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
-  function upd() {
-    const out = [], v1 = num("a_v1"), t1 = num("a_t1"), v2 = num("a_v2"), t2 = num("a_t2"), v = num("a_v");
-    if ([v1, t1, v2, t2, v].every(isFinite) && v2 !== v1) { const T = t1 + (v - v1) * (t2 - t1) / (v2 - v1); $("a_t").textContent = T.toFixed(1) + " K"; out.push(`A. T = ${t1} + (${v} − ${v1}) × ${((t2 - t1) / (v2 - v1)).toFixed(1)} K/V = ${T.toFixed(1)} K`);
-      const dm = diodeModel(v1, t1, v2, t2), tm = dm ? dm.T(v) : NaN; $("a_tm").textContent = isFinite(tm) ? tm.toFixed(1) + " K" : "–";
-      if (isFinite(tm)) out.push(`   ${tr("diode 식 (model)", "diode equation (model)")}: E_g = ${dm.Eg.toFixed(3)} eV, ln α − ln I_f = ${dm.C.toFixed(2)} → T = ${tm.toFixed(1)} K (${(tm - T >= 0 ? "+" : "") + (tm - T).toFixed(1)} K)`); }
-    else { $("a_t").textContent = "–"; $("a_tm").textContent = "–"; }
-    const wd = num("b_w"), sl = num("b_s"); let Icj = NaN, IcRN = NaN;
-    if ([wd, sl].every(isFinite)) { Icj = wd / 4; const RN = 2 * sl; IcRN = Icj * RN; const bl = 2 * 60e-12 * Icj * 1e-6 / PHI0;
-      $("b_i").textContent = Icj.toFixed(2) + " µA"; $("b_r").textContent = RN.toFixed(2) + " Ω"; $("b_p").textContent = IcRN.toFixed(1) + " µV"; $("b_b").textContent = bl.toFixed(2);
-      out.push(`B. I_c = ${wd}/4 = ${Icj.toFixed(2)} µA, R_N = 2 × ${sl} = ${RN.toFixed(2)} Ω, I_cR_N = ${IcRN.toFixed(1)} µV, β_L (i) = ${bl.toFixed(2)}`); }
-    else ["b_i", "b_r", "b_p", "b_b"].forEach(id => { $(id).textContent = "–"; });
-    const pd = num("c_p"), dv = num("c_v"), cf = num("c_f"), bp = num("c_b");
-    if (isFinite(pd) && pd > 0) $("c_m").textContent = (PHI0 / (pd * 1e-6) * 1e12).toFixed(1) + " pH"; else $("c_m").textContent = "–";
-    if (isFinite(dv) && dv > 0 && isFinite(IcRN)) { const r = 4 * IcRN / (Math.PI * dv), fac = 1 - 3.57 * Math.sqrt(KB * 77 * 60e-12) / PHI0; $("c_l").textContent = `${(r - 1).toFixed(2)}, ${(r * fac - 1).toFixed(2)}`; out.push(`C. β_L (ii) = ${(r - 1).toFixed(2)}, (iii) = ${(r * fac - 1).toFixed(2)} ${tr("(77 K, L = 60 pH)", "(77 K, L = 60 pH)")}`); } else $("c_l").textContent = "–";
-    if ([cf, bp].every(isFinite) && cf > 0) { $("c_t").textContent = (bp / cf).toFixed(3) + " µT/V"; out.push(`   ${tr("FLL 보정", "FLL calibration")}: ${bp} / ${cf} = ${(bp / cf).toFixed(3)} µT/V`); } else $("c_t").textContent = "–";
-    $("r11").textContent = out.join("\n");
-  }
-  document.querySelectorAll("#s13 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s13 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
-})();

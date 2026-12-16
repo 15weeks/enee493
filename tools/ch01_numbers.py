@@ -79,3 +79,10 @@ T1 = 0.120e-6 / 1.00e-3
 od1 = -math.log10(T1)
 tot = round(od1, 2) + 4.05
 print(f"§6 filter 1: T = {T1:.3e}, OD = {od1:.4f} -> {od1:.2f}; stack OD = {tot:.2f}; 1.00 mW -> {1.00e-3 * 10 ** -tot * 1e12:.2f} pW")
+
+# ---- labs 2026-12-16: 실험 절을 장 끝 한 절로 줄이며 이론으로 옮긴 숫자 (DP Teaching msgs 743, 745)
+# ---- labs 2026-12-16: numbers moved into theory when the lab became one last section (DP Teaching msgs 743, 745)
+print("== labs 2026-12-16: §5 OD error, each power known to 1%")
+dod = math.sqrt(0.01 ** 2 + 0.01 ** 2) / math.log(10)
+print(f"§5 1/ln10 = {1 / math.log(10):.4f}; dOD = {dod:.5f} -> {dod:.3f}; two stacked filters: {dod * math.sqrt(2):.4f} -> {dod * math.sqrt(2):.3f}")
+print("== labs 2026-12-16: §6 eye (moved from old §8): see 'retina' above; class limits Class 2 <= 1 mW, 3R <= 5 mW, 3B <= 0.5 W")

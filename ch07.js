@@ -1,7 +1,6 @@
 /* 7장 SPDC 그림 (한·영 두 page가 같이 쓴다). assets/qlfig.js 다음에 읽는다
    Chapter 7 SPDC figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
-const D7 = CH07_DATA.sets;
 
 /* BBO refractive index (BBO_index.m과 같은 coefficient, λ는 µm) / BBO indices (same coefficients as BBO_index.m, λ in µm) */
 function bbo(lam) {
@@ -26,12 +25,8 @@ const fT = (l, c) => 0.95 * Math.exp(-(((l - c) / 5) ** 8) * Math.LN2);
 const NO810 = bbo(0.810)[0], TH405 = thPM(0.405), DEG = 180 / Math.PI;
 /* 오차 함수 (Abramowitz–Stegun 7.1.26) / error function */
 function erf(x) { const s = Math.sign(x), a = Math.abs(x), t = 1 / (1 + 0.3275911 * a); return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a)); }
-const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
-const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); };
 const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e <= b + 1e-9; e++) out.push([e, "10" + String(e).split("").map(ch => SUP[ch]).join("")]); return out; };
-/* 2025 기준 값 (tools/ch07_data.py) / 2025 reference values (tools/ch07_data.py) */
-const R25 = { r1: 82428, r2: 24603, c0: 482.8, c14: 3.95, true: 478.7, tau: 1e-9 };
-/* 이론 부분의 교과서 숫자 (6절, 8절; tools/ch07_theory_numbers.py 5번) / textbook numbers for the theory part (§6, §8; item 5 of tools/ch07_theory_numbers.py) */
+/* 이론 부분의 교과서 숫자 (6절, 7절; tools/ch07_theory_numbers.py 5번) / textbook numbers for the theory part (§6, §7; item 5 of tools/ch07_theory_numbers.py) */
 const T0 = { r1: 1e5, r2: 5e4, true: 1000 };
 
 /* ───────────── 1절: 에너지 보존과 두 filter / §1 energy conservation and the two filters ───────────── */
@@ -269,9 +264,8 @@ function playLoop(f, btn, step, labels) {
 })();
 
 /* ───────────── 6절: delay에 따른 coincidence / §6 coincidences versus delay ───────────── */
-/* 같은 그림을 두 번 쓴다: 이론 절 (교과서 숫자)과 실험의 실제 기록 절 (2025 singles와 측정점)
-   The same figure is used twice: in the theory section (textbook numbers) and in the lab's real-data section (2025 singles and the measured points) */
-function delayFig(id, segId, rangeId, outId, readId, B, real) {
+/* 교과서 숫자 B (singles, pair 수)로 그린다 / drawn with the textbook numbers B (singles, number of pairs) */
+function delayFig(id, segId, rangeId, outId, readId, B) {
   const S = { src: "spdc", tau: 1 }, SIG = 0.35;
   const win = (d, tau) => 0.5 * (erf((tau - d) / (Math.SQRT2 * SIG)) + erf((tau + d) / (Math.SQRT2 * SIG)));
   const accOf = tau => 2 * tau * 1e-9 * B.r1 * B.r2;
@@ -283,61 +277,20 @@ function delayFig(id, segId, rangeId, outId, readId, B, real) {
     clipBox(ctx, box); line(ctx, pts, S.src === "spdc" ? c.vio : c.miss, 2.2);
     line(ctx, [[box.l, Y(LOG10(accOf(S.tau)))], [box.l + box.w, Y(LOG10(accOf(S.tau)))]], c.miss, 1, [5, 4]); ctx.restore();
     txt(ctx, `2τR₁R₂ = ${accOf(S.tau).toFixed(2)}/s`, box.l + box.w - 4, Y(LOG10(accOf(S.tau))) + 14, { color: c.miss, size: 10.5, align: "right" });
-    if (real) {
-      [[0, B.c0, 22.96], [14, B.c14, 1.93]].forEach(([d, v, e]) => { line(ctx, [[X(d), Y(LOG10(v + e))], [X(d), Y(LOG10(Math.max(0.5, v - e)))]], c.ink, 1.2); dot(ctx, X(d), Y(LOG10(v)), 5.5, c.ok, c.ink); });
-      txt(ctx, tr("초록 점 = 2025 측정 (τ = 1 ns)", "green dots = 2025 data (τ = 1 ns)"), box.l + 6, box.t + 10, { color: c.ok, size: 10.5, w: "600" });
-    } else txt(ctx, tr("singles 100,000과 50,000 /s, pair 1000 /s", "singles 100,000 and 50,000 /s, 1000 pairs/s"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("singles 100,000과 50,000 /s, pair 1000 /s", "singles 100,000 and 50,000 /s, 1000 pairs/s"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
   });
   function upd() {
     const acc = accOf(S.tau), c0 = Cof(0, S.tau);
     const shape = S.src === "laser" ? tr("laser: 모든 delay에서 평평", "laser: flat at every delay") : tr("detector jitter 0.35 ns로 그린 peak", "peak drawn with 0.35 ns detector jitter");
     $(readId).textContent = `τ = ${S.tau} ns: ${tr("우연", "accidentals")} 2τR₁R₂ = ${acc.toFixed(2)}/s · d = 0: ${c0.toFixed(1)}/s → CAR = ${(c0 / acc).toFixed(0)}` +
-      (real ? `\n2025 (τ = 1 ns): d = 0 ${B.c0}/s, d = 14 ns ${B.c14}/s (${tr("예측", "predicted")} 4.07) · ${shape}` : `\n${shape}`);
+      `\n${shape}`;
     paint(f);
   }
   bindSeg(segId, v => { S.src = v; upd(); });
   bindRange(rangeId, outId, v => v.toFixed(1) + " ns", v => { S.tau = v; upd(); });
   S.tau = +$(rangeId).value; upd();
 }
-delayFig("cv5", "g5", "i5t", "o5t", "r5", T0, false);
-delayFig("cv5d", "g5d", "i5td", "o5td", "r5d", R25, true);
-
-/* ───────────── 10절: 2025 실제 기록의 통계 / §10 statistics of the real 2025 recordings ───────────── */
-(function () {
-  const S = { set: "d0" };
-  const lnFact = n => { let s = 0; for (let k = 2; k <= n; k++) s += Math.log(k); return s; };
-  const pois = (k, m) => Math.exp(k * Math.log(m) - m - lnFact(k));
-  const f = fig("cv6", w => (stacked(w, 260, 2, 20) ? 580 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 20, 260), d = D7[S.set], n = d.length, C = d.map(r => r[2]), m = mean(C), s = sd(C);
-    { const p = P[0], top = { l: p.x + 50, t: p.y + 22, w: p.w - 60, h: (p.h - 84) * 0.42 }, bot = { l: p.x + 50, t: p.y + 22 + (p.h - 84) * 0.42 + 22, w: p.w - 60, h: (p.h - 84) * 0.58 };
-      const a1 = axes(ctx, c, top, [0, n - 1], [0, 100], { xt: [], yt: [0, 50, 100].map(v => [v, v + "k"]), ylabel: "R₁, R₂ (/s)" });
-      line(ctx, d.map((r, i) => [a1.X(i), a1.Y(r[0] / 1e3)]), c.sig, 1.4); line(ctx, d.map((r, i) => [a1.X(i), a1.Y(r[1] / 1e3)]), c.ok, 1.4);
-      const lo = Math.max(0, Math.floor(Math.min(...C) * 0.9)), hi = Math.ceil(Math.max(...C) * 1.08 + 1);
-      const a2 = axes(ctx, c, bot, [0, n - 1], [lo, hi], { xt: niceTicks(0, n - 1, 5, v => v.toFixed(0)), yt: niceTicks(lo, hi, 3, v => v.toFixed(0)), xlabel: tr("시간 (s)", "time (s)"), ylabel: "C (/s)" });
-      ctx.save(); ctx.fillStyle = c.wash; ctx.fillRect(bot.l, a2.Y(m + s), bot.w, a2.Y(m - s) - a2.Y(m + s)); ctx.restore();
-      line(ctx, [[bot.l, a2.Y(m)], [bot.l + bot.w, a2.Y(m)]], c.fa, 1.2);
-      line(ctx, d.map((r, i) => [a2.X(i), a2.Y(r[2])]), c.vio, 1.6);
-      txt(ctx, tr("빨강 = 평균, 회색 띠 = ±σ", "red = mean, grey band = ±σ"), bot.l + bot.w, bot.t + 10, { color: c.muted, size: 10, align: "right" }); }
-    { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 62 };
-      const bw = S.set === "d0" ? 10 : 1, x0 = S.set === "d0" ? 420 : 0, x1 = S.set === "d0" ? 550 : 12, bins = [];
-      for (let b = x0; b < x1; b += bw) bins.push([b, C.filter(v => v >= b && v < b + bw).length]);
-      const ym = Math.max(...bins.map(b => b[1]), 4) * 1.25;
-      const { X, Y } = axes(ctx, c, box, [x0, x1], [0, ym], { xt: niceTicks(x0, x1, 5, v => v.toFixed(0)), yt: niceTicks(0, ym, 4, v => v.toFixed(0)), xlabel: tr("1초 동안의 C", "C in one second"), ylabel: tr("횟수", "how often") });
-      bins.forEach(([b, k]) => { ctx.fillStyle = c.vio; ctx.globalAlpha = 0.75; ctx.fillRect(X(b) + 1, Y(k), X(b + bw) - X(b) - 2, Y(0) - Y(k)); ctx.globalAlpha = 1; });
-      const pts = []; for (let k = x0; k <= x1; k += bw / 5) { let q = 0; for (let j = Math.ceil(k - bw / 2); j < k + bw / 2; j++) if (j >= 0) q += pois(j, m); pts.push([X(k), Y(q * n)]); }
-      line(ctx, pts, c.fa, 2);
-      txt(ctx, tr("빨간 선 = 같은 평균의 Poisson", "red line = Poisson with the same mean"), box.l + box.w, box.t + 10, { color: c.fa, size: 10.5, align: "right" }); }
-  });
-  function upd() {
-    const d = D7[S.set], cols = [0, 1, 2].map(j => d.map(r => r[j]));
-    const parts = ["R₁", "R₂", "C"].map((nm, j) => `${nm} ${mean(cols[j]).toFixed(j === 2 ? 2 : 0)} ± ${sd(cols[j]).toFixed(j === 2 ? 2 : 0)} (√mean ${Math.sqrt(mean(cols[j])).toFixed(j === 2 ? 2 : 0)})`);
-    $("r6").textContent = `${S.set === "d0" ? "delay 0 ns" : "delay 14 ns"}, ${d.length} s: ` + parts.join(" · ") +
-      `\n2τR₁R₂ = ${(2e-9 * mean(cols[0]) * mean(cols[1])).toFixed(2)}/s · C/(2τR₁R₂) = ${(mean(cols[2]) / (2e-9 * mean(cols[0]) * mean(cols[1]))).toFixed(1)}`;
-    paint(f);
-  }
-  bindSeg("g6", v => { S.set = v; upd(); });
-  upd();
-})();
+delayFig("cv5", "g5", "i5t", "o5t", "r5", T0);
 
 /* ───────────── 7절: g(2)와 CAR, pump power / §7 g(2), CAR and pump power ───────────── */
 (function () {
@@ -366,108 +319,4 @@ delayFig("cv5d", "g5d", "i5td", "o5td", "r5d", R25, true);
   bindRange("i7p", "o7p", v => { const x = Math.pow(10, v); return (x < 1 ? x.toFixed(2) : x.toFixed(1)) + "×"; }, v => { S.lx = v; upd(); });
   bindRange("i7t", "o7t", v => v.toFixed(1) + " ns", v => { S.tau = v; upd(); });
   S.lx = +$("i7p").value; S.tau = +$("i7t").value; upd();
-})();
-
-/* ───────────── 11절: pump 전류 계단 / §11 pump-current steps ───────────── */
-(function () {
-  const S = { view: "r2" }, d = D7.pow, M = CH07_DATA.powMeans, bg = M[M.length - 1];
-  const f = fig("cv8", w => (stacked(w, 260, 2, 20) ? 580 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 20, 260), n = d.length;
-    { const p = P[0], top = { l: p.x + 50, t: p.y + 22, w: p.w - 60, h: (p.h - 84) * 0.42 }, bot = { l: p.x + 50, t: p.y + 22 + (p.h - 84) * 0.42 + 22, w: p.w - 60, h: (p.h - 84) * 0.58 };
-      const a1 = axes(ctx, c, top, [0, n - 1], [0, 130], { xt: [], yt: [0, 60, 120].map(v => [v, v + "k"]), ylabel: "R₁, R₂ (/s)" });
-      CH07_DATA.powSteps.forEach(([i0, i1], k) => { ctx.save(); ctx.fillStyle = k % 2 ? c.wash : c.sigwash; ctx.fillRect(a1.X(i0 - 1), top.t, a1.X(i1 - 1) - a1.X(i0 - 1), top.h); ctx.restore(); txt(ctx, CH07_DATA.powCur[k] + "", (a1.X(i0 - 1) + a1.X(i1 - 1)) / 2, top.t + 10, { color: c.ink, size: 9.5, align: "center", mono: true }); });
-      line(ctx, d.map((r, i) => [a1.X(i), a1.Y(r[0] / 1e3)]), c.sig, 1.3); line(ctx, d.map((r, i) => [a1.X(i), a1.Y(r[1] / 1e3)]), c.ok, 1.3);
-      const a2 = axes(ctx, c, bot, [0, n - 1], [0, 700], { xt: niceTicks(0, n - 1, 5, v => v.toFixed(0)), yt: [0, 350, 700], xlabel: tr("시간 (s) · 칸 위 숫자 = mA", "time (s) · numbers = mA"), ylabel: "C (/s)" });
-      line(ctx, d.map((r, i) => [a2.X(i), a2.Y(r[2])]), c.vio, 1.6); }
-    { const p = P[1], box = { l: p.x + 50, t: p.y + 24, w: p.w - 60, h: p.h - 62 };
-      if (S.view === "r2") {
-        const xs = M.map(r => r[2] - bg[2]), ys = M.map(r => r[3]), xm = Math.max(...xs) * 1.1, ym = Math.max(...ys) * 1.15;
-        const { X, Y } = axes(ctx, c, box, [0, xm], [0, ym], { xt: niceTicks(0, xm, 4, v => (v / 1000).toFixed(0) + "k"), yt: niceTicks(0, ym, 4, v => v.toFixed(0)), xlabel: tr("R₂ − 배경 (/s)", "R₂ − background (/s)"), ylabel: "C (/s)" });
-        const top3 = M.slice(0, 3), k = top3.reduce((s, r) => s + r[3] * (r[2] - bg[2]), 0) / top3.reduce((s, r) => s + (r[2] - bg[2]) ** 2, 0);
-        line(ctx, [[X(0), Y(0)], [X(xm), Y(k * xm)]], c.vio, 1.6, [6, 4]);
-        M.forEach((r, i) => { dot(ctx, X(xs[i]), Y(ys[i]), 5.5, c.miss, c.ink); txt(ctx, r[0] + "", X(xs[i]) + 7, Y(ys[i]) + 4, { color: c.ink, size: 10, mono: true }); });
-        txt(ctx, tr(`점선: C = ${(k * 100).toFixed(2)}% × (R₂ − bg)`, `dashed: C = ${(k * 100).toFixed(2)}% × (R₂ − bg)`), box.l + 6, box.t + 10, { color: c.vio, size: 10.5 });
-      } else {
-        const { X, Y } = axes(ctx, c, box, [20, 55], [0, 700], { xt: [25, 30, 35, 40, 45, 50].map(v => [v, v + ""]), yt: [0, 350, 700], xlabel: tr("pump 전류 (mA)", "pump current (mA)"), ylabel: "C (/s)" });
-        line(ctx, M.map(r => [X(r[0]), Y(r[3])]), c.vio, 1.4);
-        M.forEach(r => dot(ctx, X(r[0]), Y(r[3]), 5.5, c.miss, c.ink));
-        line(ctx, [[X(31.6), box.t], [X(31.6), box.t + box.h]], c.fa, 1, [4, 3]); txt(ctx, "~31.6 mA", X(31.6) + 4, box.t + 12, { color: c.fa, size: 10.5, mono: true });
-      } }
-  });
-  function upd() {
-    const q = M.slice(0, 5).map(r => `${r[0]} mA ${(r[3] / (r[2] - bg[2]) * 100).toFixed(2)}%`);
-    $("r8").textContent = `C/(R₂ − bg): ${q.join(" · ")}\n${tr("배경 = 25 mA 값", "background = the 25 mA values")}: R₁ ${bg[1].toFixed(0)}, R₂ ${bg[2].toFixed(0)}, C ${bg[3].toFixed(1)} /s`;
-    paint(f);
-  }
-  bindSeg("g8", v => { S.view = v; upd(); });
-  upd();
-})();
-
-/* ───────────── 11절: λ/2를 손으로 돌린 2025 기록 / §11 the 2025 traces while the half-wave plate was turned by hand ───────────── */
-(function () {
-  const S = { set: "hwp45" };
-  const f = fig("cv3d", () => 280, (ctx, w, h, c) => {
-    const p = { x: 0, y: 0, w, h }, d = D7[S.set], n = d.length, top = { l: p.x + 50, t: p.y + 22, w: p.w - 60, h: (p.h - 84) * 0.42 }, bot = { l: p.x + 50, t: p.y + 22 + (p.h - 84) * 0.42 + 22, w: p.w - 60, h: (p.h - 84) * 0.58 };
-    const a1 = axes(ctx, c, top, [0, n - 1], [0, 120], { xt: [], yt: [0, 60, 120].map(v => [v, v + "k"]), ylabel: "R₁, R₂ (/s)" });
-    line(ctx, d.map((r, i) => [a1.X(i), a1.Y(r[0] / 1e3)]), c.sig, 1.4); line(ctx, d.map((r, i) => [a1.X(i), a1.Y(r[1] / 1e3)]), c.ok, 1.4);
-    const a2 = axes(ctx, c, bot, [0, n - 1], [0, 700], { xt: niceTicks(0, n - 1, 5, v => v.toFixed(0)), yt: [0, 350, 700], xlabel: tr("시간 (s, 손으로 돌리는 중)", "time (s, turning by hand)"), ylabel: "C (/s)" });
-    line(ctx, d.map((r, i) => [a2.X(i), a2.Y(r[2])]), c.vio, 1.8);
-    txt(ctx, tr("파랑 R₁, 초록 R₂", "blue R₁, green R₂"), top.l + top.w, top.t + 10, { color: c.muted, size: 10, align: "right" });
-  });
-  function upd() {
-    const d = D7[S.set], C = d.map(r => r[2]), R1 = d.map(r => r[0]);
-    $("r3d").textContent = `2025 (${S.set === "hwp45" ? tr("45°에서 시작", "start at 45°") : tr("0°에서 시작", "start at 0°")}): C ${Math.min(...C)}–${Math.max(...C)}/s, R₁ ${(Math.min(...R1) / 1e3).toFixed(0)}k–${(Math.max(...R1) / 1e3).toFixed(0)}k/s`;
-    paint(f);
-  }
-  bindSeg("g3", v => { S.set = v; upd(); });
-  upd();
-})();
-
-/* ───────────── 12절: data 분석 / §12 data analysis ───────────── */
-(function () {
-  const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };
-  let F = null;
-  const f = fig("cv11", w => (stacked(w, 260, 2, 20) ? 520 : 260), (ctx, w, h, c) => {
-    if (!F) return;
-    const P = panels(w, h, 2, 20, 260);
-    { const p = P[0], box = { l: p.x + 50, t: p.y + 24, w: p.w - 60, h: p.h - 62 }, mx = Math.max(10, ...F.lasA, ...F.lasC) * 1.15;
-      const { X, Y } = axes(ctx, c, box, [0, mx], [0, mx], { xt: niceTicks(0, mx, 4, v => v.toFixed(0)), yt: niceTicks(0, mx, 4, v => v.toFixed(0)), xlabel: "2τR₁R₂ (/s)", ylabel: tr("laser C (/s)", "laser C (/s)") });
-      line(ctx, [[X(0), Y(0)], [X(mx), Y(mx)]], c.muted, 1.2, [5, 4]);
-      F.lasA.forEach((a, i) => dot(ctx, X(a), Y(F.lasC[i]), 5.5, c.miss, c.ink));
-      txt(ctx, tr("점선 = g⁽²⁾ = 1", "dashed = g⁽²⁾ = 1"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
-    { const p = P[1], box = { l: p.x + 50, t: p.y + 24, w: p.w - 60, h: p.h - 62 };
-      if (!F.spX.length) return;
-      const xm = Math.max(...F.spX) * 1.1, ym = Math.max(...F.spY) * 1.15;
-      const { X, Y } = axes(ctx, c, box, [0, xm], [0, ym], { xt: niceTicks(0, xm, 4, v => (v / 1000).toFixed(0) + "k"), yt: niceTicks(0, ym, 4, v => v.toFixed(0)), xlabel: tr("R₂ − 배경", "R₂ − background"), ylabel: "SPDC C (/s)" });
-      if (isFinite(F.k)) line(ctx, [[X(0), Y(0)], [X(xm), Y(F.k * xm)]], c.vio, 1.6, [6, 4]);
-      F.spX.forEach((x, i) => dot(ctx, X(x), Y(F.spY[i]), 5.5, c.vio, c.ink)); }
-  });
-  function upd() {
-    const out = [];
-    // A
-    const r1 = num("a_r1"), r2 = num("a_r2"), c0 = num("a_c0"), c14 = num("a_c14"), tau = num("a_tau") * 1e-9;
-    if ([r1, r2, c0, tau].every(isFinite)) {
-      const acc = 2 * tau * r1 * r2, tru = c0 - (isFinite(c14) ? c14 : acc);
-      $("a_acc").textContent = acc.toFixed(2); $("a_g").textContent = (c0 / acc).toFixed(0); $("a_car").textContent = isFinite(c14) && c14 > 0 ? (c0 / c14).toFixed(0) : "–";
-      $("a_eta").textContent = `${(2 * tru / r2 * 100).toFixed(1)}%, ${(2 * tru / r1 * 100).toFixed(1)}%`; $("a_n").textContent = sci(r1 * r2 / (2 * tru));
-      out.push(`A. 2τR₁R₂ = ${acc.toFixed(2)}/s ${isFinite(c14) ? `(${tr("측정", "measured")} ${c14})` : ""} · g⁽²⁾ = ${(c0 / acc).toFixed(0)} · η₁ ${(2 * tru / r2 * 100).toFixed(1)}%, η₂ ${(2 * tru / r1 * 100).toFixed(1)}% · ${tr("pair", "pairs")} ≈ ${sci(r1 * r2 / (2 * tru))}/s`);
-    }
-    // B
-    const rows = []; for (let i = 0; i < 6; i++) { const v = ["b_i", "b_r1", "b_r2", "b_c"].map(k => num(k + i)); if (v.every(isFinite)) rows.push({ i, v }); }
-    let k = NaN; const spX = [], spY = [];
-    if (rows.length >= 2) { const bg = rows[rows.length - 1].v;
-      rows.forEach((r, j) => { if (j === rows.length - 1) return; const x = r.v[2] - bg[2]; $("b_q" + r.i).textContent = x > 0 ? (r.v[3] / x * 100).toFixed(2) + "%" : "–"; if (x > 0) { spX.push(x); spY.push(r.v[3]); } });
-      const use = spX.map((x, j) => [x, spY[j]]).slice(0, 3); k = use.reduce((s, [x, y]) => s + x * y, 0) / use.reduce((s, [x]) => s + x * x, 0);
-      out.push(`B. ${tr("앞 세 단계로 원점을 지나는 직선", "line through 0 from the first three steps")}: C = ${(k * 100).toFixed(2)}% × (R₂ − bg)`); }
-    // C
-    const lasA = [], lasC = [];
-    for (let i = 0; i < 3; i++) { const a = num("c_r1" + i), b = num("c_r2" + i), cc = num("c_c" + i); if ([a, b, cc].every(isFinite)) { const acc = 2e-9 * a * b; $("c_a" + i).textContent = acc.toFixed(1); $("c_g" + i).textContent = (cc / acc).toFixed(2); lasA.push(acc); lasC.push(cc); } else { $("c_a" + i).textContent = "–"; $("c_g" + i).textContent = "–"; } }
-    if (lasA.length) out.push(`C. laser g⁽²⁾ = ${lasC.map((cc, i) => (cc / lasA[i]).toFixed(2)).join(", ")} (${tr("1이면 classical 빛", "1 means classical light")}; ${tr("Poisson noise ±1/√C", "Poisson noise ±1/√C")})`);
-    F = { lasA, lasC, spX, spY, k };
-    $("r11").textContent = out.join("\n");
-    paint(f);
-  }
-  document.querySelectorAll("#s12 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s12 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
 })();

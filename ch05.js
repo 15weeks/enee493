@@ -40,7 +40,7 @@ const D5 = CH05_DATA.sets;
   S.lam = +$("i1lam").value; S.inc = +$("i1inc").value; upd();
 })();
 
-/* ───────────── 10절: 3절 보정을 6월 10일 실제 초록 spectrum에 / §10 the §3 pixel → wavelength calibration on the real green spectrum of June 10 ───────────── */
+/* ───────────── 11절 A: 3절 보정을 6월 10일 실제 초록 spectrum에 / §11 part A: the §3 pixel → wavelength calibration on the real green spectrum of June 10 ───────────── */
 (function () {
   const G = D5.g_jun10, S = { D: CH05_DATA.cal.px_per_nm, ref: CH05_DATA.cal.ref_nm };
   const lamOf = px => S.ref - (px - CH05_DATA.cal.ref_px) / S.D;
@@ -65,8 +65,8 @@ const D5 = CH05_DATA.sets;
   S.D = +$("i3D").value; S.ref = +$("i3ref").value; upd();
 })();
 
-/* ── 3절 (2): mode 번호 맞춤 그림. 이론 = 교과서 예 (cv3m), 실험 = 6월 10일 초록 peak (cv3q, 위 그림의 D와 λ를 쓴다)
-   §3 (2) mode-number fit figure. Theory = textbook example (cv3m); lab = June 10 green peaks (cv3q, uses D and λ of the figure above) ── */
+/* ── 3절 (2): mode 번호 맞춤 그림, 교과서 예 (cv3m)
+   §3 (2) mode-number fit figure, textbook example (cv3m) ── */
 function fitFig(o) {
   const S = { as: "gap" }, qm = o.qmax;
   /* least squares 직선 λ = λ0 + q Δλ / least-squares line */
@@ -98,14 +98,10 @@ function fitFig(o) {
     paint(f);
   }
   bindSeg(o.seg, v => { S.as = v; upd(); });
-  (o.listen || []).forEach(id => $(id).addEventListener("input", upd));
   upd();
 }
 /* 이론: 교과서 예 peak 6개 (tools/ch05_theory_numbers.py) / theory: six textbook peaks */
 fitFig({ cv: "cv3m", read: "r3m", seg: "g3m", lams: () => [531.303, 531.438, 531.581, 531.856, 532.002, 532.420], Q: { gap: [0, 1, 2, 4, 5, 8], seq: [0, 1, 2, 3, 4, 5] }, MISS: [3, 6, 7], qmax: 8 });
-/* 실험: 6월 10일 초록, 보정으로 바꾼 peak wavelength (작은 것부터) / lab: June 10 green peaks from the calibration, shortest first */
-fitFig({ cv: "cv3q", read: "r3q", seg: "g3q", qmax: 10, MISS: [3, 4, 7, 8, 9], Q: { gap: [0, 1, 2, 5, 6, 10], seq: [0, 1, 2, 3, 4, 5] }, listen: ["i3D", "i3ref"],
-  lams: () => { const D = +$("i3D").value, ref = +$("i3ref").value; return D5.g_jun10.peaks.map(px => ref - (px - CH05_DATA.cal.ref_px) / D).sort((a, b) => a - b); } });
 
 /* ───────────── 4절: cavity mode와 gain / §4 cavity modes and gain ───────────── */
 (function () {
@@ -138,7 +134,7 @@ fitFig({ cv: "cv3q", read: "r3q", seg: "g3q", qmax: 10, MISS: [3, 4, 7, 8, 9], Q
   S.nL = +$("i4nL").value; S.gw = +$("i4gw").value; S.pump = +$("i4p").value; upd();
 })();
 
-/* ───────────── 12절: 보라 GaN diode, threshold 아래와 위 (8월 26일) / §12 violet GaN diode below and above threshold (Aug 26) ───────────── */
+/* ───────────── 11절 B: 보라 GaN diode, threshold 아래와 위 (8월 26일) / §11 part B: violet GaN diode below and above threshold (Aug 26) ───────────── */
 (function () {
   const S = { D: 122.8, show: "both" };
   const sp = CH05_DATA.v24_spacing_px;
@@ -161,25 +157,18 @@ fitFig({ cv: "cv3q", read: "r3q", seg: "g3q", qmax: 10, MISS: [3, 4, 7, 8, 9], Q
   S.D = +$("i5D").value; upd();
 })();
 
-/* ───────────── 5절: resolution, slit 상으로 본 mode 빗 (이론 = Gaussian model cvRT, 실험 = 측정한 slit 상과 실제 data cvRS) / §5 resolution, a mode comb seen through the slit image (theory = Gaussian model cvRT; lab = measured slit image and real data cvRS) ───────────── */
+/* ───────────── 6절: resolution, Gaussian slit 상으로 본 mode 빗 (model) / §6 resolution, a mode comb seen through a Gaussian slit image (model) ───────────── */
 function combFig(o) {
-  /* 8월 26일 zeroth order 상 (Green5 000 T=20.csv) pixel 500–513, 최대 = 1, 반 높이 폭 7.62 px (tools/ch05_theory_numbers.py)
-     zeroth-order slit image of 26 Aug (Green5 000 T=20.csv), pixels 500–513, max = 1, FWHM 7.62 px */
-  const SLIT = [0, 0.02, 0.235, 0.54, 0.568, 0.583, 0.768, 1, 0.977, 0.827, 0.612, 0.382, 0.179, 0.001], OFF = -7, W0 = 7.62;
-  const PRE = o.PRE || {};
-  const S = { pre: o.pre0 || null, m: o.m, dl: o.dl, w: o.w, D: o.D, st: 3, real: !!o.real, grow: 1 };
-  const HW = 80, REACH = o.gauss ? 2.2 : 8 / W0;
-  /* 반 높이 폭을 wd로 맞춘 slit 상: Gaussian model 또는 측정한 모양 / the slit image with FWHM wd: Gaussian model or the measured shape */
-  function g(x, wd) {
-    if (o.gauss) return Math.exp(-4 * Math.LN2 * x * x / (wd * wd));
-    const u = x * W0 / wd - OFF, i = Math.floor(u); if (i < 0 || i >= SLIT.length - 1) return 0; return SLIT[i] + (u - i) * (SLIT[i + 1] - SLIT[i]);
-  }
+  const S = { m: o.m, dl: o.dl, w: o.w, D: o.D, st: 3, grow: 1 };
+  const HW = 80, REACH = 2.2;
+  /* 반 높이 폭이 wd인 Gaussian slit 상 / Gaussian slit image with FWHM wd */
+  const g = (x, wd) => Math.exp(-4 * Math.LN2 * x * x / (wd * wd));
   const spc = () => S.m * S.D * S.dl;
   /* 끝없는 빗의 합 (선은 k·ΔX에) / sum of an endless comb with lines at k·ΔX */
   function comb(x, wd) { const s = spc(), reach = REACH * wd + 1; let v = 0; for (let k = Math.floor((x - reach) / s); k <= Math.ceil((x + reach) / s); k++) v += g(x - k * s, wd); return v; }
   function contrast() { const s = spc(); let mx = -1, mn = 1e9; for (let i = 0; i <= 240; i++) { const v = comb(i / 240 * s, S.w); mx = Math.max(mx, v); mn = Math.min(mn, v); } return (mx - mn) / (mx + mn); }
   const f = fig("cv" + o.p, w => (w >= 640 ? 336 : 350), (ctx, w, h, c) => {
-    const box = { l: 46, t: 44, w: w - 62, h: h - 110 }, s = spc(), P = S.pre ? PRE[S.pre] : null, col_ = wlColor(P ? P.nm : o.nm), wd = S.st === 2 ? S.w * (0.06 + 0.94 * S.grow) : S.w;
+    const box = { l: 46, t: 44, w: w - 62, h: h - 110 }, s = spc(), col_ = wlColor(o.nm), wd = S.st === 2 ? S.w * (0.06 + 0.94 * S.grow) : S.w;
     const { X, Y } = axes(ctx, c, box, [-HW, HW], [0, 1.18], { xt: niceTicks(-HW, HW, 8, v => v.toFixed(0)), yt: [0, 0.5, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("pixel (가운데 mode에서)", "pixel (from the centre mode)") });
     txt(ctx, tr("세기 (최대 = 1)", "intensity (max = 1)"), box.l, box.t - 24, { color: c.muted, size: 11.5 });
     /* 위쪽 wavelength 눈금: x/(mD) nm / wavelength ticks on top: x/(mD) nm */
@@ -187,13 +176,6 @@ function combFig(o) {
     niceTicks(-nmMax, nmMax, 6, v => (v > 0 ? "+" : "") + v.toFixed(2)).forEach(([v, lab]) => { const x = X(v * S.m * S.D); line(ctx, [[x, box.t], [x, box.t - 5]], c.muted, 1); txt(ctx, lab, x, box.t - 8, { color: c.muted, size: 10, align: "center", mono: true }); });
     txt(ctx, tr("Δλ (nm) →", "Δλ (nm) →"), box.l + box.w, box.t - 24, { color: c.muted, size: 10.5, align: "right" });
     clipBox(ctx, box);
-    if (S.real && P) { /* 실제 data (회색) / the real data (grey) */
-      const y = D5[P.set].y, seg = []; let mx = 0;
-      for (let px = P.px - HW; px <= P.px + HW; px++) mx = Math.max(mx, y[px]);
-      for (let px = P.px - HW; px <= P.px + HW; px++) seg.push([X(px - P.px), Y(y[px] / mx)]);
-      ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = c.line; ctx.beginPath(); ctx.moveTo(X(-HW), Y(0)); seg.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(X(HW), Y(0)); ctx.closePath(); ctx.fill(); ctx.restore();
-      line(ctx, seg, c.muted, 1.2);
-    }
     const k0 = Math.ceil(-HW / s) - 1, k1 = Math.floor(HW / s) + 1;
     if (S.st === 1) for (let k = k0; k <= k1; k++) line(ctx, [[X(k * s), Y(0)], [X(k * s), Y(1)]], col_, 2.4);
     if (S.st >= 2) for (let k = k0; k <= k1; k++) { const pts = []; for (let i = 0; i <= 120; i++) { const x = k * s + (i / 60 - 1) * REACH * wd; pts.push([X(x), Y(g(x - k * s, wd))]); } ctx.save(); ctx.globalAlpha = S.st === 2 ? 0.95 : 0.45; line(ctx, pts, col_, S.st === 2 ? 1.8 : 1.2); ctx.restore(); }
@@ -204,17 +186,14 @@ function combFig(o) {
     ctx.restore();
     /* 장치 폭 w를 가운데에 표시 / mark the instrument width w at the centre */
     line(ctx, [[X(-S.w / 2), Y(0.5)], [X(S.w / 2), Y(0.5)]], c.fa, 2.4);
-    const leg = tr("빨간 막대 = slit 상 폭 w", "red bar = slit-image width w") + (o.gauss ? tr(" · model: Gaussian slit 상, 같은 세기의 mode", " · model: Gaussian slit image, equal modes") : "") +
-      (S.real && P ? (S.pre === "v" ? tr(" · 회색 = 실제 data: 8월 26일, 24 mA, 2차", " · grey = real data: 26 Aug, 24 mA, second order") : tr(" · 회색 = 실제 data: 6월 10일 초록, 1차", " · grey = real data: 10 June green, first order")) : "");
-    txt(ctx, leg, box.l, h - 22, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("빨간 막대 = slit 상 폭 w · model: Gaussian slit 상, 같은 세기의 mode", "red bar = slit-image width w · model: Gaussian slit image, equal modes"), box.l, h - 22, { color: c.muted, size: 10.5 });
     txt(ctx, `m = ${S.m} · ΔX = ${s.toFixed(1)} px · w = ${S.w.toFixed(2)} px`, box.l, h - 5, { color: c.ink, size: 11, mono: true, w: "600" });
   });
   const verdict = k => (k > 0.9 ? tr("갈라진 peak", "separate peaks") : k > 0.5 ? tr("갈라지지만 사이가 0까지 가지 않음", "resolved, dips not down to zero") : k > 0.1 ? tr("작은 물결뿐", "only a ripple") : tr("합쳐짐", "merged"));
   function upd(repaint = true) {
     const s = spc(), k = contrast(), di = S.w / (S.m * S.D);
-    const img = o.gauss ? tr("Gaussian slit 상", "a Gaussian slit image") : tr("측정한 slit 상", "the measured slit image");
     const step = { 1: tr("1단계 · 가는 선: mode가 ΔX마다 하나씩 (폭 0으로 그림).", "Step 1 · Sharp lines: one mode every ΔX (drawn with zero width)."),
-      2: tr(`2단계 · 선마다 ${img}(반 높이 폭 w)으로 바꾼다: camera가 가는 선 하나를 보는 모양.`, `Step 2 · Each line is replaced by ${img} (FWHM w): how the camera sees one sharp line.`),
+      2: tr("2단계 · 선마다 Gaussian slit 상(반 높이 폭 w)으로 바꾼다: camera가 가는 선 하나를 보는 모양.", "Step 2 · Each line is replaced by a Gaussian slit image (FWHM w): how the camera sees one sharp line."),
       3: tr("3단계 · 합 = camera가 보는 신호.", "Step 3 · The sum = the signal the camera records.") }[S.st];
     $("r" + o.p).textContent = `${step}\nΔX = m D Δλ = ${S.m} × ${S.D.toFixed(1)} × ${S.dl.toFixed(4)} = ${s.toFixed(1)} px · w = ${S.w.toFixed(2)} px → ΔX/w = ${(s / S.w).toFixed(2)} · contrast = ${k.toFixed(2)}: ${verdict(k)}\n` +
       tr(`장치 폭 δλ = w/(mD) = ${di.toFixed(3)} nm, mode 간격 ${S.dl.toFixed(4)} nm`, `Instrument width δλ = w/(mD) = ${di.toFixed(3)} nm, mode spacing ${S.dl.toFixed(4)} nm`);
@@ -223,26 +202,18 @@ function combFig(o) {
   let raf = 0;
   function grow() { cancelAnimationFrame(raf); if (REDUCED || S.st === 1) { S.grow = 1; paint(f); return; } S.grow = 0; const t0 = performance.now();
     const loop = t => { S.grow = Math.min(1, (t - t0) / 900); paint(f); if (S.grow < 1) raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); }
-  const setR = (rid, v, txt_) => { $(rid).value = v; $(rid.replace(/^i/, "o")).textContent = txt_; };
   const fmts = { dl: v => v.toFixed(4) + " nm", w: v => v.toFixed(2) + " px", D: v => v.toFixed(1) + " px/nm" };
   bindRange("i" + o.p + "dl", "o" + o.p + "dl", fmts.dl, v => { S.dl = v; upd(); });
   bindRange("i" + o.p + "w", "o" + o.p + "w", fmts.w, v => { S.w = v; upd(); });
   bindRange("i" + o.p + "D", "o" + o.p + "D", fmts.D, v => { S.D = v; upd(); });
   bindSeg("g" + o.p + "m", v => { S.m = +v; upd(); });
   bindSeg("g" + o.p + "st", v => { S.st = +v; upd(); grow(); });
-  if (o.PRE) bindSeg("g" + o.p + "pre", v => { const P = PRE[v]; S.pre = v; S.dl = P.dl; S.D = P.D; S.m = P.m; S.w = P.w;
-    setR("i" + o.p + "dl", P.dl, fmts.dl(P.dl)); setR("i" + o.p + "w", P.w, fmts.w(P.w)); setR("i" + o.p + "D", P.D, fmts.D(P.D));
-    document.querySelectorAll("#g" + o.p + "m button").forEach(b => setPressed(b, +b.dataset.v === P.m)); upd(); });
-  if (o.real) $(o.real).addEventListener("click", e => { S.real = !S.real; setPressed(e.currentTarget, S.real); e.currentTarget.textContent = S.real ? tr("실제 data 켜짐", "Real data on") : tr("실제 data 꺼짐", "Real data off"); upd(); });
   S.dl = +$("i" + o.p + "dl").value; S.w = +$("i" + o.p + "w").value; S.D = +$("i" + o.p + "D").value; upd();
 }
-/* 이론: 교과서 숫자 (w = 8 px, D = 100 px/nm, 0.5 mm diode의 Δλ = 0.0656 nm) / theory: textbook numbers */
-combFig({ p: "RT", gauss: true, nm: 405, m: 1, dl: 0.0656, w: 8, D: 100 });
-/* 실험: 8월 26일 보라와 6월 10일 초록, 측정한 slit 상 / lab: violet of 26 Aug and green of 10 June, measured slit image */
-combFig({ p: "RS", real: "bRSreal", pre0: "v", m: 2, dl: 0.0774, w: 7.62, D: 122.8,
-  PRE: { v: { dl: 0.0774, D: 122.8, m: 2, w: 7.62, set: "v_24", px: 712, nm: 404.4 }, g: { dl: 0.143, D: 81.5, m: 1, w: 6.3, set: "g_jun10", px: 756, nm: 531.5 } } });
+/* 교과서 숫자 (w = 8 px, D = 100 px/nm, 0.5 mm diode의 Δλ = 0.0656 nm) / textbook numbers */
+combFig({ p: "RT", nm: 405, m: 1, dl: 0.0656, w: 8, D: 100 });
 
-/* ───────────── 6절: spectrum → interference fringe의 되살아남, 이론 model (같은 간격 mode, Gaussian envelope) / §6 spectrum → fringe revivals, theory model (evenly spaced modes, Gaussian envelope) ───────────── */
+/* ───────────── 7절: spectrum → interference fringe의 되살아남, 이론 model (같은 간격 mode, Gaussian envelope) / §7 spectrum → fringe revivals, theory model (evenly spaced modes, Gaussian envelope) ───────────── */
 (function () {
   const S = { dl: 0.14, N: 6 }, L0 = 532;
   /* mode q의 (wavelength nm, 세기) / (wavelength nm, intensity) of each mode */
@@ -268,36 +239,7 @@ combFig({ p: "RS", real: "bRSreal", pre0: "v", m: 2, dl: 0.0774, w: 7.62, D: 122
   S.dl = +$("i6m").value; S.N = +$("i6n").value; upd();
 })();
 
-/* ───────────── 10절: 6월 10일 실제 초록 spectrum으로 본 되살아남 (6절 이론) / §10 fringe revivals from the real green spectrum of June 10 (theory in §6) ───────────── */
-(function () {
-  const G = D5.g_jun10, S = { D: CH05_DATA.cal.px_per_nm };
-  function vis(z) {
-    // peak의 위치와 높이만 쓴다 (spectrometer 분해능 때문에 넓어진 모양은 빼고)
-    // Use only peak positions and heights (drop the width added by the spectrometer's resolution)
-    let re = 0, im = 0, tot = 0;
-    G.peaks.forEach(px => { const I = G.y[px], lam = (CH05_DATA.cal.ref_nm - (px - CH05_DATA.cal.ref_px) / S.D) * 1e-9, p = 4 * Math.PI * z * 1e-3 / lam; re += I * Math.cos(p); im += I * Math.sin(p); tot += I; });
-    return Math.hypot(re, im) / tot;
-  }
-  let firstRev = null;
-  const f = fig("cv6", w => (w >= 640 ? 250 : 260), (ctx, w, h, c) => {
-    const box = { l: 46, t: 24, w: w - 62, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [0, 4], [0, 1.05], { xt: [0, 1, 2, 3, 4].map(v => [v, v + ""]), yt: [0, 0.5, 1], xlabel: tr("거울 이동 z (mm)", "mirror displacement z (mm)"), ylabel: "visibility" });
-    const pts = []; let best = [0, 0];
-    for (let i = 0; i <= 400; i++) { const z = i / 100, v = vis(z); pts.push([X(z), Y(v)]); if (z > 0.3 && v > best[1]) best = [z, v]; }
-    firstRev = best;
-    ctx.save(); ctx.fillStyle = c.okwash; ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.lineTo(X(4), Y(0)); ctx.lineTo(X(0), Y(0)); ctx.closePath(); ctx.fill(); ctx.restore();
-    line(ctx, pts, c.ok, 2);
-    dot(ctx, X(best[0]), Y(best[1]), 5, c.miss, c.ink); txt(ctx, `${best[0].toFixed(2)} mm`, X(best[0]) + 8, Y(best[1]) - 6, { color: c.ink, size: 11, w: "700" });
-  });
-  function upd() {
-    paint(f);
-    $("r6").textContent = `${tr("6월 10일 초록 spectrum을 Fourier 변환한 visibility", "Visibility from the Fourier transform of the June 10 green spectrum")} (${S.D.toFixed(1)} px/nm)\n` +
-      `${tr("0.3 mm 너머 가장 큰 되살아남", "largest revival beyond 0.3 mm")}: z = ${firstRev[0].toFixed(2)} mm, V = ${firstRev[1].toFixed(2)} · ${tr("Lab 1.1에서 측정한 간격과 비교해 어느 보정이 맞는지 정한다", "compare with the spacing measured in Lab 1.1 to decide which calibration is right")}`;
-  }
-  bindRange("i6D", "o6D", v => v.toFixed(1) + " px/nm", v => { S.D = v; upd(); });
-  S.D = +$("i6D").value; upd();
-})();
-/* ───────────── 7절: 시간으로 보기, 왕복마다 되풀이되는 빛 / §7 the time picture, light that repeats every round trip ───────────── */
+/* ───────────── 8절: 시간으로 보기, 왕복마다 되풀이되는 빛 / §8 the time picture, light that repeats every round trip ───────────── */
 (function () {
   /* λ와 Δλ (nm), 교과서 예: 0.14 nm 간격의 초록 빗, 4절의 0.5 mm diode (n = 2.5). T = λ²/(cΔλ) (tools/ch05_theory_numbers.py)
      λ and Δλ (nm), textbook examples: a green comb with 0.14 nm spacing and the 0.5 mm diode of §4 (n = 2.5) */
@@ -366,38 +308,37 @@ combFig({ p: "RS", real: "bRSreal", pre0: "v", m: 2, dl: 0.0774, w: 7.62, D: 122
 })();
 
 
-/* ───────────── 13절: data 분석 (보정, L–I) / §13 data analysis (calibration, L–I) ───────────── */
+/* ───────────── 5절: threshold와 L–I 곡선. 1장 2절의 model diode (I_th = 30 mA, η_s = 1 mW/mA), 숫자는 tools/ch05_theory_numbers.py
+   §5 threshold and the L–I curve: the model diode of chapter 1 §2 ───────────── */
 (function () {
-  const num = id => parseFloat($(id).value);
-  let F = null;
-  const f = fig("cv11", w => (w >= 640 ? 240 : 240), (ctx, w, h, c) => {
-    if (!F) return;
-    const box = { l: 50, t: 20, w: w - 66, h: h - 56 }, xm = Math.max(...F.I) * 1.05, ym = Math.max(...F.P) * 1.15;
-    const { X, Y } = axes(ctx, c, box, [0, xm], [0, ym], { xt: niceTicks(0, xm, 5, v => v.toFixed(0)), yt: niceTicks(0, ym, 4, v => +v.toFixed(2) + ""), xlabel: tr("전류 I (mA)", "current I (mA)"), ylabel: "P (mW)" });
-    if (isFinite(F.ith)) line(ctx, [[X(F.ith), Y(0)], [X(xm), Y(F.m * (xm - F.ith))]], c.sig, 1.8);
-    F.I.forEach((x, i) => dot(ctx, X(x), Y(F.P[i]), 5, F.use[i] ? c.miss : c.line, c.ink));
-    if (isFinite(F.ith)) { line(ctx, [[X(F.ith), Y(0)], [X(F.ith), Y(ym)]], c.fa, 1, [4, 3]); txt(ctx, "I_th", X(F.ith) + 4, box.t + 12, { color: c.fa, size: 11, w: "700", mono: true }); }
+  /* 자발 방출은 threshold까지 1 mA당 0.5 µW, 그 위에서는 고정 (carrier 밀도가 고정되므로)
+     spontaneous glow 0.5 µW per mA up to threshold, clamped above (the carrier density is clamped) */
+  const ITH = 30, ETA = 1.0, KSP = 0.0005, PTS = [[32, 2.0], [36, 6.0]];
+  const S = { I: 24, log: false };
+  const Pof = I => KSP * Math.min(I, ITH) + ETA * Math.max(0, I - ITH);
+  const f = fig("cvLI", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
+    const box = { l: 58, t: 22, w: w - 74, h: h - 60 }, lg = S.log, yv = p => (lg ? Math.log10(Math.max(p, 1e-4)) : p);
+    const { X, Y } = axes(ctx, c, box, [0, 40], lg ? [-4, 1.2] : [0, 11], { xt: [0, 10, 20, 30, 40].map(v => [v, String(v)]),
+      yt: lg ? [[-4, "0.0001"], [-3, "0.001"], [-2, "0.01"], [-1, "0.1"], [0, "1"], [1, "10"]] : [0, 2, 4, 6, 8, 10], xlabel: tr("전류 I (mA)", "current I (mA)"), ylabel: lg ? tr("P (mW, log 눈금)", "P (mW, log scale)") : "P (mW)" });
+    const pts = []; for (let i = 0; i <= 400; i++) { const I = i / 10; pts.push([X(I), Y(yv(Pof(I)))]); }
+    line(ctx, pts, c.vio, 2.4);
+    /* 두 점을 지나는 직선을 power 0까지 (linear 눈금에서만, 곡선 위에) / the line through the two points down to zero power (linear scale only, over the curve) */
+    if (!lg) { line(ctx, [[X(ITH), Y(0)], [X(40), Y(ETA * (40 - ITH))]], c.fa, 1.6, [6, 4]); dot(ctx, X(ITH), Y(0), 4.5, c.fa, c.ink); }
+    PTS.forEach(([I, P]) => dot(ctx, X(I), Y(yv(P)), 5, c.miss, c.ink));
+    line(ctx, [[X(ITH), box.t], [X(ITH), box.t + box.h]], c.fa, 1, [3, 3]);
+    txt(ctx, "I_th = 30 mA", X(ITH) - 6, box.t + 12, { color: c.fa, size: 11, w: "700", align: "right", mono: true });
+    line(ctx, [[X(S.I), box.t], [X(S.I), box.t + box.h]], c.ink, 1, [2, 3]);
+    dot(ctx, X(S.I), Y(yv(Pof(S.I))), 6, c.sig, c.ink);
   });
   function upd() {
-    // A. 보정 / calibration
-    const x0 = num("a_x0"), x1 = num("a_x1"), D = x1 - x0;
-    $("a_D").textContent = isFinite(D) ? Math.abs(D).toFixed(1) + " px/nm" : "–";
-    // B. mode 간격과 cavity 길이 / mode spacing and cavity length
-    const lam = num("b_lam"), dp = num("b_dp"), Dc = num("b_D") * num("b_m"), n = num("b_n"), dl = dp / Dc, L = lam * lam / (2 * n * dl) * 1e-6;
-    $("b_dl").textContent = isFinite(dl) ? dl.toFixed(4) + " nm" : "–"; $("b_L").textContent = isFinite(L) ? (L * 1e3).toFixed(0) + " µm" : "–"; $("b_z").textContent = isFinite(dl) ? (lam * lam / (2 * dl) * 1e-6).toFixed(2) + " mm" : "–";
-    // C. L–I: 위쪽 점들로 직선, threshold = 절편 / L–I: line through the upper points, threshold = intercept
-    const I = [], P = []; for (let i = 0; i < 8; i++) { const a = num("c_i" + i), b = num("c_p" + i); if (isFinite(a) && isFinite(b)) { I.push(a); P.push(b); } }
-    const pmax = Math.max(...P), use = P.map(p => p > 0.15 * pmax);
-    const xs = I.filter((_, i) => use[i]), ys = P.filter((_, i) => use[i]);
-    if (xs.length >= 2) {
-      const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
-      let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
-      const m = sxy / sxx, ith = mx - my / m; F = { I, P, use, m, ith };
-      $("r11").textContent = `${tr("최대의 15%가 넘는 점으로 직선", "line through points above 15% of max")}: P = ${m.toFixed(3)} mW/mA × (I − ${ith.toFixed(1)} mA) → I_th = ${ith.toFixed(1)} mA, slope efficiency ${m.toFixed(3)} mW/mA`;
-    }
+    const P = Pof(S.I), above = S.I > ITH, ps = P < 0.1 ? (P * 1000).toFixed(1) + " µW" : P.toFixed(2) + " mW";
+    $("rLI").textContent = tr(`I = ${S.I.toFixed(1)} mA: P = ${ps} → ${above ? "threshold 위: 더 넣은 전류가 stimulated emission이 된다. spectrum은 강한 mode 몇 개" : "threshold 아래: spontaneous emission의 약한 빛뿐. spectrum은 넓고 고른 약한 빗"}`,
+      `I = ${S.I.toFixed(1)} mA: P = ${ps} → ${above ? "above threshold: the extra current feeds stimulated emission; the spectrum shows a few strong modes" : "below threshold: only the weak spontaneous glow; the spectrum is a broad, even, weak comb"}`) + "\n" +
+      tr(`예제의 두 점 (32 mA, 2.0 mW), (36 mA, 6.0 mW) → η_s = 1.0 mW/mA, 직선은 30 mA에서 power 0 · I/I_th = ${(S.I / ITH).toFixed(2)} (4절 그림의 pump)`,
+        `Example points (32 mA, 2.0 mW), (36 mA, 6.0 mW) → η_s = 1.0 mW/mA, the line reaches zero power at 30 mA · I/I_th = ${(S.I / ITH).toFixed(2)} (the pump of the §4 figure)`);
     paint(f);
   }
-  document.querySelectorAll("#s13 input").forEach(el => el.addEventListener("input", upd));
-  $("b11reset").addEventListener("click", () => { document.querySelectorAll("#s13 input").forEach(el => { el.value = el.defaultValue; }); upd(); });
-  upd();
+  bindRange("iLIi", "oLIi", v => v.toFixed(1) + " mA", v => { S.I = v; upd(); });
+  bindSeg("gLIs", v => { S.log = v === "log"; upd(); });
+  S.I = +$("iLIi").value; upd();
 })();

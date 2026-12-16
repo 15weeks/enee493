@@ -72,3 +72,29 @@ for x in (10, 1, 0.1):
     print(f"§8 figure: pump × {x}: true {t:.1f}/s, accidental {a:.3g}/s, CAR = (t + a)/a = {(t + a)/a:.1f}, C = {t + a:.1f}/s")
 g = 100
 print(f"§8: g2 = {g} from a beam bright only a fraction f = 1/g = {100/g:.2f}% of the time (dark {100 - 100/g:.2f}%)")
+
+print("\n=== 6. 실험 절에만 있던 일반 이론을 이론 절로 (2026-12-16, DP Teaching msgs 743/745): 교과서 숫자 ===")
+print("=== 6. general theory that lived only in the lab sections, moved into theory (2026-12-16): textbook numbers ===")
+# 4절: pump polarization이 1% 남으면 / §4: 1% of the pump left in the extraordinary direction
+print(f"§4: 1% of the pump left extraordinary at φ = 45° → {1000*0.01:.0f} pairs/s of 1000 → extinction ≤ {1000/(1000*0.01):.0f}")
+# 6절: 약한 laser, 세 power / §6: attenuated laser at three powers
+for r1, r2 in ((1.0e5, 5.0e4), (2.0e5, 1.0e5), (4.0e5, 2.0e5)):
+    c = 2e-9 * r1 * r2
+    print(f"§6 laser: R1 = {r1:.1e}, R2 = {r2:.1e}, R1R2 = {r1*r2:.1e} → C = 2τR1R2 = {c:.0f}/s, g2 = 1 (Poisson ±√C = ±{math.sqrt(c):.1f})")
+print("§6 laser: slope of C against R1R2 = 2τ = 2 ns")
+# 6절: 1초에 센 우연의 흔들림, 100초 평균 / §6: Poisson scatter of the accidentals in 1 s, and over 100 s
+print(f"§6: 10/s counted for 1 s → ±√10 = ±{math.sqrt(10):.2f}; over 100 s: {10*100} ± {math.sqrt(1000):.1f} counts → {10:.1f} ± {math.sqrt(1000)/100:.2f} /s")
+# 7절: 배경이 있는 singles로 C ∝ P 확인 / §7: testing C ∝ P when the singles carry background
+bg, R2pair, C1 = 5000, 45000, 900
+for x in (1, 0.5):
+    R2 = R2pair * x + bg; C = C1 * x
+    print(f"§7: pump × {x}: R2 = {R2:.0f} (bg {bg}), C = {C:.0f}; C/R2 = {C/R2*100:.2f}%, C/(R2 − bg) = {C/(R2-bg)*100:.2f}%")
+
+print("\n=== 7. 13절 문제의 답 / answers to the §13 questions ===")
+for p in (5e9, 2e10, 8e10):
+    print(f"Q1: R1R2 = {p:.0e} → C = 2τR1R2 = {2e-9*p:.0f}/s")
+r1, r2 = 8.0e4, 2.5e4
+print(f"Q2: R1 = {r1:.1e}, R2 = {r2:.1e}: τR1R2 = {1e-9*r1*r2:.1f}, 2τR1R2 = {2e-9*r1*r2:.1f} /s → 4.0 measured means ±1 ns (2 ns in total)")
+# Q7: §7 예에서 pump × x: true 1000x, acc 10x² → CAR = 1 + 100/x / §7 example at pump × x
+x = 100 / 999
+print(f"Q7: CAR = 1 + 100/x ≥ 1000 → x ≤ {x:.4f} (about 10× lower pump); C = {1000*x + 10*x*x:.1f}/s (was 1010)")
