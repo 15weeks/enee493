@@ -485,3 +485,53 @@ const sci2 = v => (v === 0 ? "0" : v >= 0.01 ? v.toFixed(v >= 0.1 ? 3 : 4) : sci
   bindSeg("gMI", v => { S.set = v; upd(); });
   upd();
 })();
+
+/* ───────────── 12절 2주차: 실제 shot noise 기록 (3장 실험 부분 보관본의 그림을 옮김) / §12 week 2: the real shot-noise record (figure moved from the archived chapter 3 lab part) ───────────── */
+/* 2주차 기록의 vector 그림 (EMF)에서 읽은 0.5 s bin 100개 (±2 count). tools/ch03_theory_numbers.py가 같은지 확인한다
+   100 bins of 0.5 s read from the vector chart (EMF) of the week-2 record (±2 counts); tools/ch03_theory_numbers.py checks this table */
+const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 1961, 1950, 1975, 1917, 1885, 1931, 1989, 1953, 1915, 1974, 2041, 2018, 1884, 1940, 1942, 1992, 1993, 1993, 1984, 1964, 1952, 1931, 1969, 1925, 1915, 2009, 1994, 1963, 1898, 2001, 1975, 1945, 2001, 1917, 1974, 1909, 1974, 1979, 2002, 2011, 1888, 1984, 1953, 1993, 1909, 2037, 1937, 1968, 1909, 1918, 1997, 1971, 1907, 1984, 1925, 1903, 1936, 1933, 1999, 1954, 2022, 1927, 1874, 1813, 1885, 1905, 1951, 1923, 1998, 1935, 2011, 1983, 1979, 2032, 1932, 1952, 1909, 1925, 1897, 1950, 1834, 1912, 1875, 1881, 1995, 1877, 1908, 1897, 1922];
+(function () {
+  const S = { k: SN35.length, sim: false, tAcc: 0 }, NB = SN35.length;
+  const rng = makeRng(3535), MU = SN35.reduce((a, b) => a + b, 0) / NB;
+  const SIM = Array.from({ length: NB }, () => poisson(rng, MU));
+  const stats = a => { const n = a.length; if (n < 2) return { m: n ? a[0] : NaN, v: NaN }; const m = a.reduce((x, y) => x + y, 0) / n; return { m, v: a.reduce((x, y) => x + (y - m) ** 2, 0) / (n - 1) }; };
+  const Y0 = 1780, Y1 = 2080;
+  const f = fig("cvSN", w => (w >= 640 ? 300 : 520), (ctx, w, h, c) => {
+    const wide = w >= 640;
+    const A = wide ? { l: 58, t: 26, w: w * 0.64 - 70, h: h - 66 } : { l: 58, t: 26, w: w - 74, h: 250 };
+    const B = wide ? { l: w * 0.64 + 26, t: 26, w: w * 0.36 - 40, h: h - 66 } : { l: 58, t: 330, w: w - 74, h: h - 370 };
+    const shown = SN35.slice(0, S.k), st = stats(shown), sd = Math.sqrt(MU);
+    const g = axes(ctx, c, A, [0, NB + 1], [Y0, Y1], { xt: [0, 20, 40, 60, 80, 100].map(v => [v, String(v)]), yt: [1800, 1850, 1900, 1950, 2000, 2050].map(v => [v, String(v)]), xlabel: tr("측정 번호 (bin 0.5 s)", "measurement # (0.5 s bins)"), ylabel: tr("count / bin", "counts per bin") });
+    ctx.save(); ctx.fillStyle = c.sigwash; ctx.fillRect(A.l, g.Y(MU + sd), A.w, g.Y(MU - sd) - g.Y(MU + sd)); ctx.restore();
+    line(ctx, [[A.l, g.Y(MU)], [A.l + A.w, g.Y(MU)]], c.sig, 1.2, [5, 4]);
+    if (S.sim) line(ctx, SIM.map((v, i) => [g.X(i + 1), g.Y(v)]), c.muted, 1.2, [3, 2]);
+    if (shown.length) { line(ctx, shown.map((v, i) => [g.X(i + 1), g.Y(v)]), wlColor(532), 1.6); shown.forEach((v, i) => dot(ctx, g.X(i + 1), g.Y(v), 2.2, Math.abs(v - MU) <= sd ? c.ok : c.miss)); }
+    txt(ctx, tr("띠 = n̄ ± √n̄", "band = n̄ ± √n̄"), A.l + A.w - 4, g.Y(MU + sd) - 5, { color: c.sig, size: 10.5, align: "right", w: "600" });
+    if (S.sim) txt(ctx, tr("회색 점선 = 같은 평균의 Poisson simulation", "grey dashed = Poisson simulation, same mean"), A.l + 4, A.t - 8, { color: c.muted, size: 10.5 });
+    /* 오른쪽: histogram (가로 막대)과 폭 √n̄의 Gaussian / right: histogram (horizontal bars) and the Gaussian of width √n̄ */
+    const bw = 20, nbins = Math.round((Y1 - Y0) / bw), cnt = new Array(nbins).fill(0), cs = new Array(nbins).fill(0);
+    shown.forEach(v => { const j = Math.floor((v - Y0) / bw); if (j >= 0 && j < nbins) cnt[j]++; });
+    if (S.sim) SIM.forEach(v => { const j = Math.floor((v - Y0) / bw); if (j >= 0 && j < nbins) cs[j]++; });
+    const xm = 28, h2 = axes(ctx, c, B, [0, xm], [Y0, Y1], { xt: [0, 10, 20].map(v => [v, String(v)]), yt: [], xlabel: tr("bin 수", "number of bins") });
+    cnt.forEach((n, j) => { if (!n) return; ctx.save(); ctx.fillStyle = c.ok; ctx.globalAlpha = 0.55; ctx.fillRect(B.l, h2.Y(Y0 + (j + 1) * bw), h2.X(n) - B.l, h2.Y(Y0 + j * bw) - h2.Y(Y0 + (j + 1) * bw) - 1); ctx.restore(); });
+    if (S.sim) cs.forEach((n, j) => { if (!n) return; ctx.save(); ctx.strokeStyle = c.muted; ctx.setLineDash([3, 2]); ctx.strokeRect(B.l, h2.Y(Y0 + (j + 1) * bw), h2.X(n) - B.l, h2.Y(Y0 + j * bw) - h2.Y(Y0 + (j + 1) * bw) - 1); ctx.restore(); });
+    const gp = []; for (let i = 0; i <= 120; i++) { const y = Y0 + (Y1 - Y0) * i / 120, ge = S.k * bw / (sd * Math.sqrt(2 * Math.PI)) * Math.exp(-((y - MU) ** 2) / (2 * MU)); gp.push([h2.X(Math.min(ge, xm)), h2.Y(y)]); }
+    line(ctx, gp, c.sig, 2);
+    txt(ctx, tr("파랑 = 폭 √n̄인 Gaussian", "blue = Gaussian, width √n̄"), B.l + 4, B.t - 8, { color: c.sig, size: 10.5 });
+  });
+  const pl = playLoop(f, $("bSNplay"), dt => {
+    if (REDUCED) { S.k = NB; upd(false); return false; }
+    if (S.k >= NB) { S.k = 0; S.tAcc = 0; }
+    S.tAcc += dt; const add = Math.floor(S.tAcc * 20); if (add > 0) { S.tAcc -= add / 20; S.k = Math.min(NB, S.k + add); }
+    upd(false); return S.k < NB;
+  }, [tr("▶ 기록 다시 보기", "▶ Replay the record"), tr("❚❚ 멈춤", "❚❚ Pause")]);
+  function upd(repaint = true) {
+    const st = stats(SN35.slice(0, S.k)), sm = stats(SIM);
+    let s = S.k >= 2 ? tr(`처음 ${S.k}개 bin: 평균 ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/평균 = ${(st.v / st.m).toFixed(2)} (Poisson이면 1; 100개면 ±0.14)`, `First ${S.k} bins: mean ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/mean = ${(st.v / st.m).toFixed(2)} (Poisson: 1; ±0.14 for 100 bins)`) : tr("▶를 누르면 기록의 bin이 하나씩 그려진다", "Press ▶ to draw the recorded bins one by one");
+    s += "\n" + tr(`신호 n̄ = ${MU.toFixed(0)}, noise √n̄ = ${Math.sqrt(MU).toFixed(1)} → S/N = ${Math.sqrt(MU).toFixed(1)} (${(100 / Math.sqrt(MU)).toFixed(1)}%)`, `Signal n̄ = ${MU.toFixed(0)}, noise √n̄ = ${Math.sqrt(MU).toFixed(1)} → S/N = ${Math.sqrt(MU).toFixed(1)} (${(100 / Math.sqrt(MU)).toFixed(1)}%)`);
+    if (S.sim) s += "\n" + tr(`Poisson simulation (같은 평균): variance/평균 = ${(sm.v / sm.m).toFixed(2)}`, `Poisson simulation (same mean): variance/mean = ${(sm.v / sm.m).toFixed(2)}`);
+    $("rSN").textContent = s; if (repaint) paint(f);
+  }
+  $("bSNsim").addEventListener("click", e => { S.sim = !S.sim; setPressed(e.currentTarget, S.sim); upd(); });
+  void pl; upd();
+})();

@@ -381,7 +381,7 @@
     <li>shot noise 측정에서 variance/평균 = 1.4가 나왔다. 무엇을 뜻하나?</li>
     <li>photon이 어느 길로 갔는지 막지 않고 알아낼 방법이 있다면(예: 두 팔의 polarization을 직각으로), interference는 어떻게 될까? (4장과 10장 미리 보기)</li>
     <li>7절의 beam splitter operator를 φ = π/4로 두 번 써 보라(50:50 splitter 두 개를 잇달아). photon은 어디로 가나? 2장 4절의 두 팔이 같은 Mach–Zehnder와 비교하라.</li>
-    <li>bin 100개인 shot noise 기록이 variance/평균 = 1.02 ± 0.14를 준다(6절). 5%의 noise 초과를 standard error 두 배로 Poisson과 구별하려면 bin이 몇 개 필요한가?</li>
+    <li>bin 100개인 shot noise 기록이 variance/평균 = 1.02 ± 0.14를 준다(6절, 12절의 실험 기록). 5%의 noise 초과를 standard error 두 배로 Poisson과 구별하려면 bin이 몇 개 필요한가?</li>
   </ol>
 </section>
 
@@ -469,7 +469,7 @@
     <li>측정한 ND filter, fiber coupling, detector 효율로 count rate를 예측하고, 10⁶ count/s 아래가 될 때까지 beam을 줄인다(ND4 두 장과 aperture, 2절). 그때까지 single photon detector는 끄고 선을 뺀 채로 둔다.</li>
     <li>setup을 덮고 fiber를 single photon detector와 photon counter에 연결해 켠 뒤, laser를 막고 dark count를 확인한다(3절).</li>
     <li>PZT 전압을 천천히 돌리며 count rate를 기록한다: single photon fringe. 그 visibility를 구해 1주차와 비교한다(1절).</li>
-    <li>어두운 phase에 맞추고 한 팔을 막는다: count가 늘어난다(1절, 9절). detector pulse를 scope로도 보고(4절), phase를 고정해 세어 variance와 평균을 비교한다(6절).</li>
+    <li>어두운 phase에 맞추고 한 팔을 막는다: count가 늘어난다(1절, 9절). 팔을 막은 채로 detector pulse를 scope로 보고(4절), 0.5 s bin 100개를 세어 variance와 평균을 비교한다(6절).</li>
   </ol>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 200" role="img" aria-label="2주차 배치: laser, aperture, ND4 두 장, interferometer, bandpass filter, collimator, fiber, single photon detector, counter와 oscilloscope" style="font-family: var(--sans);">
@@ -493,8 +493,13 @@
     </svg>
   </div>
   <div class="stage">
-    <img src="assets/img/ch03/opm-fringes.jpg" alt="photon counter 화면: PZT 전압을 손으로 돌릴 때 count rate가 오르내린다" style="display:block;width:100%;height:auto;border-radius:8px">
-    <p class="note">실제 결과 (이 실험에서 기록): PZT 전압을 손으로 돌리며 0.5 s bin으로 기록한 count rate. photon이 하나씩 와도 밝음과 어둠이 반복된다(1절). 위는 약 320 kc/s, 아래는 약 120 kc/s라서 V ≈ 0.46으로, 1주차의 classical 0.94보다 낮다. shot noise, dark count, dead time은 이 차이를 만들기에 너무 작으니, 원인은 그날의 interferometer다(정렬, fiber coupling, phase 흔들림, 1절).</p>
+    <div class="ctl">
+      <button type="button" id="bSNplay" aria-pressed="false">▶ 기록 다시 보기</button>
+      <button type="button" id="bSNsim" aria-pressed="false">Poisson과 비교</button>
+    </div>
+    <canvas id="cvSN" aria-label="실제 shot noise 기록. 왼쪽: 기록한 count 100개를 측정 번호에 따라, 평균 ± √평균 띠와 함께. 오른쪽: 그 histogram과 폭 √평균인 Gaussian"></canvas>
+    <div class="read" id="rSN" aria-live="polite"></div>
+    <p class="note">실제 결과 (이 실험에서 기록): 한 팔을 막은 약한 빛을 0.5 s bin 100개로 센 기록. 평균 n̄ = 1947 count/bin (3894 /s), variance 1990이라 variance/평균 = 1.02 ± 0.14로, bin 100개의 오차 안에서 Poisson 값 1이다(6절). noise √n̄ = 44 count는 신호의 2.3%이고, bin 100개 중 66개(초록)가 n̄ ± √n̄ 띠 안에 든다: Gaussian이면 68%. 이 기록은 photon 통계(6절)를 확인하는 것이고, 4단계의 fringe를 보여 주지는 않는다. ▶는 bin을 다시 그리고, <b>Poisson과 비교</b>는 같은 평균의 simulation 기록을 겹친다.</p>
   </div>
 </section>
 </main>

@@ -381,7 +381,7 @@
     <li>A shot-noise measurement gave variance/mean = 1.4. What does that mean?</li>
     <li>If you could find out the path without blocking it (e.g. make the two arms' polarizations perpendicular), what would happen to the interference? (Preview of chapters 4 and 10.)</li>
     <li>Apply the beam-splitter operator of §7 twice with φ = π/4 (two 50:50 splitters in a row). Where does the photon go? Compare with the equal-arm Mach–Zehnder of chapter 2 §4.</li>
-    <li>A shot-noise record of 100 bins gives variance/mean = 1.02 ± 0.14 (§6). How many bins would you need to tell a 5% excess noise from Poisson at two standard errors?</li>
+    <li>A shot-noise record of 100 bins gives variance/mean = 1.02 ± 0.14 (§6; the lab record in §12). How many bins would you need to tell a 5% excess noise from Poisson at two standard errors?</li>
   </ol>
 </section>
 
@@ -469,7 +469,7 @@
     <li>Predict the count rate from the measured ND filters, the fiber coupling and the detector efficiency, and dim the beam (two ND4 filters and the aperture) until it is below 10⁶ counts/s (§2). The single-photon detector stays off and unplugged until then.</li>
     <li>Cover the setup, connect the fiber to the single-photon detector and a photon counter, switch on, and check the dark count with the laser blocked (§3).</li>
     <li>Turn the PZT voltage slowly and record the count rate: single-photon fringes. Get their visibility and compare it with week 1 (§1).</li>
-    <li>Set the dark phase and block one arm: the count goes up (§1, §9). Also look at the detector pulses on the scope (§4) and count at a fixed phase to compare variance and mean (§6).</li>
+    <li>Set the dark phase and block one arm: the count goes up (§1, §9). With the arm still blocked, look at the detector pulses on the scope (§4) and count 100 bins of 0.5 s to compare variance and mean (§6).</li>
   </ol>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 200" role="img" aria-label="Week 2 layout: laser, aperture, two ND4 filters, the interferometer, bandpass filter, collimator, fiber, single-photon detector, counter and oscilloscope" style="font-family: var(--sans);">
@@ -493,8 +493,13 @@
     </svg>
   </div>
   <div class="stage">
-    <img src="assets/img/ch03/opm-fringes.jpg" alt="Photon-counter screen: the count rate rises and falls while the PZT voltage is turned by hand" style="display:block;width:100%;height:auto;border-radius:8px">
-    <p class="note">Real result (recorded in this lab): the count rate in 0.5 s bins while the PZT voltage is turned by hand. Bright and dark repeat with photons arriving one at a time (§1). Tops near 320 kc/s and bottoms near 120 kc/s give V ≈ 0.46, below the classical 0.94 of week 1; shot noise, dark counts and dead time are far too small for that gap, so it comes from the interferometer on that day (alignment, fiber coupling or phase jitter, §1).</p>
+    <div class="ctl">
+      <button type="button" id="bSNplay" aria-pressed="false">▶ Replay the record</button>
+      <button type="button" id="bSNsim" aria-pressed="false">Compare with Poisson</button>
+    </div>
+    <canvas id="cvSN" aria-label="Real shot-noise record. Left: the 100 recorded counts versus measurement number with the band mean plus or minus the square root of the mean. Right: their histogram with a Gaussian of width square root of the mean"></canvas>
+    <div class="read" id="rSN" aria-live="polite"></div>
+    <p class="note">Real result (recorded in this lab): the dimmed light with one arm blocked, counted in 100 bins of 0.5 s. Mean n̄ = 1947 counts per bin (3894 /s) and variance 1990 give variance/mean = 1.02 ± 0.14, the Poisson value 1 within the error of 100 bins (§6). The noise √n̄ = 44 counts is 2.3% of the signal, and 66 of the 100 bins (green) lie inside the band n̄ ± √n̄, as expected for a Gaussian (68%). This record tests the photon statistics (§6), not the fringes of step 4. ▶ replays the bins; <b>Compare with Poisson</b> overlays a simulated record with the same mean.</p>
   </div>
 </section>
 </main>
