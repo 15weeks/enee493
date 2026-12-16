@@ -139,7 +139,7 @@ const LAM = 532e-9;
   S.a = +$("i3a").value; S.ph = +$("i3ph").value; upd();
 })();
 
-/* ───────────── 4절 공통: 재생 단추, 긴 글 줄바꿈 (12장과 같은 방식) / §4 shared: play button, label wrapping (same as chapter 12) ───────────── */
+/* ───────────── 4절 공통: 재생 button, 긴 글 줄바꿈 (12장과 같은 방식) / §4 shared: play button, label wrapping (same as chapter 12) ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead */
 function playLoop(f, btn, step, labels) {
@@ -304,7 +304,7 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   function upd() {
     const th = S.th * 1e-6, per = th > 0 ? LAM / th : Infinity, nf = 2 * W0 / per;
     $("r4").textContent = `${tr("두 beam 사이 각도", "angle between beams")} θ = ${S.th} µrad (${tr("거울을", "mirror tilted by")} θ/2 = ${(S.th / 2).toFixed(0)} µrad${tr(" 기울임", "")}) → ${tr("fringe 간격", "fringe period")} Λ = λ/θ = ${isFinite(per) ? fmtL(per) : "∞"}\n` +
-      `${tr("beam 지름 2 mm 안의 fringe 수", "fringes across the 2 mm beam")} ≈ 2w·θ/λ = ${nf.toFixed(1)} · PZT ${tr("phase", "phase")} ${S.ph.toFixed(0)}° ${tr("→ fringe가 옆으로 흐른다", "→ the fringes slide sideways")}`;
+      `${tr("beam 지름 2 mm 안의 fringe 수", "fringes across the 2 mm beam")} ≈ 2w·θ/λ = ${nf.toFixed(1)} · PZT ${tr("phase", "phase")} ${S.ph.toFixed(0)}° ${tr("→ fringe가 옆으로 흐른다", "→ the fringes move sideways")}`;
     paint(f);
   }
   bindRange("i4th", "o4th", v => v.toFixed(0) + " µrad", v => { S.th = v; upd(); });
@@ -312,7 +312,7 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   S.th = +$("i4th").value; S.ph = +$("i4ph").value; upd();
 })();
 
-/* ───────────── 6절: 실제 기록의 visibility / §6 visibility of real recordings ───────────── */
+/* ───────────── 9절: 실제 기록의 visibility / §9 visibility of real recordings ───────────── */
 const CH02_NAMES = {
   jul_good: () => tr("2026-07-07 잘 정렬", "2026-07-07 well aligned"), jul_poor: () => tr("2026-07-07 덜 정렬", "2026-07-07 poorly aligned"),
   jun_good: () => tr("2026-06-25 기록 1", "2026-06-25 recording 1"), jun_poor: () => tr("2026-06-25 기록 2", "2026-06-25 recording 2")
@@ -340,7 +340,7 @@ const CH02_NAMES = {
   upd();
 })();
 
-/* ───────────── 7절: phase modulation model과 data / §7 phase-modulation model versus data ───────────── */
+/* ───────────── 10절: phase modulation model과 data / §10 phase-modulation model versus data ───────────── */
 (function () {
   const S = { set: "jul_good", beta: 1, phi: 0 };
   const model = (D, t) => D.fit.a + D.fit.b * Math.cos(S.phi + S.beta * Math.sin(2 * Math.PI * D.f0 * t / 1000 + D.fit.psi));
@@ -359,7 +359,7 @@ const CH02_NAMES = {
     const D = CH02_DATA.sets[S.set], amp = S.beta * 532 / (4 * Math.PI);
     $("r6").textContent = `${CH02_NAMES[S.set]()} · ${tr("model", "model")} I(t) = a + b·cos(φ₀ + β·sin ωt)\n` +
       `β = ${S.beta.toFixed(2)} rad → ${tr("거울 amplitude", "mirror amplitude")} βλ/(4π) = ${amp.toFixed(0)} nm · φ₀ = ${S.phi.toFixed(2)} rad · ${tr("어긋남 (RMS)", "misfit (RMS)")} ${rms(D).toFixed(1)} mV\n` +
-      `${tr("맞춘 값", "Best fit")}: β = ${D.fit.beta.toFixed(2)}, φ₀ = ${D.fit.phi0.toFixed(2)}, RMS ${D.fit.rms.toFixed(1)} mV (tools/ch02_data.py)`;
+      `${tr("맞춘 값", "Best fit")}: β = ${D.fit.beta.toFixed(2)}, φ₀ = ${D.fit.phi0.toFixed(2)}, RMS ${D.fit.rms.toFixed(1)} mV`;
     paint(f);
   }
   bindSeg("g6", v => { S.set = v; upd(); });
@@ -369,7 +369,7 @@ const CH02_NAMES = {
   S.beta = +$("i6b").value; S.phi = +$("i6p").value; upd();
 })();
 
-/* ───────────── 8절: 한 팔을 막으면 / §8 blocking one arm ───────────── */
+/* ───────────── 11절: 한 팔을 막으면 / §11 blocking one arm ───────────── */
 (function () {
   const DC = CH02_DATA.dc;
   const f = fig("cv7", w => (w >= 640 ? 240 : 260), (ctx, w, h, c) => {
@@ -391,7 +391,7 @@ const CH02_NAMES = {
   void f;
 })();
 
-/* ───────────── 9절: 여러 laser mode와 visibility / §9 several laser modes and visibility ───────────── */
+/* ───────────── 6절: 여러 laser mode와 visibility / §6 several laser modes and visibility ───────────── */
 (function () {
   const S = { n: 3, dl: 0.2, eq: "eq", z: 0 };
   const rng = makeRng(42); const jit = Array.from({ length: 8 }, () => rng.u() - 0.5);

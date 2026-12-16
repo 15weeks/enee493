@@ -234,3 +234,16 @@ ol.steps ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted
 .datain td.out { font-family: var(--mono); color: var(--ok); font-weight: 600; white-space: nowrap; }
 .pill { display: inline-block; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 0 8px; border: 1px solid currentColor; }
 [hidden] { display: none !important; }
+
+/* 장 안의 세 부분 (이론 · 실험 · 정리) 경계, DP msg 736 (2026-12-16)
+   The three parts of a chapter (theory, lab, review), DP msg 736 */
+.partdiv { margin: 56px 0 6px; padding: 12px 0 0; border-top: 3px solid var(--ink); }
+.partdiv .pt { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); }
+.partdiv .ps { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+#part-theory { margin-top: 28px; }
+#part-lab { border-top-color: var(--ok); }
+#part-lab .pt { color: var(--ok); }
+#part-review { border-top-color: var(--line); }
+#side .secs li.part { padding: 8px 10px 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
+#side .secs li.part:first-child { padding-top: 2px; }
+#side .secs li.part.lab { color: var(--ok); }

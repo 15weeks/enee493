@@ -118,5 +118,17 @@ for n in range(41):
     S2 = S2 + ((-1j * f) / math.factorial(n)) ** n * Gn; Gn = Gn @ G
 P("misprinted series ((-i phi)/n!)^n: |<1,0|..|1,0>| (cos phi would be 0.9239)", abs(amp(S2 @ ket(1, 0), 1, 0)))
 
+# 이론 절의 교과서 예 (2026-12-16 정리): 8절 가시도 예산, 9절 이상적 dip
+# Textbook examples of the theory sections (2026-12-16 restructure): §8 visibility budget, §9 ideal dip
+R8, pol8, m8, a8 = 0.45, 5.0, 0.90, 0.02
+f_bs = 2 * R8 * (1 - R8) / (R8 ** 2 + (1 - R8) ** 2)
+f_pol = math.cos(math.radians(pol8)) ** 2
+f_acc = 1 / (1 + a8)
+P("§8 budget: splitter 2RT/(R²+T²), cos²5°, overlap, 1/(1+A/B), product V",
+  (round(f_bs, 4), round(f_pol, 4), m8, round(f_acc, 4), round(f_bs * f_pol * m8 * f_acc, 4)))
+P("§6 lab budget for S1: cos²10° × 0.82", round(math.cos(math.radians(10)) ** 2 * 0.82, 4))
+dnu20 = 2.99792458e8 * 20e-9 / 810e-9 ** 2
+P("§9 ideal dip: 20 nm → Δν (THz), FWHM (fs); M at φ = 22.5°", (round(dnu20 / 1e12, 3), round(0.441 / dnu20 * 1e15, 1), round(math.cos(math.radians(45)) ** 2, 3)))
+
 for k, v in out:
     print(f"{k:70s} {v}")

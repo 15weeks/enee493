@@ -187,3 +187,29 @@ for th, phi in ((22.5, 45), (22.5, -45), (0, 45), (25, 45), (24, 45)):
     print(f"  plate {th}°, input {phi}° → output {out}° → P(H port) {math.cos(math.radians(out)) ** 2:.4f}, P(V port) {math.sin(math.radians(out)) ** 2:.4f}")
 print(f"  plate 2.5° off (25°): D leaves 5° from H → wrong detector sin^2(5°) = {math.sin(math.radians(5)) ** 2:.4f} (§9: δ = 5° → 0.8%)")
 print(f"  plate at 24°: D leaves 3° from H → wrong detector sin^2(3°) = {math.sin(math.radians(3)) ** 2:.4f}")
+
+# ── 2026-12-16 (DP msg 736): 이론 절의 새 계산 예 / new worked examples in the theory sections ──
+import numpy as _np
+# 2절: sifting으로 남는 수의 binomial 폭 / §2: binomial spread of the kept count
+_N = 1000
+print("§2 N=1000: sigma =", round((_N / 4) ** 0.5, 1), "→ ±", round(100 * (_N / 4) ** 0.5 / _N, 1), "%; 470/530 is", round(30 / (_N / 4) ** 0.5, 2), "sigma")
+print("§13 35,505 detections: sigma% =", round(100 * (35505 / 4) ** 0.5 / 35505, 2), "; 17,941 is", round((17941 - 35505 / 2) / (35505 / 4) ** 0.5, 2), "sigma high")
+# 4절: 복사기의 fidelity를 component로 / §4: copier fidelity entry by entry
+_H, _V = _np.array([1, 0]), _np.array([0, 1]); _D, _A = (_H + _V) / 2 ** 0.5, (_H - _V) / 2 ** 0.5
+_HH, _VV = _np.kron(_H, _H), _np.kron(_V, _V)
+for _nm, _s, _out in (("D", _D, (_HH + _VV) / 2 ** 0.5), ("A", _A, (_HH - _VV) / 2 ** 0.5)):
+    _amp = _np.conj(_np.kron(_s, _s)) @ _out
+    print(f"§4 copier on {_nm}: <{_nm}{_nm}|out> = {_amp:.3f}, F = {abs(_amp) ** 2:.3f}")
+for _th in (0, 45, 90, 135):
+    _t = _np.radians(_th); _s = _np.array([_np.cos(_t), _np.sin(_t)]); _out = _np.cos(_t) * _HH + _np.sin(_t) * _VV
+    print(f"§4 theta={_th}: F = {abs(_np.kron(_s, _s) @ _out) ** 2:.3f} = (cos^3+sin^3)^2 = {(_np.cos(_t) ** 3 + _np.sin(_t) ** 3) ** 2:.3f}")
+# 5절: polarizer Eve, psi = 60° / §5: polarizer Eve at psi = 60°
+_c2 = _np.cos(_np.radians(60)) ** 2
+print(f"§5 psi=60: QBER = {0.5 - _c2 / 4:.4f}; alpha=0 split H/V {(1 - _c2) / 2:.3f}, D/A {0.5:.3f}; ND 0.3 factor {10 ** 0.3:.3f}")
+_c2 = _np.cos(_np.radians(69.7)) ** 2
+print(f"§13 psi=69.7: QBER = {0.5 - _c2 / 4:.4f}, H/V {(1 - _c2) / 2:.3f}; mu 1.036 → 0.118: factor {0.118 / 1.036:.3f}, vs ideal {10 * _np.log10(0.118 / 1.036 / 0.5):.2f} dB")
+# 6절: Poisson μ = 0.1과 1 / §6: Poisson at mu = 0.1 and 1
+for _mu in (0.1, 1.0):
+    _p0 = _np.exp(-_mu); _p1 = _mu * _p0; _p2 = 1 - _p0 - _p1
+    print(f"§6 mu={_mu}: P0={_p0:.3f} P1={_p1:.4f} P>=2={_p2:.4f} multiples among non-empty={100 * _p2 / (1 - _p0):.1f}%")
+print("§6 non-empty ratio mu=1 / mu=0.1:", round((1 - _np.exp(-1)) / (1 - _np.exp(-0.1)), 2))

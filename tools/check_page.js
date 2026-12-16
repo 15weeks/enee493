@@ -18,7 +18,8 @@ const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]), dup = ids.filt
 let missing = [];
 if (jsFile) {
   const js = fs.readFileSync(jsFile, "utf8");
-  const used = [...js.matchAll(/\$\("([^"]+)"\)|fig\("([^"]+)"|bind(?:Range|Seg)\("([^"]+)"(?:, "([^"]+)")?|setRange\("([^"]+)"/g)].flatMap(m => m.slice(1).filter(Boolean));
+  // "cv" + o.p 처럼 이어 붙여 만든 id는 건너뛴다 (실행 검사 run_page.py가 확인) / skip ids built by concatenation ("cv" + o.p); run_page.py checks them at run time
+  const used = [...js.matchAll(/\$\("([^"]+)"\)|fig\("([^"]+)"(?!\s*\+)|bind(?:Range|Seg)\("([^"]+)"(?!\s*\+)(?:, "([^"]+)")?|setRange\("([^"]+)"(?!\s*\+)/g)].flatMap(m => m.slice(1).filter(Boolean));
   missing = [...new Set(used)].filter(id => !ids.includes(id));
 }
 const lang = (html.match(/<html lang="([^"]+)"/) || [])[1];

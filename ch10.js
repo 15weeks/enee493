@@ -37,7 +37,7 @@ const Emod = (t, f, V0, V45) => -(V0 * Math.cos(2 * rad(t)) * Math.cos(2 * rad(f
   S.t = +$("i1t").value; S.f = +$("i1f").value; upd();
 })();
 
-/* ───────────── 2절과 5절 공통: 재생 단추, 줄바꿈 / shared by §2 and §5: play button, wrapping ───────────── */
+/* ───────────── 2절과 5절 공통: 재생 button, 줄바꿈 / shared by §2 and §5: play button, wrapping ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다 (12장과 같다)
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead (as in chapter 12) */
 function playLoop(f, btn, step, labels) {
@@ -149,26 +149,27 @@ const mod180 = d => ((d % 180) + 180) % 180;
 })();
 
 
-/* ───────────── 4절: polarization 상관 fringe (2025-10-24) / §4 polarization correlation fringes ───────────── */
+/* ───────────── 4절: polarization 상관 fringe (model, 교과서 숫자 C_max = 500) / §4 polarization correlation fringes (model, textbook C_max = 500) ───────────── */
 (function () {
-  const S = { V0: 1, V45: 0.79 }, O = D10.oct24, CM = 480;
+  const S = { V0: 1, V45: 0.8 }, CM = 500;
   const f = fig("cv3", w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
     const box = { l: 50, t: 24, w: w - 66, h: h - 62 };
     const { X, Y } = axes(ctx, c, box, [-90, 180], [0, 560], { xt: [-90, -45, 0, 45, 90, 135, 180].map(v => [v, v + "°"]), yt: [0, 100, 200, 300, 400, 500].map(v => [v, v + ""]), xlabel: tr("분석기 2 각 φ", "analyzer 2 angle φ"), ylabel: tr("coincidence (/s)", "coincidences (/s)") });
     const a = [], b = []; for (let i = 0; i <= 540; i++) { const ph = -90 + i / 2; a.push([X(ph), Y(CM / 2 * (1 + Emod(0, ph, S.V0, S.V45)))]); b.push([X(ph), Y(CM / 2 * (1 + Emod(45, ph, S.V0, S.V45)))]); }
     line(ctx, a, c.sig, 2); line(ctx, b, c.vio, 2);
-    O.phiB.forEach((ph, i) => dot(ctx, X(ph), Y(O.Cb[i]), 5.5, c.sig, c.ink)); O.phiA.forEach((ph, i) => dot(ctx, X(ph), Y(O.Ca[i]), 5.5, c.vio, c.ink));
-    txt(ctx, tr("파랑 θ = 0 (H/V), 보라 θ = 45° (D/A) · 점 = 2025-10-24", "blue θ = 0 (H/V), violet θ = 45° (D/A) · dots = 2025-10-24"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("파랑 θ = 0 (H/V), 보라 θ = 45° (D/A) · C_max = 500", "blue θ = 0 (H/V), violet θ = 45° (D/A) · C_max = 500"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 });
   });
-  function upd() { $("r3").textContent = `V₀ = ${S.V0.toFixed(2)}, V₄₅ = ${S.V45.toFixed(2)} → S = √2(V₀ + V₄₅) = ${(R2 * (S.V0 + S.V45)).toFixed(3)} · ${tr("2025-10-24 측정", "2025-10-24 measured")}: V₀ = ${O.V0.toFixed(3)}, V₄₅ = ${O.V45.toFixed(3)} (${tr("맞춤", "fit")} ${O.V0fit.toFixed(2)}, ${O.V45fit.toFixed(2)})`; paint(f); }
+  function upd() { $("r3").textContent = `V₀ = ${S.V0.toFixed(2)}, V₄₅ = ${S.V45.toFixed(2)} → S = √2(V₀ + V₄₅) = ${(R2 * (S.V0 + S.V45)).toFixed(3)} · H/V fringe: ${tr("최대", "max")} ${(CM / 2 * (1 + S.V0)).toFixed(0)}, ${tr("최소", "min")} ${(CM / 2 * (1 - S.V0)).toFixed(0)} · D/A fringe: ${tr("최대", "max")} ${(CM / 2 * (1 + S.V45)).toFixed(0)}, ${tr("최소", "min")} ${(CM / 2 * (1 - S.V45)).toFixed(0)}`; paint(f); }
   bindRange("i3a", "o3a", v => v.toFixed(2), v => { S.V0 = v; upd(); });
   bindRange("i3b", "o3b", v => v.toFixed(2), v => { S.V45 = v; upd(); });
   S.V0 = +$("i3a").value; S.V45 = +$("i3b").value; upd();
 })();
 
-/* ───────────── 5절: classical 파동, 미리 정해진 polarization, 2025-10-24 data / §5 classical waves, pre-set polarizations and the 2025-10-24 data ───────────── */
-(function () {
-  const O = D10.oct24, NB = 13, BINS = Array.from({ length: NB }, (_, k) => -90 + 22.5 * k), CMAX = 480;
+/* ───────────── 5절: classical 파동과 미리 정해진 polarization (이론, data 없음); 같은 그림이 12절에서 2025-10-24 data와 함께 다시 쓰인다
+   classical waves and pre-set polarizations (theory, no data); the same figure is used again in the lab part with the 2025-10-24 data ───────────── */
+/* k = id 꼬리 ("" = 이론, "d" = 실험 부분), data = 실제 기록을 그릴지 / k = id suffix ("" = theory, "d" = lab part), data = draw the real record */
+function modelFig(k, data) {
+  const O = D10.oct24, NB = 13, BINS = Array.from({ length: NB }, (_, j) => -90 + 22.5 * j), CMAX = data ? 480 : 500;
   const S = { m: "psi", V45: 0.79, n: 0, k: [new Array(NB).fill(0), new Array(NB).fill(0)], rng: makeRng(1024) };
   const m2 = x => Math.cos(rad(x)) ** 2;                       /* Malus */
   /* model마다 상관 E(θ,φ) / the correlation E(θ,φ) of each model */
@@ -191,19 +192,23 @@ const mod180 = d => ((d % 180) + 180) % 180;
   const simC = (i, b) => (S.n ? 4 * (CMAX / 2) * S.k[i][b] / S.n : NaN);     /* 960 × 비율 = coincidence/s 눈금 / 960 × fraction = the coincidence scale */
   const simV = () => { if (!S.n) return null; const v = (a, b) => (a + b > 0 ? (a - b) / (a + b) : 0);
     return [v(S.k[0][8], S.k[0][4]), v(S.k[1][2], S.k[1][6])]; };       /* bins: φ = 90, 0 (θ = 0); φ = −45, 45 (θ = 45°) */
-  const f = fig("cvM", w => (w >= 600 ? 350 : 680), (ctx, w, h, c) => {
+  const f = fig("cvM" + k, w => (w >= 600 ? 350 : 680), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 20, 290), mcol = { psi: c.fa, hvvh: c.ok, axis: c.miss, wave: c.muted };
     /* (가) fringe: data, model, 시뮬레이션 / (a) fringes: data, model, simulation */
     { const p = P[0];
-      const nh = wrapTxt(ctx, tr(`점 = 2025-10-24 data · 선 = ${NAME[S.m]} model · □ = 시뮬레이션 (파랑 θ = 0, 보라 θ = 45°)`, `dots = 2025-10-24 data · lines = ${NAME[S.m]} model · □ = simulation (blue θ = 0, violet θ = 45°)`), p.x + 4, p.y + 12, p.w - 8, 13, { color: c.muted, size: 10.5 });
+      const ref = !data && S.m !== "psi";
+      const cap = data ? tr(`점 = 2025-10-24 data · 선 = ${NAME[S.m]} model · □ = 시뮬레이션 (파랑 θ = 0, 보라 θ = 45°)`, `dots = 2025-10-24 data · lines = ${NAME[S.m]} model · □ = simulation (blue θ = 0, violet θ = 45°)`)
+        : tr(`선 = ${NAME[S.m]} model${ref ? ` · 점선 = ψ⁻ (V₄₅ = ${S.V45.toFixed(2)})` : ""} · □ = 시뮬레이션 (파랑 θ = 0, 보라 θ = 45°)`, `lines = ${NAME[S.m]} model${ref ? ` · dashed = ψ⁻ (V₄₅ = ${S.V45.toFixed(2)})` : ""} · □ = simulation (blue θ = 0, violet θ = 45°)`);
+      const nh = wrapTxt(ctx, cap, p.x + 4, p.y + 12, p.w - 8, 13, { color: c.muted, size: 10.5 });
       const box = { l: p.x + 44, t: p.y + 12 + 13 * nh + 26, w: p.w - 62, h: p.h - (12 + 13 * nh + 26) - 42 };
       const { X, Y } = axes(ctx, c, box, [-90, 180], [0, 560], { xt: [-90, 0, 90, 180].map(v => [v, v + "°"]), yt: [0, 200, 400].map(v => [v, v + ""]), xlabel: tr("분석기 2 각 φ", "analyzer 2 angle φ"), ylabel: tr("coincidence (/s)", "coincidences (/s)") });
       [[0, c.sig], [45, c.vio]].forEach(([t, col], i) => {
+        if (ref) { const q = []; for (let j = 0; j <= 270; j++) { const ph = -90 + j; q.push([X(ph), Y(CMAX / 2 * (1 + EM.psi(t, ph)))]); } line(ctx, q, col, 1.3, [5, 4]); }
         const pts = []; for (let j = 0; j <= 270; j++) { const ph = -90 + j; pts.push([X(ph), Y(CMAX / 2 * (1 + EM[S.m](t, ph)))]); }
         line(ctx, pts, col, 2.2);
         if (S.n) BINS.forEach((ph, b) => { const v = simC(i, b); ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.strokeRect(X(ph) - 4, Y(v) - 4, 8, 8); });
       });
-      O.phiB.forEach((ph, i) => dot(ctx, X(ph), Y(O.Cb[i]), 4.5, c.sig, c.ink)); O.phiA.forEach((ph, i) => dot(ctx, X(ph), Y(O.Ca[i]), 4.5, c.vio, c.ink)); }
+      if (data) { O.phiB.forEach((ph, i) => dot(ctx, X(ph), Y(O.Cb[i]), 4.5, c.sig, c.ink)); O.phiA.forEach((ph, i) => dot(ctx, X(ph), Y(O.Ca[i]), 4.5, c.vio, c.ink)); } }
     /* (나) V₀–V₄₅ 평면 / (b) the V₀–V₄₅ plane */
     { const p = P[1], sz = Math.min(p.w - 70, p.h - 88), box = { l: p.x + 50, t: p.y + 40, w: sz, h: sz };
       const { X, Y } = axes(ctx, c, box, [0, 1.05], [0, 1.05], { xt: [0, 0.5, 1].map(v => [v, v.toFixed(1)]), yt: [0, 0.5, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("V₀ (H/V fringe)", "V₀ (H/V fringe)") });
@@ -219,12 +224,14 @@ const mod180 = d => ((d % 180) + 180) % 180;
         if (on) { ctx.strokeStyle = mcol[key]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(a), Y(b), 8.5, 0, 2 * Math.PI); ctx.stroke(); }
         dot(ctx, X(a), Y(b), 5, mcol[key], c.ink); if (lab) txt(ctx, lab, X(a) + dx, Y(b) + dy, { color: on ? c.ink : c.muted, size: 10.5, align: al, w: on ? "700" : "400" }); };
       pt("wave", NAME.wave, 9, 4, "left"); pt("axis", NAME.axis, -9, 26, "right"); pt("hvvh", NAME.hvvh, -(X(1) - X(0.93)), -5, "right");
-      pt("psi", Math.abs(S.V45 - O.V45) > 0.07 ? tr("ψ⁻ model", "ψ⁻ model") : "", -12, 4, "right");
-      /* data (± Poisson 오차) / the data (± Poisson error) */
-      const e = 2 * Math.sqrt(420 * 50 * 470) / 470 ** 2;
-      line(ctx, [[X(O.V0), Y(O.V45 - e)], [X(O.V0), Y(O.V45 + e)]], c.ink, 1.4);
-      ctx.save(); ctx.translate(X(O.V0), Y(O.V45)); ctx.rotate(Math.PI / 4); ctx.fillStyle = c.ink; ctx.fillRect(-5, -5, 10, 10); ctx.restore();
-      txt(ctx, tr("data 2025-10-24", "data 2025-10-24"), X(O.V0) - 14, Y(O.V45) - 14, { color: c.ink, size: 10.5, align: "right", w: "700" });
+      pt("psi", !data || Math.abs(S.V45 - O.V45) > 0.07 ? tr("ψ⁻ model", "ψ⁻ model") : "", -12, 4, "right");
+      if (data) {
+        /* data (± Poisson 오차) / the data (± Poisson error) */
+        const e = 2 * Math.sqrt(420 * 50 * 470) / 470 ** 2;
+        line(ctx, [[X(O.V0), Y(O.V45 - e)], [X(O.V0), Y(O.V45 + e)]], c.ink, 1.4);
+        ctx.save(); ctx.translate(X(O.V0), Y(O.V45)); ctx.rotate(Math.PI / 4); ctx.fillStyle = c.ink; ctx.fillRect(-5, -5, 10, 10); ctx.restore();
+        txt(ctx, tr("data 2025-10-24", "data 2025-10-24"), X(O.V0) - 14, Y(O.V45) - 14, { color: c.ink, size: 10.5, align: "right", w: "700" });
+      }
       const sv = simV(); if (sv) { ctx.strokeStyle = mcol[S.m]; ctx.lineWidth = 1.8; ctx.strokeRect(X(Math.max(0, sv[0])) - 5, Y(Math.max(0, sv[1])) - 5, 10, 10); } }
   });
   function upd(repaint = true) {
@@ -233,23 +240,25 @@ const mod180 = d => ((d % 180) + 180) % 180;
       psi: tr(`ψ⁻ model (V₀ = 1, V₄₅ = ${S.V45.toFixed(2)}): 4절의 entangled model. V₀ + V₄₅ = ${(a + b).toFixed(2)}`, `ψ⁻ model (V₀ = 1, V₄₅ = ${S.V45.toFixed(2)}): the entangled model of §4. V₀ + V₄₅ = ${(a + b).toFixed(2)}`) +
         (a + b > 1 ? tr(" > 1: 미리 정해진 polarization으로는 안 된다", " > 1: impossible with pre-set polarizations") : "") + (a + b > Math.SQRT2 ? tr(`, > √2: S = √2(V₀ + V₄₅) = ${(Math.SQRT2 * (a + b)).toFixed(2)} > 2`, `, > √2: S = √2(V₀ + V₄₅) = ${(Math.SQRT2 * (a + b)).toFixed(2)} > 2`) : ""),
       hvvh: tr("HV나 VH를 무작위로 (미리 정해진 polarization): V₀ = 1, V₄₅ = 0. H/V fringe는 완벽하지만 D/A fringe는 평평하다. 선 V₀ + V₄₅ = 1 위.", "HV or VH at random (pre-set polarizations): V₀ = 1, V₄₅ = 0. A perfect H/V fringe, a flat D/A fringe. On the line V₀ + V₄₅ = 1."),
-      axis: tr("공통 축이 무작위인 수직 pair (photon 2는 λ + 90°): 모든 fringe에서 V = 0.5 (Lecture 2 slide 61). 선 V₀ + V₄₅ = 1 위.", "Perpendicular pairs with a random common axis (photon 2 at λ + 90°): V = 0.5 in every fringe (Lecture 2 slide 61). On the line V₀ + V₄₅ = 1."),
-      wave: tr("무작위 phase δ의 classical 파동: H/V fringe 없음 (V₀ = 0, '전혀 맞지 않음'), D/A fringe는 phase는 맞지만 (D-D에서 최소) V₄₅ = 0.5.", "Classical waves with a random phase δ: no H/V fringe (V₀ = 0, 'total discrepancy'); a D/A fringe with the right phase (minimum at D-D) but V₄₅ = 0.5.")
+      axis: tr("공통 축이 무작위인 수직 pair (photon 2는 λ + 90°): 모든 fringe에서 V = 0.5. 선 V₀ + V₄₅ = 1 위.", "Perpendicular pairs with a random common axis (photon 2 at λ + 90°): V = 0.5 in every fringe. On the line V₀ + V₄₅ = 1."),
+      wave: tr("무작위 phase δ의 classical 파동: H/V fringe가 전혀 없고 (V₀ = 0), D/A fringe는 phase는 맞지만 (D-D에서 최소) V₄₅ = 0.5.", "Classical waves with a random phase δ: no H/V fringe at all (V₀ = 0); a D/A fringe with the right phase (minimum at D-D) but V₄₅ = 0.5.")
     };
-    $("rM").textContent = TXT[S.m] + `\n${tr("data 2025-10-24", "data 2025-10-24")}: V₀ = ${O.V0.toFixed(2)}, V₄₅ = ${O.V45.toFixed(3)} ± 0.028 → V₀ + V₄₅ = ${(O.V0 + O.V45).toFixed(2)}` +
+    $("rM" + k).textContent = TXT[S.m] + (data ? `\n${tr("data 2025-10-24", "data 2025-10-24")}: V₀ = ${O.V0.toFixed(2)}, V₄₅ = ${O.V45.toFixed(3)} ± 0.028 → V₀ + V₄₅ = ${(O.V0 + O.V45).toFixed(2)}` : "") +
       (sv ? `\n${tr("시뮬레이션", "simulation")}: ${S.n.toLocaleString("en-US")} ${tr("pair/각", "pairs per angle")} → V₀ ≈ ${sv[0].toFixed(2)}, V₄₅ ≈ ${sv[1].toFixed(2)}, ${tr("합", "sum")} ≈ ${(sv[0] + sv[1]).toFixed(2)}` : "");
     if (repaint) paint(f);
   }
   const clear = () => { S.n = 0; S.k = [new Array(NB).fill(0), new Array(NB).fill(0)]; };
-  bindSeg("gM", v => { S.m = v; clear(); upd(); });
-  bindRange("iMv", "oMv", v => v.toFixed(2), v => { S.V45 = v; if (S.m === "psi") clear(); upd(); });
-  $("bMreset").addEventListener("click", () => { clear(); S.rng = makeRng(newSeed()); upd(); });
-  playLoop(f, $("bMplay"), () => { for (let r = 0; r < 40; r++) { [0, 45].forEach((t, i) => BINS.forEach((ph, b) => { if (S.rng.u() < pc(t, ph)) S.k[i][b]++; })); S.n++; }
+  bindSeg("gM" + k, v => { S.m = v; clear(); upd(); });
+  bindRange("iMv" + k, "oMv" + k, v => v.toFixed(2), v => { S.V45 = v; if (S.m === "psi") clear(); upd(); });
+  $("bMreset" + k).addEventListener("click", () => { clear(); S.rng = makeRng(newSeed()); upd(); });
+  playLoop(f, $("bMplay" + k), () => { for (let r = 0; r < 40; r++) { [0, 45].forEach((t, i) => BINS.forEach((ph, b) => { if (S.rng.u() < pc(t, ph)) S.k[i][b]++; })); S.n++; }
     upd(false); return S.n < 20000; }, [tr("▶ pair 보내기", "▶ Send pairs"), tr("❚❚ 멈춤", "❚❚ Pause")]);
-  S.V45 = +$("iMv").value; upd();
-})();
+  S.V45 = +$("iMv" + k).value; upd();
+}
+modelFig("", false);
+modelFig("d", true);
 
-/* ───────────── 6절: delay scan, D-D dip과 A-D peak / §6 delay scans, D-D dip and A-D bump ───────────── */
+/* ───────────── 12절 (실험 부분): delay scan, D-D dip과 A-D peak / §12 (lab part) delay scans, D-D dip and A-D bump ───────────── */
 (function () {
   const S = { set: "a" }, sets = { a: ["S2", "S3", "S4"], b: ["S6", "S7", "S8"] };
   const g = (F, x) => F.B + F.amp * Math.exp(-4 * Math.LN2 * (x - F.x0) ** 2 / F.w ** 2);
@@ -269,7 +278,7 @@ const mod180 = d => ((d % 180) + 180) % 180;
   upd();
 })();
 
-/* ───────────── 7절: 숨은 변수 vs quantum mechanics / §7 hidden variables vs quantum mechanics ───────────── */
+/* ───────────── 6절: 숨은 변수 vs quantum mechanics / §6 hidden variables vs quantum mechanics ───────────── */
 (function () {
   const S = { a: 22.5 };
   const fold = d => { let x = Math.abs(d) % 180; return x > 90 ? 180 - x : x; };
@@ -295,29 +304,40 @@ const mod180 = d => ((d % 180) + 180) % 180;
   S.a = +$("i5a").value; upd();
 })();
 
-/* ───────────── 9절: 가시도로 S / §9 S from the visibilities ───────────── */
-(function () {
+/* ───────────── 8절: 가시도로 S (이론: 예시 점만); 같은 그림이 12절에서 수업 data와 9장 HOM 가시도와 함께 다시 쓰인다
+   S from the visibilities (theory: example points only); the same figure is used again in the lab part with the class data and the chapter 9 HOM visibilities ───────────── */
+/* k = id 꼬리 ("" = 이론, "d" = 실험 부분) / k = id suffix ("" = theory, "d" = lab part) */
+function sFig(k, data) {
   const S = { V0: 1 };
-  const pts = () => [[D10.oct24.V45, tr("2025-10-24", "2025-10-24"), "fa"], [D10.scan1.V, "scan1.mat", "fa"], [0.732, "S3/S4", "ok"], [0.718, "S7/S8", "ok"]];
-  const hom = [[0.795, "S1"], [0.761, "S2"], [0.681, "S5"], [0.730, "S6"]];
-  const f = fig("cv7", w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
+  const pts = () => data ? [[D10.oct24.V45, tr("2025-10-24", "2025-10-24"), "fa"], [D10.scan1.V, "scan1", "fa"], [0.732, "S3/S4", "ok"], [0.718, "S7/S8", "ok"]]
+    : [[0.8, tr("예", "example"), "fa"], [0.4, tr("예", "example"), "ok"]];
+  const hom = data ? [[0.795, "S1"], [0.761, "S2"], [0.681, "S5"], [0.730, "S6"]] : [];
+  const f = fig("cv7" + k, w => (w >= 640 ? 300 : 320), (ctx, w, h, c) => {
     const box = { l: 50, t: 24, w: w - 66, h: h - 62 };
     const { X, Y } = axes(ctx, c, box, [0, 1], [1, 3], { xt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), yt: [1, 1.5, 2, 2.5, 2.83, 3].map(v => [v, v === 2.83 ? "2√2" : v + ""]), xlabel: tr("D/A 가시도 V₄₅", "D/A visibility V₄₅"), ylabel: "S" });
     ctx.save(); ctx.fillStyle = c.okwash; ctx.fillRect(box.l, Y(3), box.w, Y(2) - Y(3)); ctx.restore();
     line(ctx, [[box.l, Y(2)], [box.l + box.w, Y(2)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("Bell 한계 S = 2", "Bell bound S = 2"), box.l + 6, Y(2) + 14, { color: c.fa, size: 10.5 });
     line(ctx, [[X(0), Y(R2 * S.V0)], [X(1), Y(R2 * (S.V0 + 1))]], c.vio, 2.2);
+    /* S = 2가 되는 V₄₅ = √2 − V₀ / the V₄₅ where S = 2 */
+    const th = Math.SQRT2 - S.V0;
+    if (!data && th >= 0 && th <= 1) { line(ctx, [[X(th), Y(1)], [X(th), Y(2)]], c.muted, 1.2, [3, 3]); txt(ctx, `V₄₅ = ${th.toFixed(3)}`, X(th) + 4, Y(1.12), { color: c.muted, size: 10.5 }); }
     hom.forEach(([v]) => { ctx.strokeStyle = c.sig; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(X(v), Y(R2 * (S.V0 + v)), 7, 0, 2 * Math.PI); ctx.stroke(); });
     pts().forEach(([v, , col]) => dot(ctx, X(v), Y(R2 * (S.V0 + v)), 5, c[col], c.ink));
     // 범례는 비어 있는 오른쪽 아래에 / legend in the empty lower-right corner
     const lx = X(0.52), ly0 = Y(1.95);
     pts().forEach(([v, nm, col], i) => { dot(ctx, lx, ly0 + i * 15, 4.5, c[col], c.ink); txt(ctx, `${nm}: V₄₅ ${v.toFixed(3)} → S ${(R2 * (S.V0 + v)).toFixed(2)}`, lx + 9, ly0 + i * 15 + 4, { color: c.ink, size: 10, mono: true }); });
-    ctx.strokeStyle = c.sig; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(lx, ly0 + 4 * 15, 5, 0, 2 * Math.PI); ctx.stroke();
-    txt(ctx, tr("9장 HOM dip 가시도 (S1, S2, S5, S6)", "chapter 9 HOM dip visibilities (S1, S2, S5, S6)"), lx + 9, ly0 + 4 * 15 + 4, { color: c.sig, size: 10 });
+    if (data) { ctx.strokeStyle = c.sig; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(lx, ly0 + 4 * 15, 5, 0, 2 * Math.PI); ctx.stroke();
+      txt(ctx, tr("9장 HOM dip 가시도 (S1, S2, S5, S6)", "chapter 9 HOM dip visibilities (S1, S2, S5, S6)"), lx + 9, ly0 + 4 * 15 + 4, { color: c.sig, size: 10 }); }
   });
-  function upd() { const need = Math.SQRT2 - S.V0; $("r7").textContent = `V₀ = ${S.V0.toFixed(2)}: S > 2 ${tr("이려면", "needs")} V₄₅ > ${need.toFixed(3)} · 2025-10-24: S = ${(R2 * (S.V0 + D10.oct24.V45)).toFixed(3)}, scan1.mat: ${(R2 * (S.V0 + D10.scan1.V)).toFixed(3)}`; paint(f); }
-  bindRange("i7a", "o7a", v => v.toFixed(2), v => { S.V0 = v; upd(); });
-  S.V0 = +$("i7a").value; upd();
-})();
+  function upd() { const need = Math.SQRT2 - S.V0;
+    $("r7" + k).textContent = `V₀ = ${S.V0.toFixed(2)}: S > 2 ${tr("이려면", "needs")} V₄₅ > ${need.toFixed(3)} · ` + (data
+      ? `2025-10-24: S = ${(R2 * (S.V0 + D10.oct24.V45)).toFixed(3)}, scan1: ${(R2 * (S.V0 + D10.scan1.V)).toFixed(3)}`
+      : `V₄₅ = 0.80: S = ${(R2 * (S.V0 + 0.8)).toFixed(3)}, V₄₅ = 0.40: S = ${(R2 * (S.V0 + 0.4)).toFixed(3)}`); paint(f); }
+  bindRange("i7a" + k, "o7a" + k, v => v.toFixed(2), v => { S.V0 = v; upd(); });
+  S.V0 = +$("i7a" + k).value; upd();
+}
+sFig("", false);
+sFig("d", true);
 /* ───────────── 13절: data 분석 / §13 data analysis ───────────── */
 (function () {
   const num = id => { const v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); };

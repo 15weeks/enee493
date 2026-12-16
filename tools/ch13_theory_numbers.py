@@ -148,3 +148,45 @@ print("  window check: axial 0.5 A and 1 A put NV1's lines outside the 2820–29
 for k in ("a2", "a3"):
     ft = SC[k]["fit"]; b = bvec(ft["th"], ft["ph"]); lo, hi = pair(ft["B"], float(b @ N[0])); f0 = SC[k]["f0"]; f1 = f0 + SC[k]["df"] * (len(SC[k]["y"]) - 1)
     print(f"  {k}: NV1 lines {lo:.1f} / {hi:.1f} MHz, window {f0:.0f}–{f1:.0f} MHz")
+
+print("\n=== 2026-12-16: 이론 절의 교과서 숫자 예 / textbook-number examples in the theory sections ===")
+# 이론 절은 수업 data 대신 둥근 숫자를 쓴다: D = 2870 MHz, E = 0 (4절과 9절 그림은 E = 3 MHz) / theory uses round numbers instead of class data
+DT, ET = 2870.0, 3.0
+# 3절: 축 방향 1 mT와 가로 2 mT / §3: 1 mT along the axis and 2 mT across it
+a_, b_, _ = lines(1.0, 0.0)
+print(f"§3 1 mT along the axis (D = {DT:.0f}): f± = {a_:.1f} / {b_:.1f} MHz, Δf = {b_ - a_:.1f} MHz (linear D ± γB = {DT - G:.1f} / {DT + G:.1f})")
+a_, b_, _ = lines(2.0, 90.0); x_ = (G * 2.0) ** 2 / DT
+print(f"§3 2 mT across one NV: exact +{a_ - DT:.3f} / +{b_ - DT:.3f} MHz above D; (γB)²/D = {x_:.3f}, 2(γB)²/D = {2*x_:.3f} MHz")
+# 4절: magnetic field 0의 dip 짝과 출력 넓어짐 (예시 값 C∞ = 3%, w0 = 2 MHz) / §4: zero-field pair and power broadening (EXAMPLE VALUES)
+print(f"§4 zero field, D = {DT:.1f}, E = {ET:.1f}: dips at {DT - ET:.1f} and {DT + ET:.1f} MHz ({2*ET:.1f} MHz apart)")
+Ci, w0 = 3.0, 2.0
+for sv in (0.5, 2.0, 8.0):
+    Cs, ws = Ci * sv / (1 + sv), w0 * math.sqrt(1 + sv)
+    print(f"  s = {sv}: C = {Cs:.2f}%, w = {ws:.2f} MHz, w/C = {ws/Cs:.3f} MHz per %")
+# w/C ∝ (1+s)^1.5/s 가 가장 작은 s (가장 가파른 옆면) / s that minimizes w/C (steepest side)
+ss = np.linspace(0.05, 20, 200000); best = ss[np.argmin((1 + ss) ** 1.5 / ss)]
+print(f"  steepest side C/w is largest at s = {best:.3f} (analytic: d/ds[(1+s)^1.5/s] = 0 → s = 2)")
+# 6절: 두 dip 2814.0, 2926.0 MHz / §6: two dips at 2814.0 and 2926.0 MHz
+lo6, hi6 = 2814.0, 2926.0
+print(f"§6 Δf = {hi6 - lo6:.1f} MHz → B∥ = Δf/2γ = {(hi6 - lo6)/(2*G):.3f} mT (2γ = {2*G:.2f} MHz/mT), midpoint {(lo6 + hi6)/2:.1f} MHz")
+# 7절: NV1 방향 1 mT, D = 2870, E = 0 / §7: 1 mT along NV1
+fo1, fo2, _ = lines(1.0, 0.0); fi1, fi2, _ = lines(1.0, th_in)
+print(f"§7 outer {fo1:.1f} / {fo2:.1f} (±{G:.1f}); inner linear ±{G/3:.2f} → {DT - G/3:.1f} / {DT + G/3:.1f}, exact {fi1:.1f} / {fi2:.1f} MHz")
+# 9절: 구동 각 (s0 = 2, 합 C0 = 2.0%) / §9 drive angle (s0 = 2, total C0 = 2.0%)
+C0 = 2.0
+for name, bm in (("B_mw ∥ NV1", N[0]), ("B_mw ∥ NV2", N[1])):
+    sbv = [math.sqrt(max(0.0, 1 - float(bm @ n) ** 2)) for n in N]
+    shv = np.array([2.0 * x * x / (1 + 2.0 * x * x) for x in sbv])
+    av = shv / shv.sum() * C0
+    r = (av[1] + av[2] + av[3]) / av[0] if av[0] > 1e-12 else float("inf")
+    print(f"§9 {name}: sin β = {[round(x, 3) for x in sbv]}, s/(1+s) = {[round(float(x), 3) for x in shv]}, depths (total {C0}%) = {[round(float(x), 3) for x in av]}% → inner/outer = {r:.2f}")
+print(f"§9 equal shares: {C0/4:.2f}% each → inner/outer = 3; s = 2·0.943² = {2*8/9:.3f} → s/(1+s) = {(16/9)/(1+16/9):.3f}")
+# 9절 그림 (E = 3 MHz)의 선 위치 / line positions of the §9 figure (E = 3 MHz)
+pr9 = lambda B, cosA: (lambda w: (w[1] - w[0], w[2] - w[0]))(np.sort(np.linalg.eigvalsh(np.array([[DT + G*B*cosA, G*B*math.sqrt(max(0,1-cosA**2))/S2, ET], [G*B*math.sqrt(max(0,1-cosA**2))/S2, 0, G*B*math.sqrt(max(0,1-cosA**2))/S2], [ET, G*B*math.sqrt(max(0,1-cosA**2))/S2, DT - G*B*cosA]]))))
+print(f"  §9 figure (E = {ET} MHz, 1 mT along NV1): NV1 {pr9(1.0, 1.0)[0]:.1f} / {pr9(1.0, 1.0)[1]:.1f}, NV2–4 {pr9(1.0, -1/3)[0]:.1f} / {pr9(1.0, -1/3)[1]:.1f} MHz")
+# 11절: 감도 (예시 값 σ = 0.1%, w = 4 MHz, C = 2%) / §11 sensitivity (EXAMPLE VALUES)
+k = 3 * math.sqrt(3) / 4
+print(f"§11 1.3 = 3√3/4 = {k:.4f} (largest |dL/dx| of a Lorentzian of FWHM w is {k:.4f}/w)")
+sg, ww, CC = 0.1e-2, 4.0, 2.0e-2
+df = sg * ww / (k * CC)
+print(f"  σ = 0.1%, w = 4 MHz, C = 2%: δf = {df*1e3:.0f} kHz → δB = {df/G*1e3:.2f} µT per point = 1/{50/(df/G*1e3):.1f} of 50 µT")

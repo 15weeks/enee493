@@ -2,8 +2,8 @@
    Chapter 6 Nonlinear Optics figures (shared by both languages). Load after assets/qlfig.js */
 "use strict";
 
-/* BBO refractive index: 수업 자료 BBO_index.m과 같은 Sellmeier coefficient (λ는 µm)
-   BBO indices: same Sellmeier coefficients as the course file BBO_index.m (λ in µm) */
+/* BBO refractive index: BBO의 Sellmeier coefficient (λ는 µm)
+   BBO indices: Sellmeier coefficients of BBO (λ in µm) */
 function bbo(lam) {
   const l2 = lam * lam;
   return [Math.sqrt(2.7359 + 0.01878 / (l2 - 0.01822) - 0.01354 * l2), Math.sqrt(2.3753 + 0.01224 / (l2 - 0.01667) - 0.01516 * l2)];
@@ -23,7 +23,7 @@ function halfDkL(lam, th, L) {
 }
 const sinc2 = x => (Math.abs(x) < 1e-9 ? 1 : (Math.sin(x) / x) ** 2);
 const NO810 = bbo(0.810)[0], TH0 = thetaPM(0.810), E405 = photonJ(405), E810 = photonJ(810);
-const DEG = 180 / Math.PI, TICK = 0.3 / 50; // 손잡이 한 눈금 = 0.006° / one knob tick = 0.006°
+const DEG = 180 / Math.PI;
 
 /* 2025년 가을 Lab 2.1 보고서의 실제 값 (2025-09-24)
    Real values from the Fall 2025 Lab 2.1 report (2025-09-24) */
@@ -156,6 +156,10 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
 (function () {
   const S = { P: 10, run: true, ph: [], made: [], acc: 0, t: 0 };
   const rng = makeRng(606), SPEED = 0.35, CX0 = 0.32, CX1 = 0.68, Q = 0.006;
+  /* 4절 예제의 식: 3 mm BBO, d_eff 2 pm/V, w = 0.3 mm에서 crystal이 만드는 405 nm photon/s (tools/ch06_theory_numbers.py 10번)
+     §4 example formula: 405 nm photons/s made by 3 mm BBO, d_eff 2 pm/V, w = 0.3 mm (item 10 of tools/ch06_theory_numbers.py) */
+  const K3 = 2 * (2 * Math.PI * PL_C / 810e-9) ** 2 * (2e-12) ** 2 * (3e-3) ** 2 / (8.8541878128e-12 * PL_C ** 3 * NO810 ** 3);
+  const made3 = PmW => K3 * (PmW * 1e-3) ** 2 / (Math.PI * (0.3e-3) ** 2) / E405;
   function step(dt) {
     if (!S.run) return;
     S.t += dt; S.acc += 6 * S.P * dt;
@@ -184,17 +188,16 @@ const decades = (a, b) => { const out = []; for (let e = Math.ceil(a - 1e-9); e 
       S.ph.forEach(q => { if (q.x < 0 || q.x > 1) return; dot(ctx, bx.l + q.x * bx.w, bx.t + q.y * bx.h, q.k === "v" ? 5.5 : 3.2, q.k === "v" ? c.vio : c.fa); });
       txt(ctx, `${tr("최근 5초 405 photon", "405 photons in the last 5 s")}: ${S.made.length}`, bx.l, bx.t + bx.h + 18, { color: c.muted, size: 10.5 }); }
     { const p = P[1], box = { l: p.x + 48, t: p.y + 26, w: p.w - 60, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 30], [0, 400], { xt: [0, 10, 20, 30].map(v => [v, v + ""]), yt: [0, 100, 200, 300, 400].map(v => [v, v + "k"]), xlabel: tr("pump power (mW)", "pump power (mW)"), ylabel: tr("SHG (counts/s)", "SHG (counts/s)") });
-      const cur = []; for (let i = 0; i <= 120; i++) { const x = i / 4; cur.push([X(x), Y(D25.a2 * x * x / 1e3)]); }
+      const { X, Y } = axes(ctx, c, box, [0, 30], [0, 2.5], { xt: [0, 10, 20, 30].map(v => [v, v + ""]), yt: [0, 0.5, 1, 1.5, 2, 2.5].map(v => [v, v.toFixed(1)]), xlabel: tr("pump power (mW)", "pump power (mW)"), ylabel: tr("405 nm photon/s (×10⁹)", "405 nm photons/s (×10⁹)") });
+      const cur = []; for (let i = 0; i <= 120; i++) { const x = i / 4; cur.push([X(x), Y(made3(x) / 1e9)]); }
       clipBox(ctx, box); line(ctx, cur, c.vio, 2); ctx.restore();
-      D25.P.forEach((x, i) => dot(ctx, X(x), Y(D25.N[i] / 1e3), 5, c.miss, c.ink));
-      dot(ctx, X(S.P), Y(Math.min(400, D25.a2 * S.P * S.P / 1e3)), 6.5, c.vio, c.ink);
-      txt(ctx, tr("주황 = 2025 측정, 선 = a·P²", "orange = 2025 data, line = a·P²"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
+      dot(ctx, X(S.P), Y(Math.min(2.5, made3(S.P) / 1e9)), 6.5, c.vio, c.ink);
+      txt(ctx, tr("선 = P² 법칙 (3 mm BBO, w = 0.3 mm, 4절)", "line = P² law (3 mm BBO, w = 0.3 mm, §4)"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
   });
   function upd() {
-    const n = S.P * 1e-3 / E810, N = D25.a2 * S.P * S.P;
-    $("r3").textContent = `${S.P} mW = ${sci(n)} ${tr("photon/s (810 nm)", "photons/s (810 nm)")} · ${tr("2025 맞춤", "2025 fit")} N = ${D25.a2} × P² = ${sci(N)} counts/s\n` +
-      `${tr("power 2배 → 출력", "twice the power → output")} ×4 · ${tr("효율 η도 P에 비례", "the efficiency η itself ∝ P")} (${tr("세어진 비율", "counted ratio")} ${sci(N / n)})`;
+    const n = S.P * 1e-3 / E810, N = made3(S.P);
+    $("r3").textContent = `${S.P} mW = ${sci(n)} ${tr("photon/s (810 nm)", "photons/s (810 nm)")} · ${tr("crystal이 만드는 405 nm (4절 예제)", "405 nm made in the crystal (§4 example)")} = ${sci(N)} /s\n` +
+      `${tr("power 2배 → 출력", "twice the power → output")} ×4 · ${tr("효율 η도 P에 비례", "the efficiency η itself ∝ P")} (η = ${sci(N * E405 / (S.P * 1e-3))})`;
     paint(f);
   }
   const A = animate(f, step, () => S.run);
@@ -270,8 +273,8 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
                             `Step 3 · SVEA. Without matching E'' = iΔk·E', so dropped/kept = Δk/(2k) = ${(dkU / (2 * k2U)).toFixed(4)}: below 1%. Relative to k²|E| at the envelope maximum: kept Δk/k = ${sci(dkU / k2U, 1)}, dropped Δk²/(2k²) = ${sci(dkU * dkU / (2 * k2U * k2U), 1)}.`),
     4: () => tr(`4단계 · 앞으로만. z에 대한 1차 식에는 뒤로 가는 파동이 없다. 조각마다 뒤로도 내지만 뒤쪽은 Δk = 2k_ω + k₂ω = ${sci(dkB, 1)} /m라서 화살표가 ${(Math.PI / dkB * 1e9).toFixed(0)} nm(coherence length)마다 돌아서고, 합은 0에서 2/Δk = ${(2 / dkB * 1e6).toFixed(3)} µm 넘게 가지 못한다. 앞쪽은 (matching이면) 3 mm까지 자라므로 뒤/앞 power ≤ (2/(Δk L))² = ${sci((2 / (dkB * L)) ** 2, 1)}.`,
                 `Step 4 · Forward only. A first-order equation in z has no backward wave. Each slice also radiates backwards, but there Δk = 2k_ω + k₂ω = ${sci(dkB, 1)} /m: the arrows turn back every ${(Math.PI / dkB * 1e9).toFixed(0)} nm (the coherence length) and the sum never gets farther than 2/Δk = ${(2 / dkB * 1e6).toFixed(3)} µm from 0. Forward (matched) it grows to 3 mm, so backward/forward power ≤ (2/(Δk L))² = ${sci((2 / (dkB * L)) ** 2, 1)}.`),
-    5: () => M() ? tr(`5단계 · 자람. dE₂ω/dz = κE_ω²·e^(iΔkz), |κ| = 2ωd/(nc) = ${sci(kap, 2)} V⁻¹: 1 m마다 ${rate.toFixed(0)} V/m씩. 3 mm에서 |E₂ω| = ${(rate * L).toFixed(3)} V/m, η = (${(rate * L).toFixed(3)}/${Eo.toFixed(0)})² = ${sci((rate * L / Eo) ** 2, 1)}: 8절의 식과 같다.`,
-                                 `Step 5 · Growth. dE₂ω/dz = κE_ω²·e^(iΔkz) with |κ| = 2ωd/(nc) = ${sci(kap, 2)} V⁻¹: ${rate.toFixed(0)} V/m per metre. At 3 mm |E₂ω| = ${(rate * L).toFixed(3)} V/m and η = (${(rate * L).toFixed(3)}/${Eo.toFixed(0)})² = ${sci((rate * L / Eo) ** 2, 1)}: the §8 formula.`)
+    5: () => M() ? tr(`5단계 · 자람. dE₂ω/dz = κE_ω²·e^(iΔkz), |κ| = 2ωd/(nc) = ${sci(kap, 2)} V⁻¹: 1 m마다 ${rate.toFixed(0)} V/m씩. 3 mm에서 |E₂ω| = ${(rate * L).toFixed(3)} V/m, η = (${(rate * L).toFixed(3)}/${Eo.toFixed(0)})² = ${sci((rate * L / Eo) ** 2, 1)}: 이 절 예제의 식과 같다.`,
+                                 `Step 5 · Growth. dE₂ω/dz = κE_ω²·e^(iΔkz) with |κ| = 2ωd/(nc) = ${sci(kap, 2)} V⁻¹: ${rate.toFixed(0)} V/m per metre. At 3 mm |E₂ω| = ${(rate * L).toFixed(3)} V/m and η = (${(rate * L).toFixed(3)}/${Eo.toFixed(0)})² = ${sci((rate * L / Eo) ** 2, 1)}: the same as the example formula of this section.`)
                        : tr(`5단계 · 자람. matching이 없으면 조각의 화살표가 돌아서서 |E₂ω|는 2|κ||E_ω|²/Δk = ${sci(2 * rate / dkU, 1)} V/m를 넘지 못한다(L_c, 3L_c, …에서 최대). 점선: 같은 길이에서 phase matching일 때.`,
                             `Step 5 · Growth. Without matching the slices' arrows turn back, so |E₂ω| never exceeds 2|κ||E_ω|²/Δk = ${sci(2 * rate / dkU, 1)} V/m (maxima at L_c, 3L_c, …). Dashed: the phase-matched growth over the same length.`)
   };
@@ -461,8 +464,8 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
 
 /* ───────────── 7절: 각도 맞추기와 허용 폭 / §7 angle tuning and acceptance ───────────── */
 (function () {
-  const S = { T: 20, L: 3, knob: 0 };
-  const lamOf = T => 0.810 + 0.00024 * (T - 20); // 2025 data: 2.4 nm / 10 °C
+  const S = { dl: 0, L: 3, knob: 0 };
+  const lamOf = () => 0.810 + S.dl * 1e-3; // 810 nm에서 고른 Δλ만큼 / 810 nm plus the chosen drift Δλ
   const I = (lam, ext) => sinc2(halfDkL(lam, TH0 + ext / NO810 / DEG, S.L));
   const XR = [-0.6, 0.4];
   function peak(lam) { return (thetaPM(lam) - TH0) * DEG * NO810; }
@@ -470,35 +473,32 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
   let box = null, Xs = null;
   const f = fig("cv6", w => (w >= 640 ? 290 : 300), (ctx, w, h, c) => {
     box = { l: 50, t: 40, w: w - 66, h: h - 80 };
-    const { X, Y } = axes(ctx, c, box, XR, [0, 1.1], { xt: niceTicks(XR[0], XR[1], 6, v => (Math.abs(v) < 1e-9 ? "0" : (v > 0 ? "+" : "") + v.toFixed(1)) + "°"), yt: [0, 0.5, 1], xlabel: tr("손잡이 기울기 (crystal 밖 각도, 20 °C 최적점 기준)", "knob tilt (external angle, from the 20 °C best point)") });
+    const { X, Y } = axes(ctx, c, box, XR, [0, 1.1], { xt: niceTicks(XR[0], XR[1], 6, v => (Math.abs(v) < 1e-9 ? "0" : (v > 0 ? "+" : "") + v.toFixed(1)) + "°"), yt: [0, 0.5, 1], xlabel: tr("crystal 기울기 (crystal 밖 각도, 810 nm 최적점 기준)", "crystal tilt (external angle, from the best point at 810 nm)") });
     txt(ctx, tr("SHG (상대)", "SHG (relative)"), box.l + 6, box.t + 12, { color: c.muted, size: 10.5 });
     Xs = X;
-    // 위쪽 눈금: 손잡이 tick / top scale: knob ticks
-    for (let k = -100; k <= 66; k += 20) { const x = X(k * TICK); if (x < box.l + 14 || x > box.l + box.w - 70) continue; line(ctx, [[x, box.t], [x, box.t - 4]], c.muted, 1); txt(ctx, String(k), x, box.t - 7, { color: c.muted, size: 9.5, align: "center", mono: true }); }
-    txt(ctx, tr("↑ 손잡이 tick (0.006°)", "↑ knob ticks (0.006°)"), box.l + box.w, box.t - 7, { color: c.muted, size: 10, align: "right" });
     clipBox(ctx, box);
-    const lam = lamOf(S.T), p20 = [], pT = [];
+    const lam = lamOf(), p20 = [], pT = [];
     for (let i = 0; i <= 700; i++) { const e = XR[0] + i / 700 * (XR[1] - XR[0]); p20.push([X(e), Y(I(0.810, e))]); pT.push([X(e), Y(I(lam, e))]); }
     line(ctx, p20, c.muted, 1.4, [5, 4]); line(ctx, pT, c.vio, 2.4);
     line(ctx, [[X(S.knob), box.t], [X(S.knob), box.t + box.h]], c.fa, 1.8, [6, 4]);
     dot(ctx, X(S.knob), Y(I(lam, S.knob)), 6, c.fa, c.ink);
     ctx.restore();
-    txt(ctx, tr("빨강 점선 = 손잡이 (끌 수 있다)", "red dashed = knob (drag it)"), box.l + box.w, box.t + 12, { color: c.fa, size: 10.5, align: "right" });
-    txt(ctx, tr("회색 = 20 °C, 보라 = 지금 온도", "grey = 20 °C, violet = now"), box.l + box.w, box.t + 27, { color: c.muted, size: 10.5, align: "right" });
+    txt(ctx, tr("빨강 점선 = crystal 기울기 (끌 수 있다)", "red dashed = crystal tilt (drag it)"), box.l + box.w, box.t - 22, { color: c.fa, size: 10.5, align: "right" });
+    txt(ctx, tr("회색 = 810 nm, 보라 = 이동 뒤", "grey = 810 nm, violet = after the drift"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
   dragOn(f, (x, y) => (box && Math.abs(x - Xs(S.knob)) < 14 ? 1 : (box && x > box.l && x < box.l + box.w ? 1 : null)), (k, x) => { S.knob = Math.max(XR[0], Math.min(XR[1], XR[0] + (x - box.l) / box.w * (XR[1] - XR[0]))); upd(); });
   function upd() {
-    const lam = lamOf(S.T), pk = peak(lam), fw = fwhmExt();
-    $("r6").textContent = `λ = ${(lam * 1000).toFixed(1)} nm · ${tr("최적 기울기 이동", "best tilt moves")} ${pk >= 0 ? "+" : ""}${pk.toFixed(3)}° ${tr("(밖)", "(outside)")} = ${(pk / NO810).toFixed(3)}° ${tr("(안)", "(inside)")} = ${(pk / TICK).toFixed(0)} ticks\n` +
-      `FWHM (L = ${S.L} mm) = ${fw.toFixed(3)}° = ${(fw / TICK).toFixed(0)} ticks · ${tr("손잡이 위치의 신호 = 최대의", "signal at the knob =")} ${(I(lam, S.knob) * 100).toFixed(1)}%${tr("", " of the peak")} (${tr("손잡이", "knob")} ${(S.knob / TICK).toFixed(0)} ticks)`;
+    const lam = lamOf(), pk = peak(lam), fw = fwhmExt();
+    $("r6").textContent = `λ = ${(lam * 1000).toFixed(2)} nm (Δλ = ${S.dl >= 0 ? "+" : ""}${S.dl.toFixed(2)} nm) · ${tr("최적 기울기 이동", "best tilt moves")} ${pk >= 0 ? "+" : ""}${pk.toFixed(3)}° ${tr("(밖)", "(outside)")} = ${(pk / NO810).toFixed(3)}° ${tr("(안)", "(inside)")}\n` +
+      `FWHM (L = ${S.L} mm) = ${fw.toFixed(3)}° ${tr("(밖)", "(outside)")} · ${tr("기울기 위치의 신호 = 최대의", "signal at the tilt =")} ${(I(lam, S.knob) * 100).toFixed(1)}%${tr("", " of the peak")} (${tr("기울기", "tilt")} ${S.knob >= 0 ? "+" : ""}${S.knob.toFixed(3)}°)`;
     paint(f);
   }
-  bindRange("i6T", "o6T", v => v.toFixed(1) + " °C", v => { S.T = v; upd(); });
+  bindRange("i6dl", "o6dl", v => (v >= 0 ? "+" : "") + v.toFixed(2) + " nm", v => { S.dl = v; upd(); });
   bindRange("i6L", "o6L", v => v.toFixed(1) + " mm", v => { S.L = v; upd(); });
-  S.T = +$("i6T").value; S.L = +$("i6L").value; upd();
+  S.dl = +$("i6dl").value; S.L = +$("i6L").value; upd();
 })();
 
-/* ───────────── 8절: 실제 data, P² 법칙 / §8 real data, the P² law ───────────── */
+/* ───────────── 12절: 실제 data, P² 법칙 / §12 real data, the P² law ───────────── */
 (function () {
   const S = { view: "p" };
   const f = fig("cv7", w => (w >= 640 ? 280 : 290), (ctx, w, h, c) => {
@@ -532,7 +532,7 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
   upd();
 })();
 
-/* ───────────── 8절 (2): photon 예산 / §8 (2) photon budget ───────────── */
+/* ───────────── 12절 (2): photon 예산 / §12 (2) photon budget ───────────── */
 (function () {
   const S = { w: 0.3, t: 0.5, c: 0.05, d: 0.08, P: 20 };
   const K = 2 * (2 * Math.PI * PL_C / 810e-9) ** 2 * (2e-12) ** 2 * (3e-3) ** 2 / (8.8541878128e-12 * PL_C ** 3 * NO810 ** 3);
@@ -560,7 +560,7 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
   bindRange("i7d", "o7d", v => (v * 100).toFixed(0) + "%", v => { S.d = v; upd(); });
   S.w = +$("i7w").value; S.t = +$("i7t").value; S.c = +$("i7c").value; S.d = +$("i7d").value; upd();
 })();
-/* ───────────── 10절: parametric amplifier, 씨앗과 vacuum / §10 the parametric amplifier, seed and vacuum ───────────── */
+/* ───────────── 9절: parametric amplifier, 씨앗과 vacuum / §9 the parametric amplifier, seed and vacuum ───────────── */
 (function () {
   const S = { m: "seed", g: 1.5, zf: 1, t: 0 };
   /* tools/ch06_theory_numbers.py 9번: 405 nm pump 20 mW (가정), w = 0.3 mm, d_eff 2 pm/V, L 3 mm, degenerate 810 nm
@@ -602,7 +602,7 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
         if (ye > lo) txt(ctx, (S.m === "q" ? "⟨n_s⟩ = ⟨n_i⟩ = " : "idler ") + fmtG(sh2(g * zf)), box.l + box.w - 4, S.m === "q" ? Math.max(box.t + 12, Y(ye) - 10) : Math.min(box.t + box.h - 6, Y(ye) + 15), { color: c.miss, size: 10.5, align: "right", mono: true, w: "600" });
       }
     }
-    /* 오른쪽: ΓL에 따른 이득 (log-log) / right: gain versus ΓL (log-log) */
+    /* 오른쪽: ΓL에 따른 gain (log-log) / right: gain versus ΓL (log-log) */
     { const p = P[1];
       txt(ctx, tr("crystal 끝: G = cosh²ΓL, G − 1 = sinh²ΓL", "crystal end: G = cosh²ΓL, G − 1 = sinh²ΓL"), p.x + 4, p.y + 13, { color: c.ink, size: 11, w: "600" });
       const box = { l: p.x + 50, t: p.y + 30, w: p.w - 62, h: p.h - 74 };
@@ -614,7 +614,7 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
       ctx.restore();
       txt(ctx, tr("ΓL = 1: 세기 ×4.0×10⁷", "ΓL = 1: intensity ×4.0×10⁷"), X(0) - 4, box.t + 12, { color: c.muted, size: 10, align: "right" });
       dot(ctx, X(LOG10(GLc)), Y(LOG10(sh2(GLc))), 5.5, c.ok, c.ink);
-      wrapTxt(ctx, tr(`우리 crystal (20 mW): ΓL = ${sci(GLc, 2)}, ${sci(sh2(GLc), 1)}`, `our crystal (20 mW): ΓL = ${sci(GLc, 2)}, ${sci(sh2(GLc), 1)}`), X(LOG10(GLc)) + 9, Y(LOG10(sh2(GLc))) + 4, box.l + box.w - X(LOG10(GLc)) - 12, 13, { color: c.ok, size: 10.5, w: "600" });
+      wrapTxt(ctx, tr(`3 mm crystal, 20 mW: ΓL = ${sci(GLc, 2)}, ${sci(sh2(GLc), 1)}`, `3 mm crystal, 20 mW: ΓL = ${sci(GLc, 2)}, ${sci(sh2(GLc), 1)}`), X(LOG10(GLc)) + 9, Y(LOG10(sh2(GLc))) + 4, box.l + box.w - X(LOG10(GLc)) - 12, 13, { color: c.ok, size: 10.5, w: "600" });
       const lg = LOG10(g); if (lg >= -5) { dot(ctx, X(lg), Y(LOG10(sh2(g))), 5, c.miss, c.ink); dot(ctx, X(lg), Y(LOG10(ch2(g))), 5, c.fa, c.ink); }
       txt(ctx, tr("기울기 2: (ΓL)² ∝ pump power", "slope 2: (ΓL)² ∝ pump power"), X(-3.6), Y(-1.7), { color: c.miss, size: 10.5 });
       txt(ctx, "G = cosh²", X(-4.6), Y(0) - 6, { color: c.fa, size: 10.5, mono: true });
@@ -623,12 +623,12 @@ function hBarsLog(ctx, c, box, items, lo, hi, xlabel) {
   function upd() { const g = S.g;
     const head = S.m === "seed" ? tr(`ΓL = ${fmtX(g)}: signal power × cosh²ΓL = ${fmtG(ch2(g))}, idler = sinh²ΓL = ${fmtG(sh2(g))} × 씨앗. 새로 생긴 signal (${fmtG(ch2(g) - 1)})과 idler가 같다: 새 signal photon마다 idler photon 하나.`,
                                                 `ΓL = ${fmtX(g)}: signal power × cosh²ΓL = ${fmtG(ch2(g))}, idler = sinh²ΓL = ${fmtG(sh2(g))} × the seed. The new signal (${fmtG(ch2(g) - 1)}) equals the idler: one idler photon for every new signal photon.`)
-      : S.m === "cl" ? tr(`씨앗 없음: E_s(0) = E_i(0) = 0이면 ΓL이 얼마든(지금 ${fmtX(g)}) 모든 z에서 E_s = E_i = 0. classical 이론은 SPDC가 없다고 한다(slide 26).`,
-                          `No seed: E_s(0) = E_i(0) = 0 gives E_s = E_i = 0 at every z for any ΓL (now ${fmtX(g)}). Classical theory predicts no SPDC (slide 26).`)
+      : S.m === "cl" ? tr(`씨앗 없음: E_s(0) = E_i(0) = 0이면 ΓL이 얼마든(지금 ${fmtX(g)}) 모든 z에서 E_s = E_i = 0. classical 이론으로는 SPDC가 없다.`,
+                          `No seed: E_s(0) = E_i(0) = 0 gives E_s = E_i = 0 at every z for any ΓL (now ${fmtX(g)}). Classical theory predicts no SPDC.`)
       : tr(`vacuum 씨앗: ⟨n_s⟩ = ⟨n_i⟩ = sinh²ΓL = ${fmtG(sh2(g))} photon / mode, 늘 같은 수: pair로 생긴다.`,
            `Vacuum seed: ⟨n_s⟩ = ⟨n_i⟩ = sinh²ΓL = ${fmtG(sh2(g))} photons per mode, always the same number: they are made in pairs.`);
-    $("rA").textContent = head + "\n" + tr(`우리 crystal: 20 mW (가정), w = 0.3 mm → Γ = ${Gam.toFixed(3)} /m, ΓL = ${sci(GLc, 2)}, sinh²ΓL = ${sci(sh2(GLc), 1)} = 8절 SHG 효율과 같다.`,
-      `Our crystal: 20 mW (assumed), w = 0.3 mm → Γ = ${Gam.toFixed(3)} /m, ΓL = ${sci(GLc, 2)}, sinh²ΓL = ${sci(sh2(GLc), 1)}: the same as the §8 SHG efficiency.`);
+    $("rA").textContent = head + "\n" + tr(`예: 3 mm crystal, 20 mW, w = 0.3 mm → Γ = ${Gam.toFixed(3)} /m, ΓL = ${sci(GLc, 2)}, sinh²ΓL = ${sci(sh2(GLc), 1)} = 4절 SHG 효율과 같다.`,
+      `Example: 3 mm crystal, 20 mW, w = 0.3 mm → Γ = ${Gam.toFixed(3)} /m, ΓL = ${sci(GLc, 2)}, sinh²ΓL = ${sci(sh2(GLc), 1)}: the same as the §4 SHG efficiency.`);
     paint(f); }
   const pl = playLoop(f, $("bAplay"), dt => { if (S.zf >= 1) { S.zf = 0; } S.t += dt; S.zf = Math.min(1, S.zf + dt / 3); upd(); return S.zf < 1; }, [tr("▶ 한 조각씩 키우기", "▶ Grow slice by slice"), tr("❚❚ 멈춤", "❚❚ Pause")]);
   bindSeg("gAm", v => { S.m = v; upd(); });

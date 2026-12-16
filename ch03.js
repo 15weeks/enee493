@@ -11,8 +11,8 @@ function poisson(rng, m) {
   do { k++; p *= rng.u(); } while (p > L);
   return k - 1;
 }
-/* SPCM-AQRH detection efficiency: datasheet 그림(Labs 1.1 & 1.2 slide)에서 눈으로 읽은 값
-   SPCM-AQRH detection efficiency: values read by eye from the datasheet plot (Labs 1.1 & 1.2 slides) */
+/* SPCM-AQRH detection efficiency: datasheet 그림에서 눈으로 읽은 값
+   SPCM-AQRH detection efficiency: values read by eye from the datasheet plot */
 const PDE = [[400, 0.08], [430, 0.15], [450, 0.25], [500, 0.42], [532, 0.50], [550, 0.55], [600, 0.65], [650, 0.695], [700, 0.69], [750, 0.67], [800, 0.62], [850, 0.53], [900, 0.41], [950, 0.26], [1000, 0.12], [1060, 0.02]];
 const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < PDE.length; i++) if (nm <= PDE[i][0]) { const [a, pa] = PDE[i - 1], [b, pb] = PDE[i]; return pa + (pb - pa) * (nm - a) / (b - a); } return PDE[PDE.length - 1][1]; };
 
@@ -91,7 +91,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
 
 /* ───────────── 2절: 얼마나 줄여야 하나 / §2 how much attenuation ───────────── */
 (function () {
-  const S = { p: LOG10(884e-6), ap: -1, od: 8, bp: 0.9, cp: 0.5, ef: 0.5 };
+  const S = { p: -3, ap: -1, od: 8, bp: 0.9, cp: 0.5, ef: 0.5 };
   const stages = () => {
     const N0 = Math.pow(10, S.p) / photonJ(532), a = Math.pow(10, S.ap), t = Math.pow(10, -S.od);
     return [
@@ -114,7 +114,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
     const st = stages(), fin = st[st.length - 1][1], fib = st[st.length - 2][1];
     $("r2").textContent = `${tr("fiber 끝에서", "at the fiber end")} ${sci(fib)} photon/s → ${tr("count", "counts")} ${sci(fin)}/s · ` +
       (fib > 3e6 ? tr("SPD에 너무 많다! 더 줄인다", "too much for the SPD! dim further") : fin > 1e6 ? tr("한계 근처", "near the limit") : tr("셀 수 있다", "countable")) +
-      `\n${tr("전체 attenuation", "total attenuation")} = ${sci(st[0][1] / Math.max(fib, 1e-30))} (${tr("Labs 1.1 and 1.2 background: 10¹⁰ 이상 필요", "Labs 1.1 and 1.2 background: more than 10¹⁰ needed")})`;
+      `\n${tr("전체 attenuation", "total attenuation")} = ${sci(st[0][1] / Math.max(fib, 1e-30))}`;
     paint(f);
   }
   bindRange("i2p", "o2p", v => fmtP(Math.pow(10, v)), v => { S.p = v; upd(); });
@@ -166,7 +166,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
 
 /* ───────────── 4절: SPD pulse를 scope로 / §4 SPD pulses on a scope ───────────── */
 (function () {
-  const S = { rate: 28e3, seed: 1, t: [] };
+  const S = { rate: 40e3, seed: 1, t: [] };
   const DEAD = 22e-9, PW = 10e-9;
   function sample() {
     const rng = makeRng(1000 + S.seed), T = Math.min(500e-6, 25 / S.rate); S.T = T; S.t = []; S.miss = 0;
@@ -186,7 +186,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
   function upd() {
     sample(); const N = S.t.length, est = N / S.T, err = Math.sqrt(N) / S.T;
     $("r4").textContent = `${tr("실제 rate", "true rate")} ${sci(S.rate)}/s · ${tr("창", "window")} ${fmtT(S.T)} → N = ${N} → ${tr("추정", "estimate")} ${sci(est, 1)} ± ${sci(err, 1)}/s (± √N)\n` +
-      `${tr("dead time 22 ns 때문에 놓친 photon", "photons missed due to 22 ns dead time")}: ${S.miss} · ${tr("slide: 500 µs에 약 14개 = 28 kc/s", "slide: about 14 in 500 µs = 28 kc/s")}`;
+      `${tr("dead time 22 ns 때문에 놓친 photon", "photons missed due to 22 ns dead time")}: ${S.miss} · ${tr("본문 예제: 500 µs에 20개 = 40 kc/s", "example in the text: 20 in 500 µs = 40 kc/s")}`;
     paint(f);
   }
   bindSeg("g4", v => { S.rate = +v; S.seed++; upd(); });
@@ -194,7 +194,7 @@ const pde = nm => { if (nm <= PDE[0][0]) return PDE[0][1]; for (let i = 1; i < P
   upd();
 })();
 
-/* ───────────── 5–9절 공통: 재생 단추, 긴 글 줄바꿈 (12장과 같은 방식), Poisson 확률 / §5–9 shared: play button, label wrapping (as in chapter 12), Poisson probability ───────────── */
+/* ───────────── 5–12절 공통: 재생 button, 긴 글 줄바꿈 (12장과 같은 방식), Poisson 확률 / §5–9 shared: play button, label wrapping (as in chapter 12), Poisson probability ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead */
 function playLoop(f, btn, step, labels) {
@@ -323,9 +323,9 @@ const sci2 = v => (v === 0 ? "0" : v >= 0.01 ? v.toFixed(v >= 0.1 ? 3 : 4) : sci
   $("b5new").addEventListener("click", () => { S.seed++; draw(); upd(); });
   S.m = +$("i5m").value; draw(); upd();
 })();
-/* ───────────── 6절 (2): slide 35의 실제 shot noise 기록 / §6 (2) the real shot-noise record of slide 35 ───────────── */
-/* Labs 1.1 & 1.2 deck slide 35의 vector 그림 (EMF)에서 읽은 0.5 s bin 100개 (±2 count). tools/ch03_theory_numbers.py가 같은지 확인한다
-   100 bins of 0.5 s read from the vector chart (EMF) on slide 35 of the Labs 1.1 & 1.2 deck (±2 counts); tools/ch03_theory_numbers.py checks this table */
+/* ───────────── 12절: 실제 shot noise 기록 / §12 the real shot-noise record ───────────── */
+/* Lab 1.2 기록의 vector 그림 (EMF)에서 읽은 0.5 s bin 100개 (±2 count). tools/ch03_theory_numbers.py가 같은지 확인한다
+   100 bins of 0.5 s read from the vector chart (EMF) of the Lab 1.2 record (±2 counts); tools/ch03_theory_numbers.py checks this table */
 const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 1961, 1950, 1975, 1917, 1885, 1931, 1989, 1953, 1915, 1974, 2041, 2018, 1884, 1940, 1942, 1992, 1993, 1993, 1984, 1964, 1952, 1931, 1969, 1925, 1915, 2009, 1994, 1963, 1898, 2001, 1975, 1945, 2001, 1917, 1974, 1909, 1974, 1979, 2002, 2011, 1888, 1984, 1953, 1993, 1909, 2037, 1937, 1968, 1909, 1918, 1997, 1971, 1907, 1984, 1925, 1903, 1936, 1933, 1999, 1954, 2022, 1927, 1874, 1813, 1885, 1905, 1951, 1923, 1998, 1935, 2011, 1983, 1979, 2032, 1932, 1952, 1909, 1925, 1897, 1950, 1834, 1912, 1875, 1881, 1995, 1877, 1908, 1897, 1922];
 (function () {
   const S = { k: SN35.length, sim: false, tAcc: 0 }, NB = SN35.length;
@@ -364,7 +364,7 @@ const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 
   }, [tr("▶ 기록 다시 보기", "▶ Replay the record"), tr("❚❚ 멈춤", "❚❚ Pause")]);
   function upd(repaint = true) {
     const st = stats(SN35.slice(0, S.k)), sm = stats(SIM);
-    let s = S.k >= 2 ? tr(`처음 ${S.k}개 bin: 평균 ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/평균 = ${(st.v / st.m).toFixed(2)} (Poisson이면 1; 100개면 ±0.14)`, `First ${S.k} bins: mean ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/mean = ${(st.v / st.m).toFixed(2)} (Poisson: 1; ±0.14 for 100 bins)`) : tr("▶를 누르면 slide 35의 bin이 하나씩 그려진다", "Press ▶ to draw the slide-35 bins one by one");
+    let s = S.k >= 2 ? tr(`처음 ${S.k}개 bin: 평균 ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/평균 = ${(st.v / st.m).toFixed(2)} (Poisson이면 1; 100개면 ±0.14)`, `First ${S.k} bins: mean ${st.m.toFixed(1)}, variance ${st.v.toFixed(1)}, variance/mean = ${(st.v / st.m).toFixed(2)} (Poisson: 1; ±0.14 for 100 bins)`) : tr("▶를 누르면 기록의 bin이 하나씩 그려진다", "Press ▶ to draw the recorded bins one by one");
     s += "\n" + tr(`신호 n̄ = ${MU.toFixed(0)}, noise √n̄ = ${Math.sqrt(MU).toFixed(1)} → S/N = ${Math.sqrt(MU).toFixed(1)} (${(100 / Math.sqrt(MU)).toFixed(1)}%)`, `Signal n̄ = ${MU.toFixed(0)}, noise √n̄ = ${Math.sqrt(MU).toFixed(1)} → S/N = ${Math.sqrt(MU).toFixed(1)} (${(100 / Math.sqrt(MU)).toFixed(1)}%)`);
     if (S.sim) s += "\n" + tr(`Poisson simulation (같은 평균): variance/평균 = ${(sm.v / sm.m).toFixed(2)}`, `Poisson simulation (same mean): variance/mean = ${(sm.v / sm.m).toFixed(2)}`);
     $("rSN").textContent = s; if (repaint) paint(f);
@@ -382,7 +382,7 @@ const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 
     const wide = w >= 640, ph = S.ph * Math.PI / 180, pts = partial(S.N), end = pts[pts.length - 1];
     const A = wide ? { x: 0, y: 0, w: w * 0.55, h } : { x: 0, y: 0, w, h: 340 };
     const B = wide ? { x: w * 0.55 + 16, y: 0, w: w * 0.45 - 16, h } : { x: 0, y: 352, w, h: h - 352 };
-    /* (가) 복소 평면의 series / (a) the series in the complex plane */
+    /* (가) complex plane의 series / (a) the series in the complex plane */
     txt(ctx, tr("항 (−iφ)ⁿ/n!을 꼬리에 이어 붙인다", "terms (−iφ)ⁿ/n! added tip to tail"), A.x + 4, A.y + 14, { color: c.ink, size: 12, w: "600" });
     const sc = Math.min((A.w - 60) / 1.55, (A.h - 84) / 1.92), ox = A.x + 40 + sc * 0.3, oy = A.y + 34 + sc * 0.3;
     const X = re => ox + re * sc, Y = im => oy - im * sc;
@@ -516,7 +516,7 @@ const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 
     const P = num("a_p") * 1e-6, T1 = num("a_t1"), T2 = num("a_t2"), cp = num("a_cp"), lam = num("a_lam");
     const Pf = P * T1 * T2 * cp, N = Pf / photonJ(lam);
     $("a_pf").textContent = isFinite(Pf) ? fmtP(Pf) : "–"; $("a_n").textContent = isFinite(N) ? sci(N) + "/s" : "–";
-    $("a_in").textContent = isFinite(N) ? sci(0.03 / (PL_C / (P * T1 * T2 / photonJ(lam)))) : "–";  /* 3 cm interferometer (slide 29) */
+    $("a_in").textContent = isFinite(N) ? sci(0.03 / (PL_C / (P * T1 * T2 / photonJ(lam)))) : "–";  /* 3 cm interferometer */
     const mx = num("b_mx"), mn = num("b_mn"), dk = num("b_dk"), V = (mx - mn) / (mx + mn - 2 * dk);
     const dV = Math.sqrt((2 * (mn - dk) / (mx + mn - 2 * dk) ** 2) ** 2 * mx + (2 * (mx - dk) / (mx + mn - 2 * dk) ** 2) ** 2 * mn);
     $("b_V").textContent = isFinite(V) ? `${V.toFixed(3)} ± ${dV.toFixed(3)}` : "–";

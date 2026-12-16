@@ -30,14 +30,14 @@ for R in (0.5, 0.3):
     print(f"  R = {R}: detector max 4RT = {4 * R * T:.3f}, one arm blocked RT = {bl:.3f}, blocked/max = {bl / (4 * R * T):.3f}")
     print(f"  R = {R}: back-port min (T - R)^2 = {(T - R) ** 2:.3f}, back-port visibility = {(1 - (T - R) ** 2) / (1 + (T - R) ** 2):.3f}")
 
-print("== 2. Mach-Zehnder with two equal 50:50 splitters (Module 1 slide 7)")
+print("== 2. Mach-Zehnder with two equal 50:50 splitters")
 t, r = coeffs(0.5, 0.5)
 for D in (0, math.pi / 2, math.pi):
     E3 = t * r + r * t * cmath.exp(1j * D)      # 길 a: τ 다음 ρ, 길 b: ρ 다음 τ / path a: tau then rho, path b: rho then tau
     E4 = t * t + r * r * cmath.exp(1j * D)
     print(f"  Delta = {D / math.pi:.1f} pi: I3 = {abs(E3) ** 2:.3f}, I4 = {abs(E4) ** 2:.3f}")
 
-print("== 3. Our beam splitter, Module 1 slide 23 (power meter photos: 0.870 in, 0.417 and 0.404 out)")
+print("== 3. Lab splitter calibration (lab part): 0.870 mW in, 0.417 and 0.404 mW out")
 Pin, Pa, Pb = 0.870, 0.417, 0.404
 R, T = Pa / Pin, Pb / Pin            # 어느 쪽이 반사인지는 사진으로 알 수 없다 / which one is the reflection cannot be told from the photos
 print(f"  R, T = {R:.3f}, {T:.3f}; R + T = {R + T:.3f} -> lost {100 * (1 - R - T):.1f}%")
@@ -54,7 +54,7 @@ print(f"  equal arms: gamma = V = {V:.3f}")
 print(f"  perfect overlap: P_open/P_blocked = {x:.3f} -> blocked arm returns {1 / x:.3f} of the open arm")
 print(f"  ... then blocking the other arm gives {1 / (1 + s) ** 2:.3f}, and the visibility would be {2 * s / (1 + x):.3f}")
 
-print("== 5. The 2026-07-07 DC values (chapter 2 §8 and table C): imbalance or overlap?")
+print("== 5. The 2026-07-07 DC values (lab part: blocking one arm, table C): imbalance or overlap?")
 mx, mn, bl, dk = 65.61, 4.44, 18.49, 2.24  # mV, csv files DC_max, DC_min, DC_min_blocked, laser blocked
 Mx, Mn, Bl = mx - dk, mn - dk, bl - dk
 P1 = Bl                                    # 열린 팔이 혼자 주는 값 / the open arm alone
@@ -66,7 +66,7 @@ print(f"  P_open = {P1:.2f} mV, P_blocked arm = {P2:.2f} mV (ratio {P1 / P2:.3f}
 print(f"  equal-arm prediction 1/(2(1 + V)) = {1 / (2 * (1 + Vdc)):.3f}; measured blocked/max = {Bl / Mx:.3f}")
 print(f"  model check: P1 + P2 + 2 gamma sqrt(P1 P2) = {P1 + P2 + 2 * g * math.sqrt(P1 * P2):.2f} (max {Mx:.2f}), minus -> {P1 + P2 - 2 * g * math.sqrt(P1 * P2):.2f} (min {Mn:.2f})")
 
-print("== 6. Two conventions (Quantum Optics Lecture 1 slides 54-56): both unitary")
+print("== 6. Two beam-splitter conventions: both unitary")
 c = 1 / math.sqrt(2)
 Us = [[c, 1j * c], [1j * c, c]]
 Ur = [[c, c], [-c, c]]
@@ -86,3 +86,35 @@ for ph in (0, 90, 180):
 t_, r_ = c, c
 det_real = abs(t_ * r_ * 1 + (-r_) * t_ * 1) ** 2
 print(f"  Michelson at delta = 0: symmetric detector = {michelson(0.5, 0.5, 0)[0]:.3f}, real convention detector = {det_real:.3f}")
+
+# ───────────── restructure 2026-12-16: 이론 부분의 교과서 숫자 예 / textbook-number examples of the theory part ─────────────
+# 이론 절은 실험 숫자 대신 둥근 숫자를 쓴다. 실험 숫자 예(위의 3, 5)는 실험 부분(실험 장치 절, 한 팔 막기 절)으로 옮겼다
+# The theory sections use round numbers; the lab-number examples (blocks 3 and 5 above) moved to the lab part (setup, blocking one arm)
+print("== 7. Theory example (splitter used twice): a lossy splitter with R = 0.45, T = 0.50")
+R, T = 0.45, 0.50
+print(f"  R + T = {R + T:.2f} -> lost {100 * (1 - R - T):.0f}%")
+print(f"  detector max 4RT = {4 * R * T:.3f}; one arm blocked RT = {R * T:.3f} = {R * T / (4 * R * T):.3f} x max")
+print(f"  back-port min (T - R)^2 = {(T - R) ** 2:.4f} = {(T - R) ** 2:.1e}")
+print(f"  round trip (R + T)^2 = {(R + T) ** 2:.4f}; 4RT/(R + T)^2 = {4 * R * T / (R + T) ** 2:.4f}"
+      f" -> R/T imbalance costs {100 * (1 - 4 * R * T / (R + T) ** 2):.2f}% of the maximum, the loss {100 * (1 - (R + T) ** 2):.2f}%")
+print(f"  maximum below the input by {100 * (1 - 4 * R * T):.0f}%")
+
+print("== 8. Theory example (splitter used twice): three readings max 100, min 4, one arm blocked 30 (dark level subtracted, any unit)")
+mx, mn, bl = 100.0, 4.0, 30.0
+P1 = bl
+P2 = (mx + mn) / 2 - P1
+g = (mx - mn) / (4 * math.sqrt(P1 * P2))
+V = (mx - mn) / (mx + mn)
+print(f"  P1 = {P1:.0f}, P1 + P2 = {(mx + mn) / 2:.0f} -> P2 = {P2:.0f} (P2/P1 = {P2 / P1:.3f}); sqrt(P1 P2) = {math.sqrt(P1 * P2):.2f}")
+print(f"  gamma = (max - min)/(4 sqrt(P1 P2)) = {mx - mn:.0f}/{4 * math.sqrt(P1 * P2):.2f} = {g:.3f}; visibility V = {V:.3f}")
+print(f"  blocked/max = {bl / mx:.2f}; blocking the other arm instead gives {P2 / mx:.2f}")
+print(f"  model check: P1 + P2 +/- 2 gamma sqrt(P1 P2) = {P1 + P2 + 2 * g * math.sqrt(P1 * P2):.2f}, {P1 + P2 - 2 * g * math.sqrt(P1 * P2):.2f}")
+
+print("== 9. Theory examples (tilted-beam fringes, several laser modes)")
+lam, w = 532e-9, 1e-3
+th = 4 * lam / (2 * w)
+print(f"  4 fringes across a 2 mm beam: theta = {th * 1e3:.2f} mrad, mirror tilt {th / 2 * 1e3:.2f} mrad")
+dl = 0.2e-9
+print(f"  modes 0.2 nm apart at 532 nm: revival dz = lambda^2/(2 dlambda) = {lam ** 2 / (2 * dl) * 1e3:.3f} mm, dnu = c dlambda/lambda^2 = {2.998e8 * dl / lam ** 2 / 1e9:.0f} GHz")
+n, L = 2.5, 0.5e-3
+print(f"  violet diode n = 2.5, L = 0.5 mm: dz = nL = {n * L * 1e3:.2f} mm, dnu = c/(2nL) = {2.998e8 / (2 * n * L) / 1e9:.0f} GHz")

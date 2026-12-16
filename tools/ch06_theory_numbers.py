@@ -128,3 +128,51 @@ gain_W = seed * math.sinh(GLp)**2
 Eph810 = H * C0 / 810e-9
 print(f"1 mW seed at 810 nm: gain adds {gain_W*1e12:.1f} pW = {gain_W/Eph810:.2e} photons/s; the same power appears as idler")
 print(f"20 mW at 405 nm = {20e-3/Eph405:.3e} pump photons/s")
+
+print("\n=== 10. 3절: 교과서 예 (3 mm BBO, 20 mW, w = 0.3 mm) / §3 textbook example ===")
+# 2026-12-16 정리: 3절의 수업 data 문장을 이론 예로 바꿈 (수업 data는 8절로)
+# 2026-12-16 restructure: §3 now uses this theory example instead of the class count (class data moved to §8)
+Eph810 = H * C0 / 810e-9
+n_pump = P / Eph810
+n_sh = P2 / Eph405
+print(f"pump photons at 20 mW: {n_pump:.3e} /s; 405 nm photons made (η = {eta:.2e}): {n_sh:.3e} /s")
+print(f"one 405 nm photon per {n_pump/n_sh:.2e} pump photons; pump photons used = 2 × {n_sh:.2e} = {2*n_sh:.2e} /s = {2*n_sh/n_pump:.2e} of the pump (= η)")
+for PmW in (5, 10, 20, 30):
+    Pp = PmW * 1e-3
+    print(f"  P = {PmW:2d} mW: 405 nm made = {2*w_om**2*d_eff**2*L**2*Pp**2/(EPS0*C0**3*n**3*math.pi*w**2)/Eph405:.3e} /s")
+
+print("\n=== 11. 7절: 교과서 예, 파장이 2.0 nm 움직일 때 (L = 3 mm) / §7 textbook example, a 2.0 nm wavelength drift ===")
+# 2026-12-16 정리: 수업 data(2.4 nm, 32 tick)는 8절(실험)로 옮기고 이론에는 둥근 값 2.0 nm를 쓴다
+# 2026-12-16 restructure: the class values (2.4 nm, 32 ticks) moved to §8 (lab); the theory example uses a round 2.0 nm
+def th_pm_of(lam_um):
+    a, _ = bbo(lam_um); b, c = bbo(lam_um / 2)
+    return math.asin(math.sqrt((a**-2 - b**-2) / (c**-2 - b**-2)))
+def half_dkL(lam_um, th, Lmm):
+    a, _ = bbo(lam_um); b, c = bbo(lam_um / 2)
+    return 0.5 * (2 * 1e3 * 2 * math.pi * Lmm * a / lam_um - 1e3 * 2 * math.pi * Lmm * ne_theta(b, c, th) / (lam_um / 2))
+def sinc2(x):
+    return 1.0 if abs(x) < 1e-12 else (math.sin(x) / x) ** 2
+th0 = th_pm_of(0.810)
+# 각도 FWHM (안) / internal angular FWHM
+def fwhm_scan(fun, step):
+    a = 0.0
+    while fun(a) > 0.5: a -= step
+    b = 0.0
+    while fun(b) > 0.5: b += step
+    return b - a
+fw_int = fwhm_scan(lambda d: sinc2(half_dkL(0.810, th0 + math.radians(d), 3)), 1e-5)
+fw_lam = fwhm_scan(lambda d: sinc2(half_dkL(0.810 + d * 1e-3, th0, 3)), 1e-4)
+print(f"angular FWHM inside {fw_int:.4f}° → outside ×no(810) {fw_int*no810:.4f}°; spectral acceptance {fw_lam:.3f} nm")
+dthdl = (math.degrees(th_pm_of(0.8105)) - math.degrees(th_pm_of(0.8095))) / 1.0
+print(f"dθpm/dλ = {dthdl:.4f}°/nm (inside)")
+for dl in (1.0, 2.0):
+    dth = math.degrees(th_pm_of(0.810 + dl * 1e-3) - th0)
+    left = sinc2(half_dkL(0.810 + dl * 1e-3, th0, 3))
+    print(f"Δλ = +{dl} nm: Δθpm = {dth:.4f}° inside = {abs(dth)*no810:.4f}° outside; signal left without re-tilt {left*100:.1f}%")
+# sinc²의 첫 0 (ΔkL/2 = π)이 되는 파장 이동 / wavelength shift at the first zero of sinc² (ΔkL/2 = π)
+lo_, hi_ = 0.0, 3.0
+for _ in range(60):
+    mid_ = (lo_ + hi_) / 2
+    if half_dkL(0.810 + mid_ * 1e-3, th0, 3) < math.pi: lo_ = mid_
+    else: hi_ = mid_
+print(f"first zero of sinc² at Δλ = {lo_:.2f} nm (signal at +2.0 nm: {sinc2(half_dkL(0.812, th0, 3))*100:.2f}%)")

@@ -29,7 +29,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
       const pts = []; for (let i = 0; i <= 220; i++) { const d = -0.1 + i / 200; const q = cone(d); if (q) pts.push([X(d), Y(q[1])]); }
       line(ctx, pts, c.fa, 2.2);
       line(ctx, [[box.l, Y(2.786)], [box.l + box.w, Y(2.786)]], c.ok, 1.2, [5, 4]); txt(ctx, "2.8° (Ronchi ±3)", box.l + box.w - 4, Y(2.786) - 5, { color: c.ok, size: 10.5, align: "right" });
-      /* 29.2°로 자른 crystal의 수직 입사 (Lab 2.3 slide 13; tools/ch08_theory_numbers.py 1번) / normal incidence for the 29.2° cut */
+      /* 29.2°로 자른 crystal의 수직 입사 (tools/ch08_theory_numbers.py 1번) / normal incidence for a crystal cut at 29.2° */
       const dc = 29.2 - TH0 * DEG, qc = cone(dc);
       if (qc) { dot(ctx, X(dc), Y(qc[1]), 5, c.bg, c.ink); txt(ctx, tr("29.2°로 자름 (수직 입사)", "cut 29.2° (normal incidence)"), X(dc) + 9, Y(qc[1]) + 17, { color: c.ink, size: 10.5 }); }
       if (r) dot(ctx, X(S.d), Y(r[1]), 6, c.fa, c.ink); }
@@ -106,7 +106,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   function upd() {
     const th = Math.hypot(S.tx, S.ty), L = th > 1e-6 ? LAM / (th * 1e-3) : Infinity, n = th > 1e-6 ? 2 / L : 0;
     $("r4").textContent = `${tr("두 beam 사이 각", "angle between the beams")} ${th.toFixed(2)} mrad → ${tr("fringe 간격", "fringe spacing")} Λ = λ/θ = ${isFinite(L) ? L.toFixed(2) + " mm" : "∞"} · ${tr("2 mm spot을 가로지르는 fringe", "fringes across a 2 mm spot")} ${n.toFixed(1)}` +
-      `\n${tr("위치 어긋남", "offset")} ${S.ox.toFixed(2)} mm · ` + (n < 1 && Math.abs(S.ox) < 0.15 ? tr("zero fringe: 겹치고 나란하다", "zero fringe: overlapped and parallel") : n >= 1 ? tr("M4, M5로 각도를 줄인다", "reduce the angle with M4, M5") : tr("M2, M3로 위치를 맞춘다", "match positions with M2, M3"));
+      `\n${tr("위치 어긋남", "offset")} ${S.ox.toFixed(2)} mm · ` + (n < 1 && Math.abs(S.ox) < 0.15 ? tr("zero fringe: 겹치고 나란하다", "zero fringe: overlapped and parallel") : n >= 1 ? tr("beam splitter 가까운 거울로 각도를 줄인다", "reduce the angle (mirrors close to the beam splitter)") : tr("beam splitter에서 먼 거울로 위치를 맞춘다", "match the positions (mirrors far from the beam splitter)"));
     paint(f);
   }
   const A = animate(f, dt => { S.ph += 2.2 * dt; }, () => S.drift);
@@ -119,7 +119,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
 
 /* ───────────── 5절: 경로 길이와 가시도 / §5 path length and visibility ───────────── */
 (function () {
-  const S = { src: "above", x: 0.2, zoom: "wide", dw: 0.026 };
+  const S = { src: "above", x: 0.2, zoom: "wide", dw: 0.03 };
   // 경로 차 = 2 × stage 이동 (거울이 beam을 되돌린다고 가정) / path difference = 2 × stage motion (mirror folds the beam back)
   const modesAbove = () => { const dl = 405 * 405 / (2 * 1.2e6), out = []; [-2, -1, 0, 1, 2].forEach((k, i) => out.push([405 + k * dl, [0.25, 0.6, 1, 0.7, 0.3][i]])); return out; };
   function vis(xmm) {
@@ -127,8 +127,8 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
     if (S.src === "above") { let re = 0, im = 0, t = 0; modesAbove().forEach(([l, I]) => { re += I * Math.cos(2 * Math.PI * D / l); im += I * Math.sin(2 * Math.PI * D / l); t += I; }); return Math.hypot(re, im) / t; }
     const lc = S.src === "below" ? 405 * 405 / 2.0 : 810 * 810 / 20; // nm
     if (S.src === "spdc") return Math.exp(-((D / lc) ** 2) * 2.77);
-    /* threshold 아래: 같은 mode 빗 (2nL마다 되살아남) × 선 하나의 coherence e^(−πδλ|D|/λ²); δλ는 예시 값 (tools/ch08_theory_numbers.py 2번)
-       below threshold: the same mode comb (revivals every 2nL) × one line's coherence e^(−πδλ|D|/λ²); δλ is an example value */
+    /* threshold 아래: 같은 mode 빗 (2nL마다 되살아남) × 선 하나의 coherence e^(−πδλ|D|/λ²); δλ는 slider 값 (tools/ch08_theory_numbers.py 2번)
+       below threshold: the same mode comb (revivals every 2nL) × one line's coherence e^(−πδλ|D|/λ²); δλ comes from the slider */
     let v = 0; for (let m = -3; m <= 3; m++) { const Dm = m * 2.4e6; v += Math.exp(-(((D - Dm) / lc) ** 2) * 2.77) * Math.exp(-Math.PI * S.dw * Math.abs(Dm) / (405 * 405)); }
     return Math.min(1, v);
   }
@@ -146,7 +146,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   function upd() {
     const v = vis(S.x);
     $("r5").textContent = `x − x₀ = ${S.x >= 0 ? "+" : ""}${S.x.toFixed(3)} mm (${tr("경로 차", "path difference")} ${(2 * S.x).toFixed(3)} mm) · ${S.src === "spdc" ? tr("dip 깊이", "dip depth") : tr("가시도", "visibility")} ${v.toFixed(2)}\n` +
-      (S.src === "above" ? tr("mode 간격 0.068 nm (nL = 1.2 mm) → 1.2 mm마다 되살아남", "mode spacing 0.068 nm (nL = 1.2 mm) → revival every 1.2 mm") : S.src === "below" ? tr(`폭 2 nm → peak 폭 l_c ≈ 82 µm (경로) = 41 µm (stage); 선폭 ${S.dw.toFixed(3)} nm → ±1.2 mm 되살아남 ${Math.exp(-Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)}, ±2.4 mm ${Math.exp(-2 * Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)}`, `2 nm wide → peak width l_c ≈ 82 µm (path) = 41 µm (stage); line width ${S.dw.toFixed(3)} nm → revivals ${Math.exp(-Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)} at ±1.2 mm, ${Math.exp(-2 * Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)} at ±2.4 mm`) : tr("20 nm filter → l_c ≈ 33 µm (경로) ≈ 16 µm (stage)", "20 nm filter → l_c ≈ 33 µm (path) ≈ 16 µm (stage)"));
+      (S.src === "above" ? tr("mode 간격 0.068 nm (nL = 1.2 mm) → 1.2 mm마다 되살아남", "mode spacing 0.068 nm (nL = 1.2 mm) → revival every 1.2 mm") : S.src === "below" ? tr(`폭 2 nm → peak 폭 l_c ≈ 82 µm (경로) = 41 µm (stage); line width ${S.dw.toFixed(3)} nm → ±1.2 mm 되살아남 ${Math.exp(-Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)}, ±2.4 mm ${Math.exp(-2 * Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)}`, `2 nm wide → peak width l_c ≈ 82 µm (path) = 41 µm (stage); line width ${S.dw.toFixed(3)} nm → revivals ${Math.exp(-Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)} at ±1.2 mm, ${Math.exp(-2 * Math.PI * S.dw * 2.4e6 / (405 * 405)).toFixed(2)} at ±2.4 mm`) : tr("20 nm filter → l_c ≈ 33 µm (경로) ≈ 16 µm (stage)", "20 nm filter → l_c ≈ 33 µm (path) ≈ 16 µm (stage)"));
     paint(f);
   }
   bindSeg("g5", v => { S.src = v; upd(); });
@@ -156,7 +156,7 @@ function cone(d) { const c = neTheta(NOP, NEP, TH0 + d / DEG) / NOS; if (c > 1) 
   S.x = +$("i5x").value; S.dw = +$("i5w").value; upd();
 })();
 
-/* ───────────── 7절: fiber coupling (2025) / §7 fiber coupling (2025) ───────────── */
+/* ───────────── 10절: fiber coupling (2025) / §10 fiber coupling (2025) ───────────── */
 (function () {
   const S = { view: "raw" }, D = { right: { amb: 4, in: 30, ambOut: 1.3, out: 6.8 }, left: { amb: 4, in: 48, ambOut: 0.6, out: 10.5 } };
   const f = fig("cv7", w => (w >= 640 ? 250 : 270), (ctx, w, h, c) => {

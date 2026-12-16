@@ -33,7 +33,13 @@ function buildSide() {
     h += `<li${c.n === cur ? ' class="cur"' : ""}>` + (c.ready ? `<a class="ch" href="${pageFile(c.file)}" title="${c.topic[LANG]}">${inner}</a>` : `<span class="ch" title="${c.topic[LANG]} · ${tr("준비 중", "coming soon")}">${inner}</span>`);
     if (c.n === cur) {
       h += `<ul class="secs">`;
-      document.querySelectorAll("main section[id] > h2, main h3[id]").forEach(el => {
+      document.querySelectorAll("main section[id] > h2, main h3[id], main .partdiv").forEach(el => {
+        /* 부분 경계 (이론 · 실험 · 정리)는 메뉴에 작은 제목으로
+           Part dividers (theory, lab, review) become small headings in the menu */
+        if (el.classList.contains("partdiv")) {
+          h += `<li class="part${el.id === "part-lab" ? " lab" : ""}">${el.querySelector(".pt").textContent.toUpperCase()}</li>`;
+          return;
+        }
         const id = el.tagName === "H2" ? el.parentElement.id : el.id;
         const copy = el.cloneNode(true), no = copy.querySelector(".no");
         if (no) no.remove();

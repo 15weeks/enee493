@@ -199,5 +199,52 @@ P("violet spacing if D at 808 were 1.143 × 122.8 (nm)", round(19 / (2 * D26 * 1
 P("violet λ²/(2Δλ) with slide 19's 0.065 nm at 405 nm (mm) = n_g L", round((405e-9) ** 2 / (2 * 0.065e-9) * 1e3, 3))
 P("page §4 L = λ²/(2 n Δλ), n = 2.53 (µm)", round((405e-9) ** 2 / (2 * 2.53 * 0.065e-9) * 1e6, 0))
 
+
+# 9. 이론 부분의 교과서 숫자 예 (2026-12-16 정리: 이론에는 실험 숫자를 쓰지 않는다)
+# Textbook-number examples of the theory part (2026-12-16 restructure: no lab numbers in theory)
+P("— textbook examples (theory part) —")
+# §3 보정: D = 100 px/nm, 기준 532.00 nm = pixel 750 / calibration example
+Dt, Xr, Lr = 100.0, 750, 532.00
+for X in (736, 764):
+    P(f"§3 λ(X = {X}) = 532.00 − (X − 750)/100 nm", round(Lr - (X - Xr) / Dt, 2))
+P("§3 14-px gap → nm", round(14 / Dt, 3))
+# §3 mode 번호 맞춤 교과서 예: q = 0,1,2,4,5,8 (빈 mode 3, 6, 7) / mode-number fit, textbook peaks
+lam_t = np.array([531.303, 531.438, 531.581, 531.856, 532.002, 532.420])
+P("§3 textbook peaks nm", lam_t.tolist())
+P("§3 textbook gaps nm", np.round(np.diff(lam_t), 3).tolist())
+for lab, qq in (("q = 0,1,2,4,5,8 (missing 3, 6, 7)", [0, 1, 2, 4, 5, 8]), ("q = 0..5 (no gaps)", [0, 1, 2, 3, 4, 5])):
+    qq = np.array(qq, float)
+    A = np.vstack([qq, np.ones_like(qq)]).T
+    (sl, ic), *_ = np.linalg.lstsq(A, lam_t, rcond=None)
+    r = lam_t - (sl * qq + ic)
+    se = np.sqrt(np.sum(r ** 2) / (len(qq) - 2) / np.sum((qq - qq.mean()) ** 2))
+    P(f"§3 textbook fit {lab}: slope nm/mode, ± se, max |residual| pm", (round(sl, 4), round(se, 4), round(float(np.max(np.abs(r))) * 1e3, 1)))
+# §3 D와 readout: readout 800 nm, 1200/mm / D versus readout at 800 nm
+for phi in (0, 10):
+    p = np.radians(phi)
+    th = np.arcsin(800e-9 / (2 * d * np.cos(p)))
+    P(f"§3 φ = {phi}°: grating angle at readout 800 (deg), D(800)/D(000)", (round(np.degrees(th), 1), round(np.cos(p) / np.cos(th - p), 3)))
+# §4 GaN diode: 405 nm, n = 2.5, L = 0.50 mm / textbook diode
+lt, nt, Lt = 405e-9, 2.5, 0.50e-3
+dlt = lt ** 2 / (2 * nt * Lt)
+P("§4 diode 405 nm, n = 2.5, L = 0.50 mm: Δλ nm, Δν GHz, nL mm", (round(dlt * 1e9, 4), round(C0 / (2 * nt * Lt) / 1e9, 1), round(nt * Lt * 1e3, 3)))
+P("§4 λ²/(2Δλ) mm (= nL)", round(lt ** 2 / (2 * dlt) * 1e3, 3))
+# §6 분해능: w = 8 px, D = 100 px/nm / resolution with textbook numbers
+wt = 8.0
+for m in (1, 2):
+    P(f"§6 δλ = w/(mD), w = 8 px, D = 100, m = {m} (nm)", round(wt / (m * Dt), 3))
+for lab, dl, m in (("diode 0.0656 nm, m = 1", dlt * 1e9, 1), ("diode 0.0656 nm, m = 2", dlt * 1e9, 2), ("green 0.14 nm, m = 1", 0.14, 1)):
+    spc = m * Dt * dl
+    P(f"§6 {lab}: ΔX px, ΔX/w, Gaussian contrast", (round(spc, 1), round(spc / wt, 2), round(contrast_gauss(spc / wt), 2)))
+N = 25 * 1200
+P("§6 grating 25 mm × 1200/mm: N, δλ(532, m = 1) nm, ratio to slit limit 0.080 nm", (N, round(532 / N, 4), round(532 / N / 0.08, 2)))
+P("§6 lit width where the grating limit equals 0.080 nm (532 nm, m = 1), mm", round(532 / 0.08 / 1200, 1))
+# §7, §8 초록 DPSS Δλ = 0.14 nm at 532 nm, 보라 = §4 diode / green comb and the §4 diode
+for lab, lam_, dl in (("green 0.14 nm at 532", 532.0, 0.14), ("violet §4 diode at 405", 405.0, dlt * 1e9)):
+    dnu = C0 * dl * 1e-9 / (lam_ * 1e-9) ** 2
+    T = 1 / dnu
+    P(f"§7–8 {lab}: Δν GHz, T ps, cT mm, Δz_rev mm", (round(dnu / 1e9, 1), round(T * 1e12, 2), round(C0 * T * 1e3, 2), round((lam_ * 1e-9) ** 2 / (2 * dl * 1e-9) * 1e3, 3)))
+P("§8 carrier c/532 nm THz, period fs", (round(C0 / 532e-9 / 1e12, 1), round(532e-9 / C0 * 1e15, 3)))
+
 for k, v in out:
     print(f"{k}: {v}" if v is not None else k)

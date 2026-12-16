@@ -43,7 +43,9 @@ print("== ND filters (§6)")
 for od in (0.5, 1, 2, 3, 4, 8):
     print(f"OD {od}: T = {10 ** -od:.3g}, {10 * od:.0f} dB")
 Pin, Pout = 0.884e-3, 0.0912e-6
-print(f"calibration example: Pin 0.884 mW, Pout 0.0912 uW -> T {Pout / Pin:.3e}, OD {-math.log10(Pout / Pin):.2f}")
+print(f"lab example (now in §11, table A row 1): Pin 0.884 mW, Pout 0.0912 uW -> T {Pout / Pin:.3e}, OD {-math.log10(Pout / Pin):.2f}")
+od_b = -math.log10(0.0827 / 884)
+print(f"lab: ND4 #2 OD {od_b:.3f}; 0.884 mW through OD ~8 -> {0.884e-3 * 1e-8 * 1e12:.2f} pW")
 
 print("== thin lens (§7)")
 f, s = 50.0, 75.0
@@ -59,3 +61,21 @@ for Rf in (1e3, 1e4, 1e5, 1e6):
     print(f"Rf {Rf:.0e} ohm -> f3dB {1 / (2 * math.pi * Rf * 10e-12) / 1e3:.1f} kHz, rise 10-90 {0.35 / (1 / (2 * math.pi * Rf * 10e-12)) * 1e6:.3f} us")
 print(f"0.2 mA through 10 kOhm -> {0.2e-3 * 1e4:.1f} V")
 print(f"real trace: light 65.61 mV, blocked 2.24 mV, noise sd 0.25 mV -> signal {65.61 - 2.24:.2f} mV, S/N {(65.61 - 2.24) / 0.25:.0f}")
+
+# ---- restructure 2026-12-16: 이론 절의 교과서 숫자 예 (실험 숫자 예는 실험 부분으로 옮김)
+# ---- restructure 2026-12-16: textbook-number examples in the theory sections (lab-number examples moved to the lab part)
+print("== restructure 2026-12-16: theory examples")
+# §2 L–I 예시 model (I_th = 30 mA, eta_s = 1 mW/mA): threshold 바로 위
+# §2 illustrative L–I model (I_th = 30 mA, eta_s = 1 mW/mA): just above threshold
+for I in (31, 50):
+    print(f"§2 model: I = {I} mA -> P = {1.0 * (I - 30):.0f} mW")
+# §2 IR 검사 그림 (ch01.js): 초록 1.0 mW, 새는 IR 1.6 mW, 532 nm filter 투과 97%
+# §2 IR-check figure (ch01.js): green 1.0 mW, leaking IR 1.6 mW, 532 nm filter transmission 97%
+G, L, Tbp = 1.0, 1.6, 0.97
+print(f"§2 IR check: IR filter in -> change {(G - G * Tbp) / G * 100:.0f} %; IR filter out -> {G + L:.2f} mW vs {G * Tbp:.2f} mW, change {(G + L - G * Tbp) / (G + L) * 100:.0f} %")
+# §6 ND4라고 적힌 filter 두 장: 1.00 mW 넣고 0.120 uW, 둘째 filter OD 4.05
+# §6 two filters labelled ND4: 1.00 mW in, 0.120 uW out; second filter OD 4.05
+T1 = 0.120e-6 / 1.00e-3
+od1 = -math.log10(T1)
+tot = round(od1, 2) + 4.05
+print(f"§6 filter 1: T = {T1:.3e}, OD = {od1:.4f} -> {od1:.2f}; stack OD = {tot:.2f}; 1.00 mW -> {1.00e-3 * 10 ** -tot * 1e12:.2f} pW")

@@ -390,3 +390,71 @@ print(f"50 -> 25 kHz: noise power x{25 / 50:.1f} = {10 * math.log10(25 / 50):.1f
 head("§16  row D: shift -> added capacitance (rod 2 starting values)")
 fa, fb = 3985.6, 3844.1
 print(f"dC = C_eq((f0/f)^2 - 1) = {Ceq * 1e12:.3f} x {(fa / fb) ** 2 - 1:.4f} = {Ceq * ((fa / fb) ** 2 - 1) * 1e12:.4f} pF")
+
+# ───────── 이론 절의 교과서 예 (2026-12-16 정리: 실험 숫자 대신 둥근 숫자) ─────────
+# ───────── Textbook examples of the theory sections (2026-12-16 restructure: round numbers instead of lab numbers) ─────────
+head("textbook examples for the theory part (2026-12-16)")
+
+# 3절: |S21| = 0.80, |S11| = 0.50인 2-port에서 잃는 power
+# §3: power lost in a two-port with |S21| = 0.80 and |S11| = 0.50
+t21, t11 = 0.80, 0.50
+print(f"§3: |S21| = {t21:.2f} ({20 * math.log10(t21):.1f} dB), |S11| = {t11:.2f} ({20 * math.log10(t11):.1f} dB) "
+      f"-> loss = 1 - {t11 ** 2:.2f} - {t21 ** 2:.2f} = {1 - t11 ** 2 - t21 ** 2:.2f}")
+
+# 5절: 1.0 m cable (0.70c)이 보정 전 phase에 주는 지연, 그리고 −6 dB error box 둘
+# §5: the delay of 1.0 m of cable (0.70c) in the raw phase, and two −6 dB error boxes
+tau5 = 1.0 / (0.70 * C0)
+print(f"§5: 1.0 m at 0.70c: tau = {tau5 * 1e9:.2f} ns; phase slope {360 * tau5 * 1e6:.2f} deg/MHz; "
+      f"one full turn every {1e-6 / tau5:.0f} MHz; error boxes -6 dB each -> raw |S21| {-6 - 6} dB below the true value")
+
+# 9절: f0 = 4000 MHz, Q_L = 400인 resonance
+# §9: a resonance with f0 = 4000 MHz and Q_L = 400
+f9, Q9 = 4000.0, 400.0
+fw9 = f9 / Q9
+z9 = 1 / (1 + 2j * Q9 * (fw9 / 2) / f9)
+print(f"§9: FWHM = {fw9:.1f} MHz; at f0 + FWHM/2: |S21|/A = {abs(z9):.3f}, phase {ang(z9):.1f} deg; "
+      f"energy lost per cycle 2pi/Q_L = {100 * 2 * math.pi / Q9:.2f}%; c/4f at 4 GHz = {C0 / (4 * 4e9) * 1e3:.2f} mm")
+
+# 10절: Q_i = 2000에 port Q_e가 1000 (overcoupled)과 10000 (undercoupled)
+# §10: Q_i = 2000 with port Q_e = 1000 (overcoupled) and 10000 (undercoupled)
+for Qi, Qe in ((2000.0, 1000.0), (2000.0, 10000.0)):
+    G = 1 / Qi + 2 / Qe
+    ki, k1 = (1 / Qi) / G, (1 / Qe) / G
+    s21, s11 = 2 * math.sqrt(k1 * k1), abs(1 - 2 * k1)
+    print(f"§10: Q_i {Qi:.0f}, Q_e1 = Q_e2 = {Qe:.0f}: Q_L = {1 / G:.0f}; k1 : k2 : ki = {k1:.3f} : {k1:.3f} : {ki:.3f}; "
+          f"|S21| = {s21:.3f} ({20 * math.log10(s21):.1f} dB), |S11| = |S22| = {s11:.3f} ({20 * math.log10(s11):.1f} dB); "
+          f"lost in the walls 1 - S21^2 - S11^2 = {1 - s21 ** 2 - s11 ** 2:.3f}")
+
+# 11절: 50 Ω 공기 coax, 기둥 15.0 mm, f0 = 4.00 GHz인 끝 capacitance cavity
+# §11: a tip-loaded cavity: 50 Ω air coax, 15.0 mm post, f0 = 4.00 GHz
+Z11, l11, f11 = 50.0, 15.0e-3, 4.00e9
+w11 = 2 * math.pi * f11
+bl = w11 * l11 / C0
+Ct = 1 / (w11 * Z11 * math.tan(bl))
+Ceq11 = 0.5 * (Ct + (l11 / C0) / (Z11 * math.sin(bl) ** 2))
+Leq11 = 1 / (w11 ** 2 * Ceq11)
+print(f"§11: 50 ohm air coax: b/a = exp(50/60) = {math.exp(50 / 60):.2f}; post 15.0 mm bare lambda/4 at c/4l = {C0 / (4 * l11) / 1e6:.0f} MHz")
+print(f"§11: f0 = 4.00 GHz: beta l = {math.degrees(bl):.1f} deg, Z0 tan(beta l) = {Z11 * math.tan(bl):.1f} ohm -> C_tip = {Ct * 1e12:.3f} pF; "
+      f"C_eq = {Ceq11 * 1e12:.3f} pF, L_eq = {Leq11 * 1e9:.2f} nH (ideal lambda/4 line pi/(4 w0 Z0) = {math.pi / (4 * w11 * Z11) * 1e12:.3f} pF)")
+f11b = 3950.0
+r11 = (4000.0 / f11b) ** 2 - 1
+er11 = 2.5
+print(f"§11: a sample moves f0 by -50 MHz: (f0/f)^2 - 1 = {r11:.4f} -> dC = {Ceq11 * r11 * 1e15:.1f} fF = {100 * r11:.2f}% of C_eq; "
+      f"small-shift form 2 C_eq |df|/f0 = {2 * Ceq11 * 50 / 4000 * 1e15:.1f} fF; with er = {er11}: eta = 2|df/f0|/(er - 1) = {100 * 2 * 50 / 4000 / (er11 - 1):.2f}%")
+# 끝 위의 빈 구멍 (반지름 4 mm)은 cutoff 아래의 둥근 waveguide / the empty bore above the tip (radius 4 mm) is a round waveguide below cutoff
+R11, gap11 = 4.0e-3, 10.0e-3
+k11 = w11 / C0
+for name, xmn in (("TE11", 1.841184), ("TM01", 2.404826)):
+    kc = xmn / R11
+    alpha = math.sqrt(kc ** 2 - k11 ** 2)
+    print(f"§11: bore radius 4 mm, {name}: cutoff {kc * C0 / (2 * math.pi) / 1e9:.1f} GHz; at 4 GHz 1/alpha = {1e3 / alpha:.2f} mm, "
+          f"energy halves every {1e3 * math.log(2) / (2 * alpha):.2f} mm, 10 mm up: field {20 * math.log10(math.exp(-alpha * gap11)):.0f} dB")
+
+# 13절: 좁은 선 (Q_L 1000, κ 4 MHz, A 0.4)과 넓은 선 (Q_L 100, κ 40 MHz, A 0.8)
+# §13: a narrow line (Q_L 1000, κ 4 MHz, A 0.4) and a wide line (Q_L 100, κ 40 MHz, A 0.8)
+for nm, kap13, A13 in (("narrow", 4.0, 0.4), ("wide", 40.0, 0.8)):
+    for chi in (2.0, 1.0):
+        x = 2 * chi / kap13
+        d = 2 * A13 * x / (1 + x * x)
+        print(f"§13 {nm}: kappa {kap13:.0f} MHz, A {A13}, chi {chi:.0f} MHz: theta0 = {math.degrees(math.atan(x)):.2f} deg; "
+              f"|S_e - S_g| at f0 = {d:.3f} = {d / A13:.3f} A")

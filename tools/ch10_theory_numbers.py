@@ -138,5 +138,35 @@ W = lambda p: p * np.outer(PSIM, PSIM) + (1 - p) * np.eye(4) / 4
 r = W(0.787)
 P("Werner p = 0.787: V0, V45, S", (round(-E_rho(r, 0, 0), 4), round(-E_rho(r, 45, 45), 4), round(abs(E_rho(r, 0, 22.5) + E_rho(r, 0, -22.5) + E_rho(r, 45, 22.5) - E_rho(r, 45, -22.5)), 4)))
 
+
+# 9. 이론 절의 교과서 숫자 (2026-12-16 정리: 실험 숫자는 6절로, 이론 절은 둥근 숫자)
+# Textbook numbers of the theory sections (2026-12-16 restructure: lab numbers moved to §6, theory uses round numbers)
+V0t, V45t = (500 - 0) / (500 + 0), (450 - 50) / (450 + 50)
+P("§4 example: V0 = 500/500, V45 = 400/500", (V0t, V45t))
+P("§4 figure (C_max = 500): D/A max, min at V45 = 0.8", (250 * (1 + V45t), 250 * (1 - V45t)))
+P("§5 example: V0 + V45, sqrt2*(V0 + V45)", (round(V0t + V45t, 3), round(math.sqrt(2) * (V0t + V45t), 4)))
+Es = -0.8 * math.sin(math.radians(45))
+cs, cd = 250 * (1 + Es), 250 * (1 - Es)
+P("§8 example: E(45, 22.5) model, C_same, C_diff (C_max = 500)", (round(Es, 4), round(cs, 2), round(cd, 2)))
+P("§8 example: E from rounded counts 109, 109, 391, 391", round((109 + 109 - 391 - 391) / (109 + 109 + 391 + 391), 4))
+for v0, v45 in ((1.0, 0.8), (0.95, 0.6), (1.0, 0.4)):
+    P(f"§9 example: S = sqrt2*(V0 + V45) for ({v0}, {v45})", round(math.sqrt(2) * (v0 + v45), 4))
+P("§9 thresholds sqrt2 - V0 for V0 = 1, 0.95, 0.9", tuple(round(math.sqrt(2) - v, 4) for v in (1, 0.95, 0.9)))
+for p in (0.8, 0.7):
+    r = rho_p(p)
+    P(f"§9 rho(p={p}): V0, V45, S (standard angles)", (round(-E_rho(r, 0, 0), 4), round(-E_rho(r, 45, 45), 4), round(abs(E_rho(r, 0, 22.5) + E_rho(r, 0, -22.5) + E_rho(r, 45, 22.5) - E_rho(r, 45, -22.5)), 4)))
+r = W(0.8)
+P("§9 Werner p = 0.8: V0, V45, S", (round(-E_rho(r, 0, 0), 4), round(-E_rho(r, 45, 45), 4), round(abs(E_rho(r, 0, 22.5) + E_rho(r, 0, -22.5) + E_rho(r, 45, 22.5) - E_rho(r, 45, -22.5)), 4)))
+
+# 10. 3절 예제: beam splitter 뒤 대각 분석기, delay 0에서 먼 곳과 delay 0 (pair 하나당)
+# §3 example: diagonal analyzers behind the beam splitter, far from zero delay and at zero delay (per pair)
+# 출구 3, 4에 하나씩일 확률 ½; 그 안에서 먼 곳은 HV/VH 섞임, delay 0은 ψ⁻ / one photon per output with probability ½; far = HV/VH mixture, zero delay = ψ⁻
+Dv, Av = pol(45), pol(-45)
+Pj = lambda rho, a, b: float(np.trace(rho @ np.outer(kron(a, b), kron(a, b))))
+P("§3 far: P(D,D), P(A,D) per pair = ½ × mixture", (round(0.5 * Pj(rho_mix, Dv, Dv), 4), round(0.5 * Pj(rho_mix, Av, Dv), 4)))
+P("§3 zero delay: P(D,D), P(A,D) per pair = ½ × ψ⁻", (round(0.5 * Pj(np.outer(PSIM, PSIM), Dv, Dv), 4), round(0.5 * Pj(np.outer(PSIM, PSIM), Av, Dv), 4)))
+P("§3 HOM far level without analyzers (distinguishable photons): P(one per output)", 0.5)
+P("§3 D-D far level / HOM far level", round(0.5 * Pj(rho_mix, Dv, Dv) / 0.5, 4))
+
 for k, v in out:
     print(f"{k:74s} {v}")

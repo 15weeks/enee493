@@ -47,3 +47,13 @@ print(f"one line alone stays coherent over λ²/(π δλ) = {lam**2/(math.pi*0.0
 print(f"broad envelope 2 nm: l_c = λ²/Δλ = {lam**2/2.0/1e3:.0f} µm of path = {lam**2/2.0/2e3:.0f} µm of stage")
 print(f"modes inside a 2 nm envelope: about {2.0/dlam_mode:.0f}")
 print("slide 32: frames 20 µm apart (the slide text shows 'mm' because µ is in the Symbol font); paths equal to about 10 µm")
+
+print("\n=== 3. 이론 절의 교과서 예 (2026-12-16 정리) / textbook examples in the theory sections (2026-12-16 restructure) ===")
+# 5절: 실험 기록에 맞춘 0.026 nm 대신 둥근 선폭 0.03 nm (0.026 nm 예는 7절 실험 기록으로 옮김)
+# §5: a round line width of 0.03 nm instead of the 0.026 nm fitted by eye to the lab frames (that example moved to the §7 lab record)
+dl = 0.03
+v1 = math.exp(-math.pi * dl * D_rev / lam**2)
+print(f"δλ = {dl} nm: revival visibility {v1:.3f} at ±1.2 mm stage, {v1**2:.3f} at ±2.4 mm; one line coherent over λ²/(π δλ) = {lam**2/(math.pi*dl)/1e6:.2f} mm of path")
+# 3절: polarization이 θ만큼 어긋난 두 photon의 겹침 cos²θ / §3: overlap cos²θ of two photons whose polarizations differ by θ
+for th in (5, 10, 45, 90):
+    print(f"polarization mismatch {th}°: M_pol = cos²θ = {math.cos(math.radians(th))**2:.4f}")

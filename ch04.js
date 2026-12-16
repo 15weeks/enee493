@@ -141,7 +141,7 @@ function drawEllipse(ctx, c, cx, cy, r, v, t, label) {
 })();
 
 /* ───────────── 4절: 돌려 넣고, 작용하고, 되돌리기 / §4 rotate in, act, rotate back ───────────── */
-/* R(θ): 실험실 component (x, y) → (축 방향, 축에 직각) component (slide 11) / lab components → (along the axis, across it) */
+/* R(θ): 실험실 component (x, y) → (축 방향, 축에 직각) component / lab components → (along the axis, across it) */
 function rotM(th) { const c = Math.cos(th), s = Math.sin(th); return [[C(c), C(s)], [C(-s), C(c)]]; }
 function matMul(A, B) { return [0, 1].map(i => [0, 1].map(j => cadd(cmul(A[i][0], B[0][j]), cmul(A[i][1], B[1][j])))); }
 (function () {
@@ -149,7 +149,7 @@ function matMul(A, B) { return [0, 1].map(i => [0, 1].map(j => cadd(cmul(A[i][0]
   const GAM = { q: Math.PI / 2, h: Math.PI };
   const ELL = [C(Math.cos(Math.PI / 6)), cmul(C(Math.sin(Math.PI / 6)), cexp(Math.PI / 3))]; /* 6절 예제의 상태 ψ = 30°, φ = 60° / the state of the §6 example */
   const vin = () => (S.inp === "E" ? ELL : STATES[S.inp]);
-  /* 소자 축에서의 작용을 s = 0 → 1로 서서히 / the action in the element's axes, gradually as s goes 0 → 1 */
+  /* device 축에서의 작용을 s = 0 → 1로 서서히 / the action in the element's axes, gradually as s goes 0 → 1 */
   const M0 = s => (S.el === "pol" ? [[C(1), C(0)], [C(0), C(1 - s)]] : [[cexp(-s * GAM[S.el] / 2), C(0)], [C(0), cexp(s * GAM[S.el] / 2)]]);
   const ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
   /* u = 0 → 4: 1 입력, 2 축 돌리기, 3 작용, 4 되돌리기. lab = 실험실 Jones (그리는 타원), al = 축 각도, fr = 그 축의 component
@@ -168,13 +168,13 @@ function matMul(A, B) { return [0, 1].map(i => [0, 1].map(j => cadd(cmul(A[i][0]
     const wide = w >= 640, st = at(S.u), k = st.k, th = S.th * Math.PI / 180, SC = [c.ink, c.ink, c.ok, c.vio, c.fa][k];
     const A = wide ? { x: 0, y: 0, w: w * 0.56, h } : { x: 0, y: 0, w, h: 340 };
     const B = wide ? { x: w * 0.56 + 12, y: 0, w: w * 0.44 - 12, h } : { x: 0, y: 350, w, h: h - 350 };
-    /* (가) 타원, 소자 축, 돌아가는 축 / (a) ellipse, element axis, the turning frame */
+    /* (가) 타원, device 축, 돌아가는 축 / (a) ellipse, element axis, the turning frame */
     const r = Math.min(A.h * 0.31, A.w * 0.32, 108), cx = A.x + A.w / 2, cy = A.y + A.h / 2 + 10, rr = 0.95 * r;
     txt(ctx, CAP()[k], A.x + 4, A.y + 16, { color: SC, size: 13, w: "700" });
     ctx.save(); ctx.strokeStyle = c.line; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.restore();
     line(ctx, [[cx - r * 1.12, cy], [cx + r * 1.12, cy]], c.line, 1); line(ctx, [[cx, cy - r * 1.12], [cx, cy + r * 1.12]], c.line, 1);
     txt(ctx, "x", cx + r * 1.12 + 4, cy + 4, { color: c.muted, size: 11 }); txt(ctx, "y", cx + 4, cy - r * 1.12 - 2, { color: c.muted, size: 11 });
-    /* 소자 축 (보라) / the element's axis (violet) */
+    /* device 축 (보라) / the element's axis (violet) */
     const ea = [Math.cos(th), Math.sin(th)];
     line(ctx, [[cx - ea[0] * r * 1.25, cy + ea[1] * r * 1.25], [cx + ea[0] * r * 1.25, cy - ea[1] * r * 1.25]], c.vio, 2.2, S.el === "pol" ? null : [7, 4]);
     const nm = S.el === "pol" ? tr("polarizer 축", "polarizer axis") : tr("빠른 축", "fast axis");
@@ -204,7 +204,7 @@ function matMul(A, B) { return [0, 1].map(i => [0, 1].map(j => cadd(cmul(A[i][0]
     if (Math.hypot(Ex, Ey) > 0.02) arrow(ctx, cx, cy, cx + Ex * rr, cy - Ey * rr, c.ink, 1.8);
     const P2 = cabs2(st.lab[0]) + cabs2(st.lab[1]);
     txt(ctx, `${S.el === "pol" ? "polarizer" : S.el === "q" ? "λ/4" : "λ/2"} @ ${S.th}° · ${tr("power", "power")} |J|² = ${P2.toFixed(3)}`, A.x + 4, A.y + A.h - 8, { color: c.ink, size: 11.5, mono: true });
-    /* (나) 두 component를 복소 평면의 화살표로 / (b) the two components as arrows on dials (complex plane) */
+    /* (나) 두 component를 complex plane의 화살표로 / (b) the two components as arrows on dials (complex plane) */
     const lab = k === 1 ? [tr("a (x 방향)", "a (x)"), tr("b (y 방향)", "b (y)")] : k === 4 ? [tr("a (x 방향)", "a (x)"), tr("b (y 방향)", "b (y)")] : [tr("a′ (축 방향)", "a′ (along)"), tr("b′ (축에 직각)", "b′ (across)")];
     txt(ctx, k === 1 || k === 4 ? tr("실험실 축의 component", "components in the lab axes") : tr("element 축의 component", "components in the element's axes"), B.x + 4, B.y + 16, { color: c.ink, size: 12, w: "600" });
     txt(ctx, tr("화살표 길이 = 크기, 각도 = phase", "arrow length = size, angle = phase"), B.x + 4, B.y + 32, { color: c.muted, size: 10.5 });
@@ -517,7 +517,7 @@ function sphDrag(f, view, geo) {
   function upd() {
     const F = fourier(), S3 = 2 * F.b2 * K3, dop = Math.hypot(F.S1, F.S2, S3) / F.S0;
     $("r5").textContent = `${tr("신호를 frequency로 나눠 읽은 Stokes", "Stokes read from the signal's frequencies")}: S1 = ${(F.S1 / F.S0).toFixed(2)}, S2 = ${(F.S2 / F.S0).toFixed(2)}, S3 = ${(S3 / F.S0).toFixed(2)} · DOP = ${(dop * 100).toFixed(0)}%\n` +
-      tr("4θ component → S1, S2 (선형), 2θ component → S3 (원). PAX1000이 하는 일이 이것이다.", "The 4θ components give S1, S2 (linear); the 2θ component gives S3 (circular). This is what the PAX1000 does.");
+      tr("4θ component → S1, S2 (선형), 2θ component → S3 (원). 회전 waveplate polarimeter가 하는 일이 이것이다.", "The 4θ components give S1, S2 (linear); the 2θ component gives S3 (circular). This is what a rotating-waveplate polarimeter does.");
     paint(f);
   }
   bindSeg("g5", v => { S.inp = v; upd(); });
@@ -525,7 +525,7 @@ function sphDrag(f, view, geo) {
   S.dop = +$("i5dop").value; upd();
 })();
 
-/* ───────────── 11절: photon polarization = qubit / §11 photon polarization as a qubit ───────────── */
+/* ───────────── 10절: photon polarization = qubit / §10 photon polarization as a qubit ───────────── */
 (function () {
   const S = { st: "D", basis: "HV", res: [], seed: 3 };
   const BASES = { HV: ["H", "V"], DA: ["D", "A"], RL: ["R", "L"] };

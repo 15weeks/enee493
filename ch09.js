@@ -35,7 +35,7 @@ const dipShape = (tfs, dl) => Math.exp(-4 * Math.LN2 * (tfs * 1e-15 * dnuOf(dl) 
   S.M = +$("i1m").value; S.R = +$("i1r").value; upd();
 })();
 
-/* ───────────── 2절과 3절 공통: 재생 단추, 줄바꿈, 색 글 조각, beam splitter 그림 / shared by §2 and §3: play button, wrapping, coloured runs, BS sketch ───────────── */
+/* ───────────── 2절과 3절 공통: 재생 button, 줄바꿈, 색 글 조각, beam splitter 그림 / shared by §2 and §3: play button, wrapping, coloured runs, BS sketch ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다 (12장과 같다)
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead (as in chapter 12) */
 function playLoop(f, btn, step, labels) {
@@ -155,7 +155,7 @@ const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Mat
     L.forEach((segs, i) => { yy += 20 * runs(ctx, segs, ax, yy, aw, 18, { size: 12, mono: true, w: i === L.length - 1 ? "700" : "400", indent: 14 }) + 4; });
     /* 오른쪽 작은 그림 / the small plot on the right */
     const b = bx;
-    if (st <= 3) { /* t와 r을 복소평면의 화살표로 / t and r as arrows in the complex plane */
+    if (st <= 3) { /* t와 r을 complex plane의 화살표로 / t and r as arrows in the complex plane */
       const ox = b.x + b.w * 0.3, oy = b.y + b.h * 0.7, sc = Math.min(b.w * 0.55, b.h * 0.55);
       line(ctx, [[b.x + 8, oy], [b.x + b.w - 8, oy]], c.line, 1); line(ctx, [[ox, b.y + 18], [ox, b.y + b.h - 8]], c.line, 1);
       txt(ctx, "Re", b.x + b.w - 8, oy + 14, { color: c.muted, size: 10.5, align: "right" }); txt(ctx, "Im", ox + 5, b.y + 26, { color: c.muted, size: 10.5 });
@@ -224,7 +224,7 @@ const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Mat
   const D2R = Math.PI / 180;
   const f = fig("cvK", w => (w >= 640 ? 450 : 680), (ctx, w, h, c) => {
     const wide = w >= 640, ph = S.f * D2R, T = Math.cos(ph) ** 2, R = 1 - T, P11 = Math.cos(2 * ph) ** 2, P20 = 0.5 * Math.sin(2 * ph) ** 2;
-    /* (가) coupler: 결합 구간의 길이가 φ에 비례한다. 빛의 세기 (photon 하나 또는 classical 빛을 guide 1에 넣을 때) = 색의 진하기
+    /* (가) coupler: coupling 구간의 길이가 φ에 비례한다. 빛의 세기 (photon 하나 또는 classical 빛을 guide 1에 넣을 때) = 색의 진하기
        (a) the coupler: the coupling length is proportional to φ; light intensity (one photon or classical light into guide 1) = colour strength */
     const cH = 162, bend = wide ? 46 : 26, xin = wide ? 66 : 50, xa = xin + bend, xr = w - (wide ? 170 : 116), Lmax = Math.max(40, xr - bend - xa), xe = xa + Lmax * S.f / 180;
     const ym = 78, yo1 = 40, yo2 = 116, yi1 = ym - 8, yi2 = ym + 8;
@@ -241,14 +241,14 @@ const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Mat
     });
     ctx.save(); ctx.fillStyle = c.vio; ctx.globalAlpha = 0.08; ctx.fillRect(xa, ym - 22, Math.max(1, xe - xa), 44); ctx.restore();
     line(ctx, [[xa, ym - 26], [xa, ym + 26]], c.vio, 1, [3, 3]); line(ctx, [[xe, ym - 26], [xe, ym + 26]], c.vio, 1.4, [3, 3]);
-    /* 결합 길이 표시 (위쪽 띠) / the coupling length (band at the top) */
+    /* coupling 길이 표시 (위쪽 띠) / the coupling length (band at the top) */
     if (xe - xa > 3) { line(ctx, [[xa, 22], [xe, 22]], c.vio, 1.2); line(ctx, [[xa, 17], [xa, 27]], c.vio, 1.2); line(ctx, [[xe, 17], [xe, 27]], c.vio, 1.2); }
     const lab = wide ? tr(`coupling 길이 ∝ φ = |M₁₂|T/ħ = ${S.f.toFixed(1)}°`, `coupling length ∝ φ = |M₁₂|T/ħ = ${S.f.toFixed(1)}°`) : `φ = ${S.f.toFixed(1)}°`;
     ctx.save(); ctx.font = "600 11px " + FS; const lw = ctx.measureText(lab).width; ctx.restore();
     txt(ctx, lab, Math.max(xin + lw / 2 + 4, Math.min((xa + xe) / 2, xr - lw / 2)), 12, { color: c.vio, size: 11, align: "center", w: "600" });
     txt(ctx, "guide 1", 0, yo1 - 10, { color: c.sig, size: 11, w: "600" });
     txt(ctx, "guide 2", 0, yo2 + 20, { color: c.ok, size: 11, w: "600" });
-    /* 출구 amplitude를 한 복소평면에: τ = cos φ는 실수 축, ρ = −i sin φ는 아래 (늘 90° 차이)
+    /* 출구 amplitude를 한 complex plane에: τ = cos φ는 실수 축, ρ = −i sin φ는 아래 (늘 90° 차이)
        The output amplitudes in one complex plane: τ = cos φ on the real axis, ρ = −i sin φ pointing down (always 90° apart) */
     const sc = wide ? 44 : 34, pcx = xr + (wide ? 92 : 58), pcy = ym;
     line(ctx, [[pcx - sc - 6, pcy], [pcx + sc + 6, pcy]], c.line, 1); line(ctx, [[pcx, pcy - sc - 6], [pcx, pcy + sc + 6]], c.line, 1);
@@ -350,7 +350,7 @@ const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Mat
   S.r = +$("i3r").value; for (let k = 0; k < 60; k++) step(0); upd();
 })();
 
-/* ───────────── 6절: 2025년 12월 실제 scan / §6 real December 2025 scans ───────────── */
+/* ───────────── 10절: 2025년 12월 실제 scan / §10 real December 2025 scans ───────────── */
 (function () {
   const S = { k: "S1" };
   const gfit = (F, x) => F.B * (1 - F.V * Math.exp(-4 * Math.LN2 * (x - F.x0) ** 2 / F.w ** 2));
@@ -378,19 +378,18 @@ const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Mat
   upd();
 })();
 
-/* ───────────── 8절: 가시도 예산 / §8 visibility budget ───────────── */
+/* ───────────── 6절: 가시도 예산 / §6 visibility budget ───────────── */
 (function () {
-  const S = { R: 0.5, p: 10, m: 0.82, a: 0.01 };
+  const S = { R: 0.45, p: 5, m: 0.9, a: 0.02 };
   const f = fig("cv6", w => (w >= 640 ? 260 : 280), (ctx, w, h, c) => {
     const T = 1 - S.R, fs = [[tr("splitter", "splitter"), 2 * S.R * T / (S.R ** 2 + T ** 2), c.sig], [tr("polarization", "polarization"), Math.cos(S.p * Math.PI / 180) ** 2, c.ok], [tr("mode 겹침", "mode overlap"), S.m, c.vio], [tr("우연", "accidentals"), 1 / (1 + S.a), c.miss]];
     const V = fs.reduce((s, x) => s * x[1], 1), box = { l: 50, t: 24, w: w - 66, h: h - 62 };
     const { X, Y } = axes(ctx, c, box, [0, 5], [0, 1.08], { xt: [], yt: [0, 0.5, 1].map(v => [v, (v * 100).toFixed(0) + "%"]) });
     fs.forEach(([nm, v, col], i) => { ctx.fillStyle = col; ctx.fillRect(X(i + 0.2), Y(v), X(0.6) - X(0), Y(0) - Y(v)); txt(ctx, (v * 100).toFixed(1) + "%", X(i + 0.5), Y(v) - 5, { color: c.ink, size: 10.5, align: "center", mono: true }); txt(ctx, nm, X(i + 0.5), Y(0) + 15, { color: c.ink, size: 10.5, align: "center" }); });
     ctx.fillStyle = c.fa; ctx.fillRect(X(4.2), Y(V), X(0.6) - X(0), Y(0) - Y(V)); txt(ctx, "V = " + (V * 100).toFixed(1) + "%", X(4.5), Y(V) - 5, { color: c.ink, size: 11, align: "center", mono: true, w: "700" }); txt(ctx, tr("곱", "product"), X(4.5), Y(0) + 15, { color: c.ink, size: 10.5, align: "center", w: "700" });
-    line(ctx, [[box.l, Y(0.795)], [box.l + box.w, Y(0.795)]], c.ok, 1.2, [6, 4]); txt(ctx, tr("S1 측정 79.5%", "S1 measured 79.5%"), box.l + 4, Y(0.795) - 5, { color: c.ok, size: 10.5 });
     line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1, [5, 4]); txt(ctx, tr("classical 50%", "classical 50%"), box.l + 4, Y(0.5) - 5, { color: c.miss, size: 10.5 });
   });
-  function upd() { const T = 1 - S.R, V = 2 * S.R * T / (S.R ** 2 + T ** 2) * Math.cos(S.p * Math.PI / 180) ** 2 * S.m / (1 + S.a); $("r6").textContent = `V = ${(V * 100).toFixed(1)}% (${tr("측정 S1", "measured S1")} 79.5%, ${tr("차이", "difference")} ${((V - 0.795) * 100).toFixed(1)} ${tr("%p", "points")})`; paint(f); }
+  function upd() { const T = 1 - S.R, V = 2 * S.R * T / (S.R ** 2 + T ** 2) * Math.cos(S.p * Math.PI / 180) ** 2 * S.m / (1 + S.a); $("r6").textContent = `V = ${(V * 100).toFixed(1)}% · ` + (V > 0.5 ? tr("50%보다 깊다: 두 photon interference", "deeper than 50%: two-photon interference") : tr("50% 이하: classical 빛으로도 가능", "50% or less: classical light could do this")); paint(f); }
   bindRange("i6r", "o6r", v => v.toFixed(2), v => { S.R = v; upd(); });
   bindRange("i6p", "o6p", v => v + "°", v => { S.p = v; upd(); });
   bindRange("i6m", "o6m", v => v.toFixed(2), v => { S.m = v; upd(); });
@@ -398,14 +397,14 @@ const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Mat
   S.R = +$("i6r").value; S.p = +$("i6p").value; S.m = +$("i6m").value; S.a = +$("i6a").value; upd();
 })();
 
-/* ───────────── 9절: polarization으로 dip 끄기 / §9 switching the dip off with polarization ───────────── */
+/* ───────────── 7절: polarization으로 dip 끄기 / §7 switching the dip off with polarization ───────────── */
 (function () {
   const S = { phi: 22.5 };
   const f = fig("cv7", w => (stacked(w, 240, 2, 20) ? 500 : 250), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 20, 240), M = Math.cos(2 * S.phi * Math.PI / 180) ** 2, V = 0.795 * M;
+    const P = panels(w, h, 2, 20, 240), M = Math.cos(2 * S.phi * Math.PI / 180) ** 2, V = M;   /* V₀ = 1: 그 밖에는 완벽한 dip / an otherwise perfect dip */
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 62 };
-      const { X, Y } = axes(ctx, c, box, [-60, 60], [0, 1.1], { xt: [-60, -30, 0, 30, 60].map(v => [v, v + ""]), yt: [0, 0.5, 1], xlabel: tr("stage x − x₀ (µm)", "stage x − x₀ (µm)"), ylabel: "C / B" });
-      const pts = []; for (let i = 0; i <= 240; i++) { const x = -60 + i / 2; pts.push([X(x), Y(1 - V * Math.exp(-4 * Math.LN2 * x * x / 21.2 ** 2))]); }
+      const { X, Y } = axes(ctx, c, box, [-150, 150], [0, 1.1], { xt: [-150, -75, 0, 75, 150].map(v => [v, v + ""]), yt: [0, 0.5, 1], xlabel: tr("delay δτ (fs), spectrum 20 nm", "delay δτ (fs), 20 nm spectrum"), ylabel: "C / C_far" });
+      const pts = []; for (let i = 0; i <= 300; i++) { const t = -150 + i; pts.push([X(t), Y(1 - V * dipShape(t, 20))]); }
       line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1, [5, 4]); line(ctx, pts, c.fa, 2.2); }
     { const p = P[1], cx1 = p.x + p.w * 0.3, cx2 = p.x + p.w * 0.7, cy = p.y + p.h / 2, r = Math.min(p.w * 0.16, p.h * 0.3), a = 2 * S.phi * Math.PI / 180;
       [[cx1, 0, tr("팔 1 (그대로 H)", "arm 1 (stays H)")], [cx2, a, tr("팔 2 (λ/2)", "arm 2 (λ/2)")]].forEach(([cx, ang, nm]) => {
@@ -414,7 +413,7 @@ const cstr = (a, d = 3) => { const r = Math.abs(a.re) < 5e-4 ? 0 : a.re, i = Mat
         txt(ctx, nm, cx, cy + r + 20, { color: c.ink, size: 10.5, align: "center" }); });
       txt(ctx, `M = cos²(2φ) = ${M.toFixed(2)}`, p.x + p.w / 2, p.y + 18, { color: c.vio, size: 11.5, align: "center", w: "700", mono: true }); }
   });
-  function upd() { const M = Math.cos(2 * S.phi * Math.PI / 180) ** 2; $("r7").textContent = `φ = ${S.phi.toFixed(1)}° → ${tr("polarization 차", "polarization difference")} ${(2 * S.phi).toFixed(0)}° → M = ${M.toFixed(2)} → V = 79.5% × M = ${(79.5 * M).toFixed(1)}%`; paint(f); }
+  function upd() { const M = Math.cos(2 * S.phi * Math.PI / 180) ** 2; $("r7").textContent = `φ = ${S.phi.toFixed(1)}° → ${tr("polarization 차", "polarization difference")} ${(2 * S.phi).toFixed(0)}° → M = ${M.toFixed(2)} → V = V₀ × M = 100% × M = ${(100 * M).toFixed(1)}%`; paint(f); }
   bindRange("i7p", "o7p", v => v.toFixed(1) + "°", v => { S.phi = v; upd(); });
   S.phi = +$("i7p").value; upd();
 })();

@@ -161,3 +161,20 @@ print(f"  dead-time loss at the maximum: R tau = {mx / 0.5 * tau * 100:.1f}%")
 V0 = 0.938  # 2장 5절 07-07 잘 정렬한 기록 / chapter 2 §5, 07-07 well aligned
 sig = math.sqrt(2 * math.log(V0 / V))
 print(f"  phase-jitter model V = V0 exp(-sigma^2/2) with V0 = {V0}: sigma = {sig:.2f} rad = mirror {sig * 532 / (4 * math.pi):.0f} nm RMS")
+
+# ── restructure 2026-12-16: 이론 절의 교과서 숫자 예와, 실험 부분으로 옮긴 실험 숫자 예 ──
+# ── restructure 2026-12-16: textbook-number examples in the theory sections, and the lab-number examples moved to the lab part ──
+print("== restructure 2026-12-16: §2 attenuation budget, textbook numbers (1 mW, a 0.1, OD 8, T_BP 0.9, coupling 0.5, PDE 0.5)")
+N0 = 1e-3 / E532
+fib = N0 * 0.1 * 1e-8 * 0.9 * 0.5
+print(f"  1 mW at 532 nm = {N0:.3e} photons/s; at the fiber end {fib:.3e} photons/s -> counts {fib * 0.5:.2e}/s")
+print(f"  OD 8 alone: {N0 * 1e-8:.2e}/s; total attenuation laser -> fiber end = {N0 / fib:.2e}")
+print("== restructure 2026-12-16: §2 example moved to the lab part (§11): 884 uW, same stages")
+N0l = 884e-6 / E532
+fibl = N0l * 0.1 * 1e-8 * 0.9 * 0.5
+print(f"  884 uW = {N0l:.3e} photons/s; at the fiber end {fibl:.3e} photons/s -> counts {fibl * 0.5:.2e}/s")
+print("== restructure 2026-12-16: §4 rate from pulses, textbook numbers (20 pulses in 500 us)")
+for Np, T in ((20, 500e-6), (14, 500e-6)):
+    print(f"  N = {Np} in {T * 1e6:.0f} us: R = {Np / T / 1e3:.1f} kc/s +/- {math.sqrt(Np) / T / 1e3:.2f} kc/s ({100 / math.sqrt(Np):.1f}%)"
+          f"; counting 1 s at that rate: N = {Np / T:.0f}, error {100 / math.sqrt(Np / T):.2f}%")
+print(f"  20 pulses expected: +/- 1 standard deviation = {20 - math.sqrt(20):.1f} ... {20 + math.sqrt(20):.1f}")

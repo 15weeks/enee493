@@ -50,3 +50,25 @@ g_meas = 482.8 / (2 * 1e-9 * 82428 * 24603)
 print(f"page: 2τR1R2 = {2e-9*82428*24603:.3f} /s; g2 = 482.8 / that = {g_meas:.1f}")
 f = 1 / g_meas
 print(f"a classical beam that is bright only a fraction f = 1/g2 = {f*100:.2f}% of the time gives the same g2 = {1/f:.0f}")
+
+print("\n=== 5. 이론 부분의 교과서 숫자 예 (2026-12-16 정리: 수업 data는 실험 부분으로) ===")
+print("=== 5. textbook-number examples for the theory part (2026-12-16 restructure: class data moved to the lab part) ===")
+# 1절: pump가 402 nm일 때 810 nm signal의 짝 / §1: partner of an 810 nm signal for a 402 nm pump
+lp, ls = 402.0, 810.0
+print(f"§1: pump {lp} nm → degenerate {2*lp:.0f} nm; signal {ls} nm → idler {1/(1/lp - 1/ls):.1f} nm")
+# 4절: λ/2 각 φ에서 pair 비율 = 1000 cos²(2φ) / §4: pair rate 1000 cos²(2φ) at plate angle φ
+for phi in (0, 10, 22.5, 30, 45):
+    print(f"§4: φ = {phi}° → 1000 cos²(2φ) = {1000*math.cos(math.radians(2*phi))**2:.1f} pairs/s")
+# 6절: 우연한 coincidence 2τR1R2 / §6: accidental coincidences 2τR1R2
+R1, R2, tau, true = 1.0e5, 5.0e4, 1e-9, 1000.0
+acc = 2 * tau * R1 * R2
+print(f"§6: R1 = {R1:.0f}, R2 = {R2:.0f}, τ = 1 ns → 2τR1R2 = {acc:.2f}/s; with a ±0.5 ns window: {tau*R1*R2:.2f}/s")
+C0 = true + acc
+print(f"§6: C(0) = true {true:.0f} + acc {acc:.0f} = {C0:.0f}/s → C(0)/acc = {C0/acc:.0f}")
+# 8절: g(2), Klyshko 효율, pair 수 / §8: g(2), Klyshko efficiencies, number of pairs
+print(f"§8: g2 = {C0:.0f}/{acc:.0f} = {C0/acc:.0f}; η1 ≈ 2C/R2 = {2*true/R2*100:.1f}%, η2 ≈ 2C/R1 = {2*true/R1*100:.1f}%, N ≈ R1R2/(2C) = {R1*R2/(2*true):.3e} pairs/s, C/N = 1/{R1*R2/(2*true)/true:.0f}")
+for x in (10, 1, 0.1):
+    t, a = true * x, acc * x * x
+    print(f"§8 figure: pump × {x}: true {t:.1f}/s, accidental {a:.3g}/s, CAR = (t + a)/a = {(t + a)/a:.1f}, C = {t + a:.1f}/s")
+g = 100
+print(f"§8: g2 = {g} from a beam bright only a fraction f = 1/g = {100/g:.2f}% of the time (dark {100 - 100/g:.2f}%)")

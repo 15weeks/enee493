@@ -19,7 +19,7 @@ function xorFix(a, b) {
 }
 const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i < n; i++) { let v = 0; for (let j = 0; j < 8; j++) v = (v << 1) | bits[8 * i + j]; out[i] = v; } return out; };
 
-/* ───────────── 1절: bit 깔때기 / §1 bit funnel ───────────── */
+/* ───────────── 12절: bit 깔때기 / §12 bit funnel ───────────── */
 (function () {
   const S = { r: 0 };
   const f = fig("cv1", 5 * 46 + 30, (ctx, w, h, c) => {
@@ -38,7 +38,7 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
   upd();
 })();
 
-/* ───────────── 2절: 실제 detection 표 / §2 real detection table ───────────── */
+/* ───────────── 1절: 실제 detection 표 / §1 real detection table ───────────── */
 (function () {
   const S = { s: 0 }, N = 20, RH = 22, DT = D12.det;
   const row = d => { const [k, a, b] = d, keep = ((a - 1) >> 1) === ((b - 1) >> 1), ba = +(a === 1 || a === 3), bb = +(b === 1 || b === 3); return { k, a, b, keep, ba, bb, err: keep && ba !== bb }; };
@@ -65,12 +65,13 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
   S.s = +$("i2s").value; upd();
 })();
 
-/* ───────────── 3절: BER sample의 퍼짐 / §3 spread of the BER sample ───────────── */
+/* ───────────── 2절: BER sample의 퍼짐 / §2 spread of the BER sample ───────────── */
 (function () {
-  const S = { n: 1000, eve: false, seed: 31 }, M = 400;
+  /* 교과서 예: bit마다 2%로 틀리는 긴 key (실제 key가 아니라 모의) / textbook example: a long key whose bits are wrong with probability 2% (simulated, not the recorded key) */
+  const S = { n: 1000, eve: false, seed: 31 }, M = 400, P0 = 0.02;
   let est = [];
   function draw() { const r = makeRng(S.seed); est = [];
-    for (let t = 0; t < M; t++) { let e = 0; for (let i = 0; i < S.n; i++) { const j = Math.floor(r.u() * NK); let x = KA[j] ^ KB[j]; if (S.eve && r.u() < 0.25) x ^= 1; e += x; } est.push(e / S.n); } }
+    for (let t = 0; t < M; t++) { let e = 0; for (let i = 0; i < S.n; i++) { let x = r.u() < P0 ? 1 : 0; if (S.eve && r.u() < 0.25) x ^= 1; e += x; } est.push(e / S.n); } }
   const f = fig("cv3", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
     const xm = S.eve ? 0.4 : 0.14, nb = 56, bw = xm / nb, cnt = new Array(nb).fill(0);
     est.forEach(v => { const k = Math.min(nb - 1, Math.floor(v / bw)); cnt[k]++; });
@@ -83,14 +84,14 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
     txt(ctx, tr(`검은 선: binomial distribution (σ = ${pct(sg, 2)})`, `black: binomial (σ = ${pct(sg, 2)})`), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
   function upd() { draw(); const p = est.reduce((s, v) => s + v, 0) / M, sd = Math.sqrt(est.reduce((s, v) => s + (v - p) ** 2, 0) / (M - 1)), th = Math.sqrt(p * (1 - p) / S.n), hi = est.filter(v => v > 0.13).length;
-    $("r3").textContent = `n = ${fmt(S.n)} bits, ${M} ${tr("sample", "samples")}: ${tr("평균", "mean")} ${pct(p, 2)}, ${tr("퍼짐", "spread")} ${pct(sd, 2)} (${tr("이론", "theory")} σ = ${pct(th, 2)}) · 13% ${tr("넘은 sample", "above")}: ${hi}/${M}` + (S.eve ? tr(" · Eve: 1.85% + 25% 뒤집기", " · Eve: 1.85% plus 25% flips") : ""); paint(f); }
+    $("r3").textContent = `n = ${fmt(S.n)} bits, ${M} ${tr("sample", "samples")}: ${tr("평균", "mean")} ${pct(p, 2)}, ${tr("퍼짐", "spread")} ${pct(sd, 2)} (${tr("이론", "theory")} σ = ${pct(th, 2)}) · 13% ${tr("넘은 sample", "above")}: ${hi}/${M}` + (S.eve ? tr(" · Eve: 2% + 25% 뒤집기", " · Eve: 2% plus 25% flips") : ""); paint(f); }
   bindRange("i3n", "o3n", v => fmt(Math.round(10 ** v)), v => { S.n = Math.round(10 ** v); upd(); });
   $("b3eve").addEventListener("click", e => { S.eve = !S.eve; setPressed(e.currentTarget, S.eve); upd(); });
   $("b3new").addEventListener("click", () => { S.seed = newSeed(); upd(); });
   S.n = Math.round(10 ** +$("i3n").value); upd();
 })();
 
-/* ───────────── 4절: 실제 key로 one-time pad / §4 one-time pad with the real keys ───────────── */
+/* ───────────── 3절: 실제 key로 one-time pad / §3 one-time pad with the real keys ───────────── */
 (function () {
   const S = { key: "raw", e: 0 };
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -114,7 +115,7 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
   S.e = +$("i4e").value; upd();
 })();
 
-/* ───────────── 5절: XOR 짝 / §5 XOR pairs ───────────── */
+/* ───────────── 4절: XOR 짝 / §4 XOR pairs ───────────── */
 (function () {
   const S = { s: 0 }, NP = Math.floor(NK / 2);
   const pair = i => { const a = [KA[2 * i], KA[2 * i + 1]], b = [KB[2 * i], KB[2 * i + 1]]; return { a, b, xa: a[0] ^ a[1], xb: b[0] ^ b[1], ne: (a[0] !== b[0]) + (a[1] !== b[1]) }; };
@@ -143,7 +144,7 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
   S.s = +$("i5s").value; upd();
 })();
 
-/* ───────────── 6절: key 재사용 / §6 key reuse ───────────── */
+/* ───────────── 5절: key 재사용 / §5 key reuse ───────────── */
 (function () {
   const S = { run: "a" };
   const hb = h => Array.from({ length: h.length / 2 }, (_, i) => parseInt(h.substr(2 * i, 2), 16));
@@ -169,7 +170,7 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
   upd();
 })();
 
-/* ───────────── 7절: 짝 비율로 BER, Eve / §7 BER from the pair fraction, Eve ───────────── */
+/* ───────────── 13절: 짝 비율로 BER, Eve / §13 BER from the pair fraction, Eve ───────────── */
 (function () {
   const S = { p: 0.0185 };
   const f = fig("cv7", w => (stacked(w, 240, 2, 24) ? 600 : 310), (ctx, w, h, c) => {
@@ -193,7 +194,7 @@ const toBytes = (bits, n) => { const out = new Uint8Array(n); for (let i = 0; i 
   S.p = +$("i7p").value; upd();
 })();
 
-/* ───────────── 8–10절 공통: 재생 단추, 정보 곡선 / §8–10 shared: play button, information curves ───────────── */
+/* ───────────── 6절, 7절, 8절 공통: 재생 button, 정보 곡선 / shared by §6, §7, §8: play button, information curves ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead */
 function playLoop(f, btn, step, labels) {
@@ -221,9 +222,9 @@ const IAB = q => 1 - H2(q);                                   /* Alice–Bob, BS
 const PEbest = d => 0.5 - Math.sqrt(Math.max(0, d * (1 - d))); /* 최선 개별 공격에서 Eve 오류 / Eve's error, best individual attack */
 const IOPT = d => 1 - H2(PEbest(d));
 const QIR = 0.170536, QOPT = (2 - Math.SQRT2) / 4, QCOH = 0.110028;   /* tools/ch12_info_numbers.py */
-const QKEY = 313 / 16941;                                     /* 16,941-bit key, §5 */
+const QEX = 0.02;                                             /* 이론 절의 교과서 예 q = 2% / textbook example q = 2% of the theory sections */
 
-/* ───────────── 8절 (1): 정보량과 binary entropy / §8 (1) information and binary entropy ───────────── */
+/* ───────────── 6절 (1): 정보량과 binary entropy / §6 (1) information and binary entropy ───────────── */
 (function () {
   const S = { p: 0.2 };
   const L2 = v => Math.log2(1 / v);
@@ -263,9 +264,9 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
   S.p = +sl.value; upd();
 })();
 
-/* ───────────── 8절 (2): BSC, entropy 원, 시뮬레이션 / §8 (2) BSC, entropy circles, simulation ───────────── */
+/* ───────────── 6절 (2): BSC, entropy 원, 시뮬레이션 / §6 (2) BSC, entropy circles, simulation ───────────── */
 (function () {
-  const S = { q: QKEY, n: [[0, 0], [0, 0]], rng: makeRng(8121) };
+  const S = { q: QEX, n: [[0, 0], [0, 0]], rng: makeRng(8121) };
   const N = () => S.n[0][0] + S.n[0][1] + S.n[1][0] + S.n[1][1];
   function Iemp() { const n = N(); if (!n) return NaN; let I = 0;
     for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) { const pab = S.n[a][b] / n, pa = (S.n[a][0] + S.n[a][1]) / n, pb = (S.n[0][b] + S.n[1][b]) / n; if (pab > 0) I += pab * Math.log2(pab / (pa * pb)); }
@@ -313,8 +314,8 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
     const e = P[2], bx = { l: e.x + 44, t: e.y + 30, w: e.w - 56, h: e.h - 74 };
     const g = axes(ctx, c, bx, [0, 0.5], [0, 1.02], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("오류 확률 q", "error probability q"), ylabel: "I(A;B) (bit)" });
     const pts = []; for (let i = 0; i <= 300; i++) { const x = i / 600; pts.push([g.X(x), g.Y(IAB(x))]); } line(ctx, pts, c.sig, 2.2);
-    line(ctx, [[g.X(QKEY), g.Y(0)], [g.X(QKEY), g.Y(IAB(QKEY))]], c.ok, 1.2, [3, 3]);
-    txt(ctx, tr("우리 key 1.85%", "our key 1.85%"), g.X(QKEY) + 4, g.Y(0.06), { color: c.ok, size: 10.5 });
+    line(ctx, [[g.X(QEX), g.Y(0)], [g.X(QEX), g.Y(IAB(QEX))]], c.ok, 1.2, [3, 3]);
+    txt(ctx, tr("예: q = 2%", "example q = 2%"), g.X(QEX) + 4, g.Y(0.06), { color: c.ok, size: 10.5 });
     dot(ctx, g.X(q), g.Y(IAB(q)), 5.5, c.sig, c.bg);
     if (n) { const qe = (S.n[0][1] + S.n[1][0]) / n, Ie = Iemp(); dot(ctx, g.X(qe), g.Y(Ie), 5, c.miss, c.ink); }
     txt(ctx, tr("파랑 = 1 − h(q), 주황 = 센 수로 계산", "blue = 1 − h(q), orange = from the counts"), bx.l + bx.w, bx.t - 8, { color: c.muted, size: 10.5, align: "right" });
@@ -334,22 +335,22 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
   S.q = +$("iCq").value; upd();
 })();
 
-/* ───────────── 9절 (1): I/R 그래프를 한 단계씩 / §9 (1) the I/R graph, step by step ───────────── */
+/* ───────────── 7절 (1): I/R 그래프를 한 단계씩 / §7 (1) the I/R graph, step by step ───────────── */
 (function () {
   const S = { st: 6, f: 1, t: 1 };
   const STEP = {
-    1: tr("1단계 · 축. 가로 = Alice와 Bob이 sifting한 key에서 재는 오류 확률 q (0: 같은 key, 50%: Bob의 bit가 동전 던지기). 세로 = sifting한 bit 하나에 담긴 mutual information (0: 공통 정보 없음, 1: 완전히 같음).",
+    1: tr("1단계 · 축. 가로 = Alice와 Bob이 sifting한 key에서 측정하는 오류 확률 q (0: 같은 key, 50%: Bob의 bit가 동전 던지기). 세로 = sifting한 bit 하나에 담긴 mutual information (0: 공통 정보 없음, 1: 완전히 같음).",
           "Step 1 · Axes. x = the error probability q that Alice and Bob measure on the sifted key (0: identical keys, 50%: Bob's bits are coin flips). y = mutual information per sifted bit (0: nothing in common, 1: identical)."),
-    2: tr("2단계 · Alice–Bob 곡선. 오류가 무작위이고 대칭이면 A→B는 BSC이고 I_AB = 1 − h(q) (8절). 점 다섯: q = 0 → 1, 5% → 0.71, 10% → 0.53, 25% → 0.19, 50% → 0. 이어 그리면 검은 곡선. 오류의 원인은 묻지 않는다.",
-          "Step 2 · Alice–Bob curve. With random, symmetric errors A→B is a BSC and I_AB = 1 − h(q) (§8). Five points: q = 0 → 1, 5% → 0.71, 10% → 0.53, 25% → 0.19, 50% → 0. Join them: the solid curve. It does not ask what caused the errors."),
+    2: tr("2단계 · Alice–Bob 곡선. 오류가 무작위이고 대칭이면 A→B는 BSC이고 I_AB = 1 − h(q) (앞 절). 점 다섯: q = 0 → 1, 5% → 0.71, 10% → 0.53, 25% → 0.19, 50% → 0. 이어 그리면 검은 곡선. 오류의 원인은 묻지 않는다.",
+          "Step 2 · Alice–Bob curve. With random, symmetric errors A→B is a BSC and I_AB = 1 − h(q) (previous section). Five points: q = 0 → 1, 5% → 0.71, 10% → 0.53, 25% → 0.19, 50% → 0. Join them: the solid curve. It does not ask what caused the errors."),
     3: tr("3단계 · Eve의 점. Eve가 비율 f를 가로챈다. 맞는 basis (½): bit를 정확히 알고 Bob 오류 없음. 틀린 basis (½): 아무것도 모르고 Bob이 절반 틀림. 그래서 q = f/4, I_AE = f/2. f = 0, ¼, ½, ¾, 1 → (0, 0), (6.25%, 0.125), (12.5%, 0.25), (18.75%, 0.375), (25%, 0.5): 직선 I_AE = 2q. 모든 photon보다 더 가로챌 수 없으니 q = 25%에서 끝난다.",
           "Step 3 · Eve's points. Eve intercepts a fraction f. Right basis (½): she knows the bit, Bob has no error. Wrong basis (½): she knows nothing, Bob is wrong half the time. So q = f/4 and I_AE = f/2. f = 0, ¼, ½, ¾, 1 → (0, 0), (6.25%, 0.125), (12.5%, 0.25), (18.75%, 0.375), (25%, 0.5): the straight line I_AE = 2q. It ends at q = 25% because she cannot intercept more than every photon."),
     4: tr("4단계 · 왜 0.5인가. Alice가 basis를 공개하면 Eve는 자기 bit 중 어느 절반이 정확한지 안다 (erasure channel). 모른다면 Alice와 75%만 같은 BSC가 되어 1 − h(0.25) = 0.19 bit뿐이다. f = 1에서 I_AB = 0.19 < I_AE = 0.5: 비밀 key를 만들 수 없다.",
           "Step 4 · Why 0.5. Once Alice announces her bases, Eve knows which half of her bits are exact (an erasure channel). If she did not, her bits would agree with Alice's 75% of the time, a BSC worth only 1 − h(0.25) = 0.19 bit. At f = 1, I_AB = 0.19 < I_AE = 0.5: no secret key."),
-    5: tr("5단계 · 교차와 규칙. 한쪽 방향 공개 대화로 비밀 key를 만들 수 있는 조건은 I_AB > I_AE (Csiszár–Körner), 그 차이가 bit당 key 길이의 한계다 (slide 26). 두 선은 q* = 17.05% (f = 68%, I = 0.34)에서 만난다. 왼쪽 초록 = key 가능, 오른쪽 빨강 = 불가능.",
-          "Step 5 · Crossing and rule. With one-way public discussion a secret key can be distilled when I_AB > I_AE (Csiszár–Körner), and the difference bounds the key length per bit (slide 26). The lines cross at q* = 17.05% (f = 68%, I = 0.34). Green left = key possible, red right = not."),
-    6: tr("6단계 · 실제 run. 2025-10-27 (q = 1.8%)은 I_AB = 0.87. 오류가 모두 I/R 때문이라고 해도 f = 7.4%, I_AE = 0.037이라 bit당 0.83 bit까지 비밀. polarizer run (47%)은 I_AB = 0.003: 남는 것이 없다. Eve가 더 잘할 수 있나? → 10절.",
-          "Step 6 · Real runs. 2025-10-27 (q = 1.8%) has I_AB = 0.87. Even if every error were Eve's I/R, f = 7.4% and I_AE = 0.037, so up to 0.83 secret bit per bit. The polarizer run (47%) has I_AB = 0.003: nothing left. Can Eve do better? → §10.")
+    5: tr("5단계 · 교차와 규칙. 한쪽 방향 공개 대화로 비밀 key를 만들 수 있는 조건은 I_AB > I_AE (Csiszár–Körner), 그 차이가 bit당 key 길이의 한계다. 두 선은 q* = 17.05% (f = 68%, I = 0.34)에서 만난다. 왼쪽 초록 = key 가능, 오른쪽 빨강 = 불가능.",
+          "Step 5 · Crossing and rule. With one-way public discussion a secret key can be distilled when I_AB > I_AE (Csiszár–Körner), and the difference bounds the key length per bit. The lines cross at q* = 17.05% (f = 68%, I = 0.34). Green left = key possible, red right = not."),
+    6: tr("6단계 · 예 두 개. q = 2%인 key는 I_AB = 0.859. 오류가 모두 I/R 때문이라고 해도 f = 8%, I_AE = 0.04라 bit당 0.82 bit까지 비밀. q = 20%인 key는 I_AB = 0.278인데, I/R이라면 I_AE = 0.4: 비밀 key가 없다. Eve가 더 잘할 수 있나? → 다음 절.",
+          "Step 6 · Two examples. A key with q = 2% has I_AB = 0.859. Even if every error came from I/R, f = 8% and I_AE = 0.04, so up to 0.82 secret bit per bit. A key with q = 20% has I_AB = 0.278, but I/R would give I_AE = 0.4: no secret key. Can Eve do better? → next section.")
   };
   let raf = 0;
   const f = fig("cvR", w => (w >= 640 ? 390 : 380), (ctx, w, h, c) => {
@@ -393,10 +394,9 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
       yy += 14 * wrapTxt(ctx, tr("Eve가 좋은 bit를 모른다면 BSC 25% → 0.19 bit", "if Eve could not tell her good bits: BSC 25% → 0.19 bit"), tx, yy, mw, 14, { color: c.muted, size: 10.5 }) + 4;
       wrapTxt(ctx, tr("basis 공개 뒤 Eve는 어느 bit가 맞는지 안다 → 0.5 bit", "after the basis announcement she knows which bits are right → 0.5 bit"), tx, yy, mw, 14, { color: c.muted, size: 10.5 });
     }
-    if (st >= 6) { /* 실제 run / real runs */
-      RUNS.forEach((r, i) => { const q = Math.min(r.b, 0.5); dot(ctx, X(q), Y(IAB(q)), 5, c.ok, c.ink);
-        if (i === 0) txt(ctx, `2025-10-27: ${pct(r.b, 1)}`, X(q) + 14, Y(IAB(q)) - 4, { color: c.ok, size: 10.5, w: "600" });
-        if (r.b > 0.4) txt(ctx, tr("polarizer run 47%", "polarizer run 47%"), X(q) - 6, Y(IAB(q)) - 10, { color: c.ok, size: 10.5, align: "right", w: "600" }); });
+    if (st >= 6) { /* 교과서 예 두 개: q = 2%, 20% / two textbook examples: q = 2% and 20% */
+      [[0.02, tr("q = 2%: key 가능", "q = 2%: key possible")], [0.2, tr("q = 20%: key 없음", "q = 20%: no key")]].forEach(([q, lab]) => { dot(ctx, X(q), Y(IAB(q)), 5, c.ok, c.ink);
+        txt(ctx, lab, X(q) + 10, Y(IAB(q)) - 8, { color: c.ok, size: 10.5, w: "600" }); });
     }
     txt(ctx, tr(`${S.st}단계 / 6`, `step ${S.st} of 6`), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
@@ -415,7 +415,7 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
   S.f = +$("iRf").value; upd();
 })();
 
-/* ───────────── 9절 (2): photon 하나씩 I/R 시뮬레이션 / §9 (2) intercept-resend, photon by photon ───────────── */
+/* ───────────── 7절 (2): photon 하나씩 I/R 시뮬레이션 / §7 (2) intercept-resend, photon by photon ───────────── */
 (function () {
   const S = { f: 1, rng: makeRng(9091), rows: [], sent: 0, sift: 0, err: 0, know: 0, acc: 0 };
   const POL = (basis, bit) => (basis === 0 ? (bit ? 1 : 2) : (bit ? 3 : 4)); /* H=1, V=0, D=1, A=0 (BobExtractKey.py) */
@@ -455,7 +455,7 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
       line(ctx, [[X(q - sq), Y(k)], [X(q + sq), Y(k)]], c.ink, 1.2); line(ctx, [[X(q), Y(k - sk)], [X(q), Y(k + sk)]], c.ink, 1.2);
       ctx.fillStyle = c.fa; ctx.fillRect(X(q) - 5, Y(k) - 5, 10, 10);
       ctx.fillStyle = c.sig; ctx.fillRect(X(q) - 5, Y(IAB(q)) - 5, 10, 10); }
-    txt(ctx, tr("빨강 ■ = 잰 Eve 정보 · 파랑 ■ = 1 − h(잰 q)", "red ■ = measured Eve information · blue ■ = 1 − h(measured q)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
+    txt(ctx, tr("빨강 ■ = 측정한 Eve 정보 · 파랑 ■ = 1 − h(측정한 q)", "red ■ = measured Eve information · blue ■ = 1 − h(measured q)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
   /* 처음 30개는 초당 5개 (표를 읽을 수 있게), 300개까지 초당 60개, 그다음 초당 1500개
      First 30 photons at 5 per second (readable table), then 60 per second up to 300, then 1500 per second */
@@ -471,17 +471,17 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
   S.f = +$("iMf").value; upd();
 })();
 
-/* ───────────── 10절 (1): random U로 부등식 시험 / §10 (1) testing the inequality with random U ───────────── */
+/* ───────────── 8절 (1): random U로 부등식 시험 / §8 (1) testing the inequality with random U ───────────── */
 (function () {
   const S = { d: 0.1, dots: [], max: 0, rng: makeRng(10101) };
-  /* Haar random 4×4 unitary: 복소 Gauss 행렬의 Gram–Schmidt / Gram–Schmidt of a complex Gaussian matrix */
+  /* Haar random 4×4 unitary: 복소 Gauss matrix의 Gram–Schmidt / Gram–Schmidt of a complex Gaussian matrix */
   function randU() { const R = S.rng, cols = [];
     for (let j = 0; j < 4; j++) { let v = Array.from({ length: 4 }, () => [R.n(), R.n()]);
       cols.forEach(u => { let re = 0, im = 0; for (let i = 0; i < 4; i++) { re += u[i][0] * v[i][0] + u[i][1] * v[i][1]; im += u[i][0] * v[i][1] - u[i][1] * v[i][0]; }
         v = v.map((x, i) => [x[0] - (re * u[i][0] - im * u[i][1]), x[1] - (re * u[i][1] + im * u[i][0])]); });
       const nr = Math.sqrt(v.reduce((s, x) => s + x[0] * x[0] + x[1] * x[1], 0)); cols.push(v.map(x => [x[0] / nr, x[1] / nr])); }
     return cols; /* cols[j][i] = U[i][j] */ }
-  /* 기저 |b e⟩ = 2b + e. 입력 |0⟩_A|0⟩_E = 0번 열, |1⟩_A|0⟩_E = 2번 열 / basis |b e⟩ = 2b + e; inputs are columns 0 and 2 */
+  /* basis |b e⟩ = 2b + e. 입력 |0⟩_A|0⟩_E = 0번 열, |1⟩_A|0⟩_E = 2번 열 / basis |b e⟩ = 2b + e; inputs are columns 0 and 2 */
   function trial() { const U = randU(), c0 = U[0], c2 = U[2], a2 = x => x[0] * x[0] + x[1] * x[1];
     let peb = 0.5 * (a2(c0[2]) + a2(c0[3]) + a2(c2[0]) + a2(c2[1]));
     peb = Math.min(peb, 1 - peb);   /* Bob은 자기 bit를 늘 뒤집어 쓸 수 있다 (원 식은 x → 1 − x에 대칭) / Bob can always flip his bits (the circle is symmetric under x → 1 − x) */
@@ -528,15 +528,15 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
   S.d = +$("iTd").value; upd();
 })();
 
-/* ───────────── 10절 (2): 세 Eve의 곡선 / §10 (2) three Eves on one graph ───────────── */
+/* ───────────── 8절 (2): 세 Eve의 곡선 / §8 (2) three Eves on one graph ───────────── */
 (function () {
   const S = { q: 0.13, on: { ir: true, opt: true, coh: true } };
   const f = fig("cvA", w => (w >= 640 ? 380 : 370), (ctx, w, h, c) => {
     const box = { l: 54, t: 26, w: w - 76, h: h - 74 };
     const { X, Y } = axes(ctx, c, box, [0, 0.5], [0, 1], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("오류 확률 q", "probability of error q"), ylabel: tr("mutual information (bit)", "mutual information (bits)") });
     const curve = (fn, a, b, col_, wd, dash) => { const p = []; for (let i = 0; i <= 300; i++) { const x = a + (b - a) * i / 300; p.push([X(x), Y(Math.min(1, fn(x)))]); } line(ctx, p, col_, wd, dash); };
-    line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.muted, 1, [2, 4]); txt(ctx, tr("수업 경보 13%", "course alarm 13%"), X(0.13) + 4, Y(0.97), { color: c.muted, size: 10.5 });
-    line(ctx, [[X(QKEY), Y(0)], [X(QKEY), Y(0.08)]], c.ok, 2); txt(ctx, tr("우리 run", "our run"), X(QKEY) + 4, Y(0.03), { color: c.ok, size: 10.5 });
+    line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.muted, 1, [2, 4]); txt(ctx, tr("경보 13%", "alarm 13%"), X(0.13) + 4, Y(0.97), { color: c.muted, size: 10.5 });
+    line(ctx, [[X(QEX), Y(0)], [X(QEX), Y(0.08)]], c.ok, 2); txt(ctx, "q = 2%", X(QEX) + 4, Y(0.03), { color: c.ok, size: 10.5 });
     curve(IAB, 0, 0.5, c.sig, 2.8);
     const cross = [];
     if (S.on.ir) { curve(x => 2 * x, 0, 0.25, c.fa, 2.2, [8, 6]); cross.push([QIR, c.fa, "17.05%"]); }
@@ -562,20 +562,18 @@ const QKEY = 313 / 16941;                                     /* 16,941-bit key,
   S.q = +$("iAq").value; upd();
 })();
 
-/* ───────────── 11절: 비밀 비율 / §11 secret fraction ───────────── */
+/* ───────────── 9절: 비밀 비율 / §9 secret fraction ───────────── */
 (function () {
-  const S = { q: 0.0187 };
+  const S = { q: 0.02 };
   const f = fig("cv8", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
     const box = { l: 48, t: 24, w: w - 64, h: h - 62 };
     const { X, Y } = axes(ctx, c, box, [0, 0.15], [0, 1], { xt: [0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15].map(v => [v, pct(v, 1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: "QBER Q", ylabel: tr("비밀 비율 r = 1 − 2h(Q)", "secret fraction r = 1 − 2h(Q)") });
     const q = []; for (let i = 0; i <= 300; i++) { const x = i / 300 * 0.15; q.push([X(x), Y(Math.max(0, 1 - 2 * H2(x)))]); } line(ctx, q, c.vio, 2.2);
     line(ctx, [[X(0.11), box.t], [X(0.11), box.t + box.h]], c.fa, 1.4, [5, 4]); txt(ctx, tr("11%: r = 0", "11%: r = 0"), X(0.11) + 5, box.t + 12, { color: c.fa, size: 10.5 });
-    RUNS.filter(u => u.p < 0.15).forEach(u => dot(ctx, X(u.p), Y(1 - 2 * H2(u.p)), 5, c.ok, c.ink));
     dot(ctx, X(S.q), Y(Math.max(0, 1 - 2 * H2(S.q))), 6, c.vio, c.ink);
-    txt(ctx, tr("초록 = 실제 정상 run (XOR로 측정한 p)", "green = real normal runs (p from XOR)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
   function upd() { const r = Math.max(0, 1 - 2 * H2(S.q));
-    $("r8").textContent = `Q = ${pct(S.q, 2)}: h(Q) = ${H2(S.q).toFixed(3)}, r = ${r.toFixed(3)} → ${tr("2025-10-27 key 16,941 bit 중 비밀", "secret bits from the 16,941-bit key")}: ${fmt(Math.round(r * 16941))}`; paint(f); }
+    $("r8").textContent = `Q = ${pct(S.q, 2)}: h(Q) = ${H2(S.q).toFixed(3)}, r = ${r.toFixed(3)} → ${tr("10,000 bit key 중 비밀 bit", "secret bits from a 10,000-bit key")}: ${fmt(Math.round(r * 10000))}`; paint(f); }
   bindRange("i8q", "o8q", v => pct(v, 1), v => { S.q = v; upd(); });
   S.q = +$("i8q").value; upd();
 })();

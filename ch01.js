@@ -210,8 +210,8 @@ const LOG10 = Math.log10;
   function upd() {
     const pw = P(S.I);
     $("r2").textContent = `I = ${S.I.toFixed(0)} mA → P = ${pw < 0.1 ? pw.toFixed(3) : pw.toFixed(1)} mW\n` +
-      (S.I > ITH ? tr(`threshold 위: 전류 1 mA마다 ${SLOPE} mW씩 는다 (slope efficiency). 50 mA면 약 20 mW = Lab 2.3의 HOM pump`, `Above threshold: each extra mA adds ${SLOPE} mW (slope efficiency). 50 mA gives about 20 mW = the HOM pump in Lab 2.3`)
-        : tr("threshold 아래: 빛이 아주 조금 (Lab 2.1: 20 mA 근처에서 card에 희미하게 보인다)", "Below threshold: very little light (Lab 2.1: faintly visible on a card near 20 mA)"));
+      (S.I > ITH ? tr(`threshold 위: 전류 1 mA마다 ${SLOPE} mW씩 는다 (slope efficiency). 50 mA면 약 20 mW`, `Above threshold: each extra mA adds ${SLOPE} mW (slope efficiency). 50 mA gives about 20 mW`)
+        : tr("threshold 아래: 빛이 아주 조금 (spontaneous emission만, 사방으로)", "Below threshold: very little light (spontaneous emission only, in all directions)"));
     paint(f); an.kick();
   }
   bindRange("i2I", "o2I", v => v.toFixed(0) + " mA", v => { S.I = v; upd(); });
@@ -222,7 +222,7 @@ const LOG10 = Math.log10;
 (function () {
   const S = { ir: true, bp: false, ph: [], t: 0 };
   const rng = makeRng(11);
-  const GREEN = 0.884, LEAK = 1.6, TBP = 0.97;
+  const GREEN = 1.0, LEAK = 1.6, TBP = 0.97;
   const stages = () => [
     { nm: 808, t: tr("pump laser diode", "pump laser diode"), s: "808 nm" },
     { nm: 1064, t: "Nd:YVO₄", s: "808 → 1064 nm" },
@@ -279,7 +279,7 @@ const LOG10 = Math.log10;
     $("r3").textContent = `${tr("meter 읽음", "meter reads")} ${rd.toFixed(3)} mW  (${tr("532 nm filter", "532 nm filter")} ${S.bp ? tr("있음", "in") : tr("없음", "out")})\n` +
       `${tr("filter를 넣으면 읽음이", "Adding the filter changes the reading by")} ${ch.toFixed(0)} %${tr(" 바뀐다", "")} → ` +
       (ch < 5 ? tr("5% 미만: 순수한 532 nm. 써도 된다", "under 5%: pure 532 nm. OK to use") : tr("5% 넘음: 안 보이는 IR이 섞였다. 이 laser는 쓰지 않는다", "over 5%: invisible IR is mixed in. Do not use this laser")) +
-      `\n${tr("(예시 값: 초록 0.884 mW, 새는 IR 1.6 mW, filter 투과 97%. meter가 모든 wavelength를 같게 잰다고 단순화)", "(Example values: green 0.884 mW, leaking IR 1.6 mW, filter transmission 97%. Simplified: the meter reads all wavelengths equally)")}`;
+      `\n${tr("(예시 값: 초록 1.0 mW, 새는 IR 1.6 mW, filter 투과 97%. meter가 모든 wavelength를 같게 잰다고 단순화)", "(Example values: green 1.0 mW, leaking IR 1.6 mW, filter transmission 97%. Simplified: the meter reads all wavelengths equally)")}`;
     paint(f); an.kick();
   }
   $("b3ir").addEventListener("click", e => { S.ir = !S.ir; setPressed(e.currentTarget, !S.ir); upd(); });
@@ -287,7 +287,7 @@ const LOG10 = Math.log10;
   upd();
 })();
 
-/* ───────────── 3절: laser class 지도 / §3 laser-class map ───────────── */
+/* ───────────── 8절: laser class 지도 / §8 laser-class map ───────────── */
 (function () {
   const LAS = [
     { id: "g532", nm: 532, P: 1e-3, name: tr("532 nm 초록 pointer (DPSS)", "532 nm green pointer (DPSS)"), cls: "2", info: tr("Class 2 (보이는 빛, ≤ 1 mW). 눈 깜빡임(약 0.25 s)이 보호해 준다. 그래도 일부러 보지 말고, 반사면에 겨누지 않는다. 쓰는 곳: Lab 1.1–1.4.", "Class 2 (visible, ≤ 1 mW). The blink reflex (about 0.25 s) protects you. Still, never stare and never aim at reflective surfaces. Used in Labs 1.1–1.4.") },
@@ -333,7 +333,7 @@ const LOG10 = Math.log10;
   upd();
 })();
 
-/* ───────────── 4절: photon 하나의 에너지 / §4 energy of one photon ───────────── */
+/* ───────────── 3절: photon 하나의 에너지 / §3 energy of one photon ───────────── */
 (function () {
   const S = { lam: 532, lp: -3 };
   const MARK = [405, 520, 532, 650, 810, 1064, 1550];
@@ -367,7 +367,7 @@ const LOG10 = Math.log10;
   S.lam = +$("i5lam").value; S.lp = +$("i5p").value; upd();
 })();
 
-/* ───────────── 5절: responsivity / §5 responsivity ───────────── */
+/* ───────────── 4절: responsivity / §4 responsivity ───────────── */
 (function () {
   const RS = CH01_DATA.resp;
   const R = nm => { if (nm <= RS[0][0]) return RS[0][1]; for (let i = 1; i < RS.length; i++) if (nm <= RS[i][0]) { const [a, ra] = RS[i - 1], [b, rb] = RS[i]; return ra + (rb - ra) * (nm - a) / (b - a); } return RS[RS.length - 1][1]; };
@@ -397,7 +397,7 @@ const LOG10 = Math.log10;
   S.lam = +$("i6lam").value; upd();
 })();
 
-/* ───────────── 6절: ND filter 쌓기 / §6 stacking ND filters ───────────── */
+/* ───────────── 5절: ND filter 쌓기 / §5 stacking ND filters ───────────── */
 (function () {
   const FIL = [{ id: "n05", od: 0.5 }, { id: "n1", od: 1 }, { id: "n2", od: 2 }, { id: "n3", od: 3 }, { id: "n4a", od: 4 }, { id: "n4b", od: 4 }];
   const S = { on: new Set(["n4a", "n4b"]) };
@@ -442,7 +442,7 @@ const LOG10 = Math.log10;
   upd();
 })();
 
-/* ───────────── 7절: thin lens / §7 thin lens ───────────── */
+/* ───────────── 6절: thin lens / §6 thin lens ───────────── */
 (function () {
   const S = { mode: "img", s: 75, f: 50, D: 2 };
   let geo = null;
@@ -501,7 +501,7 @@ const LOG10 = Math.log10;
     } else {
       const w0 = 4 * 532e-9 * S.f * 1e-3 / (Math.PI * S.D * 1e-3), zr = Math.PI * Math.pow(w0 / 2, 2) / 532e-9;
       $("r8").textContent = `λ = 532 nm, f = ${S.f} mm, D = ${S.D.toFixed(1)} mm → 2w₀ = 4λf/(πD) = ${fmtL(w0)}, ${tr("초점 깊이", "depth of focus")} 2z_R = ${fmtL(2 * zr)}\n` +
-        tr(`power 1 mW를 이 spot에 모으면 세기 ${sci(1e-3 / (Math.PI * Math.pow(w0 * 100 / 2, 2)))} W/cm² (§3의 눈과 같은 원리)`, `1 mW in this spot gives ${sci(1e-3 / (Math.PI * Math.pow(w0 * 100 / 2, 2)))} W/cm² (same physics as the eye in §3)`);
+        tr(`power 1 mW를 이 spot에 모으면 세기 ${sci(1e-3 / (Math.PI * Math.pow(w0 * 100 / 2, 2)))} W/cm² (눈 속에서 빛이 모이는 것과 같은 원리)`, `1 mW in this spot gives ${sci(1e-3 / (Math.PI * Math.pow(w0 * 100 / 2, 2)))} W/cm² (the same physics as focusing in the eye)`);
     }
     document.querySelectorAll(".m8img").forEach(e => { e.hidden = S.mode !== "img"; });
     document.querySelectorAll(".m8foc").forEach(e => { e.hidden = S.mode !== "foc"; });
@@ -519,7 +519,7 @@ const LOG10 = Math.log10;
   S.s = +$("i8s").value; S.f = +$("i8f").value; S.D = +$("i8d").value; upd();
 })();
 
-/* ───────────── 8절: transimpedance gain과 bandwidth / §8 transimpedance gain vs bandwidth ───────────── */
+/* ───────────── 7절: transimpedance gain과 bandwidth / §7 transimpedance gain vs bandwidth ───────────── */
 (function () {
   const CF = 10e-12, RESP532 = 0.202, VMAX = 10;
   const S = { rf: 1e4, fm: 1e5, lp: -4 };
@@ -558,7 +558,7 @@ const LOG10 = Math.log10;
   S.lp = +$("i9p").value; upd();
 })();
 
-/* ───────────── 8절: 실제 Digilent 기록 / §8 real Digilent recordings ───────────── */
+/* ───────────── 7절: 실제 Digilent 기록 / §7 real Digilent recordings ───────────── */
 (function () {
   const B = CH01_DATA.blocked, Lg = CH01_DATA.light;
   const S = { view: "both" };

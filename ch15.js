@@ -3,10 +3,12 @@
 "use strict";
 const D15 = CH15_DATA, SQ = D15.sq, PHI0 = 2.067833848e-15, KB = 1.380649e-23, HP = 6.62607015e-34, QE = 1.602176634e-19;
 const fmt = (v, d = 1) => v.toFixed(d);
+/* 이론 절 그림의 예 값 (교과서 숫자, tools/ch15_theory_numbers.py 끝 절) / example values of the theory figures (textbook numbers, last block of tools/ch15_theory_numbers.py) */
+const EX = { Icj: 20, Rhalf: 1, IcRN: 40 };
 /* RSJ 평균 전압 / RSJ average voltage: SQUID critical current Ic (µA), slope R (Ω) → µV */
 const rsj = (I, Ic, R) => (Math.abs(I) <= Ic ? 0 : Math.sign(I) * R * Math.sqrt(I * I - Ic * Ic));
 
-/* ───────────── 새 이론 절 공통: 재생 단추, 긴 글 줄바꿈 (12장 ch12.js에서 가져옴) / shared by the new theory sections: play button, label wrapping (from ch12.js) ───────────── */
+/* ───────────── 새 이론 절 공통: 재생 button, 긴 글 줄바꿈 (12장 ch12.js에서 가져옴) / shared by the new theory sections: play button, label wrapping (from ch12.js) ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead */
 function playLoop(f, btn, step, labels) {
@@ -157,9 +159,9 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
   S.F = +$("iPhF").value; S.r = +$("iPhR").value; upd();
 })();
 
-/* ───────────── 3절: 냉각 중 R(T) / §3 R(T) while cooling ───────────── */
-/* diode 식 (guide Eqn 7-4)을 두 보정점에 맞추고 전압 → 온도로 푼다 (tools/ch15_theory_numbers.py와 같다)
-   fit the diode equation (guide Eqn 7-4) to two calibration points and invert voltage → temperature (as in tools/ch15_theory_numbers.py) */
+/* ───────────── 11절: 냉각 중 R(T) / §11 R(T) while cooling ───────────── */
+/* diode 식을 두 보정점에 맞추고 전압 → 온도로 푼다 (tools/ch15_theory_numbers.py와 같다)
+   fit the diode equation to two calibration points and invert voltage → temperature (as in tools/ch15_theory_numbers.py) */
 function diodeModel(V1, T1, V2, T2) {
   const k = KB / QE, a1 = 2 * k * T1, a2 = 2 * k * T2, b1 = V1 + a1 * 2.5 * Math.log(T1), b2 = V2 + a2 * 2.5 * Math.log(T2);
   if (!(T1 > 20 && T2 > 20) || a1 === a2) return null;
@@ -191,7 +193,7 @@ function diodeModel(V1, T1, V2, T2) {
   S.k = +$("i2s").value; upd();
 })();
 
-/* ───────────── 4절: Josephson junction V–I / §4 junction V–I ───────────── */
+/* ───────────── 11절 (실험, 77 K data): Josephson junction V–I / §11 (lab, 77 K data) junction V–I ───────────── */
 (function () {
   const S = { Ic: 37, R: 1.15, n: 6 }, d = D15.vi.find(q => q.k === "M10");
   const smooth = (I) => { if (S.n < 0.3) return rsj(I, S.Ic, S.R); let s = 0, w = 0; for (let k = -3; k <= 3; k += 0.25) { const g = Math.exp(-k * k / 2); s += g * rsj(I + k * S.n, S.Ic, S.R); w += g; } return s / w; };
@@ -210,7 +212,7 @@ function diodeModel(V1, T1, V2, T2) {
   S.Ic = +$("i3i").value; S.R = +$("i3r").value; S.n = +$("i3n").value; upd();
 })();
 
-/* ───────────── 5절: Josephson 관계 둘 / §5 the two Josephson relations ───────────── */
+/* ───────────── 4절: Josephson 관계 둘 / §4 the two Josephson relations ───────────── */
 (function () {
   const S = { mode: "dc", ph: 60, aa: 2, V: 10.1, tr: [], t: 0 }, KJ = 483.5978;   /* MHz per µV (tools/ch15_theory_numbers.py) */
   const fdisp = () => 0.05 * S.V;                                                 /* 보여 주는 frequency (Hz) / displayed frequency */
@@ -266,9 +268,9 @@ function diodeModel(V1, T1, V2, T2) {
   S.ph = +$("iJJp").value; S.aa = +$("iJJa").value; S.V = +$("iJJv").value; upd();
 })();
 
-/* ───────────── 6절 (1): 두 junction의 phase를 더하기 / §6 (1) adding the phases of the two junctions ───────────── */
+/* ───────────── 5절 (1): 두 junction의 phase를 더하기 / §5 (1) adding the phases of the two junctions ───────────── */
 (function () {
-  const S = { F: 0.25, m: 90, trace: [], sweep: false }, Ic = SQ.Icj;
+  const S = { F: 0.25, m: 90, trace: [], sweep: false }, Ic = EX.Icj;
   const H = w => (w >= 640 ? 330 : 600);
   const f = fig("cvPz", H, (ctx, w, h, c) => {
     const side = w >= 640, A = side ? { x: 0, y: 0, w: w * 0.48, h } : { x: 0, y: 0, w, h: 320 }, B = side ? { x: w * 0.48 + 16, y: 0, w: w * 0.52 - 16, h } : { x: 0, y: 332, w, h: h - 332 };
@@ -305,9 +307,9 @@ function diodeModel(V1, T1, V2, T2) {
   S.F = +$("iPzF").value; S.m = +$("iPzM").value; upd();
 })();
 
-/* ───────────── 6절: dc SQUID / §6 dc SQUID ───────────── */
+/* ───────────── 5절: dc SQUID / §5 dc SQUID ───────────── */
 (function () {
-  const S = { f: 0.25, b: 1.08, I: 40 }, Ic = SQ.Icj, R = SQ.Rhalf;
+  const S = { f: 0.25, b: 0.97, I: 45 }, Ic = EX.Icj, R = EX.Rhalf;
   const IcS = (phi, b) => { const D = 1 / (1 + b); return 2 * Ic * (1 - D * (1 - Math.abs(Math.cos(Math.PI * phi)))); };
   const f = fig("cv4", w => (stacked(w, 240, 2, 24) ? 580 : 300), (ctx, w, h, c) => {
     const P = panels(w, h, 2, 24, 240);
@@ -331,7 +333,7 @@ function diodeModel(V1, T1, V2, T2) {
   S.f = +$("i4f").value; S.b = +$("i4b").value; S.I = +$("i4i").value; upd();
 })();
 
-/* ───────────── 7절: 측정한 V–Φ / §7 measured V–Φ ───────────── */
+/* ───────────── 12절: 측정한 V–Φ / §12 measured V–Φ ───────────── */
 (function () {
   const S = { m: 0.25 }, V = D15.vphi, fitV = x => V.mean + V.amp * Math.cos(2 * Math.PI * x / V.P + V.ph);
   const x0 = Math.min(...V.x), x1 = Math.max(...V.x);
@@ -352,31 +354,31 @@ function diodeModel(V1, T1, V2, T2) {
   S.m = +$("i5m").value; upd();
 })();
 
-/* ───────────── 8절: β_L 세 가지 / §8 β_L three ways ───────────── */
+/* ───────────── 6절: β_L 세 가지 / §6 β_L three ways ───────────── */
 (function () {
-  const S = { dV: 7, L: 60 };
-  const b31 = () => 2 * S.L * 1e-12 * SQ.Icj * 1e-6 / PHI0, b32 = () => 4 * SQ.IcRN / (Math.PI * S.dV) - 1;
-  const b35 = T => 4 * SQ.IcRN / (Math.PI * S.dV) * (1 - 3.57 * Math.sqrt(KB * T * S.L * 1e-12) / PHI0) - 1;
+  const S = { dV: 15, L: 50 };
+  const b31 = () => 2 * S.L * 1e-12 * EX.Icj * 1e-6 / PHI0, b32 = () => 4 * EX.IcRN / (Math.PI * S.dV) - 1;
+  const b35 = T => 4 * EX.IcRN / (Math.PI * S.dV) * (1 - 3.57 * Math.sqrt(KB * T * S.L * 1e-12) / PHI0) - 1;
   const f = fig("cv6", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
     const box = { l: 46, t: 24, w: w - 62, h: h - 62 }, lt = T => Math.log10(T);
     const ym = Math.max(8, b32() * 1.15);
     const { X, Y } = axes(ctx, c, box, [lt(2), lt(120)], [0, ym], { xt: [2, 4, 10, 20, 40, 77, 120].map(T => [lt(T), T + ""]), yt: niceTicks(0, ym, 5, v => v.toFixed(0)), xlabel: tr("온도 T (K, log)", "temperature T (K, log)"), ylabel: "β_L" });
-    line(ctx, [[box.l, Y(b31())], [box.l + box.w, Y(b31())]], c.ok, 2); txt(ctx, `(3-1) ${b31().toFixed(2)}`, box.l + 6, Y(b31()) - 5, { color: c.ok, size: 10.5, w: "600" });
-    line(ctx, [[box.l, Y(b32())], [box.l + box.w, Y(b32())]], c.muted, 1.6, [5, 4]); txt(ctx, `(3-2) ${b32().toFixed(2)}`, box.l + 6, Y(b32()) - 5, { color: c.muted, size: 10.5, w: "600" });
+    line(ctx, [[box.l, Y(b31())], [box.l + box.w, Y(b31())]], c.ok, 2); txt(ctx, `(i) ${b31().toFixed(2)}`, box.l + 6, Y(b31()) - 5, { color: c.ok, size: 10.5, w: "600" });
+    line(ctx, [[box.l, Y(b32())], [box.l + box.w, Y(b32())]], c.muted, 1.6, [5, 4]); txt(ctx, `(ii) ${b32().toFixed(2)}`, box.l + 6, Y(b32()) - 5, { color: c.muted, size: 10.5, w: "600" });
     const m = []; for (let i = 0; i <= 200; i++) { const T = 10 ** (lt(2) + i / 200 * (lt(120) - lt(2))); m.push([X(lt(T)), Y(Math.max(0, b35(T)))]); } line(ctx, m, c.fa, 2.2);
     line(ctx, [[X(lt(77)), box.t], [X(lt(77)), box.t + box.h]], c.sig, 1, [3, 3]); dot(ctx, X(lt(77)), Y(b35(77)), 6, c.fa, c.ink);
-    txt(ctx, tr("빨강 (3-5): 열 보정", "red (3-5): thermal correction"), box.l + box.w - 4, box.t + 10, { color: c.fa, size: 10.5, align: "right" });
+    txt(ctx, tr("빨강 (iii): 열 보정", "red (iii): thermal correction"), box.l + box.w - 4, box.t + 10, { color: c.fa, size: 10.5, align: "right" });
   });
   function upd() { const fac = 1 - 3.57 * Math.sqrt(KB * 77 * S.L * 1e-12) / PHI0;
-    $("r6").textContent = `ΔV = ${S.dV.toFixed(1)} µV, L = ${S.L} pH, I_c = ${SQ.Icj} µA, I_cR_N = ${SQ.IcRN} µV · (3-1) ${b31().toFixed(2)} · (3-2) ${b32().toFixed(2)} · (3-5) 77 K ${b35(77).toFixed(2)} (${tr("열 인자", "thermal factor")} ${fac.toFixed(3)}), 4 K ${b35(4.2).toFixed(2)}`; paint(f); }
+    $("r6").textContent = `ΔV = ${S.dV.toFixed(1)} µV, L = ${S.L} pH, I_c = ${EX.Icj} µA, I_cR_N = ${EX.IcRN} µV · (i) ${b31().toFixed(2)} · (ii) ${b32().toFixed(2)} · (iii) 77 K ${b35(77).toFixed(2)} (${tr("열 인자", "thermal factor")} ${fac.toFixed(3)}), 4 K ${b35(4.2).toFixed(2)}`; paint(f); }
   bindRange("i6v", "o6v", v => v.toFixed(1) + " µV", v => { S.dV = v; upd(); });
   bindRange("i6l", "o6l", v => v + " pH", v => { S.L = v; upd(); });
   S.dV = +$("i6v").value; S.L = +$("i6l").value; upd();
 })();
 
-/* ───────────── 9절: flux-locked loop 모의 / §9 flux-locked loop simulation ───────────── */
+/* ───────────── 7절: flux-locked loop 모의 / §7 flux-locked loop simulation ───────────── */
 (function () {
-  const S = { A: 2.5, v: 1 }, N = 1000, CAL = 0.62, BPHI = 0.5;
+  const S = { A: 2.5, v: 1 }, N = 1000, CAL = 0.4136, BPHI = 1;   /* 이론 FLL 예: 10 kΩ × Φ₀ / 50 pH, B_Φ = 1 µT/Φ₀ / FLL example of the theory part */
   function sim() { const g = 1.9 * 10 ** (S.v - 2); let fb = 0; const ext = [], out = [], err = [];
     for (let n = 0; n <= 2 * N; n++) { const pe = S.A * Math.sin(2 * Math.PI * n / N); const e = Math.sin(2 * Math.PI * (pe + fb)) / (2 * Math.PI); fb -= g * e; ext.push(pe); out.push(-fb); err.push(pe + fb); }
     return { ext, out, err, g }; }
@@ -398,7 +400,7 @@ function diodeModel(V1, T1, V2, T2) {
   S.A = +$("i7a").value; S.v = +$("i7g").value; upd();
 })();
 
-/* ───────────── 10절: qubit으로 / §10 to qubits ───────────── */
+/* ───────────── 8절: qubit으로 / §8 to qubits ───────────── */
 (function () {
   const S = { li: 1.477, C: 80, lt: -1.82 };
   const EJ = Ic => PHI0 * Ic / (2 * Math.PI) / HP, EC = C => QE * QE / (2 * C * 1e-15) / HP;   // Hz
@@ -411,7 +413,7 @@ function diodeModel(V1, T1, V2, T2) {
     txt(ctx, `k_BT/h = ${kT < 1 ? (kT * 1e3).toFixed(0) + " MHz" : kT.toFixed(kT < 10 ? 1 : 0) + " GHz"}`, box.l + box.w - 4, Math.max(box.t + 12, yk - 4), { color: c.fa, size: 10.5, align: "right" });
     ctx.save(); ctx.fillStyle = c.okwash; ctx.fillRect(box.l, Y(ly(8)), box.w, Y(ly(4)) - Y(ly(8))); ctx.restore(); txt(ctx, tr("4–8 GHz qubit", "4–8 GHz qubits"), box.l + 6, Y(ly(8)) + 12, { color: c.ok, size: 10.5 });
     const m = []; for (let i = 0; i <= 250; i++) { const x = i / 50, Ic = 10 ** x * 1e-9, fv = f01(Ic, S.C) / 1e9; if (fv > 0.1) m.push([X(x), Y(ly(fv))]); } line(ctx, m, c.vio, 2.2);
-    const xi = Math.log10(SQ.Icj * 1e3); dot(ctx, X(xi), Y(ly(f01(SQ.Icj * 1e-6, S.C) / 1e9)), 6, c.sig, c.ink); txt(ctx, tr("우리 SQUID junction", "our SQUID junction"), X(xi) + 4, Y(ly(f01(SQ.Icj * 1e-6, S.C) / 1e9)) + 20, { color: c.sig, size: 10.5, align: "right" });
+    const xi = Math.log10(EX.Icj * 1e3); dot(ctx, X(xi), Y(ly(f01(EX.Icj * 1e-6, S.C) / 1e9)), 6, c.sig, c.ink); txt(ctx, tr("SQUID junction (20 µA)", "SQUID junction (20 µA)"), X(xi) + 4, Y(ly(f01(EX.Icj * 1e-6, S.C) / 1e9)) + 20, { color: c.sig, size: 10.5, align: "right" });
     dot(ctx, X(S.li), Y(ly(Math.max(0.1, f01(10 ** S.li * 1e-9, S.C) / 1e9))), 6, c.vio, c.ink);
   });
   function upd() { const Ic = 10 ** S.li * 1e-9, ej = EJ(Ic), ec = EC(S.C), fq = f01(Ic, S.C), T = 10 ** S.lt, kT = KB * T / HP, pop = Math.exp(-fq / kT);
@@ -435,11 +437,11 @@ function diodeModel(V1, T1, V2, T2) {
     const wd = num("b_w"), sl = num("b_s"); let Icj = NaN, IcRN = NaN;
     if ([wd, sl].every(isFinite)) { Icj = wd / 4; const RN = 2 * sl; IcRN = Icj * RN; const bl = 2 * 60e-12 * Icj * 1e-6 / PHI0;
       $("b_i").textContent = Icj.toFixed(2) + " µA"; $("b_r").textContent = RN.toFixed(2) + " Ω"; $("b_p").textContent = IcRN.toFixed(1) + " µV"; $("b_b").textContent = bl.toFixed(2);
-      out.push(`B. I_c = ${wd}/4 = ${Icj.toFixed(2)} µA, R_N = 2 × ${sl} = ${RN.toFixed(2)} Ω, I_cR_N = ${IcRN.toFixed(1)} µV, β_L (3-1) = ${bl.toFixed(2)}`); }
+      out.push(`B. I_c = ${wd}/4 = ${Icj.toFixed(2)} µA, R_N = 2 × ${sl} = ${RN.toFixed(2)} Ω, I_cR_N = ${IcRN.toFixed(1)} µV, β_L (i) = ${bl.toFixed(2)}`); }
     else ["b_i", "b_r", "b_p", "b_b"].forEach(id => { $(id).textContent = "–"; });
     const pd = num("c_p"), dv = num("c_v"), cf = num("c_f"), bp = num("c_b");
     if (isFinite(pd) && pd > 0) $("c_m").textContent = (PHI0 / (pd * 1e-6) * 1e12).toFixed(1) + " pH"; else $("c_m").textContent = "–";
-    if (isFinite(dv) && dv > 0 && isFinite(IcRN)) { const r = 4 * IcRN / (Math.PI * dv), fac = 1 - 3.57 * Math.sqrt(KB * 77 * 60e-12) / PHI0; $("c_l").textContent = `${(r - 1).toFixed(2)}, ${(r * fac - 1).toFixed(2)}`; out.push(`C. β_L (3-2) = ${(r - 1).toFixed(2)}, (3-5) = ${(r * fac - 1).toFixed(2)} ${tr("(77 K, L = 60 pH)", "(77 K, L = 60 pH)")}`); } else $("c_l").textContent = "–";
+    if (isFinite(dv) && dv > 0 && isFinite(IcRN)) { const r = 4 * IcRN / (Math.PI * dv), fac = 1 - 3.57 * Math.sqrt(KB * 77 * 60e-12) / PHI0; $("c_l").textContent = `${(r - 1).toFixed(2)}, ${(r * fac - 1).toFixed(2)}`; out.push(`C. β_L (ii) = ${(r - 1).toFixed(2)}, (iii) = ${(r * fac - 1).toFixed(2)} ${tr("(77 K, L = 60 pH)", "(77 K, L = 60 pH)")}`); } else $("c_l").textContent = "–";
     if ([cf, bp].every(isFinite) && cf > 0) { $("c_t").textContent = (bp / cf).toFixed(3) + " µT/V"; out.push(`   ${tr("FLL 보정", "FLL calibration")}: ${bp} / ${cf} = ${(bp / cf).toFixed(3)} µT/V`); } else $("c_t").textContent = "–";
     $("r11").textContent = out.join("\n");
   }

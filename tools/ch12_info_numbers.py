@@ -107,6 +107,33 @@ P("secret bits 16,941 * r(0.0184)", 16941 * (1 - 2 * h(q0)))
 P("13%: I_AB, I_AE(I/R)=2q, I_AE(opt), I_AE(coll)=h", (1 - h(0.13), 0.26, iae_opt(0.13), h(0.13)))
 P("polarizer run 0.47: I_AB", 1 - h(0.47))
 
+# 7. 이론 절의 교과서 예 (2026-12-16 정리: 실험 숫자 예는 1절·7절 실험 부분으로 옮김)
+# Textbook examples of the theory sections (2026-12-16 restructure: the lab-number examples moved to the lab part, §1 and §7)
+qt = 0.02
+P("§3 sample: p=20/1000, sigma, (13%-p)/sigma; n=50 sigma, (13%-p)/sigma",
+  (qt, math.sqrt(qt * (1 - qt) / 1000), (0.13 - qt) / math.sqrt(qt * (1 - qt) / 1000), math.sqrt(qt * (1 - qt) / 50), (0.13 - qt) / math.sqrt(qt * (1 - qt) / 50)))
+P("§4 OTP: 'E' 0x45 with last key bit wrong -> 0x44 'D'; 1-(1-p)^8 at p=2%", (0x45 ^ 1, 1 - (1 - qt) ** 8))
+pf = lambda d: (1 - math.sqrt(1 - 2 * d)) / 2
+res = lambda p: p * p / (p * p + (1 - p) ** 2)
+P("§5 p=2%: d=2p(1-p), kept 1-d, p_after", (2 * qt * (1 - qt), 1 - 2 * qt * (1 - qt), res(qt)))
+P("§5 d=0.30: p exact, d/2, p_after", (pf(0.30), 0.15, res(pf(0.30))))
+A8, B8 = "1001101011001001", "1001000011000101"   # §5 표의 짝 여덟 개 / the eight pairs of the §5 table
+pairs = [(A8[2 * i:2 * i + 2], B8[2 * i:2 * i + 2]) for i in range(8)]
+kept = [(a, b) for a, b in pairs if (int(a[0]) ^ int(a[1])) == (int(b[0]) ^ int(b[1]))]
+P("§5 table: wrong bits before, kept pairs, wrong bits kept",
+  (sum(x != y for x, y in zip(A8, B8)), len(kept), sum(x != y for a, b in kept for x, y in zip(a, b))))
+P("§6 key byte 0x5A: c1 = 'T'^k, c2 = 'N'^k, c1^c2, 'T'^'N'", (0x54 ^ 0x5A, 0x4E ^ 0x5A, (0x54 ^ 0x5A) ^ (0x4E ^ 0x5A), 0x54 ^ 0x4E))
+P("§8 q=2%: h, I_AB, shared bits of 10,000, minimum EC leak", (h(qt), 1 - h(qt), 10000 * (1 - h(qt)), 10000 * h(qt)))
+p00, p01 = (1 - qt) / 2, qt / 2
+P("§8 q=2% cells: t00, t01, I, H(A,B), H(A|B)", (p00 * math.log2(p00 / 0.25), p01 * math.log2(p01 / 0.25),
+  2 * p00 * math.log2(p00 / 0.25) + 2 * p01 * math.log2(p01 / 0.25), -2 * p00 * math.log2(p00) - 2 * p01 * math.log2(p01), -2 * p00 * math.log2(p00) - 2 * p01 * math.log2(p01) - 1))
+P("§9 step 6: q=2% I_AB, f=4q, I_AE=2q, margin; q=20% I_AB, I_AE", (1 - h(qt), 4 * qt, 2 * qt, 1 - h(qt) - 2 * qt, 1 - h(0.2), 0.4))
+P("§10/§11 q=2%: r = 1-2h, secret bits of 10,000; Q=10%: r", (1 - 2 * h(qt), 10000 * (1 - 2 * h(qt)), 1 - 2 * h(0.10)))
+# 8. 실험 부분 7절의 run 표 (p는 XOR 짝에서) / the run table of lab §7 (p from the XOR pairs)
+for nm, n_, m_ in (("2025-10-27", 8470, 8159), ("2025-09-22", 6713, 6267), ("Fall run 1", 8402, 8212), ("Fall run 2", 9990, 9762), ("Fall run 5", 9867, 9733), ("Fall polarizer", 2683, 1361)):
+    pp = pf(1 - m_ / n_)
+    P(f"§7 lab run {nm}: d, p, I_AB, r (0 above 11%)", (1 - m_ / n_, pp, 1 - h(pp), max(0.0, 1 - 2 * h(pp)) if pp < 0.11 else 0.0))
+
 for k, v in out:
     if isinstance(v, tuple):
         print(f"{k:60s}", ", ".join(f"{x:.5g}" for x in v))

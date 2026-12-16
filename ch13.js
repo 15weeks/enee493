@@ -3,6 +3,7 @@
 "use strict";
 const D13 = CH13_DATA, GM = D13.G, rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI, fmt = (v, d = 1) => v.toFixed(d);
 const SC = Object.fromEntries(D13.scans.map(s => [s.k, s])), Z = SC.z.fit;
+const DT = 2870;   /* 이론 절 그림의 교과서 D (MHz, E = 0); 실험 절 그림은 맞춘 D13.D, D13.E / textbook D for the theory figures; the lab figures use the fitted D13.D, D13.E */
 const S2 = Math.SQRT2, r23 = Math.sqrt(2 / 3);
 /* NV 네 축: NV1 = z = [111] / four NV axes: NV1 = z = [111] (same as tools/ch13_data.py) */
 const NAX = [[0, 0, 1], [2 * S2 / 3, 0, -1 / 3], [-S2 / 3, r23, -1 / 3], [-S2 / 3, -r23, -1 / 3]];
@@ -41,7 +42,7 @@ function fitAmps(f, y, lines, w) {
 }
 const scanXY = s => ({ f: s.y.map((_, i) => s.f0 + i * s.df), y: s.y });
 
-/* ───────────── 새 이론 절 공통: 재생 단추, 긴 글 줄바꿈 (12장 ch12.js에서 가져옴) / shared by the new theory sections: play button, label wrapping (from ch12.js) ───────────── */
+/* ───────────── 새 이론 절 공통: 재생 button, 긴 글 줄바꿈 (12장 ch12.js에서 가져옴) / shared by the new theory sections: play button, label wrapping (from ch12.js) ───────────── */
 /* 누르면 돌고 다시 누르면 멈춘다. 화면에서 벗어나면 쉰다. 움직임 줄이기 설정이면 한 번에 많이 계산한다
    Press to run, press again to pause; rests while off screen; with reduced motion one big step instead */
 function playLoop(f, btn, step, labels) {
@@ -165,7 +166,7 @@ function nvLadder(ctx, c, p, hl) {
     if (lvA > 0.01) {
       ctx.save(); ctx.globalAlpha = lvA;
       const x0 = L.x + 40, x1 = L.x + L.w * 0.5, y0 = top + ph * 0.9, y1 = top + ph * 0.42, k = (ph * 0.26) / 84, sh = GM * S.B * k;
-      fitTxt(ctx, tr("magnetic field B∥ 속의 ³A₂ (m_s = 0에서 잰 frequency)", "³A₂ in a field B∥ (frequencies from m_s = 0)"), L.x + 6, L.y + 16, L.w - 10, { color: c.ink, size: 12, w: "600" });
+      fitTxt(ctx, tr("magnetic field B∥ 속의 ³A₂ (m_s = 0에서 측정한 frequency)", "³A₂ in a field B∥ (frequencies from m_s = 0)"), L.x + 6, L.y + 16, L.w - 10, { color: c.ink, size: 12, w: "600" });
       line(ctx, [[x0, y0], [x1, y0]], c.sig, 3.5);
       line(ctx, [[x0, y1 - sh], [x1, y1 - sh]], c.fa, 3.5); line(ctx, [[x0, y1 + sh], [x1, y1 + sh]], c.miss, 3.5);
       if (S.B < 0.05) line(ctx, [[x0, y1], [x1, y1]], c.ink, 3.5);
@@ -175,7 +176,7 @@ function nvLadder(ctx, c, p, hl) {
       txt(ctx, "D", x0 - 26, (y0 + y1) / 2 - 10, { color: c.muted, size: 11, mono: true });
       arrow(ctx, x0 + (x1 - x0) * 0.3, y0 - 3, x0 + (x1 - x0) * 0.3, y1 + sh + 4, c.vio, 1.8);
       arrow(ctx, x0 + (x1 - x0) * 0.6, y0 - 3, x0 + (x1 - x0) * 0.6, y1 - sh + 4, c.vio, 1.8);
-      const fp = D13.D + GM * S.B, fm = D13.D - GM * S.B, lx = x1 + 8, mw = L.x + L.w - lx - 2;
+      const fp = DT + GM * S.B, fm = DT - GM * S.B, lx = x1 + 8, mw = L.x + L.w - lx - 2;
       fitTxt(ctx, `m_s = +1: ${fp.toFixed(1)} MHz`, lx, y1 - sh + 4 - (S.B < 0.3 ? 8 : 0), mw, { color: c.fa, size: 11.5, mono: true });
       fitTxt(ctx, `m_s = −1: ${fm.toFixed(1)} MHz`, lx, y1 + sh + 4 + (S.B < 0.3 ? 8 : 0), mw, { color: c.miss, size: 11.5, mono: true });
       fitTxt(ctx, tr("m_s = 0 (기준)", "m_s = 0 (reference)"), lx, y0 + 4, mw, { color: c.sig, size: 11.5, mono: true });
@@ -193,8 +194,8 @@ function nvLadder(ctx, c, p, hl) {
   }
   function upd(repaint = true) {
     let s = STEP[S.st];
-    if (S.st === 5) s = tr(`5단계 · NV 속에서. 바닥 triplet ³A₂가 sensor다: m_s = 0이 가장 낮고 ±1은 D = ${D13.D.toFixed(2)} MHz 위에 있다 (3절). B∥ = ${S.B.toFixed(2)} mT는 +1을 올리고 −1을 내린다, γB∥ = ${(GM * S.B).toFixed(1)} MHz씩: ${(D13.D + GM * S.B).toFixed(1)}와 ${(D13.D - GM * S.B).toFixed(1)} MHz. m_s = 0은 움직이지 않는다 (projection이 0). singlet |0,0⟩은 spin이 없어 microwave 선이 없다.`,
-      `Step 5 · In the NV. The ground triplet ³A₂ is the sensor: m_s = 0 lowest, ±1 at D = ${D13.D.toFixed(2)} MHz above it (§3). B∥ = ${S.B.toFixed(2)} mT moves +1 up and −1 down by γB∥ = ${(GM * S.B).toFixed(1)} MHz: ${(D13.D + GM * S.B).toFixed(1)} and ${(D13.D - GM * S.B).toFixed(1)} MHz. m_s = 0 does not move (zero projection). The singlet |0,0⟩ has no spin, so it has no microwave line.`);
+    if (S.st === 5) s = tr(`5단계 · NV 속에서. 바닥 triplet ³A₂가 sensor다: m_s = 0이 가장 낮고 ±1은 D = ${DT.toFixed(1)} MHz 위에 있다 (3절). B∥ = ${S.B.toFixed(2)} mT는 +1을 올리고 −1을 내린다, γB∥ = ${(GM * S.B).toFixed(1)} MHz씩: ${(DT + GM * S.B).toFixed(1)}와 ${(DT - GM * S.B).toFixed(1)} MHz. m_s = 0은 움직이지 않는다 (projection이 0). singlet |0,0⟩은 spin이 없어 microwave 선이 없다.`,
+      `Step 5 · In the NV. The ground triplet ³A₂ is the sensor: m_s = 0 lowest, ±1 at D = ${DT.toFixed(1)} MHz above it (§3). B∥ = ${S.B.toFixed(2)} mT moves +1 up and −1 down by γB∥ = ${(GM * S.B).toFixed(1)} MHz: ${(DT + GM * S.B).toFixed(1)} and ${(DT - GM * S.B).toFixed(1)} MHz. m_s = 0 does not move (zero projection). The singlet |0,0⟩ has no spin, so it has no microwave line.`);
     $("rSp").textContent = s; if (repaint) paint(f);
   }
   bindSeg("gSpStep", v => animTo(+v));
@@ -237,7 +238,7 @@ function nvLadder(ctx, c, p, hl) {
   S.a = +$("i2a").value; S.B = +$("i2b").value; upd();
 })();
 
-/* ───────────── 4절: ODMR dip, 출력 넓어짐 / §4 ODMR dip, power broadening ───────────── */
+/* ───────────── 12절 A: magnetic field 0 scan, 출력 넓어짐 (REAL DATA + 4절 model) / §12 A: zero-field scan, power broadening (REAL DATA + §4 model) ───────────── */
 (function () {
   const S = { s: 2, E: 2.5 }, s0 = 2, Cinf = Z.a * (1 + s0) / s0, w0 = Z.w / Math.sqrt(1 + s0), { f: F, y: Yd } = scanXY(SC.z);
   const f = fig("cv3", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
@@ -339,7 +340,7 @@ function nvLadder(ctx, c, p, hl) {
     const box = { l: B.x + 40, t: B.y + 62, w: B.w - 52, h: B.h - 104 };
     const { X, Y } = axes(ctx, c, box, [0, NMAX], [0, 1.05], { xt: [0, 4, 8, 12, 16].map(v => [v, String(v)]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("초록 빛 주기 n", "green cycle n"), ylabel: tr("NV의 비율", "fraction of NVs") });
     S.hist.forEach((hh, k) => { if (k && hh.mw) { ctx.save(); ctx.fillStyle = c.vio; ctx.globalAlpha = 0.1; ctx.fillRect(X(hh.n - 1), box.t, X(hh.n) - X(hh.n - 1), box.h); ctx.restore(); } });
-    if (S.q + S.p > 0) { const ss = steady(S.q, S.p, S.mw).P[0]; line(ctx, [[box.l, Y(ss)], [box.l + box.w, Y(ss)]], c.sig, 1, [4, 4]); txt(ctx, S.mw ? tr("microwave 켠 극한", "limit, microwaves on") : "q/(q + p)", box.l + box.w - 2, Y(ss) - 5, { color: c.sig, size: 10.5, align: "right" }); }
+    if (S.q + S.p > 0) { const ss = steady(S.q, S.p, S.mw).P[0]; line(ctx, [[box.l, Y(ss)], [box.l + box.w, Y(ss)]], c.sig, 1, [4, 4]); txt(ctx, S.mw ? tr("microwave 켠 limit", "limit, microwaves on") : "q/(q + p)", box.l + box.w - 2, Y(ss) - 5, { color: c.sig, size: 10.5, align: "right" }); }
     line(ctx, [[box.l, Y(1 / 3)], [box.l + box.w, Y(1 / 3)]], c.muted, 1, [2, 4]); txt(ctx, "1/3", box.l + 4, Y(1 / 3) + 13, { color: c.muted, size: 10.5, mono: true });
     line(ctx, S.hist.map(hh => [X(hh.n), Y(hh.P0)]), c.sig, 2.2);
     const pr = S.hist.filter(hh => isFinite(hh.PL)); if (pr.length) line(ctx, pr.map(hh => [X(hh.n), Y(hh.PL)]), c.fa, 2.2);
@@ -359,11 +360,11 @@ function nvLadder(ctx, c, p, hl) {
   $("bPuMw").addEventListener("click", () => { S.mw = !S.mw; setPressed($("bPuMw"), S.mw); upd(); });
   function upd(repaint = true) {
     const hh = S.hist[S.hist.length - 1], st = steady(S.q, S.p, false), sm = steady(S.q, S.p, true), lim = S.q + S.p > 0 ? (S.q / (S.q + S.p)).toFixed(3) : "–";
-    let s = tr(`주기 n = ${S.n}: model P₀ = ${hh.P0.toFixed(3)} (처음 0.333, 극한 q/(q + p) = ${lim}) · m_s 0의 점 ${S.dots.filter(d => d.m === 0).length}/${ND}`,
+    let s = tr(`주기 n = ${S.n}: model P₀ = ${hh.P0.toFixed(3)} (처음 0.333, limit q/(q + p) = ${lim}) · m_s 0의 점 ${S.dots.filter(d => d.m === 0).length}/${ND}`,
       `cycle n = ${S.n}: model P₀ = ${hh.P0.toFixed(3)} (start 0.333, limit q/(q + p) = ${lim}) · dots in m_s 0: ${S.dots.filter(d => d.m === 0).length}/${ND}`);
     if (S.last) s += tr(` · 지난 주기의 빨간 photon ${S.last.red}/${ND} (model ${hh.PL.toFixed(3)} per NV)`, ` · red photons last cycle ${S.last.red}/${ND} (model ${hh.PL.toFixed(3)} per NV)`);
-    s += "\n" + tr(`극한에서 주기당 빨간 빛: microwave 끔 ${st.PL.toFixed(3)}, 켬 ${sm.PL.toFixed(3)} → 이 toy model의 dip ${(100 * (1 - sm.PL / st.PL)).toFixed(1)}% (우리 ensemble: 2.1%, 4절)`,
-      `steady red per cycle: microwaves off ${st.PL.toFixed(3)}, on ${sm.PL.toFixed(3)} → dip in this toy ${(100 * (1 - sm.PL / st.PL)).toFixed(1)}% (our ensemble: 2.1%, §4)`);
+    s += "\n" + tr(`limit에서 주기당 빨간 빛: microwave 끔 ${st.PL.toFixed(3)}, 켬 ${sm.PL.toFixed(3)} → 이 toy model의 dip ${(100 * (1 - sm.PL / st.PL)).toFixed(1)}% (실제 ensemble은 몇 %)`,
+      `steady red per cycle: microwaves off ${st.PL.toFixed(3)}, on ${sm.PL.toFixed(3)} → dip in this toy ${(100 * (1 - sm.PL / st.PL)).toFixed(1)}% (real ensembles: a few %)`);
     if (S.q === 0) s += "\n" + tr("q = 0: 우회로가 없으니 모든 m_s가 똑같이 빛나고 아무것도 m_s 0으로 모이지 않는다.", "q = 0: no detour, so every m_s glows the same and nothing is pumped into m_s 0.");
     if (S.n >= NMAX) s += "\n" + tr(`${NMAX}주기를 다 보였다: "처음부터 (thermal)"을 누르라.`, `${NMAX} cycles shown: press "Start again (thermal)".`);
     $("rPu").textContent = s; if (repaint) paint(f);
@@ -373,7 +374,7 @@ function nvLadder(ctx, c, p, hl) {
   S.q = +$("iPuQ").value; S.p = +$("iPuP").value; reset(); upd();
 })();
 
-/* ───────────── 6절: 커서로 Δf 측정하기 / §6 measure Δf with cursors ───────────── */
+/* ───────────── 12절 B: 커서로 Δf 측정하기 (REAL DATA) / §12 B: measure Δf with cursors (REAL DATA) ───────────── */
 (function () {
   const S = { k: "a1", c: { a1: [2839.5, 2899.0], t2: [2828.5, 2912.5] } };
   let Xf = null, Xi = null;
@@ -406,20 +407,20 @@ function nvLadder(ctx, c, p, hl) {
       NAX.forEach((n, i) => { const [x, y] = pr(n), [x2, y2] = pr(n.map(v => -v)); line(ctx, [[x2, y2], [x, y]], col[i], 2.4); txt(ctx, "NV" + (i + 1), x + 4, y - 4, { color: col[i], size: 11, w: "700" }); });
       const b = bvec(S.th, S.ph), [bx, by] = pr(b); arrow(ctx, cx, cy, cx + (bx - cx) * 1.15, cy + (by - cy) * 1.15, c.ink, 2.6); txt(ctx, "B", cx + (bx - cx) * 1.22, cy + (by - cy) * 1.22, { color: c.ink, size: 13, w: "700" });
       txt(ctx, tr("NV1 = beam 축 [111]", "NV1 = beam axis [111]"), p.x + 4, p.y + 14, { color: c.muted, size: 10.5 }); }
-    { const p = P[1], box = { l: p.x + 46, t: p.y + 24, w: p.w - 56, h: p.h - 64 }, L = nvLines(S.B, S.th, S.ph);
+    { const p = P[1], box = { l: p.x + 46, t: p.y + 24, w: p.w - 56, h: p.h - 64 }, L = nvLines(S.B, S.th, S.ph, DT, 0);
       const { X, Y } = axes(ctx, c, box, [2700, 3040], [0, 1.1], { xt: [2700, 2750, 2800, 2850, 2900, 2950, 3000].map(v => [v, v + ""]), yt: [], xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("dip 깊이 (model)", "dip depth (model)") });
       const m = []; for (let i = 0; i <= 680; i++) { const x = 2700 + i / 2; m.push([X(x), Y(0.25 * L.reduce((s, [a, b]) => s + lor(x - a, 6) + lor(x - b, 6), 0))]); }
       L.forEach(([a, b], i) => [a, b].forEach(v => line(ctx, [[X(v), Y(0)], [X(v), Y(0.95 - 0.08 * i)]], col[i], 2)));
       line(ctx, m, c.ink, 1.6); txt(ctx, tr("막대 = NV 방향별 선, 검정 = 합 (w = 6 MHz)", "bars = lines per orientation, black = sum (w = 6 MHz)"), box.l + 6, box.t + 10, { color: c.muted, size: 10.5 }); }
   });
-  function upd() { const b = bvec(S.th, S.ph), L = nvLines(S.B, S.th, S.ph);
+  function upd() { const b = bvec(S.th, S.ph), L = nvLines(S.B, S.th, S.ph, DT, 0);
     $("r5").textContent = NAX.map((n, i) => `NV${i + 1}: cos = ${dot3(b, n).toFixed(3)} (${fmt(deg(Math.acos(Math.min(1, Math.abs(dot3(b, n))))), 1)}°) → ${fmt(L[i][0], 1)} / ${fmt(L[i][1], 1)}`).join("\n"); paint(f); }
   const sb = bindRange("i5b", "o5b", v => v.toFixed(2) + " mT", v => { S.B = v; upd(); }), st = bindRange("i5t", "o5t", v => v + "°", v => { S.th = v; upd(); }), sp = bindRange("i5p", "o5p", v => v + "°", v => { S.ph = v; upd(); });
   bindSeg("g5", v => { [S.th, S.ph] = PRE[v]; st.value = S.th; sp.value = S.ph; $("o5t").textContent = S.th + "°"; $("o5p").textContent = S.ph + "°"; upd(); });
   S.B = +sb.value; S.th = +st.value; S.ph = +sp.value; upd();
 })();
 
-/* ───────────── 8절: 실제 scan 맞추기 / §8 fit the real scans ───────────── */
+/* ───────────── 12절: 실제 scan 맞추기 / §12 fit the real scans ───────────── */
 (function () {
   const S = { k: "a1", B: 1.11, th: 9.5, ph: 35.5, w: 5 };
   let res = null;
@@ -447,7 +448,7 @@ function nvLadder(ctx, c, p, hl) {
   best();
 })();
 
-/* ───────────── 9절: dip 깊이는 왜 다른가 / §9 why the dips have different depths ───────────── */
+/* ───────────── 12절 D: 맞춘 dip 깊이와 구동 그림 (REAL DATA) / §12 D: fitted dip depths against the drive picture (REAL DATA) ───────────── */
 (function () {
   const S = { st: 1, tm: 0 }, S0 = 2, EQ = Z.a / 4;           /* s₀ (4절 그림 기본값), 같을 때 방향 하나의 몫 / s₀ (default of the §4 figure), equal share per orientation */
   const FA = SC.a1.fit, FT = SC.t2.fit, GOOD = ["a1", "t1", "t2", "t3"];
@@ -457,7 +458,7 @@ function nvLadder(ctx, c, p, hl) {
     const sh = sb.map(v => S0 * v * v / (1 + S0 * v * v)), tot = sh.reduce((a, v) => a + v, 0) || 1;
     return { sb, a: sh.map(v => v / tot * Z.a) };
   }
-  /* 단계마다: magnetic field, 선폭, 깊이, 보여 줄 scan / per step: field, width, depths, scan to show */
+  /* 단계마다: magnetic field, line width, 깊이, 보여 줄 scan / per step: field, width, depths, scan to show */
   function cfg() {
     if (S.st === 1) return { B: 0, th: 0, ph: 0, w: Z.w, a: [EQ, EQ, EQ, EQ], scan: SC.z, faint: false };
     if (S.st === 2) return { B: FA.B, th: FA.th, ph: FA.ph, w: FA.w, a: [EQ, EQ, EQ, EQ], scan: SC.a1, faint: true };
@@ -545,7 +546,67 @@ function nvLadder(ctx, c, p, hl) {
   S.tm = +$("iDpT").value; upd();
 })();
 
-/* ───────────── 10절: coil 공식과 맞춤 / §10 coil formula vs fits ───────────── */
+/* ───────────── 8절: 구동 각 model (이론, 예시 값) / §8 drive-angle model (theory, EXAMPLE VALUES) ───────────── */
+(function () {
+  const S = { st: 1, tm: 0 }, S0 = 2, C0 = 0.02, W0 = 4, B0 = 1, ET = 3, EQ = C0 / 4;   /* 예시 값: 선 하나 2%, 폭 4 MHz, NV1 방향 1 mT, E = 3 MHz / EXAMPLE VALUES */
+  function drive(tm) {
+    const b = bvec(tm, 0), sb = NAX.map(n => Math.sqrt(Math.max(0, 1 - dot3(b, n) ** 2)));
+    const sh = sb.map(v => S0 * v * v / (1 + S0 * v * v)), tot = sh.reduce((a, v) => a + v, 0) || 1;
+    return { sb, a: sh.map(v => v / tot * C0) };
+  }
+  const cfg = () => (S.st === 1 ? { B: 0, a: [EQ, EQ, EQ, EQ] } : S.st === 2 ? { B: B0, a: [EQ, EQ, EQ, EQ] } : { B: B0, a: drive(S.tm).a });
+  const f = fig("cvDr", w => (w >= 640 ? 330 : 580), (ctx, w, h, c) => {
+    const side = w >= 640, Lp = side ? { x: 0, y: 0, w: Math.min(300, w * 0.38), h } : { x: 0, y: 0, w, h: 250 };
+    const Rp = side ? { x: Lp.w + 18, y: 0, w: w - Lp.w - 18, h } : { x: 0, y: 262, w, h: h - 262 };
+    const col = NVCOL(c), C = cfg(), st = S.st;
+    /* (가) NV 네 축, B (NV1 방향), B_mw / (a) four NV axes, B along NV1, B_mw */
+    const vh = Lp.h * 0.6, cx = Lp.x + Lp.w / 2, cy = Lp.y + vh / 2 + 10, Rr = Math.min(Lp.w * 0.34, vh * 0.36), az = rad(60), el = rad(18);
+    const pr = v => { const X = v[0] * Math.cos(az) - v[1] * Math.sin(az), Yp = v[0] * Math.sin(az) + v[1] * Math.cos(az); return [cx + Rr * X, cy - Rr * (v[2] * Math.cos(el) - Yp * Math.sin(el))]; };
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, Rr, 0, 2 * Math.PI); ctx.stroke();
+    NAX.forEach((n, i) => { const [x, y] = pr(n), [x2, y2] = pr(n.map(v => -v)); line(ctx, [[x2, y2], [x, y]], col[i], 2.2); txt(ctx, "NV" + (i + 1), x + 4, y - 4, { color: col[i], size: 11, w: "700" }); });
+    if (C.B > 0) { const [bx, by] = pr(bvec(0, 0)); arrow(ctx, cx, cy, cx + (bx - cx) * 1.2, cy + (by - cy) * 1.2, c.ink, 2.4); txt(ctx, "B", cx + (bx - cx) * 1.3 + 6, cy + (by - cy) * 1.3 + 4, { color: c.ink, size: 13, w: "700" }); }
+    if (st === 3) { const [mx, my] = pr(bvec(S.tm, 0)); arrow(ctx, cx, cy, cx + (mx - cx) * 0.85, cy + (my - cy) * 0.85, c.vio, 2.4); txt(ctx, "B_mw", cx + (mx - cx) * 0.85 + 6, cy + (my - cy) * 0.85 + 12, { color: c.vio, size: 11.5, w: "700" }); }
+    txt(ctx, tr("MODEL · B는 NV1 방향", "MODEL · B along NV1"), Lp.x + 4, Lp.y + 13, { color: c.muted, size: 10.5 });
+    /* 방향마다 깊이 막대 / one depth bar per orientation */
+    const by0 = Lp.y + Lp.h - 22, bh = Lp.h - vh - 46, top = 0.8, bx0 = Lp.x + 30, bw = (Lp.w - 40) / 4;
+    line(ctx, [[bx0 - 4, by0], [Lp.x + Lp.w - 6, by0]], c.muted, 1);
+    const ye = by0 - EQ * 100 / top * bh; line(ctx, [[bx0 - 4, ye], [Lp.x + Lp.w - 6, ye]], c.muted, 1, [3, 3]);
+    txt(ctx, tr("같을 때", "equal"), Lp.x + 2, ye + 12, { color: c.muted, size: 9.5 });
+    C.a.forEach((v, i) => { const hh = Math.min(1, v * 100 / top) * bh, x = bx0 + i * bw + bw * 0.2;
+      ctx.fillStyle = col[i]; ctx.globalAlpha = 0.75; ctx.fillRect(x, by0 - hh, bw * 0.6, hh); ctx.globalAlpha = 1;
+      txt(ctx, (100 * v).toFixed(2), x + bw * 0.3, by0 - hh - 3, { color: c.ink, size: 10, mono: true, align: "center" });
+      txt(ctx, "NV" + (i + 1), x + bw * 0.3, by0 + 13, { color: col[i], size: 10, w: "700", align: "center" }); });
+    txt(ctx, tr("깊이 (%, model)", "depth (%, model)"), Lp.x + 4, by0 - bh - 6, { color: c.muted, size: 10.5 });
+    /* (나) model spectrum / (b) model spectrum */
+    const L = nvLines(C.B, 0, 0, DT, ET), x0 = 2830, x1 = 2910;
+    const model = x => 1 - C.a.reduce((s, a, i) => s + a * (lor(x - L[i][0], W0) + lor(x - L[i][1], W0)), 0);
+    let ymin = 1; for (let i = 0; i <= 400; i++) ymin = Math.min(ymin, model(x0 + (x1 - x0) * i / 400));
+    const box = { l: Rp.x + 50, t: Rp.y + 40, w: Rp.w - 62, h: Rp.h - 80 };
+    const { X, Y } = axes(ctx, c, box, [x0, x1], [Math.min(0.97, ymin - 0.002), 1.004], { xt: niceTicks(x0, x1, 5, v => v.toFixed(0)), yt: niceTicks(Math.min(0.97, ymin - 0.002), 1.004, 4, v => v.toFixed(3)), xlabel: tr("microwave frequency (MHz)", "microwave frequency (MHz)"), ylabel: tr("빨간 빛 (기준선 = 1)", "red PL (baseline = 1)") });
+    const m = []; for (let i = 0; i <= 400; i++) { const x = x0 + (x1 - x0) * i / 400; m.push([X(x), Y(model(x))]); } line(ctx, m, c.fa, 2.2);
+    L.forEach(([a, b], i) => [a, b].forEach(v => { if (v >= x0 && v <= x1) line(ctx, [[X(v), Y(1.004)], [X(v), Y(1.004) + 11]], col[i], 3); }));
+    wrapTxt(ctx, tr(`MODEL, 예시 값: D = ${DT}, E = ${ET} MHz, w = ${W0} MHz${C.B ? ", NV1 방향 1 mT" : ", magnetic field 0"}`, `MODEL, EXAMPLE VALUES: D = ${DT}, E = ${ET} MHz, w = ${W0} MHz${C.B ? ", 1 mT along NV1" : ", zero field"}`), Rp.x + 4, Rp.y + 12, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
+    if (st >= 2) { const r = (C.a[1] + C.a[2] + C.a[3]) / C.a[0];
+      txt(ctx, tr(`안쪽/바깥 = ${isFinite(r) && r < 1e3 ? r.toFixed(1) : "∞"}`, `inner/outer = ${isFinite(r) && r < 1e3 ? r.toFixed(1) : "∞"}`), box.l + box.w - 4, box.t + box.h - 8, { color: c.ink, size: 12, mono: true, w: "600", align: "right" }); }
+  });
+  function upd() {
+    const C = cfg(), d = drive(S.tm), pc = v => (100 * v).toFixed(2), r = (C.a[1] + C.a[2] + C.a[3]) / C.a[0], rs = isFinite(r) && r < 1e3 ? r.toFixed(2) : "∞";
+    const T = {
+      1: tr(`1단계 · magnetic field 0. 네 방향 모두 D ± E = ${DT - ET}, ${DT + ET} MHz에서 흡수하므로 dip 둘이 저마다 넷을 다 담는다: 선 하나 ${pc(C0)}%, 넷이 같다면 방향 하나 ${pc(EQ)}%.`,
+            `Step 1 · Zero field. All four orientations absorb at D ± E = ${DT - ET} and ${DT + ET} MHz, so each of the two dips holds all four: ${pc(C0)}% per line, ${pc(EQ)}% per orientation if equal.`),
+      2: tr(`2단계 · NV1 방향 1 mT, 같은 깊이. NV1이 바깥 짝, NV2–4가 안쪽 짝을 만든다. 저마다 ${pc(EQ)}%이면 안쪽 dip은 바깥의 3배 (${pc(3 * EQ)}% 대 ${pc(EQ)}%).`,
+            `Step 2 · 1 mT along NV1, equal depths. NV1 makes the outer pair, NV2–4 share the inner one. With ${pc(EQ)}% each the inner dip is 3 × the outer (${pc(3 * EQ)}% vs ${pc(EQ)}%).`),
+      3: tr(`3단계 · 구동 각. B_mw가 NV1에서 NV2 쪽으로 ${S.tm}° 기울면 sin β = ${d.sb.map(v => v.toFixed(3)).join(", ")} → 깊이 ${d.a.map(pc).join(", ")}% (s₀ = ${S0}, 합은 ${pc(C0)}%로 둠) → 안쪽/바깥 = ${rs}. 0°: NV1이 구동되지 않아 바깥 짝이 사라진다. 109.5°: B_mw가 NV2 방향이라 비는 2.`,
+            `Step 3 · Drive angle. B_mw tilted ${S.tm}° from NV1 toward NV2: sin β = ${d.sb.map(v => v.toFixed(3)).join(", ")} → depths ${d.a.map(pc).join(", ")}% (s₀ = ${S0}, total kept at ${pc(C0)}%) → inner/outer = ${rs}. At 0° NV1 is not driven and the outer pair vanishes; at 109.5° B_mw lies along NV2 and the ratio is 2.`)
+    };
+    $("rDr").textContent = T[S.st]; paint(f);
+  }
+  bindSeg("gDrStep", v => { S.st = +v; upd(); });
+  bindRange("iDrT", "oDrT", v => v + "°", v => { S.tm = v; upd(); });
+  S.tm = +$("iDrT").value; upd();
+})();
+
+/* ───────────── 13절: coil 공식과 맞춤 / §13 coil formula vs fits ───────────── */
 (function () {
   const S = { r: 13.75 }, mu0 = 4e-7 * Math.PI;
   const sol = (turns, a, len, r) => { const n = turns / len, l = len / 2; return mu0 * n / 2 * ((r + l) / Math.hypot(r + l, a) - (r - l) / Math.hypot(r - l, a)) * 1e3; };   // mT/A
@@ -574,27 +635,34 @@ function nvLadder(ctx, c, p, hl) {
   S.r = +$("i7r").value; upd();
 })();
 
-/* ───────────── 11절: hyperfine과 감도 / §11 hyperfine and sensitivity ───────────── */
+/* ───────────── 9절: hyperfine과 감도 (MODEL, 예시 값) / §9 hyperfine and sensitivity (MODEL, EXAMPLE VALUES) ───────────── */
 (function () {
-  const S = { w: 4 }, HF = 2.16;
-  const f = fig("cv8", w => (stacked(w, 240, 2, 24) ? 560 : 290), (ctx, w, h, c) => {
-    const P = panels(w, h, 2, 24, 240);
-    { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [-10, 10], [0, 1.05], { xt: [-10, -5, -2.16, 0, 2.16, 5, 10].map(v => [v, v === 2.16 || v === -2.16 ? (v > 0 ? "+2.16" : "−2.16") : v + ""]), yt: [], xlabel: tr("선 중심에서 떨어진 frequency (MHz)", "offset from the line centre (MHz)"), ylabel: tr("dip (모형)", "dip (model)") });
-      const s = []; let mx = 0; for (let i = 0; i <= 400; i++) { const x = -10 + i / 20, v = [-HF, 0, HF].reduce((t, c0) => t + lor(x - c0, S.w), 0); mx = Math.max(mx, v); s.push([x, v]); }
-      [-HF, 0, HF].forEach(c0 => { const q = []; for (let i = 0; i <= 400; i++) { const x = -10 + i / 20; q.push([X(x), Y(lor(x - c0, S.w) / mx)]); } line(ctx, q, c.muted, 1.1, [3, 3]); });
-      line(ctx, s.map(([x, v]) => [X(x), Y(v / mx)]), c.fa, 2.4);
-      txt(ctx, tr("¹⁴N: m_I = −1, 0, +1 세 선", "¹⁴N: three lines m_I = −1, 0, +1"), box.l + 4, box.t + 10, { color: c.muted, size: 10.5 }); }
-    { const p = P[1], box = { l: p.x + 50, t: p.y + 24, w: p.w - 70, h: p.h - 64 };
-      if (D13.hs) { const F = D13.hs.y.map((_, i) => D13.hs.f0 + i * D13.hs.df), y = D13.hs.y, ymin = Math.min(...y);
-        const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: [2700, 2800, 2900, 3000].map(v => [v, v + ""]), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("PL (95% 값 = 1)", "PL (95th pct = 1)") });
-        line(ctx, F.map((x, i) => [X(x), Y(y[i])]), c.sig, 1.4); txt(ctx, tr("2026-08-14 자동 sweep, 1 MHz 간격", "2026-08-14 automated sweep, 1 MHz steps"), box.l + box.w, box.t - 8, { color: c.muted, size: 10, align: "right" }); } }
+  const S = { w: 4 }, HF = 2.16, SIG = 0.001, CC = 0.02;   /* 예시 값: noise σ = 0.1%, 깊이 C = 2% / EXAMPLE VALUES: noise σ = 0.1%, depth C = 2% */
+  const f = fig("cv8", w => (w >= 640 ? 280 : 300), (ctx, w, h, c) => {
+    const box = { l: 44, t: 24, w: w - 60, h: h - 64 };
+    const { X, Y } = axes(ctx, c, box, [-10, 10], [0, 1.05], { xt: [-10, -5, -2.16, 0, 2.16, 5, 10].map(v => [v, v === 2.16 || v === -2.16 ? (v > 0 ? "+2.16" : "−2.16") : v + ""]), yt: [], xlabel: tr("선 중심에서 떨어진 frequency (MHz)", "offset from the line centre (MHz)"), ylabel: tr("dip (모형)", "dip (model)") });
+    const s = []; let mx = 0; for (let i = 0; i <= 400; i++) { const x = -10 + i / 20, v = [-HF, 0, HF].reduce((t, c0) => t + lor(x - c0, S.w), 0); mx = Math.max(mx, v); s.push([x, v]); }
+    [-HF, 0, HF].forEach(c0 => { const q = []; for (let i = 0; i <= 400; i++) { const x = -10 + i / 20; q.push([X(x), Y(lor(x - c0, S.w) / mx)]); } line(ctx, q, c.muted, 1.1, [3, 3]); });
+    line(ctx, s.map(([x, v]) => [X(x), Y(v / mx)]), c.fa, 2.4);
+    txt(ctx, tr("¹⁴N: m_I = −1, 0, +1 세 선", "¹⁴N: three lines m_I = −1, 0, +1"), box.l + 4, box.t + 10, { color: c.muted, size: 10.5 });
   });
-  function upd() { const sig = SC.z.noise, C = Z.a, dB = sig * S.w / (1.299 * C) / GM * 1e3;
+  function upd() { const dB = SIG * S.w / (1.299 * CC) / GM * 1e3;
     const xs = []; for (let i = 0; i <= 2000; i++) xs.push(i / 2000 * HF); const sv = xs.map(x => [-HF, 0, HF].reduce((t, c0) => t + lor(x - c0, S.w), 0)), vis = Math.min(...sv) < Math.min(sv[0], sv[sv.length - 1]) - 1e-9;
-    $("r8").textContent = `w = ${S.w.toFixed(1)} MHz: ${vis ? tr("세 선이 보인다", "three lines visible") : tr("한 덩어리로 보인다", "blended into one dip")} · δB ≈ σw / (1.3γC) = ${dB.toFixed(1)} µT ${tr("(σ = 0.059%, C = 2.1%로)", "(with σ = 0.059%, C = 2.1%)")}`; paint(f); }
+    $("r8").textContent = `w = ${S.w.toFixed(1)} MHz: ${vis ? tr("세 선이 보인다", "three lines visible") : tr("한 덩어리로 보인다", "blended into one dip")} · δB ≈ σw / (1.3γC) = ${dB.toFixed(1)} µT ${tr("(σ = 0.1%, C = 2%, 예시 값)", "(with σ = 0.1%, C = 2%, example values)")}`; paint(f); }
   bindRange("i8w", "o8w", v => v.toFixed(1) + " MHz", v => { S.w = v; upd(); });
   S.w = +$("i8w").value; upd();
+})();
+
+/* ───────────── 14절: 2026-08-14 자동 sweep (REAL DATA) / §14 the automated sweep of 2026-08-14 (REAL DATA) ───────────── */
+(function () {
+  const f = fig("cv8b", w => (w >= 640 ? 260 : 280), (ctx, w, h, c) => {
+    const box = { l: 56, t: 24, w: w - 74, h: h - 64 };
+    if (!D13.hs) return;
+    const F = D13.hs.y.map((_, i) => D13.hs.f0 + i * D13.hs.df), y = D13.hs.y, ymin = Math.min(...y);
+    const { X, Y } = axes(ctx, c, box, [F[0], F[F.length - 1]], [ymin - 0.001, 1.004], { xt: [2700, 2800, 2900, 3000].map(v => [v, v + ""]), yt: niceTicks(ymin - 0.001, 1.004, 4, v => v.toFixed(3)), xlabel: tr("frequency (MHz)", "frequency (MHz)"), ylabel: tr("PL (95% 값 = 1)", "PL (95th pct = 1)") });
+    line(ctx, F.map((x, i) => [X(x), Y(y[i])]), c.sig, 1.4); txt(ctx, tr("2026-08-14 자동 sweep, 1 MHz 간격", "2026-08-14 automated sweep, 1 MHz steps"), box.l + box.w, box.t - 8, { color: c.muted, size: 10, align: "right" });
+  });
+  paint(f);
 })();
 
 /* ───────────── 14절: data 분석 / §14 data analysis ───────────── */

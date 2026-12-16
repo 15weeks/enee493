@@ -1,7 +1,7 @@
 # 1장 그림에 쓰는 실제 자료를 assets/data/ch01_data.js로 만든다
 # Build assets/data/ch01_data.js with the real data used by the chapter 1 figures
-#  1) PDA36A2 responsivity 곡선: Lecture 1 slide 17의 Thorlabs 그림(image24.png)에서 25 nm 간격으로 읽은 값
-#     PDA36A2 responsivity curve: values read every 25 nm from the Thorlabs plot on Lecture 1 slide 17 (image24.png)
+#  1) PDA36A2 responsivity 곡선: 제조사(Thorlabs)의 responsivity 그림에서 25 nm 간격으로 읽은 값
+#     PDA36A2 responsivity curve: values read every 25 nm from the manufacturer's (Thorlabs) responsivity plot
 #  2) Digilent WaveForms 기록 (2026-07-07, Michelson 실험): laser를 막았을 때와 빛이 들어올 때의 detector 신호
 #     Digilent WaveForms recordings (2026-07-07, Michelson lab): detector signal with the laser blocked and with light
 # 실행 / run: python3 tools/ch01_data.py

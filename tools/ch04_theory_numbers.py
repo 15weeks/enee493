@@ -171,5 +171,32 @@ pick = rng.random(n) < 0.2
 pts = np.where(pick[:, None], np.array([1, 0, 0.]), rnd)
 P("Monte Carlo 4000 waves, 20% H: mean s, |mean|", (np.round(pts.mean(0), 3).tolist(), round(float(np.linalg.norm(pts.mean(0))), 3)))
 
+
+# 8. fidelity (11절, 2026-12-16): F = |⟨φ|ψ⟩|², ⟨φ| = 원하는 상태를 conjugate한 행 (np.vdot가 첫 인수를 conjugate)
+# Fidelity (§11, 2026-12-16): F = |⟨φ|ψ⟩|², ⟨φ| = the wanted state as a conjugated row (np.vdot conjugates its first argument)
+fid = lambda want, made: abs(np.vdot(want, made)) ** 2
+nocj = lambda want, made: complex(np.dot(want, made))            # conjugate를 빼먹은 잘못된 곱 / the wrong product without the conjugate
+P("⟨D|H⟩, F(D, H)", (round(complex(np.vdot(D, H)).real, 4), round(fid(D, H), 4)))
+P("⟨R|D⟩ = (1+i)/2, F(R, D)", (np.round(complex(np.vdot(Rc, D)), 4), round(fid(Rc, D), 4)))
+P("no conjugate: R·D = (1−i)/2, |.|²", (np.round(nocj(Rc, D), 4), round(abs(nocj(Rc, D)) ** 2, 4)))
+P("⟨R|R⟩, F(R, R)", (np.round(complex(np.vdot(Rc, Rc)), 4), round(fid(Rc, Rc), 4)))
+P("no conjugate: R·R = ½(1 + (−i)(−i)), |.|²", (np.round(nocj(Rc, Rc), 4), round(abs(nocj(Rc, Rc)) ** 2, 4)))
+P("§15 Q8: F(R, L), no-conjugate F(R, L); F(D, L), no-conjugate F(D, L)", (round(fid(Rc, Lc), 4), round(abs(nocj(Rc, Lc)) ** 2, 4), round(fid(D, Lc), 4), round(abs(nocj(D, Lc)) ** 2, 4)))
+# 구 위: F = (1 + s_φ·s_ψ)/2 / on the sphere
+ok = True
+rng8 = np.random.default_rng(11)
+for _ in range(200):
+    u = rng8.normal(size=2) + 1j * rng8.normal(size=2); u /= np.linalg.norm(u)
+    w = rng8.normal(size=2) + 1j * rng8.normal(size=2); w /= np.linalg.norm(w)
+    ok &= bool(np.isclose(fid(u, w), (1 + stokes(u)[1:] @ stokes(w)[1:]) / 2))
+P("F = (1 + s_phi·s_psi)/2 for 200 random pairs", ok)
+
+# 9. 5절 8자 경로: H 뒤 λ/4를 θ로 → s = (cos²2θ, cos2θ sin2θ, sin2θ) / §5 figure eight: H through a λ/4 at θ
+ok = True
+for t in np.linspace(0, np.pi, 37):
+    ok &= bool(np.allclose(stokes(Wpage(np.pi / 2, t) @ H)[1:], [c(2 * t) ** 2, c(2 * t) * s(2 * t), s(2 * t)]))
+P("§5 path of H through a turning λ/4 = (cos²2θ, cos2θ sin2θ, sin2θ)", ok)
+P("§5 path at θ = 0, 45, 90, 135°", [np.round(stokes(Wpage(np.pi / 2, t * deg) @ H)[1:], 3).tolist() for t in (0, 45, 90, 135)])
+
 for k, v in out:
     print(f"{k}: {v}" if v is not None else k)

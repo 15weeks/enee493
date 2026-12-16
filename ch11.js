@@ -289,8 +289,8 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
         `Step 4 · Any angle θ: ψ = (cos θ, sin θ). Machine: (cos θ, 0, 0, sin θ). Two copies: (cos²θ, cos θ sin θ, cos θ sin θ, sin²θ). The HV and VH bars can only agree where cos θ sin θ = 0: θ = 0°, 90°, 180°.`) +
         `\nθ = ${th}°: ${tr("기계", "machine")} ${v4(a.m)}, ${tr("복사", "copies")} ${v4(a.q)} → fidelity (cos³θ + sin³θ)² = ${a.fj.toFixed(3)}, ${tr("photon 하나씩", "each photon alone")} cos⁴θ + sin⁴θ = ${a.f1.toFixed(3)}` +
         (Math.abs(th - 135) < 0.5 ? tr(" · A: (HH − VV)/√2 = (DA + AD)/√2라 AA가 전혀 없다", " · A: (HH − VV)/√2 = (DA + AD)/√2 contains no AA at all") : ""); },
-    5: () => tr("5단계 · Eve가 이 기계를 line에 넣고 photon 2를 갖는다. H, V: Bob의 photon은 그대로 (오류 0%), Eve의 복사는 완벽하다. D, A: Bob의 photon만 보면 unpolarized라 D/A에서 절반이 틀리고, Eve의 photon은 Alice의 bit에 대해 아무것도 알려 주지 않는다. sifting한 key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit. 모두 가로채 다시 보내기와 같은 점이다 (12장 9절). 13% 경보가 울린다.",
-      "Step 5 · Eve puts the machine on the line and keeps photon 2. H, V: Bob's photon is untouched (0% error) and Eve's copy is perfect. D, A: Bob's photon alone is unpolarized, so in D/A he is wrong half the time, and Eve's photon tells her nothing about Alice's bit. Sifted key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit, the same point as full intercept-resend (chapter 12 §9). The 13% alarm goes off.")
+    5: () => tr("5단계 · Eve가 이 기계를 line에 넣고 photon 2를 갖는다. H, V: Bob의 photon은 그대로 (오류 0%), Eve의 복사는 완벽하다. D, A: Bob의 photon만 보면 unpolarized라 D/A에서 절반이 틀리고, Eve의 photon은 Alice의 bit에 대해 아무것도 알려 주지 않는다. sifting한 key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit. 모두 가로채 다시 보내기와 같은 점이다 (12장 5절). 13% 경보가 울린다.",
+      "Step 5 · Eve puts the machine on the line and keeps photon 2. H, V: Bob's photon is untouched (0% error) and Eve's copy is perfect. D, A: Bob's photon alone is unpolarized, so in D/A he is wrong half the time, and Eve's photon tells her nothing about Alice's bit. Sifted key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit, the same point as full intercept-resend (chapter 12 §7). The 13% alarm goes off.")
   };
   function grow() { /* 4단계 곡선은 그려지듯 나타난다 / the step-4 curves appear as if being drawn */
     cancelAnimationFrame(raf); if (REDUCED || S.st !== 4) { S.t = 1; paint(f); return; }
@@ -368,30 +368,26 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
 /* ───────────── 5절: Eve의 흔적 / §5 Eve's fingerprint ───────────── */
 (function () {
   const S = { f: 0.4, a: 0, p: 0 }, Q = p => 0.5 - Math.cos(rad(p)) ** 2 / 4;
-  const normal = [[0.009, "run 1"], [0.013, "run 2"], [0.009, "run 5"], [D11.qberAll, "2025-10-27"]];
-  /* basis마다 오류 (Intro slide 51; tools/ch11_theory_numbers.py) / error in each basis */
+  /* basis마다 오류 (tools/ch11_theory_numbers.py) / error in each basis */
   const QHV = (a, p) => (1 - Math.cos(rad(p)) ** 2 * Math.cos(rad(2 * a)) ** 2) / 2, QDA = (a, p) => (1 - Math.cos(rad(p)) ** 2 * Math.sin(rad(2 * a)) ** 2) / 2;
   /* 넓으면 위 두 칸 + 아래 한 칸, 좁으면 세 칸을 위아래로 / wide: two panels on top and one below; narrow: three stacked */
   const f = fig("cv3", w => (stacked(w, 240, 2, 24) ? 840 : 550), (ctx, w, h, c) => {
     const P = stacked(w, 240, 2, 24) ? panels(w, h, 3, 24, 9999) : [...panels(w, 290, 2, 24, 240), { x: 0, y: 300, w, h: h - 300 }];
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 62, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 1], [0, 0.3], { xt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), yt: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3].map(v => [v, pct(v, 0)]), xlabel: tr("가로챈 비율 f", "fraction intercepted f"), ylabel: "QBER" });
-      line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("수업 경보 13%", "course alarm 13%"), box.l + box.w - 4, Y(0.13) - 5, { color: c.fa, size: 10, align: "right" });
+      line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("경보 13%", "alarm 13%"), box.l + box.w - 4, Y(0.13) - 5, { color: c.fa, size: 10, align: "right" });
       line(ctx, [[box.l, Y(0.11)], [box.l + box.w, Y(0.11)]], c.muted, 1.2, [2, 3]); txt(ctx, tr("교과서 한계 ~11%", "textbook limit ~11%"), box.l + box.w - 4, Y(0.11) + 13, { color: c.muted, size: 10, align: "right" });
       line(ctx, [[X(0), Y(0)], [X(1), Y(0.25)]], c.vio, 2.2);
-      normal.forEach(([v]) => dot(ctx, X(0) + 6, Y(v), 4, c.ok, c.ink));
-      dot(ctx, X(S.f), Y(S.f / 4), 6, c.vio, c.ink);
-      txt(ctx, tr("초록 = 실제 정상 run", "green = real normal runs"), box.l + 14, box.t + 10, { color: c.muted, size: 10.5 }); }
+      dot(ctx, X(S.f), Y(S.f / 4), 6, c.vio, c.ink); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 62, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 90], [0, 0.55], { xt: [0, 15, 30, 45, 60, 75, 90].map(v => [v, v + "°"]), yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), xlabel: tr("polarizer 상태의 위도 ψ", "latitude ψ of the polarizer state"), ylabel: "QBER" });
-      line(ctx, [[box.l, Y(0.47)], [box.l + box.w, Y(0.47)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("2025 가을 polarizer run 47%", "Fall 2025 polarizer run 47%"), box.l + 6, Y(0.47) - 5, { color: c.fa, size: 10 });
       const q = []; for (let i = 0; i <= 90; i++) q.push([X(i), Y(Q(i))]); line(ctx, q, c.vio, 2.2);
       line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.fa, 1, [2, 3]); txt(ctx, tr("경보 13%", "alarm 13%"), box.l + box.w - 4, Y(0.13) - 5, { color: c.fa, size: 10, align: "right" });
       line(ctx, [[box.l, Y(0.25)], [box.l + box.w, Y(0.25)]], c.muted, 1, [2, 3]); txt(ctx, tr("25%: Alice 상태가 linear polarization일 때", "25%: Alice's states linear"), box.l + box.w - 4, Y(0.25) + 13, { color: c.muted, size: 10, align: "right" });
       dot(ctx, X(S.p), Y(Q(S.p)), 6, c.vio, c.ink); }
     /* 셋째 칸: polarizer 각에 따른 basis별 오류 / third panel: error in each basis versus polarizer angle */
     { const p = P[2];
-      const nl = wrapTxt(ctx, tr(`polarizer 각 α에 따른 basis별 오류 (ψ = ${S.p}°) · 파랑 H/V basis, 보라 D/A basis, 점선 = 평균 (수업이 측정한 값)`, `error in each basis versus polarizer angle α (ψ = ${S.p}°) · blue H/V basis, violet D/A basis, dashed = mean (what the class measured)`), p.x + 4, p.y + 13, p.w - 8, 13, { color: c.muted, size: 10.5 });
+      const nl = wrapTxt(ctx, tr(`polarizer 각 α에 따른 basis별 오류 (ψ = ${S.p}°) · 파랑 H/V basis, 보라 D/A basis, 점선 = 평균`, `error in each basis versus polarizer angle α (ψ = ${S.p}°) · blue H/V basis, violet D/A basis, dashed = mean`), p.x + 4, p.y + 13, p.w - 8, 13, { color: c.muted, size: 10.5 });
       const bt = 13 * nl + 30, box = { l: p.x + 44, t: p.y + bt, w: p.w - 62, h: p.h - bt - 40 };
       const { X, Y } = axes(ctx, c, box, [0, 180], [0, 0.55], { xt: [[0, "0° H"], [45, "45° D"], [90, "90° V"], [135, "135° A"], [180, "180°"]], yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), xlabel: tr("polarizer 각 α", "polarizer angle α"), ylabel: "QBER" });
       const hv = [], da = []; for (let i = 0; i <= 360; i++) { const a = i / 2; hv.push([X(a), Y(QHV(a, S.p))]); da.push([X(a), Y(QDA(a, S.p))]); }
