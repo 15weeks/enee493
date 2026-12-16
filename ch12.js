@@ -217,8 +217,12 @@ const QEX = 0.02;                                             /* 이론 절의 �
     txt(ctx, "H(A) = 1", cx - d / 2 - r * 0.55, cy - r - 6, { color: c.ink, size: 11, align: "center", mono: true });
     txt(ctx, "H(B) = 1", cx + d / 2 + r * 0.55, cy - r - 6, { color: c.ink, size: 11, align: "center", mono: true });
     if (I > 0.03) txt(ctx, `I = ${I.toFixed(3)}`, cx, cy + 4, { color: c.ink, size: 12, align: "center", mono: true, w: "700" });
-    txt(ctx, `H(A|B) = h(q) = ${H2(q).toFixed(3)}`, cx, cy + r + 22, { color: c.muted, size: 10.5, align: "center", mono: true });
-    txt(ctx, tr("겹친 곳 = mutual information", "overlap = mutual information"), cx, cy + r + 38, { color: c.muted, size: 10.5, align: "center" });
+    /* 초승달 이름: 아래에 쓰고 초승달 가운데로 지시선 / crescent names written below, with leader lines to the crescent middles */
+    const ly = cy + r + 22;
+    line(ctx, [[cx - r, cy], [b.x + 34, ly - 12]], c.miss, 1, [3, 2]); line(ctx, [[cx + r, cy], [b.x + b.w - 34, ly - 12]], c.sig, 1, [3, 2]);
+    txt(ctx, tr(`Alice만: H(A|B) = ${H2(q).toFixed(3)}`, `Alice only: H(A|B) = ${H2(q).toFixed(3)}`), b.x + 4, ly, { color: c.miss, size: 10.5, mono: true, w: "600" });
+    txt(ctx, tr(`Bob만: H(B|A) = ${H2(q).toFixed(3)}`, `Bob only: H(B|A) = ${H2(q).toFixed(3)}`), b.x + b.w - 4, ly + 16, { color: c.sig, size: 10.5, mono: true, w: "600", align: "right" });
+    txt(ctx, tr("겹친 곳 = I(A;B), 초승달 = 상대의 bit를 보고도 남은 불확실성", "overlap = I(A;B), crescent = doubt left after seeing the other's bit"), cx, ly + 36, { color: c.muted, size: 10, align: "center" });
     /* (다) 곡선과 시뮬레이션 점 / (c) the curve and the simulated point */
     const e = P[2], bx = { l: e.x + 44, t: e.y + 30, w: e.w - 56, h: e.h - 74 };
     const g = axes(ctx, c, bx, [0, 0.5], [0, 1.02], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("오류 확률 q", "error probability q"), ylabel: "I(A;B) (bit)" });
@@ -246,7 +250,7 @@ const QEX = 0.02;                                             /* 이론 절의 �
 
 /* ───────────── 7절 (1): I/R 그래프를 한 단계씩 / §7 (1) the I/R graph, step by step ───────────── */
 (function () {
-  const S = { st: 6, f: 1, t: 1 };
+  const S = { st: 1, f: 1, t: 1 };
   const STEP = {
     1: tr("1단계 · 축. 가로 = Alice와 Bob이 sifting한 key에서 측정하는 오류 확률 q (0: 같은 key, 50%: Bob의 bit가 동전 던지기). 세로 = sifting한 bit 하나에 담긴 mutual information (0: 공통 정보 없음, 1: 완전히 같음).",
           "Step 1 · Axes. x = the error probability q that Alice and Bob measure on the sifted key (0: identical keys, 50%: Bob's bits are coin flips). y = mutual information per sifted bit (0: nothing in common, 1: identical)."),
@@ -256,8 +260,8 @@ const QEX = 0.02;                                             /* 이론 절의 �
           "Step 3 · Eve's points. Eve intercepts a fraction f. Right basis (½): she knows the bit, Bob has no error. Wrong basis (½): she knows nothing, Bob is wrong half the time. So q = f/4 and I_AE = f/2. f = 0, ¼, ½, ¾, 1 → (0, 0), (6.25%, 0.125), (12.5%, 0.25), (18.75%, 0.375), (25%, 0.5): the straight line I_AE = 2q. It ends at q = 25% because she cannot intercept more than every photon."),
     4: tr("4단계 · 왜 0.5인가. Alice가 basis를 공개하면 Eve는 자기 bit 중 어느 절반이 정확한지 안다 (erasure channel). 모른다면 Alice와 75%만 같은 BSC가 되어 1 − h(0.25) = 0.19 bit뿐이다. f = 1에서 I_AB = 0.19 < I_AE = 0.5: 비밀 key를 만들 수 없다.",
           "Step 4 · Why 0.5. Once Alice announces her bases, Eve knows which half of her bits are exact (an erasure channel). If she did not, her bits would agree with Alice's 75% of the time, a BSC worth only 1 − h(0.25) = 0.19 bit. At f = 1, I_AB = 0.19 < I_AE = 0.5: no secret key."),
-    5: tr("5단계 · 교차와 규칙. 한쪽 방향 공개 대화로 비밀 key를 만들 수 있는 조건은 I_AB > I_AE (Csiszár–Körner), 그 차이가 bit당 key 길이의 한계다. 두 선은 q* = 17.05% (f = 68%, I = 0.34)에서 만난다. 왼쪽 초록 = key 가능, 오른쪽 빨강 = 불가능.",
-          "Step 5 · Crossing and rule. With one-way public discussion a secret key can be distilled when I_AB > I_AE (Csiszár–Körner), and the difference bounds the key length per bit. The lines cross at q* = 17.05% (f = 68%, I = 0.34). Green left = key possible, red right = not."),
+    5: tr("5단계 · 교차와 규칙. 한쪽 방향 공개 대화로 비밀 key를 만들 수 있는 조건은 I_AB > I_AE (Csiszár–Körner), 그 차이가 bit당 key 길이의 한계다. 두 선은 q* = 17.05% (f = 68%, I = 0.34)에서 만난다 (1 − h(q) = 2q를 숫자로 푼 값). 왼쪽 초록 = key 가능, 오른쪽 빨강 = 불가능. 단, 이것은 intercept-resend Eve에 대해서만이다: 더 강한 Eve는 더 일찍 만난다 (8절).",
+          "Step 5 · Crossing and rule. With one-way public discussion a secret key can be distilled when I_AB > I_AE (Csiszár–Körner), and the difference bounds the key length per bit. The lines cross at q* = 17.05% (f = 68%, I = 0.34), the numerical solution of 1 − h(q) = 2q. Green left = key possible, red right = not. This holds against an intercept-resend Eve only: stronger Eves meet the curve earlier (§8)."),
     6: tr("6단계 · 예 두 개. q = 2%인 key는 I_AB = 0.859. 오류가 모두 I/R 때문이라고 해도 f = 8%, I_AE = 0.04라 bit당 0.82 bit까지 비밀. q = 20%인 key는 I_AB = 0.278인데, I/R이라면 I_AE = 0.4: 비밀 key가 없다. Eve가 더 잘할 수 있나? → 다음 절.",
           "Step 6 · Two examples. A key with q = 2% has I_AB = 0.859. Even if every error came from I/R, f = 8% and I_AE = 0.04, so up to 0.82 secret bit per bit. A key with q = 20% has I_AB = 0.278, but I/R would give I_AE = 0.4: no secret key. Can Eve do better? → next section.")
   };
@@ -268,7 +272,8 @@ const QEX = 0.02;                                             /* 이론 절의 �
     if (st >= 5) { /* 영역 / regions */
       ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = c.okwash; ctx.fillRect(X(0), box.t, X(QIR) - X(0), box.h);
       ctx.fillStyle = "rgba(214,69,65,0.10)"; ctx.fillRect(X(QIR), box.t, X(0.5) - X(QIR), box.h); ctx.restore();
-      txt(ctx, tr("비밀 key 가능", "secret key possible"), X(0.035), Y(0.955), { color: c.ok, size: 11.5, w: "700" });
+      txt(ctx, tr("비밀 key 가능", "secret key possible"), X(0.012), Y(0.955), { color: c.ok, size: 11.5, w: "700" });
+      txt(ctx, tr("(I/R Eve에 대해)", "(against I/R Eve)"), X(0.012), Y(0.955) + 15, { color: c.ok, size: 10.5 });
       txt(ctx, tr("비밀 key 불가능 (I_AB < I_AE)", "no secret key (I_AB < I_AE)"), X(0.31), Y(0.62), { color: c.fa, size: 11.5, w: "700" });
       line(ctx, [[X(QIR), box.t], [X(QIR), box.t + box.h]], c.ink, 1.2, [4, 4]);
       txt(ctx, `q* = ${pct(QIR, 2)}`, X(QIR) + 4, box.t + 12, { color: c.ink, size: 11, mono: true, w: "600" });
@@ -364,7 +369,9 @@ const QEX = 0.02;                                             /* 이론 절의 �
       line(ctx, [[X(q - sq), Y(k)], [X(q + sq), Y(k)]], c.ink, 1.2); line(ctx, [[X(q), Y(k - sk)], [X(q), Y(k + sk)]], c.ink, 1.2);
       ctx.fillStyle = c.fa; ctx.fillRect(X(q) - 5, Y(k) - 5, 10, 10);
       ctx.fillStyle = c.sig; ctx.fillRect(X(q) - 5, Y(IAB(q)) - 5, 10, 10); }
-    txt(ctx, tr("빨강 ■ = 측정한 Eve 정보 · 파랑 ■ = 1 − h(측정한 q)", "red ■ = measured Eve information · blue ■ = 1 − h(measured q)"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
+    txt(ctx, "1 − h(q)", X(0.035), Y(IAB(0.035)) - 8, { color: c.sig, size: 10.5, mono: true, w: "600" });
+    txt(ctx, tr("이론 2q", "theory 2q"), X(0.22), Y(0.44) + 16, { color: c.fa, size: 10.5, mono: true, w: "600" });
+    txt(ctx, tr("빨강 ■ = 측정한 Eve 정보 · 파랑 ■ = 1 − h(측정한 q) · 십자 = ±1σ", "red ■ = measured Eve info · blue ■ = 1 − h(measured q) · cross = ±1σ"), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
   /* 처음 30개는 초당 5개 (표를 읽을 수 있게), 300개까지 초당 60개, 그다음 초당 1500개
      First 30 photons at 5 per second (readable table), then 60 per second up to 300, then 1500 per second */
@@ -403,13 +410,15 @@ const QEX = 0.02;                                             /* 이론 절의 �
     S.dots.push([peb, pee]); S.max = Math.max(S.max, (peb - 0.5) ** 2 + (pee - 0.5) ** 2); }
   const f = fig("cvT", w => (w >= 640 ? 400 : Math.min(w, 420)), (ctx, w, h, c) => {
     const s = Math.min(w - 90, h - (w >= 640 ? 74 : 92)), box = { l: 58, t: 26, w: s, h: s };
-    const { X, Y } = axes(ctx, c, box, [0, 0.5], [0, 0.5], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, v.toFixed(1)]), yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, v.toFixed(1)]), xlabel: tr("Bob의 오류 Pe_B (Z basis)", "Bob's error Pe_B (Z basis)"), ylabel: tr("Eve의 오류 Pe_E (X basis, 최선 추측)", "Eve's error Pe_E (X basis, best guess)") });
+    const { X, Y } = axes(ctx, c, box, [0, 0.5], [0, 0.5], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, v.toFixed(1)]), yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, v.toFixed(1)]), xlabel: tr("Bob의 오류 Pe_B (Z basis 상태에서)", "Bob's error Pe_B (on Z-basis states)"), ylabel: tr("Eve의 오류 Pe_E (X basis bit 추측)", "Eve's error Pe_E (guessing X-basis bits)") });
     /* 금지 영역 (원 밖) / forbidden region (outside the circle) */
     ctx.save(); clipBox(ctx, box); ctx.beginPath(); ctx.rect(box.l, box.t, box.w, box.h); ctx.moveTo(X(0.5) + (X(0.5) - X(0)), Y(0.5)); ctx.arc(X(0.5), Y(0.5), X(0.5) - X(0), 0, 2 * Math.PI, true);
     ctx.fillStyle = "rgba(214,69,65,0.10)"; ctx.fill("evenodd"); ctx.restore(); ctx.restore();
     clipBox(ctx, box); S.dots.forEach(([x, y]) => { ctx.fillStyle = c.sig; ctx.globalAlpha = 0.45; ctx.fillRect(X(x) - 1.6, Y(y) - 1.6, 3.2, 3.2); }); ctx.globalAlpha = 1; ctx.restore();
     const arc = []; for (let i = 0; i <= 200; i++) { const d = i / 200 * 0.5; arc.push([X(d), Y(PEbest(d))]); } line(ctx, arc, c.vio, 2.6);
     txt(ctx, tr("quantum mechanics가 금지", "forbidden by quantum mechanics"), X(0.012), Y(0.02), { color: c.fa, size: 11, w: "600" });
+    arrow(ctx, X(0.2), Y(0.2), X(0.1), Y(0.1), c.muted, 1.6);
+    txt(ctx, tr("Eve가 바라는 쪽", "where Eve wants to be"), X(0.2) + 4, Y(0.2) + 4, { color: c.muted, size: 10.5 });
     line(ctx, [[X(0), Y(0.5)], [X(0.25), Y(0.25)]], c.fa, 2.2, [7, 5]);
     const d = S.d, pe = PEbest(d);
     dot(ctx, X(d), Y(pe), 6.5, c.vio, c.ink);
@@ -444,7 +453,7 @@ const QEX = 0.02;                                             /* 이론 절의 �
     const box = { l: 54, t: 26, w: w - 76, h: h - 74 };
     const { X, Y } = axes(ctx, c, box, [0, 0.5], [0, 1], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("오류 확률 q", "probability of error q"), ylabel: tr("mutual information (bit)", "mutual information (bits)") });
     const curve = (fn, a, b, col_, wd, dash) => { const p = []; for (let i = 0; i <= 300; i++) { const x = a + (b - a) * i / 300; p.push([X(x), Y(Math.min(1, fn(x)))]); } line(ctx, p, col_, wd, dash); };
-    line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.muted, 1, [2, 4]); txt(ctx, tr("경보 13%", "alarm 13%"), X(0.13) + 4, Y(0.97), { color: c.muted, size: 10.5 });
+    line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.muted, 1, [2, 4]); txt(ctx, tr("수업 경보 13% (2절)", "class alarm 13% (§2)"), X(0.13) + 4, Y(0.97), { color: c.muted, size: 10.5 });
     line(ctx, [[X(QEX), Y(0)], [X(QEX), Y(0.08)]], c.ok, 2); txt(ctx, "q = 2%", X(QEX) + 4, Y(0.03), { color: c.ok, size: 10.5 });
     curve(IAB, 0, 0.5, c.sig, 2.8);
     const cross = [];
@@ -455,14 +464,14 @@ const QEX = 0.02;                                             /* 이론 절의 �
       txt(ctx, lab, X(x) + 4, Y(0) - 8 - 14 * i, { color: col_, size: 10.5, mono: true, w: "600" }); });
     line(ctx, [[X(S.q), box.t], [X(S.q), box.t + box.h]], c.ink, 1.2);
     /* 범례 / legend */
-    const L = [["I_AB = 1 − h(q)", c.sig, true]].concat(S.on.ir ? [[tr("I/R: 2q", "I/R: 2q"), c.fa, true]] : [], S.on.opt ? [[tr("최선 개별: 1 − h(½ − √(q(1−q)))", "best individual: 1 − h(½ − √(q(1−q)))"), c.vio, true]] : [], S.on.coh ? [[tr("coherent: h(q)", "coherent: h(q)"), c.miss, true]] : []);
+    const L = [["I_AB = 1 − h(q)", c.sig, true]].concat(S.on.ir ? [[tr("I/R: 2q", "I/R: 2q"), c.fa, true]] : [], S.on.opt ? [[tr("최선 individual: 1 − h(½ − √(q(1−q)))", "best individual: 1 − h(½ − √(q(1−q)))"), c.vio, true]] : [], S.on.coh ? [[tr("coherent: h(q)", "coherent: h(q)"), c.miss, true]] : []);
     const lx = Math.max(X(0.27), box.l + box.w - 262), ly = Y(0.58);
     L.forEach(([t, col_], i) => { line(ctx, [[lx, ly + 16 * i], [lx + 22, ly + 16 * i]], col_, 2.4); txt(ctx, t, lx + 28, ly + 4 + 16 * i, { color: c.ink, size: 10.5, mono: true }); });
   });
   function upd() { const q = S.q, ab = IAB(q), m = (nm, v) => `${nm} ${v.toFixed(3)} → ${ab - v >= 0 ? "+" : ""}${(ab - v).toFixed(3)} ${ab - v > 0 ? tr("(key 가능)", "(key)") : tr("(key 불가)", "(no key)")}`;
     const parts = [];
     if (S.on.ir) parts.push(q <= 0.25 ? m("I/R", 2 * q) : tr("I/R: q > 25%는 만들 수 없음", "I/R: cannot reach q > 25%"));
-    if (S.on.opt) parts.push(m(tr("최선 개별", "best individual"), IOPT(q)));
+    if (S.on.opt) parts.push(m(tr("최선 individual", "best individual"), IOPT(q)));
     if (S.on.coh) parts.push(m("coherent", H2(q)));
     $("rA").textContent = `q = ${pct(q, 2)}: I_AB = ${ab.toFixed(3)}\n` + tr("I_AE와 여유 I_AB − I_AE · ", "I_AE and margin I_AB − I_AE · ") + parts.join(" · ");
     paint(f); }
@@ -471,18 +480,34 @@ const QEX = 0.02;                                             /* 이론 절의 �
   S.q = +$("iAq").value; upd();
 })();
 
-/* ───────────── 9절: 비밀 비율 / §9 secret fraction ───────────── */
+/* ───────────── 9절: bit 하나를 나눈 막대와 비밀 비율 / §9 one bit split into shares, and the secret fraction ───────────── */
 (function () {
   const S = { q: 0.02 };
-  const f = fig("cv8", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
-    const box = { l: 48, t: 24, w: w - 64, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [0, 0.15], [0, 1], { xt: [0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15].map(v => [v, pct(v, 1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: "QBER Q", ylabel: tr("비밀 비율 r = 1 − 2h(Q)", "secret fraction r = 1 − 2h(Q)") });
-    const q = []; for (let i = 0; i <= 300; i++) { const x = i / 300 * 0.15; q.push([X(x), Y(Math.max(0, 1 - 2 * H2(x)))]); } line(ctx, q, c.vio, 2.2);
-    line(ctx, [[X(0.11), box.t], [X(0.11), box.t + box.h]], c.fa, 1.4, [5, 4]); txt(ctx, tr("11%: r = 0", "11%: r = 0"), X(0.11) + 5, box.t + 12, { color: c.fa, size: 10.5 });
-    dot(ctx, X(S.q), Y(Math.max(0, 1 - 2 * H2(S.q))), 6, c.vio, c.ink);
+  const f = fig("cv8", w => (w >= 640 ? 360 : 400), (ctx, w, h, c) => {
+    const hq = H2(S.q), r = Math.max(0, 1 - 2 * hq), L = 48, W = w - 64;
+    /* 위: 고친 key bit 하나 (1 bit)를 세 몫으로 / top: one corrected key bit (1 bit) in three shares */
+    txt(ctx, tr("고친 key bit 하나 (1 bit) =", "one corrected key bit (1 bit) ="), L, 16, { color: c.ink, size: 11, w: "600" });
+    const segs = [[Math.min(hq, 1), c.miss, tr("error correction 공개", "revealed by error correction")], [Math.min(hq, Math.max(0, 1 - hq)), c.fa, tr("Eve가 channel에서", "Eve, from the channel")], [r, c.vio, tr("비밀 r", "secret r")]];
+    let x0 = L; const by = 26, bh = 26;
+    segs.forEach(([v, col_, nm], i) => { const ww = W * v; if (ww <= 0) return;
+      ctx.fillStyle = col_; ctx.globalAlpha = 0.8; ctx.fillRect(x0, by, ww, bh); ctx.globalAlpha = 1;
+      const lab = `${v.toFixed(3)}`;
+      if (ww > 46) txt(ctx, lab, x0 + ww / 2, by + 17, { color: "#fff", size: 11, align: "center", mono: true, w: "700" });
+      /* 비밀 r의 이름은 막대 오른쪽 끝에 (앞 이름과 겹치지 않게) / the secret r label sits at the bar's right end (clear of the first label) */
+      if (i === 2) txt(ctx, nm, x0 + ww - 4, by + bh + 14, { color: col_, size: 10.5, w: "600", align: "right" });
+      else txt(ctx, nm, x0 + 2, by + bh + 14 + (i === 1 ? 14 : 0), { color: col_, size: 10.5, w: "600" });
+      x0 += ww; });
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 1; ctx.strokeRect(L, by, W, bh);
+    /* 아래: r = 1 − 2h(q) 곡선 / bottom: the curve r = 1 − 2h(q) */
+    const box = { l: L, t: 116, w: W, h: h - 116 - 38 };
+    const { X, Y } = axes(ctx, c, box, [0, 0.15], [0, 1], { xt: [0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15].map(v => [v, pct(v, 1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("오류 확률 q (QBER)", "error probability q (QBER)"), ylabel: tr("비밀 비율 r = 1 − 2h(q)", "secret fraction r = 1 − 2h(q)") });
+    const pts = []; for (let i = 0; i <= 300; i++) { const x = i / 300 * 0.15; pts.push([X(x), Y(Math.max(0, 1 - 2 * H2(x)))]); } line(ctx, pts, c.vio, 2.2);
+    line(ctx, [[X(QCOH), box.t], [X(QCOH), box.t + box.h]], c.fa, 1.4, [5, 4]); txt(ctx, tr("11%: r = 0", "11%: r = 0"), X(QCOH) + 5, box.t + 12, { color: c.fa, size: 10.5 });
+    dot(ctx, X(S.q), Y(r), 6, c.vio, c.ink);
   });
-  function upd() { const r = Math.max(0, 1 - 2 * H2(S.q));
-    $("r8").textContent = `Q = ${pct(S.q, 2)}: h(Q) = ${H2(S.q).toFixed(3)}, r = ${r.toFixed(3)} → ${tr("10,000 bit key 중 비밀 bit", "secret bits from a 10,000-bit key")}: ${fmt(Math.round(r * 10000))}`; paint(f); }
+  function upd() { const hq = H2(S.q), r = Math.max(0, 1 - 2 * hq);
+    $("r8").textContent = `q = ${pct(S.q, 2)}: h(q) = ${hq.toFixed(3)}\n` + tr(`1 bit = ${hq.toFixed(3)} (error correction 공개) + ${hq.toFixed(3)} (Eve가 channel에서 알 수 있는 최대) + ${r.toFixed(3)} (비밀 r)`, `1 bit = ${hq.toFixed(3)} (revealed by error correction) + ${hq.toFixed(3)} (most Eve can learn from the channel) + ${r.toFixed(3)} (secret r)`) +
+      (1 - 2 * hq < 0 ? tr(" → 2h(q) > 1: 비밀 없음", " → 2h(q) > 1: nothing secret") : "") + `\n${tr("10,000 bit key 중 비밀 bit", "secret bits from a 10,000-bit key")}: ${fmt(Math.round(r * 10000))}`; paint(f); }
   bindRange("i8q", "o8q", v => pct(v, 1), v => { S.q = v; upd(); });
   S.q = +$("i8q").value; upd();
 })();

@@ -30,3 +30,19 @@ for n in (50, 1000):
           f" missed Eve P(p̂ ≤ 13% | 26%) = {tail_at_or_below(n, '0.26', '0.13'):.3g}")
 print(f"n = 50, alarm 5%: false alarm = {tail_above(50, '0.02', '0.05'):.3f}, missed Eve = {tail_at_or_below(50, '0.26', '0.05'):.2g}")
 print(f"example 1: 20/1000 = {20 / 1000:.3f} +/- {sqrt(0.02 * 0.98 / 1000):.4f}; n = 50: +/- {sqrt(0.02 * 0.98 / 50):.4f}; sqrt(20) = {sqrt(20):.2f}")
+
+# 3–5절의 숫자 / numbers of §3–§5
+# 3절: E를 보내고 Bob의 마지막 key bit가 틀림 / §3: sending E with Bob's last key bit wrong
+m, kA = 0b01000101, 0b10110010
+kB = kA ^ 1
+c = m ^ kA
+print(f"§3: c = {c:08b}, Bob reads {c ^ kB:08b} = {chr(c ^ kB)}; 1 - 0.98^8 = {1 - 0.98 ** 8:.4f}, 8p = {8 * 0.02:.2f}")
+# 4절: 짝 parity / §4: pair parities
+for p in (0.02,):
+    d = 2 * p * (1 - p); pa = p * p / (p * p + (1 - p) ** 2)
+    print(f"§4: p = {p}: d = {d:.4f}, p_after = {pa:.6f} ({pa * 100:.3f}%), lowered {p / pa:.0f}x")
+d = 0.30; p = (1 - sqrt(1 - 2 * d)) / 2; pa = p * p / (p * p + (1 - p) ** 2)
+print(f"§4: d = 0.30: p = {p:.4f} (d/2 = {d / 2}), p_after = {pa:.4f}")
+# 5절: 두 번 쓴 key byte / §5: one key byte used twice
+T, N, k = ord("T"), ord("N"), 0x5A
+print(f"§5: T={T:08b} {T:02X}, N={N:08b} {N:02X}, k={k:08b}; c1={T ^ k:08b} {T ^ k:02X}, c2={N ^ k:08b} {N ^ k:02X}, c1^c2={(T ^ k) ^ (N ^ k):02X} = T^N {T ^ N:02X}")

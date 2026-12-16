@@ -183,3 +183,24 @@ try:
     print(f"random U: {n_in}/{N} inside the circle, max (PeB-1/2)^2+(PeE-1/2)^2 = {worst:.6f} (bound 0.25)")
 except ImportError:
     print("numpy not found: random-U test skipped")
+
+# ── 6–9절 다시 쓰기 (2026-12-16)의 숫자 / numbers of the §6–§9 rewrite (2026-12-16) ──
+print("== §6–§9 rewrite (2026-12-16)")
+hq = h(0.02)
+print(f"§6: h(0.2) = {h(0.2):.3f}; lottery {math.log2(1e6):.2f} bit / {math.log2(1 / (1 - 1e-6)):.3g} bit / H = {(1 - 1e-6) * math.log2(1 / (1 - 1e-6)) + 1e-6 * math.log2(1e6):.3g}")
+print(f"§6: h(0.02) = {hq:.4f}, I = {1 - hq:.4f}, shared 10,000 x I = {10000 * (1 - hq):.0f}, minimum revealed 10,000 x h = {10000 * hq:.0f}, XOR 5,000 / that = {5000 / (10000 * hq):.2f}")
+print(f"§6: cells +{0.49 * math.log2(0.49 / 0.25):.4f} / {0.01 * math.log2(0.01 / 0.25):.4f}; 1 - h(0.05) = {1 - h(0.05):.3f} (loss {h(0.05):.2f}), 1 - h(0.11) = {1 - h(0.11):.3f}")
+qir = root(lambda q: 1 - h(q) - 2 * q, 0.01, 0.3)
+print(f"§7: 1 - h(q) = 2q at q = {qir:.5f}, f = 4q = {4 * qir:.3f}, I = {2 * qir:.3f}; 1 - h(0.25) = {1 - h(0.25):.3f}; f = 0.3 -> q = 7.5%, I_AE = 0.15")
+print(f"§7 step 6: q = 2%: f = 8%, I_AE = 0.04, margin {1 - hq - 0.04:.3f}; q = 20%: I_AB = {1 - h(0.2):.3f} vs I_AE = 0.4")
+# 8절: 원의 경계와 교점 / §8: the circle's edge and the crossing
+a_, b_, c_ = 2.0, -2.0, 0.25
+qopt = (-b_ - math.sqrt(b_ * b_ - 4 * a_ * c_)) / (2 * a_)
+print(f"§8: 2q^2 - 2q + 1/4 = 0 -> smaller root {qopt:.5f} = (2 - sqrt2)/4 = {(2 - math.sqrt(2)) / 4:.5f}; check 1/2 - sqrt(q(1-q)) = {0.5 - math.sqrt(qopt * (1 - qopt)):.5f}")
+qcoh = root(lambda q: 0.5 - h(q), 0.01, 0.3)
+pe13 = 0.5 - math.sqrt(0.13 * 0.87)
+print(f"§8: h(q) = 1/2 at q = {qcoh:.5f}; at 13%: I_AB = {1 - h(0.13):.3f}, I/R {0.26:.2f} (margin {1 - h(0.13) - 0.26:.2f}), opt {1 - h(pe13):.3f} (margin {1 - h(0.13) - (1 - h(pe13)):.2f}), coh {h(0.13):.3f}")
+print(f"§8 number line: x(q) = 40 + q/0.30*700 -> 2%: {40 + 0.02 / 0.3 * 700:.1f}, 11%: {40 + 0.11 / 0.3 * 700:.1f}, 13%: {40 + 0.13 / 0.3 * 700:.1f}, 14.64%: {40 + qopt / 0.3 * 700:.1f}, 17.05%: {40 + qir / 0.3 * 700:.1f}, 25%: {40 + 0.25 / 0.3 * 700:.1f}, 26%: {40 + 0.26 / 0.3 * 700:.1f}")
+r2 = 1 - 2 * hq
+print(f"§9: q = 2%: {hq:.4f} + {hq:.4f} + {r2:.4f} = {2 * hq + r2:.4f}; 10,000 x r = {10000 * r2:.0f}; r(10%) = {1 - 2 * h(0.1):.3f}")
+print(f"§9: kappa = 0.1 -> {0.1 ** 2:.2g} -> {0.01 ** 2:.2g}; f = 20%: Eve knows f/2 = 10%, q = f/4 = 5%")

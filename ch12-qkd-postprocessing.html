@@ -16,7 +16,7 @@
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 12 · PART III</p>
   <h1>QKD - II</h1>
   <p class="topic">Turning raw detections into a secret key over a public channel: sifting, estimating the error rate from a sample, the one-time pad, finding errors with pair parities, never reusing the pad; then how much Eve can know (entropy, mutual information; the 17%, 14.6% and 11% limits) and the secret fraction</p>
-  <p class="lead">In BB84 (chapter 11) Bob ends up with a list of raw detections, each measured in a random basis. Alice and Bob now turn them into a shared secret key while talking only over an open (public) channel, and the key bits never cross it: they keep the bits measured in the same basis (sifting), sacrifice a sample to estimate the error rate, find and drop the errors with pair parities (XOR), and use the key once as a one-time pad. §6–8 count information in bits to ask how much Eve can know: the mutual-information graph for intercept-resend, built step by step, and the limits for stronger attacks (17%, 14.6%, 11%); §9 turns this into the secret fraction of a real system. The last section (§12) says what the experiment measures and how.</p>
+  <p class="lead">In BB84 (chapter 11) Bob ends up with a list of raw detections, each measured in a random basis. Alice and Bob now turn them into a shared secret key while talking only over an open (public) channel, and the key bits never cross it: they keep the bits measured in the same basis (sifting), compare part of the key (a sample) in public to measure the error rate, find and drop the errors with pair parities (XOR), and use the key once as a one-time pad. §6–8 count information in bits to ask how much Eve can know: the mutual-information graph for intercept-resend, built step by step, and the limits for stronger attacks (17%, 14.6%, 11%); §9 turns this into the secret fraction of a real system. The last section (§12) says what the experiment measures and how.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: sifting, BER from a sample, one-time pad, XOR pairs, key reuse, information in bits, how much Eve knows, secret fraction, lab part" style="font-family: var(--sans);">
       <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -29,7 +29,7 @@
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m12a)"/><path d="M310 82H322" marker-end="url(#m12a)"/><path d="M464 82H476" marker-end="url(#m12a)"/><path d="M618 82H630" marker-end="url(#m12a)"/></g>
       <a href="#s6"><rect x="16" y="144" width="168" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="100" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑥ Information in bits</text><text x="100" y="192" font-size="10.5" text-anchor="middle" fill="var(--vio)">I_AB = 1 − h(q) · §6</text></a>
       <a href="#s7"><rect x="196" y="144" width="204" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="298" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ How much Eve knows</text><text x="298" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)">I/R 17% · best 14.6% · 11% · §7–8</text></a>
-      <a href="#s9"><rect x="412" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="487" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ Secret fraction</text><text x="487" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">1 − 2h(Q) · §9</text></a>
+      <a href="#s9"><rect x="412" y="144" width="150" height="68" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="487" y="172" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ Secret fraction</text><text x="487" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">1 − 2h(q) · §9</text></a>
       <a href="#s12"><rect x="574" y="144" width="190" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="669" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Lab: BB84 QKD</text><text x="669" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">2 weeks · §12</text></a>
     </svg>
   </div>
@@ -42,18 +42,21 @@
   <h2 data-short="Sifting"><span class="no">1</span>Sifting: keep the bits measured in the same basis</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>Bob measured each photon in a random basis. How do Alice and Bob end up with two matching keys without saying the bits aloud?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>public channel</dt><dd>Any open link between Alice and Bob. Eve can read it but, in BB84, must not be able to change it (it must be authenticated).</dd>
+    <dt>public channel</dt><dd>Any open link between Alice and Bob. Eve can read it but, in BB84, must not be able to change it: it needs authentication, a check that each received message really comes from the other side (a short secret key shared in advance puts a check tag on every message).</dd>
+    <dt>clock, single detection</dt><dd>A clock is the time slot in which Alice sends one pulse. A single detection is a clock in which exactly one of Bob's four detectors clicks; with two or more clicks the bit is unknown and the clock is dropped (chapter 11 §6).</dd>
     <dt>+, ×</dt><dd>The two bases: + measures H/V, × measures D/A.</dd>
-    <dt>raw / sifted key</dt><dd>Bits from the clocks where the bases match, before error correction.</dd>
+    <dt>raw key</dt><dd>The list of Bob's results at the single detections, and the list of states Alice sent at the same clocks (before the bases are compared).</dd>
+    <dt>sifted key</dt><dd>The raw key reduced to the clocks with matching bases and turned into bits (before error correction).</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered} \text{keep clock } k \iff \Cv{\text{basis}_A(k)} = \Cv{\text{basis}_B(k)} \\ \text{bit} = 1 \text{ for } H, D,\ \ 0 \text{ for } V, A, \qquad \text{kept fraction} \approx \tfrac12 \end{gathered}"></div>
-  <p class="say">In words: for every clock k with a single detection, Bob announces his basis but not his result. Alice compares it with the basis she used at clock k and announces which clocks to keep. Both turn the kept polarizations into bits. With random bases on both sides, about half the clocks survive. Only bases and clock numbers cross the public channel, never the bit values.</p>
+  <p class="say">In words: for every clock k with a single detection, Bob announces his basis but not his result. Alice compares it with the basis she used at clock k and announces which clocks to keep. Both turn the kept polarizations into bits. Where the bases differ, Bob's result is 50:50 whatever Alice's bit was (chapter 11 §3), so those clocks are dropped. With random bases on both sides, about half the clocks survive. Only bases and clock numbers cross the public channel, never the bit values.</p>
   <div class="calc">
     <p class="h">EXAMPLE: ten detections</p>
     <div class="tbl"><table>
       <thead><tr><th>clock k</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
       <tbody>
         <tr><td>Alice sent</td><td>H</td><td>D</td><td>V</td><td>A</td><td>V</td><td>D</td><td>H</td><td>A</td><td>H</td><td>D</td></tr>
+        <tr><td>Alice's basis</td><td>+</td><td>×</td><td>+</td><td>×</td><td>+</td><td>×</td><td>+</td><td>×</td><td>+</td><td>×</td></tr>
         <tr><td>Bob's basis</td><td>+</td><td>+</td><td>×</td><td>×</td><td>+</td><td>×</td><td>×</td><td>+</td><td>+</td><td>×</td></tr>
         <tr><td>Bob got</td><td>H</td><td>V</td><td>A</td><td>A</td><td>V</td><td>D</td><td>D</td><td>H</td><td>V</td><td>D</td></tr>
         <tr><td>same basis?</td><td>✓</td><td>·</td><td>·</td><td>✓</td><td>✓</td><td>✓</td><td>·</td><td>·</td><td>✓</td><td>✓</td></tr>
@@ -159,71 +162,139 @@
 <!-- 3 -->
 <section id="s3">
   <h2 data-short="One-time pad"><span class="no">3</span>The one-time pad with a noisy key</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>Alice encrypts a text with her key and Bob decrypts it with his. What does a 2% bit error rate do to the text?</p></div>
-  <div class="eq" data-tex="P(\text{character wrong}) = 1 - (1-\Co{p})^{8} \approx 8\Co{p}"></div>
-  <p class="say">In words: each character is 8 bits (ASCII), XORed with 8 key bits. If any of Bob's 8 key bits is wrong, the character comes out wrong, often as an odd symbol. So the character error rate is about 8 times the bit error rate.</p>
+  <div class="ask"><p class="tag">QUESTION</p><p>Alice encrypts a text with her key and Bob decrypts it with his. If the two keys differ in 2% of the bits, what does Bob read?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>OTP</dt><dd><b>one-time pad</b>: a cipher that XORs one key bit onto each message bit. The key is used once (chapter 11 §1).</dd>
+    <dt>⊕</dt><dd>XOR: 0 if the two bits are equal, 1 if they differ. XORing the same bit twice gives back the original.</dd>
+    <dt>m, c</dt><dd>A message bit and a ciphertext bit.</dd>
+    <dt>k<sub>A</sub>, k<sub>B</sub></dt><dd>Alice's and Bob's key bits. They differ where the key has an error.</dd>
+    <dt>ASCII</dt><dd>The standard code that writes one character as 8 bits, e.g. E = 0100 0101, D = 0100 0100.</dd>
+  </dl></div>
+  <p class="say"><b>① How Bob decrypts.</b> Alice XORs her key bit onto the message bit m and sends c. Bob XORs his key bit onto c. If the two key bits are equal they cancel and m comes out unchanged. If they differ (an error), k<sub>A</sub> ⊕ k<sub>B</sub> = 1 is left over and that message bit is flipped.</p>
+  <div class="eq" data-tex="\begin{gathered} c = m \oplus k_A \;\;(\text{Alice}), \qquad c \oplus k_B = m \oplus (k_A \oplus k_B) \;\;(\text{Bob}) \\ k_A = k_B \Rightarrow m \text{ unchanged} \\ k_A \neq k_B \Rightarrow \text{that bit of } m \text{ flipped} \end{gathered}"></div>
   <div class="calc">
-    <p class="h">EXAMPLE: one wrong key bit, and a key with 2% errors</p>
-    <div class="eq" data-tex="\begin{gathered} \texttt{E} = 0100\,0101 \;\xrightarrow{\text{last key bit wrong}}\; 0100\,0100 = \texttt{D} \\ p = 2\%:\ \ 1 - 0.98^8 = 14.9\% \text{ of characters wrong} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> One wrong key bit changes one bit of one character: "HELLO" arrives as "HDLLO". With p = 2%, about one character in seven is wrong: readable, but not acceptable for a key. §4 removes the errors first.</div>
+    <p class="h">EXAMPLE 1: sending E when Bob's last key bit is wrong</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>bit 1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>message m</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>E</td></tr>
+        <tr><td>Alice's key k<sub>A</sub></td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td></td></tr>
+        <tr><td>c = m ⊕ k<sub>A</sub> (public)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+        <tr><td>Bob's key k<sub>B</sub></td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><b class="c-fa">1</b></td><td></td></tr>
+        <tr><td>Bob reads c ⊕ k<sub>B</sub></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b class="c-fa">0</b></td><td><b class="c-fa">D</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="mean"><b>→ Meaning.</b> Only the last of the eight key bits differs, so only that message bit flips and E is read as D. One wrong key bit = one wrong message bit: "HELLO" arrives as "HDLLO".</div>
   </div>
-  <p class="key"><b>One line to remember.</b> One key bit wrong → one character wrong: character errors ≈ 8 × BER.</p>
+  <p class="say"><b>② The chance that a character is wrong.</b> A character is right only if all 8 of its key bits are right: probability (1 − p)<sup>8</sup>. The character is wrong in all the other cases. When p is small enough that 8p ≪ 1, (1 − p)<sup>8</sup> ≈ 1 − 8p, so the chance is about 8p.</p>
+  <div class="eq" data-tex="P(\text{character wrong}) = 1 - \underbrace{(1-\Co{p})^{8}}_{\text{all 8 bits right}} \;\approx\; 8\Co{p} \quad (\text{when } 8p \ll 1)"></div>
+  <div class="calc">
+    <p class="h">EXAMPLE 2: a key with 2% errors</p>
+    <div class="eq" data-tex="\begin{gathered} 1 - 0.98^8 = 1 - 0.851 = 0.149 \;\;(\text{exact}) \\ 8 \times 0.02 = 0.16 \;\;(\text{approximation}) \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> About one character in seven (14.9%) is wrong. The approximation, 16%, is close, but it overshoots more as p grows. Readable, but not acceptable for a key: §4 removes the errors first.</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Bob reads m ⊕ (k<sub>A</sub> ⊕ k<sub>B</sub>): one wrong key bit flips one message bit. Character errors = 1 − (1 − p)⁸ ≈ 8p.</p>
 </section>
 
 <!-- 4 -->
 <section id="s4">
   <h2 data-short="XOR pairs"><span class="no">4</span>Finding the errors with pair parities (XOR)</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>How can Alice and Bob find which bits differ without revealing the bits?</p></div>
+  <div class="ask"><p class="tag">QUESTION</p><p>How can Alice and Bob find which bits differ without revealing the bit values? And how many errors are left afterwards?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>parity</dt><dd>The XOR of a group of bits: 0 if the number of 1s is even.</dd>
-    <dt>d</dt><dd>Fraction of pairs whose XORs disagree (discarded).</dd>
+    <dt>pair</dt><dd>The key taken two bits at a time from the start: bits 1–2, 3–4, ….</dd>
+    <dt>parity</dt><dd>The XOR of a group of bits (chapter 11 §1): 0 if the number of 1s is even, 1 if odd.</dd>
+    <dt>a₁, a₂ / b₁, b₂</dt><dd>Alice's two bits and Bob's two bits of one pair.</dd>
+    <dt>d</dt><dd>Fraction of pairs whose two XORs disagree (those pairs are dropped).</dd>
+    <dt>p, p<sub>after</sub></dt><dd>The error rate before correction (§2) and the error rate of the bits kept after it.</dd>
   </dl></div>
-  <div class="eq" data-tex="\Cr{d} = 2\Co{p}(1-\Co{p}), \qquad \text{kept} = 1 - \Cr{d}, \qquad \Cg{p_{\text{after}}} = \frac{\Co{p}^2}{\Co{p}^2 + (1-\Co{p})^2} \approx \Co{p}^2"></div>
-  <p class="say">In words: split the key into pairs (bits 1–2, 3–4, …). Alice publishes the XOR of each pair. One wrong bit in a pair flips Bob's XOR, so the pair is detected and both bits are dropped. Two wrong bits leave the XOR unchanged: that pair slips through. So the leftover error rate is about p², and the fraction of dropped pairs tells you p.</p>
-  <div class="eq" data-tex="\Co{p} = \frac{1 - \sqrt{1 - 2\Cr{d}}}{2} \quad (\text{exact}), \qquad \Co{p} \approx \frac{\Cr{d}}{2} \quad (\text{only for small } p)"></div>
-  <p class="say">In words: the dropped fraction d is a second, independent estimate of p, from the whole key rather than a sample. For small p, d ≈ 2p. But d can never exceed ½ (random bits disagree in half the pairs), so the simple estimate d/2 saturates at 25%. Invert d = 2p(1 − p) exactly instead.</p>
+  <p class="say"><b>① The method.</b> Split the key into pairs. Alice publishes her XOR a₁ ⊕ a₂ for each pair. Bob computes his own b₁ ⊕ b₂, compares, and publishes the numbers of the pairs that disagree. Both drop those pairs entirely: they cannot tell which of the two bits is wrong without revealing more. The bit values themselves are never published.</p>
   <div class="calc">
-    <p class="h">EXAMPLE: eight pairs</p>
+    <p class="h">EXAMPLE 1: eight pairs</p>
     <div class="tbl"><table>
       <thead><tr><th>pair</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
       <tbody>
         <tr><td>Alice's bits</td><td>10</td><td>11</td><td>01</td><td>00</td><td>10</td><td>01</td><td>11</td><td>00</td></tr>
         <tr><td>Bob's bits</td><td>10</td><td>11</td><td>0<b class="c-fa">0</b></td><td>00</td><td><b class="c-fa">01</b></td><td>01</td><td><b class="c-fa">0</b>1</td><td>00</td></tr>
-        <tr><td>XOR Alice (public)</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
-        <tr><td>XOR Bob</td><td>1</td><td>0</td><td><b class="c-fa">0</b></td><td>0</td><td>1</td><td>1</td><td><b class="c-fa">1</b></td><td>0</td></tr>
-        <tr><td>kept?</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td><td>✓!</td><td>✓</td><td>✗</td><td>✓</td></tr>
+        <tr><td>Alice's XOR (public)</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>Bob's XOR</td><td>1</td><td>0</td><td><b class="c-fa">0</b></td><td>0</td><td>1</td><td>1</td><td><b class="c-fa">1</b></td><td>0</td></tr>
+        <tr><td>keep?</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td><td>✓!</td><td>✓</td><td>✗</td><td>✓</td></tr>
       </tbody>
     </table></div>
     <div class="eq" data-tex="\begin{gathered} 16 \text{ bits},\ 4 \text{ wrong} \;\Rightarrow\; \text{drop pairs } 3, 7 \\ \Rightarrow\; 12 \text{ bits kept},\ 2 \text{ wrong (pair 5)} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> A single error flips the XOR (pairs 3 and 7), so both bits go. Two errors in one pair cancel in the XOR (pair 5, marked ✓!) and slip through. Errors are planted generously here to show all three cases.</div>
+    <div class="mean"><b>→ Meaning.</b> One error in a pair flips the XOR (pairs 3 and 7), so both bits go. Two errors cancel in the XOR (pair 5, marked ✓!) and slip through. Errors are planted generously here to show all three cases.</div>
   </div>
+  <p class="say"><b>② The three cases in a pair.</b> Each bit of a pair is wrong with probability p. In the square below, area is probability: horizontally the first bit, vertically the second, each side split into right (1 − p) and wrong (p). Of the four cells, the two where the XORs differ are dropped and the other two are kept.</p>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 310" role="img" aria-label="The four cases of a pair as areas: both right (1−p)² kept, one wrong p(1−p) twice dropped, both wrong p² kept but wrong" style="font-family: var(--sans);">
+      <text x="16" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">The four cases of one pair (area = probability; p drawn large, 25%, to be visible)</text>
+      <text x="230" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">first bit right (1 − p)</text><text x="390" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">wrong (p)</text>
+      <text x="100" y="146" font-size="11.5" text-anchor="end" fill="var(--muted)">second bit</text><text x="100" y="162" font-size="11.5" text-anchor="end" fill="var(--muted)">right (1 − p)</text>
+      <text x="100" y="262" font-size="11.5" text-anchor="end" fill="var(--muted)">second bit</text><text x="100" y="278" font-size="11.5" text-anchor="end" fill="var(--muted)">wrong (p)</text>
+      <rect x="110" y="56" width="240" height="180" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.5"/>
+      <text x="230" y="130" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">(1 − p)²</text><text x="230" y="152" font-size="11.5" text-anchor="middle" fill="var(--ink)">XORs equal → kept</text><text x="230" y="170" font-size="11.5" text-anchor="middle" fill="var(--ok)">both bits right</text>
+      <rect x="350" y="56" width="80" height="180" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="390" y="134" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="390" y="154" font-size="11" text-anchor="middle" fill="var(--muted)">XORs differ</text><text x="390" y="170" font-size="11" text-anchor="middle" fill="var(--muted)">→ dropped</text>
+      <rect x="110" y="236" width="240" height="60" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="230" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="230" y="281" font-size="11" text-anchor="middle" fill="var(--muted)">XORs differ → dropped</text>
+      <rect x="350" y="236" width="80" height="60" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/>
+      <text x="390" y="256" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fa)">p²</text><text x="390" y="272" font-size="10.5" text-anchor="middle" fill="var(--fa)">XORs equal</text><text x="390" y="286" font-size="10.5" text-anchor="middle" fill="var(--fa)">kept, wrong</text>
+      <text x="456" y="90" font-size="12" fill="var(--ink)"><tspan font-weight="700">dropped fraction</tspan> = the two dashed cells</text><text x="456" y="110" font-size="12.5" fill="var(--ink)">d = 2p(1 − p)</text>
+      <text x="456" y="150" font-size="12" fill="var(--ink)"><tspan font-weight="700">kept fraction</tspan> = green + red</text><text x="456" y="170" font-size="12.5" fill="var(--ink)">(1 − p)² + p² = 1 − d</text>
+      <text x="456" y="210" font-size="12" fill="var(--fa)"><tspan font-weight="700">wrong among the kept</tspan> = red ÷ (green + red)</text><text x="456" y="230" font-size="12.5" fill="var(--fa)">p_after = p² / [(1 − p)² + p²]</text>
+      <text x="456" y="262" font-size="11" fill="var(--muted)">for small p the denominator ≈ 1, so p_after ≈ p²</text>
+    </svg>
+  </div>
+  <div class="eq" data-tex="\begin{gathered} \Cr{d} = 2\Co{p}(1-\Co{p}), \qquad \text{kept} = (1-\Co{p})^2 + \Co{p}^2 = 1 - \Cr{d} \\ \Cg{p_{\text{after}}} = \frac{\Co{p}^2}{(1-\Co{p})^2 + \Co{p}^2} \approx \Co{p}^2 \end{gathered}"></div>
+  <p class="say"><b>③ Getting p back from the dropped fraction.</b> d is counted over the whole key, not a sample (§2), so it is a second estimate of p. Write d = 2p(1 − p) as the quadratic 2p² − 2p + d = 0 and take the smaller root (p ≤ ½). For small p, √(1 − 2d) ≈ 1 − d, so p ≈ d/2. But d can never exceed ½ (random bits disagree in half the pairs), so d/2 stops at 25% and reads too low when p is large.</p>
+  <div class="eq" data-tex="\begin{gathered} 2\Co{p}^2 - 2\Co{p} + \Cr{d} = 0 \;\Rightarrow\; \Co{p} = \frac{1 - \sqrt{1 - 2\Cr{d}}}{2} \quad (\text{exact}) \\ \Co{p} \approx \frac{\Cr{d}}{2} \quad (\text{only for small } p) \end{gathered}"></div>
   <div class="calc">
-    <p class="h">EXAMPLE: a key with 2% errors, and one with d = 0.30</p>
-    <div class="eq" data-tex="\begin{gathered} p = 2\%:\ \ d = 0.039,\ \ p_{\text{after}} = 0.04\% \\ d = 0.30:\ \ p = \frac{1 - \sqrt{0.4}}{2} = 0.184\ \ (\text{not } d/2 = 0.15),\ \ p_{\text{after}} = 4.8\% \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> At 2% the correction drops 3.9% of the pairs and leaves an error rate about 50 times lower. At d = 0.30 the simple estimate d/2 reads 15% for a true 18.4%, and 4.8% of the kept bits are still wrong: pair parities only help when p is small.</div>
+    <p class="h">EXAMPLE 2: a key with 2% errors, and one with d = 0.30</p>
+    <div class="eq" data-tex="\begin{gathered} p = 0.02:\ \ d = 2 \times 0.02 \times 0.98 = 0.039 \\ p_{\text{after}} = \frac{0.0004}{0.9604 + 0.0004} = 0.00042 = 0.04\% \\[6pt] d = 0.30:\ \ p = \frac{1 - \sqrt{0.4}}{2} = 0.184 \;\;(\text{not } d/2 = 0.15) \\ p_{\text{after}} = \frac{0.184^2}{0.816^2 + 0.184^2} = 4.8\% \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> At 2% the correction drops 3.9% of the pairs and lowers the error rate about 50 times (2% → 0.04%). At d = 0.30 the simple estimate d/2 reads 15% for a true 18.4%, and 4.8% of the kept bits are still wrong: pair parities only help when p is small.</div>
   </div>
-  <p class="key"><b>One line to remember.</b> Compare pair parities: single errors are caught and dropped, double errors slip through (≈ p²). The dropped fraction gives p = (1 − √(1 − 2d))/2.</p>
+  <p class="say"><b>④ What the public XORs tell Eve.</b> Eve sees every a₁ ⊕ a₂ that Alice publishes. So for each kept pair she knows how the two bits are related: learn one and she knows the other. Of the 12 bits kept in Example 1, at most 6 are unknown to Eve. Error correction always leaks a little like this, and §9 subtracts that amount from the key length.</p>
+  <p class="key"><b>One line to remember.</b> Compare pair XORs: a single error is caught and the pair dropped (d = 2p(1 − p)); a double error slips through (p<sub>after</sub> ≈ p²). The dropped fraction gives p = (1 − √(1 − 2d))/2. Each public XOR tells Eve 1 bit per pair.</p>
 </section>
 
 <!-- 5 -->
 <section id="s5">
   <h2 data-short="Key reuse"><span class="no">5</span>Never reuse the pad</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>A corrected key decrypts perfectly. What goes wrong if the same key bits encrypt two messages?</p></div>
-  <div class="eq" data-tex="\begin{gathered}c_1 = m_1 \oplus k, \quad c_2 = m_2 \oplus k \;\Rightarrow\; c_1 \oplus c_2 = m_1 \oplus m_2  \\ (\text{the key cancels})\end{gathered}"></div>
-  <p class="say">In words: suppose the same key bits encrypt two messages, for instance a message sent first with the raw key and sent again with a corrected key that begins with the same bits. Anyone holding both ciphertexts can XOR them, the key disappears, and what is left depends only on the messages. A one-time pad must be used once.</p>
+  <div class="ask"><p class="tag">QUESTION</p><p>A key corrected as in §4 decrypts almost perfectly (0.04% errors left). What goes wrong if the same key bits encrypt two messages?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>m₁, m₂</dt><dd>Two messages.</dd>
+    <dt>c₁, c₂</dt><dd>Their two ciphertexts. They travel over the public channel, so Eve sees them.</dd>
+    <dt>k</dt><dd>The key bits used for both messages.</dd>
+    <dt>byte, hexadecimal</dt><dd>A group of 8 bits, written as two hexadecimal digits of 4 bits each: 0101 0100 = 54.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}c_1 = m_1 \oplus k, \qquad c_2 = m_2 \oplus k \\ \Rightarrow\; c_1 \oplus c_2 = m_1 \oplus m_2 \oplus \underbrace{k \oplus k}_{=\,0} = m_1 \oplus m_2 \end{gathered}"></div>
+  <p class="say"><b>① What leaks.</b> XORing the same bit twice cancels it (k ⊕ k = 0). So if Eve XORs the two ciphertexts, the key disappears and m₁ ⊕ m₂ is left: a relation between the two messages.</p>
+  <p class="say"><b>② How this happens.</b> The correction of §4 makes no new bits: the corrected key is the uncorrected key minus the dropped pairs. So if a message is sent once with the uncorrected key, as in §3, and again with the corrected key from the same position, the same key bits are used twice at the same positions until the first dropped pair. The lab in §12 goes through exactly this sequence.</p>
   <div class="calc">
-    <p class="h">EXAMPLE: one key byte used twice (bytes in hexadecimal)</p>
-    <div class="eq" data-tex="\begin{gathered} k = \texttt{5A}: \qquad \texttt{T} = \texttt{54} \to c_1 = \texttt{0E}, \qquad \texttt{N} = \texttt{4E} \to c_2 = \texttt{14} \\ c_1 \oplus c_2 = \texttt{1A} = \texttt{T} \oplus \texttt{N} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Eve does not learn k, but she learns T ⊕ N, a relation between the two messages. Where the two plaintexts are equal, the two ciphertexts are equal too, so she sees where the messages agree; common letters and spaces let her guess the rest. In a real system each key bit is used once and then deleted.</div>
+    <p class="h">EXAMPLE: one key byte used twice</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>bits</th><th>hex</th></tr></thead>
+      <tbody>
+        <tr><td>m₁ = T</td><td>0101 0100</td><td>54</td></tr>
+        <tr><td>m₂ = N</td><td>0100 1110</td><td>4E</td></tr>
+        <tr><td>k (used twice)</td><td>0101 1010</td><td>5A</td></tr>
+        <tr><td>c₁ = m₁ ⊕ k</td><td>0000 1110</td><td>0E</td></tr>
+        <tr><td>c₂ = m₂ ⊕ k</td><td>0001 0100</td><td>14</td></tr>
+        <tr><td>c₁ ⊕ c₂ (Eve computes)</td><td><b class="c-fa">0001 1010</b></td><td><b class="c-fa">1A</b></td></tr>
+        <tr><td>m₁ ⊕ m₂ = T ⊕ N</td><td><b class="c-fa">0001 1010</b></td><td><b class="c-fa">1A</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="mean"><b>→ Meaning.</b> Eve does not learn k, but c₁ ⊕ c₂ = T ⊕ N gives her a relation between the two messages. Where the two plaintexts are equal, the two ciphertexts are equal too, so she sees where the messages agree; common letters and spaces let her guess the rest. In a real system each key bit is used once and then deleted.</div>
   </div>
-  <p class="key"><b>One line to remember.</b> Never reuse pad bits: c₁ ⊕ c₂ = m₁ ⊕ m₂.</p>
+  <p class="key"><b>One line to remember.</b> Never reuse pad bits: c₁ ⊕ c₂ = m₁ ⊕ m₂. The corrected key is made of bits of the uncorrected key, so bits used before correction must not be used again.</p>
 </section>
 
 <!-- 6 -->
 <section id="s6">
   <h2 data-short="Information in bits"><span class="no">6</span>Information in bits: entropy and mutual information</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>Alice's and Bob's keys differ in 2% of the bits. How many bits do they really share, and how do we count information in bits at all?</p></div>
+  <div class="ask"><p class="tag">QUESTION</p><p>Alice's and Bob's keys differ in 2% of the bits. How many bits do they really share, and how do we count information in bits at all? This count is what §7–§9 need to measure how much Eve knows and how much key can be kept.</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>q</dt><dd>The probability that Alice's and Bob's bits differ = the error rate p of §2–§4 (the QBER of chapter 11 §2). From this section on p is used for general probabilities, so the error rate is written q.</dd>
+    <dt>p(x)</dt><dd>The probability of symbol x (a general probability).</dd>
     <dt>bit</dt><dd>Unit of information: the answer to one fair yes/no question (log₂; with ln the unit is the nat).</dd>
     <dt>H(X)</dt><dd><b>Shannon entropy</b>: the average information per symbol of a source X (Shannon, 1948).</dd>
     <dt>h(p)</dt><dd><b>binary entropy</b>: H of a two-symbol source with probabilities p and 1 − p.</dd>
@@ -232,158 +303,269 @@
     <dt>I(X;Y)</dt><dd><b>mutual information</b>: how many bits per symbol Y tells about X. I<sub>AB</sub> = I(A;B) for Alice and Bob; I<sub>AE</sub> for Alice and Eve (§7).</dd>
     <dt>BSC</dt><dd><b>binary symmetric channel</b>: every bit flips with the same probability q, 0 → 1 as often as 1 → 0.</dd>
   </dl></div>
-  <div class="eq" data-tex="\begin{gathered} \text{information of one symbol} = \log_2\frac{1}{p(x)} \qquad H(X) = -\sum_{x} p(x)\log_2 p(x) \\ h(p) = -p\log_2 p - (1-p)\log_2(1-p) \end{gathered}"></div>
-  <p class="say">In words: rare news carries more information. "Your lottery ticket lost" is almost certain, so it tells you almost nothing; "you won" is a surprise worth about 20 bits. Why the logarithm: for two independent pieces of news the probabilities multiply, p(x and y) = p(x)p(y), but the information should add, and only log does that. Entropy is the average information per symbol. It is also the number of bits per symbol needed to store a long message from that source. A fair coin gives 1 bit, four equally likely symbols give 2 bits, a source that sends 0 with probability 0.2 and 1 with probability 0.8 gives only 0.722 bit. A source that always sends 1 gives 0 bits (p log p → 0 as p → 0).</p>
+
+  <p class="say"><b>① The information of one piece of news.</b> Rare news carries more information. In a lottery with a one-in-a-million chance of winning, "you lost" is almost certain and tells you almost nothing, while "you won" is a big surprise. The information of news with probability p(x) is defined as log₂(1/p(x)) bits. Why the logarithm: for two independent pieces of news the probabilities multiply, p(x and y) = p(x)p(y), but the information should add, and only log does that. News with probability ½ (a fair coin) is exactly 1 bit.</p>
+  <p class="say"><b>② Entropy = the average information.</b> Multiply each symbol's information by its probability and add: that is the average information per symbol, the entropy H. It is also the number of bits per symbol needed to store a long message from that source. A fair coin gives 1 bit, four equally likely symbols give 2 bits, a source that sends 0 with probability 0.2 and 1 with probability 0.8 gives only 0.722 bit. A source that always sends 1 gives 0 bits (p log p → 0 as p → 0).</p>
+  <div class="eq" data-tex="\begin{gathered} \text{information of one symbol} = \log_2\frac{1}{p(x)} \\ H(X) = -\sum_{x} p(x)\log_2 p(x) \\ h(p) = -p\log_2 p - (1-p)\log_2(1-p) \end{gathered}"></div>
   <div class="calc">
-    <p class="h">EXAMPLE: the lottery announcement</p>
-    <div class="eq" data-tex="\begin{gathered} \text{you won: } \log_2\frac{1}{10^{-6}} = 19.93\ \text{bits}, \qquad \text{you lost: } \log_2\frac{1}{1-10^{-6}} = 1.44\times10^{-6}\ \text{bit} \\ H = (1-10^{-6})\times 1.44\times10^{-6} + 10^{-6}\times 19.93 \approx 2.14\times10^{-5}\ \text{bit} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> One winning announcement carries a lot, but the average announcement carries almost nothing, because it is nearly always "not your number". Information measures surprise, not importance.</div>
+    <p class="h">EXAMPLE: the announcement of a lottery with a 10⁻⁶ chance to win</p>
+    <div class="eq" data-tex="\begin{gathered} \text{win: } \log_2\frac{1}{10^{-6}} = 19.93\ \text{bits} \\ \text{lose: } \log_2\frac{1}{1-10^{-6}} = 1.44\times10^{-6}\ \text{bit} \\ H = (1-10^{-6})\times 1.44\times10^{-6} + 10^{-6}\times 19.93 \\ \approx 2.14\times10^{-5}\ \text{bit} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> One winning announcement carries about 20 bits, but the average announcement carries almost nothing, because it is nearly always "not your number". Information measures surprise, not importance.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Fair coin (p = 0.5): both outcomes carry 1 bit, the average is 1 bit, the top of the curve.</li><li>Move p toward 0: the rare outcome's bar grows without limit, but its weight p shrinks faster, so H falls.</li><li>Pick "2% error bit": a bit that is wrong with probability 2% carries only 0.141 bit.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The left panel shows the information of each of the two symbols (light bar) and that information times its probability (dark part). The right panel is the curve h(p), the sum of the two shares; the vertical bar stacks the two shares.</li><li>Fair coin (p = 0.5): both outcomes carry 1 bit, the average is 1 bit, the top of the curve.</li><li>Move p toward 0: the rare outcome's bar grows without limit, but its weight p shrinks faster, so H falls.</li><li>Pick "2% error bit": the answer to "is this bit wrong?" is yes with probability 2% and no with 98%, and its average information is h(0.02) = 0.141 bit. This doubt, which Bob still has after receiving his bit, is the H(A|B) of ③ below.</li></ol></div>
     <div class="ctl">
-      <label>p = probability of the rarer symbol <input type="range" id="iHp" min="0.001" max="0.5" step="0.001" value="0.2"><output id="oHp"></output></label>
-      <div class="seg" id="gHp"><span>preset</span><button type="button" data-v="0.5" aria-pressed="false">fair coin</button><button type="button" data-v="0.2" aria-pressed="true">0.2 / 0.8</button><button type="button" data-v="0.02" aria-pressed="false">2% error bit</button><button type="button" data-v="0.001" aria-pressed="false">rare event</button></div>
+      <label>p = probability of the rare symbol <input type="range" id="iHp" min="0.001" max="0.5" step="0.001" value="0.2"><output id="oHp"></output></label>
+      <div class="seg" id="gHp"><span>examples</span><button type="button" data-v="0.5" aria-pressed="false">fair coin</button><button type="button" data-v="0.2" aria-pressed="true">0.2 / 0.8</button><button type="button" data-v="0.02" aria-pressed="false">2% error bit</button><button type="button" data-v="0.001" aria-pressed="false">rare event</button></div>
     </div>
-    <canvas id="cvH" aria-label="Left: information of each of the two symbols, log2 of 1 over p, and its weighted share. Right: binary entropy h(p) with the current point"></canvas>
+    <canvas id="cvH" aria-label="Left: the information log2(1/p) of each of the two symbols and its share of the average. Right: the binary entropy h(p) with the current point"></canvas>
     <div class="read" id="rH" aria-live="polite"></div>
   </div>
-  <p class="say">Now two people. Alice sends a random bit A (H(A) = 1 bit), Bob receives B. If B is an independent coin flip, knowing B tells nothing about A: I = 0. If B always equals A, B tells everything: I = H(A) = 1 bit. In between, the mutual information below counts how many bits of A survive in B. Drawn as circles: H(A) and H(B) overlap; adding them counts the overlap twice, so H(A) + H(B) − H(A,B) is the overlap, I(A;B). When the errors of a key look random and symmetric, the link from Alice's key to Bob's key is a binary symmetric channel with q = the QBER.</p>
-  <div class="eq" data-tex="\begin{gathered} \Cb{I(A;B)} = \sum_{a,b} p(a,b)\log_2\frac{p(a,b)}{p(a)\,p(b)} = H(A) + H(B) - H(A,B) = H(A) - \Co{H(A|B)}, \qquad \Co{H(A|B)} = H(A,B) - H(B) \\ \text{BSC: } p(0,0)=p(1,1)=\tfrac{1-q}{2},\ \ p(0,1)=p(1,0)=\tfrac{q}{2} \;\Rightarrow\; \Cb{I(A;B)} = 1 + q\log_2 q + (1-q)\log_2(1-q) = 1 - h(q), \qquad \Co{H(A|B)} = h(q) \end{gathered}"></div>
-  <p class="say">In words: each pair (a, b) adds p(a,b) times the log of "how much more often this pair occurs than it would by chance". The same number comes from the circles: H(A) is Alice's uncertainty (1 bit for a random key bit), H(A|B) is the part that is still uncertain after looking at Bob's bit (the orange crescent), and I(A;B) = H(A) − H(A|B) is the part Bob's bit removed (the overlap). With q = 0 every pair is a match and I = 1 bit; with q = ½ Bob's bit is a coin flip and I = 0. The curve 1 − h(q) falls fast at first: 5% errors already cost 0.29 bit per bit, 11% errors cost half.</p>
+
+  <p class="say"><b>③ Information two people share: mutual information.</b> Alice sends a random bit A (H(A) = 1 bit), Bob receives B. If B is an independent coin flip, knowing B tells nothing about A: I = 0. If B always equals A, B tells everything: I = H(A) = 1 bit. In between, the mutual information counts how many bits of A survive in B. Drawn as two circles, H(A) and H(B) overlap; adding them counts the overlap twice, so H(A) + H(B) − H(A,B) is the overlap, I(A;B). When the errors of a key are random and 0 → 1 happens as often as 1 → 0, the link from Alice's key to Bob's key is a BSC with error probability q.</p>
+  <div class="eq" data-tex="\begin{gathered} \Cb{I(A;B)} = \sum_{a,b} p(a,b)\log_2\frac{p(a,b)}{p(a)\,p(b)} \\ = H(A) + H(B) - H(A,B) = H(A) - \Co{H(A|B)} \\ \Co{H(A|B)} = H(A,B) - H(B) \end{gathered}"></div>
+  <div class="eq" data-tex="\begin{gathered} \text{BSC: } p(0,0)=p(1,1)=\tfrac{1-q}{2},\ \ p(0,1)=p(1,0)=\tfrac{q}{2} \\ \Rightarrow\; \Cb{I(A;B)} = 1 + q\log_2 q + (1-q)\log_2(1-q) \\ = 1 - h(q), \qquad \Co{H(A|B)} = h(q) \end{gathered}"></div>
+  <p class="say">In words: each pair (a, b) adds p(a,b) times the log of "how much more often this pair occurs than it would by chance". The circles in the figure below give the same number: H(A) is Alice's uncertainty (1 bit for a random key bit), H(A|B) is the part still uncertain after looking at Bob's bit (the left crescent, "Alice only"), and I(A;B) = H(A) − H(A|B) is the part Bob's bit removed (the overlap). With q = 0 every pair is a match and I = 1 bit; with q = ½ Bob's bit is a coin flip and I = 0. The curve 1 − h(q) falls fast at first: 5% errors already cost 0.29 bit per bit, 11% errors cost half.</p>
   <div class="calc">
-    <p class="h">EXAMPLE: a 10,000-bit key with q = 2%</p>
-    <div class="eq" data-tex="q = 2\% \;\Rightarrow\; h(q) = 0.141 \;\Rightarrow\; \Cb{I_{AB}} = 0.859\ \text{bit per key bit} \;\Rightarrow\; 0.859 \times 10{,}000 \approx 8{,}590\ \text{shared bits}"></div>
-    <div class="mean"><b>→ Meaning.</b> To make the two keys equal, error correction must reveal at least h(q) × 10,000 ≈ 1,410 bits over the public channel (Shannon's limit). The XOR step of §4 reveals one parity per pair, 5,000 bits: simple, but 3.5 times the minimum. Real systems (Cascade, LDPC, §9) get close to 1,410.</div>
+    <p class="h">EXAMPLE 1: computing I(A;B) cell by cell (q = 2%)</p>
+    <div class="eq" data-tex="\begin{gathered} p(0,0) = p(1,1) = \tfrac{1-q}{2} = 0.49 \\ p(0,1) = p(1,0) = \tfrac{q}{2} = 0.01, \qquad p(a) = p(b) = \tfrac12 \\[4pt] \Cb{I} = 2 \times \underbrace{0.49 \log_2\frac{0.49}{0.25}}_{+0.4757\ (\text{agree})} \\ + 2 \times \underbrace{0.01 \log_2\frac{0.01}{0.25}}_{-0.0464\ (\text{differ})} \\ = 0.859\ \text{bit} \\[4pt] H(A,B) = 1.141 \\ \Co{H(A|B)} = H(A,B) - H(B) = 0.141 = h(q) \\ \Cb{I} = H(A) - \Co{H(A|B)} = 1 - 0.141 = 0.859 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The agreeing cells occur about twice as often as chance (0.49 vs 0.25) and add information; the disagreeing cells occur 25 times less often than chance (0.01 vs 0.25) and take a little away. Both routes give 0.859 bit. The remaining 0.141 bit = H(A|B) is Bob's doubt, after seeing his bit, about whether it is wrong (the "2% error bit" in the figure above).</div>
   </div>
+  <p class="say"><b>④ What correcting the errors costs.</b> For Bob to know Alice's key exactly, the remaining uncertainty H(A|B) = h(q) per bit has to be removed. That information can only come over the public channel, and each public bit removes at most 1 bit of Bob's uncertainty. So an n-bit key needs at least n × h(q) public bits (Shannon's limit). Eve hears these bits too: §9 subtracts them from the key length.</p>
   <div class="calc">
-    <p class="h">EXAMPLE: computing I(A;B) cell by cell (q = 2%)</p>
-    <div class="eq" data-tex="\begin{gathered} p(0,0) = p(1,1) = \tfrac{1-q}{2} = 0.49, \qquad p(0,1) = p(1,0) = \tfrac{q}{2} = 0.01, \qquad p(a) = p(b) = \tfrac12 \\ \Cb{I} = 2 \times \underbrace{0.49 \log_2\frac{0.49}{0.25}}_{+0.4757\ \text{(agree)}} + 2 \times \underbrace{0.01 \log_2\frac{0.01}{0.25}}_{-0.0464\ \text{(disagree)}} = 0.859\ \text{bit} \\ H(A,B) = 1.141, \qquad \Co{H(A|B)} = H(A,B) - H(B) = 0.141 = h(q), \qquad \Cb{I} = H(A) - \Co{H(A|B)} = 1 - 0.141 = 0.859 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The agreeing cells occur about twice as often as chance (0.49 vs 0.25) and add information; the disagreeing cells occur 25 times less often than chance (0.01 vs 0.25) and take a little away. Both routes give 0.859 bit. The 0.141 bit of H(A|B) is exactly the doubt that error correction has to remove, which is why it must reveal at least h(q) bits per key bit (the example above).</div>
+    <p class="h">EXAMPLE 2: a 10,000-bit key with q = 2%</p>
+    <div class="eq" data-tex="\begin{gathered} q = 2\% \;\Rightarrow\; h(q) = 0.141 \;\Rightarrow\; \Cb{I_{AB}} = 0.859\ \text{bit per key bit} \\ \text{shared: } 0.859 \times 10{,}000 \approx 8{,}590\ \text{bits} \\ \text{the least error correction must reveal:} \\ h(q) \times 10{,}000 \approx 1{,}410\ \text{bits} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The two keys share 8,590 bits, and making them equal costs at least 1,410 public bits. The XOR step of §4 reveals one parity per pair, 5,000 bits: simple, but 3.5 times the minimum. Real systems (Cascade, LDPC, §9) get close to 1,410.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶: random bits go through the channel and fill the 2×2 table; the measured I(A;B) settles on the curve.</li><li>Raise q: the circles move apart; at q = ½ they no longer overlap.</li><li>Set q = 0.02 and compare the overlap with the 0.859 bit above.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The figure has three panels. Top left: the BSC (line width = probability; green = unchanged, red = flipped) and the 2×2 table counting the (Alice, Bob) pairs sent so far. Top right: entropy circles (area = bits); left circle = H(A), right circle = H(B), overlap = I(A;B), each crescent = the uncertainty left after seeing the other's bit. Bottom: the curve 1 − h(q) and the point computed from the table.</li><li>Press ▶: random bits go through the channel and fill the 2×2 table; the I(A;B) computed from the table (orange dot) settles on the curve.</li><li>Raise q: the circles move apart and the crescents grow; at q = ½ they no longer overlap.</li><li>Set q = 0.02 and compare the overlap with the 0.859 bit of example 1.</li></ol></div>
     <div class="ctl">
       <label>error probability q <input type="range" id="iCq" min="0" max="0.5" step="0.0005" value="0.02"><output id="oCq"></output></label>
       <button type="button" id="bCplay" aria-pressed="false">▶ Send bits</button>
       <button type="button" id="bCreset">Clear counts</button>
     </div>
-    <canvas id="cvC" aria-label="Binary symmetric channel: the channel diagram with the 2 by 2 count table, entropy circles whose overlap is the mutual information, and the curve 1 minus h(q) with the simulated estimate"></canvas>
+    <canvas id="cvC" aria-label="Binary symmetric channel: channel diagram and 2×2 count table, entropy circles whose overlap is the mutual information and whose crescents are the conditional entropies, the curve 1 − h(q) with the simulated value"></canvas>
     <div class="read" id="rC" aria-live="polite"></div>
     <p class="note">The circles are drawn with areas proportional to the entropies.</p>
   </div>
-  <p class="key"><b>One line to remember.</b> H = −Σ p log₂ p; for a key with error rate q, Alice and Bob share I<sub>AB</sub> = 1 − h(q) bit per bit (0.859 for q = 2%).</p>
+  <p class="key"><b>One line to remember.</b> H = −Σ p log₂ p. For a key with error rate q, Alice and Bob share I<sub>AB</sub> = 1 − h(q) bit per bit (0.859 for q = 2%), and correcting the errors costs at least h(q) public bits per bit.</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
-  <h2 data-short="The I/R graph"><span class="no">7</span>Mutual information with intercept-resend: the graph, step by step</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>If Eve intercepts part of the photons, how much does she learn, how much do Alice and Bob lose, and when can they still make a secret key?</p></div>
+  <h2 data-short="The I/R graph"><span class="no">7</span>Intercept-resend and mutual information: the graph, step by step</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If Eve intercepts some of the photons, how much does she learn, how much do Alice and Bob lose, and up to what point can they still make a secret key?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>I/R</dt><dd><b>intercept-resend</b>: Eve measures a photon in a random basis with a receiver like Bob's and sends Bob a new photon in the state she found (chapter 11 §5).</dd>
-    <dt>f</dt><dd>Fraction of the photons Eve intercepts (0 to 1).</dd>
-    <dt>I<sub>AB</sub>, I<sub>AE</sub></dt><dd>Mutual information between Alice and Bob, and between Alice and Eve, in bits per sifted bit.</dd>
-    <dt>Csiszár–Körner</dt><dd>Theorem (1978): with one-way public discussion, a secret key can be distilled at a rate of at least I<sub>AB</sub> − I<sub>AE</sub> whenever this is positive.</dd>
+    <dt>I/R</dt><dd><b>intercept-resend</b>: Eve measures a photon in a random basis and sends Bob a new photon in the state she found (chapter 11 §5, the branch figure in §2 ④).</dd>
+    <dt>f</dt><dd>Fraction of photons Eve intercepts (0–1). f = 1 means all of them.</dd>
+    <dt>I<sub>AB</sub>, I<sub>AE</sub></dt><dd>Mutual information (§6) between Alice and Bob, and between Alice and Eve, in bits per sifted bit.</dd>
+    <dt>erasure channel</dt><dd>A channel that either delivers the bit exactly or marks it "unknown (?)". It never delivers a wrong value. If the fraction of "?" is e, then I = 1 − e.</dd>
+    <dt>one-way public discussion</dt><dd>Only Alice sends information over the public channel; Bob does not reply.</dd>
+    <dt>Csiszár–Körner</dt><dd>Theorem (1978): with one-way public discussion, if I<sub>AB</sub> − I<sub>AE</sub> is positive, at least that many secret bits per bit can be distilled.</dd>
   </dl></div>
-  <div class="eq" data-tex="q = \frac{f}{4}, \qquad \Cr{I_{AE}} = \frac{f}{2} = 2q, \qquad \Cb{I_{AB}} = 1 - h(q), \qquad \text{secret key possible} \iff \Cg{I_{AB} - I_{AE}} > 0 \iff q < 17.05\%"></div>
-  <p class="say">In words: look only at the sifted bits (Alice and Bob used the same basis). Eve intercepts a fraction f. On an intercepted photon she picks the right basis half the time: then she learns the bit exactly and resends the right state, so Bob gets no error. The other half she picks the wrong basis: her result is a coin flip (no information), and her new photon gives Bob a wrong bit half the time. So Bob's error rate is q = f × ½ × ½ = f/4, and Eve knows f × ½ = f/2 of the bits exactly: I<sub>AE</sub> = 2q. The graph puts both on one picture against q. Its lesson: at full intercept-resend (q = 25%) Eve knows more than Bob (0.5 > 0.19), so no secret key can be made, and the two lines cross at q = 17.05%.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: why Eve has 0.5 bit and not 0.19</p>
-    <div class="eq" data-tex="f = 1:\quad q = 25\%,\quad \Cb{I_{AB}} = 1 - h(0.25) = 0.189, \quad \Cr{I_{AE}} = \underbrace{\tfrac12 \times 1}_{\text{right basis: exact}} + \underbrace{\tfrac12 \times 0}_{\text{wrong basis: known useless}} = 0.5"></div>
-    <div class="eq" data-tex="\text{or with entropies: } H(A|E) = \tfrac12 \times \underbrace{0}_{\text{no doubt left}} + \tfrac12 \times \underbrace{1}_{\text{a full bit of doubt}} = 0.5 \;\Rightarrow\; \Cr{I_{AE}} = H(A) - H(A|E) = 1 - 0.5 = 0.5 \quad (\text{for any } f:\ H(A|E) = 1 - \tfrac{f}{2})"></div>
-    <div class="mean"><b>→ Meaning.</b> During sifting Alice announces her bases in public. Eve compares them with her own and learns which of her bits are exact and which are worthless. Her channel is an erasure channel, not a symmetric one. If she could not tell her good bits from her bad ones, her bits would agree with Alice's 75% of the time, and a BSC with 25% errors gives only 1 − h(0.25) = 0.19 bit.</div>
+
+  <p class="say"><b>① The situation.</b> Only the sifted bits count (those where Alice and Bob used the same basis). Eve intercepts a fraction f of the photons and treats each as in the branch figure of §2 ④: she measures in a random basis and sends Bob the state she found. The other 1 − f she leaves alone. Equipment noise is set to zero here (every error is Eve's).</p>
+  <p class="say"><b>② Bob's errors.</b> On half of the intercepted photons Eve picks the wrong basis, and then Bob is wrong half of the time. So q = f × ½ × ½ = f/4. If she intercepts everything (f = 1), q = 25%.</p>
+  <p class="say"><b>③ What Eve knows.</b> On half of the intercepted photons Eve picks the right basis and knows the bit exactly: a fraction f/2 of the sifted bits. On the rest her result is a coin flip. The important point: during sifting Alice announces her bases in public, so Eve compares them with her own and <b>knows which of her bits are exact and which are useless</b>. Her channel is therefore not a BSC that mixes in wrong values, but an erasure channel that gives right bits and "?" marks: I<sub>AE</sub> = f/2 = 2q.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 236" role="img" aria-label="Two channels compared. Left, BSC: 0 and 1 flip with probability q and the receiver does not know which bits are wrong, I = 1 − h(q). Right, erasure channel: a bit arrives unchanged or becomes a question mark with probability e, I = 1 − e" style="font-family: var(--sans);">
+      <text x="16" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">BSC (error probability q)</text>
+      <text x="410" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">erasure channel ("?" with probability e)</text>
+      <path d="M70 66L290 66M70 156L290 156" stroke="var(--ok)" stroke-width="5" fill="none"/><path d="M70 66L290 156M70 156L290 66" stroke="var(--fa)" stroke-width="2" fill="none"/>
+      <circle cx="60" cy="66" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="71" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="60" cy="156" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="161" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <circle cx="300" cy="66" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="300" y="71" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="300" cy="156" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="300" y="161" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <text x="60" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">sent</text><text x="300" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">received</text>
+      <text x="180" y="58" font-size="11.5" text-anchor="middle" fill="var(--ok)">1 − q</text><text x="180" y="100" font-size="11.5" text-anchor="middle" fill="var(--fa)">q</text>
+      <text x="16" y="194" font-size="11.5" fill="var(--ink)">the receiver does not know which bits are wrong</text>
+      <text x="16" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = 1 − h(q):  q = 25% → 0.19 bit</text>
+      <path d="M466 56L686 40M466 166L686 192" stroke="var(--ok)" stroke-width="4" fill="none"/><path d="M466 56L686 116M466 166L686 116" stroke="var(--muted)" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
+      <circle cx="456" cy="56" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="61" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="456" cy="166" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="171" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <circle cx="696" cy="40" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="696" y="45" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="696" cy="116" r="13" fill="var(--wash)" stroke="var(--muted)"/><text x="696" y="121" font-size="13" text-anchor="middle" fill="var(--muted)">?</text>
+      <circle cx="696" cy="192" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="696" y="197" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <text x="560" y="36" font-size="11.5" text-anchor="middle" fill="var(--ok)">1 − e</text><text x="560" y="117" font-size="12" fill="var(--muted)">e</text>
+      <text x="716" y="121" font-size="11" fill="var(--muted)">unknown</text>
+      <text x="410" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = 1 − e:  Eve, f = 1 → e = ½ → 0.5 bit</text>
+      <path d="M392 34V220" stroke="var(--line)" stroke-width="1"/>
+    </svg>
   </div>
+  <div class="calc">
+    <p class="h">EXAMPLE 1: full interception (f = 1): why Eve has 0.5 bit, not 0.19</p>
+    <div class="eq" data-tex="\begin{gathered} f = 1:\quad q = 25\%,\qquad \Cb{I_{AB}} = 1 - h(0.25) = 0.189 \\ \Cr{I_{AE}} = \underbrace{\tfrac12 \times 1}_{\text{right basis: exact}} + \underbrace{\tfrac12 \times 0}_{\text{wrong basis: ?}} = 0.5 \end{gathered}"></div>
+    <div class="eq" data-tex="\begin{gathered} \text{with entropies:} \\ H(A|E) = \tfrac12 \times \underbrace{0}_{\text{no doubt left}} + \tfrac12 \times \underbrace{1}_{\text{full bit unknown}} = 0.5 \\ \Rightarrow\; \Cr{I_{AE}} = H(A) - H(A|E) = 1 - 0.5 = 0.5 \\ (\text{for any } f:\ H(A|E) = 1 - \tfrac{f}{2}) \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Eve's bits agree with Alice's 75% of the time. If she did not know which ones are right, that would be a BSC with 25% errors, worth only 1 − h(0.25) = 0.19 bit. Thanks to the basis announcement she can pick out the right half, so she knows 0.5 bit. Bob has only 0.19 bit, so Eve knows more than Bob.</div>
+  </div>
+  <p class="say"><b>④ When a secret key is possible.</b> The Csiszár–Körner theorem: if I<sub>AB</sub> &gt; I<sub>AE</sub>, that is, if Bob knows more about Alice's bits than Eve does, Alice and Bob can distill at least I<sub>AB</sub> − I<sub>AE</sub> secret bits per bit with one-way public discussion. The tools are error correction and privacy amplification (§9). If Eve knows more than Bob, these tools cannot shake her off.</p>
+  <p class="say"><b>⑤ Where the two lines meet.</b> I<sub>AB</sub> = 1 − h(q) falls as q grows and I<sub>AE</sub> = 2q rises. The q where they are equal, 1 − h(q) = 2q, cannot be solved by hand, so it is solved numerically (bisection: halving an interval again and again): q = 17.05% (f = 68.2%, I = 0.341). This is the limit <b>against an intercept-resend Eve</b>. A cleverer Eve knows more at the same q and meets the curve earlier (§8).</p>
+  <div class="eq" data-tex="\begin{gathered} q = \frac{f}{4}, \qquad \Cr{I_{AE}} = \frac{f}{2} = 2q, \qquad \Cb{I_{AB}} = 1 - h(q) \\ \text{secret key possible} \iff \Cg{I_{AB} - I_{AE}} > 0 \\ \iff q < 17.05\% \quad (\text{against an intercept-resend Eve}) \end{gathered}"></div>
   <div class="stage">
-    <div class="guide"><p class="tag">HOW THE GRAPH IS DRAWN (step through it)</p><ol class="try"><li>Step 1 → 6 builds the graph one piece at a time; the text under the graph explains each step.</li><li>From step 3 on, move f: Eve's point (red) and the Alice–Bob point (blue) move together at q = f/4.</li><li>Step 6 adds two example keys, q = 2% and q = 20%.</li></ol></div>
+    <div class="guide"><p class="tag">HOW THE GRAPH IS BUILT (click the steps)</p><ol class="try"><li>Steps 1 → 6 build the graph one piece at a time; the text under the graph explains each step. The horizontal axis is the error q that Alice and Bob measure; the vertical axis is the information (bits) in one sifted bit.</li><li>Blue curve = Alice–Bob (I<sub>AB</sub>), red dashed line = intercept-resend Eve (I<sub>AE</sub>). From step 3 on, move f: Eve's red square and the blue Alice–Bob square move together at q = f/4; the vertical line between them is green when a key is possible and red when it is not.</li><li>Step 6 adds two example keys, q = 2% and q = 20%.</li></ol></div>
     <div class="ctl">
-      <div class="seg" id="gRstep"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 axes</button><button type="button" data-v="2" aria-pressed="false">2 Alice–Bob</button><button type="button" data-v="3" aria-pressed="false">3 Eve</button><button type="button" data-v="4" aria-pressed="false">4 why 0.5</button><button type="button" data-v="5" aria-pressed="false">5 crossing</button><button type="button" data-v="6" aria-pressed="true">6 examples</button></div>
+      <div class="seg" id="gRstep"><span>step</span><button type="button" data-v="1" aria-pressed="true">1 axes</button><button type="button" data-v="2" aria-pressed="false">2 Alice–Bob</button><button type="button" data-v="3" aria-pressed="false">3 Eve</button><button type="button" data-v="4" aria-pressed="false">4 why 0.5</button><button type="button" data-v="5" aria-pressed="false">5 crossing</button><button type="button" data-v="6" aria-pressed="false">6 examples</button></div>
       <label>intercepted fraction f <input type="range" id="iRf" min="0" max="1" step="0.01" value="1"><output id="oRf"></output></label>
     </div>
-    <canvas id="cvR" aria-label="Mutual information in bits versus error probability q: the Alice-Bob curve 1 minus h(q), Eve's intercept-resend line 2q up to q equals 25 percent, the crossing at 17 percent and two example keys"></canvas>
+    <canvas id="cvR" aria-label="Mutual information versus error probability q: the Alice–Bob curve 1 − h(q), Eve's intercept-resend line 2q up to q = 25%, the 17% crossing and two example keys"></canvas>
     <div class="read" id="rR" aria-live="polite"></div>
   </div>
-  <p class="say">Each point of the dashed line is an average over many photons. The simulation below makes those points from single photons, as a receiver would see them if Eve sat on the fiber: random bits and bases for Alice, a random basis for Eve on a fraction f of the photons, a random basis for Bob, then sifting and counting.</p>
+  <p class="say"><b>⑥ Checking it photon by photon.</b> The red dashed line in the graph above (I<sub>AE</sub> = 2q) is an average over very many photons. The simulation below builds that point photon by photon: Alice's random bit and basis, Eve's random basis on a fraction f of the photons, Bob's random basis, then sifting and counting. The more photons are counted, the closer the measured point gets to the dashed line.</p>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶ with f = 1: the error count heads to 25% and Eve's known bits to 50% of the sifted key.</li><li>Watch the table: an error (red) can only happen on a row where Eve used the wrong basis.</li><li>Set f = 0.3 and run again: the measured point lands on the dashed line at q ≈ 7.5%, I<sub>AE</sub> ≈ 0.15.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The table on the left shows the last 10 photons: Alice's polarization and bit, what Eve resent (green = same basis as Alice, red = other basis, — = not intercepted), Bob's basis and bit, whether the bit survived sifting, whether it is an error, and whether Eve knows it exactly. The graph on the right: blue curve = 1 − h(q), red dashed line = the I/R theory line 2q, red square = (q, fraction Eve knows) measured from the counts so far, blue square = 1 − h(q) at that q. The cross on the square is ±1σ (the statistical error from the number of photons counted, the same formula as the σ of §2).</li><li>At f = 1 press ▶: the error rate goes to 25% and the bits Eve knows to 50% of the sifted key.</li><li>Look at the table: errors (red) appear only in rows where Eve used the wrong basis.</li><li>Set f = 0.3 and run again: the measured point lands on the dashed line at q ≈ 7.5%, I<sub>AE</sub> ≈ 0.15.</li></ol></div>
     <div class="ctl">
       <label>intercepted fraction f <input type="range" id="iMf" min="0" max="1" step="0.01" value="1"><output id="oMf"></output></label>
       <button type="button" id="bMplay" aria-pressed="false">▶ Send photons</button>
-      <button type="button" id="bMreset">Reset</button>
+      <button type="button" id="bMreset">Start over</button>
     </div>
-    <canvas id="cvM" aria-label="Photon by photon: a table of the latest photons with Alice's, Eve's and Bob's bases and bits, and the measured error rate and Eve's known fraction on the mutual-information graph"></canvas>
+    <canvas id="cvM" aria-label="Photon by photon: a table of the latest photons with the Alice, Eve and Bob bases and bits, and the measured error rate and fraction Eve knows on the mutual-information graph, with ±1σ crosses"></canvas>
     <div class="read" id="rM" aria-live="polite"></div>
   </div>
-  <p class="key"><b>One line to remember.</b> Intercept-resend: q = f/4 and I<sub>AE</sub> = 2q, because Eve learns which of her bits are good. A key needs I<sub>AB</sub> = 1 − h(q) &gt; I<sub>AE</sub>: q &lt; 17%.</p>
+  <p class="key"><b>One line to remember.</b> Intercept-resend: q = f/4 and I<sub>AE</sub> = 2q (the basis announcement tells Eve which of her bits are right: an erasure channel). A key needs I<sub>AB</sub> = 1 − h(q) &gt; I<sub>AE</sub>: q &lt; 17% against this Eve.</p>
 </section>
 
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="Can Eve do better?"><span class="no">8</span>Can Eve do better? The 14.6% and 11% limits</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>Intercept-resend is crude. With the best quantum tools, how much can Eve learn for a given error rate, and where do the textbook limits 14.6% and 11% come from?</p></div>
+  <div class="ask"><p class="tag">QUESTION</p><p>Intercept-resend is a crude attack. With the best quantum tools, how much can Eve learn at a given error rate? Where do the textbook limits of 14.6% and 11% come from, and is the class program's 13% alarm (§2 ⑤) safe?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>probe</dt><dd>Eve's own quantum system. A unitary U entangles it with each photon; she measures it later (U is "a cloning machine": imperfect copies).</dd>
-    <dt>Pe<sub>B</sub>, Pe<sub>E</sub></dt><dd>Probability of error of Bob, and of Eve when she guesses Alice's bit.</dd>
-    <dt>individual attack</dt><dd>One probe per photon, each measured on its own after the bases are announced.</dd>
-    <dt>coherent attack</dt><dd>Eve stores the probes of many photons and measures them together on a quantum computer (also called collective when the probes start independent).</dd>
+    <dt>Z, X basis</dt><dd>Z = the + basis (H/V), X = the × basis (D/A) (chapter 11 §3).</dd>
+    <dt>probe</dt><dd>Eve's own small quantum system. She lets it interact with the photon, keeps it and measures it later.</dd>
+    <dt>unitary U</dt><dd>A reversible transformation of a quantum system (chapter 11 §4). Here it acts on photon + probe.</dd>
+    <dt>entangle</dt><dd>To link two systems so that their states can no longer be written separately: measuring the probe then tells something about the photon (chapter 11 §4).</dd>
+    <dt>copier</dt><dd>A U that moves the photon's information into the probe: an imperfect copying machine (a perfect one is forbidden by the no-cloning theorem, chapter 11 §4).</dd>
+    <dt>Pe<sub>B</sub>, Pe<sub>E</sub></dt><dd>Bob's error probability (= q), and the probability that Eve guesses Alice's bit wrong from her probe.</dd>
+    <dt>Haar random</dt><dd>A way to pick a unitary uniformly from all possible unitaries (no preferred direction).</dd>
+    <dt>Helstrom measurement</dt><dd>The best measurement to tell two quantum states apart: it has the smallest probability of error.</dd>
   </dl></div>
-  <div class="eq" data-tex="\begin{gathered} \left(Pe_{B,Z} - \tfrac12\right)^2 + \left(Pe_{E,X} - \tfrac12\right)^2 \le \tfrac14 \;\Rightarrow\; Pe_E^{\,\text{best}} = \tfrac12 - \sqrt{Pe_B\,(1 - Pe_B)}, \qquad \Cv{I_{AE}^{\text{opt}}} = 1 - h\!\left(Pe_E^{\,\text{best}}\right) \\ \text{coherent attacks: } \Cb{I_{AB}} + \Co{I_{AE}} \le 1 \;\Rightarrow\; \Co{I_{AE}^{\text{coh}}} = h(q), \qquad r = \Cg{I_{AB} - I_{AE}} = 1 - 2h(q) \\ \text{key possible while } q < 17.05\%\ (\text{I/R}), \quad 14.64\%\ (\text{best individual}), \quad 11.00\%\ (\text{coherent}) \end{gathered}"></div>
-  <p class="say">In words: Eve's best individual attack is a quantum copier: a unitary U puts the photon and her probe into an entangled state, Bob gets the photon, Eve keeps the probe. The first line is an uncertainty principle for copying, made quantitative (Fuchs et al., 1997). Bob's errors when he measures Z-basis states and Eve's errors on X-basis states cannot both be small: if Bob sees no errors, Eve's guess is a coin flip, and the best copiers sit exactly on the circle. Model both links as symmetric binary channels and the circle gives Eve's information, the violet curve. It crosses Alice–Bob's curve at q = (2 − √2)/4 = 14.6%. If Eve can store all her probes and process them together, the limit becomes I<sub>AE</sub> + I<sub>AB</sub> ≤ 1: a simple result with a very hard proof (Shor and Preskill, 2000). With I<sub>AB</sub> = 1 − h(q) it leaves Eve up to h(q), and the key rate 1 − 2h(q) reaches 0 at 11%. That is the formula of §9.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: is an alarm at 13% safe?</p>
-    <div class="eq" data-tex="q = 13\%:\quad \Cb{I_{AB}} = 0.443, \qquad \Cr{I_{AE}^{\text{I/R}}} = 0.26, \qquad \Cv{I_{AE}^{\text{opt}}} = 0.357, \qquad \Co{I_{AE}^{\text{coh}}} = h(0.13) = 0.557"></div>
-    <div class="mean"><b>→ Meaning.</b> At 13% a key is still possible against intercept-resend (margin 0.18) and against the best individual attack (margin 0.09), but not against coherent attacks (0.557 &gt; 0.443). Security against everything needs q &lt; 11%. A key with q = 2% is far below every limit: even against coherent attacks r = 1 − 2h(0.02) = 0.72, about 7,170 secret bits from 10,000.</div>
-  </div>
+
+  <p class="say"><b>① The starting point.</b> §7: against an intercept-resend Eve a key is possible for q &lt; 17.05%. §2 ⑤: the class program stops when the sample's error rate is above 13%, a line drawn between the usual value (2%) and the value with full interception (26%) to catch intercept-resend. But if Eve does not measure the photons directly and uses cleverer quantum tools, she can learn more for the same error rate. Where is the limit then?</p>
+  <p class="say"><b>② Kinds of attack.</b> They differ in what Eve measures and when. Each row is stronger than the one above.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>attack</th><th>what Eve attaches to the photons</th><th>when and how she measures</th><th>key possible for</th></tr></thead>
+    <tbody>
+      <tr><td>intercept-resend</td><td>nothing (she measures the photon itself)</td><td>at once, photon by photon</td><td>q &lt; 17.05% (§7)</td></tr>
+      <tr><td>individual attack</td><td>one probe per photon</td><td>after the basis announcement, each probe separately</td><td>q &lt; 14.64% (③–⑤)</td></tr>
+      <tr><td>collective attack</td><td>one probe per photon</td><td>all probes together (quantum computer)</td><td>q &lt; 11.00% (⑥)</td></tr>
+      <tr><td>coherent attack</td><td>one probe across many photons</td><td>all together</td><td>q &lt; 11.00% (⑥)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say"><b>③ The best individual attack: a quantum copier.</b> A unitary U entangles the photon with the probe; Bob gets the photon, Eve keeps the probe. Eve waits for the basis announcement and then measures the probe in the best way (Helstrom). The two errors cannot both be small (Fuchs et al., 1997): the error Pe<sub>B,Z</sub> Bob sees on Z-basis states and the error Pe<sub>E,X</sub> Eve makes guessing X-basis bits must lie inside the circle below. Why Z and X go together: if U, for example, copies the photon's H/V into the probe, H/V photons are not disturbed and Pe<sub>B,Z</sub> = 0, but for D/A photons the probe ends up in the same state for D and for A, so Eve learns nothing about X bits (Pe<sub>E,X</sub> = ½). Gaining information in one basis disturbs the states of the other basis: this is no-cloning (chapter 11 §4) in numbers. In BB84 Alice mixes the two bases at random, so for an attack that treats both bases alike Pe<sub>B,Z</sub> = Pe<sub>B,X</sub> = Pe<sub>B</sub> = q.</p>
+  <div class="eq" data-tex="\left(Pe_{B,Z} - \tfrac12\right)^2 + \left(Pe_{E,X} - \tfrac12\right)^2 \le \tfrac14"></div>
+  <p class="say">In words: the point (Pe<sub>B,Z</sub>, Pe<sub>E,X</sub>) must lie inside the circle with centre (½, ½) and radius ½.</p>
+  <p class="say"><b>④ In the picture.</b> In the figure below the horizontal axis is Bob's error and the vertical axis is Eve's error. Eve would like the lower-left corner (hardly any errors for Bob while guessing well), but the red corner outside the circle is forbidden by quantum mechanics. One dot is one Eve machine (one randomly chosen U), and every dot stays inside the circle. The violet arc on the circle is the best copiers. The red dashed line is intercept-resend: intercepting a fraction f gives Pe<sub>B</sub> = f/4, and Eve's error when guessing every bit is ½ − f/4 = ½ − Pe<sub>B</sub>. That line always lies above the violet arc: for the same Bob error, a copier Eve guesses better.</p>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY (test the inequality with random U's)</p><ol class="try"><li>Press ▶: random unitaries U act on photon + probe; each dot is (Bob's error, Eve's best error) for one U. Every dot stays inside the circle.</li><li>Move Pe<sub>B</sub>: the violet point moves along the best-copier arc; intercept-resend (red line) always lies above it, so Eve can do better.</li><li>Read the largest value of the left side found so far: it creeps toward ¼ but never passes it.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY (testing the inequality with random U's)</p><ol class="try"><li>Press ▶: Haar-random unitaries U act on photon + probe. One blue dot is (Bob's error, Eve's best error) for one U. Every dot stays inside the circle.</li><li>Move Pe<sub>B</sub>: the violet dot slides along the arc of best copiers, and the red dot (intercept-resend at the same Pe<sub>B</sub>) is always above it.</li><li>Watch "largest left side" on the right: the largest (Pe<sub>B</sub> − ½)² + (Pe<sub>E</sub> − ½)² over the U's tried so far approaches ¼ but never passes it.</li></ol></div>
     <div class="ctl">
       <label><span>Bob's error Pe<sub>B</sub></span> <input type="range" id="iTd" min="0" max="0.5" step="0.001" value="0.1"><output id="oTd"></output></label>
       <button type="button" id="bTplay" aria-pressed="false">▶ Try random U</button>
       <button type="button" id="bTreset">Clear dots</button>
     </div>
-    <canvas id="cvT" aria-label="Error trade-off plane: Bob's error versus Eve's error, the circle of the uncertainty bound, dots from random unitaries, the best-copier arc and the intercept-resend line"></canvas>
+    <canvas id="cvT" aria-label="Error trade-off plane: Bob's error across, Eve's error up, the circle of the uncertainty inequality, the forbidden lower-left corner, dots from random unitaries, the arc of best copiers and the intercept-resend line"></canvas>
     <div class="read" id="rT" aria-live="polite"></div>
-    <p class="note">Random U: Haar-random 4 × 4 unitaries on photon ⊗ probe; Eve's error uses the best (Helstrom) measurement of her probe (C. A. Fuchs et al., Phys. Rev. A 56, 1163 (1997)).</p>
+    <p class="note">Random U: a Haar-random 4 × 4 unitary acting on photon ⊗ probe. Eve's error is for the best (Helstrom) reading of the probe after the basis announcement (C. A. Fuchs et al., Phys. Rev. A 56, 1163 (1997)).</p>
+  </div>
+  <p class="say"><b>⑤ Eve's information with the best copier, and 14.6%.</b> The best copiers lie on the edge of the circle. Solving the circle for Pe<sub>E</sub> gives the first line below. Unlike intercept-resend, a copier Eve does not know which of her guesses are right, so her channel is a BSC with error Pe<sub>E</sub>: I<sub>AE</sub> = 1 − h(Pe<sub>E</sub>).</p>
+  <div class="eq" data-tex="\begin{gathered} \left(Pe_E - \tfrac12\right)^2 = \tfrac14 - \left(Pe_B - \tfrac12\right)^2 = Pe_B(1 - Pe_B) \\ \Rightarrow\; Pe_E^{\,\text{best}} = \tfrac12 - \sqrt{Pe_B\,(1 - Pe_B)}, \qquad \Cv{I_{AE}^{\text{opt}}} = 1 - h\!\left(Pe_E^{\,\text{best}}\right) \end{gathered}"></div>
+  <div class="calc">
+    <p class="h">EXAMPLE 1: where it meets the Alice–Bob curve (two lines of algebra)</p>
+    <div class="eq" data-tex="\begin{gathered} 1 - h(q) = 1 - h(Pe_E) \;\Rightarrow\; q = Pe_E = \tfrac12 - \sqrt{q(1-q)} \\ \Rightarrow\; \left(\tfrac12 - q\right)^2 = q(1-q) \;\Rightarrow\; 2q^2 - 2q + \tfrac14 = 0 \\ \Rightarrow\; q = \frac{2 - \sqrt2}{4} = 14.64\% \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Equal entropies need equal errors (both below ½). Squaring and tidying gives a quadratic, and its smaller root is 14.64%. Against the best individual attack a key is possible only for q &lt; 14.64%.</div>
+  </div>
+  <p class="say"><b>⑥ The coherent attack and 11%.</b> If Eve can store all her probes and process them together, the limit becomes I<sub>AE</sub> + I<sub>AB</sub> ≤ 1: Eve can know at most what Bob is missing. A very simple result with very hard proofs (Shor and Preskill, 2000). With I<sub>AB</sub> = 1 − h(q), Eve may hold up to h(q), and the secret fraction r = I<sub>AB</sub> − I<sub>AE</sub> = 1 − 2h(q) reaches zero where h(q) = ½, solved numerically at q = 11.00%. This is the formula of §9.</p>
+  <div class="eq" data-tex="\begin{gathered} \Cb{I_{AB}} + \Co{I_{AE}} \le 1 \;\Rightarrow\; \Co{I_{AE}^{\text{coh}}} = 1 - I_{AB} = h(q) \\ r = \Cg{I_{AB} - I_{AE}} = 1 - 2h(q) \\ r = 0 \iff h(q) = \tfrac12 \;\Rightarrow\; q = 11.00\% \end{gathered}"></div>
+  <p class="say"><b>⑦ All on one line.</b> Putting every error value met so far on the q axis gives the picture below. Below 11% a key is possible against any Eve; between 11% and 17% only against weaker Eves; above 17% not even against an intercept-resend Eve.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 196" role="img" aria-label="Values on the q axis: 2% the class key, 11% the limit for all attacks, 13% the class alarm, 14.6% the best individual attack, 17.05% intercept-resend, 25% full interception, 26% with 2% noise" style="font-family: var(--sans);">
+      <rect x="40" y="92" width="256.7" height="14" fill="var(--okwash)" stroke="var(--ok)"/>
+      <rect x="296.7" y="92" width="141.1" height="14" fill="var(--wash)" stroke="var(--line)"/>
+      <rect x="437.8" y="92" width="302.2" height="14" fill="var(--surface)" stroke="var(--fa)"/>
+      <text x="168" y="20" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--ok)">key possible against any Eve</text>
+      <text x="367" y="20" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--muted)">weaker Eves only</text>
+      <text x="589" y="20" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--fa)">not even against I/R</text>
+      <path d="M40 106H740" stroke="var(--ink)" stroke-width="1.4"/>
+      <g font-size="10" fill="var(--muted)" text-anchor="middle"><text x="40" y="120">0%</text><text x="156.7" y="120">5%</text><text x="273.3" y="120">10%</text><text x="390" y="120">15%</text><text x="506.7" y="120">20%</text><text x="623.3" y="120">25%</text><text x="740" y="120">30%</text></g>
+      <g stroke-width="2"><path d="M86.7 92V140" stroke="var(--ok)"/><path d="M296.7 46V92" stroke="var(--miss)"/><path d="M343.3 106V140" stroke="var(--ink)" stroke-dasharray="4 3"/><path d="M381.6 68V92" stroke="var(--vio)"/><path d="M437.8 106V162" stroke="var(--fa)"/><path d="M623.3 46V92" stroke="var(--fa)"/><path d="M646.7 106V140" stroke="var(--fa)"/></g>
+      <text x="60" y="152" font-size="11" fill="var(--ok)" font-weight="700">2%: class key, r = 0.72</text>
+      <text x="296.7" y="42" font-size="11" text-anchor="middle" fill="var(--miss)" font-weight="700">11.00%: limit for all attacks (⑥)</text>
+      <text x="343.3" y="152" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">13%: class alarm (§2 ⑤)</text>
+      <text x="386" y="66" font-size="11" fill="var(--vio)" font-weight="700">14.64%: best individual (⑤)</text>
+      <text x="441" y="176" font-size="11" fill="var(--fa)" font-weight="700">17.05%: intercept-resend (§7)</text>
+      <text x="623.3" y="42" font-size="11" text-anchor="middle" fill="var(--fa)" font-weight="700">25%: full interception</text>
+      <text x="665" y="152" font-size="11" text-anchor="middle" fill="var(--fa)">26%: + 2% noise</text>
+    </svg>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE 2: is an alarm at 13% safe?</p>
+    <div class="eq" data-tex="\begin{gathered} q = 13\%:\quad \Cb{I_{AB}} = 1 - h(0.13) = 0.443 \\ \Cr{I_{AE}^{\text{I/R}}} = 2q = 0.26, \qquad \Cv{I_{AE}^{\text{opt}}} = 0.357 \\ \Co{I_{AE}^{\text{coh}}} = h(0.13) = 0.557 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> At 13% a key is still possible against intercept-resend (margin 0.443 − 0.26 = 0.18) and against the best individual attack (margin 0.09), but not against a coherent attack (0.557 &gt; 0.443). So the 13% alarm is enough to catch an Eve who intercepts everything (26%), but if the error rate comes out between 11% and 13% the alarm stays silent although a strong Eve could know the whole key. The real rule is therefore not a single alarm line: compute r = 1 − 2h(q) from the q measured on the sample, <b>keep a key only if r &gt; 0 (q &lt; 11%)</b>, and let r set how much to keep (§9). The class key with q = 2% has r = 1 − 2h(0.02) = 0.72 and is safe against every attack.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Turn the three Eves on and off: each crosses the blue curve at its own limit (17.05%, 14.64%, 11.00%).</li><li>Move q to 13% (an alarm level): only the coherent Eve is above the blue curve.</li><li>Move q to 2%: the margin to each Eve is the secret fraction against that attack.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The graph has q across and information per sifted bit up. Blue curve = Alice–Bob (I<sub>AB</sub>); the other three = I<sub>AE</sub> for the three Eves. A key is possible against an Eve only where her curve is below the blue one.</li><li>Turn the three Eves on and off: each meets the blue curve at her own limit (17.05%, 14.64%, 11.00%).</li><li>Move q to 13% (the class alarm): only the coherent Eve is above the blue curve.</li><li>Move q to 2%: the gap between the blue curve and each Eve curve is the secret fraction against that attack.</li></ol></div>
     <div class="ctl">
       <label>error probability q <input type="range" id="iAq" min="0" max="0.5" step="0.0005" value="0.13"><output id="oAq"></output></label>
       <div class="seg" id="gA"><span>Eve</span><button type="button" data-v="ir" aria-pressed="true">intercept-resend</button><button type="button" data-v="opt" aria-pressed="true">best individual</button><button type="button" data-v="coh" aria-pressed="true">coherent</button></div>
     </div>
-    <canvas id="cvA" aria-label="Mutual information versus q: Alice-Bob curve and three Eve curves (intercept-resend, best individual attack, coherent attack) with their crossing points, a 13 percent alarm and a 2 percent example"></canvas>
+    <canvas id="cvA" aria-label="Mutual information versus q: the Alice–Bob curve and three Eve curves (intercept-resend, best individual attack, coherent attack), their crossings, the 13% class alarm and the 2% example"></canvas>
     <div class="read" id="rA" aria-live="polite"></div>
   </div>
-  <p class="key"><b>One line to remember.</b> Better Eves cross the Alice–Bob curve earlier: 17% (intercept-resend), 14.6% (best individual), 11% (coherent). Below 11% the key rate 1 − 2h(q) is positive whatever Eve does.</p>
+  <p class="key"><b>One line to remember.</b> The stronger the Eve, the earlier she meets the Alice–Bob curve: 17% (intercept-resend), 14.6% (best individual), 11% (coherent). Below 11% the key fraction 1 − 2h(q) is positive whatever Eve does, so the rule for keeping a key is r &gt; 0 (q &lt; 11%), not the 13% alarm.</p>
 </section>
 
 <!-- 9 -->
 <section id="s9">
-  <h2 data-short="Real QKD systems"><span class="no">9</span>What a real QKD system adds</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>A corrected key decrypts perfectly. How much of it would a real system call secret?</p></div>
+  <h2 data-short="Real QKD systems"><span class="no">9</span>What real QKD systems add</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The key corrected in §4 decrypts text almost perfectly (about p² errors left). Are all of its bits secret, then? How much of it would a real system call secret?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>h(Q)</dt><dd>Binary entropy, −Q log₂Q − (1−Q) log₂(1−Q): bits of information per bit at error rate Q.</dd>
-    <dt>PA</dt><dd><b>privacy amplification</b>: hashing the key into a shorter one that Eve knows nothing about.</dd>
-    <dt>Cascade, LDPC</dt><dd>Error-correction methods that leak close to the minimum h(Q) per bit.</dd>
+    <dt>q, h(q)</dt><dd>q is the error rate of the sifted key (§6); h(q) = −q log₂q − (1−q) log₂(1−q) is the binary entropy (§6).</dd>
+    <dt>hash</dt><dd>A function that shrinks a long bit string to a shorter one by a fixed rule. The XOR pair of §4 is the simplest example: two bits → one bit.</dd>
+    <dt>PA</dt><dd><b>privacy amplification</b>: hashing the key into a shorter key about which Eve knows almost nothing.</dd>
+    <dt>Cascade, LDPC</dt><dd>Error-correction methods that leak little more than the minimum h(q) per bit.</dd>
+    <dt>κ</dt><dd>(kappa) The fraction of key bits Eve knows exactly.</dd>
+    <dt>authentication</dt><dd>Checking that a public-channel message really comes from Alice (or Bob) and was not changed on the way. Done with a short secret key shared in advance.</dd>
+    <dt>PNS, decoy state</dt><dd>Photon-number splitting: when a pulse holds two or more photons, Eve takes one off. Decoy states: pulses of other intensities mixed in to expose that attack (chapter 11 §6).</dd>
   </dl></div>
-  <div class="eq" data-tex="r = 1 - \underbrace{h(Q)}_{\text{error correction}} - \underbrace{h(Q)}_{\text{privacy amplification}} = 1 - 2h(Q) \quad (\text{BB84, Shor–Preskill}), \qquad r = 0 \text{ at } Q \approx 11\%"></div>
-  <p class="say">In words: this is §8 put to work: r = I<sub>AB</sub> − I<sub>AE</sub> with I<sub>AB</sub> = 1 − h(Q) and the most Eve can know, h(Q). Error correction tells Eve about h(Q) bits per key bit, and errors also bound what Eve may have learned on the line. Privacy amplification hashes both away. What remains is the secret fraction r. The simple XOR correction of §4 publishes one parity per pair, so at most one bit per kept pair stays secret, and without PA even that is not guaranteed. Real systems also authenticate the public channel, use true random numbers (not a repeating pattern), and use decoy states against photon-number splitting (chapter 11 §6).</p>
+
+  <p class="say"><b>① Two things that shrink the key.</b> What Eve can know about one bit (1 bit) of the corrected key comes from two places. (a) Error correction: fixing the errors needs at least h(q) public bits per bit (§6 ④), and Eve hears them too. (b) The channel: what Eve can learn from the photons themselves. By §8 ⑥ even the strongest Eve knows at most h(q) per bit.</p>
+  <p class="say"><b>② Privacy amplification removes both.</b> Alice and Bob shrink their key with the same hash. If the length is cut by Eve's possible share, Eve's knowledge of the new key is almost zero (the XOR example in ③). The length that is left is the secret fraction r: the r = I<sub>AB</sub> − I<sub>AE</sub> of §7 and §8 written as an actual length.</p>
+  <div class="eq" data-tex="\begin{gathered} r = 1 - \underbrace{h(q)}_{\text{(a) revealed by error correction}} - \underbrace{h(q)}_{\text{(b) Eve, from the channel}} \\ = 1 - 2h(q) \quad (\text{BB84, Shor–Preskill}), \qquad r = 0 \text{ at } q \approx 11\% \end{gathered}"></div>
   <div class="calc">
-    <p class="h">EXAMPLE: a 10,000-bit key with Q = 2%</p>
-    <div class="eq" data-tex="Q = 0.02 \Rightarrow h = 0.141 \Rightarrow r = 0.717 \;\Rightarrow\; 0.717 \times 10{,}000 \approx 7{,}170 \text{ secret bits (ideal, long-key limit)}"></div>
-    <div class="mean"><b>→ Meaning.</b> Even a careful real system keeps about 7,170 of the 10,000 bits. After the XOR correction of §4 (one public parity per kept pair) at most one bit per kept pair is secret, before PA. A key with Q above 11% gives r = 0: no secret key at all.</div>
+    <p class="h">EXAMPLE 1: a 10,000-bit key with q = 2%</p>
+    <div class="eq" data-tex="\begin{gathered} q = 0.02 \Rightarrow h(q) = 0.141 \\ 1 = \underbrace{0.141}_{\text{(a)}} + \underbrace{0.141}_{\text{(b)}} + \underbrace{0.717}_{r} \\ 0.717 \times 10{,}000 \approx 7{,}170 \text{ secret bits} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> About 7,170 of the 10,000 bits are secret. That is the theoretical maximum for a very long key. A real system keeps somewhat fewer: its error correction reveals a little more than h(q) (typically 10–20% more), and a finite key needs an extra statistical margin. The simple XOR correction of §4 reveals one parity per kept pair, so before PA each pair holds at most one secret bit. A key with q above 11% has r = 0: no secret key at all.</div>
+  </div>
+  <p class="say"><b>③ The simplest privacy amplification: XOR pairs.</b> After error correction the two keys are equal, but suppose Eve knows a fraction κ of the bits exactly. For each new pair (a₁, a₂) keep only a₁ ⊕ a₂ and drop the two bits. Eve knows the XOR only if she knows both bits; if she misses either one, the XOR is a coin flip to her. So she knows the new bit with probability κ².</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 240" role="img" aria-label="A 2×2 square whose areas are probabilities: whether Eve knows (κ) or does not know (1 − κ) the first and the second bit. Only the small cell where she knows both gives her the XOR, area κ²" style="font-family: var(--sans);">
+      <text x="240" y="16" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">second bit a₂: Eve</text>
+      <text x="159" y="34" font-size="10.5" text-anchor="middle" fill="var(--fa)">knows</text><text x="249" y="34" font-size="10.5" text-anchor="middle" fill="var(--muted)">does not (1 − κ)</text>
+      <text x="40" y="28" font-size="11.5" fill="var(--ink)" font-weight="700">first bit a₁:</text><text x="40" y="44" font-size="11.5" fill="var(--ink)" font-weight="700">Eve</text>
+      <text x="142" y="53" font-size="10.5" text-anchor="end" fill="var(--fa)">knows</text><text x="142" y="139" font-size="10.5" text-anchor="end" fill="var(--muted)">does not</text><text x="142" y="154" font-size="10.5" text-anchor="end" fill="var(--muted)">(1 − κ)</text>
+      <rect x="150" y="40" width="180" height="180" fill="var(--wash)" stroke="var(--line)"/>
+      <path d="M168 40V220M150 58H330" stroke="var(--line)" stroke-width="1"/>
+      <rect x="150" y="40" width="18" height="18" fill="var(--fa)" opacity="0.85"/>
+      <path d="M168 49H352" stroke="var(--fa)" stroke-width="1.2"/>
+      <text x="356" y="53" font-size="11.5" fill="var(--fa)" font-weight="700">knows both: Eve knows a₁ ⊕ a₂, area κ × κ = κ²</text>
+      <text x="240" y="146" font-size="11" text-anchor="middle" fill="var(--muted)">the rest: misses at least one</text><text x="240" y="162" font-size="11" text-anchor="middle" fill="var(--muted)">→ the XOR is a coin flip to Eve</text>
+      <text x="356" y="100" font-size="11.5" fill="var(--ink)">area = probability (drawn for κ = 0.1)</text>
+      <text x="356" y="128" font-size="11.5" fill="var(--ink)">κ = 0.1 → κ² = 0.01: Eve knows 1% of the new bits</text>
+      <text x="356" y="152" font-size="11.5" fill="var(--ink)">once more → 0.01² = 0.0001</text>
+      <text x="356" y="176" font-size="11.5" fill="var(--ink)">price: the key is halved each time</text>
+    </svg>
   </div>
   <div class="calc">
-    <p class="h">EXAMPLE: privacy amplification by XOR</p>
-    <div class="eq" data-tex="\text{keep only } a_1 \oplus a_2 \text{ of each new pair:}\quad P(\text{Eve knows } a_1 \oplus a_2) = k^2, \qquad k = 0.1 \;\Rightarrow\; 0.01"></div>
-    <div class="mean"><b>→ Meaning.</b> After error correction the two keys are (ideally) equal, but Eve may know some bits. Replace each pair by its XOR and throw both bits away: the key halves, and Eve knows a new bit only if she knew both old ones. If she knew 10% of the bits exactly (intercept-resend on f = 20% of the photons, q = 5%), she knows only 1% of the new bits; a second round leaves 0.01%. Two cautions: the pairs must not be the ones whose XORs were already published during error correction (§4; Eve has those values), and the length to keep is set by I<sub>AB</sub> − I<sub>AE</sub>, estimated as if every error came from an Eve with the best tools. Real systems use hash functions instead of XOR pairs.</div>
+    <p class="h">EXAMPLE 2: privacy amplification by XOR</p>
+    <div class="eq" data-tex="\begin{gathered} \text{keep only } a_1 \oplus a_2 \text{ of each new pair:} \\ P(\text{Eve knows } a_1 \oplus a_2) = \kappa^2, \qquad \kappa = 0.1 \;\Rightarrow\; 0.01 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> If Eve knew 10% of the bits exactly (for example intercept-resend on f = 20% of the photons: by §7 she knows f/2 = 10% and q = f/4 = 5%), she knows only 1% of the new bits, and one more round leaves 0.01%. Two cautions: these pairs must not be pairs whose XOR was already published during error correction (§4), because Eve would hold that value; and the length to keep is set by r, assuming every error came from an Eve with the best tools. Real systems use a hash function that shrinks the whole key at once instead of XOR pairs.</div>
   </div>
+  <p class="say"><b>④ What real systems also do.</b> They authenticate the public-channel messages (otherwise Eve could sit in the middle and pretend to be Alice to Bob and Bob to Alice). They use true random numbers for bases and bits (a fixed list played again and again would let Eve know the bases in advance). And because weak laser pulses sometimes hold two or more photons, they use decoy states against photon-number splitting (chapter 11 §6).</p>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move Q: the secret fraction drops to 0 at 11%.</li><li>Compare Q = 2% and Q = 10%: the secret fraction falls from 0.72 to 0.06.</li></ol></div>
-    <div class="ctl"><label>QBER Q <input type="range" id="i8q" min="0" max="0.15" step="0.0001" value="0.02"><output id="o8q"></output></label></div>
-    <canvas id="cv8" aria-label="Secret fraction 1 minus 2h(Q) versus QBER with the 11 percent limit"></canvas>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The bar at the top splits one bit (1 bit) of the corrected key: orange = the h(q) revealed by error correction, red = the most Eve can learn from the channel, h(q), violet = the secret r that is left. The graph below is r = 1 − 2h(q) against q.</li><li>Move q: orange and red grow and violet shrinks, reaching zero at 11%.</li><li>Compare q = 2% with q = 10%: the secret fraction drops from 0.72 to 0.06.</li></ol></div>
+    <div class="ctl"><label>error probability q <input type="range" id="i8q" min="0" max="0.15" step="0.0001" value="0.02"><output id="o8q"></output></label></div>
+    <canvas id="cv8" aria-label="Top: one corrected key bit split into what error correction reveals, Eve's channel information and the secret r. Bottom: the secret fraction 1 − 2h(q) against q with the 11% limit"></canvas>
     <div class="read" id="r8" aria-live="polite"></div>
   </div>
-  <p class="key"><b>One line to remember.</b> Secret fraction r = 1 − 2h(Q) → 0 at 11%. Real QKD adds privacy amplification and authentication.</p>
+  <p class="key"><b>One line to remember.</b> Secret fraction r = 1 − 2h(q): what is left after privacy amplification (hashing) removes the h(q) revealed by error correction and the h(q) Eve may learn from the channel; zero at 11%. Real QKD adds authentication, true random numbers and decoy states.</p>
 </section>
 
 <div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
@@ -392,7 +574,7 @@
 <section id="s10">
   <h2 data-short="Questions"><span class="no">10</span>Questions</h2>
   <ol class="plain">
-    <li>List everything that crosses the public channel in §1–4 (bases, clock numbers, the BER sample, pair parities, the ciphertext). For each, explain why it does not reveal the remaining key bits.</li>
+    <li>List everything that crosses the public channel in §1–4 (bases, clock numbers, the BER sample, pair parities, the ciphertext). For each, what does it tell Eve? Which ones leak information about the remaining key bits, and how much (§4 ④)?</li>
     <li>Why must the bits revealed for the BER sample (§2) be removed from the key afterwards?</li>
     <li>With p = 3%, predict the dropped-pair fraction, the error after XOR correction and the character error rate. A 10,000-bit key (5,000 pairs) shows 4,700 agreeing XORs: what p does the exact inversion give, and what does d/2 give?</li>
     <li>The XOR of a pair is public. How many secret bits does a kept pair really carry? How would you change the correction so that only secret bits are kept?</li>
@@ -402,6 +584,8 @@
     <li>Show that I<sub>AB</sub> = 1 − h(q) and I<sub>AE</sub> = 2q cross near q = 17%. Why does the intercept-resend line stop at q = 25%?</li>
     <li>After sifting, why does Eve know which of her bits are right? What would her information be at f = 1 if she could not tell (treat her as a BSC)?</li>
     <li>A key shows q = 12%. Is a key possible against (a) intercept-resend, (b) the best individual attack, (c) coherent attacks? Use the figures of §8.</li>
+    <li>Change the sample to n = 200 bits with the 13% alarm. How many σ is the alarm line from the no-Eve case (2%) and from full intercept-resend (26%)? Set n = 200 in the last figure of §2 (the two hills) and read off the two mistake probabilities.</li>
+    <li>A sifted key of 10,000 bits has q = 5%. How many secret bits are left after error correction and privacy amplification (r = 1 − 2h(q), §9)? And at q = 11%?</li>
   </ol>
 </section>
 
@@ -423,22 +607,28 @@
       <tr><td>Mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 2% → 0.859 bit per key bit</td></tr>
       <tr><td>Intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>key possible below q = 17.05%</td></tr>
       <tr><td>Best individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>limit 14.64%</td></tr>
-      <tr><td>Coherent attack</td><td>I<sub>AE</sub> + I<sub>AB</sub> ≤ 1</td><td>limit 11.00% (the 13% alarm is above it)</td></tr>
-      <tr><td>Secret fraction</td><td>1 − 2h(Q), 0 at 11%</td><td>0.72 for Q = 2%</td></tr>
+      <tr><td>Coherent attack</td><td>I<sub>AE</sub> + I<sub>AB</sub> ≤ 1</td><td>limit 11.00%: the class alarm of 13% is above it, so keep a key only if r &gt; 0 (q &lt; 11%)</td></tr>
+      <tr><td>Secret fraction</td><td>r = 1 − 2h(q), 0 at 11%</td><td>0.72 for q = 2%</td></tr>
     </tbody>
   </table></div>
   <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
     <dt>ASCII</dt><dd>American Standard Code for Information Interchange: 8 bits per character here.</dd>
+    <dt>authentication</dt><dd>Checking that a received message really comes from the other side (with a short secret key shared in advance).</dd>
+    <dt>BB84</dt><dd>The QKD protocol of Bennett and Brassard, 1984 (chapter 11).</dd>
     <dt>BER</dt><dd>bit error rate.</dd>
-    <dt>BSC</dt><dd>binary symmetric channel.</dd>
+    <dt>BSC</dt><dd>binary symmetric channel: flips a bit with probability q.</dd>
+    <dt>erasure channel</dt><dd>A channel that either gives the bit exactly or says "unknown" (§7).</dd>
+    <dt>hash</dt><dd>A function that shrinks a long bit string to a shorter one by a fixed rule. The XOR of a pair is the simplest example (§9).</dd>
     <dt>I/R</dt><dd>intercept-resend.</dd>
     <dt>LDPC</dt><dd>low-density parity-check (error-correcting code).</dd>
     <dt>OTP</dt><dd>one-time pad.</dd>
     <dt>PA</dt><dd>privacy amplification.</dd>
     <dt>PBS</dt><dd>polarizing beam splitter.</dd>
-    <dt>QBER</dt><dd>quantum bit error rate (= BER of the sifted key).</dd>
+    <dt>QBER</dt><dd>quantum bit error rate (= BER of the sifted key). Written p in §2–4 and q from §6 on.</dd>
+    <dt>QKD</dt><dd>quantum key distribution.</dd>
     <dt>SPD</dt><dd>single-photon detector.</dd>
-    <dt>XOR</dt><dd>exclusive OR, ⊕.</dd>
+    <dt>XOR</dt><dd>exclusive OR, ⊕: 1 if the two bits differ.</dd>
+    <dt>Z, X</dt><dd>Other names for the + basis (H/V) and the × basis (D/A) (chapter 11 §3).</dd>
   </dl></div>
 </section>
 
