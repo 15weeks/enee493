@@ -9,30 +9,98 @@ const runName = nm => nm.replace("Fall 2025", tr("2025 가을", "Fall 2025"));
 const ANG = { 1: 0, 2: 90, 3: 45, 4: -45 };
 function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x - r * Math.cos(a), y + r * Math.sin(a)], [x + r * Math.cos(a), y - r * Math.sin(a)]], color, 2.4); }
 
-/* ───────────── 2절: BER sample의 퍼짐 / §2 spread of the BER sample ───────────── */
+/* ───────────── 2절 그림 1: sample이 무엇인가 (key 칸 그림) / §2 figure 1: what a sample is (key drawn as cells) ───────────── */
 (function () {
-  /* 교과서 예: bit마다 2%로 틀리는 긴 key (실제 key가 아니라 모의) / textbook example: a long key whose bits are wrong with probability 2% (simulated, not the recorded key) */
-  const S = { n: 1000, eve: false, seed: 31 }, M = 400, P0 = 0.02;
-  let est = [];
-  function draw() { const r = makeRng(S.seed); est = [];
-    for (let t = 0; t < M; t++) { let e = 0; for (let i = 0; i < S.n; i++) { let x = r.u() < P0 ? 1 : 0; if (S.eve && r.u() < 0.25) x ^= 1; e += x; } est.push(e / S.n); } }
-  const f = fig("cv3", w => (w >= 640 ? 290 : 310), (ctx, w, h, c) => {
-    const xm = S.eve ? 0.4 : 0.14, nb = 56, bw = xm / nb, cnt = new Array(nb).fill(0);
-    est.forEach(v => { const k = Math.min(nb - 1, Math.floor(v / bw)); cnt[k]++; });
-    const p = est.reduce((s, v) => s + v, 0) / M, sg = Math.sqrt(p * (1 - p) / S.n), pk = Math.max(...cnt, M * bw / (sg * Math.sqrt(2 * Math.PI)));
-    const box = { l: 48, t: 24, w: w - 64, h: h - 62 };
-    const { X, Y } = axes(ctx, c, box, [0, xm], [0, pk * 1.15], { xt: niceTicks(0, xm, 7, v => pct(v, 0)), yt: niceTicks(0, pk * 1.15, 4, v => v.toFixed(0)), xlabel: tr("sample로 측정한 BER", "BER estimated from the sample"), ylabel: tr("sample 수", "samples") });
-    cnt.forEach((v, k) => { if (!v) return; ctx.fillStyle = S.eve ? c.fa : c.sig; ctx.globalAlpha = 0.7; ctx.fillRect(X(k * bw) + 0.5, Y(v), X(bw) - X(0) - 1, Y(0) - Y(v)); ctx.globalAlpha = 1; });
-    const g = []; for (let i = 0; i <= 300; i++) { const x = i / 300 * xm; g.push([X(x), Y(M * bw * Math.exp(-((x - p) ** 2) / (2 * sg * sg)) / (sg * Math.sqrt(2 * Math.PI)))]); } line(ctx, g, c.ink, 1.6);
-    line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.fa, 1.5, [5, 4]); txt(ctx, tr("경보 13%", "alarm 13%"), X(0.13) + 5, box.t + 10, { color: c.fa, size: 10.5 });
-    txt(ctx, tr(`검은 선: binomial distribution (σ = ${pct(sg, 2)})`, `black: binomial (σ = ${pct(sg, 2)})`), box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" });
+  /* 교과서 예: key 400 bit, 다른 bit 2% (8개) 또는 Eve가 모두 가로챌 때 26% (104개). key는 고정, 다시 뽑으면 sample 자리만 바뀐다
+     textbook example: a 400-bit key with 2% differing bits (8) or 26% with full intercept-resend (104). The key is fixed; a new draw changes only the sample positions */
+  const NK = 400, S = { n: 40, eve: false, samp: [], hist: [] };
+  const KEYS = { false: mkKey(0.02, 41), true: mkKey(0.26, 43) };
+  function mkKey(p, seed) { const r = makeRng(seed), m = Math.round(p * NK), k = new Array(NK).fill(0); let c = 0; while (c < m) { const i = Math.floor(r.u() * NK); if (!k[i]) { k[i] = 1; c++; } } return k; }
+  let rng = makeRng(77);
+  function pick() { const idx = Array.from({ length: NK }, (_, i) => i); for (let i = 0; i < S.n; i++) { const j = i + Math.floor(rng.u() * (NK - i)); [idx[i], idx[j]] = [idx[j], idx[i]]; } S.samp = idx.slice(0, S.n); }
+  const key = () => KEYS[S.eve], errs = () => S.samp.reduce((s, i) => s + key()[i], 0);
+  function draw1() { pick(); S.hist.push(errs() / S.n); }
+  const f = fig("cvS", w => (w >= 640 ? 330 : 560), (ctx, w, h, c) => {
+    const cols = w >= 640 ? 40 : 20, rows = NK / cols, cs = Math.min(18, Math.floor((w - 24) / cols)), gx = Math.round((w - cols * cs) / 2), gy = 24;
+    const inS = new Set(S.samp), K = key();
+    txt(ctx, tr("key 400 bit (칸 하나 = bit 한 자리)", "400-bit key (one cell = one bit position)"), gx, gy - 8, { color: c.muted, size: 10.8 });
+    for (let i = 0; i < NK; i++) {
+      const x = gx + (i % cols) * cs, y = gy + Math.floor(i / cols) * cs;
+      ctx.fillStyle = K[i] ? c.fa : c.line; ctx.globalAlpha = K[i] ? 0.85 : 0.45; ctx.fillRect(x + 1, y + 1, cs - 2, cs - 2); ctx.globalAlpha = 1;
+      if (inS.has(i)) { ctx.strokeStyle = c.sig; ctx.lineWidth = 2.4; ctx.strokeRect(x + 1.5, y + 1.5, cs - 3, cs - 3); }
+    }
+    /* 범례 / legend */
+    const ly = gy + rows * cs + 18; let lx = gx;
+    [[c.line, 0.45, tr("같은 bit", "same bit"), false], [c.fa, 0.85, tr("다른 bit (오류)", "differing bit (error)"), false], [null, 1, tr("sample로 고른 자리", "sample position"), true]].forEach(([col_, a, s, outl]) => {
+      if (outl) { ctx.strokeStyle = c.sig; ctx.lineWidth = 2.4; ctx.strokeRect(lx + 1, ly - 10, 12, 12); } else { ctx.fillStyle = col_; ctx.globalAlpha = a; ctx.fillRect(lx, ly - 11, 14, 14); ctx.globalAlpha = 1; }
+      txt(ctx, s, lx + 20, ly, { color: c.ink, size: 11 }); lx += 20 + ctx.measureText(s).width + 26;
+    });
+    /* 점 줄: 뽑을 때마다 p̂ 하나 / dot strip: one p̂ per draw */
+    const box = { l: 48, t: ly + 26, w: w - 72, h: h - ly - 26 - 34 }, xm = S.eve ? 0.5 : 0.2;
+    const { X, Y } = axes(ctx, c, box, [0, xm], [0, 1], { xt: niceTicks(0, xm, 6, v => pct(v, 0)), yt: [], xlabel: tr("sample 하나로 잰 p̂ (점 하나 = 한 번 뽑음)", "p̂ from one sample (one dot = one draw)") });
+    const pTrue = K.reduce((s, v) => s + v, 0) / NK, stack = new Map(), r = 4;
+    line(ctx, [[X(pTrue), box.t], [X(pTrue), box.t + box.h]], c.ink, 1.2, [4, 3]);
+    txt(ctx, tr(`key 전체의 실제 값 ${pct(pTrue, 0)}`, `true value of the whole key ${pct(pTrue, 0)}`), X(pTrue) + 5, box.t + 10, { color: c.ink, size: 10.5 });
+    S.hist.forEach((v, j) => { const k = Math.round(v * 1000), m = stack.get(k) || 0; stack.set(k, m + 1); const y = box.t + box.h - r - 1 - m * (2 * r + 1); if (y > box.t) dot(ctx, X(v), y, r, j === S.hist.length - 1 ? c.sig : c.muted); });
   });
-  function upd() { draw(); const p = est.reduce((s, v) => s + v, 0) / M, sd = Math.sqrt(est.reduce((s, v) => s + (v - p) ** 2, 0) / (M - 1)), th = Math.sqrt(p * (1 - p) / S.n), hi = est.filter(v => v > 0.13).length;
-    $("r3").textContent = `n = ${fmt(S.n)} bits, ${M} ${tr("sample", "samples")}: ${tr("평균", "mean")} ${pct(p, 2)}, ${tr("퍼짐", "spread")} ${pct(sd, 2)} (${tr("이론", "theory")} σ = ${pct(th, 2)}) · 13% ${tr("넘은 sample", "above")}: ${hi}/${M}` + (S.eve ? tr(" · Eve: 2% + 25% 뒤집기", " · Eve: 2% plus 25% flips") : ""); paint(f); }
+  function upd() {
+    const e = errs(), K = key(), kt = K.reduce((s, v) => s + v, 0), h = S.hist, m = h.reduce((s, v) => s + v, 0) / h.length, sd = h.length > 1 ? Math.sqrt(h.reduce((s, v) => s + (v - m) ** 2, 0) / (h.length - 1)) : NaN;
+    $("rS").textContent = tr(`key 400 bit 중 다른 bit ${kt}개 (${pct(kt / NK, 1)})` + (S.eve ? " · Eve가 모두 가로챔" : " · Eve 없음") + `\n이번 sample ${S.n} bit 안의 다른 bit ${e}개 → p̂ = ${e}/${S.n} = ${pct(e / S.n, 1)}`,
+      `${kt} of the 400 key bits differ (${pct(kt / NK, 1)})` + (S.eve ? " · Eve intercepts all" : " · no Eve") + `\nthis sample: ${e} differing bits in ${S.n} → p̂ = ${e}/${S.n} = ${pct(e / S.n, 1)}`) +
+      (h.length > 1 ? tr(`\n지금까지 ${h.length}번 뽑음: p̂ 평균 ${pct(m, 1)}, 흔들림 ${pct(sd, 1)}`, `\n${h.length} draws so far: mean p̂ ${pct(m, 1)}, spread ${pct(sd, 1)}`) : "");
+    paint(f);
+  }
+  const reset = () => { S.hist = []; draw1(); upd(); };
+  bindSeg("gSn", v => { S.n = +v; reset(); });
+  $("bSnew").addEventListener("click", () => { draw1(); upd(); });
+  $("bS20").addEventListener("click", () => { for (let i = 0; i < 20; i++) draw1(); upd(); });
+  $("bSeve").addEventListener("click", e => { S.eve = !S.eve; setPressed(e.currentTarget, S.eve); reset(); });
+  reset();
+})();
+
+/* ───────────── 2절 그림 2: 잘못된 경보와 놓친 Eve (binomial 언덕 둘) / §2 figure 2: false alarms and missed Eves (two binomial hills) ───────────── */
+(function () {
+  const S = { n: 1000, a: 0.13 }, P0 = 0.02, PE = 0.02 * 0.75 + 0.98 * 0.25; /* = 0.26 */
+  /* log 공간에서 binomial 확률 (n ≤ 2000) / binomial probabilities in log space (n ≤ 2000) */
+  function pmf(n, p) { const lf = [0]; for (let i = 1; i <= n; i++) lf.push(lf[i - 1] + Math.log(i)); const out = []; for (let k = 0; k <= n; k++) out.push(Math.exp(lf[n] - lf[k] - lf[n - k] + k * Math.log(p) + (n - k) * Math.log(1 - p))); return out; }
+  let A = [], B = [];
+  /* 경보: p̂ > a이면 울림 / alarm sounds when p̂ > a */
+  const fals = () => A.reduce((s, v, k) => s + (k / S.n > S.a + 1e-12 ? v : 0), 0), miss = () => B.reduce((s, v, k) => s + (k / S.n <= S.a + 1e-12 ? v : 0), 0);
+  const prob = v => (v < 1e-9 ? tr("사실상 0 (< 10⁻⁹)", "practically 0 (< 10⁻⁹)") : v < 1e-4 ? v.toExponential(1) : pct(v, v < 0.01 ? 2 : 1));
+  const f = fig("cv3", w => (w >= 640 ? 300 : 330), (ctx, w, h, c) => {
+    const xm = 0.45, box = { l: 48, t: 30, w: w - 64, h: h - 72 };
+    /* 밀도 = 확률 × n (가로축 p̂ 단위당) / density = probability × n (per unit of p̂) */
+    const dens = (arr, k) => arr[k] * S.n;
+    let top = 0; for (let k = 0; k <= S.n; k++) top = Math.max(top, dens(A, k), dens(B, k)); top *= 1.18;
+    const { X, Y } = axes(ctx, c, box, [0, xm], [0, top], { xt: niceTicks(0, xm, 9, v => pct(v, 0)), yt: [], xlabel: tr("sample 하나로 잰 p̂", "p̂ measured from one sample"), ylabel: tr("얼마나 자주", "how often") });
+    clipBox(ctx, box);
+    const hill = (arr, col_, sideLeft) => {
+      for (let k = 0; k <= S.n; k++) { const x = k / S.n; if (x > xm) break; const v = dens(arr, k); if (v < top * 1e-4) continue;
+        const over = sideLeft ? x <= S.a + 1e-12 : x > S.a + 1e-12;
+        ctx.fillStyle = col_; ctx.globalAlpha = over ? 0.95 : 0.35; const x0 = X(x - 0.5 / S.n), x1 = X(x + 0.5 / S.n);
+        ctx.fillRect(x0, Y(v), Math.max(1, x1 - x0 - (S.n <= 200 ? 1 : 0)), Y(0) - Y(v)); ctx.globalAlpha = 1; }
+    };
+    hill(A, c.ok, false); hill(B, c.fa, true);
+    ctx.restore();
+    line(ctx, [[X(S.a), box.t - 6], [X(S.a), box.t + box.h]], c.ink, 1.6, [6, 4]);
+    txt(ctx, tr(`경보 ${pct(S.a, 1)}: 넘으면 key를 버림`, `alarm ${pct(S.a, 1)}: above it, discard`), X(S.a) + 6, box.t - 12, { color: c.ink, size: 10.8, w: "600" });
+    const pk = arr => { let m = 0, km = 0; arr.forEach((v, k) => { if (v > m) { m = v; km = k; } }); return [km / S.n, m * S.n]; };
+    const [ax, ay] = pk(A), [bx, by] = pk(B);
+    txt(ctx, tr("Eve 없음 (p = 2%)", "no Eve (p = 2%)"), X(ax) + 8, Math.max(box.t + 24, Y(ay) + 4), { color: c.ok, size: 11, w: "700" });
+    txt(ctx, tr("Eve가 모두 가로챔 (p = 26%)", "Eve intercepts all (p = 26%)"), X(bx), Math.max(box.t + 24, Y(by) - 8), { color: c.fa, size: 11, w: "700", align: "center" });
+    txt(ctx, tr("진한 색 = 실수: 초록은 잘못된 경보, 빨강은 놓친 Eve", "dark = mistakes: green false alarm, red missed Eve"), box.l + box.w, h - 6, { color: c.muted, size: 10.5, align: "right" });
+  });
+  function upd() {
+    A = pmf(S.n, P0); B = pmf(S.n, PE);
+    const s0 = Math.sqrt(P0 * (1 - P0) / S.n), sE = Math.sqrt(PE * (1 - PE) / S.n);
+    $("r3").textContent = tr(
+      `n = ${fmt(S.n)} bit, 경보 ${pct(S.a, 1)}\nEve 없음: p̂ = 2% ± ${pct(s0, 2)} → 경보까지 ${((S.a - P0) / s0).toFixed(1)}σ → 잘못된 경보 ${prob(fals())}\nEve 있음: p̂ = 26% ± ${pct(sE, 2)} → 경보까지 ${((PE - S.a) / sE).toFixed(1)}σ → 놓친 Eve ${prob(miss())}`,
+      `n = ${fmt(S.n)} bits, alarm ${pct(S.a, 1)}\nno Eve: p̂ = 2% ± ${pct(s0, 2)} → ${((S.a - P0) / s0).toFixed(1)}σ to the alarm → false alarm ${prob(fals())}\nEve: p̂ = 26% ± ${pct(sE, 2)} → ${((PE - S.a) / sE).toFixed(1)}σ to the alarm → missed Eve ${prob(miss())}`);
+    paint(f);
+  }
   bindRange("i3n", "o3n", v => fmt(Math.round(10 ** v)), v => { S.n = Math.round(10 ** v); upd(); });
-  $("b3eve").addEventListener("click", e => { S.eve = !S.eve; setPressed(e.currentTarget, S.eve); upd(); });
-  $("b3new").addEventListener("click", () => { S.seed = newSeed(); upd(); });
-  S.n = Math.round(10 ** +$("i3n").value); upd();
+  bindRange("i3a", "o3a", v => pct(v, 1), v => { S.a = v; upd(); });
+  S.n = Math.round(10 ** +$("i3n").value); S.a = +$("i3a").value; upd();
 })();
 
 /* ───────────── 6절, 7절, 8절 공통: 재생 button, 정보 곡선 / shared by §6, §7, §8: play button, information curves ───────────── */

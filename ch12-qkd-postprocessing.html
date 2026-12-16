@@ -69,31 +69,91 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="BER from a sample"><span class="no">2</span>Estimating the error rate from a sample</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>Alice reveals n of the key bits (say 1000) so Bob can count errors. How well does that sample measure the error rate, and is it enough to catch Eve?</p></div>
+  <h2 data-short="BER from a sample"><span class="no">2</span>Measuring the error rate: compare part of the key (a sample) in public</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>After sifting (§1) Alice's and Bob's keys are mostly the same, but a few bits differ. How do they find out what percentage differs, and how does that number tell them whether Eve listened?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>BER</dt><dd><b>bit error rate</b>: wrong bits / compared bits.</dd>
-    <dt>σ</dt><dd>Standard deviation of the estimate (binomial statistics).</dd>
+    <dt>BER</dt><dd><b>bit error rate</b>: the fraction of bits whose values differ between Alice's and Bob's keys. The same as the QBER (quantum bit error rate) of chapter 11.</dd>
+    <dt>sample</dt><dd>A <b>set of n bits at random positions</b> of the sifted key, not a single bit. These bits are compared over the public channel and then thrown away.</dd>
+    <dt>n</dt><dd>Sample size: the number of bits compared.</dd>
+    <dt>p, p̂</dt><dd>p is the true error rate of the whole key (unknown); p̂ (p hat) is the estimate from the sample.</dd>
+    <dt>σ</dt><dd>How much p̂ varies from one sample to another (standard deviation).</dd>
+    <dt>alarm level</dt><dd>A line fixed in advance: if p̂ is above it, Alice and Bob assume Eve is there and throw the key away.</dd>
   </dl></div>
-  <div class="eq" data-tex="\hat p = \frac{\Co{\text{errors}}}{\Cb{n}}, \qquad \sigma_{\hat p} = \sqrt{\frac{p(1-p)}{\Cb{n}}}"></div>
-  <p class="say">In words: counting errors in n random bits is a binomial experiment. The spread of the estimate shrinks as 1/√n. The revealed bits are public afterwards, so both sides throw them away.</p>
+
+  <p class="say"><b>① What is measured, and why.</b> After sifting the two keys are mostly the same, but equipment noise makes a few bits differ (clock 9 in the §1 example). The fraction of differing bits is the error rate p. It is needed for two reasons. First, Eve's measurements add errors (④ below), so a p higher than usual is the sign of Eve. Second, the error-correction step (§4) needs to know how many errors there are.</p>
+  <p class="say"><b>② Why compare only part of the key (a sample).</b> To see whether a bit differs, its value has to be said over the public channel. A bit said in public is known to Eve, so it can no longer be key. Comparing the whole key would leave no key. So Alice and Bob compare the values at <b>n random positions</b> only, and both throw those n bits away. This set of n bits is the sample. The positions are random because if Eve knew in advance which positions would be compared, she could leave just those alone. In the class run, 1000 of the 17,941 sifted bits were compared (§12).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Each cell is one bit position of the key. Grey: Alice's and Bob's values agree; red: they differ (8 of the 400 bits, 2%). The blue outlines are the sample picked this time.</li><li>Press <b>Draw a new sample</b> several times: the key stays the same, but the number of red cells inside the sample changes, so p̂ jumps between 0%, 2.5% and 5%. Each draw adds a dot to the strip below.</li><li>Enlarge the sample from 20 to 100 bits: the dots gather tightly around the true 2%. A larger sample gives a more accurate estimate.</li><li>Turn on <b>Eve intercepts all</b>: about 26% of the key turns red, and every sample gives a large p̂ (④).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gSn"><span>sample</span><button type="button" data-v="20" aria-pressed="false">20 bits</button><button type="button" data-v="40" aria-pressed="true">40 bits</button><button type="button" data-v="100" aria-pressed="false">100 bits</button></div>
+      <button type="button" id="bSnew">Draw a new sample</button>
+      <button type="button" id="bS20">Draw 20 times</button>
+      <button type="button" id="bSeve" aria-pressed="false">Eve intercepts all</button>
+    </div>
+    <canvas id="cvS" aria-label="A 400-bit key drawn as cells: agreeing bits grey, differing bits red, the chosen sample outlined in blue. The strip below stacks one dot per sample drawn so far at its p̂"></canvas>
+    <div class="read" id="rS" aria-live="polite"></div>
+  </div>
+
+  <p class="say"><b>③ How accurately does a sample measure it?</b> Each bit of the sample is wrong with probability p, like tossing n coins that land heads with probability p. So the number of wrong bits varies by about √(np(1−p)) around its mean np (the binomial distribution); dividing by n gives the spread σ of p̂. The formula holds when the sample is a small part of the key (like 1000 of 17,941).</p>
+  <div class="eq" data-tex="\hat p = \frac{\Co{\text{differing bits in the sample}}}{\Cb{n}}, \qquad \sigma = \sqrt{\frac{p(1-p)}{\Cb{n}}}"></div>
+  <ul class="legend"><li><b class="c-fa">differing bits</b> errors counted in the sample</li><li><b class="c-sig">n</b> sample size</li><li><b>p</b> true error rate (in practice use p̂)</li></ul>
   <div class="calc">
-    <p class="h">EXAMPLE: 20 errors in a 1000-bit sample</p>
-    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{20}{1000} = 0.020 \pm 0.0044, \qquad \frac{0.13 - 0.020}{0.0044} = 25\sigma \\ n = 50:\ \ \sigma = 0.020 \Rightarrow 5.6\sigma \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> With an alarm set at 13%, a key with 2% errors sits 25σ below it, and even a 50-bit sample would put it 5.6σ below. Full intercept-resend gives about 25% errors (chapter 11), far above. A 1000-bit sample is a generous safety margin.</div>
+    <p class="h">EXAMPLE 1: 20 differing bits in a 1000-bit sample</p>
+    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{20}{1000} = 0.020 \\ \sigma = \sqrt{\frac{0.02 \times 0.98}{1000}} = \sqrt{1.96\times10^{-5}} = 0.0044 \\ \Rightarrow\; \hat p = 2.0 \pm 0.44\% \\[4pt] n = 50:\ \ \sigma = \sqrt{\frac{0.02 \times 0.98}{50}} = 0.020 \\ \Rightarrow\; \hat p = 2.0 \pm 2.0\% \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Comparing 1000 bits gives the error rate to ±0.44%. Comparing only 50 gives ±2.0%, as large as the error rate itself. A 20 times larger sample makes σ √20 ≈ 4.5 times smaller.</div>
+  </div>
+
+  <p class="say"><b>④ What does Eve do to the error rate?</b> The simplest attack is intercept-resend (chapter 11 §5): for each photon Eve does not know Alice's basis, so she measures in a random basis and sends Bob a new photon in the state she found. Only bits where Bob used Alice's basis survive sifting, so in the figure Bob's basis is Alice's +.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 290" role="img" aria-label="Branches of intercept-resend: if Eve guesses the basis (½) Bob is right; if not (½) Bob gets H or V half and half, so ¼ of the bits are wrong" style="font-family: var(--sans);">
+      <defs><marker id="mS2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="12" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">Eve intercepts one photon that Alice sent as H (bit 1)</text>
+      <rect x="12" y="118" width="120" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="72" y="142" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Alice</text><text x="72" y="162" font-size="11.5" text-anchor="middle" fill="var(--ink)">sends H (bit 1)</text>
+      <path d="M132 140L198 76" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M132 154L198 214" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <text x="156" y="98" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="156" y="204" font-size="13" font-weight="700" fill="var(--sig)">½</text>
+      <rect x="200" y="44" width="200" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="300" y="68" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Eve measures in + (right)</text><text x="300" y="88" font-size="11.5" text-anchor="middle" fill="var(--ink)">gets H, sends H again</text>
+      <rect x="200" y="186" width="200" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="300" y="210" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Eve measures in × (wrong)</text><text x="300" y="230" font-size="11.5" text-anchor="middle" fill="var(--ink)">gets D or A, sends that</text>
+      <path d="M400 74L466 74" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <path d="M400 208L466 182" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M400 224L466 250" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <text x="426" y="186" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="426" y="258" font-size="13" font-weight="700" fill="var(--sig)">½</text>
+      <rect x="468" y="48" width="150" height="52" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="543" y="70" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Bob (+): H</text><text x="543" y="89" font-size="11.5" text-anchor="middle" fill="var(--ok)">right</text>
+      <rect x="468" y="160" width="150" height="44" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="543" y="187" font-size="12" text-anchor="middle" fill="var(--ink)"><tspan font-weight="700">Bob (+): H</tspan> · right</text>
+      <rect x="468" y="228" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/><text x="543" y="255" font-size="12" text-anchor="middle" fill="var(--fa)"><tspan font-weight="700">Bob (+): V</tspan> · wrong</text>
+      <text x="630" y="79" font-size="12" fill="var(--ink)">probability ½</text>
+      <text x="630" y="187" font-size="12" fill="var(--ink)">½ × ½ = ¼</text>
+      <text x="630" y="255" font-size="12" font-weight="700" fill="var(--fa)">½ × ½ = ¼</text>
+      <text x="200" y="134" font-size="11" fill="var(--muted)">D measured in + gives H or V</text><text x="200" y="150" font-size="11" fill="var(--muted)">half and half (chapter 11 §3)</text>
+      <rect x="624" y="112" width="150" height="54" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="634" y="134" font-size="12" fill="var(--ink)">total: right ½ + ¼ = ¾</text><text x="634" y="155" font-size="12.5" font-weight="700" fill="var(--fa)">wrong ¼ = 25%</text>
+    </svg>
+  </div>
+  <div class="eq" data-tex="\begin{gathered} p_{\text{Eve}} = \underbrace{\tfrac12}_{\text{Eve's basis wrong}} \times \underbrace{\tfrac12}_{\text{so Bob wrong}} = 25\% \\[6pt] \text{with 2\% noise}: \\ p = \underbrace{0.02 \times 0.75}_{\text{only noise flips}} + \underbrace{0.98 \times 0.25}_{\text{only Eve flips}} \\ = 0.015 + 0.245 = 0.26 \end{gathered}"></div>
+  <p class="say">In words: if Eve intercepts every photon, a quarter of the kept bits are wrong. Add 2% equipment noise and it is 26% (not 27%, because a bit flipped by noise and flipped again by Eve is right again). So the error rate is <b>about 2% without Eve and about 26% if Eve intercepts everything</b>: very different.</p>
+
+  <p class="say"><b>⑤ The alarm level: where to draw the line.</b> Before starting, Alice and Bob fix one line: if the sample's p̂ is above it, they assume Eve is there, throw the key away and stop. The line must be well above the usual value (2%) and well below the value with Eve (26%). The class program uses <b>13%</b>, close to the middle of 2% and 26%. (If Eve intercepts only some photons or uses a cleverer attack, she adds fewer errors; §8 shows that a line safe against every attack must be below 11%.)</p>
+  <p class="say"><b>⑥ Is the sample large enough?</b> Two mistakes are possible: without Eve, p̂ lands above 13% by chance (a false alarm: a good key is thrown away); with Eve, p̂ lands below 13% by chance (a missed Eve: an overheard key is used). Both are judged by how many σ the line is from each case's mean.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE 2: the 13% alarm with 1000-bit and 50-bit samples</p>
+    <div class="eq" data-tex="\begin{gathered} n = 1000,\ \text{no Eve}:\ \ \frac{0.13 - 0.02}{0.0044} = 25\,\sigma \\ n = 1000,\ \text{Eve}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{1000}} = 0.0139 \\ \Rightarrow\ \frac{0.26 - 0.13}{0.0139} = 9.4\,\sigma \\[6pt] n = 50,\ \text{no Eve}:\ \ \frac{0.13 - 0.02}{0.020} = 5.6\,\sigma \\ n = 50,\ \text{Eve}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{50}} = 0.062 \\ \Rightarrow\ \frac{0.26 - 0.13}{0.062} = 2.1\,\sigma \end{gathered}"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>sample n</th><th>no Eve: p̂ = 2% ± σ</th><th>false alarm (p̂ &gt; 13%)</th><th>Eve: p̂ = 26% ± σ</th><th>missed Eve (p̂ ≤ 13%)</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td>± 2.0% (5.6σ below)</td><td>0.006%</td><td>± 6.2% (2.1σ above)</td><td><b class="c-fa">1.3% (1 in 75)</b></td></tr>
+        <tr><td>1000</td><td>± 0.44% (25σ below)</td><td>practically 0 (10⁻⁶³)</td><td>± 1.4% (9.4σ above)</td><td>practically 0 (10⁻²³)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="mean"><b>→ Meaning.</b> The probabilities are exact binomial sums. A 50-bit sample almost never gives a false alarm, but it misses Eve once in 75 runs, because the line is only 2.1σ from Eve's mean. With 1000 bits neither mistake practically ever happens. That is why the class program compares 1000 bits.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Draw many samples from a long key with 2% errors: the histogram width matches σ.</li><li>Make n small (50): estimates scatter, but none reach 13%.</li><li>Turn on Eve (full intercept-resend): every sample lands far above 13%.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The horizontal axis is the p̂ measured from one sample. The green hill (no Eve, p = 2%) and the red hill (Eve intercepts all, p = 26%) show where p̂ lands, and how often, if the sample is drawn again and again (the dot strip of the figure above, stacked without end). The dashed vertical line is the alarm level.</li><li>n = 1000, alarm 13%: the hills are far apart and nothing crosses the line.</li><li>Set n to 50: both hills widen. The left tail of the red hill reaches below the line (dark red): that area, 1.3%, is the missed Eve.</li><li>At n = 50 lower the alarm to 5%: fewer missed Eves, but the green hill now crosses the line (dark green) and false alarms rise to 7.8%. Only a larger sample lowers both.</li></ol></div>
     <div class="ctl">
-      <label>sample size n <input type="range" id="i3n" min="1.7" max="4" step="0.01" value="3"><output id="o3n"></output></label>
-      <button type="button" id="b3eve" aria-pressed="false">Eve: intercept all</button>
-      <button type="button" id="b3new">Draw again</button>
+      <label>sample size n <input type="range" id="i3n" min="1.3" max="3.3" step="0.01" value="3"><output id="o3n"></output></label>
+      <label>alarm level <input type="range" id="i3a" min="0.04" max="0.2" step="0.005" value="0.13"><output id="o3a"></output></label>
     </div>
-    <canvas id="cv3" aria-label="Histogram of BER estimates from 400 random samples of a long key with 2 percent errors, with the binomial curve and the 13 percent alarm line"></canvas>
+    <canvas id="cv3" aria-label="Distribution of p̂ from one sample: green hill without Eve (2%), red hill with Eve intercepting all (26%), the alarm line, and the false-alarm and missed-Eve areas"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
-    <p class="note">Model: a long key whose bits are wrong with probability 2%; Eve flips each of Bob's bits with probability 25% more.</p>
+    <p class="note">Model: each sample bit is wrong with probability p (no Eve p = 2%, Eve intercepts all p = 26%). The hills are the binomial distribution itself.</p>
   </div>
-  <p class="key"><b>One line to remember.</b> σ = √(p(1−p)/n): 1000 bits with 20 errors give 2.0 ± 0.4%. Revealed bits are discarded.</p>
+  <p class="key"><b>One line to remember.</b> Compare n random key bits (the sample) in public and throw them away: p̂ = differing bits / n, σ = √(p(1−p)/n). Full intercept-resend gives ½ × ½ = 25% errors (26% with 2% noise). Choose n so that the alarm line (13% in class) is many σ from both means: 1000 bits is plenty, 50 bits misses Eve once in 75 runs.</p>
 </section>
 
 <!-- 3 -->
@@ -354,6 +414,7 @@
     <tbody>
       <tr><td>Sifting</td><td>keep clock k if the bases match; kept ≈ ½</td><td>10 detections → 6 kept, 1 error</td></tr>
       <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>20/1000 = 2.0 ± 0.4%</td></tr>
+      <tr><td>Alarm and sample size</td><td>Full intercept-resend: ½ × ½ = 25% (26% with 2% noise); alarm 13%</td><td>n = 50: Eve missed 1.3% of the time; n = 1000: practically never</td></tr>
       <tr><td>Character errors</td><td>1 − (1−p)⁸ ≈ 8p</td><td>p = 2% → 14.9% of characters wrong</td></tr>
       <tr><td>XOR pairs</td><td>d = 2p(1−p), p_after ≈ p²</td><td>p = 2% → d = 3.9%, p_after = 0.04%</td></tr>
       <tr><td>Exact BER from d</td><td>p = (1 − √(1−2d))/2</td><td>d = 0.30 → p = 0.184 (not 0.15)</td></tr>

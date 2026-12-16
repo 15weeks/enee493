@@ -69,31 +69,91 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="sample로 BER"><span class="no">2</span>sample로 error rate 추정하기</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>Alice는 Bob이 오류를 셀 수 있게 key bit n개(예: 1000개)를 공개한다. 이 sample이 error rate를 얼마나 잘 측정하나? Eve를 잡기에 충분한가?</p></div>
+  <h2 data-short="sample로 BER"><span class="no">2</span>error rate 재기: key의 일부(sample)를 공개해 비교하기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>sifting(1절) 뒤 Alice와 Bob의 key는 대부분 같지만 몇 bit는 다르다. 몇 %가 다른지 어떻게 알아내나? 그리고 그 값으로 Eve가 엿들었는지 어떻게 판단하나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>BER</dt><dd><b>bit error rate</b>: 틀린 bit / 비교한 bit.</dd>
-    <dt>σ</dt><dd>추정값의 standard deviation (이항 통계).</dd>
+    <dt>BER</dt><dd><b>bit error rate</b>: Alice와 Bob의 key에서 값이 다른 bit의 비율. 11장의 QBER (quantum bit error rate)와 같은 것이다.</dd>
+    <dt>sample</dt><dd>sifting한 key에서 <b>무작위 자리로 고른 bit n개의 묶음</b>. bit 하나가 아니다. 이 bit들은 공개 channel로 비교한 뒤 버린다.</dd>
+    <dt>n</dt><dd>sample size: 비교하는 bit의 수.</dd>
+    <dt>p, p̂</dt><dd>p는 key 전체의 실제 error rate (모르는 값), p̂ (p hat)은 sample로 잰 추정값.</dd>
+    <dt>σ</dt><dd>p̂가 sample마다 흔들리는 폭 (standard deviation).</dd>
+    <dt>경보 수준</dt><dd>미리 정해 두는 선: p̂가 이 값을 넘으면 Eve가 있다고 보고 key를 버린다.</dd>
   </dl></div>
-  <div class="eq" data-tex="\hat p = \frac{\Co{\text{오류 수}}}{\Cb{n}}, \qquad \sigma_{\hat p} = \sqrt{\frac{p(1-p)}{\Cb{n}}}"></div>
-  <p class="say">쉽게 말하면: 무작위 bit n개에서 오류를 세는 것은 이항 실험이다. 추정값의 퍼짐은 1/√n으로 줄어든다. 공개한 bit는 그 뒤로 공개된 것이므로 양쪽 모두 버린다.</p>
+
+  <p class="say"><b>① 무엇을, 왜 재나.</b> sifting 뒤 두 key는 대부분 같지만, 장비의 noise 때문에 몇 bit는 다르다 (1절 예제의 clock 9). 다른 bit의 비율이 error rate p다. p가 필요한 이유는 둘이다. 첫째, Eve가 photon을 측정하면 오류가 늘어난다 (아래 ④): p가 평소보다 크면 Eve가 있다는 신호다. 둘째, 오류를 고치는 단계 (4절)가 오류가 얼마나 있는지 알아야 한다.</p>
+  <p class="say"><b>② 왜 일부만 비교하나 (sample).</b> bit가 다른지 보려면 값을 공개 channel로 말해야 한다. 그런데 공개한 bit는 Eve도 알게 되니 key로 쓸 수 없다. key 전체를 비교하면 key가 남지 않는다. 그래서 key에서 <b>무작위 자리 n개</b>만 골라 값을 비교하고, 그 n개는 양쪽 모두 버린다. 이 n개 bit의 묶음이 sample이다. 자리를 무작위로 고르는 이유: Eve가 어느 자리를 비교할지 미리 알면 그 자리만 건드리지 않을 수 있다. 수업 run에서는 sifting한 key 17,941 bit 가운데 1000 bit를 비교했다 (12절).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>그림의 칸 하나가 key의 bit 한 자리다. 회색은 Alice와 Bob의 값이 같은 자리, 빨강은 다른 자리다 (key 400 bit 중 8개, 2%). 파란 테두리가 이번에 고른 sample이다.</li><li><b>sample 다시 뽑기</b>를 여러 번 눌러 보라: key는 그대로인데 sample 안의 빨간 칸 수가 바뀌어 p̂가 0%, 2.5%, 5%로 흔들린다. 뽑을 때마다 아래 줄에 점이 하나씩 쌓인다.</li><li>sample을 20 → 100 bit로 키워 보라: 점들이 실제 값 2% 둘레로 좁게 모인다. sample이 클수록 추정이 정확하다.</li><li><b>Eve가 모두 가로챔</b>을 켜면 빨간 칸이 key의 약 26%가 되고, 어떤 sample을 뽑아도 p̂가 크게 나온다 (④).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gSn"><span>sample</span><button type="button" data-v="20" aria-pressed="false">20 bit</button><button type="button" data-v="40" aria-pressed="true">40 bit</button><button type="button" data-v="100" aria-pressed="false">100 bit</button></div>
+      <button type="button" id="bSnew">sample 다시 뽑기</button>
+      <button type="button" id="bS20">20번 뽑기</button>
+      <button type="button" id="bSeve" aria-pressed="false">Eve가 모두 가로챔</button>
+    </div>
+    <canvas id="cvS" aria-label="key 400 bit를 칸으로 그린 그림: 같은 bit는 회색, 다른 bit는 빨강, 고른 sample은 파란 테두리. 아래 줄에는 지금까지 뽑은 sample마다 p̂를 점으로 쌓는다"></canvas>
+    <div class="read" id="rS" aria-live="polite"></div>
+  </div>
+
+  <p class="say"><b>③ sample로 얼마나 정확히 재나.</b> sample의 bit는 각각 확률 p로 틀린다. 앞면이 나올 확률이 p인 동전을 n번 던지는 것과 같다. 그래서 틀린 bit 수는 평균 np 둘레로 √(np(1−p))쯤 흔들리고 (binomial distribution), 이를 n으로 나누면 p̂의 흔들림 σ가 된다. sample이 key의 작은 일부일 때 (17,941 중 1000처럼) 이 식이 맞다.</p>
+  <div class="eq" data-tex="\hat p = \frac{\Co{\text{sample 안의 다른 bit 수}}}{\Cb{n}}, \qquad \sigma = \sqrt{\frac{p(1-p)}{\Cb{n}}}"></div>
+  <ul class="legend"><li><b class="c-fa">다른 bit 수</b> sample에서 센 오류</li><li><b class="c-sig">n</b> sample size</li><li><b>p</b> 실제 error rate (계산에는 p̂를 넣는다)</li></ul>
   <div class="calc">
-    <p class="h">예제: 1000-bit sample에서 오류 20개</p>
-    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{20}{1000} = 0.020 \pm 0.0044, \qquad \frac{0.13 - 0.020}{0.0044} = 25\sigma \\ n = 50:\ \ \sigma = 0.020 \Rightarrow 5.6\sigma \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 경보를 13%에 두면, 오류 2%인 key는 그보다 25σ 아래에 있고, sample이 50 bit뿐이어도 5.6σ 아래다. 모두 가로채 다시 보내는 공격은 약 25%의 오류를 낸다(11장): 훨씬 위다. 1000-bit sample은 넉넉한 안전 여유다.</div>
+    <p class="h">예제 1: 1000-bit sample에서 다른 bit 20개</p>
+    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{20}{1000} = 0.020 \\ \sigma = \sqrt{\frac{0.02 \times 0.98}{1000}} = \sqrt{1.96\times10^{-5}} = 0.0044 \\ \Rightarrow\; \hat p = 2.0 \pm 0.44\% \\[4pt] n = 50 \text{이면}:\ \ \sigma = \sqrt{\frac{0.02 \times 0.98}{50}} = 0.020 \\ \Rightarrow\; \hat p = 2.0 \pm 2.0\% \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 1000 bit를 비교하면 error rate를 ±0.44%로 안다. 50 bit만 비교하면 흔들림이 ±2.0%로 error rate 자체만큼 크다. sample을 20배로 키우면 σ는 √20 ≈ 4.5배 작아진다.</div>
+  </div>
+
+  <p class="say"><b>④ Eve가 있으면 error rate는 얼마가 되나.</b> 가장 단순한 공격은 intercept-resend다 (11장 5절): Eve는 photon마다 Alice의 basis를 모른 채 무작위 basis로 측정하고, 얻은 상태로 새 photon을 만들어 Bob에게 보낸다. sifting으로 남는 bit는 Bob이 Alice와 같은 basis로 측정한 것뿐이므로, 아래 그림에서 Bob의 basis는 Alice와 같은 +다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 290" role="img" aria-label="intercept-resend의 갈래: Eve가 basis를 맞히면 (½) Bob은 맞고, 틀리면 (½) Bob은 반반으로 H나 V를 얻어 ¼이 틀린다" style="font-family: var(--sans);">
+      <defs><marker id="mS2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="12" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">Alice가 H (bit 1)를 보낸 photon 하나를 Eve가 가로챌 때</text>
+      <rect x="12" y="118" width="120" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="72" y="142" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Alice</text><text x="72" y="162" font-size="11.5" text-anchor="middle" fill="var(--ink)">H 보냄 (bit 1)</text>
+      <path d="M132 140L198 76" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M132 154L198 214" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <text x="156" y="98" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="156" y="204" font-size="13" font-weight="700" fill="var(--sig)">½</text>
+      <rect x="200" y="44" width="200" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="300" y="68" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Eve: + basis로 측정 (맞힘)</text><text x="300" y="88" font-size="11.5" text-anchor="middle" fill="var(--ink)">H를 얻고 H를 다시 보냄</text>
+      <rect x="200" y="186" width="200" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="300" y="210" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Eve: × basis로 측정 (틀림)</text><text x="300" y="230" font-size="11.5" text-anchor="middle" fill="var(--ink)">D나 A를 얻고 그것을 보냄</text>
+      <path d="M400 74L466 74" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <path d="M400 208L466 182" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M400 224L466 250" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <text x="426" y="186" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="426" y="258" font-size="13" font-weight="700" fill="var(--sig)">½</text>
+      <rect x="468" y="48" width="150" height="52" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="543" y="70" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Bob (+): H</text><text x="543" y="89" font-size="11.5" text-anchor="middle" fill="var(--ok)">맞음</text>
+      <rect x="468" y="160" width="150" height="44" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="543" y="187" font-size="12" text-anchor="middle" fill="var(--ink)"><tspan font-weight="700">Bob (+): H</tspan> · 맞음</text>
+      <rect x="468" y="228" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/><text x="543" y="255" font-size="12" text-anchor="middle" fill="var(--fa)"><tspan font-weight="700">Bob (+): V</tspan> · 틀림</text>
+      <text x="630" y="79" font-size="12" fill="var(--ink)">확률 ½</text>
+      <text x="630" y="187" font-size="12" fill="var(--ink)">½ × ½ = ¼</text>
+      <text x="630" y="255" font-size="12" font-weight="700" fill="var(--fa)">½ × ½ = ¼</text>
+      <text x="200" y="134" font-size="11" fill="var(--muted)">D는 + basis에서 H와 V가</text><text x="200" y="150" font-size="11" fill="var(--muted)">반반으로 나온다 (11장 3절)</text>
+      <rect x="624" y="112" width="150" height="54" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="634" y="134" font-size="12" fill="var(--ink)">합: 맞음 ½ + ¼ = ¾</text><text x="634" y="155" font-size="12.5" font-weight="700" fill="var(--fa)">틀림 ¼ = 25%</text>
+    </svg>
+  </div>
+  <div class="eq" data-tex="\begin{gathered} p_{\text{Eve}} = \underbrace{\tfrac12}_{\text{Eve가 basis를 틀림}} \times \underbrace{\tfrac12}_{\text{그래서 Bob이 틀림}} = 25\% \\[6pt] \text{noise 2\%와 함께}: \\ p = \underbrace{0.02 \times 0.75}_{\text{noise만 뒤집음}} + \underbrace{0.98 \times 0.25}_{\text{Eve만 뒤집음}} \\ = 0.015 + 0.245 = 0.26 \end{gathered}"></div>
+  <p class="say">쉽게 말하면: Eve가 모든 photon을 가로채면 남은 bit의 4분의 1이 틀린다. 장비 noise 2%가 더해지면 26%다 (27%가 아닌 이유: noise로 틀린 bit를 Eve가 한 번 더 뒤집으면 다시 맞게 된다). 그래서 error rate는 <b>Eve가 없으면 약 2%, Eve가 모두 가로채면 약 26%</b>로 크게 다르다.</p>
+
+  <p class="say"><b>⑤ 경보 수준: 어디서 선을 긋나.</b> Alice와 Bob은 시작 전에 선 하나를 정해 둔다: sample의 p̂가 이 선을 넘으면 Eve가 있다고 보고 key를 버리고 멈춘다. 선은 평소 값 (2%)보다 충분히 위, Eve가 있을 때의 값 (26%)보다 충분히 아래여야 한다. 수업 program은 <b>13%</b>를 쓴다: 2%와 26%의 거의 가운데다. (Eve가 모든 photon이 아니라 일부만 가로채거나 더 영리한 공격을 쓰면 오류가 덜 늘어난다. 모든 공격에 안전하려면 선이 11% 아래여야 한다는 것을 8절에서 다룬다.)</p>
+  <p class="say"><b>⑥ sample은 충분히 큰가.</b> 두 가지 실수가 있을 수 있다. Eve가 없는데 p̂가 우연히 13%를 넘는 것 (잘못된 경보: key를 괜히 버림), 그리고 Eve가 있는데 p̂가 우연히 13% 아래로 나오는 것 (놓친 Eve: 엿들은 key를 씀). 둘 다 경보선이 각 경우의 평균에서 σ 몇 개만큼 떨어져 있는지로 판단한다.</p>
+  <div class="calc">
+    <p class="h">예제 2: 13% 경보와 sample 1000 bit, 50 bit</p>
+    <div class="eq" data-tex="\begin{gathered} n = 1000,\ \text{Eve 없음}:\ \ \frac{0.13 - 0.02}{0.0044} = 25\,\sigma \\ n = 1000,\ \text{Eve 있음}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{1000}} = 0.0139 \\ \Rightarrow\ \frac{0.26 - 0.13}{0.0139} = 9.4\,\sigma \\[6pt] n = 50,\ \text{Eve 없음}:\ \ \frac{0.13 - 0.02}{0.020} = 5.6\,\sigma \\ n = 50,\ \text{Eve 있음}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{50}} = 0.062 \\ \Rightarrow\ \frac{0.26 - 0.13}{0.062} = 2.1\,\sigma \end{gathered}"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>sample n</th><th>Eve 없음: p̂ = 2% ± σ</th><th>잘못된 경보 (p̂ &gt; 13%)</th><th>Eve 있음: p̂ = 26% ± σ</th><th>놓친 Eve (p̂ ≤ 13%)</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td>± 2.0% (5.6σ 아래)</td><td>0.006%</td><td>± 6.2% (2.1σ 위)</td><td><b class="c-fa">1.3% (75번에 1번)</b></td></tr>
+        <tr><td>1000</td><td>± 0.44% (25σ 아래)</td><td>사실상 0 (10⁻⁶³)</td><td>± 1.4% (9.4σ 위)</td><td>사실상 0 (10⁻²³)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="mean"><b>→ 뜻.</b> 확률은 binomial distribution으로 정확히 센 값이다. 50 bit sample은 잘못된 경보는 거의 없지만, Eve를 75번에 한 번 놓친다: 경보선이 Eve 쪽 평균에서 2.1σ밖에 떨어져 있지 않기 때문이다. 1000 bit면 두 실수 모두 사실상 일어나지 않는다. 그래서 수업 program은 1000 bit를 비교한다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>오류가 2%인 긴 key에서 sample을 많이 뽑아 보라: histogram 폭이 σ와 맞는다.</li><li>n을 작게(50) 하면: 추정값이 흩어지지만 13%에 닿는 것은 없다.</li><li>Eve(모두 가로채 다시 보내기)를 켜면: 모든 sample이 13%보다 훨씬 위에 온다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>이 그림의 가로축은 sample 하나로 잰 p̂다. 초록 언덕은 Eve가 없을 때 (p = 2%), 빨간 언덕은 Eve가 모두 가로챌 때 (p = 26%), sample을 수없이 다시 뽑으면 p̂가 어디에 얼마나 자주 나오는지를 보인다 (위 그림 아래 줄의 점을 끝없이 쌓은 모양). 세로 점선이 경보선이다.</li><li>n = 1000, 경보 13%: 두 언덕이 멀리 떨어져 있고 선을 넘는 부분이 없다.</li><li>n을 50으로: 두 언덕이 넓어진다. 빨간 언덕의 왼쪽 꼬리가 선 아래로 들어온다 (진한 빨강): 그 넓이 1.3%가 놓친 Eve다.</li><li>n = 50에서 경보를 5%로 내려 보라: 놓친 Eve는 줄지만 초록 언덕이 선을 넘어 (진한 초록) 잘못된 경보가 7.8%로 는다. 둘을 함께 줄이는 방법은 sample을 키우는 것뿐이다.</li></ol></div>
     <div class="ctl">
-      <label>sample size n <input type="range" id="i3n" min="1.7" max="4" step="0.01" value="3"><output id="o3n"></output></label>
-      <button type="button" id="b3eve" aria-pressed="false">Eve: 모두 가로채기</button>
-      <button type="button" id="b3new">다시 뽑기</button>
+      <label>sample size n <input type="range" id="i3n" min="1.3" max="3.3" step="0.01" value="3"><output id="o3n"></output></label>
+      <label>경보 수준 <input type="range" id="i3a" min="0.04" max="0.2" step="0.005" value="0.13"><output id="o3a"></output></label>
     </div>
-    <canvas id="cv3" aria-label="오류 2%인 긴 key에서 뽑은 무작위 sample 400개의 BER 추정 histogram, 이항 곡선, 13% 경보선"></canvas>
+    <canvas id="cv3" aria-label="sample 하나로 잰 p̂의 분포: Eve 없음 (2%) 초록 언덕, Eve가 모두 가로챔 (26%) 빨간 언덕, 경보선, 잘못된 경보와 놓친 Eve의 넓이"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
-    <p class="note">Model: bit마다 2% 확률로 틀리는 긴 key; Eve는 Bob의 bit를 하나씩 25% 확률로 더 뒤집는다.</p>
+    <p class="note">Model: sample의 bit마다 확률 p로 틀린다 (Eve 없음 p = 2%, Eve가 모두 가로챔 p = 26%). 언덕은 binomial distribution을 그대로 그린 것이다.</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> σ = √(p(1−p)/n): 오류 20개인 1000 bit로 2.0 ± 0.4%. 공개한 bit는 버린다.</p>
+  <p class="key"><b>기억할 한 줄.</b> key의 무작위 bit n개 (sample)를 공개해 비교하고 버린다: p̂ = 다른 bit / n, σ = √(p(1−p)/n). Eve가 모두 가로채면 오류는 ½ × ½ = 25% (noise 2%와 함께 26%). 경보선 (수업은 13%)이 두 경우의 평균에서 모두 σ 여러 개 떨어지도록 n을 고른다: 1000 bit면 넉넉하고 50 bit면 Eve를 75번에 한 번 놓친다.</p>
 </section>
 
 <!-- 3 -->
@@ -354,6 +414,7 @@
     <tbody>
       <tr><td>sifting</td><td>basis가 같으면 clock k를 남김; 남는 비율 ≈ ½</td><td>detection 10개 → 6개 남김, 오류 1개</td></tr>
       <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>20/1000 = 2.0 ± 0.4%</td></tr>
+      <tr><td>경보와 sample size</td><td>Eve가 모두 가로챔: ½ × ½ = 25% (noise 2%와 26%); 경보 13%</td><td>n = 50: Eve를 놓칠 확률 1.3%; n = 1000: 사실상 0</td></tr>
       <tr><td>글자 오류</td><td>1 − (1−p)⁸ ≈ 8p</td><td>p = 2% → 글자의 14.9%가 틀림</td></tr>
       <tr><td>XOR 짝</td><td>d = 2p(1−p), p_after ≈ p²</td><td>p = 2% → d = 3.9%, p_after = 0.04%</td></tr>
       <tr><td>d로 정확한 BER</td><td>p = (1 − √(1−2d))/2</td><td>d = 0.30 → p = 0.184 (0.15가 아님)</td></tr>
