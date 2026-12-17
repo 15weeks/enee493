@@ -20,8 +20,11 @@ function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x
   function pick() { const idx = Array.from({ length: NK }, (_, i) => i); for (let i = 0; i < S.n; i++) { const j = i + Math.floor(rng.u() * (NK - i)); [idx[i], idx[j]] = [idx[j], idx[i]]; } S.samp = idx.slice(0, S.n); }
   const key = () => KEYS[S.eve], errs = () => S.samp.reduce((s, i) => s + key()[i], 0);
   function draw1() { pick(); S.hist.push(errs() / S.n); }
-  const f = fig("cvS", w => (w >= 640 ? 330 : 560), (ctx, w, h, c) => {
-    const cols = w >= 640 ? 40 : 20, rows = NK / cols, cs = Math.min(18, Math.floor((w - 24) / cols)), gx = Math.round((w - cols * cs) / 2), gy = 24;
+  /* 칸 크기와 그림 높이: 점 줄은 key 그림과 따로 높이를 잡아, 쌓인 점이 모두 보이게 한다
+     cell size and canvas height: the dot strip gets its own height so every stacked dot stays visible */
+  function geom(w) { const cols = w >= 640 ? 40 : 20, cs = Math.min(18, Math.floor((w - 24) / cols)), gy = 24; return { cols, cs, gy, ly: gy + (NK / cols) * cs + 18, strip: w >= 640 ? 220 : 200 }; }
+  const f = fig("cvS", w => { const g = geom(w); return g.ly + 30 + g.strip + 40; }, (ctx, w, h, c) => {
+    const { cols, cs, gy } = geom(w), rows = NK / cols, gx = Math.round((w - cols * cs) / 2);
     const inS = new Set(S.samp), K = key();
     txt(ctx, tr("key 400 bit (칸 하나 = bit 한 자리)", "400-bit key (one cell = one bit position)"), gx, gy - 8, { color: c.muted, size: 10.8 });
     for (let i = 0; i < NK; i++) {
@@ -36,12 +39,16 @@ function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x
       txt(ctx, s, lx + 20, ly, { color: c.ink, size: 11 }); lx += 20 + ctx.measureText(s).width + 26;
     });
     /* 점 줄: 뽑을 때마다 p̂ 하나 / dot strip: one p̂ per draw */
-    const box = { l: 48, t: ly + 26, w: w - 72, h: h - ly - 26 - 34 }, xm = S.eve ? 0.5 : 0.2;
-    const { X, Y } = axes(ctx, c, box, [0, xm], [0, 1], { xt: niceTicks(0, xm, 6, v => pct(v, 0)), yt: [], xlabel: tr("sample 하나로 잰 p̂ (점 하나 = 한 번 뽑음)", "p̂ from one sample (one dot = one draw)") });
-    const pTrue = K.reduce((s, v) => s + v, 0) / NK, stack = new Map(), r = 4;
+    const box = { l: 48, t: ly + 30, w: w - 72, h: h - ly - 30 - 40 }, xm = S.eve ? 0.5 : 0.2;
+    /* 세로 = 같은 p̂가 나온 횟수. 점이 칸을 넘으면 간격을 좁혀 모두 그린다 (점은 하나도 잘리지 않음)
+       vertical = how many times this p̂ came up. When a column outgrows the strip, the spacing shrinks so every dot is still drawn */
+    const cnt = new Map(); S.hist.forEach(v => { const k = Math.round(v * 1000); cnt.set(k, (cnt.get(k) || 0) + 1); });
+    const top = Math.max(0, ...cnt.values()), cap = Math.max(Math.floor(box.h / 9), Math.ceil(top * 1.08)), step = box.h / cap, r = Math.min(4, Math.max(2.2, step / 2 - 0.4)); /* 촘촘해지면 점이 겹쳐 기둥처럼 보인다 / when packed, dots overlap into a column */
+    const { X, Y } = axes(ctx, c, box, [-0.025 * xm, xm], [0, cap], { xt: niceTicks(0, xm, 6, v => pct(v, 0)), yt: niceTicks(0, cap, 4, v => String(Math.round(v))), ylabel: tr("같은 p̂가 나온 횟수", "times this p̂ came up"), xlabel: tr("sample 하나로 잰 p̂ (점 하나 = 한 번 뽑음)", "p̂ from one sample (one dot = one draw)") });
+    const pTrue = K.reduce((s, v) => s + v, 0) / NK, stack = new Map();
     line(ctx, [[X(pTrue), box.t], [X(pTrue), box.t + box.h]], c.ink, 1.2, [4, 3]);
     txt(ctx, tr(`key 전체의 실제 값 ${pct(pTrue, 0)}`, `true value of the whole key ${pct(pTrue, 0)}`), X(pTrue) + 5, box.t + 10, { color: c.ink, size: 10.5 });
-    S.hist.forEach((v, j) => { const k = Math.round(v * 1000), m = stack.get(k) || 0; stack.set(k, m + 1); const y = box.t + box.h - r - 1 - m * (2 * r + 1); if (y > box.t) dot(ctx, X(v), y, r, j === S.hist.length - 1 ? c.sig : c.muted); });
+    S.hist.forEach((v, j) => { const k = Math.round(v * 1000), m = stack.get(k) || 0; stack.set(k, m + 1); dot(ctx, X(v), Y(m + 0.5), r, j === S.hist.length - 1 ? c.sig : c.muted); });
   });
   function upd() {
     const e = errs(), K = key(), kt = K.reduce((s, v) => s + v, 0), h = S.hist, m = h.reduce((s, v) => s + v, 0) / h.length, sd = h.length > 1 ? Math.sqrt(h.reduce((s, v) => s + (v - m) ** 2, 0) / (h.length - 1)) : NaN;
