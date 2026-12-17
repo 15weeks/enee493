@@ -51,3 +51,11 @@ print(f"§4: d = 0.30: p = {p:.4f} (d/2 = {d / 2}), p_after = {pa:.4f}")
 # 5절: 두 번 쓴 key byte / §5: one key byte used twice
 T, N, k = ord("T"), ord("N"), 0x5A
 print(f"§5: T={T:08b} {T:02X}, N={N:08b} {N:02X}, k={k:08b}; c1={T ^ k:08b} {T ^ k:02X}, c2={N ^ k:08b} {N ^ k:02X}, c1^c2={(T ^ k) ^ (N ^ k):02X} = T^N {T ^ N:02X}")
+
+# 예제 3: n = 50, 경보 13%의 잘못된 경보를 항별로 / example 3: the n = 50 false alarm at 13%, term by term
+from math import erfc
+t = [comb(50, k) * 0.02 ** k * 0.98 ** (50 - k) for k in range(51)]
+print(f"example 3: k >= 7 (6/50 = 12%, 7/50 = 14%); C(50,7) = {comb(50, 7):,}, 0.02^7 = {0.02 ** 7:.3g}, 0.98^43 = {0.98 ** 43:.3f}")
+print(f"           P(7) = {t[7]:.3g}, P(8) = {t[8]:.2g}, P(9) = {t[9]:.2g}; P(k >= 7) = {sum(t[7:]):.3g} (1 in {1 / sum(t[7:]):,.0f})")
+z = 0.11 / sqrt(0.02 * 0.98 / 50)
+print(f"           normal tail at {z:.2f} sigma = {0.5 * erfc(z / sqrt(2)):.3g} -> binomial / normal = {sum(t[7:]) / (0.5 * erfc(z / sqrt(2))):,.0f}x; np = {50 * 0.02:.0f}")
