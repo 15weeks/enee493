@@ -80,6 +80,7 @@
     <dt>n</dt><dd>Sample size: the number of bits compared.</dd>
     <dt>p, p̂</dt><dd>p is the true error rate of the whole key (unknown); p̂ (p hat) is the estimate from the sample.</dd>
     <dt>σ</dt><dd>How much p̂ varies from one sample to another (standard deviation).</dd>
+    <dt>σ<sub>E</sub></dt><dd>σ when Eve intercepts everything (p = 26%). A different p gives a different spread, so it gets its own symbol.</dd>
     <dt>alarm level</dt><dd>A line fixed in advance: if p̂ is above it, Alice and Bob assume Eve is there and throw the key away.</dd>
   </dl></div>
 
@@ -102,8 +103,8 @@
   <ul class="legend"><li><b class="c-fa">differing bits</b> errors counted in the sample</li><li><b class="c-sig">n</b> sample size</li><li><b>p</b> true error rate (in practice use p̂)</li></ul>
   <div class="calc">
     <p class="h">EXAMPLE 1: 20 differing bits in a 1000-bit sample</p>
-    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{20}{1000} = 0.020 \\ \sigma = \sqrt{\frac{0.02 \times 0.98}{1000}} = \sqrt{1.96\times10^{-5}} = 0.0044 \\ \Rightarrow\; \hat p = 2.0 \pm 0.44\% \\[4pt] n = 50:\ \ \sigma = \sqrt{\frac{0.02 \times 0.98}{50}} = 0.020 \\ \Rightarrow\; \hat p = 2.0 \pm 2.0\% \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Comparing 1000 bits gives the error rate to ±0.44%. Comparing only 50 gives ±2.0%, as large as the error rate itself. A 20 times larger sample makes σ √20 ≈ 4.5 times smaller.</div>
+    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{20}{1000} = 0.020 \\ \sigma = \sqrt{\frac{0.02 \times 0.98}{1000}} = \sqrt{1.96\times10^{-5}} = 0.0044 \\ \Rightarrow\; \hat p = 2.0\% \pm 0.44\% \\[4pt] n = 50:\ \ \sigma = \sqrt{\frac{0.02 \times 0.98}{50}} = 0.020 \\ \Rightarrow\; \hat p = 2.0\% \pm 2.0\% \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Comparing 1000 bits gives the error rate to ±0.44%. Here ± means ±1σ: if the sample is drawn again, about 68% of the p̂ values land inside (a 95% interval would be ±1.96σ = ±0.87%, i.e. 1.1%–2.9%). Comparing only 50 gives ±2.0%, as large as the error rate itself. A 20 times larger sample makes σ √20 ≈ 4.5 times smaller.</div>
   </div>
 
   <p class="say"><b>④ What does Eve do to the error rate?</b> The simplest attack is intercept-resend (chapter 11 §5): for each photon Eve does not know Alice's basis, so she measures in a random basis and sends Bob a new photon in the state she found. Only bits where Bob used Alice's basis survive sifting, so in the figure Bob's basis is Alice's +.</p>
@@ -133,18 +134,18 @@
   <p class="say">In words: if Eve intercepts every photon, a quarter of the kept bits are wrong. Add 2% equipment noise and it is 26% (not 27%, because a bit flipped by noise and flipped again by Eve is right again). So the error rate is <b>about 2% without Eve and about 26% if Eve intercepts everything</b>: very different.</p>
 
   <p class="say"><b>⑤ The alarm level: where to draw the line.</b> Before starting, Alice and Bob fix one line: if the sample's p̂ is above it, they assume Eve is there, throw the key away and stop. The line must be well above the usual value (2%) and well below the value with Eve (26%). The class program uses <b>13%</b>, close to the middle of 2% and 26%. (If Eve intercepts only some photons or uses a cleverer attack, she adds fewer errors; §8 shows that a line safe against every attack must be below 11%.)</p>
-  <p class="say"><b>⑥ Is the sample large enough?</b> Two mistakes are possible: without Eve, p̂ lands above 13% by chance (a false alarm: a good key is thrown away); with Eve, p̂ lands below 13% by chance (a missed Eve: an overheard key is used). Both are judged by how many σ the line is from each case's mean.</p>
+  <p class="say"><b>⑥ Is the sample large enough?</b> Two mistakes are possible: without Eve, p̂ lands above 13% by chance (a false alarm: a good key is thrown away); with Eve, p̂ lands below 13% by chance (a missed Eve: an overheard key is used). Both are judged by how many σ the line is from each case's mean. Dividing the distance by σ gives that number: 0.11 ÷ 0.0044 = 25, so the distance 0.11 = 25σ (25 σ's).</p>
   <div class="calc">
     <p class="h">EXAMPLE 2: the 13% alarm with 1000-bit and 50-bit samples</p>
-    <div class="eq" data-tex="\begin{gathered} n = 1000,\ \text{no Eve}:\ \ \frac{0.13 - 0.02}{0.0044} = 25\,\sigma \\ n = 1000,\ \text{Eve}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{1000}} = 0.0139 \\ \Rightarrow\ \frac{0.26 - 0.13}{0.0139} = 9.4\,\sigma \\[6pt] n = 50,\ \text{no Eve}:\ \ \frac{0.13 - 0.02}{0.020} = 5.6\,\sigma \\ n = 50,\ \text{Eve}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{50}} = 0.062 \\ \Rightarrow\ \frac{0.26 - 0.13}{0.062} = 2.1\,\sigma \end{gathered}"></div>
+    <div class="eq" data-tex="\begin{gathered} n = 1000,\ \text{no Eve}:\ \ \sigma = 0.0044 \ \ (\text{example 1}) \\ \Rightarrow\ 0.13 - 0.02 = 0.11 = 25\,\sigma \\[6pt] n = 1000,\ \text{Eve}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{1000}} = 0.0139 \\ \Rightarrow\ 0.26 - 0.13 = 0.13 = 9.4\,\sigma_E \\[6pt] n = 50,\ \text{no Eve}:\ \ \sigma = 0.020 \ \ (\text{example 1}) \\ \Rightarrow\ 0.13 - 0.02 = 0.11 = 5.6\,\sigma \\[6pt] n = 50,\ \text{Eve}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{50}} = 0.062 \\ \Rightarrow\ 0.26 - 0.13 = 0.13 = 2.1\,\sigma_E \end{gathered}"></div>
     <div class="tbl"><table>
-      <thead><tr><th>sample n</th><th>no Eve: p̂ = 2% ± σ</th><th>false alarm (p̂ &gt; 13%)</th><th>Eve: p̂ = 26% ± σ</th><th>missed Eve (p̂ ≤ 13%)</th></tr></thead>
+      <thead><tr><th>sample n</th><th>no Eve: p̂ = 2% ± σ</th><th>false alarm (p̂ &gt; 13%)</th><th>Eve: p̂ = 26% ± σ<sub>E</sub></th><th>missed Eve (p̂ ≤ 13%)</th></tr></thead>
       <tbody>
-        <tr><td>50</td><td>± 2.0% (5.6σ below)</td><td>0.006%</td><td>± 6.2% (2.1σ above)</td><td><b class="c-fa">1.3% (1 in 75)</b></td></tr>
-        <tr><td>1000</td><td>± 0.44% (25σ below)</td><td>practically 0 (10⁻⁶³)</td><td>± 1.4% (9.4σ above)</td><td>practically 0 (10⁻²³)</td></tr>
+        <tr><td>50</td><td>± 2.0% (5.6σ to the line)</td><td>0.006%</td><td>± 6.2% (2.1σ<sub>E</sub> to the line)</td><td><b class="c-fa">1.3% (1 in 75)</b></td></tr>
+        <tr><td>1000</td><td>± 0.44% (25σ to the line)</td><td>practically 0 (10⁻⁶³)</td><td>± 1.4% (9.4σ<sub>E</sub> to the line)</td><td>practically 0 (10⁻²³)</td></tr>
       </tbody>
     </table></div>
-    <div class="mean"><b>→ Meaning.</b> The probabilities are exact binomial sums. A 50-bit sample almost never gives a false alarm, but it misses Eve once in 75 runs, because the line is only 2.1σ from Eve's mean. With 1000 bits neither mistake practically ever happens. That is why the class program compares 1000 bits.</div>
+    <div class="mean"><b>→ Meaning.</b> The probabilities are exact binomial sums. A 50-bit sample almost never gives a false alarm, but it misses Eve once in 75 runs, because the line is only 2.1σ<sub>E</sub> from Eve's mean. With 1000 bits neither mistake practically ever happens. That is why the class program compares 1000 bits.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The horizontal axis is the p̂ measured from one sample. The green hill (no Eve, p = 2%) and the red hill (Eve intercepts all, p = 26%) show where p̂ lands, and how often, if the sample is drawn again and again (the dot strip of the figure above, stacked without end). The dashed vertical line is the alarm level.</li><li>n = 1000, alarm 13%: the hills are far apart and nothing crosses the line.</li><li>Set n to 50: both hills widen. The left tail of the red hill reaches below the line (dark red): that area, 1.3%, is the missed Eve.</li><li>At n = 50 lower the alarm to 5%: fewer missed Eves, but the green hill now crosses the line (dark green) and false alarms rise to 7.8%. Only a larger sample lowers both.</li></ol></div>
@@ -597,7 +598,7 @@
     <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
     <tbody>
       <tr><td>Sifting</td><td>keep clock k if the bases match; kept ≈ ½</td><td>10 detections → 6 kept, 1 error</td></tr>
-      <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>20/1000 = 2.0 ± 0.4%</td></tr>
+      <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>20/1000 = 2.0% ± 0.44%</td></tr>
       <tr><td>Alarm and sample size</td><td>Full intercept-resend: ½ × ½ = 25% (26% with 2% noise); alarm 13%</td><td>n = 50: Eve missed 1.3% of the time; n = 1000: practically never</td></tr>
       <tr><td>Character errors</td><td>1 − (1−p)⁸ ≈ 8p</td><td>p = 2% → 14.9% of characters wrong</td></tr>
       <tr><td>XOR pairs</td><td>d = 2p(1−p), p_after ≈ p²</td><td>p = 2% → d = 3.9%, p_after = 0.04%</td></tr>

@@ -100,9 +100,11 @@ function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x
   function upd() {
     A = pmf(S.n, P0); B = pmf(S.n, PE);
     const s0 = Math.sqrt(P0 * (1 - P0) / S.n), sE = Math.sqrt(PE * (1 - PE) / S.n);
-    $("r3").textContent = tr(
-      `n = ${fmt(S.n)} bit, 경보 ${pct(S.a, 1)}\nEve 없음: p̂ = 2% ± ${pct(s0, 2)} → 경보까지 ${((S.a - P0) / s0).toFixed(1)}σ → 잘못된 경보 ${prob(fals())}\nEve 있음: p̂ = 26% ± ${pct(sE, 2)} → 경보까지 ${((PE - S.a) / sE).toFixed(1)}σ → 놓친 Eve ${prob(miss())}`,
-      `n = ${fmt(S.n)} bits, alarm ${pct(S.a, 1)}\nno Eve: p̂ = 2% ± ${pct(s0, 2)} → ${((S.a - P0) / s0).toFixed(1)}σ to the alarm → false alarm ${prob(fals())}\nEve: p̂ = 26% ± ${pct(sE, 2)} → ${((PE - S.a) / sE).toFixed(1)}σ to the alarm → missed Eve ${prob(miss())}`);
+    /* 거리 = σ 몇 개: "경보 − 2% = 0.11 = 25σ" 꼴 (거리 ÷ σ = 개수) / distance = how many σ, as "alarm − 2% = 0.11 = 25σ" (distance ÷ σ = count) */
+    const d0 = S.a - P0, dE = PE - S.a, sig = (d, s) => (d >= 0 ? "" : "−") + (Math.abs(d) / s).toFixed(1);
+    $("r3").innerHTML = tr(
+      `n = ${fmt(S.n)} bit, 경보 ${pct(S.a, 1)}\nEve 없음: σ = ${pct(s0, 2)}, 경보 − 2% = ${pct(d0, 1)} = ${sig(d0, s0)}σ → 잘못된 경보 ${prob(fals())}\nEve 있음: σ<sub>E</sub> = ${pct(sE, 2)}, 26% − 경보 = ${pct(dE, 1)} = ${sig(dE, sE)}σ<sub>E</sub> → 놓친 Eve ${prob(miss())}`,
+      `n = ${fmt(S.n)} bits, alarm ${pct(S.a, 1)}\nno Eve: σ = ${pct(s0, 2)}, alarm − 2% = ${pct(d0, 1)} = ${sig(d0, s0)}σ → false alarm ${prob(fals())}\nEve: σ<sub>E</sub> = ${pct(sE, 2)}, 26% − alarm = ${pct(dE, 1)} = ${sig(dE, sE)}σ<sub>E</sub> → missed Eve ${prob(miss())}`);
     paint(f);
   }
   bindRange("i3n", "o3n", v => fmt(Math.round(10 ** v)), v => { S.n = Math.round(10 ** v); upd(); });

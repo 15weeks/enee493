@@ -29,6 +29,11 @@ for n in (50, 1000):
     print(f"        false alarm P(p̂ > 13% | 2%) = {tail_above(n, '0.02', '0.13'):.3g},"
           f" missed Eve P(p̂ ≤ 13% | 26%) = {tail_at_or_below(n, '0.26', '0.13'):.3g}")
 print(f"n = 50, alarm 5%: false alarm = {tail_above(50, '0.02', '0.05'):.3f}, missed Eve = {tail_at_or_below(50, '0.26', '0.05'):.2g}")
+# 예제 2를 page와 같은 꼴로: 거리 = σ 몇 개 (거리 ÷ σ = 개수) / example 2 in the page's form: distance = how many σ (distance ÷ σ = count)
+for n in (1000, 50):
+    s0, sE = sqrt(P0 * (1 - P0) / n), sqrt(PE * (1 - PE) / n)
+    print(f"example 2, n = {n}: sigma = {s0:.4f} -> 0.13 - 0.02 = 0.11 = {0.11 / s0:.1f} sigma;  sigma_E = {sE:.4f} -> 0.26 - 0.13 = 0.13 = {0.13 / sE:.1f} sigma_E")
+print(f"example 1: 2.0% +/- 0.44% is +/-1 sigma (68%); 95%: +/- {1.96 * sqrt(0.02 * 0.98 / 1000) * 100:.2f}% -> {2 - 1.96 * sqrt(0.02 * 0.98 / 1000) * 100:.1f}% to {2 + 1.96 * sqrt(0.02 * 0.98 / 1000) * 100:.1f}%")
 print(f"example 1: 20/1000 = {20 / 1000:.3f} +/- {sqrt(0.02 * 0.98 / 1000):.4f}; n = 50: +/- {sqrt(0.02 * 0.98 / 50):.4f}; sqrt(20) = {sqrt(20):.2f}")
 
 # 3–5절의 숫자 / numbers of §3–§5
