@@ -204,3 +204,20 @@ print(f"§8 number line: x(q) = 40 + q/0.30*700 -> 2%: {40 + 0.02 / 0.3 * 700:.1
 r2 = 1 - 2 * hq
 print(f"§9: q = 2%: {hq:.4f} + {hq:.4f} + {r2:.4f} = {2 * hq + r2:.4f}; 10,000 x r = {10000 * r2:.0f}; r(10%) = {1 - 2 * h(0.1):.3f}")
 print(f"§9: kappa = 0.1 -> {0.1 ** 2:.2g} -> {0.01 ** 2:.2g}; f = 20%: Eve knows f/2 = 10%, q = f/4 = 5%")
+
+
+# 6절 ③-1…③-7 (Teaching msg 801, 2026-12-18): q = 2%에서 H(A), H(A,B), H(A|B), I(A;B)를 한 단계씩
+# §6 ③-1…③-7 (Teaching msg 801, 2026-12-18): H(A), H(A,B), H(A|B), I(A;B) step by step at q = 2%
+q = 0.02
+same, diff = (1 - q) / 2, q / 2
+print(f"§6 ③-1: p(0,0) = p(1,1) = {same:.2f}, p(0,1) = p(1,0) = {diff:.2f}, row/column sums = {same + diff:.1f}")
+HAB = -2 * same * math.log2(same) - 2 * diff * math.log2(diff)
+print(f"§6 ③-3: log2(1/0.49) = {math.log2(1 / same):.5f}, log2(1/0.01) = {math.log2(1 / diff):.5f};"
+      f" terms {2 * same * math.log2(1 / same):.5f} + {2 * diff * math.log2(1 / diff):.5f} = H(A,B) {HAB:.5f}")
+c0, c1 = same / 0.5, diff / 0.5
+print(f"§6 ③-4: p(a|b=0) = {c0:.2f}, {c1:.2f}; terms {c1 * math.log2(1 / c1):.5f} + {c0 * math.log2(1 / c0):.5f} = h(0.02) {h(q):.5f};"
+      f" H(A,B) - H(B) = {HAB - 1:.5f}")
+cells = (2 * same * math.log2(same / 0.25), 2 * diff * math.log2(diff / 0.25))
+print(f"§6 ③-5/6: I = 1 - h = {1 - h(q):.5f} = 2 - H(A,B) = {2 - HAB:.5f}; cells {same * math.log2(same / 0.25):.5f}, {diff * math.log2(diff / 0.25):.5f}"
+      f" -> {cells[0]:.5f} + ({cells[1]:.5f}) = {sum(cells):.5f}")
+print(f"§6 ③-7: 1 + h(q) = {1 + h(q):.5f}; 1 + q log2 q + (1-q) log2(1-q) = {1 + q * math.log2(q) + (1 - q) * math.log2(1 - q):.5f}; h(0.05) = {h(0.05):.4f}, h(0.11) = {h(0.11):.4f}")
