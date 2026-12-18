@@ -247,3 +247,8 @@ ol.steps ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted
 #side .secs li.part { padding: 8px 10px 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
 #side .secs li.part:first-child { padding-top: 2px; }
 #side .secs li.part.lab { color: var(--ok); }
+
+/* 글 속 수식: 기호 (x_t, B_mw …)를 span.mi (KaTeX, 글 속)로 바꾼다 (2026-12-18, Teaching msg 799) / inline math: symbols (x_t, B_mw …) as span.mi (KaTeX, inline) */
+span.mi .katex { font-size: 1.06em; }
+/* JS가 만든 글의 아래첨자 (symsIn) / subscripts in text made by JS (symsIn) */
+main sub, main sup, #side sub { font-size: 0.74em; line-height: 0; }
