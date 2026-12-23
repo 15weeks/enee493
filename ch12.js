@@ -135,6 +135,29 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   if (cur) { txt(ctx, cur, x, y + n * lh, o); n++; }
   ctx.restore(); return n;
 }
+/* txt가 그릴 글의 폭 (아래첨자 포함) / width of what txt draws (subscripts included) */
+function txtW(ctx, s, o = {}) {
+  const size = o.size || 11.5, w = o.w || "400", fam = o.mono ? FM : FS; let t = 0;
+  ctx.save();
+  symRuns(String(s)).forEach(r => { const sm = r.k === "sub" || r.k === "subit" || r.k === "sup"; ctx.font = (r.k === "it" || r.k === "subit" ? "italic " : "") + w + " " + (sm ? size * 0.72 : size) + "px " + fam; t += ctx.measureText(r.t).width; });
+  ctx.restore(); return t;
+}
+/* I_AE^sup 다음에 글: 아래첨자 AE와 위첨자 sup을 같은 x에 쌓는다 (KaTeX의 I_{AE}^{opt}처럼). o.bg가 있으면 뒤에 바탕을 깐다. 그린 폭을 돌려준다
+   I_AE^sup then text: subscript AE and superscript sup stacked at one x (like KaTeX I_{AE}^{opt}). o.bg lays a backing behind it. Returns the drawn width */
+function ieTxt(ctx, sup, rest, x, y, o = {}) {
+  const size = o.size || 11.5, w = o.w || "400", sm = size * 0.72;
+  ctx.save();
+  ctx.font = "italic " + w + " " + size + "px " + FS; const wI = ctx.measureText("I").width + 0.5;
+  ctx.font = w + " " + sm + "px " + FS; const wS = Math.max(ctx.measureText("AE").width, ctx.measureText(sup).width) + 1;
+  const tot = wI + wS + txtW(ctx, rest, o), al = o.align || "left", x0 = al === "center" ? x - tot / 2 : al === "right" ? x - tot : x;
+  if (o.bg) { ctx.globalAlpha = 0.88; ctx.fillStyle = o.bg; ctx.fillRect(x0 - 3, y - size - 3, tot + 6, size * 1.6 + 5); ctx.globalAlpha = 1; }
+  ctx.fillStyle = o.color || "#000"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = "italic " + w + " " + size + "px " + FS; ctx.fillText("I", x0, y);
+  ctx.font = w + " " + sm + "px " + FS; ctx.fillText("AE", x0 + wI, y + size * 0.28); ctx.fillText(sup, x0 + wI, y - size * 0.45);
+  ctx.restore();
+  txt(ctx, rest, x0 + wI + wS, y, { ...o, align: "left" });
+  return tot;
+}
 const IAB = q => 1 - H2(q);                                   /* Alice–Bob, BSC */
 const PEbest = d => 0.5 - Math.sqrt(Math.max(0, d * (1 - d))); /* 최선 개별 공격에서 Eve 오류 / Eve's error, best individual attack */
 const IOPT = d => 1 - H2(PEbest(d));
@@ -483,18 +506,34 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
 /* ───────────── 8절 (2): 세 Eve의 곡선 / §8 (2) three Eves on one graph ───────────── */
 (function () {
   const S = { q: 0.13, on: { ir: true, opt: true, coh: true } };
-  const f = fig("cvA", w => (w >= 640 ? 410 : 430), (ctx, w, h, c) => {
-    const wide = w >= 640, box = { l: 48, t: 26, w: w - 70, h: h - 74 }, q = S.q, ab = IAB(q), s = wide ? 11.5 : 10.5;
+  /* 곡선 옆에 식을 쓰려면 폭이 780 px 이상이어야 한다. 그보다 좁으면 x축 아래에 식 칸 (LEG px)을 둔다
+     Formulas beside the curves need a width of 780 px or more; when narrower, a formula legend (LEG px) goes below the x axis */
+  const INL = 780, LEG = 62;
+  const f = fig("cvA", w => (w >= INL ? 410 : (w >= 640 ? 410 : 430) + LEG), (ctx, w, h, c) => {
+    const wide = w >= 640, inl = w >= INL, box = { l: 48, t: 26, w: w - 70, h: h - 74 - (inl ? 0 : LEG) }, q = S.q, ab = IAB(q), s = wide ? 11.5 : 10.5;
     const { X, Y } = axes(ctx, c, box, [0, 0.5], [0, 1], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("Alice와 Bob이 측정하는 오류 q", "error q that Alice and Bob measure"), ylabel: tr("아는 양 (bit, sifting한 bit 하나당)", "information known (bits per sifted bit)") });
     const curve = (fn, a, b, col_, wd, dash) => { const p = []; for (let i = 0; i <= 300; i++) { const x = a + (b - a) * i / 300; p.push([X(x), Y(Math.min(1, fn(x)))]); } line(ctx, p, col_, wd, dash); };
     line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.muted, 1, [2, 4]); txt(ctx, tr("수업 경보 13% (2절)", "class alarm 13% (§2)"), X(0.13) + 5, Y(0.97), { color: c.muted, size: 10.5 });
     line(ctx, [[X(QEX), Y(0)], [X(QEX), Y(0.05)]], c.ok, 2); txt(ctx, "2%", X(QEX) + 5, Y(0.02), { color: c.ok, size: 10.5, w: "600" });
     curve(IAB, 0, 0.5, c.sig, 2.8);
-    /* Eve: [이름, 색, 아는 양, 한계 q, 한계 글, 곡선 label 자리] / [name, colour, what she knows, limit q, limit text, curve label position] */
-    const E = [["ir", wide ? "① intercept-resend" : "① I/R", c.fa, x => (x <= 0.25 + 1e-9 ? 2 * x : NaN), QIR, "17.05%", [0.258, 0.53, "left"]],
-      ["opt", wide ? tr("② 최선 copier", "② best copier") : "② copier", c.vio, IOPT, QOPT, "14.6%", [0.36, 0.76, "left"]],
-      ["coh", "③ coherent", c.miss, H2, QCOH, "11%", [0.2, 0.78, "right"]]].filter(e => S.on[e[0]]);
-    E.forEach(([k, nm, col_, fn, , , at]) => { curve(fn, 0, k === "ir" ? 0.25 : 0.5, col_, 2.2, k === "ir" ? [8, 6] : null); if (wide) txt(ctx, nm, X(at[0]), Y(at[1]), { color: col_, size: s, w: "700", align: at[2] }); });
+    /* Eve: [이름, 색, 아는 양, 한계 q, 한계 글, 곡선 옆 이름·식 자리 [q, 이름 y, 식 y (null = 이름과 한 줄)], 식의 위첨자, 식의 나머지]
+       Eve: [name, colour, what she knows, limit q, limit text, name/formula spot beside the curve [q, name y, formula y (null = on the name's line)], formula superscript, rest of the formula]
+       식: ① 2q (7절), ② 1 − h(Pe_E), Pe_E = ½ − √(q(1−q)) ((8.8)–(8.9)), ③ h(q) = 1 − I_AB ((8.19))
+       formulas: ① 2q (§7), ② 1 − h(Pe_E), Pe_E = ½ − √(q(1−q)) ((8.8)–(8.9)), ③ h(q) = 1 − I_AB ((8.19)) */
+    const E = [["ir", wide ? "① intercept-resend" : "① I/R", c.fa, x => (x <= 0.25 + 1e-9 ? 2 * x : NaN), QIR, "17.05%", [0.258, 0.565, null], "I/R", " = 2q"],
+      ["opt", wide ? tr("② 최선 copier", "② best copier") : "② copier", c.vio, IOPT, QOPT, "14.6%", [0.345, 0.76, 0.70], "opt", " = 1 − h(½ − √(q(1−q)))"],
+      ["coh", "③ coherent", c.miss, H2, QCOH, "11%", [0.14, 0.915, 0.855], "coh", " = h(q) = 1 − I_AB"]].filter(e => S.on[e[0]]);
+    E.forEach(([k, , col_, fn]) => curve(fn, 0, k === "ir" ? 0.25 : 0.5, col_, 2.2, k === "ir" ? [8, 6] : null));
+    if (inl) E.forEach(([, nm, col_, , , , at, sup, rest]) => {
+      const o = { color: col_, size: s, w: "700" };
+      if (at[2] === null) { const nw = txtW(ctx, nm + ": ", o); ctx.save(); ctx.globalAlpha = 0.88; ctx.fillStyle = c.bg; ctx.fillRect(X(at[0]) - 3, Y(at[1]) - s - 3, nw + 6, s * 1.6 + 5); ctx.restore();
+        txt(ctx, nm + ":", X(at[0]), Y(at[1]), o); ieTxt(ctx, sup, rest, X(at[0]) + nw, Y(at[1]), { ...o, w: "600", bg: c.bg }); }
+      else { txt(ctx, nm, X(at[0]), Y(at[1]), o); ieTxt(ctx, sup, rest, X(at[0]), Y(at[2]), { ...o, w: "600", bg: c.bg }); } });
+    else { /* 좁을 때: x축 아래 식 칸 / narrow: the formula legend below the x axis */
+      const y0 = box.t + box.h + 52, lh = 19;
+      E.forEach(([k, nm, col_, , , , , sup, rest], i) => { const y = y0 + lh * i, o = { color: col_, size: s, w: "700" };
+        line(ctx, [[box.l - 30, y - 4], [box.l - 8, y - 4]], col_, 2.4, k === "ir" ? [6, 4] : null);
+        txt(ctx, nm + ":", box.l - 2, y, o); ieTxt(ctx, sup, rest, box.l - 2 + txtW(ctx, nm + ": ", o), y, { ...o, w: "600" }); }); }
     E.forEach(([k, , col_, , qx, lab]) => { const y = Y(IAB(qx)); line(ctx, [[X(qx), y], [X(qx), Y(0)]], col_, 1, [3, 3]); dot(ctx, X(qx), y, 5, col_, c.ink);
       const o = { color: col_, size: 11, mono: true, w: "700" };
       if (k === "coh") txt(ctx, lab, X(qx) - 9, y + 4, { ...o, align: "right" });

@@ -657,7 +657,7 @@
       <label>error probability q <input type="range" id="iAq" min="0" max="0.5" step="0.0005" value="0.13"><output id="oAq"></output></label>
       <div class="seg" id="gA"><span>Eve</span><button type="button" data-v="ir" aria-pressed="true">intercept-resend</button><button type="button" data-v="opt" aria-pressed="true">best individual</button><button type="button" data-v="coh" aria-pressed="true">coherent</button></div>
     </div>
-    <canvas id="cvA" aria-label="Information known versus error q: Bob's curve and three Eve curves (intercept-resend, best copier, coherent), the point where each Eve catches up with Bob (17.05%, 14.64%, 11.00%), the 13% class alarm, and a table of what each knows at the current q and whether a key is possible"></canvas>
+    <canvas id="cvA" aria-label="Information known versus error q: Bob's curve I_AB = 1 − h(q) and three Eve curves, each labelled with its formula (intercept-resend 2q, best copier 1 − h(½ − √(q(1−q))), coherent h(q) = 1 − I_AB), the point where each Eve catches up with Bob (17.05%, 14.64%, 11.00%), the 13% class alarm, and a table of what each knows at the current q and whether a key is possible"></canvas>
     <div class="read" id="rA" aria-live="polite"></div>
   </div>
   <div class="calc">
