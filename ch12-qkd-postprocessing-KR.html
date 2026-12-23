@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 12장 · QKD - II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="12" data-base="ch12-qkd-postprocessing">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 12장 · PART III</p>
+  <h1>QKD - II</h1>
+  <p class="topic">공개 channel로 raw detection을 비밀 key로 바꾸기: sifting, sample로 error rate 추정, one-time pad, 짝 parity로 오류 찾기, pad를 다시 쓰지 않기; 그리고 Bob과 Eve가 아는 양 (entropy, mutual information), Eve가 더 잘하는 법 (key를 만들 수 있는 error rate의 한계가 17% → 14.6% → 11%로 내려감)과 Bob이 더 잘하는 법 (privacy amplification, 양방향 대화로 18.9%)</p>
+  <p class="lead">BB84 (11장)에서 Bob은 무작위 basis로 측정한 raw detection 목록을 갖게 된다. Alice와 Bob은 이제 공개된 channel로만 이야기하면서 그것을 함께 가진 비밀 key로 바꾸고, key bit는 그 channel을 건너지 않는다: 같은 basis로 측정한 bit만 남기고(sifting), key의 일부(sample)를 공개해 비교해서 error rate를 측정하고, 짝 parity(XOR)로 오류를 찾아 버리고, key를 one-time pad로 한 번만 쓴다. 6절과 7절은 정보를 bit로 세어 Bob이 아는 양 I<sub>AB</sub> = 1 − h(q)와 intercept-resend Eve가 아는 양 I<sub>AE</sub> = 2q를 한 줄씩 유도하고, 두 양의 간격이 비밀 key임을 보인다. 8절은 Eve가 더 잘하는 법 (한계 17% → 14.6% → 11%), 9절은 Bob이 더 잘하는 법 (privacy amplification, 좋은 error correction, 양방향 짝 비교로 18.9%까지)이다. 마지막 절 (12절)은 실험에서 무엇을 어떻게 재는지 말한다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: sifting, sample로 BER, one-time pad, XOR 짝, key 재사용, Bob이 아는 양, Eve가 아는 양, Eve가 더 잘하려면, Bob이 더 잘하려면, 실험 부분" style="font-family: var(--sans);">
+      <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="70" font-size="12" text-anchor="middle" fill="var(--ink)">같은 basis → 남김</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Sifting</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">1절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="70" font-size="13" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">√(p(1−p)/n)</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② sample로 BER</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">2절</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="68" font-size="12" text-anchor="middle" fill="var(--fa)" font-family="var(--mono)">HELLO → HDLLO</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ One-time pad</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">≈ 8 × BER · 3절</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="70" y="68" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1⊕0 ≠ 1⊕1</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ XOR 짝</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">d = 2p(1−p) · 4절</text></g></a>
+      <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="66" y="68" font-size="12" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">c₁⊕c₂ = m₁⊕m₂</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 다시 쓰지 않기</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">5절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m12a)"/><path d="M310 82H322" marker-end="url(#m12a)"/><path d="M464 82H476" marker-end="url(#m12a)"/><path d="M618 82H630" marker-end="url(#m12a)"/></g>
+      <a href="#s6"><rect x="16" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--sig)"/><text x="86" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑥ Bob이 아는 양</text><text x="86" y="192" font-size="10.5" text-anchor="middle" fill="var(--sig)"><tspan font-style="italic">I</tspan><tspan dy="3.15" font-size="7.56">AB</tspan><tspan dy="-3.15"> = 1 − h(q) · 6절</tspan></text></a>
+      <a href="#s7"><rect x="170" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="240" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ Eve가 아는 양</text><text x="240" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)"><tspan font-style="italic">I</tspan><tspan dy="3.15" font-size="7.56">AE</tspan><tspan dy="-3.15"> = f/2 = 2q · 7절</tspan></text></a>
+      <a href="#s8"><rect x="324" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="394" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑧ Eve가 더 잘하려면</text><text x="394" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)">17% → 14.6% → 11% · 8절</text></a>
+      <a href="#s9"><rect x="478" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--sig)"/><text x="548" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑨ Bob이 더 잘하려면</text><text x="548" y="192" font-size="10.5" text-anchor="middle" fill="var(--sig)">PA · 양방향 18.9% · 9절</text></a>
+      <a href="#s12"><rect x="632" y="144" width="132" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="698" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실험: BB84 QKD</text><text x="698" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">2주 · 12절</text></a>
+    </svg>
+  </div>
+</header>
+
+<div class="partdiv" id="part-theory"><p class="pt">이론</p><p class="ps">개념과 수식, 그리고 계산 예.</p></div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Sifting"><span class="no">1</span>Sifting: 같은 basis로 측정한 bit만 남기기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Bob은 photon마다 무작위 basis로 측정했다. Alice와 Bob은 bit를 소리 내어 말하지 않고 어떻게 서로 맞는 key 두 개를 얻나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>공개 channel</dt><dd>Alice와 Bob 사이의 열린 연결. Eve는 읽을 수 있지만 바꿀 수는 없다고 놓는다 (어떻게 보장하는지는 9절 ⑥).</dd>
+    <dt>clock, single detection</dt><dd>clock은 Alice가 pulse 하나를 보내는 시간 칸이다. single detection은 그 clock에 Bob의 detector 넷 중 딱 하나만 울린 경우다. 둘 이상 울리면 어느 bit인지 모르므로 버린다 (11장 6절).</dd>
+    <dt>+, ×</dt><dd>두 basis: +는 H/V를, ×는 D/A를 측정한다.</dd>
+    <dt>raw key</dt><dd>single detection마다 Bob이 얻은 결과 목록, 그리고 같은 clock에 Alice가 보낸 상태 목록 (basis를 비교하기 전).</dd>
+    <dt>sifted key</dt><dd>raw key에서 basis가 같은 clock만 남겨 bit로 바꾼 것 (error correction 전).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \Cv{\text{basis}_A(k)} = \Cv{\text{basis}_B(k)} \text{ 이면 clock } k \text{ 남김} \\ H, D \to \text{bit } 1,\ \ V, A \to 0, \qquad \text{남는 비율} \approx \tfrac12 \end{gathered}"></div>
+  <p class="say">쉽게 말하면: single detection이 있는 clock k마다 Bob은 자기 basis를 알리고 결과는 알리지 않는다. Alice는 clock k에 자기가 쓴 basis와 비교해 남길 clock을 알린다. 둘 다 남은 polarization을 bit로 바꾼다. basis가 다른 clock에서는 Bob의 결과가 Alice의 bit와 상관없이 반반으로 나오므로 (11장 3절) 버린다. 양쪽 basis가 무작위이므로 clock의 약 절반이 남는다. 공개 channel로는 basis와 clock 번호만 오가고, bit 값은 절대 오가지 않는다.</p>
+  <div class="calc">
+    <p class="h">예제: detection 열 개</p>
+    <div class="tbl"><table>
+      <thead><tr><th>clock k</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+      <tbody>
+        <tr><td>Alice가 보냄</td><td>H</td><td>D</td><td>V</td><td>A</td><td>V</td><td>D</td><td>H</td><td>A</td><td>H</td><td>D</td></tr>
+        <tr><td>Alice의 basis</td><td>+</td><td>×</td><td>+</td><td>×</td><td>+</td><td>×</td><td>+</td><td>×</td><td>+</td><td>×</td></tr>
+        <tr><td>Bob의 basis</td><td>+</td><td>+</td><td>×</td><td>×</td><td>+</td><td>×</td><td>×</td><td>+</td><td>+</td><td>×</td></tr>
+        <tr><td>Bob이 얻음</td><td>H</td><td>V</td><td>A</td><td>A</td><td>V</td><td>D</td><td>D</td><td>H</td><td>V</td><td>D</td></tr>
+        <tr><td>같은 basis?</td><td>✓</td><td>·</td><td>·</td><td>✓</td><td>✓</td><td>✓</td><td>·</td><td>·</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Alice의 bit</td><td>1</td><td></td><td></td><td>0</td><td>0</td><td>1</td><td></td><td></td><td>1</td><td>1</td></tr>
+        <tr><td>Bob의 bit</td><td>1</td><td></td><td></td><td>0</td><td>0</td><td>1</td><td></td><td></td><td><b class="c-fa">0</b></td><td>1</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eq" data-tex="\begin{gathered} 10 \text{ 중 } 6 \text{ 남김}: \\ \text{Alice } 100111, \qquad \text{Bob } 100101 \;\Rightarrow\; 6 \text{ 중 오류 } 1 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> clock 열 개 중 여섯 개의 basis가 같다: 예상대로 약 절반. 두 key는 clock 9에서 다르다. Bob이 H 대신 V를 얻었다: noise나 Eve가 만든 오류다. 오류가 어떻게 보이는지 보이려고 일부러 넣었다. 좋은 연결에서는 bit 백 개에 몇 개쯤이고, 다음 절들이 그것을 측정하고 없앤다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 같은 basis → 남김; H, D → 1, V, A → 0. 공개되는 것은 basis와 clock 번호뿐이다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="sample로 BER"><span class="no">2</span>error rate 측정하기: key의 일부(sample)를 공개해 비교하기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>sifting(1절) 뒤 Alice와 Bob의 key는 대부분 같지만 몇 bit는 다르다. 몇 %가 다른지 어떻게 알아내나? 그리고 그 값으로 Eve가 엿들었는지 어떻게 판단하나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>BER</dt><dd><b>bit error rate</b>: Alice와 Bob의 key에서 값이 다른 bit의 비율. 11장의 QBER (quantum bit error rate)와 같은 것이다.</dd>
+    <dt>sample</dt><dd>sifting한 key에서 <b>무작위 자리로 고른 bit n개의 묶음</b>. bit 하나가 아니다. 이 bit들은 공개 channel로 비교한 뒤 버린다.</dd>
+    <dt>n</dt><dd>sample size: 비교하는 bit의 수.</dd>
+    <dt>p, p̂</dt><dd>p는 key 전체의 실제 error rate (모르는 값), p̂ (p hat)은 sample로 측정한 추정값.</dd>
+    <dt>σ</dt><dd>p̂가 sample마다 흔들리는 폭 (standard deviation).</dd>
+    <dt>σ<sub>E</sub></dt><dd>Eve가 모두 가로챌 때 (p = 26%, ④에서 구한다)의 σ. p가 다르면 흔들림도 달라서 따로 쓴다.</dd>
+    <dt>경보 수준</dt><dd>미리 정해 두는 선: p̂가 이 값을 넘으면 Eve가 있다고 보고 key를 버린다.</dd>
+  </dl></div>
+
+  <p class="say"><b>① 무엇을, 왜 측정하나.</b> sifting 뒤 두 key는 대부분 같지만, 장비의 noise 때문에 몇 bit는 다르다 (1절 예제의 clock 9). 다른 bit의 비율이 error rate p다. p가 필요한 이유는 둘이다. 첫째, Eve가 photon을 측정하면 오류가 늘어난다 (아래 ④): p가 평소보다 크면 Eve가 있다는 신호다. 둘째, 오류를 고치는 단계 (4절)가 오류가 얼마나 있는지 알아야 한다.</p>
+  <p class="say"><b>② 왜 일부만 비교하나 (sample).</b> bit가 다른지 보려면 값을 공개 channel로 말해야 한다. 그런데 공개한 bit는 Eve도 알게 되니 key로 쓸 수 없다. key 전체를 비교하면 key가 남지 않는다. 그래서 key에서 <b>무작위 자리 n개</b>만 골라 값을 비교하고, 그 n개는 양쪽 모두 버린다. 이 n개 bit의 묶음이 sample이다. 자리를 무작위로 고르는 이유: Eve가 어느 자리를 비교할지 미리 알면 그 자리만 건드리지 않을 수 있다. 수업 run에서는 sifting한 key 17,941 bit 가운데 1000 bit를 비교했다 (12절).</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>그림의 칸 하나가 key의 bit 한 자리다. 회색은 Alice와 Bob의 값이 같은 자리, 빨강은 다른 자리다 (key 400 bit 중 8개, 2%). 파란 테두리가 이번에 고른 sample이다.</li><li><b>sample 다시 뽑기</b>를 여러 번 눌러 보라: key는 그대로인데 sample 안의 빨간 칸 수가 바뀌어 p̂가 0%, 2.5%, 5%로 흔들린다. 뽑을 때마다 아래 칸에 점이 하나씩 쌓인다. 같은 p̂가 여러 번 나오면 점이 위로 쌓이고, 세로 눈금이 그 횟수다.</li><li>sample을 20 → 100 bit로 키워 보라: 점들이 실제 값 2% 둘레로 좁게 모인다. sample이 클수록 추정이 정확하다.</li><li><b>Eve가 모두 가로챔</b>을 켜면 빨간 칸이 key의 약 26%가 되고, 어떤 sample을 뽑아도 p̂가 크게 나온다 (④).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gSn"><span>sample</span><button type="button" data-v="20" aria-pressed="false">20 bit</button><button type="button" data-v="40" aria-pressed="true">40 bit</button><button type="button" data-v="100" aria-pressed="false">100 bit</button></div>
+      <button type="button" id="bSnew">sample 다시 뽑기</button>
+      <button type="button" id="bS20">20번 뽑기</button>
+      <button type="button" id="bSeve" aria-pressed="false">Eve가 모두 가로챔</button>
+    </div>
+    <canvas id="cvS" aria-label="key 400 bit를 칸으로 그린 그림: 같은 bit는 회색, 다른 bit는 빨강, 고른 sample은 파란 테두리. 아래 줄에는 지금까지 뽑은 sample마다 p̂를 점으로 쌓는다"></canvas>
+    <div class="read" id="rS" aria-live="polite"></div>
+  </div>
+
+  <p class="say"><b>③ sample로 얼마나 정확히 측정하나.</b> sample의 bit는 각각 확률 p로 틀린다. 앞면이 나올 확률이 p인 동전을 n번 던지는 것과 같다. 그래서 틀린 bit 수는 평균 np 둘레로 √(np(1−p))쯤 흔들리고 (binomial distribution), 이를 n으로 나누면 p̂의 흔들림 σ가 된다.</p>
+  <div class="eq" data-tex="\hat p = \frac{\Co{\text{sample 안의 다른 bit 수}}}{\Cb{n}}, \qquad \sigma = \sqrt{\frac{p(1-p)}{\Cb{n}}}"></div>
+  <ul class="legend"><li><b class="c-fa">다른 bit 수</b> sample에서 센 오류</li><li><b class="c-sig">n</b> sample size</li><li><b>p</b> 실제 error rate (계산에는 p̂를 넣는다)</li></ul>
+  <div class="calc">
+    <p class="h">예제 1: 1000-bit sample에서 다른 bit 20개</p>
+    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{20}{1000} = 0.020 \\ \sigma = \sqrt{\frac{0.02 \times 0.98}{1000}} = \sqrt{1.96\times10^{-5}} = 0.0044 \\ \Rightarrow\; \hat p = 2.0\% \pm 0.44\% \\[4pt] n = 50 \text{이면}:\ \ \sigma = \sqrt{\frac{0.02 \times 0.98}{50}} = 0.020 \\ \Rightarrow\; \hat p = 2.0\% \pm 2.0\% \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 1000 bit를 비교하면 error rate를 ±0.44%로 안다. 여기서 ±는 ±1σ다: sample을 다시 뽑으면 p̂의 약 68%가 이 안에 든다. 50 bit만 비교하면 흔들림이 ±2.0%로 error rate 자체만큼 크다. sample을 20배로 키우면 σ는 √20 ≈ 4.5배 작아진다.</div>
+  </div>
+
+  <p class="say"><b>④ Eve가 있으면 error rate는 얼마가 되나.</b> 가장 단순한 공격은 intercept-resend다 (11장 5절): Eve는 photon마다 Alice의 basis를 모른 채 무작위 basis로 측정하고, 얻은 상태로 새 photon을 만들어 Bob에게 보낸다. sifting으로 남는 bit는 Bob이 Alice와 같은 basis로 측정한 것뿐이므로, 아래 그림에서 Bob의 basis는 Alice와 같은 +다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 290" role="img" aria-label="intercept-resend의 branch: Eve가 basis를 맞히면 (½) Bob은 맞고, 틀리면 (½) Bob은 반반으로 H나 V를 얻어 ¼이 틀린다" style="font-family: var(--sans);">
+      <defs><marker id="mS2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="12" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">Alice가 H (bit 1)를 보낸 photon 하나를 Eve가 가로챌 때</text>
+      <rect x="12" y="118" width="120" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="72" y="142" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Alice</text><text x="72" y="162" font-size="11.5" text-anchor="middle" fill="var(--ink)">H 보냄 (bit 1)</text>
+      <path d="M132 140L198 76" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M132 154L198 214" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <text x="156" y="98" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="156" y="204" font-size="13" font-weight="700" fill="var(--sig)">½</text>
+      <rect x="200" y="44" width="200" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="300" y="68" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Eve: + basis로 측정 (맞힘)</text><text x="300" y="88" font-size="11.5" text-anchor="middle" fill="var(--ink)">H를 얻고 H를 다시 보냄</text>
+      <rect x="200" y="186" width="200" height="60" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="300" y="210" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Eve: × basis로 측정 (틀림)</text><text x="300" y="230" font-size="11.5" text-anchor="middle" fill="var(--ink)">D나 A를 얻고 그것을 보냄</text>
+      <path d="M400 74L466 74" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <path d="M400 208L466 182" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M400 224L466 250" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
+      <text x="426" y="186" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="426" y="258" font-size="13" font-weight="700" fill="var(--sig)">½</text>
+      <rect x="468" y="48" width="150" height="52" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="543" y="70" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">Bob (+): H</text><text x="543" y="89" font-size="11.5" text-anchor="middle" fill="var(--ok)">맞음</text>
+      <rect x="468" y="160" width="150" height="44" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="543" y="187" font-size="12" text-anchor="middle" fill="var(--ink)"><tspan font-weight="700">Bob (+): H</tspan> · 맞음</text>
+      <rect x="468" y="228" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/><text x="543" y="255" font-size="12" text-anchor="middle" fill="var(--fa)"><tspan font-weight="700">Bob (+): V</tspan> · 틀림</text>
+      <text x="630" y="79" font-size="12" fill="var(--ink)">확률 ½</text>
+      <text x="630" y="187" font-size="12" fill="var(--ink)">½ × ½ = ¼</text>
+      <text x="630" y="255" font-size="12" font-weight="700" fill="var(--fa)">½ × ½ = ¼</text>
+      <text x="200" y="134" font-size="11" fill="var(--muted)">D는 + basis에서 H와 V가</text><text x="200" y="150" font-size="11" fill="var(--muted)">반반으로 나온다 (11장 3절)</text>
+      <rect x="624" y="112" width="150" height="54" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="634" y="134" font-size="12" fill="var(--ink)">합: 맞음 ½ + ¼ = ¾</text><text x="634" y="155" font-size="12.5" font-weight="700" fill="var(--fa)">틀림 ¼ = 25%</text>
+    </svg>
+  </div>
+  <div class="eq" data-tex="\begin{gathered} p_{\text{Eve}} = \underbrace{\tfrac12}_{\text{Eve가 basis를 틀림}} \times \underbrace{\tfrac12}_{\text{그래서 Bob이 틀림}} = 25\% \\[6pt] \text{noise 2\%와 함께}: \\ p = \underbrace{0.02 \times 0.75}_{\text{noise만 뒤집음}} + \underbrace{0.98 \times 0.25}_{\text{Eve만 뒤집음}} \\ = 0.015 + 0.245 = 0.26 \end{gathered}"></div>
+  <p class="say">쉽게 말하면: Eve가 모든 photon을 가로채면 남은 bit의 4분의 1이 틀린다. 장비 noise 2%가 더해지면 26%다 (27%가 아닌 이유: noise로 틀린 bit를 Eve가 한 번 더 뒤집으면 다시 맞게 된다). 그래서 error rate는 <b>Eve가 없으면 약 2%, Eve가 모두 가로채면 약 26%</b>로 크게 다르다.</p>
+
+  <p class="say"><b>⑤ 경보 수준: 어디서 선을 긋나.</b> Alice와 Bob은 시작 전에 선 하나를 정해 둔다: sample의 p̂가 이 선을 넘으면 Eve가 있다고 보고 key를 버리고 멈춘다. 선은 평소 값 (2%)보다 충분히 위, Eve가 있을 때의 값 (26%)보다 충분히 아래여야 한다. 수업 program은 <b>13%</b>를 쓴다: 2%와 26%의 거의 가운데다. (Eve가 모든 photon이 아니라 일부만 가로채거나 더 영리한 공격을 쓰면 오류가 덜 늘어난다. 모든 공격에 안전하려면 선이 11% 아래여야 한다는 것을 8절에서 다룬다.)</p>
+  <p class="say"><b>⑥ sample은 충분히 큰가.</b> 두 가지 실수가 있을 수 있다. Eve가 없는데 p̂가 우연히 13%를 넘는 것 (잘못된 경보: key를 괜히 버림), 그리고 Eve가 있는데 p̂가 우연히 13% 아래로 나오는 것 (놓친 Eve: 엿들은 key를 씀). 둘이 얼마나 드문지는 경보선이 각 경우의 평균에서 σ 몇 개만큼 떨어져 있는지로 대강 본다 (정확한 확률은 binomial로 센다, 예제 3). 예: 경보선 13%와 평균 2%의 거리 0.11을 σ = 0.0044로 나누면 25, 즉 거리 0.11 = 25σ다.</p>
+  <div class="calc">
+    <p class="h">예제 2: 13% 경보와 sample 1000 bit, 50 bit</p>
+    <div class="eq" data-tex="\begin{gathered} n = 1000,\ \text{Eve 없음}:\ \ \sigma = 0.0044 \ \ (\text{예제 1}) \\ \Rightarrow\ 0.13 - 0.02 = 0.11 = 25\,\sigma \\[6pt] n = 1000,\ \text{Eve 있음}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{1000}} = 0.0139 \\ \Rightarrow\ 0.26 - 0.13 = 0.13 = 9.4\,\sigma_E \\[6pt] n = 50,\ \text{Eve 없음}:\ \ \sigma = 0.020 \ \ (\text{예제 1}) \\ \Rightarrow\ 0.13 - 0.02 = 0.11 = 5.6\,\sigma \\[6pt] n = 50,\ \text{Eve 있음}:\ \ \sigma_E = \sqrt{\frac{0.26 \times 0.74}{50}} = 0.062 \\ \Rightarrow\ 0.26 - 0.13 = 0.13 = 2.1\,\sigma_E \end{gathered}"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>sample n</th><th>Eve 없음: p̂ = 2% ± σ</th><th>잘못된 경보 (p̂ &gt; 13%)</th><th>Eve 있음: p̂ = 26% ± σ<sub>E</sub></th><th>놓친 Eve (p̂ ≤ 13%)</th></tr></thead>
+      <tbody>
+        <tr><td>50</td><td>± 2.0% (경보선까지 5.6σ)</td><td>0.006%</td><td>± 6.2% (경보선까지 2.1σ<sub>E</sub>)</td><td><b class="c-fa">1.3% (75번에 1번)</b></td></tr>
+        <tr><td>1000</td><td>± 0.44% (경보선까지 25σ)</td><td>사실상 0</td><td>± 1.4% (경보선까지 9.4σ<sub>E</sub>)</td><td>사실상 0</td></tr>
+      </tbody>
+    </table></div>
+    <div class="mean"><b>→ 뜻.</b> 확률은 binomial distribution으로 정확히 센 값이다 (계산은 예제 3). 50 bit sample은 잘못된 경보는 거의 없지만, Eve를 75번에 한 번 놓친다: 경보선이 Eve 쪽 평균에서 2.1σ<sub>E</sub>밖에 떨어져 있지 않기 때문이다. 1000 bit면 두 실수 모두 사실상 일어나지 않는다. 그래서 수업 program은 1000 bit를 비교한다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제 3: n = 50에서 잘못된 경보 0.006%는 어떻게 나오나</p>
+    <div class="eq" data-tex="\begin{gathered} \hat p = \frac{k}{50} > 13\% \iff k \ge 7 \quad (k = 6:\ 12\%,\ \ k = 7:\ 14\%) \\[6pt] P(k) = \binom{50}{k}\, 0.02^{k}\, 0.98^{\,50-k} \\[6pt] P(7) = \binom{50}{7} \times 0.02^{7} \times 0.98^{43} \\ = 99{,}884{,}400 \times 1.28\times10^{-12} \times 0.419 \\ = 5.36\times10^{-5} \\ P(8) = 5.9\times10^{-6}, \quad P(9) = 5.6\times10^{-7}, \ \dots \\[6pt] P(k \ge 7) = 6.0\times10^{-5} = 0.006\% \end{gathered}"></div>
+    <ul class="legend"><li><b>k</b> 50 bit sample 안의 다른 bit 수</li><li><b>P(k)</b> Eve가 없을 때 (bit마다 2%로 틀림) 다른 bit가 정확히 k개일 확률 (binomial distribution)</li><li><b><span data-tex="\binom{50}{k}"></span></b> 50자리 중 틀린 k자리를 고르는 방법의 수</li></ul>
+    <div class="mean"><b>→ 뜻.</b> 경보는 sample에서 다른 bit가 7개 이상일 때 울리고, 그 확률을 k = 7, 8, 9, …에 대해 더하면 6.0 × 10⁻⁵ (약 17,000번에 1번)다. 같은 방법으로 Eve가 있을 때 (p = 26%) k ≤ 6일 확률을 더하면 놓친 Eve 1.3%가 나온다. 확률은 이렇게 binomial로 직접 센다: σ 몇 개인지는 얼마나 떨어져 있는지를 대강 보여 줄 뿐이다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>이 그림의 가로축은 sample 하나로 측정한 p̂다. 초록 언덕은 Eve가 없을 때 (p = 2%), 빨간 언덕은 Eve가 모두 가로챌 때 (p = 26%), sample을 수없이 다시 뽑으면 p̂가 어디에 얼마나 자주 나오는지를 보인다 (위 그림 아래 줄의 점을 끝없이 쌓은 모양). 세로 점선이 경보선이다.</li><li>n = 1000, 경보 13%: 두 언덕이 멀리 떨어져 있고 선을 넘는 부분이 없다.</li><li>n을 50으로: 두 언덕이 넓어진다. 빨간 언덕의 왼쪽 꼬리가 선 아래로 들어온다 (진한 빨강): 그 넓이 1.3%가 놓친 Eve다.</li><li>n = 50에서 경보를 5%로 내려 보라: 놓친 Eve는 줄지만 초록 언덕이 선을 넘어 (진한 초록) 잘못된 경보가 7.8%로 는다. 둘을 함께 줄이는 방법은 sample을 키우는 것뿐이다.</li></ol></div>
+    <div class="ctl">
+      <label>sample size n <input type="range" id="i3n" min="1.3" max="3.3" step="0.01" value="3"><output id="o3n"></output></label>
+      <label>경보 수준 <input type="range" id="i3a" min="0.04" max="0.2" step="0.005" value="0.13"><output id="o3a"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="sample 하나로 측정한 p̂의 distribution: Eve 없음 (2%) 초록 언덕, Eve가 모두 가로챔 (26%) 빨간 언덕, 경보선, 잘못된 경보와 놓친 Eve의 넓이"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="note">Model: sample의 bit마다 확률 p로 틀린다 (Eve 없음 p = 2%, Eve가 모두 가로챔 p = 26%). 언덕은 binomial distribution을 그대로 그린 것이다.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> key의 무작위 bit n개 (sample)를 공개해 비교하고 버린다: p̂ = 다른 bit / n, σ = √(p(1−p)/n). Eve가 모두 가로채면 오류는 ½ × ½ = 25% (noise 2%와 함께 26%). 경보선 (수업은 13%)이 두 경우의 평균에서 모두 σ 여러 개 떨어지도록 n을 고른다: 1000 bit면 넉넉하고 50 bit면 Eve를 75번에 한 번 놓친다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="One-time pad"><span class="no">3</span>오류가 있는 key로 쓰는 one-time pad</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Alice는 자기 key로 글을 암호화하고 Bob은 자기 key로 푼다. 두 key가 bit의 2%에서 다르면 Bob이 읽는 글은 어떻게 되나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>OTP</dt><dd><b>one-time pad</b>: 메시지 bit마다 key bit 하나를 XOR하는 암호. key는 한 번만 쓴다 (11장 1절).</dd>
+    <dt>⊕</dt><dd>XOR: 두 bit가 같으면 0, 다르면 1. 같은 bit를 두 번 XOR하면 원래대로 돌아온다.</dd>
+    <dt>m, c</dt><dd>메시지 bit와 ciphertext (암호문) bit.</dd>
+    <dt>k<sub>A</sub>, k<sub>B</sub></dt><dd>Alice와 Bob의 key bit. 오류가 있는 자리에서는 서로 다르다.</dd>
+    <dt>ASCII</dt><dd>글자 하나를 8 bit로 적는 표준 code. 예: E = 0100 0101, D = 0100 0100.</dd>
+  </dl></div>
+  <p class="say"><b>① Bob은 어떻게 푸나.</b> Alice는 메시지 bit m에 자기 key bit를 XOR해 c를 보낸다. Bob은 c에 자기 key bit를 XOR한다. 두 key bit가 같으면 둘이 지워져 m이 그대로 나온다. 다르면 (오류) k<sub>A</sub> ⊕ k<sub>B</sub> = 1이 남아 그 자리의 메시지 bit가 뒤집힌다.</p>
+  <div class="eq" data-tex="\begin{gathered} c = m \oplus k_A \;\;(\text{Alice}), \qquad c \oplus k_B = m \oplus (k_A \oplus k_B) \;\;(\text{Bob}) \\ k_A = k_B \Rightarrow m \text{ 그대로} \\ k_A \neq k_B \Rightarrow m \text{의 그 bit가 뒤집힘} \end{gathered}"></div>
+  <div class="calc">
+    <p class="h">예제 1: 글자 E를 보내는데 Bob의 마지막 key bit가 틀림</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>bit 1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>메시지 m</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>E</td></tr>
+        <tr><td>Alice의 key k<sub>A</sub></td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td></td></tr>
+        <tr><td>c = m ⊕ k<sub>A</sub> (공개)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+        <tr><td>Bob의 key k<sub>B</sub></td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><b class="c-fa">1</b></td><td></td></tr>
+        <tr><td>Bob이 읽음 c ⊕ k<sub>B</sub></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b class="c-fa">0</b></td><td><b class="c-fa">D</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="mean"><b>→ 뜻.</b> key bit 여덟 개 중 마지막 하나만 다르고, 그 자리의 메시지 bit만 뒤집혀 E가 D로 읽힌다. 틀린 key bit 하나 = 틀린 메시지 bit 하나: "HELLO"가 "HDLLO"로 온다.</div>
+  </div>
+  <p class="say"><b>② 글자 하나가 틀릴 확률.</b> 글자가 맞으려면 그 글자의 key bit 8개가 모두 맞아야 한다: 확률 (1 − p)<sup>8</sup>. 그러니 글자가 틀릴 확률은 그 나머지다. p가 작아서 8p ≪ 1이면 (1 − p)<sup>8</sup> ≈ 1 − 8p라서 약 8p가 된다.</p>
+  <div class="eq" data-tex="P(\text{글자가 틀림}) = 1 - \underbrace{(1-\Co{p})^{8}}_{\text{8 bit 모두 맞음}} \;\approx\; 8\Co{p} \quad (8p \ll 1\text{일 때})"></div>
+  <div class="calc">
+    <p class="h">예제 2: 오류 2%인 key</p>
+    <div class="eq" data-tex="\begin{gathered} 1 - 0.98^8 = 1 - 0.851 = 0.149 \;\;(\text{정확}) \\ 8 \times 0.02 = 0.16 \;\;(\text{근사}) \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 글자 일곱 개에 하나쯤 (14.9%) 틀린다. 근사 16%와 비슷하지만, p가 커질수록 근사가 실제보다 크게 나온다. 읽을 수는 있어도 key로는 받아들일 수 없다: 4절에서 먼저 오류를 없앤다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> Bob이 읽는 것은 m ⊕ (k<sub>A</sub> ⊕ k<sub>B</sub>): 틀린 key bit 하나가 메시지 bit 하나를 뒤집는다. 글자 오류 = 1 − (1 − p)⁸ ≈ 8p.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="XOR 짝"><span class="no">4</span>짝 parity(XOR)로 오류 찾기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Alice와 Bob은 bit 값을 드러내지 않고 어느 bit가 다른지 어떻게 찾나? 그리고 그렇게 하면 오류가 얼마나 남나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>짝</dt><dd>key를 앞에서부터 두 bit씩 묶은 것: bit 1–2, 3–4, ….</dd>
+    <dt>parity</dt><dd>bit 묶음의 XOR (XOR는 11장 1절): 1의 개수가 짝수면 0, 홀수면 1.</dd>
+    <dt>a₁, a₂ / b₁, b₂</dt><dd>한 짝의 Alice bit 두 개와 Bob bit 두 개.</dd>
+    <dt>d</dt><dd>두 사람의 XOR가 다른 짝의 비율 (그 짝은 버린다).</dd>
+    <dt>p, p<sub>after</sub></dt><dd>정정 전 error rate (2절)와 정정 뒤 남은 bit의 error rate.</dd>
+  </dl></div>
+  <p class="say"><b>① 방법.</b> key를 짝으로 나눈다. Alice는 짝마다 자기 XOR a₁ ⊕ a₂를 공개한다. Bob은 자기 XOR b₁ ⊕ b₂를 계산해 비교하고, 다른 짝의 번호를 공개한다. 그 짝은 둘 다 버린다: 둘 중 어느 bit가 틀렸는지는 더 공개하지 않고는 알 수 없기 때문이다. bit 값 자체는 공개하지 않는다.</p>
+  <div class="calc">
+    <p class="h">예제 1: 짝 여덟 개</p>
+    <div class="tbl"><table>
+      <thead><tr><th>짝</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+      <tbody>
+        <tr><td>Alice의 bit</td><td>10</td><td>11</td><td>01</td><td>00</td><td>10</td><td>01</td><td>11</td><td>00</td></tr>
+        <tr><td>Bob의 bit</td><td>10</td><td>11</td><td>0<b class="c-fa">0</b></td><td>00</td><td><b class="c-fa">01</b></td><td>01</td><td><b class="c-fa">0</b>1</td><td>00</td></tr>
+        <tr><td>Alice의 XOR (공개)</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>Bob의 XOR</td><td>1</td><td>0</td><td><b class="c-fa">0</b></td><td>0</td><td>1</td><td>1</td><td><b class="c-fa">1</b></td><td>0</td></tr>
+        <tr><td>남김?</td><td>✓</td><td>✓</td><td>✗</td><td>✓</td><td>✓!</td><td>✓</td><td>✗</td><td>✓</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eq" data-tex="\begin{gathered} 16 \text{ bit 중 } 4 \text{ 틀림} \;\Rightarrow\; \text{짝 } 3, 7 \text{ 버림} \\ \Rightarrow\; 12 \text{ bit 남음, } 2 \text{ 틀림 (짝 5)} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 짝에 오류가 하나면 XOR가 뒤집혀 (짝 3과 7) 두 bit를 버린다. 오류가 둘이면 XOR에서 서로 지워져 (짝 5, ✓! 표시) 빠져나간다. 세 경우를 모두 보이려고 오류를 넉넉히 넣었다.</div>
+  </div>
+  <p class="say"><b>② 짝에서 일어나는 세 경우.</b> 짝의 두 bit는 각각 확률 p로 틀린다. 아래 정사각형의 넓이가 확률이다: 가로는 첫 bit, 세로는 둘째 bit, 각 변을 맞음 (1 − p)과 틀림 (p)으로 나눴다. 칸 넷 중 XOR가 다른 칸 둘은 버리고, 나머지 둘은 남긴다.</p>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 310" role="img" aria-label="짝의 네 경우를 넓이로: 둘 다 맞음 (1−p)² 남김, 하나만 틀림 p(1−p) 두 칸 버림, 둘 다 틀림 p² 남기지만 틀림" style="font-family: var(--sans);">
+      <text x="16" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">짝 하나의 네 경우 (넓이 = 확률, 보이도록 p를 25%로 크게 그림)</text>
+      <text x="230" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">첫 bit 맞음 (1 − p)</text><text x="390" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">틀림 (p)</text>
+      <text x="100" y="146" font-size="11.5" text-anchor="end" fill="var(--muted)">둘째 bit 맞음</text><text x="100" y="162" font-size="11.5" text-anchor="end" fill="var(--muted)">(1 − p)</text>
+      <text x="100" y="262" font-size="11.5" text-anchor="end" fill="var(--muted)">둘째 bit 틀림</text><text x="100" y="278" font-size="11.5" text-anchor="end" fill="var(--muted)">(p)</text>
+      <rect x="110" y="56" width="240" height="180" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.5"/>
+      <text x="230" y="130" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">(1 − p)²</text><text x="230" y="152" font-size="11.5" text-anchor="middle" fill="var(--ink)">XOR 같음 → 남김</text><text x="230" y="170" font-size="11.5" text-anchor="middle" fill="var(--ok)">bit 둘 다 맞음</text>
+      <rect x="350" y="56" width="80" height="180" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="390" y="134" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="390" y="154" font-size="11" text-anchor="middle" fill="var(--muted)">XOR 다름</text><text x="390" y="170" font-size="11" text-anchor="middle" fill="var(--muted)">→ 버림</text>
+      <rect x="110" y="236" width="240" height="60" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="230" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="230" y="281" font-size="11" text-anchor="middle" fill="var(--muted)">XOR 다름 → 버림</text>
+      <rect x="350" y="236" width="80" height="60" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/>
+      <text x="390" y="256" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fa)">p²</text><text x="390" y="272" font-size="10.5" text-anchor="middle" fill="var(--fa)">XOR 같음</text><text x="390" y="286" font-size="10.5" text-anchor="middle" fill="var(--fa)">남지만 틀림</text>
+      <text x="456" y="90" font-size="12" fill="var(--ink)"><tspan font-weight="700">버리는 비율</tspan> = 점선 칸 둘</text><text x="456" y="110" font-size="12.5" fill="var(--ink)">d = 2p(1 − p)</text>
+      <text x="456" y="150" font-size="12" fill="var(--ink)"><tspan font-weight="700">남는 비율</tspan> = 초록 + 빨강</text><text x="456" y="170" font-size="12.5" fill="var(--ink)">(1 − p)² + p² = 1 − d</text>
+      <text x="456" y="210" font-size="12" fill="var(--fa)"><tspan font-weight="700">남은 것 중 틀린 비율</tspan> = 빨강 ÷ (초록 + 빨강)</text><text x="456" y="230" font-size="12.5" fill="var(--fa)"><tspan font-style="italic">p</tspan><tspan dy="3.75" font-size="9.0">after</tspan><tspan dy="-3.75"> = p² / [(1 − p)² + p²]</tspan></text>
+      <text x="456" y="262" font-size="11" fill="var(--muted)">p가 작으면 분모 ≈ 1이라 <tspan font-style="italic">p</tspan><tspan dy="3.3" font-size="7.92">after</tspan><tspan dy="-3.3"> ≈ p²</tspan></text>
+    </svg>
+  </div>
+  <div class="eq" data-tex="\begin{gathered} \Cr{d} = 2\Co{p}(1-\Co{p}), \qquad \text{남는 비율} = (1-\Co{p})^2 + \Co{p}^2 = 1 - \Cr{d} \\ \Cg{p_{\text{after}}} = \frac{\Co{p}^2}{(1-\Co{p})^2 + \Co{p}^2} \approx \Co{p}^2 \end{gathered}"></div>
+  <p class="say"><b>③ 버린 비율로 p를 거꾸로 구하기.</b> d는 sample (2절)이 아니라 key 전체에서 세므로 p의 두 번째 추정값이 된다. p가 작으면 d = 2p(1 − p) ≈ 2p라서 p ≈ d/2다. 그러나 d = 2p(1 − p)는 p = ½에서 가장 큰 값 ½이 되므로 d/2는 25%를 넘지 못하고, p가 크면 실제보다 작게 읽힌다: 실제 p = 18.4%이면 d = 0.30이라 d/2 = 15%다.</p>
+  <div class="eq" data-tex="\Co{p} \approx \frac{\Cr{d}}{2} \quad (p\text{가 작을 때})"></div>
+  <div class="calc">
+    <p class="h">예제 2: 오류 2%인 key</p>
+    <div class="eq" data-tex="\begin{gathered} p = 0.02:\ \ d = 2 \times 0.02 \times 0.98 = 0.039 \\ p_{\text{after}} = \frac{0.0004}{0.9604 + 0.0004} \approx 0.00042 \approx 0.04\% \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 2%에서는 짝의 3.9%를 버리고 error rate를 약 50배 (2% → 0.04%) 낮춘다. p가 크면 남긴 bit도 여전히 많이 틀린다 (p = 18.4%이면 4.8%): 짝 parity는 p가 작을 때만 쓸모가 있다.</div>
+  </div>
+  <p class="say"><b>④ 공개한 XOR가 Eve에게 알려 주는 것.</b> Alice가 공개한 a₁ ⊕ a₂는 Eve도 본다. 그래서 남긴 짝마다 Eve는 두 bit의 관계를 안다: 한 bit를 알아내면 다른 bit도 안다. 예제 1에서 남은 12 bit 중 Eve가 모르는 것은 많아야 6 bit다. 그래서 남긴 key의 절반이 샌다. 짝마다 bit 하나를 버리고 하나만 남기면 (9절 ⑤처럼) 새는 것이 없다. error correction이 흘리는 양은 9절에서 key 길이에서 뺀다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 짝의 XOR를 비교한다: 오류 하나는 잡혀서 짝을 버리고 (d = 2p(1 − p)), 오류 둘은 빠져나간다 (p<sub>after</sub> ≈ p²). 버린 비율에서 p ≈ d/2 (p가 작을 때). 공개한 XOR는 Eve에게 짝마다 1 bit를 알려 준다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="key 재사용"><span class="no">5</span>pad를 다시 쓰지 않기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>4절로 고친 key는 거의 완벽하게 푼다 (남은 오류 0.04%). 그런데 같은 key bit로 메시지 두 개를 암호화하면 무엇이 잘못되나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>m₁, m₂</dt><dd>메시지 두 개.</dd>
+    <dt>c₁, c₂</dt><dd>그 ciphertext (암호문) 두 개. 공개 channel로 가므로 Eve도 본다.</dd>
+    <dt>k</dt><dd>두 메시지에 같이 쓴 key bit.</dd>
+    <dt>byte</dt><dd>8 bit 묶음 (글자 하나).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered}c_1 = m_1 \oplus k, \qquad c_2 = m_2 \oplus k \\ \Rightarrow\; c_1 \oplus c_2 = m_1 \oplus m_2 \oplus \underbrace{k \oplus k}_{=\,0} = m_1 \oplus m_2 \end{gathered}"></div>
+  <p class="say"><b>① 무엇이 새나.</b> 같은 bit를 두 번 XOR하면 지워진다 (k ⊕ k = 0). 그래서 두 ciphertext를 가진 Eve가 둘을 XOR하면 key가 사라지고 m₁ ⊕ m₂, 즉 두 메시지 사이의 관계가 남는다.</p>
+  <p class="say"><b>② 어떻게 이런 일이 생기나.</b> 4절의 정정은 새 bit를 만들지 않는다: 고친 key는 정정 전 key에서 버린 짝을 뺀 나머지다. 그래서 3절처럼 정정 전 key로 메시지를 한 번 보내고, 고친 key로 같은 자리부터 다시 보내면, 첫 번째로 버린 짝이 나오기 전까지는 같은 자리에 같은 key bit가 두 번 쓰인다. 그 뒤에도 같은 key bit가 버린 짝마다 2자리씩 밀려 다시 쓰이고, 버린 짝의 번호는 공개되어 있으니 Eve는 자리를 맞춰 XOR할 수 있다. 12절 실험이 바로 이 순서로 진행된다.</p>
+  <div class="calc">
+    <p class="h">예제: 두 번 쓴 key byte 하나</p>
+    <div class="tbl"><table style="width:auto">
+      <thead><tr><th></th><th>bit</th></tr></thead>
+      <tbody>
+        <tr><td>m₁ = T</td><td>0101 0100</td></tr>
+        <tr><td>m₂ = N</td><td>0100 1110</td></tr>
+        <tr><td>k (두 번 씀)</td><td>0101 1010</td></tr>
+        <tr><td>c₁ = m₁ ⊕ k</td><td>0000 1110</td></tr>
+        <tr><td>c₂ = m₂ ⊕ k</td><td>0001 0100</td></tr>
+        <tr><td>c₁ ⊕ c₂ (Eve가 계산)</td><td><b class="c-fa">0001 1010</b></td></tr>
+        <tr><td>m₁ ⊕ m₂ = T ⊕ N</td><td><b class="c-fa">0001 1010</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="mean"><b>→ 뜻.</b> Eve는 k를 모르지만 c₁ ⊕ c₂ = T ⊕ N, 즉 두 메시지 사이의 관계를 안다. 두 평문이 같은 자리에서는 두 ciphertext도 같으므로 메시지가 어디서 같은지 보이고, 흔한 글자와 빈칸으로 나머지를 짐작할 수 있다. 실제 system에서는 key bit를 한 번 쓰고 지운다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> pad bit는 절대 다시 쓰지 않는다: c₁ ⊕ c₂ = m₁ ⊕ m₂. 고친 key도 정정 전 key의 bit로 되어 있으니, 정정 전에 쓴 bit를 다시 쓰지 않는다.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Bob이 아는 양"><span class="no">6</span><span>Bob이 아는 양: I<sub>AB</sub> = 1 − h(q)의 유도</span></h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Bob은 자기 bit 하나로 Alice의 bit에 대해 얼마나 아나? 그 양 I<sub>AB</sub> = 1 − h(q)를 정의에서부터 한 줄씩 유도한다 (7절에서 이 값을 Eve의 값과 한 그래프에 그린다). 답은 q = 2%에서 0.859 bit, q = 25%에서 0.189 bit다.</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>q</dt><dd>Alice와 Bob의 bit가 다를 확률 (2–4절의 error rate p, 11장 2절의 QBER). 이 절부터 p는 일반적인 확률에 쓴다.</dd>
+    <dt>p(x), p(a|b)</dt><dd>x가 일어날 확률, 그리고 b를 안 뒤 a의 확률 (conditional probability).</dd>
+    <dt>bit</dt><dd>이 장에서 두 뜻으로 쓴다: key의 0/1 한 자리, 그리고 정보량의 단위 (공정한 예/아니오 질문 하나의 답). "bit당 0.859 bit" = key 한 자리가 주는 정보가 0.859 bit라는 뜻.</dd>
+    <dt>i(x), H(X)</dt><dd>소식 x 하나의 정보량, 그리고 그 평균 (<b>Shannon entropy</b>).</dd>
+    <dt>h(q)</dt><dd><b>binary entropy</b>: 확률 q와 1 − q인 예/아니오 답 하나의 entropy.</dd>
+    <dt>H(A|B)</dt><dd><b>conditional entropy</b>: Bob의 bit B를 본 뒤에도 Alice의 bit A에 남은 불확실성.</dd>
+    <dt>I<sub>AB</sub></dt><dd>= I(A;B), <b>mutual information</b>: Bob의 bit가 Alice의 bit에 대해 알려 주는 양. Eve 쪽은 I<sub>AE</sub> (7절).</dd>
+    <dt>BSC</dt><dd><b>binary symmetric channel</b>: 모든 bit가 같은 확률 q로 뒤집히는 channel (0 → 1과 1 → 0이 똑같이 자주).</dd>
+    <dt>e</dt><dd><b>error pattern</b>: Bob의 key에서 틀린 자리에 1, 맞는 자리에 0을 적은 bit 열.</dd>
+  </dl></div>
+  <div class="abbr rules" id="s6-rules"><p class="tag">6–9절의 식에 쓰는 규칙 (이유 칸에서 [L1]처럼 가리킨다)</p><dl>
+    <dt>[L1]</dt><dd><span class="mi" data-tex="\log_2(xy) = \log_2 x + \log_2 y"></span>: 곱의 log는 log의 합.</dd>
+    <dt>[L2]</dt><dd><span class="mi" data-tex="\log_2\tfrac{1}{x} = -\log_2 x"></span>.</dd>
+    <dt>[L3]</dt><dd><span class="mi" data-tex="\log_2 2 = 1"></span>. 계산기로는 <span class="mi" data-tex="\log_2 x = \ln x / \ln 2"></span>.</dd>
+    <dt>[P1]</dt><dd>둘 다 일어날 확률은 곱한다: <span class="mi" data-tex="p(x, y) = p(x)\,p(y|x)"></span>, 서로 무관하면 <span class="mi" data-tex="p(x)\,p(y)"></span>.</dd>
+    <dt>[P2]</dt><dd>같은 결과에 이르는 여러 길의 확률은 더한다: <span class="mi" data-tex="p(b) = \sum_a p(a, b)"></span>.</dd>
+    <dt>[P3]</dt><dd>b를 안 뒤의 확률: <span class="mi" data-tex="p(a|b) = p(a, b)/p(b)"></span> (b인 경우만 남기고, 합이 1이 되게 나눈다).</dd>
+  </dl></div>
+  <p class="say"><b>읽는 법.</b> 아래 식은 한 줄에 계산 하나다: 왼쪽에 번호, 가운데에 식, 오른쪽에 그 줄이 맞는 이유. 이유 속의 (6.n)이나 [P1]을 누르면 그 줄로 간다.</p>
+
+  <p class="say"><b>① 소식 하나의 정보량.</b> 정보는 "예/아니오 질문을 몇 번 해야 알아내나"로 센다. 드문 소식일수록 질문이 많이 든다.</p>
+  <!-- ladder:s6-i -->
+<ol class="ladder" aria-label="정보량의 정의와 두 예">
+<li id="e6-1"><span class="n">(6.1)</span><span class="l"><span class="mi" data-tex="\displaystyle i(x)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \log_2\dfrac{1}{p(x)}"></span></span><span class="why"><span>정의 (Shannon, 1948). 똑같이 그럴듯한 경우 N개 중 하나를 알아내려면 예/아니오 질문이 log₂N번 든다 (한 번에 절반씩 지움). p = 1/N이므로 log₂N = log₂(1/p)</span></span></li>
+<li id="e6-2" data-chk-l="log2(1/(1/8))" data-chk="log2(8) ;; 3"><span class="n">(6.2)</span><span class="l"><span class="mi" data-tex="\displaystyle \log_2\dfrac{1}{1/8}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \log_2 8 = 3\ \text{bit}"></span></span><span class="why"><span>경우 8개: 8 → 4 → 2 → 1, 질문 3번 (2³ = 8)</span></span></li>
+<li id="e6-3" data-chk-l="log2(2)" data-chk="log2(2) ;; 1"><span class="n">(6.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \log_2\dfrac{1}{1/2}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \log_2 2 = 1\ \text{bit}"></span></span><span class="why"><span>공정한 동전: 질문 1번. 이것이 1 bit의 뜻이다 <a class="rule" href="#s6-rules">[L3]</a></span></span></li>
+</ol>
+<!-- /ladder:s6-i -->
+  <p class="say"><b>② entropy = 평균 정보량.</b> 결과가 여럿이면 정보량을 확률로 평균한다. 공정한 동전은 1 bit, 언제나 같은 결과는 0 bit다.</p>
+  <!-- ladder:s6-H -->
+<ol class="ladder" aria-label="entropy의 정의" data-vars="P=[0.5,0.5]|P=[0.2,0.8]|P=[0.5,0.25,0.25]">
+<li id="e6-4" data-chk-l="sum(p*log2(1/p) for p in P)" data-chk="sum(p*log2(1/p) for p in P) ;; sum(p*log2(1/p) for p in P)"><span class="n">(6.4)</span><span class="l"><span class="mi" data-tex="\displaystyle H(X)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \sum_x p(x)\, i(x) = \sum_x p(x)\log_2\dfrac{1}{p(x)}"></span></span><span class="why"><span>정의: 정보량의 평균. 결과마다 정보량에 그 확률을 곱해 더한다; 둘째 꼴은 <a class="eqref" data-eq="i-def" href="#e6-1">(6.1)</a>를 넣은 것</span></span></li>
+</ol>
+<!-- /ladder:s6-H -->
+  <p class="say"><b>③ h(q): "이 bit가 틀렸나?"의 정보량.</b> Bob은 자기 bit를 안다. 모르는 것은 "이 bit가 뒤집혔나?" 하나뿐이고, 그 답은 확률 q로 "예"다. 그래서 ②를 결과 두 개에 쓴 h(q)가 필요하다.</p>
+  <!-- ladder:s6-h -->
+<ol class="ladder" aria-label="binary entropy h(q)의 정의" data-vars="q=0.02|q=0.1|q=0.25|q=0.4">
+<li id="e6-5" data-chk-l="h(q)" data-chk="q*log2(1/q)+(1-q)*log2(1/(1-q))"><span class="n">(6.5)</span><span class="l"><span class="mi" data-tex="\displaystyle \Co{h(q)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = q\log_2\dfrac{1}{q} + (1-q)\log_2\dfrac{1}{1-q}"></span></span><span class="why"><span><a class="eqref" data-eq="H-def" href="#e6-4">(6.4)</a>를 예/아니오 하나에: "이 bit가 틀렸나?"의 답은 확률 q로 예, 1 − q로 아니오</span></span></li>
+<li id="e6-6" data-chk="-q*log2(q)-(1-q)*log2(1-q)"><span class="n">(6.6)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = -q\log_2 q - (1-q)\log_2(1-q)"></span></span><span class="why"><span><a class="rule" href="#s6-rules">[L2]</a>: 교과서에 나오는 꼴</span></span></li>
+</ol>
+<!-- /ladder:s6-h -->
+  <!-- ladder:s6-h002 -->
+<ol class="ladder" aria-label="h(0.02) 계산">
+<li id="e6-7" data-chk-l="h(0.02)" data-chk="0.02*log2(50)+0.98*log2(1/0.98)"><span class="n">(6.7)</span><span class="l"><span class="mi" data-tex="\displaystyle h(0.02)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 0.02\log_2 50 + 0.98\log_2\dfrac{1}{0.98}"></span></span><span class="why"><span><a class="eqref" data-eq="h-def" href="#e6-5">(6.5)</a>에 q = 0.02 (1/0.02 = 50)</span></span></li>
+<li id="e6-8" data-chk="0.02*5.643856+0.98*0.029146"><span class="n">(6.8)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.02\times 5.643856 + 0.98\times 0.029146"></span></span><span class="why"><span>log₂50 = ln 50 / ln 2 ≈ 5.643856, log₂(1/0.98) ≈ 0.029146 <a class="rule" href="#s6-rules">[L3]</a></span></span></li>
+<li id="e6-9" data-chk="0.112877+0.028563 ;; 0.14144"><span class="n">(6.9)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.112877 + 0.028563 \approx 0.14144\ \text{bit}"></span></span><span class="why"><span>곱하고 더함</span></span></li>
+</ol>
+<!-- /ladder:s6-h002 -->
+  <!-- ladder:s6-h025 -->
+<ol class="ladder" aria-label="h(0.25) 계산">
+<li id="e6-10" data-chk-l="h(0.25)" data-chk="0.25*log2(4)+0.75*log2(4/3)"><span class="n">(6.10)</span><span class="l"><span class="mi" data-tex="\displaystyle h(0.25)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 0.25\log_2 4 + 0.75\log_2\dfrac{4}{3}"></span></span><span class="why"><span><a class="eqref" data-eq="h-def" href="#e6-5">(6.5)</a>에 q = 0.25 (1/0.25 = 4, 1/0.75 = 4/3)</span></span></li>
+<li id="e6-11" data-chk="0.25*2+0.75*0.415037"><span class="n">(6.11)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.25\times 2 + 0.75\times 0.415037"></span></span><span class="why"><span>log₂4 = 2, log₂(4/3) ≈ 0.415037 <a class="rule" href="#s6-rules">[L3]</a></span></span></li>
+<li id="e6-12" data-chk="0.5+0.311278 ;; 0.81128"><span class="n">(6.12)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.5 + 0.311278 \approx 0.81128\ \text{bit}"></span></span><span class="why"><span>곱하고 더함</span></span></li>
+</ol>
+<!-- /ladder:s6-h025 -->
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>왼쪽 그림은 두 결과 각각의 정보량 (연한 막대)과 그것에 확률을 곱한 몫 (진한 부분)이다. 오른쪽은 두 몫을 더한 h(p) 곡선이고 (p = 드문 결과의 확률; (6.5)의 h(q)와 같은 함수), 세로 막대가 두 몫을 쌓은 모양이다.</li><li>공정한 동전 (p = 0.5): 두 결과 모두 1 bit, 평균 1 bit로 곡선의 꼭대기다.</li><li>p를 0 쪽으로 움직여 보라: 드문 결과의 막대는 끝없이 커지지만 무게 p가 더 빨리 줄어 H는 내려간다.</li><li>"2% 오류 bit"를 골라 보라: "이 bit가 틀렸나?"라는 질문의 답은 2%로 "예", 98%로 "아니오"이고, 그 답의 평균 정보는 h(0.02) = 0.141 bit다. Bob이 자기 bit를 받은 뒤에도 남는 이 불확실성이 ④의 H(A|B), 식 <a class="eqref" data-eq="HAgB" href="#e6-17">(6.17)</a>이다.</li></ol></div>
+    <div class="ctl">
+      <label>p = 드문 결과의 확률 <input type="range" id="iHp" min="0.001" max="0.5" step="0.001" value="0.2"><output id="oHp"></output></label>
+      <div class="seg" id="gHp"><span>예</span><button type="button" data-v="0.5" aria-pressed="false">공정한 동전</button><button type="button" data-v="0.2" aria-pressed="true">0.2 / 0.8</button><button type="button" data-v="0.02" aria-pressed="false">2% 오류 bit</button><button type="button" data-v="0.001" aria-pressed="false">드문 사건</button></div>
+    </div>
+    <canvas id="cvH" aria-label="왼쪽: 두 결과 각각의 정보량 log2(1/p)와 평균에 보태는 몫. 오른쪽: binary entropy h(p)와 지금의 점"></canvas>
+    <div class="read" id="rH" aria-live="polite"></div>
+  </div>
+  <p class="say"><b>④ Bob에게 남은 불확실성 H(A|B), 그리고 Bob이 아는 양 I<sub>AB</sub>.</b> ③을 식으로 쓴다. Alice는 0과 1을 반반 보내고, Bob에게 가는 길은 BSC다.</p>
+  <!-- ladder:s6-I -->
+<ol class="ladder" aria-label="H(A|B) = h(q)와 I = 1 − h(q)" data-vars="q=0.02|q=0.1|q=0.25|q=0.4">
+<li id="e6-13" data-chk-l="1" data-chk="0.5*log2(2)+0.5*log2(2) ;; 1"><span class="n">(6.13)</span><span class="l"><span class="mi" data-tex="\displaystyle H(A)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \tfrac12\log_2 2 + \tfrac12\log_2 2 = 1\ \text{bit}"></span></span><span class="why"><span><a class="eqref" data-eq="H-def" href="#e6-4">(6.4)</a>에 p(0) = p(1) = ½: Alice는 0과 1을 반반 보낸다 <a class="rule" href="#s6-rules">[L3]</a></span></span></li>
+<li id="e6-14" data-chk-l="1-q" data-chk="(0.5*(1-q))/(0.5*(1-q)+0.5*q) ;; (0.5*(1-q))/0.5 ;; 1-q"><span class="n">(6.14)</span><span class="l"><span class="mi" data-tex="\displaystyle p(A{=}b\,|\,B{=}b)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{p(A{=}b,\ B{=}b)}{p(B{=}b)} = \dfrac{\tfrac12(1-q)}{\tfrac12} = 1-q"></span></span><span class="why"><span>Bob이 b를 받았을 때 Alice의 bit도 b일 확률. <a class="rule" href="#s6-rules">[P3]</a>; 분자 <a class="rule" href="#s6-rules">[P1]</a>: Alice가 b를 보냄 (½), 뒤집히지 않음 (1 − q); 분모 <a class="rule" href="#s6-rules">[P2]</a>: b가 오는 두 길 ½(1 − q) + ½q = ½</span></span></li>
+<li id="e6-15" data-chk-l="q" data-chk="(0.5*q)/0.5 ;; q"><span class="n">(6.15)</span><span class="l"><span class="mi" data-tex="\displaystyle p(a{\ne}b\,|\,b)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{\tfrac12\,q}{\tfrac12} = q"></span></span><span class="why"><span>같은 방법, 이번에는 뒤집힘 (q)</span></span></li>
+<li id="e6-16" data-chk-l="(1-q)*log2(1/(1-q))+q*log2(1/q)" data-chk="(1-q)*log2(1/(1-q))+q*log2(1/q) ;; h(q)"><span class="n">(6.16)</span><span class="l"><span class="mi" data-tex="\displaystyle H(A\,|\,b)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = (1-q)\log_2\dfrac{1}{1-q} + q\log_2\dfrac{1}{q} = \Co{h(q)}"></span></span><span class="why"><span><a class="eqref" data-eq="H-def" href="#e6-4">(6.4)</a>를 두 확률 <a class="eqref" data-eq="c0" href="#e6-14">(6.14)</a>, <a class="eqref" data-eq="c1" href="#e6-15">(6.15)</a>에 씀: Bob이 b를 본 뒤 Alice의 bit에 남은 불확실성. <a class="eqref" data-eq="h-def" href="#e6-5">(6.5)</a>와 같은 식이고, b가 0이든 1이든 같다</span></span></li>
+<li id="e6-17" data-chk-l="h(q)" data-chk="0.5*h(q)+0.5*h(q) ;; 0.5*h(q)+0.5*h(q) ;; h(q)"><span class="n">(6.17)</span><span class="l"><span class="mi" data-tex="\displaystyle \Co{H(A|B)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = p(b{=}0)\,H(A\,|\,0) + p(b{=}1)\,H(A\,|\,1) = \tfrac12\,h(q) + \tfrac12\,h(q) = \Co{h(q)}"></span></span><span class="why"><span>정의: Bob이 보는 값 b에 대한 평균. p(b) = ½은 <a class="eqref" data-eq="c0" href="#e6-14">(6.14)</a>의 분모, H(A|b)는 <a class="eqref" data-eq="Hb" href="#e6-16">(6.16)</a></span></span></li>
+<li id="e6-18" data-chk-l="1-h(q)" data-chk="1-h(q) ;; 1-h(q)"><span class="n">(6.18)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = H(A) - \Co{H(A|B)} = 1 - \Co{h(q)}"></span></span><span class="why"><span>정의 (mutual information I(A;B)): Bob의 bit를 보기 전의 불확실성 − 본 뒤의 불확실성 = Bob의 bit가 알려 준 양. <a class="eqref" data-eq="HA" href="#e6-13">(6.13)</a>, <a class="eqref" data-eq="HAgB" href="#e6-17">(6.17)</a></span></span></li>
+</ol>
+<!-- /ladder:s6-I -->
+  <!-- ladder:s6-Inum -->
+<ol class="ladder" aria-label="q = 2%, 25%, 50%에서의 I_AB">
+<li id="e6-19" data-chk-l="1-h(0.02)" data-chk="1-h(0.02) ;; 1-0.14144 ;; 0.85856"><span class="n">(6.19)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}}(0.02)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.02) \approx 1 - 0.14144 \approx 0.85856\ \text{bit}"></span></span><span class="why"><span><a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>에 q = 0.02, h(0.02)는 <a class="eqref" data-eq="h002-3" href="#e6-9">(6.9)</a></span></span></li>
+<li id="e6-20" data-chk-l="1-h(0.25)" data-chk="1-h(0.25) ;; 1-0.81128 ;; 0.189"><span class="n">(6.20)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}}(0.25)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.25) \approx 1 - 0.81128 \approx 0.189\ \text{bit}"></span></span><span class="why"><span><a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>에 q = 0.25, h(0.25)는 <a class="eqref" data-eq="h025-3" href="#e6-12">(6.12)</a></span></span></li>
+<li id="e6-21" data-chk-l="1-h(0.5)" data-chk="1-h(0.5) ;; 1-1 ;; 0"><span class="n">(6.21)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}}(0.5)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.5) = 1 - 1 = 0"></span></span><span class="why"><span>q = ½: Bob의 bit는 Alice와 무관한 동전 (h(½) = 1)</span></span></li>
+</ol>
+<!-- /ladder:s6-Inum -->
+  <div class="mean"><b>→ 뜻.</b> 파란 선은 1 bit에서 "어느 bit가 틀렸나"의 값 h(q)를 뺀 것이다. q = 2%에서 Bob은 bit당 0.859 bit를 알고, q = ½이면 Bob의 bit는 동전이라 0이다.</div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>그림은 세 칸이다. 왼쪽 위: BSC (선 굵기 = 확률; 초록 = 그대로, 빨강 = 뒤집힘)와 지금까지 보낸 bit를 (Alice, Bob) 짝으로 센 2×2 표. 오른쪽 위: entropy 원 (넓이 = bit), 왼쪽 원 = H(A), 오른쪽 원 = H(B) (Bob의 bit도 반반이라 1 bit), 겹친 곳 = I(A;B), 겹치지 않는 초승달 = 상대의 bit를 보고도 남은 불확실성. 아래: 곡선 1 − h(q)와 표에서 계산한 점.</li><li>▶을 누르라: 무작위 bit가 channel을 지나 2×2 표를 채우고, 표에서 계산한 I(A;B) (주황 점)가 곡선 위로 모인다.</li><li>q를 올려 보라: 원이 서로 멀어지고 초승달이 커지며, q = ½에서 더는 겹치지 않는다.</li><li>q = 0.02로 놓고 겹친 넓이를 <a class="eqref" data-eq="I002" href="#e6-19">(6.19)</a>의 0.859 bit와 비교하라.</li></ol></div>
+    <div class="ctl">
+      <label>오류 확률 q <input type="range" id="iCq" min="0" max="0.5" step="0.0005" value="0.02"><output id="oCq"></output></label>
+      <button type="button" id="bCplay" aria-pressed="false">▶ bit 보내기</button>
+      <button type="button" id="bCreset">센 수 지우기</button>
+    </div>
+    <canvas id="cvC" aria-label="binary symmetric channel: channel 그림과 2×2 센 수 표, 겹친 넓이가 mutual information이고 초승달이 conditional entropy인 entropy 원, 곡선 1 − h(q)와 시뮬레이션 값"></canvas>
+    <div class="read" id="rC" aria-live="polite"></div>
+    <p class="note">원의 넓이는 entropy에 비례하게 그렸다.</p>
+  </div>
+  <p class="say">아래 그림처럼 무작위 (H가 큼)와 정보 (I)는 다르다. 동전 던지기는 H = 1 bit로 가장 크지만 Alice의 key에 대해서는 I = 0이다: 반쯤 맞는 것은 우연일 뿐이다. 7절에서 Eve가 basis를 틀린 bit도 같다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 300" role="img" aria-label="같은 16 bit라도 무엇을 재느냐에 따라 다르다. 위: Alice의 key. 언제나 1을 내는 source는 H = 0, I = 0. 동전 던지기는 H = 1 bit인데 Alice의 key에 대해 I = 0. Bob이 받은 key는 H = 1 bit, I = 0.859 bit" style="font-family: var(--sans);">
+    <rect x="16" y="10" width="11" height="11" rx="2" fill="var(--muted)"/><text x="33" y="20" font-size="11.5" fill="var(--ink)">H = entropy: 보면 새로 아는 양 (bit/기호)</text>
+    <rect x="16" y="28" width="11" height="11" rx="2" fill="var(--sig)"/><text x="33" y="38" font-size="11.5" fill="var(--ink)">I = mutual information: Alice의 key에 대해 알려 주는 양</text>
+    <text x="16" y="62" font-size="12.5" font-weight="700" fill="var(--ink)">Alice의 key</text><text x="16" y="77" font-size="11" fill="var(--muted)">Bob이 알고 싶은 것</text>
+    <rect x="228" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="235" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="243" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="250" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="258" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="265" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="273" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="280" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="288" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="295" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="303" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="310" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="318" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="325" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="333" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="340" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="348" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="355" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="363" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="370" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="378" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="385" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="393" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="400" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="408" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="415" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="423" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="430" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="438" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="445" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="453" y="50" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="460" y="64.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text>
+    <path d="M16 84H764" stroke="var(--line)" stroke-width="1"/>
+    <text x="16" y="108" font-size="12.5" font-weight="700" fill="var(--ink)">언제나 1을 내는 source</text><text x="16" y="124" font-size="11" fill="var(--muted)">다음 bit를 100% 맞힌다</text>
+    <rect x="228" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="235" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="243" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="250" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="258" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="265" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="273" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="280" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="288" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="295" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="303" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="310" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="318" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="325" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="333" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="340" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="348" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="355" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="363" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="370" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="378" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="385" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="393" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="400" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="408" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="415" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="423" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="430" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="438" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="445" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="453" y="96" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="460" y="110.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text>
+    <text x="500" y="107" font-size="11.5" font-weight="700" fill="var(--muted)">H</text><rect x="516" y="98" width="180" height="11" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="702" y="107.5" font-size="11.5" fill="var(--ink)">0 bit</text><text x="500" y="123" font-size="11.5" font-weight="700" fill="var(--sig)">I</text><rect x="516" y="114" width="180" height="11" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="702" y="123.5" font-size="11.5" fill="var(--ink)">0 bit</text>
+    <text x="16" y="172" font-size="12.5" font-weight="700" fill="var(--ink)">동전 던지기 (noise)</text><text x="16" y="188" font-size="11" fill="var(--muted)">매번 반반, Alice의 key와 상관없음</text>
+    <rect x="228" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="235" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="243" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="250" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="258" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="265" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="273" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="280" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="288" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="295" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="303" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="310" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="318" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="325" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="333" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="340" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="348" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="355" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="363" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="370" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="378" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="385" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="393" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="400" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="408" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="415" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="423" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="430" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="438" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="445" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="453" y="160" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="460" y="174.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text>
+    <text x="500" y="171" font-size="11.5" font-weight="700" fill="var(--muted)">H</text><rect x="516" y="162" width="180" height="11" rx="2" fill="var(--wash)" stroke="var(--line)"/><rect x="516" y="162" width="180.0" height="11" rx="2" fill="var(--muted)"/><text x="702" y="171.5" font-size="11.5" fill="var(--ink)">1 bit</text><text x="500" y="187" font-size="11.5" font-weight="700" fill="var(--sig)">I</text><rect x="516" y="178" width="180" height="11" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="702" y="187.5" font-size="11.5" fill="var(--ink)">0 bit</text>
+    <text x="16" y="236" font-size="12.5" font-weight="700" fill="var(--ink)">Bob이 받은 key (q = 2%)</text><text x="16" y="252" font-size="11" fill="var(--muted)">Alice의 key와 거의 같음 (빨강 = 다른 bit)</text>
+    <rect x="228" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="235" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="243" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="250" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="258" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="265" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="273" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="280" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="288" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="295" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="303" y="224" width="14" height="20" rx="2" fill="var(--fa)" fill-opacity="0.28" stroke="var(--fa)"/><text x="310" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="318" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="325" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="333" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="340" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="348" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="355" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="363" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="370" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="378" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="385" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="393" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="400" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="408" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="415" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="423" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="430" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text><rect x="438" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="445" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">0</text><rect x="453" y="224" width="14" height="20" rx="2" fill="var(--wash)" stroke="var(--line)"/><text x="460" y="238.5" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)">1</text>
+    <text x="500" y="235" font-size="11.5" font-weight="700" fill="var(--muted)">H</text><rect x="516" y="226" width="180" height="11" rx="2" fill="var(--wash)" stroke="var(--line)"/><rect x="516" y="226" width="180.0" height="11" rx="2" fill="var(--muted)"/><text x="702" y="235.5" font-size="11.5" fill="var(--ink)">1 bit</text><text x="500" y="251" font-size="11.5" font-weight="700" fill="var(--sig)">I</text><rect x="516" y="242" width="180" height="11" rx="2" fill="var(--wash)" stroke="var(--line)"/><rect x="516" y="242" width="154.6" height="11" rx="2" fill="var(--sig)"/><text x="702" y="251.5" font-size="11.5" fill="var(--ink)">0.859 bit</text>
+    <text x="16" y="288" font-size="12" font-weight="700" fill="var(--ink)">I(X;Y) ≤ H(X): 쓸모 있는 정보 I는 entropy H를 넘지 못한다. noise는 H가 가장 크지만 I = 0이다.</text>
+    </svg>
+  </div>
+  <p class="say"><b>⑤ 오류를 고치는 값: n·h(q).</b> Bob이 Alice의 key를 정확히 얻으려면 어느 자리가 틀렸는지 (error pattern e)를 알면 된다. e만 알면 a = b ⊕ e다.</p>
+  <!-- svg:s6-pattern -->
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="key 50 bit: Alice의 key a, Bob의 key b (32번째 bit 하나가 다름), 둘을 XOR한 error pattern e (그 자리만 1). Bob이 모르는 것은 e뿐이고, e의 정보량은 자리마다 h(q)를 더한 n·h(q): q = 2%면 50 × 0.141 ≈ 7.1 bit" style="font-family: var(--sans);"><text x="12" y="35" font-size="12" font-weight="700" fill="var(--ink)">Alice의 key a</text><rect x="172" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="177.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="184" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="189.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="196" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="201.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="208" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="213.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="220" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="225.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="232" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="237.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="244" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="249.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="256" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="261.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="268" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="273.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="280" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="285.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="292" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="297.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="304" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="309.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="316" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="321.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="328" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="333.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="340" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="345.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="352" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="357.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="364" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="369.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="376" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="381.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="388" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="393.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="400" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="405.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="412" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="417.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="424" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="429.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="436" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="441.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="448" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="453.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="460" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="465.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="472" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="477.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="484" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="489.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="496" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="501.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="508" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="513.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="520" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="525.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="532" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="537.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="544" y="22" width="10.5" height="19" rx="2" fill="var(--fa)" fill-opacity="0.3" stroke="var(--fa)"/><text x="549.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="700">1</text><rect x="556" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="561.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="568" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="573.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="580" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="585.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="592" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="597.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="604" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="609.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="616" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="621.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="628" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="633.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="640" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="645.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="652" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="657.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="664" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="669.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="676" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="681.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="688" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="693.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="700" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="705.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="712" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="717.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="724" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="729.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="736" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="741.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="748" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="753.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="760" y="22" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="765.25" y="35.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><text x="12" y="75" font-size="12" font-weight="700" fill="var(--ink)">Bob의 key b</text><rect x="172" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="177.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="184" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="189.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="196" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="201.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="208" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="213.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="220" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="225.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="232" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="237.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="244" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="249.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="256" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="261.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="268" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="273.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="280" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="285.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="292" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="297.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="304" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="309.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="316" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="321.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="328" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="333.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="340" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="345.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="352" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="357.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="364" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="369.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="376" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="381.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="388" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="393.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="400" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="405.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="412" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="417.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="424" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="429.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="436" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="441.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="448" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="453.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="460" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="465.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="472" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="477.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="484" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="489.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="496" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="501.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="508" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="513.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="520" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="525.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="532" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="537.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="544" y="62" width="10.5" height="19" rx="2" fill="var(--fa)" fill-opacity="0.3" stroke="var(--fa)"/><text x="549.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="700">0</text><rect x="556" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="561.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="568" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="573.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="580" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="585.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="592" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="597.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="604" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="609.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="616" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="621.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="628" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="633.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="640" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="645.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="652" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="657.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="664" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="669.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="676" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="681.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="688" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="693.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="700" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="705.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="712" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="717.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="724" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="729.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">1</text><rect x="736" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="741.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="748" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="753.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="760" y="62" width="10.5" height="19" rx="2" fill="var(--surface)" fill-opacity="1" stroke="var(--line)"/><text x="765.25" y="75.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><text x="12" y="125" font-size="12" font-weight="700" fill="var(--ink)">error pattern e = a ⊕ b</text><rect x="172" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="177.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="184" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="189.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="196" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="201.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="208" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="213.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="220" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="225.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="232" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="237.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="244" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="249.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="256" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="261.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="268" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="273.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="280" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="285.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="292" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="297.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="304" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="309.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="316" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="321.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="328" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="333.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="340" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="345.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="352" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="357.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="364" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="369.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="376" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="381.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="388" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="393.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="400" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="405.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="412" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="417.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="424" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="429.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="436" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="441.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="448" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="453.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="460" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="465.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="472" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="477.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="484" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="489.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="496" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="501.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="508" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="513.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="520" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="525.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="532" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="537.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="544" y="112" width="10.5" height="19" rx="2" fill="var(--fa)" fill-opacity="0.3" stroke="var(--fa)"/><text x="549.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="700">1</text><rect x="556" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="561.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="568" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="573.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="580" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="585.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="592" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="597.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="604" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="609.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="616" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="621.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="628" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="633.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="640" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="645.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="652" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="657.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="664" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="669.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="676" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="681.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="688" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="693.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="700" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="705.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="712" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="717.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="724" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="729.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="736" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="741.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="748" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="753.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><rect x="760" y="112" width="10.5" height="19" rx="2" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/><text x="765.25" y="125.5" font-size="9.5" text-anchor="middle" fill="var(--ink)" font-family="var(--mono)" font-weight="400">0</text><path d="M549.25 84V108" stroke="var(--fa)" stroke-width="1.4" stroke-dasharray="3 2"/><text x="172" y="100" font-size="11" fill="var(--muted)">위아래가 다르면 1, 같으면 0 (XOR)</text><text x="12" y="160" font-size="12" fill="var(--ink)" font-weight="400">Bob이 e를 알면 1인 자리만 뒤집어 a를 얻는다 (b ⊕ e = a): Bob이 모르는 것은 e뿐이다.</text><text x="12" y="179" font-size="12" fill="var(--ink)" font-weight="400">e의 자리 하나: “틀렸나?”의 정보량은 h(q) bit. 자리끼리 독립이니 더한다: n·h(q)</text><text x="12" y="198" font-size="12" fill="var(--miss)" font-weight="700">q = 2%, 50자리: 50 × 0.141 ≈ 7.1 bit (어느 자리가 틀렸는지 알려 주는 값)</text></svg>
+  </div>
+<!-- /svg:s6-pattern -->
+  <!-- ladder:s6-e -->
+<ol class="ladder" aria-label="error pattern의 정보와 error correction의 최소 공개량" data-vars="n=100;q=0.02|n=50;q=0.02|n=1000;q=0.1">
+<li id="e6-22" data-chk-l="n*h(q)" data-chk="n*h(q) ;; n*h(q)"><span class="n">(6.22)</span><span class="l"><span class="mi" data-tex="\displaystyle H(e)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \underbrace{h(q) + h(q) + \cdots + h(q)}_{n} = n\,h(q)"></span></span><span class="why"><span>Bob이 모르는 것은 error pattern e뿐 (위 그림). 자리마다 "틀렸나?"의 정보량은 h(q) <a class="eqref" data-eq="h-def" href="#e6-5">(6.5)</a>; 자리끼리 독립이라 확률은 곱해지고 <a class="rule" href="#s6-rules">[P1]</a> 정보는 더해진다 <a class="rule" href="#s6-rules">[L1]</a></span></span></li>
+<li id="e6-23" data-chk-l="10000*h(0.02)" data-chk="10000*0.14144 ;; 1414"><span class="n">(6.23)</span><span class="l"><span class="mi" data-tex="\displaystyle 10{,}000\times h(0.02)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 10{,}000\times 0.14144 \approx 1{,}414\ \text{bit}"></span></span><span class="why"><span>q = 2%인 10,000-bit key: 고치려면 적어도 이만큼 공개해야 한다 (공개 bit 하나는 Bob의 불확실성을 많아야 1 bit 줄인다)</span></span></li>
+</ol>
+<!-- /ladder:s6-e -->
+  <div class="mean"><b>→ 뜻.</b> 이 정보는 공개 channel로만 올 수 있으므로 error correction은 bit당 적어도 h(q)를 공개하고, Eve도 그것을 듣는다 (7절 ④에서 key에서 뺀다). 4절의 XOR 짝은 10,000 bit에 5,000 bit를 공개한다: 최소 1,414의 3.5배다.</div>
+  <p class="key"><b>기억할 한 줄.</b> Bob이 모르는 것은 "어느 bit가 틀렸나"뿐이고, 그 값이 bit당 h(q)다. 그래서 I<sub>AB</sub> = 1 − h(q) (q = 2%에서 0.859)이고, 오류를 고치려면 bit당 적어도 h(q)를 공개해야 한다.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Eve가 아는 양"><span class="no">7</span><span>Eve가 아는 양: I<sub>AE</sub> = f/2 = 2q, 그리고 두 선의 간격</span></h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon의 비율 f를 가로채는 intercept-resend Eve는 bit 하나에 대해 얼마나 아나? 두 선의 간격은 왜 비밀 key이고, 왜 q ≈ 17%에서 끝나나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>I/R</dt><dd><b>intercept-resend</b>: Eve가 photon을 무작위 basis로 측정하고, 얻은 상태로 새 photon을 만들어 Bob에게 보낸다 (11장 5절, 2절 ④의 branch 그림).</dd>
+    <dt>f</dt><dd>Eve가 가로채는 photon의 비율 (0–1). f = 1이면 모두 가로챈다.</dd>
+    <dt>κ, q<sub>E</sub></dt><dd>(kappa) Eve가 정확히 아는 bit의 비율, 그리고 Eve의 bit가 Alice와 다른 비율.</dd>
+    <dt>erasure channel</dt><dd>bit를 정확히 주거나 "모름 (?)"이라고 표시하는 channel. 틀린 값을 섞지 않는다.</dd>
+    <dt>r</dt><dd>비밀 비율: sifting한 bit 하나에서 끝까지 남길 수 있는 비밀 bit.</dd>
+    <dt>Csiszár–Körner</dt><dd>정리 (1978): Alice만 공개 정보를 보내는 대화 (한쪽 방향)로 bit당 I<sub>AB</sub> − I<sub>AE</sub>의 비밀 key를 뽑을 수 있다.</dd>
+  </dl></div>
+  <p class="say"><b>① 상황.</b> sifting한 bit만 본다. Eve는 photon의 비율 f를 가로채 무작위 basis로 측정하고, 얻은 상태를 Bob에게 다시 보낸다. 나머지는 건드리지 않는다. 장비 noise는 없다고 놓는다 (오류는 모두 Eve 때문).</p>
+  <p class="say"><b>② Bob의 오류 q.</b> 오류가 생기려면 세 가지가 함께 일어나야 한다.</p>
+  <!-- ladder:s7-q -->
+<ol class="ladder" aria-label="intercept-resend에서 Bob의 오류" data-vars="f=1|f=0.3|f=0.68">
+<li id="e7-1" data-chk-l="f/4" data-chk="f*0.5*0.5"><span class="n">(7.1)</span><span class="l"><span class="mi" data-tex="\displaystyle q"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = f\times\tfrac12\times\tfrac12"></span></span><span class="why"><span><a class="rule" href="#s6-rules">[P1]</a>: 셋이 모두 일어나야 오류. Eve가 가로챔 (f) × Eve가 basis를 틀림 (½) × 그 때문에 Bob의 결과가 무작위라 틀림 (½)</span></span></li>
+<li id="e7-2" data-chk="f/4"><span class="n">(7.2)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{f}{4}"></span></span><span class="why"><span>곱함</span></span></li>
+</ol>
+<!-- /ladder:s7-q -->
+  <p class="say"><b>③ Eve가 아는 양 I<sub>AE</sub>.</b> 핵심은 basis 공개다. Eve는 자기 basis를 기억하므로, sifting 때 Alice의 basis가 공개되면 자기가 정확히 아는 bit가 어느 것인지 안다. 나머지 bit에서 Eve의 결과는 Alice의 bit와 무관한 동전이다. 그래서 Eve의 channel은 틀린 값을 섞는 BSC가 아니라, 맞는 bit와 "?"만 주는 erasure channel이다 (아래 그림).</p>
+  <!-- ladder:s7-IAE -->
+<ol class="ladder" aria-label="intercept-resend Eve가 아는 양" data-vars="f=1|f=0.3|f=0.68">
+<li id="e7-3" data-chk-l="f/2" data-chk="f*0.5 ;; f/2"><span class="n">(7.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \kappa"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = f\times\tfrac12 = \dfrac{f}{2}"></span></span><span class="why"><span>Eve가 정확히 아는 bit의 비율 <a class="rule" href="#s6-rules">[P1]</a>: 가로챔 (f) × basis를 맞힘 (½). sifting 때 basis가 공개되므로 Eve는 그것이 어느 bit인지도 안다</span></span></li>
+<li id="e7-4" data-chk-l="1-f/2" data-chk="(f/2)*0+(1-f/2)*1 ;; 1-f/2"><span class="n">(7.4)</span><span class="l"><span class="mi" data-tex="\displaystyle H(A|E)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \kappa\cdot 0 + (1-\kappa)\cdot 1 = 1 - \kappa"></span></span><span class="why"><span><a class="eqref" data-eq="HAgB" href="#e6-17">(6.17)</a>와 같은 평균: 아는 bit는 남은 불확실성 0, 나머지는 공정한 동전이라 1 bit <a class="eqref" data-eq="i-2" href="#e6-3">(6.3)</a>. basis를 틀린 bit가 반쯤 맞는 것은 우연이라 정보가 아니다</span></span></li>
+<li id="e7-5" data-chk-l="f/2" data-chk="1-(1-f/2) ;; 1-(1-f/2) ;; f/2 ;; f/2"><span class="n">(7.5)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cr{I_{AE}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = H(A) - H(A|E) = 1 - (1-\kappa) = \kappa = \dfrac{f}{2}"></span></span><span class="why"><span><a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>와 같은 정의. H(A) = 1 <a class="eqref" data-eq="HA" href="#e6-13">(6.13)</a>, <a class="eqref" data-eq="HAgE" href="#e7-4">(7.4)</a>, <a class="eqref" data-eq="k-1" href="#e7-3">(7.3)</a></span></span></li>
+<li id="e7-6" data-chk="2*(f/4)"><span class="n">(7.6)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = 2q"></span></span><span class="why"><span><a class="eqref" data-eq="q-2" href="#e7-2">(7.2)</a>: f = 4q</span></span></li>
+</ol>
+<!-- /ladder:s7-IAE -->
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 236" role="img" aria-label="두 channel 비교. 왼쪽 BSC: 0과 1이 확률 q로 뒤집히고 받는 쪽은 어느 bit가 틀렸는지 모른다, I = 1 − h(q). 오른쪽 erasure channel: bit가 그대로 가거나 확률 1 − κ로 물음표가 된다, I = κ" style="font-family: var(--sans);">
+      <text x="16" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">BSC (오류 확률 q)</text>
+      <text x="410" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">erasure channel ("?" 확률 1 − κ)</text>
+      <path d="M70 66L290 66M70 156L290 156" stroke="var(--ok)" stroke-width="5" fill="none"/><path d="M70 66L290 156M70 156L290 66" stroke="var(--fa)" stroke-width="2" fill="none"/>
+      <circle cx="60" cy="66" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="71" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="60" cy="156" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="161" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <circle cx="300" cy="66" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="300" y="71" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="300" cy="156" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="300" y="161" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <text x="60" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">보냄</text><text x="300" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">받음</text>
+      <text x="180" y="58" font-size="11.5" text-anchor="middle" fill="var(--ok)">1 − q</text><text x="180" y="100" font-size="11.5" text-anchor="middle" fill="var(--fa)">q</text>
+      <text x="16" y="194" font-size="11.5" fill="var(--ink)">받은 bit 중 어느 것이 틀렸는지 모른다</text>
+      <text x="16" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = 1 − h(q):  q = 25% → 0.19 bit</text>
+      <path d="M466 56L686 40M466 166L686 192" stroke="var(--ok)" stroke-width="4" fill="none"/><path d="M466 56L686 116M466 166L686 116" stroke="var(--muted)" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
+      <circle cx="456" cy="56" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="61" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="456" cy="166" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="171" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <circle cx="696" cy="40" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="696" y="45" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
+      <circle cx="696" cy="116" r="13" fill="var(--wash)" stroke="var(--muted)"/><text x="696" y="121" font-size="13" text-anchor="middle" fill="var(--muted)">?</text>
+      <circle cx="696" cy="192" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="696" y="197" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
+      <text x="560" y="36" font-size="11.5" text-anchor="middle" fill="var(--ok)">κ</text><text x="560" y="117" font-size="12" fill="var(--muted)">1 − κ</text>
+      <text x="716" y="121" font-size="11" fill="var(--muted)">모름</text>
+      <text x="410" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = κ:  Eve, f = 1 → κ = ½ → 0.5 bit</text>
+      <path d="M392 34V220" stroke="var(--line)" stroke-width="1"/>
+    </svg>
+  </div>
+  <p class="say"><b>예제: 모두 가로챌 때 (f = 1).</b> Eve의 bit도 Bob의 bit도 Alice와 75%가 같다. 그런데 아는 양은 다르다.</p>
+  <!-- ladder:s7-ex1 -->
+<ol class="ladder" aria-label="모두 가로챌 때 (f = 1)의 숫자">
+<li id="e7-7" data-chk-l="1/4" data-chk="1/4 ;; 0.25"><span class="n">(7.7)</span><span class="l"><span class="mi" data-tex="\displaystyle q"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac14 = 0.25"></span></span><span class="why"><span><a class="eqref" data-eq="q-2" href="#e7-2">(7.2)</a>에 f = 1</span></span></li>
+<li id="e7-8" data-chk-l="1-h(0.25)" data-chk="1-h(0.25) ;; 1-0.81128 ;; 0.189"><span class="n">(7.8)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.25) \approx 1 - 0.81128 \approx 0.189\ \text{bit}"></span></span><span class="why"><span><a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>; h(0.25)는 <a class="eqref" data-eq="h025-3" href="#e6-12">(6.12)</a></span></span></li>
+<li id="e7-9" data-chk-l="0.5" data-chk="1/2 ;; 0.5"><span class="n">(7.9)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cr{I_{AE}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac12 = 0.5\ \text{bit}"></span></span><span class="why"><span><a class="eqref" data-eq="IAE-1" href="#e7-5">(7.5)</a>에 f = 1: Eve가 Bob보다 더 안다</span></span></li>
+<li id="e7-10" data-chk-l="0.75" data-chk="0.5*1+0.5*0.5 ;; 0.5+0.25 ;; 0.75"><span class="n">(7.10)</span><span class="l"><span class="mi" data-tex="\displaystyle 1 - q_E"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \kappa\cdot 1 + (1-\kappa)\cdot\tfrac12 = 0.5 + 0.25 = 0.75"></span></span><span class="why"><span>q<sub>E</sub> = Eve의 bit가 Alice와 다른 비율. 아는 절반은 모두 맞고, 모르는 절반은 반만 맞는다 <a class="rule" href="#s6-rules">[P1]</a>, <a class="rule" href="#s6-rules">[P2]</a>. Bob도 1 − q = 0.75로 똑같다</span></span></li>
+<li id="e7-11" data-chk-l="1-h(0.25)" data-chk="1-h(0.25) ;; 0.189"><span class="n">(7.11)</span><span class="l"><span class="mi" data-tex="\displaystyle 1 - h(q_E)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.25) \approx 0.189\ \text{bit}"></span></span><span class="why"><span>Eve가 어느 bit가 맞는지 모른다면 Bob과 같은 처지 <a class="eqref" data-eq="x-IAB" href="#e7-8">(7.8)</a>. 차이 0.5 − 0.189 ≈ 0.31 bit가 basis 공개로 Eve가 얻는 몫</span></span></li>
+</ol>
+<!-- /ladder:s7-ex1 -->
+  <div class="mean"><b>→ 뜻.</b> 정보는 맞힌 비율이 아니라 줄어든 불확실성이다. 같은 75%라도 Eve는 어느 bit가 맞는지 알아서 0.5 bit, Bob은 몰라서 0.189 bit다. 이때는 Eve가 Bob보다 더 안다. 그래서 이 key는 버린다 (2절 ⑤). 그 key로 보낸 비밀은 아직 없으니 새는 것도 없다: QKD는 Eve를 막는 것이 아니라 드러낸다.</div>
+  <p class="say"><b>④ 두 선의 간격이 왜 비밀 key인가.</b> Alice와 Bob은 key bit 하나 (1 bit)에서 두 가지를 치른다. 오류를 고치려고 공개하는 h(q) (6절 ⑤)와, Eve가 이미 아는 I<sub>AE</sub>다. 둘 다 Eve가 아는 것이므로 privacy amplification (key를 hash로 짧게 압축해 Eve가 아는 몫을 지우는 단계, 9절 ②)이 key를 그만큼 줄여 지운다.</p>
+  <!-- ladder:s7-r -->
+<ol class="ladder" aria-label="비밀 key의 비율 = 두 선의 간격" data-vars="q=0.02;IAE=0.04|q=0.1;IAE=0.2|q=0.17;IAE=0.34">
+<li id="e7-12" data-chk-l="1-h(q)-IAE" data-chk="1-h(q)-IAE"><span class="n">(7.12)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - \Co{h(q)} - \Cr{I_{AE}}"></span></span><span class="why"><span>key bit 하나 (1 bit)에서 두 몫을 뺀다: error correction이 공개하는 h(q) <a class="eqref" data-eq="e-sum" href="#e6-22">(6.22)</a> (Eve도 듣는다), 그리고 Eve가 이미 아는 I<sub>AE</sub>. privacy amplification (9절 ②)이 이 둘을 지운다</span></span></li>
+<li id="e7-13" data-chk="(1-h(q))-IAE"><span class="n">(7.13)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = \Cb{I_{AB}} - \Cr{I_{AE}}"></span></span><span class="why"><span><a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>: 1 − h(q) = I<sub>AB</sub>. 두 선 사이의 간격이 비밀 key다 (Csiszár–Körner, 1978)</span></span></li>
+<li id="e7-14" data-chk="1-h(q)-2*q"><span class="n">(7.14)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(q) - 2q"></span></span><span class="why"><span>intercept-resend Eve: <a class="eqref" data-eq="IAE-2" href="#e7-6">(7.6)</a></span></span></li>
+</ol>
+<!-- /ladder:s7-r -->
+  <p class="say"><b>⑤ 그래프와 17%.</b> 파란 선 <a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>은 q가 커지면 줄고, 빨간 선 <a class="eqref" data-eq="IAE-2" href="#e7-6">(7.6)</a>은 는다. 간격 r = 0인 q는 손으로 풀리지 않아 숫자를 넣어 찾는다.</p>
+  <!-- ladder:s7-x -->
+<ol class="ladder" aria-label="두 선이 만나는 곳 찾기">
+<li id="e7-15" data-chk-l="1-h(0.15)-0.3" data-chk="1-h(0.15)-0.30 ;; 0.39016-0.30 ;; 0.090"><span class="n">(7.15)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.15)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.15) - 0.30 \approx 0.39016 - 0.30 \approx 0.090"></span></span><span class="why"><span><a class="eqref" data-eq="r-3" href="#e7-14">(7.14)</a>에 q = 0.15: 양수, key가 남는다</span></span></li>
+<li id="e7-16" data-chk-l="1-h(0.17)-0.34" data-chk="1-h(0.17)-0.34 ;; 0.34230-0.34 ;; 0.0023"><span class="n">(7.16)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.17)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.17) - 0.34 \approx 0.34230 - 0.34 \approx 0.0023"></span></span><span class="why"><span>거의 0</span></span></li>
+<li id="e7-17" data-chk-l="1-h(0.18)-0.36" data-chk="1-h(0.18)-0.36 ;; 0.31992-0.36 ;; -0.040"><span class="n">(7.17)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.18)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.18) - 0.36 \approx 0.31992 - 0.36 \approx -0.040"></span></span><span class="why"><span>음수: key가 없다. 0.17과 0.18 사이를 반씩 줄여 가면 r = 0인 곳은 q ≈ 17.05% (f = 4q ≈ 68%)</span></span></li>
+</ol>
+<!-- /ladder:s7-x -->
+  <div class="stage">
+    <div class="guide"><p class="tag">그래프 읽는 법</p><ol class="try"><li>파란 곡선 = Bob이 아는 양, 빨간 점선 = intercept-resend Eve가 아는 양. 두 네모 = 지금 f에서의 두 점 (q = f/4), 세로선 = 둘의 간격 r. 옆의 card가 각 점의 뜻을 말한다.</li><li>f를 움직여 보라: 네모와 card가 함께 바뀐다. 세로선이 초록이면 key 가능, 빨강이면 key 없음.</li><li>1 → 5단계를 누르면 그래프를 한 조각씩 만든다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gRstep"><span>단계</span><button type="button" data-v="1" aria-pressed="false">1 축</button><button type="button" data-v="2" aria-pressed="false">2 Bob</button><button type="button" data-v="3" aria-pressed="false">3 Eve</button><button type="button" data-v="4" aria-pressed="false">4 두 점</button><button type="button" data-v="5" aria-pressed="false">5 교차</button><button type="button" data-v="6" aria-pressed="true">전체</button></div>
+      <label>가로챈 비율 f <input type="range" id="iRf" min="0" max="1" step="0.01" value="1"><output id="oRf"></output></label>
+    </div>
+    <canvas id="cvR" aria-label="오류 q에 따른 아는 양: Bob 곡선 1 − h(q)와 q = 25%까지의 intercept-resend Eve 선 2q. q = 17.05% 왼쪽은 Bob이 더 알아 key 가능, 오른쪽은 Eve가 더 알아 key 없음. 지금 f의 Eve 점, Bob 점, 간격에 설명 card, 왼쪽 끝에 수업 key 2%"></canvas>
+    <div class="read" id="rR" aria-live="polite"></div>
+  </div>
+  <p class="say"><b>⑥ photon 하나하나로 확인.</b> 빨간 선 2q는 아주 많은 photon의 평균이다. 아래 시뮬레이션은 같은 점을 photon 하나씩 세어 만든다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>왼쪽 표는 최근 photon 10개다: Alice가 보낸 polarization과 bit, Eve가 다시 보낸 것 (초록 = Alice와 같은 basis, 빨강 = 다른 basis, — = 가로채지 않음), Bob의 basis와 bit, sifting에서 남았나, 오류인가, Eve가 그 bit를 정확히 아나.</li><li>오른쪽 그래프: 빨강 = Eve, 파랑 = Bob. 빈 네모는 이론, 채운 네모는 센 photon으로 측정한 점이다 (십자 = ±1σ, 센 수에서 오는 통계 오차: 2절의 σ와 같은 식). 그래프 안의 글이 두 점의 뜻을 말한다.</li><li>f = 1에서 ▶을 누르라: 채운 네모가 빈 네모 (오류 25%, Eve 0.5 bit)로 다가간다.</li><li>표를 보라: 오류 (빨강)는 Eve가 틀린 basis를 쓴 줄에서만 생긴다.</li><li>f = 0.3으로 놓고 다시 돌려 보라: 측정한 점이 점선 위 q ≈ 7.5%, I<sub>AE</sub> ≈ 0.15에 온다.</li></ol></div>
+    <div class="ctl">
+      <label>가로챈 비율 f <input type="range" id="iMf" min="0" max="1" step="0.01" value="1"><output id="oMf"></output></label>
+      <button type="button" id="bMplay" aria-pressed="false">▶ photon 보내기</button>
+      <button type="button" id="bMreset">처음으로</button>
+    </div>
+    <canvas id="cvM" aria-label="photon 하나씩: 최근 photon들의 Alice, Eve, Bob basis와 bit 표, 그리고 아는 양 그래프 위의 이론 점 (빈 네모)과 측정한 점 (채운 네모, ±1σ 십자), 두 점의 설명"></canvas>
+    <div class="read" id="rM" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> Intercept-resend: q = f/4, I<sub>AE</sub> = f/2 = 2q (basis 공개 덕분에 Eve는 어느 bit를 아는지 안다). 비밀 비율 r = I<sub>AB</sub> − I<sub>AE</sub> = 1 − h(q) − 2q는 q &lt; 17.05%에서만 양수다.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Eve가 더 잘하려면"><span class="no">8</span>Eve는 어떻게 더 잘할 수 있나: 17% → 14.6% → 11%</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>같은 오류 q에서 Eve가 더 많이 알려면 무엇을 바꿔야 하나? 그러면 빨간 선은 얼마나 올라가고, key가 가능한 q의 한계는 어디로 가나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>Z, X basis</dt><dd>Z = + basis (H/V), X = × basis (D/A) (11장 2절).</dd>
+    <dt>probe</dt><dd>Eve 자신의 작은 quantum system (여기서는 qubit 하나). photon과 함께 U를 건 뒤 보관했다가 나중에 읽는다 (②).</dd>
+    <dt>unitary U</dt><dd>측정이 아닌, 되돌릴 수 있는 변환 (11장 4절). 여기서는 photon과 probe에 함께 작용한다 (②).</dd>
+    <dt>copier</dt><dd>같은 오류로 Eve가 가장 많이 알게 하는 U (③에서 원의 경계에 닿는 U). 완전한 복사는 no-cloning 정리가 금지한다 (11장 4절).</dd>
+    <dt>Pe<sub>B</sub>, Pe<sub>E</sub></dt><dd>Bob의 오류 확률 (= q), 그리고 Eve가 probe로 Alice의 bit를 추측할 때 틀릴 확률. 아래 글자 Z, X는 그 오류가 어느 basis의 photon에서 생기는지를 뜻한다 (예: Pe<sub>B,Z</sub>).</dd>
+    <dt>Helstrom 측정</dt><dd>두 quantum state를 가장 잘 구별하는 측정. overlap이 c인 두 상태에서 틀릴 확률은 (1 − √(1 − c²))/2 (③).</dd>
+    <dt>individual, collective, coherent attack</dt><dd>individual = photon마다 probe를 따로 읽음 (③); collective = probe를 모두 모아 마지막에 함께 읽음; coherent = 거기에 더해 U 하나가 여러 photon에 함께 작용하기도 함 (④).</dd>
+  </dl></div>
+  <p class="say"><b>① 7절 Eve의 낭비 두 가지.</b> (1) Eve는 photon을 측정해 버린다. 측정하면 photon은 측정 결과의 상태로 바뀌므로, Eve는 그 결과대로 새 photon을 만들어 Bob에게 보내야 한다. (2) Eve는 basis를 모르고 측정한다. photon이 Bob에게 가기 전에 측정해야 하니 basis 공개 (1절 sifting)보다 먼저다. 절반은 basis가 틀려, Eve는 아무것도 모르면서 Bob에게는 오류 ½을 만든다. 그래서 가로챈 photon 하나마다 Eve는 ½ bit를 얻고 Bob에게 오류 ¼을 만든다 (7절). 아래 ②는 (1)을, ③은 (2)를 없애고, ④는 한 걸음 더 간다.</p>
+  <p class="say"><b>② 측정하지 말고 조금만 옮겨 적기: probe와 U.</b> Eve는 photon을 측정하는 대신 자기의 작은 quantum system을 준비한다. 이것을 <b>probe</b>라 한다 (여기서는 qubit 하나, 처음 상태 |0⟩). Eve는 photon과 probe에 함께 연산 <b>U</b>를 걸고, photon은 그대로 Bob에게 보낸다. U는 측정이 아니다: 결과가 나오지 않고, 거꾸로 되돌릴 수 있는 변환이다 (unitary, 11장 4절). 가장 간단한 U는 이렇다: photon이 D이면 probe를 그대로 두고, A이면 probe를 각 θ만큼 돌린다.</p>
+  <div class="eq" data-tex="U\,|D\rangle|0\rangle = |D\rangle|0\rangle,\qquad U\,|A\rangle|0\rangle = |A\rangle|\theta\rangle,\qquad |\theta\rangle = \cos\theta\,|0\rangle + \sin\theta\,|1\rangle"></div>
+  <p class="say">θ는 Eve가 얼마나 옮겨 적을지 정하는 손잡이다. θ = 0이면 아무것도 하지 않는다. θ = 90°이면 probe가 |0⟩ 아니면 |1⟩이 되어 D/A bit를 완전히 복사한다 (D/A로 측정한 것과 같다). 그 사이의 θ가 "조금만 옮겨 적기"다. 대가는 Bob이 치른다: H photon은 D와 A가 반씩 섞인 상태인데, probe가 그 D 쪽과 A 쪽을 다르게 적어 두면 Bob의 H/V 측정에 오류가 생긴다.</p>
+  <!-- ladder:s8-ub -->
+<ol class="ladder" aria-label="U 뒤 Bob의 오류" data-vars="t=0.3|t=1.0|t=1.4">
+<li id="e8-1" data-chk-l="(1-cos(t))/2" data-chk="0.25*((1-cos(t))**2+sin(t)**2) ;; 0.25*((1-cos(t))**2+sin(t)**2)"><span class="n">(8.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{Pe_{B,Z}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \tfrac14\big\|\,|0\rangle - |\theta\rangle\big\|^2 = \tfrac14\big[(1-\cos\theta)^2 + \sin^2\theta\big]"></span></span><span class="why"><span>H = (D + A)/√2가 U를 지나면 ½|H⟩(|0⟩ + |θ⟩) + ½|V⟩(|0⟩ − |θ⟩)가 된다 (D, A를 H, V로 다시 씀). Bob이 V (틀린 bit)를 얻을 확률은 V 쪽 크기의 제곱이고, |0⟩ − |θ⟩ = (1 − cos θ, −sin θ)</span></span></li>
+<li id="e8-2" data-chk="0.25*(2-2*cos(t)) ;; (1-cos(t))/2"><span class="n">(8.2)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = \tfrac14(2 - 2\cos\theta) = \dfrac{1-\cos\theta}{2}"></span></span><span class="why"><span>전개: (1 − cos θ)² + sin²θ = 1 − 2cos θ + cos²θ + sin²θ = 2 − 2cos θ</span></span></li>
+</ol>
+<!-- /ladder:s8-ub -->
+  <p class="say"><b>③ basis 공개 뒤에 읽기: 가장 좋은 individual attack (copier).</b> probe는 아직 측정하지 않았으니 나중에 읽어도 된다. Eve는 sifting에서 basis가 공개될 때까지 기다렸다가 X basis photon의 probe만 읽는다: 틀린 basis로 읽는 낭비가 없다. 그 probe에는 |0⟩ (D, bit 1) 아니면 |θ⟩ (A, bit 0)이 들어 있다. 두 화살표 사이의 각이 θ뿐이라, 가장 잘 구별하는 측정 (Helstrom)으로도 틀릴 확률이 남는다:</p>
+  <!-- ladder:s8-ue -->
+<ol class="ladder" aria-label="probe를 읽는 Eve의 오류, 그리고 원" data-vars="t=0.3|t=1.0|t=1.4">
+<li id="e8-3" data-chk-l="(1-sin(t))/2" data-chk="sin(pi/4-t/2)**2"><span class="n">(8.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{Pe_{E,X}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \sin^2\!\big(45^\circ - \tfrac{\theta}{2}\big)"></span></span><span class="why"><span>가장 좋은 측정 (Helstrom): 두 화살표 |0⟩, |θ⟩ 사이에 서로 직각인 측정 축 둘을 대칭으로 놓는다. 화살표마다 자기 축에서 45° − θ/2 벗어나 있고, 그 각의 sin²이 다른 결과가 나올 확률이다. overlap c = ⟨0|θ⟩ = cos θ로 쓰면 (1 − √(1 − c²))/2</span></span></li>
+<li id="e8-4" data-chk="(1-cos(pi/2-t))/2 ;; (1-sin(t))/2"><span class="n">(8.4)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{1 - \cos(90^\circ - \theta)}{2} = \dfrac{1-\sin\theta}{2}"></span></span><span class="why"><span>sin²x = (1 − cos 2x)/2, 그리고 cos(90° − θ) = sin θ</span></span></li>
+<li id="e8-5" data-chk-l="((1-cos(t))/2-0.5)**2+((1-sin(t))/2-0.5)**2" data-chk="(cos(t)/2)**2+(sin(t)/2)**2 ;; 0.25"><span class="n">(8.5)</span><span class="l"><span class="mi" data-tex="\displaystyle \big(Pe_{B,Z} - \tfrac12\big)^2 + \big(Pe_{E,X} - \tfrac12\big)^2"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \Big(\dfrac{\cos\theta}{2}\Big)^2 + \Big(\dfrac{\sin\theta}{2}\Big)^2 = \tfrac14"></span></span><span class="why"><span><a class="eqref" data-eq="ub-2" href="#e8-2">(8.2)</a>와 <a class="eqref" data-eq="ue-1b" href="#e8-4">(8.4)</a>에서 Pe<sub>B</sub> − ½ = −cos θ/2, Pe<sub>E</sub> − ½ = −sin θ/2. cos²θ + sin²θ = 1이므로 θ를 돌리면 점 (Pe<sub>B</sub>, Pe<sub>E</sub>)가 원 위를 움직인다</span></span></li>
+</ol>
+<!-- /ladder:s8-ue -->
+  <p class="say">θ를 키우면 Eve의 오류는 줄고 Bob의 오류는 커진다. 둘은 함께 원의 경계를 따라 움직인다. U를 어떻게 골라도 Eve는 이 원 안에 머물고, 둘 다 작은 왼쪽 아래로는 갈 수 없다 (Fuchs et al., 1997):</p>
+  <div class="eq" data-tex="\left(Pe_{B,Z} - \tfrac12\right)^2 + \left(Pe_{E,X} - \tfrac12\right)^2 \le \tfrac14"></div>
+  <p class="say">그러니 원의 경계에 닿는 위의 U가 가장 좋은 individual attack이다. 이런 U를 <b>copier</b>라 한다. 위 U는 X basis photon에서만 배우지만, 두 basis에 같은 일을 하는 U도 있다 (Fuchs et al., 1997). 그때는 두 basis 모두 Bob의 오류가 q, Eve의 오류가 Pe<sub>E</sub>이고, 같은 원을 따른다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>θ를 움직여 보라: 보라 점이 원 위를 움직인다. 왼쪽 위 끝 (θ = 0)은 아무것도 하지 않는 Eve, 오른쪽 아래 끝 (θ = 90°)은 완전히 복사하는 Eve다.</li><li>작은 그림은 Eve의 probe 두 상태다: θ가 클수록 두 화살표가 벌어져 구별하기 쉽다 (Pe<sub>E</sub>가 작다).</li><li>빨간 점은 Bob의 오류가 같은 intercept-resend Eve다. 늘 보라 점 위에 있다: 같은 오류를 만들면서 copier가 덜 틀린다.</li></ol></div>
+    <div class="ctl">
+      <label><span>probe를 돌리는 각 θ</span> <input type="range" id="iTt" min="0" max="90" step="0.1" value="16.3"><output id="oTt"></output></label>
+    </div>
+    <canvas id="cvT" aria-label="오류 평면: 가로 Bob의 오류, 세로 Eve의 오류. 원의 경계, 금지된 왼쪽 아래 구석, 각 θ의 copier 점, 같은 Bob 오류의 intercept-resend 점, probe 두 상태의 화살표"></canvas>
+    <div class="read" id="rT" aria-live="polite"></div>
+  </div>
+  <p class="say">q로 쓰면 (Pe<sub>B</sub> = q):</p>
+  <!-- ladder:s8-pe -->
+<ol class="ladder" aria-label="최선 copier의 오류와 정보를 q로" data-vars="q=0.02|q=0.1|q=0.3">
+<li id="e8-6" data-chk-l="1-2*q" data-chk="1-2*q"><span class="n">(8.6)</span><span class="l"><span class="mi" data-tex="\displaystyle \cos\theta"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2q"></span></span><span class="why"><span><a class="eqref" data-eq="ub-2" href="#e8-2">(8.2)</a>의 Pe<sub>B</sub> = (1 − cos θ)/2에 Pe<sub>B</sub> = q</span></span></li>
+<li id="e8-7" data-chk-l="sqrt(1-(1-2*q)**2)" data-chk="sqrt(1-(1-2*q)**2) ;; sqrt(4*q-4*q**2) ;; 2*sqrt(q*(1-q))"><span class="n">(8.7)</span><span class="l"><span class="mi" data-tex="\displaystyle \sin\theta"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \sqrt{1 - (1-2q)^2} = \sqrt{4q - 4q^2} = 2\sqrt{q(1-q)}"></span></span><span class="why"><span>cos²θ + sin²θ = 1 (0 ≤ θ ≤ 90°이라 sin θ ≥ 0)</span></span></li>
+<li id="e8-8" data-chk-l="0.5-sqrt(q*(1-q))" data-chk="(1-2*sqrt(q*(1-q)))/2 ;; 0.5-sqrt(q*(1-q))"><span class="n">(8.8)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{Pe_E}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{1 - 2\sqrt{q(1-q)}}{2} = \tfrac12 - \sqrt{q(1-q)}"></span></span><span class="why"><span><a class="eqref" data-eq="ue-1b" href="#e8-4">(8.4)</a>에 <a class="eqref" data-eq="pe-2" href="#e8-7">(8.7)</a></span></span></li>
+<li id="e8-9" data-chk-l="1-h(0.5-sqrt(q*(1-q)))" data-chk="1-h(0.5-sqrt(q*(1-q)))"><span class="n">(8.9)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{I_{AE}^{\text{opt}}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(Pe_E)"></span></span><span class="why"><span>copier Eve는 자기 추측 중 어느 것이 맞는지 모른다: 오류 Pe<sub>E</sub>인 BSC, <a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>에서 q 자리에 Pe<sub>E</sub></span></span></li>
+</ol>
+<!-- /ladder:s8-pe -->
+  <!-- ladder:s8-pe2 -->
+<ol class="ladder" aria-label="q = 2%에서 copier Eve">
+<li id="e8-10" data-chk-l="0.5-sqrt(0.02*0.98)" data-chk="0.5-sqrt(0.02*0.98) ;; 0.5-sqrt(0.0196) ;; 0.5-0.14 ;; 0.36"><span class="n">(8.10)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{Pe_E}\big|_{q=0.02}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 0.5 - \sqrt{0.02\times 0.98} = 0.5 - \sqrt{0.0196} = 0.5 - 0.14 = 0.36"></span></span><span class="why"><span><a class="eqref" data-eq="pe-3" href="#e8-8">(8.8)</a>에 q = 0.02</span></span></li>
+<li id="e8-11" data-chk-l="1-h(0.36)" data-chk="1-h(0.36) ;; 1-0.94268 ;; 0.0573"><span class="n">(8.11)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{I_{AE}^{\text{opt}}}(0.02)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.36) \approx 1 - 0.94268 \approx 0.0573\ \text{bit}"></span></span><span class="why"><span><a class="eqref" data-eq="pe-4" href="#e8-9">(8.9)</a>. intercept-resend의 2q = 0.04보다 크다: 같은 오류로 더 안다</span></span></li>
+</ol>
+<!-- /ladder:s8-pe2 -->
+  <p class="say">이 Eve의 선이 파란 선과 만나는 곳:</p>
+  <!-- ladder:s8-opt -->
+<ol class="ladder" aria-label="최선 copier에 대한 한계 14.64% 풀기" data-vars="q=(2-sqrt(2))/4">
+<li id="e8-12" data-chk-l="1-h(q)" data-chk="1-h(0.5-sqrt(q*(1-q)))"><span class="n">(8.12)</span><span class="l"><span class="mi" data-tex="\displaystyle 1 - h(q)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(Pe_E)"></span></span><span class="why"><span>두 곡선 (Alice–Bob과 copier Eve)이 만나는 곳</span></span></li>
+<li id="e8-13" data-chk-l="q" data-chk="0.5-sqrt(q*(1-q)) ;; 0.5-sqrt(q*(1-q))"><span class="n">(8.13)</span><span class="l"><span class="mi" data-tex="\displaystyle q"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = Pe_E = \tfrac12 - \sqrt{q(1-q)}"></span></span><span class="why"><span>h는 0–½에서 늘기만 하므로 h 값이 같으면 안의 값도 같다; <a class="eqref" data-eq="pe-3" href="#e8-8">(8.8)</a></span></span></li>
+<li id="e8-14" data-chk-l="(0.5-q)**2" data-chk="q*(1-q)"><span class="n">(8.14)</span><span class="l"><span class="mi" data-tex="\displaystyle \big(\tfrac12 - q\big)^2"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = q(1-q)"></span></span><span class="why"><span>√를 한쪽에 두고 양변을 제곱 (½ − q ≥ 0)</span></span></li>
+<li id="e8-15" data-chk-l="2*q**2-2*q+0.25" data-chk="0"><span class="n">(8.15)</span><span class="l"><span class="mi" data-tex="\displaystyle 2q^2 - 2q + \tfrac14"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 0"></span></span><span class="why"><span>전개해서 한쪽으로 모음: ¼ − q + q² = q − q²</span></span></li>
+<li id="e8-16" data-chk-l="q" data-chk="(2-sqrt(4-2))/4 ;; (2-sqrt(2))/4 ;; 0.14645"><span class="n">(8.16)</span><span class="l"><span class="mi" data-tex="\displaystyle q"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{2 - \sqrt{4-2}}{4} = \dfrac{2-\sqrt2}{4} \approx 0.14645"></span></span><span class="why"><span>근의 공식 (b² − 4ac = 4 − 2). 다른 근 (2 + √2)/4 ≈ 0.85는 ½보다 커서 버린다</span></span></li>
+</ol>
+<!-- /ladder:s8-opt -->
+  <p class="say"><b>④ 공개 대화가 끝난 뒤 함께 읽기: collective, coherent attack.</b> Eve는 더 기다릴 수 있다. probe를 모두 저장해 두었다가 error correction과 privacy amplification의 공개 대화를 다 들은 뒤 읽는다. 공개된 내용이 probe끼리를 묶어 주기 때문이다. 예: X basis bit 두 개에 대해 error correction (4절)이 parity a₁ ⊕ a₂ = 0을 공개했다. 그러면 두 bit는 (1, 1) 아니면 (0, 0)이고, Eve의 두 probe는 |0⟩|0⟩ 아니면 |θ⟩|θ⟩다. 두 probe를 하나로 보면 두 경우의 overlap이 cos θ에서 cos²θ로 작아져 구별하기 쉬워진다. q = 2%이면 cos θ = 1 − 2q = 0.96이다:</p>
+  <!-- ladder:s8-par -->
+<ol class="ladder" aria-label="parity를 알 때 probe 둘을 함께 읽기 (q = 2%)">
+<li id="e8-17" data-chk-l="(1-sqrt(1-0.96**2))/2" data-chk="(1-sqrt(1-0.96**2))/2 ;; (1-sqrt(0.0784))/2 ;; (1-0.28)/2 ;; 0.36"><span class="n">(8.17)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{Pe_E^{(1)}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{1 - \sqrt{1 - 0.96^2}}{2} = \dfrac{1 - \sqrt{0.0784}}{2} = \dfrac{1 - 0.28}{2} = 0.36"></span></span><span class="why"><span>probe 하나: <a class="eqref" data-eq="ue-1" href="#e8-3">(8.3)</a>의 (1 − √(1 − c²))/2, overlap c = cos θ = 0.96</span></span></li>
+<li id="e8-18" data-chk-l="(1-sqrt(1-0.96**4))/2" data-chk="(1-sqrt(1-0.96**4))/2 ;; (1-sqrt(0.15065))/2 ;; (1-0.38814)/2 ;; 0.306"><span class="n">(8.18)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{Pe_E^{(2)}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{1 - \sqrt{1 - 0.96^4}}{2} \approx \dfrac{1 - \sqrt{0.15065}}{2} \approx \dfrac{1 - 0.38814}{2} \approx 0.306"></span></span><span class="why"><span>parity를 알고 probe 둘을 함께: 같은 식에 overlap c = cos²θ = 0.96² (두 probe의 overlap이 곱해진다)</span></span></li>
+</ol>
+<!-- /ladder:s8-par -->
+  <p class="say">공개된 parity 하나로 Eve의 오류가 36%에서 31%로 줄었다. 실제 error correction과 privacy amplification은 이런 관계를 아주 많이 공개하므로, probe를 모두 모아 마지막에 함께 읽는 Eve가 가장 강하다 (coherent attack에서는 U 하나가 여러 photon에 한꺼번에 작용하기도 한다). 이 Eve가 알 수 있는 최대는 Bob이 모르는 만큼, h(q)다. 결과는 간단하지만 증명은 매우 어렵다.</p>
+  <!-- ladder:s8-coh -->
+<ol class="ladder" aria-label="coherent attack: Eve의 최대와 비밀 비율" data-vars="q=0.02|q=0.11|q=0.2">
+<li id="e8-19" data-chk-l="h(q)" data-chk="1-(1-h(q)) ;; 1-(1-h(q)) ;; h(q)"><span class="n">(8.19)</span><span class="l"><span class="mi" data-tex="\displaystyle \Co{I_{AE}^{\text{coh}}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - \Cb{I_{AB}} = 1 - \big(1 - h(q)\big) = h(q)"></span></span><span class="why"><span>증명 없이 결과만 쓴다 (Shor–Preskill, 2000): 가장 강한 Eve가 알 수 있는 최대는 Bob이 모르는 만큼, 1 − I<sub>AB</sub>다. 그래서 privacy amplification에 bit당 h(q)가 든다 <a class="eqref" data-eq="co-2" href="#e8-20">(8.20)</a>. <a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a></span></span></li>
+<li id="e8-20" data-chk-l="1-2*h(q)" data-chk="(1-h(q))-h(q) ;; (1-h(q))-h(q) ;; 1-2*h(q)"><span class="n">(8.20)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \Cb{I_{AB}} - \Co{I_{AE}} = \big(1 - h(q)\big) - h(q) = 1 - 2h(q)"></span></span><span class="why"><span><a class="eqref" data-eq="r-2" href="#e7-13">(7.13)</a></span></span></li>
+</ol>
+<!-- /ladder:s8-coh -->
+  <!-- ladder:s8-cohn -->
+<ol class="ladder" aria-label="q = 2%와 11%에서의 r">
+<li id="e8-21" data-chk-l="1-2*h(0.02)" data-chk="1-2*h(0.02) ;; 1-2*0.14144 ;; 0.71712"><span class="n">(8.21)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.02)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2h(0.02) \approx 1 - 2\times 0.14144 \approx 0.71712"></span></span><span class="why"><span><a class="eqref" data-eq="co-2" href="#e8-20">(8.20)</a>, <a class="eqref" data-eq="h002-3" href="#e6-9">(6.9)</a></span></span></li>
+<li id="e8-22" data-chk-l="1-2*h(0.11)" data-chk="1-2*h(0.11) ;; 1-2*0.49992 ;; 0.0002"><span class="n">(8.22)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.11)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2h(0.11) \approx 1 - 2\times 0.49992 \approx 0.0002"></span></span><span class="why"><span>거의 0: 구간을 반씩 줄여 찾으면 r = 0은 q ≈ 11.00%</span></span></li>
+</ol>
+<!-- /ladder:s8-cohn -->
+  <p class="say"><b>⑤ 한눈에.</b> 세 Eve를 q = 2%에서 비교하면 (오류 하나당 정보 = I<sub>AE</sub>/q, r = I<sub>AB</sub> − I<sub>AE</sub>, I<sub>AB</sub>(0.02) ≈ 0.859):</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Eve</th><th>하는 일</th><th>I<sub>AE</sub> (q = 2%)</th><th>오류 하나당 정보</th><th>r (q = 2%)</th><th>key가 가능한 q</th></tr></thead>
+    <tbody>
+      <tr><td>intercept-resend (7절)</td><td>photon을 바로 측정</td><td>2q = 0.040</td><td>2.0 bit</td><td>0.819</td><td>&lt; 17.05%</td></tr>
+      <tr><td>individual: 최선 copier (③)</td><td>photon마다 probe, basis 공개 뒤 하나씩 읽음</td><td>0.057</td><td>2.9 bit</td><td>0.801</td><td>&lt; 14.64%</td></tr>
+      <tr><td>collective, coherent (④)</td><td>probe를 모아 공개 대화 뒤 한꺼번에 읽음</td><td>h(q) ≈ 0.141</td><td>7.1 bit</td><td>0.717</td><td>&lt; 11.00%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 196" role="img" aria-label="q 축 위의 값: 2% 수업 key, 11% 모든 공격의 한계, 13% 수업 경보, 14.6% 최선 individual, 17.05% intercept-resend, 25% 모두 가로챔, 26% noise 2%와 함께" style="font-family: var(--sans);">
+      <rect x="40" y="92" width="256.7" height="14" fill="var(--okwash)" stroke="var(--ok)"/>
+      <rect x="296.7" y="92" width="141.1" height="14" fill="var(--wash)" stroke="var(--line)"/>
+      <rect x="437.8" y="92" width="302.2" height="14" fill="var(--surface)" stroke="var(--fa)"/>
+      <text x="168" y="20" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--ok)">어떤 Eve에도 key 가능</text>
+      <text x="367" y="20" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--muted)">약한 Eve에만</text>
+      <text x="589" y="20" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--fa)">I/R Eve에도 불가능</text>
+      <path d="M40 106H740" stroke="var(--ink)" stroke-width="1.4"/>
+      <g font-size="10" fill="var(--muted)" text-anchor="middle"><text x="40" y="120">0%</text><text x="156.7" y="120">5%</text><text x="273.3" y="120">10%</text><text x="390" y="120">15%</text><text x="506.7" y="120">20%</text><text x="623.3" y="120">25%</text><text x="740" y="120">30%</text></g>
+      <g stroke-width="2"><path d="M86.7 92V140" stroke="var(--ok)"/><path d="M296.7 46V92" stroke="var(--miss)"/><path d="M343.3 106V140" stroke="var(--ink)" stroke-dasharray="4 3"/><path d="M381.6 68V92" stroke="var(--vio)"/><path d="M437.8 106V162" stroke="var(--fa)"/><path d="M623.3 46V92" stroke="var(--fa)"/><path d="M646.7 106V140" stroke="var(--fa)"/></g>
+      <text x="60" y="152" font-size="11" fill="var(--ok)" font-weight="700">2%: 수업 key, r = 0.72</text>
+      <text x="296.7" y="42" font-size="11" text-anchor="middle" fill="var(--miss)" font-weight="700">11.00%: 모든 공격의 한계 (④)</text>
+      <text x="343.3" y="152" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">13%: 수업 경보 (2절 ⑤)</text>
+      <text x="386" y="66" font-size="11" fill="var(--vio)" font-weight="700">14.64%: 최선 individual (③)</text>
+      <text x="441" y="176" font-size="11" fill="var(--fa)" font-weight="700">17.05%: intercept-resend (7절)</text>
+      <text x="623.3" y="42" font-size="11" text-anchor="middle" fill="var(--fa)" font-weight="700">25%: 모두 가로챔</text>
+      <text x="660" y="152" font-size="11" text-anchor="middle" fill="var(--fa)">26%: + noise 2%</text>
+    </svg>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>파란 곡선 = Bob, 나머지 셋 = 세 Eve. 세로선이 지금 q이고, 그래프 안의 표가 그 q에서 각자 아는 양과 key가 가능한지를 말한다. Eve가 Bob보다 적게 아는 q에서만 그 Eve에게 key를 만들 수 있다.</li><li>점 ●은 각 Eve가 Bob과 같은 양을 아는 q다 (17.05%, 14.64%, 11.00%). 세 Eve를 켜고 꺼 보라.</li><li>q를 13% (수업 경보)에 두면 coherent Eve만 Bob보다 더 안다. q를 2%로 옮겨 보라: 세 Eve 모두 Bob보다 훨씬 적게 안다.</li></ol></div>
+    <div class="ctl">
+      <label>오류 확률 q <input type="range" id="iAq" min="0" max="0.5" step="0.0005" value="0.13"><output id="oAq"></output></label>
+      <div class="seg" id="gA"><span>Eve</span><button type="button" data-v="ir" aria-pressed="true">intercept-resend</button><button type="button" data-v="opt" aria-pressed="true">최선 individual</button><button type="button" data-v="coh" aria-pressed="true">coherent</button></div>
+    </div>
+    <canvas id="cvA" aria-label="오류 q에 따른 아는 양: Bob 곡선과 세 Eve 곡선 (intercept-resend, 최선 copier, coherent), 각 Eve가 Bob을 넘는 점 (17.05%, 14.64%, 11.00%), 13% 수업 경보, 지금 q에서 각자 아는 양과 key 가능 여부의 표"></canvas>
+    <div class="read" id="rA" aria-live="polite"></div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: 13%에 둔 경보는 안전한가?</p>
+    <div class="eq" data-tex="\begin{gathered} q = 13\%:\quad \Cb{I_{AB}} = 1 - h(0.13) \approx 0.443 \\ \Cr{I_{AE}^{\text{I/R}}} = 2q = 0.26, \qquad \Cv{I_{AE}^{\text{opt}}} \approx 0.357 \\ \Co{I_{AE}^{\text{coh}}} = h(0.13) \approx 0.557 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 13%에서는 intercept-resend (여유 0.443 − 0.26 ≈ 0.18)와 가장 좋은 individual attack (여유 0.09)에 대해서는 key가 가능하지만, coherent attack에는 안 된다 (0.557 &gt; 0.443). 그러니 13% 경보는 모두 가로채는 Eve (26%)를 잡는 데는 충분하지만, 오류가 11%와 13% 사이로 나오면 강한 Eve가 key를 전부 알 수 있는데도 경보가 울리지 않는다. 그래서 실제 규칙은 경보선 하나가 아니다: sample로 측정한 q로 r = 1 − 2h(q)를 계산해 <b>r &gt; 0일 때만 (q &lt; 11%) key를 남기고</b>, 남길 길이도 r로 정한다 (9절 ①). 수업의 q = 2% key는 r = 1 − 2h(0.02) ≈ 0.72로 모든 공격에 대해 안전하다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> Eve가 더 잘하는 법: 측정해 버리지 말고 probe에 조금씩 옮기고, basis 공개를 기다리고, probe를 모아 마지막에 한꺼번에 읽는다. 빨간 선이 2q → 1 − h(½ − √(q(1−q))) → h(q)로 올라가고, 한계는 17% → 14.6% → 11%로 내려온다. 그래서 key를 남기는 기준은 r = 1 − 2h(q) &gt; 0 (q &lt; 11%)이다.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Bob이 더 잘하려면"><span class="no">9</span>Bob은 어떻게 더 잘할 수 있나: Eve의 몫 지우기, 공개 줄이기, 양방향 대화</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>Eve가 얼마나 아는지는 Eve가 정한다. Alice와 Bob이 손댈 수 있는 것은 무엇이고, 각각 비밀 key를 얼마나 늘리나? 11%의 한계는 넘을 수 있나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>q, h(q)</dt><dd>q는 sifting한 key의 error rate (6절), h(q) = −q log₂q − (1−q) log₂(1−q)는 binary entropy (6절).</dd>
+    <dt>hash</dt><dd>긴 bit 열을 정해진 규칙으로 더 짧은 bit 열로 줄이는 함수. 가장 간단한 예: 두 bit의 XOR를 새 key bit 하나로 쓰기 (②; 4절과 달리 공개하지 않는다).</dd>
+    <dt>PA</dt><dd><b>privacy amplification</b>: key를 hash해서 Eve가 거의 아무것도 모르는 더 짧은 key로 만드는 일.</dd>
+    <dt>Cascade, LDPC</dt><dd>bit당 최소값 h(q)에 가깝게만 정보를 흘리는 error correction 방법.</dd>
+    <dt>f<sub>EC</sub></dt><dd>error correction이 실제로 공개한 양 ÷ 최소 h(q). 1보다 크다.</dd>
+    <dt>양방향 대화</dt><dd>Alice와 Bob이 둘 다 공개 정보를 보내는 대화 (two-way). 4절의 짝 비교에서 Bob은 XOR가 다른 짝을 알려 준다.</dd>
+    <dt>p<sub>keep</sub>, q<sub>B</sub>′</dt><dd>짝 비교에서 남는 짝의 비율, 그리고 남긴 bit의 Bob 오류.</dd>
+    <dt>κ</dt><dd>(kappa) Eve가 정확히 아는 key bit의 비율.</dd>
+    <dt>authentication</dt><dd>공개 channel의 message가 정말 Alice (또는 Bob)가 보낸 것이고 도중에 바뀌지 않았음을 확인하는 일. 미리 나눠 둔 짧은 비밀 key로 한다.</dd>
+    <dt>PNS, decoy state</dt><dd>photon-number splitting: pulse에 photon이 둘 이상이면 Eve가 하나를 떼어 가는 공격. decoy state: 세기를 바꾼 pulse를 섞어 그 공격을 드러내는 방법 (11장 6절).</dd>
+  </dl></div>
+  <p class="say"><b>① 계산서.</b> key bit 하나 (1 bit)에서 error correction의 공개 몫과 Eve의 몫을 빼면 비밀이 남는다 <a class="eqref" data-eq="r-1" href="#e7-12">(7.12)</a>. 가장 강한 Eve에 대해 q = 2%면:</p>
+  <!-- ladder:s9-bill -->
+<ol class="ladder" aria-label="계산서: q = 2%에서 남는 비밀">
+<li id="e9-1" data-chk-l="1-2*h(0.02)" data-chk="1-h(0.02)-h(0.02) ;; 1-0.14144-0.14144 ;; 0.71712"><span class="n">(9.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.02)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(0.02) - h(0.02) \approx 1 - 0.14144 - 0.14144 \approx 0.71712"></span></span><span class="why"><span>첫 h(q): error correction이 공개한 몫 <a class="eqref" data-eq="e-sum" href="#e6-22">(6.22)</a>. 둘째 h(q): 가장 강한 Eve가 channel에서 아는 몫 <a class="eqref" data-eq="co-1" href="#e8-19">(8.19)</a></span></span></li>
+<li id="e9-2" data-chk-l="10000*(1-2*h(0.02))" data-chk="10000*0.71712 ;; 7171"><span class="n">(9.2)</span><span class="l"><span class="mi" data-tex="\displaystyle 10{,}000\times\Cg{r}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 10{,}000\times 0.71712 \approx 7{,}171\ \text{bit}"></span></span><span class="why"><span>10,000-bit key에서 남는 비밀 bit</span></span></li>
+</ol>
+<!-- /ladder:s9-bill -->
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>위 막대는 sifting한 key의 bit 하나 (1 bit)를 나눈 것이다: 주황 = error correction이 공개하는 h(q), 빨강 = Eve가 channel에서 알 수 있는 최대 h(q), 보라 = 남는 비밀 r. 아래 그래프는 q에 따른 r = 1 − 2h(q)다.</li><li>q를 움직여 보라: 주황과 빨강이 자라고 보라가 줄어, 11%에서 0이 된다.</li><li>q = 2%와 q = 10%를 비교하라: 비밀 비율이 0.72에서 0.06으로 떨어진다.</li></ol></div>
+    <div class="ctl"><label>오류 확률 q <input type="range" id="i8q" min="0" max="0.15" step="0.0001" value="0.02"><output id="o8q"></output></label></div>
+    <canvas id="cv8" aria-label="위: 고친 key bit 하나를 error correction 공개, Eve의 channel 정보, 비밀 r로 나눈 막대. 아래: q에 따른 비밀 비율 1 − 2h(q), 11% 한계"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+  </div>
+  <p class="say">Alice와 Bob이 손댈 수 있는 것은 넷이다: ② Eve의 몫을 실제로 지우기, ③ 공개 몫을 최소 h(q)에 가깝게 줄이기, ④ q 자체를 낮추기, ⑤ 대화를 양방향으로 하기.</p>
+  <p class="say"><b>② privacy amplification: Eve의 몫 지우기.</b> error correction 뒤 두 key는 같지만 Eve가 bit의 비율 κ를 정확히 안다고 하자 (7절의 κ model). 짝 (a₁, a₂)마다 a₁ ⊕ a₂만 남기고 두 bit는 버린다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 240" role="img" aria-label="넓이가 확률인 2×2 정사각형: 첫째 bit와 둘째 bit를 Eve가 아는지 (κ) 모르는지 (1 − κ). 둘 다 아는 작은 칸만 Eve가 XOR를 아는 경우, 넓이 κ²" style="font-family: var(--sans);">
+      <text x="240" y="16" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">둘째 bit a₂를 Eve가</text>
+      <text x="159" y="34" font-size="10.5" text-anchor="middle" fill="var(--fa)">앎</text><text x="249" y="34" font-size="10.5" text-anchor="middle" fill="var(--muted)">모름 (1 − κ)</text>
+      <text x="62" y="28" font-size="11.5" fill="var(--ink)" font-weight="700">첫째 bit a₁을</text><text x="62" y="44" font-size="11.5" fill="var(--ink)" font-weight="700">Eve가</text>
+      <text x="142" y="53" font-size="10.5" text-anchor="end" fill="var(--fa)">앎</text><text x="142" y="139" font-size="10.5" text-anchor="end" fill="var(--muted)">모름</text><text x="142" y="154" font-size="10.5" text-anchor="end" fill="var(--muted)">(1 − κ)</text>
+      <rect x="150" y="40" width="180" height="180" fill="var(--wash)" stroke="var(--line)"/>
+      <path d="M168 40V220M150 58H330" stroke="var(--line)" stroke-width="1"/>
+      <rect x="150" y="40" width="18" height="18" fill="var(--fa)" opacity="0.85"/>
+      <path d="M168 49H352" stroke="var(--fa)" stroke-width="1.2"/>
+      <text x="356" y="53" font-size="11.5" fill="var(--fa)" font-weight="700">둘 다 앎: Eve가 a₁ ⊕ a₂를 앎, 넓이 κ × κ = κ²</text>
+      <text x="240" y="146" font-size="11" text-anchor="middle" fill="var(--muted)">나머지: 하나라도 모름</text><text x="240" y="162" font-size="11" text-anchor="middle" fill="var(--muted)">→ XOR는 Eve에게 동전 던지기</text>
+      <text x="356" y="100" font-size="11.5" fill="var(--ink)">넓이 = 확률 (κ = 0.1로 그림)</text>
+      <text x="356" y="128" font-size="11.5" fill="var(--ink)">κ = 0.1 → κ² = 0.01: 새 bit의 1%만 Eve가 앎</text>
+      <text x="356" y="152" font-size="11.5" fill="var(--ink)">한 번 더 → 0.01² = 0.0001</text>
+      <text x="356" y="176" font-size="11.5" fill="var(--ink)">대가: 할 때마다 key 길이가 절반</text>
+    </svg>
+  </div>
+  <!-- ladder:s9-pa -->
+<ol class="ladder" aria-label="XOR 짝으로 하는 privacy amplification" data-vars="k=0.1|k=0.3">
+<li id="e9-3" data-chk-l="k**2" data-chk="k*k ;; k**2"><span class="n">(9.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \kappa'"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \kappa\times\kappa = \kappa^2"></span></span><span class="why"><span>κ′ = Eve가 새 bit a₁ ⊕ a₂를 아는 비율. 두 bit를 모두 알아야 XOR를 안다 <a class="rule" href="#s6-rules">[P1]</a>; 하나라도 모르면 XOR는 Eve에게 동전</span></span></li>
+<li id="e9-4" data-chk-l="0.01" data-chk="0.1**2 ;; 0.01"><span class="n">(9.4)</span><span class="l"><span class="mi" data-tex="\displaystyle \kappa'\big|_{\kappa=0.1}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 0.1^2 = 0.01"></span></span><span class="why"><span>한 번 더 하면 0.01² = 0.0001. 대가: 할 때마다 key가 절반</span></span></li>
+</ol>
+<!-- /ladder:s9-pa -->
+  <div class="mean"><b>→ 뜻.</b> 실제 system은 XOR 짝 대신 key 전체를 한꺼번에 줄이는 hash function을 쓰고, 줄이는 양을 Eve가 알 수 있는 몫 (①의 두 h(q))에 맞춘다. 그러면 Eve가 새 key에 대해 아는 것은 거의 0이다. 이 짝은 error correction에서 XOR를 이미 공개한 짝이면 안 된다 (Eve가 그 값을 가짐).</div>
+  <p class="say"><b>③ 공개 몫 줄이기: 좋은 error correction.</b> 최소는 bit당 h(q)다 <a class="eqref" data-eq="e-sum" href="#e6-22">(6.22)</a>. 실제 code (Cascade, LDPC)는 보통 10–20% 더 공개하고, 4절의 XOR 짝은 최소의 3.5배를 공개한다. 더 공개한 만큼 비밀이 준다.</p>
+  <!-- ladder:s9-ec -->
+<ol class="ladder" aria-label="error correction이 최소보다 더 공개할 때">
+<li id="e9-5" data-chk-l="1-2.2*h(0.02)" data-chk="1-1.2*h(0.02)-h(0.02) ;; 1-0.16973-0.14144 ;; 0.689"><span class="n">(9.5)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}\big|_{f_{\text{EC}}=1.2}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 1.2\,h(0.02) - h(0.02) \approx 1 - 0.16973 - 0.14144 \approx 0.689"></span></span><span class="why"><span>f<sub>EC</sub> = 실제 공개량 ÷ 최소 h(q). 예: 20% 더 공개하면 비밀이 0.717에서 0.689로 준다 <a class="eqref" data-eq="b-1" href="#e9-1">(9.1)</a></span></span></li>
+</ol>
+<!-- /ladder:s9-ec -->
+  <p class="say"><b>④ q 낮추기: 좋은 장비.</b> r = 1 − 2h(q)는 q에 아주 민감하다.</p>
+  <!-- ladder:s9-q -->
+<ol class="ladder" aria-label="오류 q에 따른 비밀 비율">
+<li id="e9-6" data-chk-l="1-2*h(0.01)" data-chk="1-2*h(0.01) ;; 1-2*0.08079 ;; 0.838"><span class="n">(9.6)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.01)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2h(0.01) \approx 1 - 2\times 0.08079 \approx 0.838"></span></span><span class="why"><span><a class="eqref" data-eq="co-2" href="#e8-20">(8.20)</a></span></span></li>
+<li id="e9-7" data-chk-l="1-2*h(0.05)" data-chk="1-2*h(0.05) ;; 1-2*0.28640 ;; 0.427"><span class="n">(9.7)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.05)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2h(0.05) \approx 1 - 2\times 0.28640 \approx 0.427"></span></span><span class="why"><span>오류가 2% <a class="eqref" data-eq="cn-1" href="#e8-21">(8.21)</a>에서 5%가 되면 비밀이 0.717에서 0.427로</span></span></li>
+<li id="e9-8" data-chk-l="1-2*h(0.10)" data-chk="1-2*h(0.10) ;; 1-2*0.46900 ;; 0.062"><span class="n">(9.8)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.10)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2h(0.10) \approx 1 - 2\times 0.46900 \approx 0.062"></span></span><span class="why"><span>10%면 거의 남지 않는다</span></span></li>
+</ol>
+<!-- /ladder:s9-q -->
+  <p class="say"><b>⑤ 양방향 대화: Eve만큼만 아는 Bob이 앞서기.</b> 지금까지는 Alice만 공개 정보를 보냈다 (한쪽 방향). 4절의 짝 비교는 Bob도 "XOR가 다른 짝"을 알려 주는 양방향 대화다. 이것은 오류를 고칠 뿐 아니라 Bob을 Eve보다 앞서게 한다. 간단한 model로 보자.</p>
+  <!-- ladder:s9-ad -->
+<ol class="ladder" aria-label="짝 비교 (양방향 대화)가 Bob을 앞서게 한다" data-vars="q=0.2">
+<li id="e9-9" data-chk-l="0" data-chk="(1-h(0.2))-(1-h(0.2)) ;; 0"><span class="n">(9.9)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}} - \Cr{I_{AE}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \big(1 - h(0.2)\big) - \big(1 - h(0.2)\big) = 0"></span></span><span class="why"><span>처음 (BB84가 아닌 장난감 model): Alice의 bit가 퍼지고, Bob과 Eve가 각자 오류 20%인 사본을 받는다. 둘 다 1 − h(0.2) ≈ 0.278 bit를 알아 간격 0: 한쪽 방향 대화로는 key가 없다</span></span></li>
+<li id="e9-10" data-chk-l="((1-q)**2+q**2)" data-chk="((1-q)**2+q**2) ;; 0.8**2+0.2**2 ;; 0.68"><span class="n">(9.10)</span><span class="l"><span class="mi" data-tex="\displaystyle p_{\text{keep}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = (1-q)^2 + q^2 = 0.8^2 + 0.2^2 = 0.68"></span></span><span class="why"><span>4절의 짝 비교: Alice가 a₁ ⊕ a₂를, Bob이 다른 짝을 공개하고 (양방향) 같은 짝만 남긴다. 남는 짝 = 둘 다 맞음 또는 둘 다 틀림 <a class="rule" href="#s6-rules">[P1]</a>, <a class="rule" href="#s6-rules">[P2]</a></span></span></li>
+<li id="e9-11" data-chk-l="q**2/((1-q)**2+q**2)" data-chk="q**2/((1-q)**2+q**2) ;; 0.04/0.68 ;; 0.0588"><span class="n">(9.11)</span><span class="l"><span class="mi" data-tex="\displaystyle q_B'"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{q^2}{(1-q)^2 + q^2} = \dfrac{0.04}{0.68} \approx 0.0588"></span></span><span class="why"><span><a class="rule" href="#s6-rules">[P3]</a>: 남긴 짝 가운데 둘 다 틀린 짝 (4절의 p<sub>after</sub>). a₁만 남기고 a₂는 버린다 (그 parity가 공개되었으므로)</span></span></li>
+<li id="e9-12" data-chk-l="1-h(q**2/((1-q)**2+q**2))" data-chk="1-h(q**2/((1-q)**2+q**2)) ;; 1-0.3228 ;; 0.6772"><span class="n">(9.12)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}'}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - h(q_B') \approx 1 - 0.3228 \approx 0.6772"></span></span><span class="why"><span><a class="eqref" data-eq="I-def" href="#e6-18">(6.18)</a>에 q<sub>B</sub>′: Bob의 몫이 0.278에서 크게 는다</span></span></li>
+<li id="e9-13" data-chk-l="((1-q)**2+q**2)*(1-h(q**2/((1-q)**2+q**2)))" data-chk="((1-q)**2+q**2)*(1-h(q**2/((1-q)**2+q**2))) ;; 0.68*0.6772 ;; 0.4605"><span class="n">(9.13)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cr{I_{AE}'}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = p_{\text{keep}}\big(1 - h(q_B')\big) + (1 - p_{\text{keep}})\cdot 0 \approx 0.68\times 0.6772 \approx 0.4605"></span></span><span class="why"><span>Eve도 a₁의 추측 둘을 합친다: 자기 사본 a₁ᴱ, 그리고 a₂ᴱ ⊕ 공개된 parity. 둘이 같으면 (확률 p<sub>keep</sub>, 같은 계산) 오류가 q<sub>B</sub>′로 줄지만, 다르면 어느 쪽이 맞는지 몰라 정보가 0이다</span></span></li>
+<li id="e9-14" data-chk-l="(1-h(q**2/((1-q)**2+q**2)))*(1-((1-q)**2+q**2))" data-chk="0.6772-0.4605 ;; 0.2167"><span class="n">(9.14)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}'} - \Cr{I_{AE}'}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.6772 - 0.4605 \approx 0.2167"></span></span><span class="why"><span>간격이 0에서 양수로: 이제 남긴 bit로 key를 만들 수 있다</span></span></li>
+</ol>
+<!-- /ladder:s9-ad -->
+  <div class="mean"><b>→ 뜻.</b> Alice와 Bob은 서로 맞는 짝만 골라 남길 수 있지만 Eve는 그 고르기에 끼지 못한다. 그래서 Bob의 정보는 0.278에서 0.677로 늘고, Eve도 0.278에서 0.461로 늘지만 Bob만큼은 아니다. 같은 생각을 QKD에 엄밀하게 쓰면 BB84는 오류 18.9%까지 비밀 key를 만들 수 있다 (Gottesman과 Lo, 2003): 한쪽 방향의 11%를 넘는다. 그러나 어떤 방법도 25%는 넘지 못한다. f = 1 (q = 25%)이면 Alice와 Bob이 공유하는 것이 모두 Eve가 아는 절반에서만 오기 때문이다 (7절 예제: basis를 틀린 절반에서는 Bob의 bit가 Alice와 무관).</div>
+  <p class="say"><b>⑥ 실제 system이 더 하는 일.</b> 공개 channel의 message를 authentication한다: 미리 나눈 짧은 비밀 key로 message마다 확인용 짧은 code (tag)를 붙여, 받은 message가 정말 상대가 보낸 것인지 확인한다. 그러지 않으면 Eve가 중간에서 Alice인 척, Bob인 척할 수 있다. 그래서 QKD는 짧은 비밀 key를 긴 비밀 key로 늘리는 방법이다. basis와 bit에는 진짜 random number를 쓴다 (정해진 목록을 되풀이하면 Eve가 basis를 미리 알 수 있다). 약한 laser pulse의 photon-number splitting에는 decoy state로 맞선다 (11장 6절).</p>
+  <p class="key"><b>기억할 한 줄.</b> 비밀 비율 = 1 − (error correction의 공개) − (Eve의 몫). Bob 쪽이 할 수 있는 일: privacy amplification으로 Eve의 몫을 지우고, 공개를 h(q)에 가깝게 줄이고, q를 낮추고, 양방향 짝 비교로 한계를 11%에서 18.9%까지 올린다 (25%는 넘을 수 없다).</p>
+</section>
+
+<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="생각해 볼 질문"><span class="no">10</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>1–4절에서 공개 channel을 건너는 것을 모두 적어라 (basis, clock 번호, BER sample, 짝 parity, ciphertext). 각각이 Eve에게 무엇을 알려 주나? 어느 것이 남은 key bit에 대한 정보를 새게 하고, 얼마나 새게 하나 (4절 ④)?</li>
+    <li>BER sample (2절)로 공개한 bit는 왜 그 뒤 key에서 빼야 하나?</li>
+    <li>p = 3%일 때 버리는 짝 비율, XOR 정정 뒤 오류, 글자 error rate를 예측하라. 10,000 bit key (짝 5,000개)에서 XOR가 같은 짝이 4,700개다: d = 2p(1 − p)를 풀어 얻은 p와 d/2를 비교하라.</li>
+    <li>짝의 XOR는 공개된다. 남긴 짝은 실제로 비밀 bit를 몇 개 갖고 있나? 비밀 bit만 남기려면 정정 방법을 어떻게 바꾸겠나?</li>
+    <li>어떤 key에서 d = 0.49다: 짝의 거의 절반이 다르다. d = 2p(1 − p)를 p에 대해 풀면 p는 얼마인가? XOR 정정은 무엇을 해도 왜 이런 key를 고칠 수 없나?</li>
+    <li>두 메시지를 같은 처음 key bit로 암호화했다 (한 번은 정정 전 sifted key로, 한 번은 같은 bit로 시작하는 고친 key로). 두 ciphertext에서 Eve가 무엇을 아는지 보이고, key bit를 두 번 쓰지 않게 하는 방법을 말하라.</li>
+    <li>q = 3%인 key가 있다. I<sub>AB</sub> = 1 − h(q)를 계산하라. 오류가 모두 intercept-resend 때문이라면 Eve가 가로챈 비율 f와 I<sub>AE</sub>는 얼마인가?</li>
+    <li>I<sub>AB</sub> = 1 − h(q)와 I<sub>AE</sub> = 2q가 q ≈ 17%에서 만남을 보여라. intercept-resend 선은 왜 q = 25%에서 끝나나?</li>
+    <li>sifting 뒤 Eve는 왜 자기 bit 중 어느 것이 맞는지 아나? 구별하지 못한다면 (BSC로 보면) f = 1에서 Eve의 정보는 얼마인가?</li>
+    <li>어떤 key의 q = 12%다. (a) intercept-resend, (b) 최선 individual attack, (c) coherent attack에 대해 key가 가능한가? 8절의 그림을 쓰라.</li>
+    <li>sample n = 200 bit, 경보 13%로 바꾸면 Eve 없음 (2%)과 Eve가 모두 가로챔 (26%)에서 경보선은 각각 σ 몇 개 떨어져 있나? 2절의 마지막 그림 (두 언덕)에서 n = 200으로 놓고 두 실수의 확률을 읽어 보라.</li>
+    <li>q = 5%인 sifted key가 10,000 bit다. error correction과 privacy amplification 뒤 비밀 key는 몇 bit 남나 (r = 1 − 2h(q), 9절)? q가 11%면?</li>
+    <li>q = 10%인 key에서 4절의 짝 비교를 한 번 한다. Eve도 오류 10%인 자기 channel을 가진다고 놓고 (9절 ⑤의 model) p<sub>keep</sub>, q<sub>B</sub>′, I<sub>AB</sub>′, I<sub>AE</sub>′을 계산하라. 짝 비교 전과 뒤의 간격 I<sub>AB</sub> − I<sub>AE</sub>를 비교하라.</li>
+  </ol>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="정리와 약자 사전"><span class="no">11</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
+    <tbody>
+      <tr><td>sifting</td><td>basis가 같으면 clock k를 남김; 남는 비율 ≈ ½</td><td>detection 10개 → 6개 남김, 오류 1개</td></tr>
+      <tr><td>BER sample</td><td>σ = √(p(1−p)/n)</td><td>20/1000 = 2.0% ± 0.44%</td></tr>
+      <tr><td>경보와 sample size</td><td>Eve가 모두 가로챔: ½ × ½ = 25% (noise 2%와 26%); 경보 13%</td><td>n = 50: Eve를 놓칠 확률 1.3%; n = 1000: 사실상 0</td></tr>
+      <tr><td>글자 오류</td><td>1 − (1−p)⁸ ≈ 8p</td><td>p = 2% → 글자의 14.9%가 틀림</td></tr>
+      <tr><td>XOR 짝</td><td>d = 2p(1−p), <span class="mi" data-tex="p_{\mathrm{after}}">p_after</span> ≈ p²</td><td>p = 2% → d = 3.9%, <span class="mi" data-tex="p_{\mathrm{after}}">p_after</span> = 0.04%</td></tr>
+      <tr><td>key 재사용</td><td>c₁ ⊕ c₂ = m₁ ⊕ m₂</td><td>k = 5A: c₁ ⊕ c₂ = T ⊕ N = 1A</td></tr>
+      <tr><td>entropy</td><td>H = Σ p log₂(1/p); 결과 둘 (q, 1 − q)이면 h(q)</td><td>공정한 동전 1 bit; h(0.02) ≈ 0.141 bit</td></tr>
+      <tr><td>mutual information (BSC)</td><td>I<sub>AB</sub> = 1 − h(q)</td><td>q = 2% → key bit당 0.859 bit</td></tr>
+      <tr><td>error correction의 최소 공개</td><td>n·h(q)</td><td>10,000 bit, q = 2% → 1,414 bit (XOR 짝은 5,000)</td></tr>
+      <tr><td>intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>q = 17.05% 아래에서 key 가능</td></tr>
+      <tr><td>최선 individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>한계 14.64%</td></tr>
+      <tr><td>coherent attack</td><td>I<sub>AE</sub> = h(q) (Shor–Preskill, 증명 없이)</td><td>한계 11.00%: 수업 경보 13%는 이보다 위라서, key는 r &gt; 0 (q &lt; 11%)일 때만 남긴다</td></tr>
+      <tr><td>비밀 비율</td><td>r = 1 − 2h(q), 11%에서 0</td><td>q = 2%에서 0.72</td></tr>
+      <tr><td>privacy amplification</td><td>XOR 짝: κ → κ²</td><td>κ = 0.1 → 0.01, 대가: key 길이 절반</td></tr>
+      <tr><td>양방향 짝 비교</td><td>p<sub>keep</sub> = (1 − q)² + q², q<sub>B</sub>′ = q²/p<sub>keep</sub></td><td>Bob·Eve 모두 오류 20%: 간격 0 → 0.2167; BB84 한계 11% → 18.9% (25%는 못 넘음)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>ASCII</dt><dd>American Standard Code for Information Interchange: 여기서는 글자당 8 bit.</dd>
+    <dt>authentication</dt><dd>받은 message가 정말 상대가 보낸 것인지 확인하는 일 (미리 나눈 짧은 비밀 key로).</dd>
+    <dt>BB84</dt><dd>Bennett과 Brassard가 1984년에 낸 QKD protocol (11장).</dd>
+    <dt>BER</dt><dd>bit error rate.</dd>
+    <dt>BSC</dt><dd>binary symmetric channel: bit를 확률 q로 뒤집는 channel.</dd>
+    <dt>erasure channel</dt><dd>bit를 정확히 주거나 "모름"이라고 말하는 channel (7절).</dd>
+    <dt>hash</dt><dd>긴 bit열을 정해진 규칙으로 짧은 bit열로 줄이는 함수. 짝의 XOR가 가장 간단한 예 (9절).</dd>
+    <dt>I/R</dt><dd>intercept-resend.</dd>
+    <dt>LDPC</dt><dd>low-density parity-check (오류 정정 code).</dd>
+    <dt>OTP</dt><dd>one-time pad. 한 번만 쓰는 무작위 key로 XOR하는 암호.</dd>
+    <dt>PA</dt><dd>privacy amplification. key를 줄여 Eve의 정보를 없애는 단계.</dd>
+    <dt>PBS</dt><dd>polarizing beam splitter.</dd>
+    <dt>QBER</dt><dd>quantum bit error rate (= sifting한 key의 BER). 이 장에서 2–4절은 p, 6절부터는 q로 쓴다.</dd>
+    <dt>QKD</dt><dd>quantum key distribution.</dd>
+    <dt>SPD</dt><dd>single-photon detector.</dd>
+    <dt>XOR</dt><dd>exclusive OR, ⊕. 두 bit가 다르면 1.</dd>
+    <dt>Z, X</dt><dd>+ basis (H/V)와 × basis (D/A)의 다른 이름 (11장 2절).</dd>
+  </dl></div>
+</section>
+
+<div class="partdiv" id="part-lab"><p class="pt">실험</p><p class="ps">실험에서 무엇을 어떻게 재는지, 장비 구성과 실제 결과.</p></div>
+
+<!-- 12 -->
+<section id="s12">
+  <h2 data-short="실험: BB84 QKD"><span class="no">12</span>실험: BB84 key distribution</h2>
+  <p>BB84 전체를 실제 hardware로 돌리는 두 부분짜리 실험이다. 1부에서는 Alice가 BB84 상태 넷의 약한 laser pulse를 fiber로 보내고 Bob이 모든 detection을 기록한다 (protocol은 11장 2절, 약한 pulse는 11장 6절). 2부에서는 Alice와 Bob이 그 기록을 이 장의 단계로 key로 바꾼다: sifting (1절), BER sample (2절), one-time pad로 보내는 메시지 (3절), XOR 정정 (4절). fiber에 polarizer를 넣은 run이 거친 Eve 역할을 한다 (11장 5절).</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 262" role="img" aria-label="장비 구성: Alice의 pattern generator가 polarization이 다른 800 nm laser 넷 (H, V, D, A)을 쏘고, fiber paddle과 4:1 coupler를 지나 Eve의 polarizer가 들어갈 수 있는 attenuator와 quantum fiber로 Bob에게 간다. Bob의 50:50 splitter, polarizing beam splitter 둘, single-photon detector 넷이 time tagger로 이어지고, time tagger는 다섯째 laser가 다른 fiber로 보내는 clock도 받는다" style="font-family: var(--sans);">
+      <defs><marker id="m12L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e46c1a"/></marker></defs>
+      <rect x="10" y="8" width="326" height="214" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="20" y="26" font-size="13" font-weight="700" fill="var(--ink)">Alice의 transmitter</text>
+      <rect x="444" y="8" width="326" height="214" rx="8" fill="var(--wash)" stroke="var(--line)"/><text x="454" y="26" font-size="13" font-weight="700" fill="var(--ink)">Bob의 receiver</text>
+      <rect x="20" y="40" width="80" height="170" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="60" y="108" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">pattern</text><text x="60" y="122" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="700">generator</text>
+      <text x="60" y="140" font-size="9.5" text-anchor="middle" fill="var(--muted)">512단계 목록</text><text x="60" y="153" font-size="9.5" text-anchor="middle" fill="var(--muted)">25 kHz, 반복</text>
+      <path d="M100 52H112M100 82H112M100 112H112M100 142H112M100 196H112" stroke="var(--ink)" stroke-width="1.2"/>
+      <g font-size="10" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="112" y="42" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="56">H laser</text>
+        <rect x="112" y="72" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="86">V laser</text>
+        <rect x="112" y="102" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="116">D laser</text>
+        <rect x="112" y="132" width="50" height="20" rx="3" fill="var(--fa)" opacity="0.85"/><text x="137" y="146">A laser</text>
+        <rect x="112" y="186" width="50" height="20" rx="3" fill="var(--sig)" opacity="0.85"/><text x="137" y="200">clock</text>
+      </g>
+      <text x="152" y="172" font-size="9.5" text-anchor="middle" fill="var(--muted)">800 nm laser + paddle</text>
+      <g fill="none" stroke="#e46c1a" stroke-width="2"><path d="M162 52H173M162 82H173M162 112H173M162 142H173"/><path d="M187 52L206 92M187 82L206 94M187 112L206 100M187 142L206 102"/></g>
+      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="180" cy="52" r="7"/><circle cx="180" cy="82" r="7"/><circle cx="180" cy="112" r="7"/><circle cx="180" cy="142" r="7"/></g>
+      <rect x="206" y="83" width="36" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="224" y="101" font-size="10" text-anchor="middle" fill="var(--ink)">4:1</text>
+      <path d="M242 97H252" stroke="#e46c1a" stroke-width="2"/>
+      <rect x="252" y="77" width="76" height="40" rx="5" fill="var(--sigwash)" stroke="var(--sig)"/><text x="290" y="94" font-size="10" text-anchor="middle" fill="var(--ink)" font-weight="700">attenuator</text><text x="290" y="108" font-size="9.5" text-anchor="middle" fill="var(--muted)">air gap, ND 2.5</text>
+      <text x="290" y="66" font-size="9.5" text-anchor="middle" fill="var(--fa)" font-weight="700">Eve: 여기에 polarizer</text>
+      <path d="M328 97H468" stroke="#e46c1a" stroke-width="2" marker-end="url(#m12L)"/><text x="398" y="76" font-size="10" text-anchor="middle" fill="var(--ink)">quantum fiber</text><text x="398" y="89" font-size="10" text-anchor="middle" fill="var(--muted)">약한 pulse</text>
+      <path d="M162 196H590" stroke="var(--sig)" stroke-width="1.5"/><text x="390" y="190" font-size="10" text-anchor="middle" fill="var(--sig)">clock fiber</text>
+      <rect x="470" y="83" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="490" y="101" font-size="10" text-anchor="middle" fill="var(--ink)">50:50</text>
+      <g fill="none" stroke="#e46c1a" stroke-width="2"><path d="M510 90L548 56"/><path d="M510 104L548 138"/><path d="M588 50L606 40M588 62L606 72M588 132L606 122M588 144L606 154"/></g>
+      <g fill="var(--wash)" stroke="var(--ink)"><circle cx="529" cy="73" r="6"/><circle cx="529" cy="121" r="6"/></g>
+      <rect x="548" y="42" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="568" y="60" font-size="10" text-anchor="middle" fill="var(--ink)">PBS</text><text x="568" y="37" font-size="10" text-anchor="middle" fill="var(--sig)" font-weight="700">H/V</text>
+      <rect x="548" y="124" width="40" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)"/><text x="568" y="142" font-size="10" text-anchor="middle" fill="var(--ink)">PBS</text><text x="568" y="166" font-size="10" text-anchor="middle" fill="var(--vio)" font-weight="700">D/A</text>
+      <text x="632" y="24" font-size="9.5" text-anchor="middle" fill="var(--muted)">SPD 4개 (gate)</text>
+      <g font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">
+        <rect x="606" y="30" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="44">H · ch1</text>
+        <rect x="606" y="62" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="76">V · ch2</text>
+        <rect x="606" y="112" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="126">D · ch3</text>
+        <rect x="606" y="144" width="52" height="20" rx="3" fill="var(--fa)"/><text x="632" y="158">A · ch4</text>
+      </g>
+      <path d="M658 40H676M658 72H676M658 122H676M658 154H676" stroke="var(--ink)" stroke-width="1"/>
+      <rect x="676" y="34" width="86" height="130" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="719" y="88" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">time</text><text x="719" y="102" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">tagger</text>
+      <text x="719" y="122" font-size="9" text-anchor="middle" fill="var(--muted)">ch1–4 photon</text><text x="719" y="135" font-size="9" text-anchor="middle" fill="var(--muted)">ch5 clock</text>
+      <rect x="590" y="186" width="72" height="20" rx="3" fill="var(--sig)" opacity="0.85"/><text x="626" y="200" font-size="9.5" text-anchor="middle" fill="#fff" font-weight="700">clock receiver</text>
+      <path d="M662 196H719V164" fill="none" stroke="var(--sig)" stroke-width="1.5"/><path d="M626 186V166" stroke="var(--sig)" stroke-width="1.2" stroke-dasharray="3 3"/><text x="632" y="180" font-size="9" fill="var(--sig)">gate</text>
+      <text x="16" y="240" font-size="10.5" fill="var(--muted)">1부는 이 hardware를 쓴다: H, V, D, A를 맞추고 모든 detection과 clock pulse를 (channel, 시각)으로 기록한다.</text>
+      <text x="16" y="255" font-size="10.5" fill="var(--muted)">2부는 기록한 file과 Alice의 목록만 쓴다: computer 두 대에서 sifting, BER, 메시지, XOR 정정.</text>
+    </svg>
+  </div>
+
+  <h3 id="lab-w1">1부: 보내기와 기록</h3>
+  <ol class="plain">
+    <li><b>Alice의 상태 넷 맞추기.</b> laser를 하나씩 polarimeter (4장)에 넣고, 상태가 H, V, D, A에 놓일 때까지 그 fiber paddle을 돌린다.</li>
+    <li><b>pulse를 약하게.</b> air gap의 attenuator가 pulse를 clock당 photon 하나보다 훨씬 적게 줄이고 (Poisson 통계, 11장 6절), 연결 fiber가 Bob에게 나른다.</li>
+    <li><b>Bob을 Alice에 맞추기.</b> Alice가 H를 보내는 동안 Bob은 V detector가 거의 조용해질 때까지 H/V paddle을 돌리고, D를 보내는 동안 A detector가 거의 조용해질 때까지 D/A paddle을 돌린다. 남은 회전 δ는 오류 sin²δ를 낸다. 그 뒤로는 아무도 fiber를 건드리지 않는다.</li>
+    <li><b>기록.</b> Alice가 512단계 무작위 목록을 반복해 돌리고 (수업 장비의 단순화: 실제 system에서는 안 된다, 9절 ⑥), time tagger가 모든 detection (detector 1–4)과 모든 clock pulse를 시각과 함께 저장한다. run 세 개를 기록한다.</li>
+    <li><b>Eve.</b> air gap에 polarizer를 넣고 run 하나를 더 기록한다.</li>
+  </ol>
+  <div class="stage">
+    <div class="ctl">
+      <div class="seg" id="gL1"><span>보기</span><button type="button" data-v="n" aria-pressed="true">count</button><button type="button" data-v="f" aria-pressed="false">줄마다 비율</button></div>
+      <label>model δ <input type="range" id="iL1d" min="0" max="20" step="0.5" value="10"><output id="oL1d"></output></label>
+    </div>
+    <canvas id="cvL1" aria-label="run A의 보낸 × 측정한 polarization 표와, 어긋난 각도에 따른 같은 basis 오류 곡선"></canvas>
+    <div class="read" id="rL1" aria-live="polite"></div>
+    <p class="note"><b>실제 결과</b> (run A): 줄은 Alice가 보낸 상태, 칸은 울린 detector이고, single detection 35,505개 전부다. 같은 basis 칸 안의 오류는 H/V 3.3%, D/A 0.9%로 남은 회전 약 10°와 5°에 해당하고, sifting한 key의 QBER은 1.84% (17,941개 중 331개; H/V bit 7,115개, D/A bit 10,826개의 가중 평균)로 8절의 11% 한계보다 훨씬 낮다.</p>
+  </div>
+
+  <h3 id="lab-w2">2부: post-processing</h3>
+  <p>Alice와 Bob은 computer 두 대에서 일하고, 공개 file만 주고받는다: basis와 clock 번호, BER sample, 짝 parity, ciphertext. Alice용과 Bob용 짧은 Python program들이 단계를 처리한다.</p>
+  <ol class="plain">
+    <li><b>Sifting (1절).</b> Bob이 time tag를 single detection (clock 번호, detector)으로 바꾸고 각각의 basis만 알린다. Alice는 자기 목록과 비교하고, 둘 다 basis가 같은 clock을 bit로 남긴다.</li>
+    <li><b>error rate (2절).</b> Alice가 처음 key bit 1000개를 공개하고, Bob이 오류를 세고, 둘 다 그 bit를 버린다 (수업의 단순화: 2절처럼 무작위 자리를 골라야 Eve가 비교할 bit만 피해 갈 수 없다). 13% 경보를 넘으면 멈춘다.</li>
+    <li><b>메시지 (3절).</b> Alice가 자기 key로 짧은 글을 암호화하고, Bob이 자기 key로 풀어 틀린 글자를 센다.</li>
+    <li><b>XOR 정정 (4–5절).</b> Alice가 bit 짝마다 parity를 공개하고, 둘 다 parity가 같은 짝을 남긴 뒤 메시지를 다시 보낸다: 이제 깨끗하게 오지만, 처음 key bit를 다시 쓴다.</li>
+    <li><b>Eve (7–8절).</b> polarizer run을 같은 단계로 처리하고, 그 error rate를 11%와 17% 한계와 비교한다.</li>
+  </ol>
+  <div class="stage">
+    <div class="ctl"><div class="seg" id="gL2"><span>run</span><button type="button" data-v="0" aria-pressed="true">run A</button><button type="button" data-v="1" aria-pressed="false">run B</button><button type="button" data-v="2" aria-pressed="false">run 1</button><button type="button" data-v="3" aria-pressed="false">run 2</button><button type="button" data-v="5" aria-pressed="false">run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
+    <canvas id="cvL2" aria-label="고른 run의 단계별 bit 수: clock, single detection, sifting한 key, BER sample 뒤, XOR 정정 뒤"></canvas>
+    <div class="read" id="rL2" aria-live="polite"></div>
+    <p class="note"><b>실제 결과</b> (실제 run): 단계마다 남는 bit 수. run A에서는 clock 135,245개가 single detection 35,505개, sifting한 bit 17,941개 (50.5%), 1000-bit sample로 측정한 BER 1.8% (전체 key로 센 실제 값은 1.84%), XOR 정정 뒤 16,318 bit (clock의 12%)가 된다. 공개한 parity 때문에 이 중 비밀은 많아야 절반이다: 수업은 privacy amplification을 하지 않는다. fiber에 polarizer를 넣으면 BER이 47%로 11% 한계보다 훨씬 높다: key가 없다. 25%가 아니라 47%인 것은 fiber가 Alice의 상태를 elliptical polarization으로 바꿔 polarizer와 더 어긋나게 하기 때문이다 (11장 5절).</p>
+  </div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch11_data.js"></script>
+<script src="assets/data/ch12_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch12.js"></script>
+</body>
+</html>

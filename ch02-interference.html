@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 2 · Michelson - I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="2" data-base="ch02-interference">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 2 · PART I</p>
+  <h1>Michelson - I</h1>
+  <p class="topic">Interference of classical light: adding two waves, the beam splitter and both outputs of a Michelson, fringes from tilted beams, several laser modes, shaking the phase with a PZT</p>
+  <p class="lead">A Michelson interferometer splits light in two and recombines it. Moving one mirror by a quarter of a wavelength (133 nm at 532 nm) turns bright into dark. This chapter adds two waves, writes the beam splitter as a pair of complex coefficients, derives both outputs of the interferometer for any split ratio (§4), reads the alignment from the number of fringes, explains why the fringes fade and come back when the laser has several modes, and shows what a mirror shaken by a PZT does to the output (§7). Chapter 3 asks whether the same interference survives when photons arrive one at a time. The experiment on this topic is in chapter 3 §12.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 236" role="img" aria-label="Chapter map: adding two waves, beam splitter, Michelson, fringes and alignment, several modes, blocking one arm, shaking the phase with a PZT, and the lab in chapter 3" style="font-family: var(--sans);">
+      <defs><marker id="m2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s2"><g transform="translate(16,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 70Q31 50 48 70T82 70T116 70" fill="none" stroke="var(--sig)" stroke-width="2"/><path d="M14 74Q31 94 48 74T82 74T116 74" fill="none" stroke="var(--miss)" stroke-width="2" stroke-dasharray="4 3"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Adding two waves</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">phase φ · §2</text></g></a>
+      <a href="#s3"><g transform="translate(168,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M50 84L86 48" stroke="var(--sig)" stroke-width="3"/><path d="M20 66H68M68 66V40M68 66H114" stroke="#3fbf3f" stroke-width="2"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Beam splitter</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">t, r, two passes · §3–4</text></g></a>
+      <a href="#s1"><g transform="translate(320,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M14 72H70M70 72V44M70 72H120M70 72V96" stroke="#3fbf3f" stroke-width="2"/><rect x="56" y="40" width="28" height="4" fill="var(--muted)"/><rect x="120" y="58" width="4" height="28" fill="var(--miss)"/><path d="M56 86L84 58" stroke="var(--sig)" stroke-width="2.5"/><text x="70" y="114" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Michelson</text><text x="70" y="126" font-size="10.5" text-anchor="middle" fill="var(--sig)">two outputs · §1</text></g></a>
+      <a href="#s5"><g transform="translate(476,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M12 80Q22 48 32 80T52 80T72 80T92 80T112 80" fill="none" stroke="#3fbf3f" stroke-width="2"/><line x1="12" y1="50" x2="122" y2="50" stroke="var(--ok)" stroke-dasharray="4 3"/><line x1="12" y1="82" x2="122" y2="82" stroke="var(--fa)" stroke-dasharray="4 3"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Fringes</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">tilt, alignment · §5</text></g></a>
+      <a href="#s6"><g transform="translate(628,0)"><rect y="34" width="136" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M12 84Q24 40 36 84Q48 74 60 84Q72 40 84 84Q96 74 108 84Q118 50 124 84" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="68" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Several modes</text><text x="68" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">fringe revivals · §6</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M152 82H166" marker-end="url(#m2-arrow)"/><path d="M304 82H318" marker-end="url(#m2-arrow)"/><path d="M460 82H474" marker-end="url(#m2-arrow)"/><path d="M612 82H626" marker-end="url(#m2-arrow)"/></g>
+      <a href="#s4"><rect x="16" y="146" width="444" height="76" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="238" y="172" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Set it dark, then block one arm → it gets brighter (25%)</text><text x="238" y="194" font-size="11" text-anchor="middle" fill="var(--muted)">¼ of the maximum for any split ratio · §4</text><text x="238" y="212" font-size="11" text-anchor="middle" fill="var(--sig)">Chapter 3: does it still happen with one photon?</text></a>
+      <a href="#s7"><rect x="476" y="146" width="136" height="76" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M490 172Q500 156 510 172T530 172" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M540 172Q545 156 550 172Q555 188 560 172Q565 156 570 172Q575 188 580 172Q585 156 590 172" fill="none" stroke="var(--sig)" stroke-width="1.8"/><text x="544" y="198" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ PZT shake</text><text x="544" y="214" font-size="10.5" text-anchor="middle" fill="var(--sig)">β = 4πd₀/λ · §7</text></a>
+      <a href="ch03-single-photons.html#s12"><rect x="628" y="146" width="136" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-dasharray="5 3"/><text x="696" y="174" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Lab →</text><text x="696" y="194" font-size="10.5" text-anchor="middle" fill="var(--sig)">chapter 3 §12</text><text x="696" y="210" font-size="10.5" text-anchor="middle" fill="var(--muted)">Michelson</text></a>
+    </svg>
+  </div>
+</header>
+
+<div class="partdiv" id="part-theory"><p class="pt">Theory</p><p class="ps">The ideas and the mathematics, with worked examples.</p></div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="The Michelson interferometer"><span class="no">1</span>The Michelson interferometer: a ruler marked in wavelengths</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Move one mirror by a few nm: how much does the output change? Where does the missing light go?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>ΔL</dt><dd>Difference in arm length. Light goes out and back, so the path difference is 2ΔL.</dd>
+    <dt>δ</dt><dd>(delta). Phase difference between the two beams.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cg{I_{\text{out}}} = \frac{I_0}{2}\big(1 + \cos\Cr{\delta}\big), \qquad \Cr{\delta} = \frac{2\pi}{\lambda}\,2\,\Cb{\Delta L}"></div>
+  <ul class="legend"><li><b class="c-ok">I<sub>out</sub></b> output toward the detector</li><li><b>I<sub>0</sub></b> input intensity</li><li><b class="c-fa">δ</b> phase difference</li><li><b class="c-sig">ΔL</b> arm-length difference</li></ul>
+  <p class="say">In words: a path difference of a whole number of wavelengths gives bright, half a wavelength off gives dark. The rest of the light leaves through the output toward the laser (the total is always 100%). This formula is the result shown first: §2 (adding two waves) → §3 (the beam splitter) → §4 (passing the splitter twice) derive it step by step.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: bright → dark at 532 nm</p>
+    <div class="eq" data-tex="\Cr{\delta}: 0 \to \pi \quad\Leftrightarrow\quad 2\,\Cb{\Delta L} = \frac{\lambda}{2} \quad\Leftrightarrow\quad \Cb{\Delta L} = \frac{\lambda}{4} = 133\ \text{nm}"></div>
+    <div class="mean"><b>→ Meaning.</b> A move of 1/500 of a hair's width (about 70 µm) switches the output between zero and maximum. That makes an interferometer an excellent microphone too (tap the table and the output wobbles). LIGO, a Michelson with 4 km arms, uses this to detect gravitational waves.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>ΔL from 0 → 133 nm: the two waves become opposite and their sum (green) vanishes. The output goes dark.</li>
+        <li>266 nm: bright again. Path difference 532 nm = one λ.</li>
+        <li>When it is dark, check the "back to the laser" output: the light has not vanished; it went there.</li>
+      </ol>
+    </div>
+    <div class="ctl"><label>mirror 2 shift ΔL <input type="range" id="i1dl" min="0" max="800" step="1" value="0"><output id="o1dl"></output></label></div>
+    <canvas id="cv1" aria-label="Left: Michelson layout and output brightness. Right: the two waves meeting at the output, their sum, and the output versus ΔL"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Mirror moves λ/4 = 133 nm → bright ↔ dark. Light does not vanish; it leaves through the other output.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Two-wave interference"><span class="no">2</span>Interference and phase</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>When two waves of different strength are combined, how different are the brightest and darkest results?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>E, I</dt><dd>Electric field (amplitude) and intensity. Intensity is amplitude squared, I ∝ |E|². The formulas below choose units so that I = |E|².</dd>
+    <dt>φ</dt><dd>(phi). Phase difference between the two waves (in a Michelson, the δ of §1).</dd>
+    <dt>V</dt><dd><b>visibility</b> (fringe contrast). 0 = no fringes, 1 = goes completely dark.</dd>
+    <dt>I<sub>dark</sub></dt><dd>Detector value with the laser blocked (offset). Chapter 1 §7.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I = |\Cb{E_1} + \Co{E_2}|^2 = \Cb{I_1} + \Co{I_2} + 2\sqrt{\Cb{I_1}\Co{I_2}}\,\cos\Cr{\varphi} \qquad V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} = \frac{2\sqrt{\Cb{I_1}\Co{I_2}}}{\Cb{I_1} + \Co{I_2}}"></div>
+  <ul class="legend"><li><b class="c-sig">I<sub>1</sub></b>, <b class="c-miss">I<sub>2</sub></b> intensity of each wave</li><li><b class="c-fa">φ</b> phase difference</li><li><b>V</b> visibility</li></ul>
+  <p class="say">In words: we add amplitudes, then square, rather than adding intensities. The final cos term is the interference. V = 1 only when both intensities are equal.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: arm intensities in a 4 : 1 ratio</p>
+    <div class="eq" data-tex="V = \frac{2\sqrt{4\times1}}{4 + 1} = \frac{4}{5} = 0.8"></div>
+    <div class="mean"><b>→ Meaning.</b> Even with one arm four times brighter, V is still 0.8. In practice a low V comes mainly from beams that do not overlap or point in slightly different directions (§5), not from unequal intensities. The lab measures this (chapter 3 §12).</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: reading V from a detector trace (maximum 60 mV, minimum 4 mV, 2 mV with the laser blocked)</p>
+    <div class="eq" data-tex="V = \frac{\Cg{I_{\max}} - \Cr{I_{\min}}}{\Cg{I_{\max}} + \Cr{I_{\min}} - 2\,I_{\text{dark}}} = \frac{\Cg{60} - \Cr{4}}{\Cg{60} + \Cr{4} - 2\times2} = \frac{56}{60} = 0.933"></div>
+    <div class="mean"><b>→ Meaning.</b> A real detector reads a small offset I<sub>dark</sub> even with no light (chapter 1 §7), so it is removed from both the maximum and the minimum before dividing. Forgetting it gives 56/64 = 0.875, too low. Poor alignment shows up as a raised minimum: the part of the light that does not overlap never goes dark.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>φ from 0 → 180°: the sum (green) grows and then reaches 0.</li>
+        <li>Set I₂/I₁ to 0.25: at 180° it no longer reaches 0. V = 0.8.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>φ <input type="range" id="i2ph" min="0" max="360" step="1" value="0"><output id="o2ph"></output></label>
+      <label>I₂/I₁ <input type="range" id="i2r" min="0" max="1" step="0.01" value="1"><output id="o2r"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Left: two waves and their sum. Right: intensity versus phase difference"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Add amplitudes, then square. V = 2√(I₁I₂)/(I₁ + I₂).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Beam splitter"><span class="no">3</span>The classical beam splitter</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>With light entering a beam splitter from both sides, how is it shared between the two outputs? What does energy conservation demand?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>t, r</dt><dd><b>transmission</b> and <b>reflection</b> amplitude coefficients (complex numbers).</dd>
+    <dt>phasor</dt><dd>A complex amplitude drawn as an arrow: length = size, angle = phase.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cg{E_3} = t\,\Cb{E_1} + r\,\Co{E_2}, \qquad \Cv{E_4} = r\,\Cb{E_1} + t\,\Co{E_2}, \qquad |t|^2 + |r|^2 = 1,\quad t\,r^* + r\,t^* = 0"></div>
+  <ul class="legend"><li><b class="c-sig">E<sub>1</sub></b>, <b class="c-miss">E<sub>2</sub></b> inputs</li><li><b class="c-ok">E<sub>3</sub></b>, <b class="c-vio">E<sub>4</sub></b> outputs</li><li><b>t, r</b> for 50:50, t = 1/√2, r = i/√2</li></ul>
+  <p class="say">In words: each output is a linear combination of the inputs. When t and r are the same on both sides of the splitter, as above, energy conservation (t r* + r t* = 0) forces a 90° phase between t and r, so when one output is bright the other is dark.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: equal inputs with phase φ = 90° (E₁ = 1, E₂ = i)</p>
+    <div class="eq" data-tex="\Cg{E_3} = \tfrac{1}{\sqrt2}\big(1 + i\cdot i\big) = 0, \qquad \Cv{E_4} = \tfrac{1}{\sqrt2}\big(i + i\big) = \sqrt2\, i \;\Rightarrow\; |\Cv{E_4}|^2 = 2"></div>
+    <div class="mean"><b>→ Meaning.</b> The whole input, 1 + 1 = 2, leaves through E₄. Changing only the phase moves light from one output to the other. That is why the two Michelson outputs move in opposite directions (the "back to the laser" output in §1).</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: another convention for writing the splitter matrix</p>
+    <div class="eq" data-tex="\begin{gathered}\text{symmetric: } \begin{pmatrix} \Cg{E_3} \\ \Cv{E_4} \end{pmatrix} = \frac{1}{\sqrt2}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}\begin{pmatrix} \Cb{E_1} \\ \Co{E_2} \end{pmatrix} \\ \text{real: } \begin{pmatrix} \Cg{E_3} \\ \Cv{E_4} \end{pmatrix} = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}\begin{pmatrix} \Cb{E_1} \\ \Co{E_2} \end{pmatrix} \\ UU^{\dagger} = \mathbf{1}\ \ (U = \text{the matrix above, both forms})\end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Both matrices conserve energy (UU<sup>†</sup> = 1, the identity matrix). The symmetric one puts the 90° into r = i/√2; the real one puts a minus sign (180°) on one reflection instead. They differ only in where the zero of phase is set at each port. In a Michelson one choice makes the detector bright at δ = 0 and the other makes it dark. But the mirror position where δ = 0 cannot be fixed independently to better than a nanometre (the mirror coatings add phase too), so no measurement can tell the two conventions apart. This site uses t = 1/√2, r = +i/√2 everywhere; chapter 3 §7 meets the same choice for single photons.</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>E₂ size 0: one input → 0.5 in each output. The E₄ arrow is turned by 90° (the i of reflection).</li>
+        <li>E₂ size 1, phase 0 → 360°: E₃ and E₄ see-saw. Their sum stays 2.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>E₂ size <input type="range" id="i3a" min="0" max="1" step="0.01" value="0"><output id="o3a"></output></label>
+      <label>E₂ phase <input type="range" id="i3ph" min="0" max="360" step="1" value="90"><output id="o3ph"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="Two inputs and two outputs of a beam splitter, with the phasor of each complex amplitude"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> 50:50 beam splitter: t = 1/√2, r = i/√2. The two outputs always add up to the input.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="The splitter used twice"><span class="no">4</span>The splitter used twice: both outputs, for any split ratio</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Section 1 assumed a perfect 50:50 splitter. A real cube beam splitter (two prisms glued into a cube) might reflect 45% of the light, transmit 50% and lose the rest. Does the detector output still go completely dark? Does blocking one arm give 25% of the maximum, as it does for 50:50?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>R, T</dt><dd>Power <b>reflectance</b> and <b>transmittance</b> of the splitter: R = |r|², T = |t|². Without loss R + T = 1. With the convention of §3, t = √T and r = i√R.</dd>
+    <dt>MZ</dt><dd><b>Mach–Zehnder</b> interferometer: two splitters with two separate paths between them.</dd>
+    <dt>φ<sub>1</sub>, φ<sub>2</sub></dt><dd>Round-trip phase of arm 1 (mirror 1, reached by reflection) and arm 2 (mirror 2, reached by transmission). δ = φ<sub>2</sub> − φ<sub>1</sub>.</dd>
+    <dt>E<sub>det</sub>, E<sub>back</sub></dt><dd>The two Michelson outputs: toward the detector, and back toward the laser.</dd>
+    <dt>E<sub>0</sub>, I<sub>0</sub></dt><dd>The incoming field and its intensity, I<sub>0</sub> = |E<sub>0</sub>|².</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \text{Michelson (one splitter, twice):}\quad \Cg{E_{\text{det}}} = \big(\Cb{r\,t\,e^{i\varphi_1}} + \Co{t\,r\,e^{i\varphi_2}}\big)E_0 \\ \Rightarrow\; \Cg{I_{\text{det}}} = |rt|^2\,\big|e^{i\varphi_1} + e^{i\varphi_2}\big|^2 I_0 = 2RT\,(1 + \cos\delta)\,I_0 \\ \Cv{E_{\text{back}}} = \big(\Cb{r\,r\,e^{i\varphi_1}} + \Co{t\,t\,e^{i\varphi_2}}\big)E_0 \;\Rightarrow\; \Cv{I_{\text{back}}} = \big(R^2 + T^2 - 2RT\cos\delta\big)\,I_0 \\ \text{arm 2 blocked:}\quad \Cg{I_{\text{det}}} = RT\,I_0 = \tfrac14 \times \underbrace{4RT\,I_0}_{\text{maximum}} \quad \text{for every } R \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-sig">blue</b> light that went through arm 1</li><li><b class="c-miss">orange</b> through arm 2</li><li><b class="c-ok">E<sub>det</sub></b> toward the detector</li><li><b class="c-vio">E<sub>back</sub></b> back toward the laser</li></ul>
+  <p class="say">In words: follow each path and multiply the coefficients it meets. Light that reaches the detector through arm 1 was reflected on the way out and transmitted on the way back (r·t). Through arm 2 it was transmitted first and reflected second (t·r). The two products are the same number, so the two arrows at the detector are always equally long, whatever the split, and at δ = π they cancel exactly. Back toward the laser one path meets r twice and the other t twice. Their sizes are R and T, so they cancel completely only for 50:50. A Mach–Zehnder (two splitters) is the same bookkeeping: one output collects one t and one r on both paths, the other t·t and r·r. A Michelson is an MZ folded back onto its first splitter. For 50:50, R = T = ½ gives back the formula of §1.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: a splitter with R = 0.45 and T = 0.50 (5% lost)</p>
+    <div class="eq" data-tex="\begin{gathered} R + T = 0.95\ \ (5\%\ \text{lost}) \\ \Cg{I_{\text{det,max}}} = 4RT\,I_0 = 0.900\,I_0 \\ \text{arm 2 blocked: } RT\,I_0 = 0.225\,I_0 = 0.250 \times 0.900\,I_0, \qquad \Cv{I_{\text{back,min}}} = (T - R)^2 I_0 = 2.5\times10^{-3}\,I_0 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> It does not matter which output is the reflection. The maximum 4RT = 0.900 is only 0.28% below a splitter with the same 5% loss split evenly (R = T = 0.475, 4RT = 0.9025), and the dark level and the 25% rule are untouched. What costs light is the loss: after the round trip both outputs together keep only (R + T)² = 0.9025 (about 10% lost). A visibility below 1 must therefore come from the beams returning from the two arms, not from the split ratio: their overlap, and a power difference made by mirror reflectivity, loss inside an arm or a clipped beam.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE TWO OUTPUTS ARE BUILT (step through it)</p><ol class="try"><li>Steps 1 → 5 follow the light path by path; the text under the figure gives each product with numbers.</li><li>Move R: at the detector the two arrows stay equally long (both r·t), so δ = 180° is still exactly dark. Toward the laser the arrows become unequal and never cancel.</li><li>Press <b>Block arm 2</b>: the detector sits at exactly ¼ of its maximum for every R.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gTPst"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 arm 1</button><button type="button" data-v="2" aria-pressed="false">2 arm 2</button><button type="button" data-v="3" aria-pressed="false">3 add</button><button type="button" data-v="4" aria-pressed="false">4 back to laser</button><button type="button" data-v="5" aria-pressed="true">5 both</button></div>
+      <label>reflectance R <input type="range" id="iTPr" min="0.05" max="0.95" step="0.01" value="0.3"><output id="oTPr"></output></label>
+      <label>phase δ <input type="range" id="iTPd" min="0" max="360" step="1" value="60"><output id="oTPd"></output></label>
+      <button type="button" id="bTPplay" aria-pressed="false">▶ Sweep δ</button>
+      <button type="button" id="bTPblk" aria-pressed="false">Block arm 2</button>
+    </div>
+    <canvas id="cvTP" aria-label="Left: the Michelson with the selected light paths. Right: the arrows of the two paths at the detector and back toward the laser, and the power of each output"></canvas>
+    <div class="read" id="rTP" aria-live="polite"></div>
+  </div>
+  <p class="say">A blocked-arm reading above or below 25% therefore says something about the two returned beams. Call P<sub>1</sub> and P<sub>2</sub> what each arm alone delivers to the detector (the I<sub>1</sub>, I<sub>2</sub> of §2) and γ how well the two returned beams overlap (1 = perfectly, 0 = not at all; with P<sub>1</sub> = P<sub>2</sub>, γ = V). Three readings, the maximum, the minimum and one arm blocked, give all three numbers.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: max 100, min 4, one arm blocked 30 (dark level subtracted, any unit)</p>
+    <div class="eq" data-tex="\begin{gathered} I = P_1 + P_2 + 2\gamma\sqrt{P_1P_2}\,\cos\delta \\ \Rightarrow\; \text{max} + \text{min} = 2(P_1 + P_2), \quad \text{max} - \text{min} = 4\gamma\sqrt{P_1P_2}, \quad \text{arm 2 blocked} = P_1 \\ P_1 = 30, \qquad P_1 + P_2 = \tfrac{100 + 4}{2} = 52 \;\Rightarrow\; P_2 = 22, \qquad \gamma = \frac{100 - 4}{4\sqrt{30\times22}} = \frac{96}{102.8} = 0.934 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Here the 30% comes mostly from unequal arms (P<sub>2</sub>/P<sub>1</sub> = 0.73) while the overlap is good (γ = 0.934). To check, block the other arm instead: P<sub>2</sub>/max = 22% should come out. The lab measures this (chapter 3 §12).</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Both paths to the detector carry r·t, so I<sub>det</sub> = 2RT(1 + cos δ): it goes fully dark, and one blocked arm gives exactly ¼ of the maximum, for any split ratio. Only the output back to the laser needs 50:50.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Fringes and alignment"><span class="no">5</span>Tilted beams and fringes: a gauge for alignment</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What do the stripes on the card (a white card held in the output beam) tell you? How misaligned is a pattern with N stripes?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>θ</dt><dd>(theta). Angle between the two overlapping output beams. Tilting a mirror by α deflects its beam by θ = 2α.</dd>
+    <dt>Λ</dt><dd>(capital lambda). Fringe period.</dd>
+    <dt>w</dt><dd>Beam radius, here 1 mm.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Lambda = \frac{\lambda}{\Cr{\theta}}, \qquad N_{\text{fringe}} \approx \frac{2w\,\Cr{\theta}}{\lambda}"></div>
+  <ul class="legend"><li><b class="c-fa">θ</b> angle between beams (rad)</li><li><b>Λ</b> fringe period</li><li><b>N</b> number of fringes across the beam</li></ul>
+  <p class="say">In words: if the two beams differ in direction by θ, then moving sideways by x changes their path difference by xθ. Each change of λ adds one stripe, so the stripe spacing is Λ = λ/θ, and a beam of diameter 2w holds 2w/Λ = 2wθ/λ stripes. The smaller the angle, the wider the stripes; at zero the whole beam brightens or darkens at once.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: 4 fringes across a 2 mm beam</p>
+    <div class="eq" data-tex="N = 4 \;\Rightarrow\; \Cr{\theta} = \frac{4\lambda}{2w} = \frac{4\times532\ \text{nm}}{2\ \text{mm}} = 1.06\ \text{mrad}, \qquad \text{mirror tilt } \alpha = \theta/2 = 0.53\ \text{mrad}"></div>
+    <div class="mean"><b>→ Meaning.</b> 0.5 mrad is 0.5 mm off at 1 m. So counting fringes tells you how far the alignment is off. The goal is zero fringes: then the PZT (a part that pushes the mirror by nanometres with a voltage, §7) or a vibration changes the brightness of the whole beam together. The lab uses this gauge (chapter 3 §12).</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>θ = 1000 µrad: about 4 fringes. Reduce to 0 and the stripes widen and disappear.</li>
+        <li>Turn the PZT phase: the stripes move sideways. One stripe = 360° of phase = 266 nm of mirror motion.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>θ <input type="range" id="i4th" min="0" max="1500" step="10" value="1000"><output id="o4th"></output></label>
+      <label>PZT phase <input type="range" id="i4ph" min="0" max="360" step="5" value="0"><output id="o4ph"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="Fringe pattern of the output beam on a card and the intensity along the centre line"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Number of fringes ≈ 2wθ/λ. Zero fringes = both beams in the same direction (whether they are in the same place is checked by overlapping the two spots on a card).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Modes and fringe revivals"><span class="no">6</span>Several laser modes: where the fringes fade and come back</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Light a Michelson with a laser pointer and move one mirror slowly: the fringe contrast fades and comes back several times. Why is there more than one position of maximum contrast?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>mode</dt><dd>A wavelength that forms a standing wave in the laser cavity. Several can lase at once (chapter 5).</dd>
+    <dt>Δν, Δλ</dt><dd>Frequency and wavelength spacing of neighbouring modes. Δν = cΔλ/λ².</dd>
+    <dt>nL</dt><dd>Optical length of the laser cavity (refractive index × length).</dd>
+    <dt>white-light fringe</dt><dd>Many wavelengths all agree only where the two arms are equal → sharp fringes only there.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cr{\Delta\nu} = \frac{c}{2nL} \qquad\Rightarrow\qquad \Cg{\Delta z} = \frac{c}{2\,\Cr{\Delta\nu}} = nL = \frac{\lambda^2}{2\,\Delta\lambda}"></div>
+  <ul class="legend"><li><b class="c-fa">Δν</b> mode spacing</li><li><b class="c-ok">Δz</b> mirror travel between revivals</li></ul>
+  <p class="say">In words: moving the mirror by z changes the path difference by 2z. Each mode has a slightly different wavelength, so the same 2z builds up a slightly different phase (2π·2z/λ) for each mode: the fringes drift apart and fade. Neighbouring modes differ in phase by 2π·Δν·2z/c, and when this reaches 2π, at z = c/(2Δν), all the fringes line up again. With Δν = c/(2nL), z = nL: the optical length of the laser cavity.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: a green pointer whose modes are 0.14 nm apart (the value measured in chapter 5)</p>
+    <div class="eq" data-tex="\Cg{\Delta z} = \frac{(532\ \text{nm})^2}{2\times0.14\ \text{nm}} = 1.01\ \text{mm}, \qquad \Cr{\Delta\nu} = \frac{c\,\Delta\lambda}{\lambda^2} = 148\ \text{GHz}"></div>
+    <div class="mean"><b>→ Meaning.</b> Move the mirror about 1 mm and the fringes sharpen again. For a violet diode laser (n ≈ 2.5, L ≈ 0.5 mm), Δz = nL ≈ 1.25 mm (Δν = 120 GHz). Chapter 5 measures this Δλ directly with a spectrometer. The lab measures this (chapter 3 §12).</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>One mode: visibility 1 everywhere.</li>
+        <li>Three equally spaced modes: revivals every 1.01 mm. In between, the fringes fade (zoom on the right).</li>
+        <li>"Unequal": large only near z = 0 (the mirror position where the two arms are equal) → a way to make the two arms equal in length (the white-light fringe).</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="g8n"><span>modes</span><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="5" aria-pressed="false">5</button></div>
+      <div class="seg" id="g8eq"><button type="button" data-v="eq" aria-pressed="true">Equal</button><button type="button" data-v="neq" aria-pressed="false">Unequal</button></div>
+      <label>Δλ <input type="range" id="i8dl" min="0.05" max="0.4" step="0.01" value="0.14"><output id="o8dl"></output></label>
+      <label>z <input type="range" id="i8z" min="0" max="3" step="0.005" value="0"><output id="o8z"></output></label>
+    </div>
+    <canvas id="cv8" aria-label="Visibility versus mirror displacement, and a zoom on the actual fringes near the chosen position"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+    <p class="note">The figure adds one fringe (a cos term) for each mode; the visibility is the length of the phasor sum of these fringes divided by the number of modes (1 when they all line up).</p>
+  </div>
+  <p class="key"><b>One line to remember.</b> Mirror travel between fringe revivals = λ²/(2Δλ) = the optical length of the laser cavity.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Shaking the phase with a PZT"><span class="no">7</span>Shaking the phase with a PZT: phase modulation</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A mirror on a PZT is driven with a sine wave. Why is the detector signal often not a sine? How far does the mirror move?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>PZT</dt><dd><b>lead zirconate titanate</b>. A piezoelectric ceramic that expands when a voltage is applied; a mirror glued on it moves by nanometres.</dd>
+    <dt>β</dt><dd>(beta). Phase-modulation depth. A mirror shaking by ±d₀ gives β = 4πd₀/λ (the light goes out and back).</dd>
+    <dt>φ₀</dt><dd>Mean phase, set by a DC voltage on the PZT (the point we shake around).</dd>
+    <dt>J<sub>n</sub></dt><dd>Bessel function of order n. J<sub>n</sub>(β) sets the size of the n-th harmonic. It is a number read from a table or calculator; for small β, J<sub>n</sub> ≈ (β/2)<sup>n</sup>/n!, so higher harmonics shrink fast.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I(t) = a + b\cos\!\big(\Cv{\varphi_0} + \Cb{\beta}\,\sin\omega t\big), \qquad \Cb{\beta} = \frac{4\pi\,d_0}{\lambda}"></div>
+  <ul class="legend"><li><b class="c-vio">φ<sub>0</sub></b> mean phase (DC bias)</li><li><b class="c-sig">β</b> modulation depth</li><li><b>d<sub>0</sub></b> mirror amplitude</li><li><b>a, b</b> mean intensity and fringe amplitude (b/a = V)</li><li><b>ω</b> drive frequency</li></ul>
+  <p class="say">In words: the mirror moves as a sine, but the output is the cos of that phase (§1). A small shake around mid-fringe (halfway between bright and dark, where the slope is largest, φ₀ = 90°) gives a sine at the drive frequency. If the swing 2β exceeds π, each shake passes through both bright and dark and the shape folds over. Expanding the cos (the Jacobi–Anger identity) shows the harmonics: odd ones carry sin φ₀, even ones cos φ₀.</p>
+  <div class="eq" data-tex="\cos(\Cv{\varphi_0} + \Cb{\beta}\sin\omega t) = \cos\Cv{\varphi_0}\Big[J_0(\Cb{\beta}) + 2\sum_{k\ge1}J_{2k}(\Cb{\beta})\cos 2k\omega t\Big] - \sin\Cv{\varphi_0}\Big[2\sum_{k\ge1}J_{2k-1}(\Cb{\beta})\sin(2k-1)\omega t\Big]"></div>
+  <div class="calc">
+    <p class="h">EXAMPLE: 532 nm, mirror amplitude d₀ = 10 nm and 100 nm, shaken around φ₀ = 90°</p>
+    <div class="eq" data-tex="d_0 = 10\ \text{nm}:\ \ \Cb{\beta} = \frac{4\pi\times10}{532} = 0.236\ \text{rad},\ \ \frac{J_3}{J_1} = 0.002 \qquad\quad d_0 = 100\ \text{nm}:\ \ \Cb{\beta} = 2.36\ \text{rad},\ \ \frac{J_3}{J_1} = 0.36"></div>
+    <div class="mean"><b>→ Meaning.</b> A 10 nm shake gives an almost pure sine at the drive frequency: the interferometer is then a linear sensor of mirror motion. At 100 nm, 2β = 4.7 rad &gt; π, the trace folds over and the third harmonic is 36% of the first (folding starts at d₀ = λ/8 = 66.5 nm). At φ₀ = 90° the even harmonics vanish. Fitting this model to a recorded trace gives β, and so the mirror amplitude in nm: d₀ = βλ/(4π).</div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">THINGS TO TRY</p>
+      <ol class="try">
+        <li>β = 0.3, φ₀ = 90° (1.57 rad): the output (blue) is a sine like the drive (grey). Almost only the first harmonic is there.</li>
+        <li>Raise β past π/2 (1.57): the top and bottom fold over and odd harmonics grow.</li>
+        <li>Move φ₀ to 0 (a bright fringe): same β, very different shape. Only even harmonics remain. That is why the DC bias matters.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <label>β <input type="range" id="i6b" min="0" max="4" step="0.01" value="2.36"><output id="o6b"></output></label>
+      <label>φ₀ <input type="range" id="i6p" min="-3.14" max="3.14" step="0.01" value="1.57"><output id="o6p"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="Left: PZT drive (grey) and detector output (blue) over two drive periods. Right: the size of each harmonic"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Output = a + b cos(φ₀ + β sin ωt), β = 4πd₀/λ. Small β at mid-fringe: a sine. 2β &gt; π: the trace folds and harmonics J<sub>n</sub>(β) appear.</p>
+</section>
+
+<div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Questions"><span class="no">8</span>Questions</h2>
+  <ol class="plain">
+    <li>A trace with V = 0.94 does not reach zero at the bottom. Give at least two reasons (alignment, unequal arm intensities, laser modes, vibration…).</li>
+    <li>A PZT shakes the mirror at 100 Hz with β = 2.8 rad around the middle of a fringe (φ₀ = 90°). A frequency analysis of the detector signal shows a 300 Hz component about two thirds as large as the 100 Hz one. Explain this with the formulas in §7. Why is there no 200 Hz component?</li>
+    <li>At 532 nm a PZT shakes the mirror by ±100 nm (β = 2.36 rad). What would the signal look like if you doubled the PZT voltage?</li>
+    <li>At maximum output, what is the second output (toward the laser) doing? Where is the energy?</li>
+    <li>If you measure the revival spacing in the lab, find this green laser's cavity optical length and Δλ from it. Compare with the Δλ measured with the spectrometer in chapter 5 (0.14 nm).</li>
+    <li>Blocking one arm gave 30% of the maximum instead of 25%. Show that no split ratio of the beam splitter can explain this (§4). With equal arms, what overlap γ would explain it; with perfect overlap, what power ratio P<sub>2</sub>/P<sub>1</sub>? How does blocking the other arm tell the two apart?</li>
+    <li>(Preview of chapter 3) If photons enter a Michelson set to dark at the detector at 10⁵ per second, what happens to the detector count rate when you block one arm? Which path did the photons take?</li>
+  </ol>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">9</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Michelson output</td><td>I = (I₀/2)(1 + cos δ), δ = 4πΔL/λ</td><td>bright → dark: ΔL = 133 nm</td></tr>
+      <tr><td>Two-wave interference</td><td>I = I₁ + I₂ + 2√(I₁I₂) cos φ</td><td>4 : 1 gives V = 0.8</td></tr>
+      <tr><td>Beam splitter</td><td>t = 1/√2, r = i/√2</td><td>outputs add up to the input</td></tr>
+      <tr><td>Splitter used twice</td><td>I<sub>det</sub> = 2RT(1 + cos δ); one arm: RT·I₀</td><td>R = 0.45, T = 0.50: 4RT = 0.900; blocked/max = 0.25 for any R</td></tr>
+      <tr><td>Fringe count</td><td>N ≈ 2wθ/λ</td><td>4 fringes ↔ θ = 1.06 mrad</td></tr>
+      <tr><td>Visibility</td><td>(I<sub>max</sub> − I<sub>min</sub>)/(I<sub>max</sub> + I<sub>min</sub> − 2I<sub>dark</sub>)</td><td>max 60, min 4, dark 2 → 0.933</td></tr>
+      <tr><td>Phase modulation</td><td>a + b cos(φ₀ + β sin ωt), β = 4πd₀/λ; harmonics J<sub>n</sub>(β)</td><td>d₀ = 100 nm → β = 2.36, J₃/J₁ = 0.36</td></tr>
+      <tr><td>Revival spacing</td><td>Δz = λ²/(2Δλ) = nL</td><td>Δλ 0.14 nm → 1.01 mm</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>DC</dt><dd>direct current; here a constant voltage.</dd>
+    <dt>J<sub>n</sub></dt><dd>Bessel function of order n. Size of the n-th harmonic of a phase-modulated signal.</dd>
+    <dt>LIGO</dt><dd>Laser Interferometer Gravitational-Wave Observatory. A Michelson with 4 km arms.</dd>
+    <dt>MZ</dt><dd>Mach–Zehnder interferometer.</dd>
+    <dt>PZT</dt><dd>lead zirconate titanate. Piezoelectric ceramic.</dd>
+    <dt>R, T</dt><dd>power reflectance and transmittance of a splitter.</dd>
+    <dt>V</dt><dd>visibility.</dd>
+  </dl></div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch02.js"></script>
+</body>
+</html>

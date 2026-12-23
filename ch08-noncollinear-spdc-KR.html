@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 8장 · HOM - I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="8" data-base="ch08-noncollinear-spdc">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 8장 · PART II</p>
+  <h1>HOM - I</h1>
+  <p class="topic">non-collinear SPDC와 emission cone, 보이지 않는 beam을 grating으로 표시하기, 두 photon을 구별할 수 없게 하는 조건, 두 beam을 겹치고 경로를 맞추는 법</p>
+  <p class="lead">9장에서는 50:50 beam splitter에 양쪽에서 하나씩 들어온 두 photon이 늘 같은 출구로 함께 나가는 것을 본다. 그래서 한 경로의 delay를 scan하면 coincidence 수가 0 근처로 떨어진다: Hong-Ou-Mandel(HOM) dip. 두 photon이 polarization, 도착 시간, 방향, 색 모든 면에서 구별되지 않아야만 된다. 이 장은 거기까지 가는 이론이다: pair가 ±2.8°의 cone으로 나가도록 crystal을 기울이고(2.8°는 두 경로의 거울을 따로 놓을 만큼 벌어지면서, 2절의 grating이 그 방향을 표시할 수 있는 각이다), diffraction grating으로 그 방향을 표시하고, fringe가 없어질 때까지 두 beam을 겹치고, 두 경로 길이를 몇 µm까지 맞춘다. 이 주제의 실험은 9장 11절에 있다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: emission cone, Ronchi grating, 구별 불가능, near와 far field, 같은 경로, HOM 미리 보기, 그리고 실험이 있는 곳 (9장)" style="font-family: var(--sans);">
+      <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M22 74H70" stroke="#6b4fd8" stroke-width="3"/><path d="M70 74L118 54M70 74L118 94" stroke="#a01818" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① emission cone</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">±2.8° · 1절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="40" cy="74" r="4" fill="#6b4fd8"/><circle cx="56" cy="74" r="6" fill="#6b4fd8"/><circle cx="70" cy="74" r="8" fill="#6b4fd8"/><circle cx="84" cy="74" r="6" fill="#6b4fd8"/><circle cx="100" cy="74" r="4" fill="#6b4fd8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② Ronchi grating</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">±3 order · 2절</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="64" font-size="11" text-anchor="middle" fill="var(--ink)">polarization · 시간</text><text x="70" y="82" font-size="11" text-anchor="middle" fill="var(--ink)">방향 · 색</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 구별 불가능</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">3절</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><ellipse cx="70" cy="72" rx="34" ry="24" fill="#6b4fd8" opacity="0.5"/><path d="M50 52V92M60 50V94M70 48V96M80 50V94M90 52V92" stroke="var(--ink)" stroke-width="1" opacity="0.5"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ zero fringe</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">NF와 FF · 4절</text></g></a>
+      <a href="#s5"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 92Q24 48 34 92Q66 92 76 48Q86 92 118 92" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 같은 경로</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">5절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m8-arrow)"/><path d="M310 82H322" marker-end="url(#m8-arrow)"/><path d="M464 82H476" marker-end="url(#m8-arrow)"/><path d="M618 82H630" marker-end="url(#m8-arrow)"/></g>
+      <a href="#s6"><rect x="16" y="144" width="340" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="186" y="170" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">⑥ 왜 중요한가: r² + t² = 0</text><text x="186" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">HOM 미리 보기 · 6절</text></a>
+      <a href="ch09-hom-KR.html#s11"><rect x="370" y="144" width="394" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="567" y="170" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">실험: 9장 11절</text><text x="567" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">정렬과 경로 맞추기, 그다음 HOM dip</text></a>
+    </svg>
+  </div>
+</header>
+
+<div class="partdiv" id="part-theory"><p class="pt">이론</p><p class="ps">개념과 수식, 그리고 계산 예.</p></div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="emission cone"><span class="no">1</span>non-collinear SPDC: emission cone</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>7장에서는 pair가 pump 방향으로 나갔다. 서로 다른 거울로 보내려면 어떻게 ±2.8°로 나가게 할까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>non-collinear</dt><dd>signal과 idler가 pump에 대해 ±α 각도로, pump를 둘러싼 cone 위로 나간다.</dd>
+    <dt>α</dt><dd>cone의 half-angle. crystal 안에서 α<sub>in</sub>. 밖의 α<sub>out</sub>은 crystal 출구 면의 Snell 법칙 sin α<sub>out</sub> = n<sub>o</sub> sin α<sub>in</sub>으로 정해진다.</dd>
+    <dt>θ, θ<sub>pm</sub></dt><dd>θ = crystal 안에서 pump와 optic axis 사이 각(6장 6절). θ<sub>pm</sub> = 28.82°: collinear degenerate phase matching 각(7장 3절).</dd>
+    <dt>Δθ</dt><dd>θ − θ<sub>pm</sub>, crystal <b>안</b>에서 잰 각(7장의 Δθ는 밖에서 잰 각이었다). mount를 돌리는 각은 약 1.66 × Δθ(작은 각의 Snell 법칙).</dd>
+  </dl></div>
+<ol class="ladder" aria-label="cone의 half-angle을 한 줄씩" data-vars="k=1.3;a=0.03|k=2;a=0.5">
+<li id="e1-1"><span class="n">(1.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \vec k_p"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \vec k_s + \vec k_i"></span></span><span class="why"><span>phase matching(6장 5절, 7장 3절): 세 파동의 wave vector(momentum ħk)가 화살표처럼 맞아야 한다.</span></span></li>
+<li id="e1-2" data-chk-l="k*cos(a) + k*cos(a)" data-chk="k*cos(a) + k*cos(a) ;; 2*k*cos(a)"><span class="n">(1.2)</span><span class="l"><span class="mi" data-tex="\displaystyle k_p"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = k_{810}\cos\alpha_{\text{in}} + k_{810}\cos\alpha_{\text{in}} = 2k_{810}\cos\alpha_{\text{in}}"></span></span><span class="why"><span>degenerate라 |k<sub>s</sub>| = |k<sub>i</sub>| = k<sub>810</sub>이고, 두 photon이 pump 양쪽으로 같은 각 ±α<sub>in</sub>으로 나가 옆 방향 성분은 지워진다. pump 방향 성분만 남긴다.</span></span></li>
+<li id="e1-3"><span class="n">(1.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \dfrac{2\pi\,\Cv{n_e(\theta,405)}}{405\ \text{nm}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 2\cdot\dfrac{2\pi\,\Cr{n_o(810)}}{810\ \text{nm}}\cos\alpha_{\text{in}}"></span></span><span class="why"><span>k = 2πn/λ. pump는 e-ray(n<sub>e</sub>), signal과 idler는 o-ray(n<sub>o</sub>): 7장 3절의 Type I.</span></span></li>
+<li id="e1-4"><span class="n">(1.4)</span><span class="l"><span class="mi" data-tex="\displaystyle \cos\alpha_{\text{in}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{\Cv{n_e(\theta,405)}}{\Cr{n_o(810)}}"></span></span><span class="why"><span>2 × 405 nm = 810 nm이므로 양변의 2π/(405 nm)가 지워진다.</span></span></li>
+</ol>
+  <ul class="legend"><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> pump refractive index (θ가 크면 작아진다)</li><li><b class="c-fa">n<sub>o</sub>(810)</b> signal/idler refractive index</li></ul>
+  <p class="say">쉽게 말하면: momentum은 화살표처럼 더해져야 한다. collinear 각에서는 810 nm 화살표 두 개가 pump 방향으로 나란하다. crystal을 조금 더 기울이면(Δθ &gt; 0) pump의 k가 2k<sub>810</sub>보다 짧아져서, 두 화살표가 벌어져야 맞는다: photon이 cone 위로 나간다. 반대로 기울이면(Δθ &lt; 0) 810 + 810 nm pair는 어느 방향으로도 맞지 않고, 색이 다른 pair(예: 739 + 896 nm)만 pump 방향으로 나가 filter 밖에 떨어진다(7장 3절).</p>
+  <div class="calc">
+    <p class="h">예제: crystal 밖에서 α = 2.8°인 cone</p>
+    <div class="eq" data-tex="\Delta\theta = +0.363^\circ\ (\text{안}) \;\Rightarrow\; \alpha_{\text{in}} = 1.68^\circ,\ \ \alpha_{\text{out}} = 2.79^\circ"></div>
+    <div class="mean"><b>→ 뜻.</b> crystal 안에서 0.36°(mount로는 약 0.6°)만 기울여도 2.8° cone이 열린다. pair는 cone의 반대편으로 나온다: 한 photon이 위 거울로 가면 짝은 아래 거울로 간다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: collinear 각보다 조금 더 기울여 29.2°로 자른 crystal</p>
+    <div class="eq" data-tex="\begin{gathered} \theta_{\text{cut}} = 29.2^\circ = \theta_{pm} + 0.384^\circ \;\Rightarrow\; \text{수직 입사: } \cos\alpha_{\text{in}} = \frac{n_e(29.2^\circ,405)}{n_o(810)} = \frac{1.65951}{1.66026} \\ \Rightarrow\; \alpha_{\text{in}} = 1.725^\circ,\ \ \alpha_{\text{out}} = 2.864^\circ \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 여기서 optic axis는 면의 normal에서 29.2°, collinear 각 28.82°보다 0.38° 더 기울어 있다. 그래서 pump를 면에 수직으로 넣어도 cone이 이미 열려 있다: 밖에서 2.86°. 2.79° cone에는 안에서 −0.021°만 더, mount로는 약 −0.035°만 기울이면 된다: cone 맞추기는 수직 입사 근처의 fine-tuning이지 큰 회전이 아니다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δθ = 0: cone이 닫힌다(collinear, 7장).</li><li>α<sub>out</sub>가 2.8° 점선에 닿을 때까지 Δθ를 올린다: 약 +0.36°. 빈 점은 29.2°로 자른 crystal의 수직 입사다: +0.38°, 2.86°.</li><li>Δθ &lt; 0: degenerate pair가 전혀 없다(색이 다른 collinear pair만, 7장 3절).</li></ol></div>
+    <div class="ctl"><label>crystal 기울기 Δθ (안) <input type="range" id="i1d" min="-0.1" max="1" step="0.005" value="0.2"><output id="o1d"></output></label></div>
+    <canvas id="cv1" aria-label="pump, signal, idler의 momentum 화살표와 cone의 half-angle; crystal 기울기에 따른 밖의 cone 각"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> cos α<sub>in</sub> = n<sub>e</sub>(θ, 405)/n<sub>o</sub>(810). crystal 안에서 +0.36° 기울이면 2.8° cone이 열린다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Ronchi grating"><span class="no">2</span>Ronchi grating이 photon의 길을 표시한다</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>SPDC photon은 눈에 보이지 않는다. 보이지 않는 방향으로 거울과 collimator를 어떻게 겨눌까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>Ronchi grating</dt><dd>검은 줄과 투명한 줄이 같은 폭으로 번갈아 있는 grating. 여기서 쓰는 예: 40줄/mm, 주기 d = 25 µm, 투명한 폭 a = d/2.</dd>
+    <dt>order m</dt><dd>sin θ<sub>m</sub> = mλ/d 방향의 diffraction beam(5장 1절).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \sin\theta_m = \frac{m\,\lambda}{d}: \quad m = 3,\ \lambda = 405\ \text{nm},\ d = 25\ \mu\text{m} \;\Rightarrow\; \sin\theta_3 = 0.0486,\ \ \theta_3 = 2.79^\circ \\ \frac{I_m}{I_0} = \bigg(\frac{\sin(m\pi a/d)}{m\pi a/d}\bigg)^2, \qquad \frac{a}{d} = \frac12 \end{gathered}"></div>
+  <p class="say">쉽게 말하면: BBO 바로 뒤에 grating을 두면 pump 자체가 보이는 보라 beam 부채로 갈라진다. ±3 order는 SPDC cone과 같은 2.79°로 나간다. 모든 거울, beam splitter, 두 collimator를 이 두 보라 beam에 맞춘다. 그런 다음 grating을 빼면 보이지 않는 810 nm pair가 같은 길을 따라간다. 밝기 식에서 a/d = ½이면 짝수 m은 sin(mπ/2) = 0이라 사라진다.</p>
+  <div class="calc">
+    <p class="h">예제: 기준 beam은 얼마나 밝을까?</p>
+    <div class="eq" data-tex="\frac{I_{\pm1}}{I_0} = 0.405, \qquad \frac{I_{\pm2}}{I_0} = 0, \qquad \frac{I_{\pm3}}{I_0} = 0.045"></div>
+    <div class="mean"><b>→ 뜻.</b> ±3 order는 0 order의 4.5%다. 0 order는 pump의 25%(= (a/d)²)이므로 ±3 order beam 하나는 pump의 약 1.1%: pump가 20 mW면 약 0.2 mW로, 어둡지만 흰 card 위에서 눈으로 쉽게 따라간다. 1 m에서 둘은 9.7 cm 떨어진다. 먼저 grating을 pump에 수직으로 맞춘다(back reflection이 pump 위로 돌아오게). 수직이어야 +3과 −3 order가 같은 2.79°로 대칭이 된다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>40줄/mm, 405 nm: ±3 beam이 2.8° SPDC 점선 위에 온다.</li><li>20줄/mm: ±3 order는 1.39°뿐이다. 2.79°에 올 ±6 order는 짝수라 아예 없다.</li><li>810 nm로: 같은 grating이 810 nm를 다른 각도로 보낸다. pump만 쓴다.</li></ol></div>
+    <div class="ctl">
+      <label>grating <input type="range" id="i2N" min="20" max="80" step="1" value="40"><output id="o2N"></output></label>
+      <div class="seg" id="g2"><span>λ</span><button type="button" data-v="405" aria-pressed="true">405 nm</button><button type="button" data-v="810" aria-pressed="false">810 nm</button></div>
+    </div>
+    <canvas id="cv2" aria-label="부채처럼 퍼지는 Ronchi grating의 diffraction order, 2.8°의 SPDC cone 선, order마다의 세기"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> sin θ<sub>3</sub> = 3 × 405 nm / 25 µm = 0.0486 → θ<sub>3</sub> = 2.79°: grating의 ±3 order가 SPDC 방향을 그린다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="무엇이 같아야 하나"><span class="no">3</span>두 photon을 구별할 수 없게 하려면</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>HOM 효과는 beam splitter에서 두 photon이 똑같아야 한다. 어떤 점으로 아직 구별될 수 있고, 각각을 어떤 손잡이로 고칠까?</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>구별되는 점</th><th>손잡이</th><th>얼마나 정확히</th></tr></thead>
+    <tbody>
+      <tr><td><b>polarization</b></td><td>두 photon을 같은 polarization으로 두는 half-wave plate와 polarizer (Type I pair는 둘 다 H)</td><td>두 polarization 사이 각이 β면 mode 겹침 M(9장 1절)이 cos²β; 90°면 효과가 완전히 사라진다</td></tr>
+      <tr><td><b>도착 시간</b> (경로 길이)</td><td>delay line: translation stage 위의 거울 하나 (5절)</td><td>20 nm filter를 지난 810 nm photon의 ~33 µm coherence length에 비해 몇 µm</td></tr>
+      <tr><td><b>방향과 위치</b></td><td>steering 거울: 각 팔의 거울 두 개 가운데 beam splitter에서 먼 거울(가로·세로 손잡이)로 위치(near field), 가까운 거울로 각도(far field)를 맞춘다 (4절)</td><td>beam 안에 fringe가 없게</td></tr>
+      <tr><td><b>색</b> (spectrum)</td><td>두 팔에 같은 bandpass filter (예: 810 nm, 20 nm)</td><td>두 filter의 중심이 같은 810 nm (= 2 × 405 nm)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">쉽게 말하면: 어느 성질이든 photon이 어느 입구에서 왔는지 알려 주면, coincidence가 생기는 두 가지 경우(둘 다 반사, 둘 다 투과; 6절)가 더는 간섭하지 않는다. 줄마다 따로 맞춰야 하고, 4절과 5절의 정렬은 pair보다 훨씬 밝은 laser 빛으로 한다.</p>
+  <div class="calc">
+    <p class="h">예제: 작은 polarization 오차는 얼마나 손해인가?</p>
+    <div class="eq" data-tex="\begin{gathered} M_{\text{pol}} = \cos^2\beta: \\ \beta = 5^\circ \Rightarrow 0.992, \qquad \beta = 10^\circ \Rightarrow 0.970, \qquad \beta = 45^\circ \Rightarrow 0.5, \qquad \beta = 90^\circ \Rightarrow 0 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 겹침 M은 HOM dip의 깊이에 곱해진다(9장 1절). polarization이 몇 도 어긋나는 것은 손해가 작다; 45°면 dip이 절반, 90°(한 photon은 H, 다른 하나는 V)면 dip이 없다. 두 팔의 밝기가 달라도 photon이 구별되지는 않지만, coincidence를 잃어 dip이 보기 어려워진다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 같은 polarization, 같은 도착 시간, 같은 방향, 같은 spectrum. 각각 손잡이 하나.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="near field, far field, zero fringe"><span class="no">4</span>camera 위의 두 beam: near field, far field, zero fringe</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>beam splitter 뒤에서 두 beam은 하나여야 한다. 위치와 방향이 겹치는지 camera로 어떻게 알까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>NF</dt><dd><b>near field</b>. beam splitter 바로 뒤의 beam: <b>위치</b>(어긋남)를 보여 준다.</dd>
+    <dt>FF</dt><dd><b>far field</b>. beam splitter 뒤 lens(focal length f)의 focal plane: <b>방향</b>(각도)을 보여 준다. 각도 θ가 위치 fθ로 바뀐다.</dd>
+    <dt>zero fringe</dt><dd>두 beam이 정확히 나란함: fringe 없이 spot 전체가 함께 밝아지고 어두워진다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I(x) = I_1 + I_2 + 2\sqrt{I_1I_2}\cos\Big(\frac{2\pi}{\lambda}\,\Cr{\theta}\,x + \phi\Big) \;\Rightarrow\; \Lambda = \frac{\lambda}{\Cr{\theta}}"></div>
+  <ul class="legend"><li><b class="c-fa">θ</b> 두 beam 사이 각</li><li><b>Λ</b> fringe 간격</li><li><b>φ</b> 경로 phase (온도에 따라 흘러간다)</li></ul>
+  <p class="say">쉽게 말하면: camera에 보이는 두 beam은 grating의 ±3 order(2절)로 만든 405 nm 정렬 빛으로, 한 팔에 하나씩 가서 beam splitter에서 다시 만난다. 같은 laser 빛이라 서로 간섭한다(fringe가 안 보이면 5절처럼 경로 길이를 먼저 대충 맞춘다). 작은 각 θ로 만나는 두 beam은 간격 λ/θ의 곧은 fringe를 만든다. 각이 작을수록 fringe가 넓어지고, θ = 0이면 fringe 하나가 spot 전체를 채운다. beam splitter에서 먼 거울은 그곳에서 주로 beam을 옮기므로 그 거울로 near field camera의 spot을 겹치고(위치), beam splitter 가까운 거울은 주로 beam을 기울이므로 그 거울로 fringe를 없앤다(각도). 잘 맞으면 φ가 흘러갈 때 fringe가 옆으로 미끄러지지 않고 spot 전체가 깜박인다.</p>
+  <div class="calc">
+    <p class="h">예제: "zero fringe"는 얼마나 나란한가? (405 nm 정렬 beam)</p>
+    <div class="eq" data-tex="\theta = 1\ \text{mrad} \Rightarrow \Lambda = 0.41\ \text{mm}; \qquad \theta = 0.1\ \text{mrad} \Rightarrow \Lambda = 4.1\ \text{mm}\ (\text{beam보다 넓다})"></div>
+    <div class="mean"><b>→ 뜻.</b> ~2 mm spot 안의 fringe가 하나보다 적으려면 Λ = λ/θ가 2 mm보다 넓어야 한다: θ &lt; 0.2 mrad(0.01°). 거울 하나를 돌리면 위치와 각도가 함께 바뀌므로, 정렬할 때 near field와 zero fringe 단계를 번갈아 여러 번 되풀이한다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: 두 camera가 보는 것 (405 nm, beam 반지름 w = 1 mm, far field lens f = 200 mm)</p>
+    <div class="eq" data-tex="\begin{gathered} \text{어긋남 } 0.5\ \text{mm}:\ \ \text{NF: } 0.5\ \text{mm 떨어진 spot 두 개}, \qquad \text{FF: spot이 그대로 겹친다} \\ \text{기울기 } \theta = 0.2\ \text{mrad}:\ \ \text{FF 이동 } f\theta = 40\ \mu\text{m} \ \text{vs spot 반지름 } \frac{\lambda f}{\pi w} = 26\ \mu\text{m}, \qquad \Lambda = \frac{\lambda}{\theta} = 2.0\ \text{mm} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> camera마다 답하는 질문이 하나다. near field의 spot 위치는 어긋남을 보여 주지만 기울기는 거의 못 보여 준다(기울기는 겹친 곳의 fringe로 보인다). far field는 기울기를 보여 주지만(spot 두 개가 반지름의 1.5배만큼 떨어짐) 어긋남은 못 본다. lens가 각도를 위치로 바꾸기 때문이다. spot 반지름 λf/(πw)는 1장 6절의 지름 4λf/(πD)에 D = 2w를 넣고 반으로 나눈 값이다. 0.2 mrad이면 2 mm spot에 fringe가 꼭 하나(Λ = 2.0 mm): zero fringe는 이보다 작은 각이다. φ가 흘러가도 가만히 있는 pattern(lens나 filter의 먼지가 만든 고리 등)은 정렬 fringe가 아니다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>기울기 x = 1 mrad: near field에 세로 fringe, far field에 점 두 개.</li><li>기울기를 0으로: far field 점이 합쳐지고 fringe가 하나로 열린다.</li><li>기울기 x를 다시 1 mrad로, 어긋남 x = 0.8 mm: near field에 spot 두 개, 겹친 곳에만 fringe.</li><li><b>drift</b>: 기울어 있으면 fringe가 미끄러지고, 나란하면 spot이 깜박인다.</li></ol></div>
+    <div class="ctl">
+      <label>기울기 x <input type="range" id="i4tx" min="-2" max="2" step="0.05" value="1"><output id="o4tx"></output></label>
+      <label>기울기 y <input type="range" id="i4ty" min="-2" max="2" step="0.05" value="0"><output id="o4ty"></output></label>
+      <label>어긋남 x <input type="range" id="i4ox" min="-1.5" max="1.5" step="0.05" value="0"><output id="o4ox"></output></label>
+      <button type="button" id="b4drift" aria-pressed="false">drift</button>
+    </div>
+    <canvas id="cv4" aria-label="겹친 두 beam의 near field camera 화면 모의와 점 두 개의 far field 화면"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> near field = 위치 (beam splitter에서 먼 거울). far field와 fringe = 각도 (beam splitter 가까운 거울). zero fringe: Λ = λ/θ가 beam보다 넓다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="같은 경로: threshold 위/아래"><span class="no">5</span>같은 경로 길이: threshold 위와 아래의 laser</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>crystal에서 beam splitter까지 두 경로는 각각 수십 cm다. 어떻게 몇 µm까지 같게 할까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>coherence length</dt><dd>spectrum 폭 Δλ인 빛에서 fringe가 사라지는 경로 차, l<sub>c</sub> ≈ λ²/Δλ. 6장의 SHG coherence length π/|Δk|와는 다른 양이다.</dd>
+    <dt>revival</dt><dd>laser에 같은 간격의 mode가 여러 개 있으면 경로 차 2nL마다 fringe가 돌아오는 것(5장 7절).</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} V(\Delta) = \frac{\big|\sum_k I_k\,e^{\,i2\pi\Delta/\lambda_k}\big|}{\sum_k I_k} \\ \text{multimode: } \Delta = 2nL \text{마다 revival}, \qquad \text{broadband: } l_c \approx \frac{\lambda^2}{\Delta\lambda} \end{gathered}"></div>
+  <ul class="legend"><li><b>Δ</b> 두 팔의 경로 차(= 2 × stage 이동)</li><li><b>I<sub>k</sub>, λ<sub>k</sub></b> mode k의 세기와 wavelength</li><li><b>V</b> fringe visibility(2장 2절)</li><li><b>n, L</b> diode chip의 index와 cavity 길이: 2nL = 한 번 왕복하는 optical 길이(5장 4절)</li><li><b>Δλ<sub>mode</sub>, Δλ, δλ</b> mode 간격, spectrum 전체 폭, mode 선 하나의 폭</li></ul>
+  <p class="say">쉽게 말하면: 2장과 5장의 생각과 같다. threshold(5장 5절) 위에서 보라 diode는 Δλ<sub>mode</sub> = λ²/(2nL) 간격의 mode가 몇 개 있어서 경로 2nL마다 fringe가 돌아온다: 어느 revival이 진짜 0인지 알려 주지 못한다. threshold 아래의 spectrum은 넓지만(Δλ ≈ 2 nm) 여전히 같은 cavity mode의 comb이고, 다만 각 선이 넓어졌다(폭 δλ). 넓은 envelope 때문에 fringe가 보이는 구간은 좁고(경로로 ~82 µm), 넓은 선 때문에 revival이 약해진다: fringe는 두 경로가 같은 stage 위치 한 곳에서 가장 세고, 양쪽으로 revival 하나만큼 떨어진 곳에서는 약하게만 보인다. 가장 센 곳을 같은 경로(0)로 삼은 뒤, grating을 빼고 diode 전류를 threshold 위로 올리고 810 nm filter를 넣어 SPDC로 바꾼다.</p>
+  <div class="calc">
+    <p class="h">예제: nL = 1.2 mm인 405 nm diode laser (5장의 cavity와 비슷하다)</p>
+    <div class="eq" data-tex="\Delta\lambda_{\text{mode}} = \frac{(405\ \text{nm})^2}{2\times1.2\ \text{mm}} = 0.068\ \text{nm}, \qquad \text{revival: 경로 } 2nL = 2.4\ \text{mm}\ (\text{stage } 1.2\ \text{mm})"></div>
+    <div class="mean"><b>→ 뜻.</b> delay 거울이 beam을 되돌리면 거울을 x 움직일 때 경로가 2x 바뀌므로, fringe는 stage가 1.2 mm 움직일 때마다 돌아온다. threshold 아래의 ~2 nm 폭 spectrum은 l<sub>c</sub> ≈ (405 nm)²/(2 nm) ≈ 82 µm: 세고 좁은 peak 하나.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: threshold 아래의 revival은 얼마나 약한가?</p>
+<ol class="ladder" aria-label="revival의 visibility를 한 줄씩" data-vars="dl=0.03e-9;D=2.4e-3;lam=405e-9;c=3e8|dl=1e-10;D=1e-3;lam=8e-7;c=2.5e8">
+<li id="e5-1"><span class="n">(5.1)</span><span class="l"><span class="mi" data-tex="\displaystyle V_{\text{revival}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = e^{-\pi\,\delta\nu\,\tau}"></span></span><span class="why"><span>revival 자리에서는 mode들의 phase가 다시 맞으므로, 남는 것은 mode 선 하나의 coherence다. 폭 δν인 Lorentzian 선의 coherence는 delay τ에서 이렇게 지수로 준다(Lorentzian의 Fourier transform).</span></span></li>
+<li id="e5-2" data-chk-l="(c*dl/lam**2)*(D/c)" data-chk="(c*dl/lam**2)*(D/c) ;; dl*D/lam**2"><span class="n">(5.2)</span><span class="l"><span class="mi" data-tex="\displaystyle \delta\nu\,\tau"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{c\,\delta\lambda}{\lambda^2}\cdot\dfrac{\Delta}{c} = \dfrac{\delta\lambda\,\Delta}{\lambda^2}"></span></span><span class="why"><span>δν = cδλ/λ²(wavelength 폭을 frequency 폭으로), τ = Δ/c(경로 차를 시간으로).</span></span></li>
+<li id="e5-3" data-chk-l="exp(-pi*dl*D/lam**2)" data-chk="exp(-pi*dl*D/lam**2)"><span class="n">(5.3)</span><span class="l"><span class="mi" data-tex="\displaystyle V_{\text{revival}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = e^{-\pi\,\delta\lambda\,\Delta/\lambda^2}"></span></span><span class="why"><span>(5.2)를 (5.1)에 넣는다.</span></span></li>
+<li id="e5-4" data-chk-l="exp(-pi*0.03e-9*2.4e-3/(405e-9)**2)" data-chk="exp(-pi*0.03e-9*2.4e-3/(405e-9)**2) ;; 0.25"><span class="n">(5.4)</span><span class="l"><span class="mi" data-tex="\displaystyle V(\text{경로 } 2.4\ \text{mm})"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = e^{-\pi\times0.03\ \text{nm}\times2.4\ \text{mm}/(405\ \text{nm})^2} \approx 0.25"></span></span><span class="why"><span>첫 revival(stage ±1.2 mm). 선의 폭은 예로 δλ = 0.03 nm라 하자(diode와 전류에 따라 다르다; 아래 slider로 바꿔 보자).</span></span></li>
+<li id="e5-5" data-chk-l="exp(-pi*0.03e-9*4.8e-3/(405e-9)**2)" data-chk="0.06"><span class="n">(5.5)</span><span class="l"><span class="mi" data-tex="\displaystyle V(\text{경로 } 4.8\ \text{mm})"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.06"></span></span><span class="why"><span>둘째 revival(stage ±2.4 mm).</span></span></li>
+</ol>
+    <div class="mean"><b>→ 뜻.</b> threshold 아래에서 cavity mode 하나하나는 넓은 선이고, 폭 0.03 nm인 선 하나는 경로 λ²/(πδλ) ≈ 1.7 mm 동안만 coherent하다. 그래서 revival은 사라지지 않고 갈수록 약해진다. 따라서 가장 센 fringe가 같은 경로를 알려 준다. 그 근처를 수십 µm 간격으로 scan하면 두 경로를 그 간격 안으로 맞출 수 있다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: stage 간격은 얼마나 촘촘해야 하나? (810 nm에서 20 nm filter를 지난 SPDC, 경로 = 2 × stage)</p>
+    <div class="eq" data-tex="\begin{gathered} l_c = \frac{(810\ \text{nm})^2}{20\ \text{nm}} \approx 33\ \mu\text{m}\ (\text{경로}), \qquad \text{HOM dip FWHM} \approx 0.441\,l_c \approx 14.5\ \mu\text{m}\ (\text{경로}),\ 7.2\ \mu\text{m}\ (\text{stage}) \\ \text{간격 } 2\ \mu\text{m} \to \text{경로 } 4\ \mu\text{m}:\ \ \frac{33\ \mu\text{m}}{4\ \mu\text{m}} \approx 8\ (l_c \text{ 안의 점}),\ \ \frac{14.5\ \mu\text{m}}{4\ \mu\text{m}} \approx 3.6\ (\text{dip 안의 점}) \\ \text{간격 } 10\ \mu\text{m} \to \text{경로 } 20\ \mu\text{m} > 14.5\ \mu\text{m}:\ \text{dip 안에 점 1개 미만} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 0.441은 spectrum이 Gaussian 모양일 때의 값이다(9장 8절). filter 투과 spectrum이 사각형에 가까우면 0.60 l<sub>c</sub> ≈ 20 µm이다. 어느 쪽이든 dip 폭은 경로 15–20 µm이고 결론은 같다. HOM dip(9장 4절)은 coherence length보다 좁아서, 점 여러 개로 보려면 stage를 몇 µm씩 움직여야 한다. 수십 µm 간격의 찾기는 두 경로를 간격 하나 정도까지만 맞춘다. 10 µm 한 걸음은 경로를 dip 폭 전체보다 많이 바꾸므로 dip을 건너뛸 수 있다. 거친 찾기로 구간을 찾고, 그 근처를 촘촘히 움직여 dip을 찾는다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>threshold 위</b>: stage를 움직이면 0, ±1.2 mm, …에서 visibility가 높다.</li><li><b>threshold 아래</b>: 같은 경로에서 센 peak 하나, ±1.2 mm에서 약한 revival. line width(slider)가 넓을수록 revival이 약하다.</li><li><b>SPDC, 20 nm filter</b>: HOM dip 미리 보기. 폭이 경로로 ~15 µm(stage ~7 µm)인 dip이 나타날 곳이다(9장). ±0.1 mm로 확대해 보자.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g5"><span>빛</span><button type="button" data-v="above" aria-pressed="true">threshold 위 laser</button><button type="button" data-v="below" aria-pressed="false">threshold 아래</button><button type="button" data-v="spdc" aria-pressed="false">SPDC, 20 nm</button></div>
+      <label>stage x <input type="range" id="i5x" min="-1.5" max="1.5" step="0.002" value="0.2"><output id="o5x"></output></label>
+      <label>threshold 아래 line width δλ <input type="range" id="i5w" min="0.005" max="0.08" step="0.001" value="0.03"><output id="o5w"></output></label>
+      <div class="seg" id="g5z"><span>확대</span><button type="button" data-v="wide" aria-pressed="true">±1.5 mm</button><button type="button" data-v="near" aria-pressed="false">±0.1 mm</button></div>
+    </div>
+    <canvas id="cv5" aria-label="고른 빛의 stage 위치에 따른 fringe visibility(SPDC는 HOM dip 미리 보기)와 지금 위치의 camera fringe"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="note">Model: threshold 위는 0.068 nm 간격 mode 5개(nL = 1.2 mm), threshold 아래는 같은 comb에 2 nm envelope과 폭 δλ인 선, SPDC는 20 nm filter를 지난 pair의 HOM dip 미리 보기(Gaussian, FWHM 0.441 l<sub>c</sub>). 경로 차 = 2 × stage 이동.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> threshold 위 laser: 2nL마다 똑같이 센 fringe, 0을 찾는 데는 쓸모없다. threshold 아래: 가장 센 fringe가 같은 경로를 알려 준다. revival은 더 약하다.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="왜: r² + t² = 0"><span class="no">6</span>왜 이렇게 조심하나: HOM dip 미리 보기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>똑같은 photon 두 개가 50:50 beam splitter에 양쪽에서 하나씩 들어온다. 서로 다른 출구로 나가는 길은 몇 가지이고, 왜 그 확률이 0이 되나?</p></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 190" role="img" aria-label="두 photon이 beam splitter를 떠나는 방법; coincidence가 되는 두 방법이 상쇄된다" style="font-family: var(--sans);">
+      <g transform="translate(20,20)"><rect width="170" height="130" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 25L140 105" stroke="var(--muted)" stroke-width="3"/><path d="M85 10V60M85 60H160" stroke="#a01818" stroke-width="2"/><path d="M10 65H85M85 65V120" stroke="#a01818" stroke-width="2" stroke-dasharray="5 3"/><text x="85" y="145" font-size="11" text-anchor="middle" fill="var(--ink)">둘 다 반사: r·r</text></g>
+      <g transform="translate(210,20)"><rect width="170" height="130" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 25L140 105" stroke="var(--muted)" stroke-width="3"/><path d="M85 10V120" stroke="#a01818" stroke-width="2"/><path d="M10 65H160" stroke="#a01818" stroke-width="2" stroke-dasharray="5 3"/><text x="85" y="145" font-size="11" text-anchor="middle" fill="var(--ink)">둘 다 투과: t·t</text></g>
+      <text x="395" y="90" font-size="22" text-anchor="middle" fill="var(--ink)">→</text>
+      <g transform="translate(420,30)"><rect width="340" height="110" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="170" y="34" font-size="13" text-anchor="middle" fill="var(--ink)" font-weight="700">coincidence amplitude = r² + t²</text><text x="170" y="60" font-size="12" text-anchor="middle" fill="var(--ink)">r = i/√2, t = 1/√2 ⇒ −½ + ½ = 0</text><text x="170" y="86" font-size="11" text-anchor="middle" fill="var(--muted)">두 그림이 정말 같은 사건일 때만</text></g>
+    </svg>
+  </div>
+  <p class="say">쉽게 말하면: coincidence는 두 가지로 생긴다. 둘 다 반사되거나 둘 다 투과되거나. 똑같은 photon이면 두 그림이 같은 최종 상태라서 amplitude가 더해지고, beam splitter 반사의 90° phase(3장) 때문에 상쇄된다. 3절의 무엇이든 photon에 label을 붙이면 두 그림이 다른 사건이 되어 확률이 더해진다: |r·r|² + |t·t|² = ¼ + ¼ = ½, coincidence가 반으로 돌아온다. 9장에서 이것을 측정한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> r² + t² = 0은 구별할 수 없는 photon에서만. 이 장의 모든 정렬 단계가 그 0을 지킨다.</p>
+</section>
+
+<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="생각해 볼 질문"><span class="no">7</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>Ronchi grating에서 짝수 order는 왜 없나? 투명한 부분이 25%인 grating이면 어떻게 될까?</li>
+    <li>SPDC photon은 810 nm인데 grating은 405 nm 빛으로 정렬한다. 왜 810 nm의 ±1 order가 아니라 405 nm의 ±3 order가 photon 경로를 표시하나?</li>
+    <li>보라 빛으로 2 mm spot 안에 fringe 5개가 보인다. 두 beam 사이 각은? 어느 거울을 조정하나?</li>
+    <li>threshold 위의 laser는 왜 같은 경로 위치를 알려 주지 못하나? 엉뚱한 revival에 맞추면 어떻게 될까?</li>
+    <li>한 팔의 half-wave plate(λ/2; 4장 3절: 판을 φ 돌리면 polarization이 2φ 돈다)를 45° 돌리면 구별 불가능성은(그리고 9장의 dip은) 어떻게 되나?</li>
+    <li>같은 경로가 되는 stage 위치를 두 번 찾았더니 10 µm 다르다. 이것은 큰가? 20 nm filter를 지난 SPDC photon의 coherence length와 HOM dip 폭과 비교하자 (경로 = 2 × stage, 5절).</li>
+  </ol>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="정리와 약자 사전"><span class="no">8</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
+    <tbody>
+      <tr><td>cone</td><td>cos α<sub>in</sub> = n<sub>e</sub>(θ, 405)/n<sub>o</sub>(810)</td><td>안에서 +0.36° 기울기 → 밖 2.8°</td></tr>
+      <tr><td>grating</td><td>sin θ<sub>m</sub> = mλ/d</td><td>3 × 405 nm / 25 µm → 2.79°</td></tr>
+      <tr><td>order 밝기</td><td>[sin(mπa/d)/(mπa/d)]², a/d = ½</td><td>±3: 0 order의 4.5%</td></tr>
+      <tr><td>fringe</td><td>Λ = λ/θ</td><td>1 mrad → 0.41 mm</td></tr>
+      <tr><td>revival</td><td>경로 2nL마다</td><td>stage ~1.2 mm</td></tr>
+      <tr><td>coherence</td><td>l<sub>c</sub> = λ²/Δλ</td><td>SPDC + 20 nm filter: 33 µm</td></tr>
+      <tr><td>far field</td><td>spot 이동 fθ</td><td>0.2 mrad, f = 200 mm → 40 µm</td></tr>
+      <tr><td>stage 간격</td><td>경로 = 2 × 간격; dip FWHM ≈ 0.441 l<sub>c</sub> (Gaussian spectrum)</td><td>2 µm 간격: 33 µm 안에 점 ~8개</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>FF, NF</dt><dd>far field, near field.</dd>
+    <dt>FWHM</dt><dd>full width at half maximum.</dd>
+    <dt>HOM</dt><dd>Hong-Ou-Mandel (두 photon interference, 1987).</dd>
+    <dt>SPDC</dt><dd>spontaneous parametric down-conversion.</dd>
+  </dl></div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch08.js"></script>
+</body>
+</html>

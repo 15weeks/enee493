@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 10장 · Entanglement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="10" data-base="ch10-entanglement">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 10장 · PART II</p>
+  <h1>Entanglement</h1>
+  <p class="topic">Bell state, 회전한 basis의 ψ⁻, polarization correlation, classical model과 미리 정해진 polarization model, CHSH 부등식과 CHSH 값 S</p>
+  <p class="lead">HOM pair의 한 photon의 polarization을 V로 돌리면(9장 7절) dip이 사라진다. 이제 detector마다 앞에 polarizer를 둔다: delay 0에서 두 photon이 서로 다른 출구로 하나씩 나가면, 그 pair는 entangled state ψ⁻에 있다. photon 하나하나는 완전히 무작위인데, 두 polarizer를 같은 각도에 두면 어느 각도든 결과가 늘 반대다. 이 장에서는 그 correlation을 fringe visibility 두 개로 나타내고 CHSH 값 S로 바꾼다. local hidden variable 이론으로는 |S|가 2를 넘을 수 없고, ψ⁻는 |S| = 2√2까지 간다. 2절은 ψ⁻를 회전한 basis로 써서 correlation을 유도하고, 5절은 classical 파동도, 미리 정해진 polarization pair도 두 fringe를 함께 만들 수 없음을 보인다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 144" role="img" aria-label="이 장의 지도: Bell state, delay 0에서 ψ⁻ 만들기, correlation fringe, hidden variable과 CHSH, visibility로 S" style="font-family: var(--sans);">
+      <defs><marker id="m10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="70" y="74" font-size="14" text-anchor="middle" fill="var(--ink)">(|HV⟩ − |VH⟩)/√2</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① Bell state</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">1–2절</text></g></a>
+      <a href="#s3"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M18 60H56Q64 60 70 90Q76 60 84 60H122" fill="none" stroke="var(--fa)" stroke-width="2"/><path d="M18 80H56Q64 80 70 46Q76 80 84 80H122" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② delay 0의 ψ⁻</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">splitter · 3절</text></g></a>
+      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M18 74Q44 48 70 74T122 74" fill="none" stroke="var(--sig)" stroke-width="2"/><path d="M18 56Q44 82 70 56T122 56" fill="none" stroke="var(--vio)" stroke-width="2"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ correlation</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">V₀, V₄₅ · 4–5절</text></g></a>
+      <a href="#s6"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="70" y="70" font-size="18" font-weight="700" text-anchor="middle" fill="var(--ink)">|S| ≤ 2</text><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ hidden variable</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">CHSH · 6–7절</text></g></a>
+      <a href="#s8"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="66" y="70" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">√2(V₀ + V₄₅)</text><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Bell 위반?</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">8–9절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m10a)"/><path d="M310 82H322" marker-end="url(#m10a)"/><path d="M464 82H476" marker-end="url(#m10a)"/><path d="M618 82H630" marker-end="url(#m10a)"/></g>
+    </svg>
+  </div>
+</header>
+
+<div class="partdiv" id="part-theory"><p class="pt">이론</p><p class="ps">개념과 수식, 그리고 계산 예.</p></div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="두 qubit, Bell state"><span class="no">1</span>두 qubit과 Bell state</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>photon 두 개의 상태는 어떻게 쓸까? 무엇이 상태를 "entangled" 상태로 만들까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>|HV⟩</dt><dd>photon 1은 H, photon 2는 V: |H⟩₁ ⊗ |V⟩₂ (tensor product, component 4개인 vector).</dd>
+    <dt>Bell state</dt><dd><b>maximally entangled</b> 두 qubit 상태 네 개 ψ<sup>±</sup>, φ<sup>±</sup>: photon 하나만 보면 어느 polarization 각에서나 50/50이다.</dd>
+    <dt>|θ⟩</dt><dd>각 θ의 linear polarization: cos θ|H⟩ + sin θ|V⟩ (4장). |θ<sup>⊥</sup>⟩는 θ + 90°. D = +45°, A = −45°.</dd>
+    <dt>같음, E</dt><dd>두 photon이 모두 지나가거나 모두 막히면 "같음", 하나만 지나가면 "다름". <b>correlation</b> E = P(같음) − P(다름): +1이면 늘 같고, −1이면 늘 반대, 0이면 관계가 없다.</dd>
+    <dt>mixed state</dt><dd>pair마다 HV나 VH가 동전 던지기로 정해지는 상태. 두 가능성의 superposition이 아니다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="|\psi^\pm\rangle = \frac{|HV\rangle \pm |VH\rangle}{\sqrt2}, \qquad |\phi^\pm\rangle = \frac{|HH\rangle \pm |VV\rangle}{\sqrt2}, \qquad P(\theta,\varphi) = \big|\langle\theta\,\varphi|\psi\rangle\big|^2"></div>
+  <p class="say">쉽게 말하면: |HV⟩ 같은 product state는 photon마다 자기 polarization이 있다. entangled state는 그렇게 나눌 수 없다: ψ⁻에서는 어느 photon도 자기 polarization이 없다(하나만 보면 어느 각도에서든 반반). 그런데 함께 측정하면 늘 반대다. ψ⁻는 어느 basis에서 봐도 모양이 같아서 "반대"가 H/V에서도, D/A에서도, 어느 θ에서도 성립한다(2절). linear polarization만 보면 φ⁺도 모양이 같지만(늘 "같음"), circular(R/L)까지 어느 basis에서나 같은 꼴인 것은 ψ⁻뿐이다.</p>
+  <div class="calc">
+    <p class="h">예제: photon 둘을 component 4개인 vector 하나로</p>
+    <div class="eq" data-tex="\begin{gathered} |H\rangle = \begin{pmatrix}1\\0\end{pmatrix},\ \ |V\rangle = \begin{pmatrix}0\\1\end{pmatrix}, \qquad \begin{pmatrix}a\\b\end{pmatrix}\otimes\begin{pmatrix}c\\d\end{pmatrix} = \begin{pmatrix}ac\\ad\\bc\\bd\end{pmatrix} \\ |HV\rangle = \begin{pmatrix}0\\1\\0\\0\end{pmatrix}, \qquad |\psi^-\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}0\\1\\-1\\0\end{pmatrix}: \quad c_1c_4 - c_2c_3 = 0\cdot0 - \tfrac{1}{\sqrt2}\cdot\big(-\tfrac{1}{\sqrt2}\big) = \tfrac12 \neq 0 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 네 곱 |HH⟩, |HV⟩, |VH⟩, |VV⟩는 4차원 공간의 단위 vector이고, 두 photon의 polarization 상태는 모두 이들의 조합 (c₁, c₂, c₃, c₄)이다. Bell state 넷, φ<sup>±</sup> = (1, 0, 0, ±1)/√2와 ψ<sup>±</sup> = (0, 1, ±1, 0)/√2는 같은 공간의 또 다른 basis다. product state (a, b) ⊗ (c, d)는 늘 c₁c₄ = ac·bd = ad·bc = c₂c₃이다. ψ⁻는 그 차이가 ½이라 "photon 1의 polarization × photon 2의 polarization"으로 나눌 수 없다: entangled 상태다. |D⟩ ⊗ |H⟩ = (1, 0, 1, 0)/√2는 차이가 0이다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: 두 polarizer를 모두 45°(D)에 두고 측정한 ψ⁻</p>
+    <div class="eq" data-tex="\begin{gathered} \langle DD| = \tfrac12\,(1,\ 1,\ 1,\ 1), \qquad \langle DA| = \tfrac12\,(1,\ -1,\ 1,\ -1) \\ \langle DD|\psi^-\rangle = \tfrac12\cdot\tfrac{1}{\sqrt2}\,(0 + 1 - 1 + 0) = 0 \;\Rightarrow\; P(D,D) = 0 \\ \langle DA|\psi^-\rangle = \tfrac12\cdot\tfrac{1}{\sqrt2}\,(0 - 1 - 1 + 0) = -\tfrac{1}{\sqrt2} \;\Rightarrow\; P(D,A) = \tfrac12 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> D = (1, 1)/√2, A = (1, −1)/√2를 위의 곱 규칙에 넣었다. 같은 계산을 네 항 모두에 하면 ψ⁻ = (|AD⟩ − |DA⟩)/√2: H → D, V → A로 바꾼 꼴 (|DA⟩ − |AD⟩)/√2의 −1배다. 전체에 곱한 −1은 어떤 확률도 바꾸지 않는다. HV나 VH를 반반으로 내는 (entanglement 없는) mixed state면 P(D,D) = ¼이지 0이 아니다. 4절의 D/A fringe가 그 차이를 보여 준다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>ψ⁻, θ = φ: 어느 각도든 P(같음) = 0.</li><li>mixed state (HV나 VH, 반반): θ = φ = 0에서는 완벽, θ = φ = 45°에서는 반반.</li><li>한 photon만 보면 늘 50%.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g1"><span>상태</span><button type="button" data-v="psim" aria-pressed="true">ψ⁻</button><button type="button" data-v="psip" aria-pressed="false">ψ⁺</button><button type="button" data-v="phip" aria-pressed="false">φ⁺</button><button type="button" data-v="mix" aria-pressed="false">HV/VH mixed</button><button type="button" data-v="hv" aria-pressed="false">|HV⟩</button></div>
+      <label>θ (photon 1) <input type="range" id="i1t" min="0" max="180" step="1" value="0"><output id="o1t"></output></label>
+      <label>φ (photon 2) <input type="range" id="i1f" min="0" max="180" step="1" value="0"><output id="o1f"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="두 analyzer 결과의 joint 확률 2×2 표, 한쪽 확률, correlation E"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> ψ⁻ = (|HV⟩ − |VH⟩)/√2: photon 하나는 무작위, 두 analyzer가 같은 각이면 어느 basis에서나 늘 반대.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="회전한 basis의 ψ⁻"><span class="no">2</span>어느 basis에서나 ψ⁻: E(θ, φ) = −cos 2(θ − φ) 유도</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>1절은 두 analyzer의 각이 같으면 ψ⁻가 늘 반대라고 했다. 각이 다르면 correlation E는 얼마이고, 왜 어느 basis에서나 같은 꼴일까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>|θ⟩, |θ<sup>⊥</sup>⟩</dt><dd>각 θ와 θ + 90°의 polarization: cos θ|H⟩ + sin θ|V⟩, −sin θ|H⟩ + cos θ|V⟩.</dd>
+    <dt>E(θ, φ)</dt><dd>correlation (1절). "같음"은 (θ, φ)나 (θ<sup>⊥</sup>, φ<sup>⊥</sup>)로 측정된 경우다.</dd>
+    <dt>₁⟨m|ψ⟩</dt><dd><b>부분 projection</b>: photon 1이 상태 m으로 측정된 뒤 photon 2에 남는 것. 길이의 제곱이 m의 확률이고, 길이로 나누면 photon 2의 새 상태다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{pmatrix} |\theta\rangle \\ |\theta^\perp\rangle \end{pmatrix} = \begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix} \begin{pmatrix} |H\rangle \\ |V\rangle \end{pmatrix} \;\Rightarrow\; |H\rangle = \cos\theta\,|\theta\rangle - \sin\theta\,|\theta^\perp\rangle, \quad |V\rangle = \sin\theta\,|\theta\rangle + \cos\theta\,|\theta^\perp\rangle"></div>
+  <ol class="ladder" aria-label="ψ⁻를 회전한 basis로, 한 줄씩" data-vars="t=0.3;f=0.9|t=1.1;f=0.2">
+<li id="e2-1"><span class="n">(2.1)</span><span class="l"><span class="mi" data-tex="\displaystyle |H\rangle_1|V\rangle_2"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \cos\theta\sin\varphi\,|\theta\varphi\rangle + \cos\theta\cos\varphi\,|\theta\varphi^\perp\rangle - \sin\theta\sin\varphi\,|\theta^\perp\varphi\rangle - \sin\theta\cos\varphi\,|\theta^\perp\varphi^\perp\rangle"></span></span><span class="why"><span>위 식의 |H⟩를 photon 1(각 θ)에, |V⟩를 photon 2(각 φ)에 넣고 곱을 푼다.</span></span></li>
+<li id="e2-2"><span class="n">(2.2)</span><span class="l"><span class="mi" data-tex="\displaystyle |V\rangle_1|H\rangle_2"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \sin\theta\cos\varphi\,|\theta\varphi\rangle - \sin\theta\sin\varphi\,|\theta\varphi^\perp\rangle + \cos\theta\cos\varphi\,|\theta^\perp\varphi\rangle - \cos\theta\sin\varphi\,|\theta^\perp\varphi^\perp\rangle"></span></span><span class="why"><span>같은 방법, 두 photon의 자리만 바꾼다.</span></span></li>
+<li id="e2-3" data-chk-l="cos(t)*sin(f) - sin(t)*cos(f)" data-chk="cos(t)*sin(f) - sin(t)*cos(f) ;; sin(f-t)"><span class="n">(2.3)</span><span class="l"><span class="mi" data-tex="\displaystyle |\theta\varphi\rangle,\ |\theta^\perp\varphi^\perp\rangle\text{의 coefficient}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \cos\theta\sin\varphi - \sin\theta\cos\varphi = \Cb{\sin(\varphi-\theta)}"></span></span><span class="why"><span>|ψ⁻⟩ = [(2.1) − (2.2)]/√2이므로 같은 상태의 coefficient끼리 뺀다. |θ⊥φ⊥⟩도 −sin θ cos φ + cos θ sin φ로 같다. sin(a − b) = sin a cos b − cos a sin b.</span></span></li>
+<li id="e2-4" data-chk-l="cos(t)*cos(f) + sin(t)*sin(f)" data-chk="cos(t)*cos(f) + sin(t)*sin(f) ;; cos(t-f)"><span class="n">(2.4)</span><span class="l"><span class="mi" data-tex="\displaystyle |\theta\varphi^\perp\rangle\text{의 coefficient}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \cos\theta\cos\varphi + \sin\theta\sin\varphi = \Co{\cos(\theta-\varphi)}"></span></span><span class="why"><span>같은 방법. |θ⊥φ⟩의 coefficient는 −sin θ sin φ − cos θ cos φ = −cos(θ − φ). cos(a − b) = cos a cos b + sin a sin b.</span></span></li>
+<li id="e2-5"><span class="n">(2.5)</span><span class="l"><span class="mi" data-tex="\displaystyle |\psi^-\rangle"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \tfrac{1}{\sqrt2}\Big[\Cb{\sin(\varphi-\theta)}\,|\theta\varphi\rangle + \Co{\cos(\theta-\varphi)}\,|\theta\varphi^\perp\rangle - \Co{\cos(\theta-\varphi)}\,|\theta^\perp\varphi\rangle + \Cb{\sin(\varphi-\theta)}\,|\theta^\perp\varphi^\perp\rangle\Big]"></span></span><span class="why"><span>(2.3), (2.4)를 모은다. coefficient에는 각의 차이 θ − φ만 남는다.</span></span></li>
+<li id="e2-6" data-chk-l="sin(f-t)**2/2 + sin(f-t)**2/2" data-chk="sin(f-t)**2/2 + sin(f-t)**2/2 ;; sin(t-f)**2"><span class="n">(2.6)</span><span class="l"><span class="mi" data-tex="\displaystyle P(\theta,\varphi) + P(\theta^\perp,\varphi^\perp)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \tfrac12\sin^2(\varphi-\theta) + \tfrac12\sin^2(\varphi-\theta) = \sin^2(\theta-\varphi)"></span></span><span class="why"><span>Born rule(4장 10절): 확률 = coefficient의 제곱. 두 결과가 "같음"인 경우다.</span></span></li>
+<li id="e2-7" data-chk-l="cos(t-f)**2/2 + cos(t-f)**2/2" data-chk="cos(t-f)**2/2 + cos(t-f)**2/2 ;; cos(t-f)**2"><span class="n">(2.7)</span><span class="l"><span class="mi" data-tex="\displaystyle P(\theta,\varphi^\perp) + P(\theta^\perp,\varphi)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \tfrac12\cos^2(\theta-\varphi) + \tfrac12\cos^2(\theta-\varphi) = \cos^2(\theta-\varphi)"></span></span><span class="why"><span>"다름"인 경우.</span></span></li>
+<li id="e2-8" data-chk-l="sin(t-f)**2 - cos(t-f)**2" data-chk="sin(t-f)**2 - cos(t-f)**2 ;; -cos(2*(t-f))"><span class="n">(2.8)</span><span class="l"><span class="mi" data-tex="\displaystyle E(\theta,\varphi)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \sin^2(\theta-\varphi) - \cos^2(\theta-\varphi) = -\cos2(\theta-\varphi)"></span></span><span class="why"><span>E = P(같음) − P(다름)(1절), (2.6) − (2.7). cos 2x = cos²x − sin²x.</span></span></li>
+</ol>
+  <ul class="legend"><li><b class="c-sig">sin(φ − θ)</b> 두 photon의 결과가 같다</li><li><b class="c-miss">cos(θ − φ)</b> 결과가 다르다</li></ul>
+  <p class="say">쉽게 말하면: 1단계는 축 바꾸기다(맨 위 식). vector를 돌린 x′, y′ 좌표로 다시 쓰는 것과 똑같고, 되돌리려면 −θ만큼 돌리면 되는데 그것이 matrix의 transpose다. 2단계((2.1)–(2.5)): photon 1의 |H⟩, |V⟩를 |θ⟩, |θ<sup>⊥</sup>⟩로, photon 2의 것을 |φ⟩, |φ<sup>⊥</sup>⟩로 쓰고, 곱을 풀어 네 항으로 모은다. coefficient에는 각의 차이만 남는다: 두 analyzer를 함께 돌려도 결과가 같다(rotation invariance). θ = φ로 두면 "같음" 항이 없어진다: ψ⁻ = (|θ⟩|θ<sup>⊥</sup>⟩ − |θ<sup>⊥</sup>⟩|θ⟩)/√2, linear polarization의 어느 basis에서나 같은 꼴. 3단계((2.6)–(2.8)): coefficient를 제곱하고 부호를 붙여 더한다. 확인: θ − φ = 0이면 E = −1 (늘 반대), 45°면 0 (correlation 없음), 90°면 +1 (analyzer도 엇갈려 있어 늘 "같음").</p>
+  <div class="calc">
+    <p class="h">예제: θ = 0, φ = 22.5° (CHSH 설정 하나)</p>
+    <div class="eq" data-tex="\begin{gathered} \sin22.5^\circ = 0.383:\quad \Cb{P(\theta,\varphi)} = P(\theta^\perp,\varphi^\perp) = \tfrac12(0.383)^2 = 0.0732 \\ \Co{P(\theta,\varphi^\perp)} = P(\theta^\perp,\varphi) = \tfrac12\cos^2 22.5^\circ = 0.4268 \;\Rightarrow\; E = 2(0.0732) - 2(0.4268) = -0.707 = -\cos45^\circ \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 표준 각도(6절)에서 CHSH의 네 항은 모두 ±0.707 = ±1/√2이다. 6절이 이것을 더해 2√2를 만든다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: photon 1을 측정하는 사람을 Alice, photon 2를 측정하는 사람을 Bob이라 하자. Alice가 먼저 측정하면 Bob에게는 무엇이 남나?</p>
+    <div class="eq" data-tex="\begin{gathered} \theta = \varphi:\ |\psi^-\rangle = \tfrac{1}{\sqrt2}\big(|\theta\rangle_1|\theta^\perp\rangle_2 - |\theta^\perp\rangle_1|\theta\rangle_2\big) \;\Rightarrow\; {}_1\langle\theta|\psi^-\rangle = \tfrac{1}{\sqrt2}\,|\theta^\perp\rangle_2: \\ {}_1\langle H|\psi^-\rangle = \tfrac{1}{\sqrt2}|V\rangle_2,\ \ {}_1\langle V|\psi^-\rangle = -\tfrac{1}{\sqrt2}|H\rangle_2,\ \ {}_1\langle D|\psi^-\rangle = -\tfrac{1}{\sqrt2}|A\rangle_2,\ \ {}_1\langle A|\psi^-\rangle = \tfrac{1}{\sqrt2}|D\rangle_2 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> Alice가 어느 각을 고르든 그 photon은 반의 경우에 지나가고 (남은 것의 길이 제곱이 ½), 그러면 Bob의 photon은 Alice의 각과 직교하는 (θ + 90°) polarization에 있다 (길이 1/√2로 나눈다). minus 부호는 |45°<sup>⊥</sup>⟩ = −|A⟩에서 오고 측정되는 것은 바꾸지 않는다. HV나 VH를 내는 mixed state는 다르다: Alice가 D를 얻어도 Bob의 photon은 여전히 H나 V라서 A는 반만 나온다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">correlation을 만드는 순서 (한 단계씩 눌러 보라)</p><ol class="try"><li>1 → 4단계: 축을 돌리고, 네 coefficient를 읽고, 제곱하고, "같음"에서 "다름"을 뺀다. 그림 아래 글이 지금의 숫자로 단계마다 따라간다.</li><li>ψ⁻에서 ▶을 누르라: 두 analyzer가 함께 돌아도 막대가 움직이지 않는다. ψ⁺로 바꾸면 막대가 바뀌고, E는 θ − φ가 아니라 θ + φ를 따른다.</li><li>θ − φ = 45°로 (예: θ = 10°, φ = 55°): 네 확률이 모두 ¼이고 E = 0.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gBstep"><span>단계</span><button type="button" data-v="1" aria-pressed="false">1 축</button><button type="button" data-v="2" aria-pressed="false">2 coefficient</button><button type="button" data-v="3" aria-pressed="false">3 확률</button><button type="button" data-v="4" aria-pressed="true">4 E</button></div>
+      <div class="seg" id="gBst"><span>상태</span><button type="button" data-v="psim" aria-pressed="true">ψ⁻</button><button type="button" data-v="psip" aria-pressed="false">ψ⁺</button></div>
+      <label>θ (photon 1) <input type="range" id="iBt" min="0" max="180" step="1" value="30"><output id="oBt"></output></label>
+      <label>φ (photon 2) <input type="range" id="iBf" min="0" max="180" step="1" value="50"><output id="oBf"></output></label>
+      <button type="button" id="bBplay" aria-pressed="false">▶ 둘을 함께 돌리기</button>
+    </div>
+    <canvas id="cvB" aria-label="ψ⁻를 회전한 basis로 쓰기: 두 analyzer의 돌린 축, 막대로 그린 네 coefficient 또는 확률, 각의 차이에 따른 correlation E와 지금의 점"></canvas>
+    <div class="read" id="rB" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 어느 회전한 basis에서나 ψ⁻의 coefficient는 θ − φ에만 달려 있다. 제곱하면 E(θ, φ) = sin² − cos² = −cos 2(θ − φ)이고, θ = φ이면 두 photon은 늘 반대다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="beam splitter로 ψ⁻"><span class="no">3</span>beam splitter로 ψ⁻ 만들기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>HOM pair가 H와 V로 splitter에 들어간다. entanglement는 어디서 올까?</p></div>
+  <ol class="ladder" aria-label="beam splitter에서 ψ⁻까지, 한 줄씩">
+<li id="e3-1"><span class="n">(3.1)</span><span class="l"><span class="mi" data-tex="\displaystyle |H\rangle_a|V\rangle_b"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \;\xrightarrow{\text{50:50}}\; \tfrac{1}{\sqrt2}\big(|H\rangle_3 + i|H\rangle_4\big)\cdot\tfrac{1}{\sqrt2}\big(i|V\rangle_3 + |V\rangle_4\big)"></span></span><span class="why"><span>투과는 ×1, 반사는 ×i(3장 8절). a로 들어온 photon은 투과하면 출구 3, b로 들어온 photon은 투과하면 출구 4로 간다.</span></span></li>
+<li id="e3-2"><span class="n">(3.2)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle = \tfrac12\big(i\,|H_3V_3\rangle + |H_3V_4\rangle - |H_4V_3\rangle + i\,|H_4V_4\rangle\big)"></span></span><span class="why"><span>곱을 푼다. i·i = −1. |H₃V₃⟩는 두 photon이 모두 출구 3으로, |H₄V₄⟩는 모두 출구 4로 간 경우다.</span></span></li>
+<li id="e3-3" data-chk-l="0.5**2 + 0.5**2" data-chk="0.5**2 + 0.5**2 ;; 0.5"><span class="n">(3.3)</span><span class="l"><span class="mi" data-tex="\displaystyle P(\text{출구마다 하나})"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \big|\tfrac12\big|^2 + \big|-\tfrac12\big|^2 = \tfrac12"></span></span><span class="why"><span>coincidence는 가운데 두 항뿐이다. 나머지 반은 두 photon이 한 출구로 함께 나가 coincidence가 없다.</span></span></li>
+<li id="e3-4"><span class="n">(3.4)</span><span class="l"><span class="mi" data-tex="\displaystyle |\psi\rangle_{\text{coincidence}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \frac{|H_3V_4\rangle - |V_3H_4\rangle}{\sqrt2} = |\psi^-\rangle"></span></span><span class="why"><span>가운데 두 항만 남기고 길이가 1이 되게 ½를 1/√2로 바꾼다. |H₄V₃⟩는 출구 3을 앞에 써서 |V₃H₄⟩.</span></span></li>
+</ol>
+  <p class="say">쉽게 말하면: 어느 photon이든 어느 출구로든 갈 수 있다((3.2)). 출구마다 photon이 하나인 경우(coincidence)만 남기면 두 가능성이 남는다: "H는 3, V는 4" 또는 "V는 3, H는 4". 다른 무엇으로도 구별되지 않으면 상태는 두 가능성의 superposition이고, 두 번의 반사(i·i = −1)에서 빼기 부호가 나온다. 8–9장과 같은 HOM 정렬이다: 도착 시간이 다르면 두 가능성이 구별되어 mixed state가 된다.</p>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 170" role="img" aria-label="H photon은 입구 a로, V photon은 입구 b로; beam splitter 뒤 출구마다 하나씩인 경우만 남기면 ψ⁻" style="font-family: var(--sans);">
+      <defs><marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <path d="M40 85H180" stroke="#a01818" stroke-width="2.4"/><text x="60" y="76" font-size="11" fill="var(--ink)">a: H</text>
+      <path d="M210 10V70" stroke="#a01818" stroke-width="2.4"/><text x="218" y="28" font-size="11" fill="var(--ink)">b: V (45°의 λ/2 판이 H → V)</text>
+      <rect x="196" y="72" width="28" height="28" fill="var(--wash)" stroke="var(--ink)" transform="rotate(45 210 86)"/><text x="210" y="128" font-size="10.5" text-anchor="middle" fill="var(--ink)">50:50 BS</text>
+      <path d="M224 86H330" stroke="#a01818" stroke-width="2" marker-end="url(#m2a)"/><text x="336" y="90" font-size="11" fill="var(--ink)">출구 3 → analyzer 1 → SPD 1</text>
+      <path d="M210 100V160" stroke="#a01818" stroke-width="2" marker-end="url(#m2a)"/><text x="218" y="156" font-size="11" fill="var(--ink)">출구 4 → analyzer 2 → SPD 2</text>
+      <rect x="520" y="30" width="244" height="100" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="642" y="62" font-size="12" text-anchor="middle" fill="var(--ink)" font-weight="700">coincidence ⇒ 하나씩</text><text x="642" y="88" font-size="13" text-anchor="middle" fill="var(--ink)">(|H₃V₄⟩ − |V₃H₄⟩)/√2</text><text x="642" y="112" font-size="10.5" text-anchor="middle" fill="var(--muted)">골라낸 ψ⁻ (pair의 반)</text>
+    </svg>
+  </div>
+  <div class="calc">
+    <p class="h">예제: delay가 0에서 멀 때와 delay = 0일 때, D/A analyzer로 본 coincidence (photon pair 하나당)</p>
+    <div class="eq" data-tex="\begin{gathered} \text{먼 곳 (도착 시간이 photon을 구별):}\quad P(\text{출구마다 하나}) = \tfrac12, \qquad P(D,D) = P(A,D) = \tfrac12\cdot\tfrac12\cdot\tfrac12 = \tfrac18 \\ \text{delay } 0\ (\psi^-):\quad P(D,D) = \tfrac12\cdot 0 = 0, \qquad P(A,D) = \tfrac12\cdot\tfrac12 = \tfrac14 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> delay 0에서 멀면 출구 3의 photon은 무작위로 H나 V이고, analyzer마다 반을 통과시키므로 D-D와 A-D 비율이 같다. delay 0에서는 ψ⁻가 나타난다: D-D는 0으로 떨어지고(dip) A-D는 두 배가 된다(peak). D analyzer는 H와 V를 똑같이 ½씩 통과시키므로, 지나간 photon이 입구 a(H)에서 왔는지 b(V)에서 왔는지 알려 주지 않는다. 경로를 알려 줄 H/V 표시를 지우는 셈이라 이것을 quantum eraser라고 부른다. dip에서 먼 D-D 수준 ⅛(pair 하나당)은 analyzer 없는 HOM scan이 거기서 보이는 ½의 1/4이다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> H + V를 beam splitter에, coincidence만 남기면 → ψ⁻. delay 0(두 경로 길이가 같을 때)에서만 된다: 거기서 D-D는 dip, A-D는 peak.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="correlation fringe"><span class="no">4</span>Polarization correlation fringe와 두 visibility</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>analyzer 1을 θ에 고정하고 analyzer 2를 φ로 돌린다. θ = 0일 때와 θ = 45°일 때 coincidence는 어떻게 바뀔까? 실제의, 완벽하지 않은 ψ⁻ light source는 어떤 숫자 두 개로 나타낼까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>analyzer θ</dt><dd>H를 통과시키는 polarizer 앞에 θ/2로 둔 half-wave plate(λ/2 판). 판이 polarization θ를 H로 바꾸므로(4장 3절) 그 receiver는 polarization θ를 측정한다.</dd>
+    <dt>V<sub>0</sub>, V<sub>45</sub></dt><dd>analyzer 1이 0°(H/V basis)와 45°(D/A basis)일 때의 fringe visibility (C<sub>max</sub> − C<sub>min</sub>)/(C<sub>max</sub> + C<sub>min</sub>). C<sub>max</sub>, C<sub>min</sub>은 그 fringe의 최대, 최소 coincidence rate.</dd>
+    <dt>C<sub>0</sub></dt><dd>E = +1일 때(두 photon이 늘 "같음")의 coincidence rate. model의 눈금이다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \psi^-:\ E = -\cos2(\theta-\varphi) = -\big[\cos2\theta\cos2\varphi + \sin2\theta\sin2\varphi\big] \\ \text{실제 source:}\ E(\theta,\varphi) = -\big[\Cb{V_0}\cos2\theta\cos2\varphi + \Cv{V_{45}}\sin2\theta\sin2\varphi\big], \qquad C(\theta,\varphi) = \frac{C_0}{2}\big(1 + E(\theta,\varphi)\big) \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-sig">V₀</b> H/V basis visibility</li><li><b class="c-vio">V₄₅</b> D/A basis visibility</li><li>이상적인 ψ⁻: V₀ = V₄₅ = 1</li></ul>
+  <p class="say">쉽게 말하면: 이상적인 ψ⁻의 −cos 2(θ − φ)를 cos의 덧셈 공식으로 풀면 두 항이 된다. θ = 0이면 첫 항만, θ = 45°면 둘째 항만 남는다. 실제 source는 각 항을 자기 visibility V₀, V₄₅만큼 줄인다(8절의 ρ가 그런 예다). θ = 0이면 coincidence가 sin²φ를 따른다: 둘 다 H면 0, H-V에서 최대. θ = 45°면 같은 fringe가 45° 옮겨진다: D-D에서 0, D-A에서 최대. HV/VH mixed state면 θ = 0 fringe는 visibility가 완전하지만 θ = 45°에서는 평평하다. D/A fringe가 entanglement의 표시다. 실제 light source는 각 fringe가 얼마나 깊이 내려가나, 즉 숫자 두 개 V₀와 V₄₅로 나타낸다.</p>
+  <div class="calc">
+    <p class="h">예제: 두 fringe에서 V₀와 V₄₅ 읽기</p>
+    <div class="eq" data-tex="\theta = 0:\ V_0 = \frac{500 - 0}{500 + 0} = 1.00, \qquad \theta = 45^\circ:\ V_{45} = \frac{450 - 50}{450 + 50} = 0.80"></div>
+    <div class="mean"><b>→ 뜻.</b> H/V fringe가 초당 coincidence 500에서 0까지, D/A fringe가 450에서 50까지 움직이는 light source는 H/V correlation이 완벽하고 D/A correlation은 80%다. S에 둘 다 필요하다(8절).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>V₀ = V₄₅ = 1: 이상적인 ψ⁻. 두 fringe가 모두 0까지 내려간다.</li><li>V₄₅ → 0: θ = 45° 곡선이 평평해진다(HV/VH mixed state).</li><li>V₄₅ = 0.80: 위 예제처럼 D/A fringe가 0이 아니라 50에서 멈춘다.</li></ol></div>
+    <div class="ctl">
+      <label>V₀ <input type="range" id="i3a" min="0" max="1" step="0.01" value="1"><output id="o3a"></output></label>
+      <label>V₄₅ <input type="range" id="i3b" min="0" max="1" step="0.01" value="0.8"><output id="o3b"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="analyzer 1이 0°와 45°일 때 analyzer 2 각에 따른 coincidence, 고른 visibility의 model 곡선"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> H/V fringe만으로는 미리 정해진 polarization을 가진 pair일 수도 있다. D/A fringe를 더하면 (V₀ + V₄₅ &gt; 1, 5절) entanglement가 드러난다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="classical model vs ψ⁻"><span class="no">5</span>classical 빛이나 미리 정해진 polarization으로 이 fringe를 만들 수 있나?</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>entangled source는 0까지 내려가는 H/V fringe와 V₄₅가 1에 가까운 D/A fringe를 만든다(4절). 보통의 빛 파동 둘이나, crystal을 떠날 때 이미 polarization이 정해진 photon pair가 같은 두 fringe를 만들 수 있을까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>δ</dt><dd>두 classical beam의 무작위 상대 phase(독립인 laser 둘 사이처럼 떠돈다). 반사의 i(3장 8절)도 δ에 넣었다: δ가 무작위라 평균은 바뀌지 않는다.</dd>
+    <dt>ℰ<sub>1</sub>, ℰ<sub>2</sub>, ℰ<sub>0</sub></dt><dd>두 입구의 electric field와 그 크기(correlation E와 다른 글자). x̂, ŷ는 H, V 방향의 단위 vector. 세기 I = |ℰ|²(상수는 뺐다).</dd>
+    <dt>I₃, I₄</dt><dd>출구 3과 4의 polarizer 뒤의 세기. classical 빛이면 coincidence rate는 곱 I₃I₄의 평균을 따른다(9장 5절).</dd>
+    <dt>미리 정해진 polarization</dt><dd>photon마다 light source를 떠날 때 이미 각 λ₁, λ₂로 polarization이 정해져 있고(여기서 λ는 wavelength가 아니라 hidden variable인 각; pair마다 바뀔 수 있는 hidden variable), analyzer는 Malus 법칙 cos²(θ − λ)대로 통과시킨다 (4장 2절).</dd>
+    <dt>V<sub>0</sub>, V<sub>45</sub></dt><dd>4절과 같다. 여기서는 −E(0°, 0°)와 −E(45°, 45°), 즉 같은 analyzer 각에서의 반대 correlation으로 읽는다. photon 하나의 비율이 analyzer 각에 따라 바뀌지 않으면 두 읽기가 같다. photon 하나하나가 unpolarized인 ψ⁻가 그렇다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \mathcal E_1 = \hat x\,\mathcal E_0,\ \ \mathcal E_2 = \hat y\,\mathcal E_0\,e^{i\delta} \;\Rightarrow\; \mathcal E_{3,4} = \tfrac{\mathcal E_0}{\sqrt2}\big(\hat x \pm \hat y\,e^{i\delta}\big) \\ I_3 = \tfrac{\mathcal E_0^2}{2}\big(1 + \sin2\theta\cos\delta\big), \quad I_4 = \tfrac{\mathcal E_0^2}{2}\big(1 - \sin2\varphi\cos\delta\big) \\ \langle I_3 I_4\rangle_\delta = \tfrac{\mathcal E_0^4}{4}\Big(1 - \tfrac12\sin2\theta\,\sin2\varphi\Big): \qquad \theta = 0:\ \text{평평}\ (\Cb{V_0 = 0}), \qquad \theta = 45^\circ:\ \tfrac{\mathcal E_0^4}{4}\big(1 - \tfrac12\sin2\varphi\big)\ (\Cv{V_{45} = 0.5}) \end{gathered}"></div>
+  <p class="say">쉽게 말하면: 같은 세기의 laser 같은 beam 둘이 들어온다. 한 입구에는 H, 다른 입구에는 V이고, phase δ는 무작위로 떠돈다. 50:50 splitter 뒤에서 출구마다 두 polarization이 다 있다. θ = 0의 polarizer는 H 부분만 통과시키는데, 그 세기는 δ에 달려 있지 않다. 그래서 평균한 곱 I₃I₄ (⟨cos δ⟩ = 0, ⟨cos²δ⟩ = ½)는 analyzer 2를 돌려도 전혀 바뀌지 않는다: H/V fringe가 전혀 없는데 ψ⁻의 H/V fringe는 C<sub>0</sub>에서 0까지 움직인다. classical model은 여기서 완전히 틀린다. θ = 45°에서는 두 부분이 간섭한다: I₃와 I₄가 δ에 따라 반대로 흔들리고, 평균은 D-D에서 최소인 fringe를 그린다. 위치는 맞지만 깊이가 50%뿐이고, entangled source는 100%에 가까이 갈 수 있다. phase는 맞고 깊이가 틀린다.</p>
+  <div class="eq" data-tex="\begin{gathered} \text{pair 하나, photon 1은 } \lambda_1,\ \text{photon 2는 } \lambda_2: \\ \langle A(\theta)\rangle = \cos^2(\theta-\lambda_1) - \sin^2(\theta-\lambda_1) = \cos2(\theta-\lambda_1), \qquad E(\theta,\varphi) = \cos2(\theta-\lambda_1)\,\cos2(\varphi-\lambda_2) \\ \\ \Cb{V_0} + \Cv{V_{45}} = -E(0,0) - E(45^\circ,45^\circ) = -\big[\cos2\lambda_1\cos2\lambda_2 + \sin2\lambda_1\sin2\lambda_2\big] \\ = -\cos2(\lambda_1 - \lambda_2) \;\le\; 1 \end{gathered}"></div>
+  <p class="say">쉽게 말하면: λ₁로 polarization이 정해진 photon은 θ의 analyzer를 확률 cos²(θ − λ₁)로 지나므로 (Malus), ±1 결과의 평균은 cos 2(θ − λ₁)이다. photon마다 자기 polarization이 있으면 두 결과는 서로 독립이고 correlation은 곱이 된다. H/V와 D/A의 anti-correlation을 더하면 −cos 2(λ₁ − λ₂)로 1을 넘지 못하고, λ₁과 λ₂를 어떻게 섞은 pair로 평균해도 더 커지지 않는다. 선 V₀ + V₄₅ = 1에 닿는 것은 두 polarization이 90° 차이 나는 pair(λ₂ = λ₁ + 90°)뿐이다: "HV나 VH를 무작위로"는 (1, 0), 공통 축이 무작위인 pair는 (½, ½), 즉 모든 fringe에서 50%다. 거꾸로 말하면: pair의 photon들이 미리 정해진 polarization을 가지면 두 visibility가 동시에 50%를 넘을 수는 없다. 타원 polarization도 같은 한계를 따른다: polarization을 Stokes vector(s₁, s₂, s₃)(4장 5절)로 쓰면 ⟨A(θ)⟩ = s₁cos 2θ + s₂sin 2θ이고, V₀ + V₄₅ = −(s₁s₁′ + s₂s₂′)는 두 vector의 길이가 1 이하라서 1을 넘지 못한다. 이 hidden variable은 Malus 법칙을 따른다. 6절의 hidden variable은 답을 어떤 식으로든 정할 수 있어서 두 basis 모두에서 V = 1까지 갈 수 있지만, 그때 fringe는 삼각형 모양이고 여전히 |S| ≤ 2다.</p>
+  <div class="calc">
+    <p class="h">예제: 4절의 fringe (V₀ = 1.00, V₄₅ = 0.80)와 두 한계</p>
+    <div class="eq" data-tex="\begin{gathered} \Cb{V_0} + \Cv{V_{45}} = 1.00 + 0.80 = 1.80 \;>\; 1\ \ (\text{미리 정해진 polarization}) \\ 1.80 \;>\; \sqrt2 = 1.414 \;\Rightarrow\; |S| = \sqrt2 \times 1.80 = 2.55 > 2 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> H/V fringe 하나 (V₀ = 1)는 미리 정해진 pair도 만들 수 있다: "HV나 VH를 무작위로"가 그렇다. 두 fringe를 함께는 못 만든다: 합이 한계보다 0.80 크다. Malus 법칙을 따르는 미리 정해진 polarization으로는 설명할 수 없고, quantum mechanics로는 entangled state다. 합은 √2도 넘는다. fringe가 sinusoidal이면 이것은 |S| &gt; 2라는 뜻이고(8절), 어떤 local hidden-variable model도 그렇게 할 수 없다(6절).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>model을 하나씩 골라 두 곡선을 ψ⁻의 점선 곡선과 비교하라: 완전한 H/V fringe와 깊은 D/A fringe를 함께 가진 것은 ψ⁻뿐이다.</li><li>"classical 파동"이나 "무작위 공통 축"에서 ▶을 누르라: 무작위 phase나 무작위 축이 pair 하나씩 model fringe (네모)를 만들고, 오른쪽의 네모 표시가 그 model의 점에 모인다.</li><li>ψ⁻ slider V₄₅를 내리며 오른쪽을 보라: 0.414 아래로 가면 점이 "|S| &gt; 2" 구석을 떠나고, 0에서는 "HV나 VH를 무작위로"가 있는 초록 삼각형의 꼭짓점에 닿는다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gM"><span>model</span><button type="button" data-v="psi" aria-pressed="true">ψ⁻ (entangled)</button><button type="button" data-v="hvvh" aria-pressed="false">HV/VH pair</button><button type="button" data-v="axis" aria-pressed="false">무작위 공통 축</button><button type="button" data-v="wave" aria-pressed="false">classical 파동</button></div>
+      <label><span>ψ⁻ model V<sub>45</sub></span> <input type="range" id="iMv" min="0" max="1" step="0.01" value="0.8"><output id="oMv"></output></label>
+      <button type="button" id="bMplay" aria-pressed="false">▶ pair 보내기</button>
+      <button type="button" id="bMreset">지우기</button>
+    </div>
+    <canvas id="cvM" aria-label="왼쪽: analyzer 1을 0°와 45°에 둘 때 analyzer 2 각에 따른 coincidence, 고른 model, 비교용 ψ⁻ 곡선과 pair 하나씩의 시뮬레이션. 오른쪽: 두 visibility의 평면, 미리 정해진 polarization의 삼각형, CHSH 선, model마다의 점"></canvas>
+    <div class="read" id="rM" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> classical 파동은 V₀ = 0, V₄₅ = 0.5. 미리 정해진 polarization을 가진 pair는 무엇이든 V₀ + V₄₅ ≤ 1. V₄₅ = 0.80인 ψ⁻는 1.80: 완벽한 H/V fringe 위에 더해진 D/A fringe가 entanglement의 표시다.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="hidden variable vs QM"><span class="no">6</span>hidden variable vs quantum mechanics</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>pair마다 모든 설정의 답을 미리 적은 목록("hidden variable")을 가지고 다닐 수는 없을까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>A(θ), B(φ)</dt><dd>두 analyzer의 결과 ±1 (통과 / 막힘).</dd>
+    <dt>E(θ,φ)</dt><dd><b>correlation</b>: A·B의 평균.</dd>
+    <dt>LHV</dt><dd><b>local hidden variables</b>: light source에서 λ로 결과가 정해지고, 각 쪽은 상대의 설정을 모른다.</dd>
+    <dt>CHSH</dt><dd>Clauser, Horne, Shimony, Holt (1969). Bell(1964)은 local hidden variable이 지켜야 하는 부등식(Bell 부등식)을 처음 보였고, CHSH는 그것을 실험하기 좋게 바꾼 꼴이다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="S = E(\theta,\varphi) + E(\theta,\varphi') + E(\theta',\varphi) - E(\theta',\varphi'), \qquad \text{LHV: } |S| \le 2, \qquad \text{QM}(\psi^-): |S| = 2\sqrt2"></div>
+  <p class="say">쉽게 말하면: hidden variable λ가 pair마다 네 설정의 답을 모두 미리 정한다고 하자: X = A(θ), X′ = A(θ′), Y = B(φ), Y′ = B(φ′), 모두 ±1이다(실제로는 pair마다 쪽마다 설정 하나만 측정한다). 그러면 XY + XY′ + X′Y − X′Y′ = X(Y + Y′) + X′(Y − Y′)는 늘 ±2다. 괄호 하나는 0, 다른 하나는 ±2이기 때문이다. pair들을 평균해도 |S| ≤ 2를 넘지 못한다. 각도 차 22.5°와 67.5°에서 quantum mechanics는 |E| = 0.71을, 아래 직선 model은 0.50을 준다: 4 × 0.71 = 2.83, 4 × 0.50 = 2. 그림의 LHV model: pair마다 무작위 각 λ를 주고, analyzer 축이 λ에서 45° 안쪽이면 A = +1, 아니면 −1, B는 그 반대다. 그러면 E가 각도 차에 따라 직선으로 바뀐다(5절의 Malus model과는 다른 model이다).</p>
+  <div class="calc">
+    <p class="h">예제: 표준 각 θ = 0, θ′ = 45°, φ = 22.5°, φ′ = −22.5°</p>
+    <div class="eq" data-tex="S_{\text{QM}} = -\tfrac{1}{\sqrt2} - \tfrac{1}{\sqrt2} - \tfrac{1}{\sqrt2} - \tfrac{1}{\sqrt2} = -2\sqrt2 \approx -2.83, \qquad |S_{\text{LHV model}}| = 2.00"></div>
+    <div class="mean"><b>→ 뜻.</b> 네 E는 −cos 2(θ − φ)에서 온다: E(0°, 22.5°) = E(0°, −22.5°) = E(45°, 22.5°) = −1/√2, E(45°, −22.5°) = −cos 135° = +1/√2이고 이것을 빼므로 네 항이 모두 −1/√2다. ψ⁻에서 S는 음수이고, 크기 |S|를 한계 2와 비교한다. 단순한 hidden variable model은 이 각도에서 한계 2에 딱 닿고, quantum mechanics는 41% 더 간다. Freedman과 Clauser(1972, "Experimental test of local hidden-variable theories")가 Bell 부등식(CHSH 꼴)의 위반을 처음 관측했다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>설정 θ = 0, θ′ = 2α, φ = α, φ′ = −α. α = 22.5°: |S|는 QM 2.83, LHV 2.00.</li><li>α = 0이나 45°: 두 model이 같다; 위반 불가.</li><li>왼쪽: QM 곡선은 cosine, LHV 곡선은 직선 지그재그.</li></ol></div>
+    <div class="ctl"><label>α <input type="range" id="i5a" min="0" max="90" step="0.5" value="22.5"><output id="o5a"></output></label></div>
+    <canvas id="cv5" aria-label="quantum mechanics와 local hidden variable model의 각도 차에 따른 correlation, 설정 각에 따른 S"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> local hidden variable: |S| ≤ 2. quantum ψ⁻: 2√2 = 2.83까지.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="count 넷으로 E"><span class="no">7</span>coincidence 네 개로 E 측정하기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>detector는 "photon 있음/없음"만 말한다. 어떻게 ±1 correlation을 얻을까?</p></div>
+  <div class="eq" data-tex="E(\theta,\varphi) = \frac{C(\theta,\varphi) + C(\theta^\perp,\varphi^\perp) - C(\theta,\varphi^\perp) - C(\theta^\perp,\varphi)}{C(\theta,\varphi) + C(\theta^\perp,\varphi^\perp) + C(\theta,\varphi^\perp) + C(\theta^\perp,\varphi)}"></div>
+  <p class="say">쉽게 말하면: "+1"은 두 photon이 θ와 φ, 또는 θ+90°와 φ+90° analyzer를 지난 경우, "−1"은 하나는 원래 각, 하나는 +90°를 지난 경우다. 4절의 analyzer(H polarizer 앞의 half-wave plate)로는 각 θ에 판을 θ/2, θ⊥에 (90° + θ)/2로 둔다. 쪽마다 polarizer가 하나면 E 하나의 네 count는 네 번의 따로 된 측정에서 오므로 light source가 일정해야 한다. 출력이 둘인 analyzer(port마다 detector가 있는 polarizing beam splitter)는 넷을 한꺼번에 기록한다. E 하나에 설정 넷, S에 E 넷: coincidence 측정 16번.</p>
+  <div class="calc">
+    <p class="h">예제: θ = 45°, φ = 22.5°, V₄₅ = 0.80, C<sub>0</sub> = 500(model count)</p>
+    <div class="eq" data-tex="\begin{gathered} C = \frac{C_0}{2}\,(1 + E) \\ E(45^\circ, 22.5^\circ) = -V_{45}\sin90^\circ\sin45^\circ = -0.80 \times 0.707 \approx -0.566 \\ C_{\text{같음}} = 250\,(1 - 0.566) \approx 109, \quad C_{\text{다름}} = 250\,(1 + 0.566) \approx 391 \\ E = \frac{109 + 109 - 391 - 391}{109 + 109 + 391 + 391} = \frac{-564}{1000} = -0.564 \;\approx\; -0.566 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 정규화한 차이를 쓰면 전체 rate가 지워져서 pump power와 detection efficiency가 빠진다. 비만 중요하다. 실제 count에는 accidental coincidence(7장 6절)도 섞여 있다. 빼면 visibility와 |S|가 오르므로, Bell 위반을 말할 때는 빼기 전의 값도 함께 적는다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> E = (같음 − 다름)/(전체), count 넷으로. 판 각도 = analyzer 각도의 반.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="visibility로 S"><span class="no">8</span>visibility로 S: Bell 위반인가?</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>4절의 두 fringe만으로 S를 계산할 수 있을까?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>표준 각도</dt><dd>6절의 θ = 0, θ′ = 45°, φ = 22.5°, φ′ = −22.5°.</dd>
+    <dt>ρ</dt><dd><b>density matrix</b>. 상태가 하나 |ψ⟩면 ρ = |ψ⟩⟨ψ|(column × row, 4 × 4). 여러 상태가 확률로 섞이면 확률을 곱해 더한다. diagonal entry는 각 basis 상태(HH, HV, VH, VV)의 확률, off-diagonal entry는 두 상태 사이의 coherence(superposition의 표시)다.</dd>
+    <dt>white noise</dt><dd>HH, HV, VH, VV가 모두 ¼인, correlation 없는 pair. 실험에서는 주로 accidental coincidence(7장 6절).</dd>
+  </dl></div>
+  <ol class="ladder" aria-label="표준 각도에서 S를 한 줄씩" data-vars="V0=1;V4=0.8|V0=0.9;V4=0.5">
+<li id="e8-1" data-chk-l="-V0*cos(pi/4)" data-chk="-V0*cos(pi/4) ;; -V0/sqrt(2)"><span class="n">(8.1)</span><span class="l"><span class="mi" data-tex="\displaystyle E(0^\circ, 22.5^\circ)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\Cb{V_0}\cos45^\circ = -\frac{\Cb{V_0}}{\sqrt2}"></span></span><span class="why"><span>4절의 E에 θ = 0, φ = 22.5°를 넣는다: cos 0° = 1, sin 0° = 0.</span></span></li>
+<li id="e8-2" data-chk-l="-V0*cos(-pi/4)" data-chk="-V0*cos(-pi/4) ;; -V0/sqrt(2)"><span class="n">(8.2)</span><span class="l"><span class="mi" data-tex="\displaystyle E(0^\circ, -22.5^\circ)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\Cb{V_0}\cos(-45^\circ) = -\frac{\Cb{V_0}}{\sqrt2}"></span></span><span class="why"><span>φ′ = −22.5°.</span></span></li>
+<li id="e8-3" data-chk-l="-V4*sin(pi/2)*sin(pi/4)" data-chk="-V4*sin(pi/2)*sin(pi/4) ;; -V4/sqrt(2)"><span class="n">(8.3)</span><span class="l"><span class="mi" data-tex="\displaystyle E(45^\circ, 22.5^\circ)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\Cv{V_{45}}\sin90^\circ\sin45^\circ = -\frac{\Cv{V_{45}}}{\sqrt2}"></span></span><span class="why"><span>θ′ = 45°: cos 90° = 0이라 V₀ 항이 없어진다.</span></span></li>
+<li id="e8-4" data-chk-l="-V4*sin(pi/2)*sin(-pi/4)" data-chk="-V4*sin(pi/2)*sin(-pi/4) ;; V4/sqrt(2)"><span class="n">(8.4)</span><span class="l"><span class="mi" data-tex="\displaystyle E(45^\circ, -22.5^\circ)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\Cv{V_{45}}\sin90^\circ\sin(-45^\circ) = +\frac{\Cv{V_{45}}}{\sqrt2}"></span></span><span class="why"><span>θ′ = 45°, φ′ = −22.5°.</span></span></li>
+<li id="e8-5" data-chk-l="-V0/sqrt(2) - V0/sqrt(2) - V4/sqrt(2) - V4/sqrt(2)" data-chk="-V0/sqrt(2) - V0/sqrt(2) - V4/sqrt(2) - V4/sqrt(2) ;; -sqrt(2)*(V0 + V4)"><span class="n">(8.5)</span><span class="l"><span class="mi" data-tex="\displaystyle S"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\frac{V_0}{\sqrt2} - \frac{V_0}{\sqrt2} - \frac{V_{45}}{\sqrt2} - \frac{V_{45}}{\sqrt2} = -\sqrt2\,\big(\Cb{V_0} + \Cv{V_{45}}\big)"></span></span><span class="why"><span>6절의 S = (8.1) + (8.2) + (8.3) − (8.4). 마지막 항은 빼므로 −가 된다.</span></span></li>
+<li id="e8-6"><span class="n">(8.6)</span><span class="l"><span class="mi" data-tex="\displaystyle |S| &gt; 2"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \iff \Cb{V_0} + \Cv{V_{45}} &gt; \sqrt2"></span></span><span class="why"><span>ψ⁻에서는 S가 음수다. 한계 2와 비교하는 것은 크기 |S|다.</span></span></li>
+</ol>
+  <p class="say">쉽게 말하면: 4절의 model E를 표준 각도로 CHSH 합에 넣으면 항마다 ±V/√2라서 |S| = √2(V₀ + V₄₅)가 된다. H/V fringe가 완벽하면 D/A visibility가 0.414만 넘어도 표준 각도에서 Bell 부등식을 위반한다. 주의 두 가지. 첫째, 이 식은 fringe가 4절의 sinusoidal 꼴일 때만 맞는다: 6절의 직선 LHV model은 fringe가 삼각형이고 V₀ = V₄₅ = 1인데 |S| = 2다. 그래서 Bell 시험은 7절처럼 E 넷을 직접 측정한다. 둘째, 표준 각도는 V₀ = V₄₅일 때 가장 좋다. 둘이 다르면 φ, φ′를 다시 골라 |S|를 2√(V₀² + V₄₅²)까지 올릴 수 있다(V₀ = 1.00, V₄₅ = 0.40이면 φ = ±10.9°에서 2.15). 이 장은 표준 각도만 쓴다. V₄₅는 9장의 HOM dip visibility와도 같아야 한다. 둘 다 두 photon이 얼마나 구별되지 않는지를 측정하기 때문이다(그 까닭은 둘째 예제).</p>
+  <div class="calc">
+    <p class="h">예제: light source 세 개</p>
+    <div class="eq" data-tex="\begin{gathered} (V_0, V_{45}) = (1.00,\ 0.80):\ |S| = \sqrt2 \times 1.80 = 2.55, \qquad (0.95,\ 0.60):\ |S| = \sqrt2 \times 1.55 = 2.19 \\ (1.00,\ 0.40):\ |S| = \sqrt2 \times 1.40 = 1.98 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 표준 각도에서 앞의 둘은 Bell 부등식을 위반하고, 셋째는 위반하지 않는다. H/V fringe가 완벽하면 D/A visibility가 0.414를, V₀ = 0.95면 0.464를 넘어야 한다. 어떤 light source도 2√2 = 2.83을 넘지 못한다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: 두 photon이 조금 구별되는 light source</p>
+    <div class="eq" data-tex="\begin{gathered} \rho = p\,|\psi^-\rangle\langle\psi^-| + (1-p)\,\tfrac12\big(|HV\rangle\langle HV| + |VH\rangle\langle VH|\big) = \begin{pmatrix} 0&0&0&0 \\ 0&\tfrac12&-\tfrac{p}{2}&0 \\ 0&-\tfrac{p}{2}&\tfrac12&0 \\ 0&0&0&0 \end{pmatrix} \\ \Rightarrow\; \Cb{V_0 = 1}, \quad \Cv{V_{45} = p}, \quad |S| = \sqrt2\,(1 + p) \\ p = 0.8:\ |S| = \sqrt2 \times 1.8 = 2.55, \qquad p = 0.7:\ |S| = 2.40, \qquad \text{Werner},\ p = 0.8:\ V_0 = V_{45} = 0.8,\ |S| = 2.26 \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> matrix의 순서는 HH, HV, VH, VV다. diagonal entry (HV와 VH에 ½씩)는 검출된 pair가 모두 "H와 V, 서로 반대"라는 뜻이다: V₀ = 1. off-diagonal −p/2는 HV와 VH 사이의 coherence, 즉 ψ⁻를 superposition으로 만드는 부분이다. 도착 시간 같은 표시가 두 photon을 조금 구별해 주면, HOM dip을 줄일 때와 똑같이 이것이 줄어든다: off-diagonal = −M/2, 즉 p = M(9장 1절의 겹침). 그래서 V₄₅ = p는 HOM dip visibility를 따라간다. Werner state (ψ⁻에 white noise를 섞은 것)라면 V₀도 V₄₅만큼 낮아진다 (p = 0.8이면 V₀ = 0.8, |S| = 2.26). 그래서 두 visibility로 두 종류의 불완전함을 가려낼 수 있다: V₀는 완벽한데 V₄₅만 낮으면 구별 가능성(도착 시간 등), 둘이 같으면 white noise다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>칠한 띠가 |S| &gt; 2(표준 각도). 점선 표시는 선이 띠에 들어가는 곳이다: V₄₅ = √2 − V₀ (V₀ = 1이면 0.414).</li><li>V₀ = 0.9: 선이 내려가서 V₄₅가 0.51을 넘어야 한다.</li><li>두 점은 고른 V₀에서 V₄₅ = 0.80과 0.40이다: V₀ = 1이면 표준 각도에서 앞의 것은 Bell 부등식을 위반하고 뒤의 것은 위반하지 않는다.</li></ol></div>
+    <div class="ctl"><label>V₀ <input type="range" id="i7a" min="0.5" max="1" step="0.01" value="1"><output id="o7a"></output></label></div>
+    <canvas id="cv7" aria-label="고른 H/V visibility에서 D/A visibility에 따른 S, 한계 2, S가 2가 되는 visibility와 예시 점 두 개"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> 표준 각도에서 |S| = √2(V₀ + V₄₅): H/V fringe가 완벽하면 V₄₅ &gt; 0.414면 Bell 부등식을 위반하고, V₄₅는 HOM dip visibility를 따라간다.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="loophole과 뜻"><span class="no">9</span>위반이 보여 주는 것과 아닌 것</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>3절 같은 table 위 beam splitter 장치에서 측정한 |S| ≈ 2.5가 local hidden variable이 불가능하다는 증명일까?</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>|S| ≤ 2 뒤의 가정</th><th>table 위 beam splitter 장치에서</th></tr></thead>
+    <tbody>
+      <tr><td>검출된 pair가 전체 pair의 공정한 sample이다</td><td>몇 %만 검출되고(7장) ψ⁻는 coincidence로 골라낸다: "detection / fair-sampling loophole"이 열려 있다.</td></tr>
+      <tr><td>두 analyzer 설정이 서로 영향을 줄 수 없다</td><td>1 m쯤 떨어진 두 analyzer를 손으로 몇 초마다 돌린다. 빛은 1 m를 3.3 ns에 가므로 한쪽 설정이 다른 쪽에 전해질 시간이 충분하다: "locality loophole"이 열려 있다.</td></tr>
+      <tr><td>설정을 자유롭게 고른다</td><td>각도를 미리 정해 손으로 돌린다: 설정이 λ와 무관하다는 가정(freedom of choice)을 시험하지 않는다.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">쉽게 말하면: loophole은 |S| ≤ 2 증명의 가정 가운데 실험이 지키지 못한 것이다. 그 틈으로 LHV model이 |S| &gt; 2를 흉내 낼 수 있다(예: λ와 설정에 따라 detection 여부가 정해지면, 검출된 pair만으로는 |S| &gt; 2가 될 수 있다). 이 실험은 quantum mechanics가 예측하는 것, 그리고 fair sampling을 가정한 local hidden variable model이 할 수 없는 것을 정확히 보여 준다. 모든 loophole을 한꺼번에 닫으려면 멀리 떨어진 빠른 무작위 설정과 아주 효율 좋은 detector가 필요했다. 2015년에 여러 연구진이 해냈고, 2022년 노벨 물리학상이 이 계열의 실험으로 Aspect, Clauser, Zeilinger에게 돌아갔다.</p>
+  <p class="key"><b>기억할 한 줄.</b> table 위 장치의 |S| &gt; 2는 QM과 맞고, fair sampling과 두 쪽이 서로의 설정을 모른다는 가정을 하면 local model을 배제한다. loophole 없는 시험에는 더 필요하다.</p>
+</section>
+
+<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="생각해 볼 질문"><span class="no">10</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>ψ⁻를 D/A basis로 쓰면 다시 같은 꼴 (|AD⟩ − |DA⟩)/√2임을 보여라. ψ⁺는 왜 그렇지 않나? (힌트: 2절)</li>
+    <li>H와 V인 classical beam 둘이 무작위 phase로 splitter에 들어온다. θ = 0과 θ = 45°에서 어떤 fringe를 주나 (5절)? ψ⁻ fringe의 어떤 특징을 설명하지 못하나?</li>
+    <li>HV나 VH를 무작위로 내는 light source(entanglement 없음): V₀와 V₄₅는? |S|는?</li>
+    <li>도착 시간이 photon을 구별해 주는 곳, 즉 delay 0에서 먼 곳에서는 D/A visibility가 왜 사라지나 (3절)?</li>
+    <li>D/A fringe가 count 450에서 50까지, H/V fringe가 500에서 0까지 움직인다 (4절의 예). 1초 동안 센 count라 하고, count가 Poisson이라고 보고 V₄₅의 오차를 어림하라. |S|는 2보다 standard deviation 여러 개만큼 큰가?</li>
+    <li>V₄₅는 왜 HOM dip visibility와 비슷해야 하나 (8절)? HOM dip visibility가 0.75이고 H/V fringe가 완벽한 light source라면 V₄₅와 |S|는 얼마로 예상하나?</li>
+    <li>table 위 beam splitter 실험에서 어떤 loophole이 열려 있나 (9절)? 하나를 닫으려면 무엇을 바꾸겠나?</li>
+  </ol>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="정리와 약자 사전"><span class="no">11</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>이 장의 숫자</th></tr></thead>
+    <tbody>
+      <tr><td>ψ⁻ (singlet)</td><td>ψ⁻ = (|HV⟩ − |VH⟩)/√2</td><td>어느 각도든 P(같음) = 0</td></tr>
+      <tr><td>회전한 basis</td><td>ψ⁻의 coefficient는 θ − φ에만 달림</td><td>E = −cos 2(θ − φ); θ = 0, φ = 22.5° → −0.707</td></tr>
+      <tr><td>correlation</td><td>E = −[V₀cos2θcos2φ + V₄₅sin2θsin2φ]</td><td>예 V₀ = 1.00, V₄₅ = 0.80</td></tr>
+      <tr><td>classical / 미리 정해진 model</td><td>파동: V₀ = 0, V₄₅ = 0.5; 미리 정해진: V₀ + V₄₅ ≤ 1</td><td>ψ⁻ 예 1.80</td></tr>
+      <tr><td>delay scan</td><td>delay 0에서 D-D dip, A-D peak (quantum eraser)</td><td>pair 하나당: D-D ⅛ → 0, A-D ⅛ → ¼</td></tr>
+      <tr><td>CHSH</td><td>|S| ≤ 2 (LHV), 2√2 (QM)</td><td>각 0, 45°, ±22.5°</td></tr>
+      <tr><td>count 넷으로 E</td><td>(같음 − 다름)/전체</td><td>V₄₅ = 0.80, C<sub>0</sub> = 500: 109, 391 → E = −0.564</td></tr>
+      <tr><td>visibility로 S</td><td>표준 각도: |S| = √2(V₀ + V₄₅)</td><td>예 2.55, 2.19, 1.98; p = 0.8 → 2.55</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>CHSH</dt><dd>Clauser, Horne, Shimony, Holt inequality.</dd>
+    <dt>D, A</dt><dd>diagonal (+45°)과 anti-diagonal (−45°) polarization.</dd>
+    <dt>LHV</dt><dd>local hidden variables.</dd>
+    <dt>QM</dt><dd>quantum mechanics (양자역학).</dd>
+  </dl></div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch10.js"></script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 Ch 6 · Nonlinear Optics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="6" data-base="ch06-nonlinear-optics">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 6 · PART II</p>
+  <h1>Nonlinear Optics</h1>
+  <p class="topic">χ(2), the coupled-amplitude equation, birefringent phase matching, angle tuning and parametric gain: turning 810 nm into 405 nm in a BBO crystal (SHG)</p>
+  <p class="lead">So far light has passed through glass without changing colour. Send a strong enough beam into the right crystal and a new colour comes out. In this chapter two 810 nm photons merge into one 405 nm photon inside a BBO crystal (second-harmonic generation, SHG). The theory runs from a lopsided spring to Maxwell's equations, shows why most of the new light usually cancels, and how birefringence prevents that (phase matching). Run backwards, the same process splits one photon into two: the photon pairs of chapters 7–10. The experiment on this topic is in <a href="ch09-hom.html#s11">chapter 9 §11</a>.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: nonlinear response, two photons into one, phase matching, birefringence angle, angle tuning, SPDC preview, and the experiment in chapter 9" style="font-family: var(--sans);">
+      <defs><marker id="m6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M24 78Q46 40 70 78T116 78" fill="none" stroke="#a01818" stroke-width="2"/><path d="M24 92Q35 74 47 92T70 92T93 92T116 92" fill="none" stroke="#6b4fd8" stroke-width="1.8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① χ(2): new colours</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">P ∝ E² · §1–2</text></g></a>
+      <a href="#s3"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="42" cy="62" r="7" fill="#a01818"/><circle cx="42" cy="84" r="7" fill="#a01818"/><path d="M52 73H84" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m6-arrow)"/><circle cx="100" cy="73" r="9" fill="#6b4fd8"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② 2 photons → 1</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">output ∝ P² · §3</text></g></a>
+      <a href="#s4"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M30 92L50 88L68 78L80 62L82 48" fill="none" stroke="var(--miss)" stroke-width="2"/><path d="M30 92H112" stroke="var(--ok)" stroke-width="2.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Phase matching</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">Maxwell → Δk = 0 · §4–5</text></g></a>
+      <a href="#s6"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><circle cx="70" cy="68" r="24" fill="none" stroke="#a01818" stroke-width="1.6" stroke-dasharray="4 3"/><ellipse cx="70" cy="68" rx="21" ry="27" fill="none" stroke="#6b4fd8" stroke-width="1.8"/><path d="M70 68L84 44" stroke="var(--ink)" stroke-width="1.4"/><text x="70" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Birefringence</text><text x="70" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">θ = 28.8° · §6</text></g></a>
+      <a href="#s7"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 92Q40 92 50 80Q58 40 66 40Q74 40 82 80Q92 92 118 92" fill="none" stroke="#6b4fd8" stroke-width="2"/><text x="66" y="110" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Tilt the crystal</text><text x="66" y="124" font-size="10.5" text-anchor="middle" fill="var(--sig)">0.1° wide · §7</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m6-arrow)"/><path d="M310 82H322" marker-end="url(#m6-arrow)"/><path d="M464 82H476" marker-end="url(#m6-arrow)"/><path d="M618 82H630" marker-end="url(#m6-arrow)"/></g>
+      <a href="#s8"><rect x="16" y="144" width="360" height="68" rx="8" fill="var(--surface)" stroke="var(--vio)"/><text x="196" y="170" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Run it backwards = SPDC</text><text x="196" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">parametric gain, the vacuum as seed · §8–9</text></a>
+      <a href="ch09-hom.html#s11"><rect x="390" y="144" width="374" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)" stroke-dasharray="6 4"/><text x="577" y="170" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">Experiment: SHG in a BBO crystal</text><text x="577" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">with SPDC and HOM in chapter 9 §11 →</text></a>
+    </svg>
+  </div>
+</header>
+
+<div class="partdiv" id="part-theory"><p class="pt">Theory</p><p class="ps">The ideas and the mathematics, with worked examples.</p></div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Lopsided electrons"><span class="no">1</span>From linear to nonlinear: a lopsided spring</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Glass never changes the colour of light. Why would any material make a new colour?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>P</dt><dd><b>polarization</b> (here: dipole moment per volume, P = −Nex). How much the material's charges are pulled apart by the light field E. Not the same as the polarization direction of light (o, e in §6).</dd>
+    <dt>χ</dt><dd><b>susceptibility</b>. How strongly P follows E. χ(1) gives the refractive index; χ(2), χ(3) are the nonlinear parts.</dd>
+    <dt>harmonic</dt><dd>An integer multiple of a frequency. 2ω is the second harmonic of ω.</dd>
+    <dt>anharmonic</dt><dd>A potential that is not a perfect parabola, so the restoring force is not exactly proportional to the displacement.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\ddot{x} + \omega_0^2 x + \Co{a}\,x^2 = -\frac{e}{m}E(t) \qquad\Rightarrow\qquad P = \varepsilon_0\big(\chi^{(1)}E + \Co{\chi^{(2)}}E^2 + \chi^{(3)}E^3 + \cdots\big)"></div>
+  <ul class="legend"><li><b>x</b> displacement of a bound electron</li><li><b>ω₀</b> the electron's natural frequency (free oscillation without light)</li><li><b>e, m</b> electron charge and mass</li><li><b>N</b> electrons per volume</li><li><b class="c-miss">a</b> lopsidedness of the potential</li><li><b class="c-miss">χ<sup>(2)</sup></b> second-order susceptibility</li></ul>
+  <p class="say">In words: light shakes the electrons of a crystal. If their potential is a perfect parabola (a perfect spring) they follow exactly at the light's frequency, and all we get is refraction. If the potential is lopsided, a swing one way is easier than the other. The motion is no longer a pure sine: it gains a shift (DC) and a 2ω part. Electrons moving at 2ω radiate light at 2ω.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: the lopsided spring V = x²/2 + a x³/3, a = 0.3 (a unitless model with ω₀ = 1, x in arbitrary units)</p>
+    <div class="eq" data-tex="x_0 = 0.2:\ \Cv{2\omega\ \text{part}} = 0.0021 \qquad x_0 = 0.4:\ \Cv{2\omega\ \text{part}} = 0.0088 \;(\times 4.2)"></div>
+    <div class="mean"><b>→ Meaning.</b> Double the swing and the 2ω part becomes about four times bigger: it grows as the square of the drive (theory for small a: a x₀²/6). This is why nonlinear optics uses lasers. A laser can squeeze its light into a small spot or a short pulse, which makes the field strong, and it has one wavelength and one direction, so the 2ω waves made all along the crystal can add up (§5).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>a = 0: a perfect parabola. The spectrum has only ω.</li><li>a = 0.3, swing 0.2 → 0.4: watch the violet 2ω bar grow about 4×.</li><li>Swing up to 0.9: the trace is clearly lopsided and 3ω appears too.</li></ol></div>
+    <div class="ctl">
+      <label>lopsidedness a <input type="range" id="i1a" min="0" max="0.6" step="0.01" value="0.3"><output id="o1a"></output></label>
+      <label>swing x₀ <input type="range" id="i1x" min="0.05" max="0.9" step="0.01" value="0.4"><output id="o1x"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="Potential, electron motion compared with a pure sine, and the spectrum of the motion"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="say">And with two beams? With a perfect spring the dipoles move only at the incoming frequencies, so the two beams pass through each other unchanged: superposition holds. With a lopsided spring the dipoles also move at 2ω and at ω₁ ± ω₂: new colours appear and the beams act on each other (§2).</p>
+  <p class="key"><b>One line to remember.</b> A lopsided potential turns a pure sine into ω + 2ω + DC. The 2ω part grows as (drive)².</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Sum, difference, harmonic"><span class="no">2</span>χ(2): which new colours come out?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Send two colours in at once. Which colours come out of a χ(2) crystal?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>SHG</dt><dd><b>second-harmonic generation</b>. ω + ω → 2ω (wavelength halves).</dd>
+    <dt>SFG</dt><dd><b>sum-frequency generation</b>. ω₁ + ω₂ → ω₃.</dd>
+    <dt>DFG</dt><dd><b>difference-frequency generation</b>. ω₁ − ω₂.</dd>
+    <dt>OR</dt><dd><b>optical rectification</b>. ω − ω → a DC field.</dd>
+    <dt>centrosymmetric</dt><dd>A material that looks the same after r → −r (glass, water, air, silicon). Its χ(2) is zero.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{aligned} E &amp;= E_1\cos\omega_1 t + E_2\cos\omega_2 t \\ E^2 &amp;= \tfrac12(E_1^2+E_2^2) + \tfrac12E_1^2\cos\Cv{2\omega_1}t + \tfrac12E_2^2\cos\Cv{2\omega_2}t \\ &amp;\quad + E_1E_2\cos(\Cb{\omega_1+\omega_2})t + E_1E_2\cos(\Cg{\omega_1-\omega_2})t \end{aligned}"></div>
+  <ul class="legend"><li><b class="c-vio">2ω</b> SHG</li><li><b class="c-sig">ω₁ + ω₂</b> SFG</li><li><b class="c-ok">ω₁ − ω₂</b> DFG</li><li>the constant term = OR</li></ul>
+  <p class="say">In words: squaring a sum of two cosines gives every pairwise sum and difference. Each term radiates its own colour. In a centrosymmetric material, flipping E must flip P, so the E² term has to vanish. BBO (β-barium borate) lacks that symmetry, so its χ(2) is not zero.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: wavelengths add as 1/λ (photon energy ∝ 1/λ)</p>
+    <div class="eq" data-tex="\frac{1}{\lambda_3} = \frac{1}{\lambda_1} + \frac{1}{\lambda_2}: \quad \frac{1}{810} + \frac{1}{810} = \frac{1}{\Cv{405}}\ \text{nm}^{-1}, \qquad \frac{1}{1064} + \frac{1}{532} = \frac{1}{\Cb{354.7}}\ \text{nm}^{-1}"></div>
+    <div class="mean"><b>→ Meaning.</b> You already met SHG in chapter 1: the green pointer is 1064 nm doubled to 532 nm in a KTP crystal. This chapter does the same with 810 → 405 nm in BBO.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>SHG 810</b>: one input. Only 405 nm (2ω) and DC come out.</li><li><b>DPSS</b>: 1064 → 532 nm, the green pointer of chapter 1.</li><li>Two different inputs: four new frequencies appear (2ω₁, 2ω₂, sum, difference).</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g2"><span>preset</span><button type="button" data-v="shg" aria-pressed="true">SHG 810</button><button type="button" data-v="dpss" aria-pressed="false">DPSS 1064</button><button type="button" data-v="sfg" aria-pressed="false">SFG 1064 + 532</button></div>
+      <label>λ₁ <input type="range" id="i2l1" min="400" max="1600" step="1" value="810"><output id="o2l1"></output></label>
+      <label>λ₂ <input type="range" id="i2l2" min="400" max="1600" step="1" value="810"><output id="o2l2"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Input field and its square in time, and the output spectrum with the new frequencies"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> χ(2) makes sums, differences and doubles of the input frequencies. Only non-centrosymmetric crystals have it.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Two photons → one"><span class="no">3</span>The photon picture: two 810 nm photons → one 405 nm photon</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What does SHG look like in photons? Why does twice the pump power give four times the output? And how many of the new photons does a detector actually count?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>η</dt><dd><b>conversion efficiency</b> P<sub>2ω</sub>/P<sub>ω</sub>. Tiny for a weak CW beam.</dd>
+    <dt>w</dt><dd><b>beam radius</b>: the radius where the intensity falls to 1/e² of the centre. The same power squeezed into a smaller w gives a higher intensity.</dd>
+    <dt>CW</dt><dd><b>continuous wave</b>. A laser that is on all the time (not pulsed), like most diode lasers.</dd>
+    <dt>log-log plot</dt><dd>Both axes logarithmic. A power law N = N₀P<sup>b</sup> becomes a straight line with slope b.</dd>
+    <dt>background</dt><dd>Counts with the pump blocked: detector dark counts plus stray light.</dd>
+    <dt>SPD</dt><dd><b>single-photon detector</b> (chapter 3). Its <b>detection efficiency</b> is the fraction of arriving photons it counts.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\hbar\Cr{\omega} + \hbar\Cr{\omega} = \hbar\,\Cv{2\omega} \qquad\qquad \Cv{P_{2\omega}} \propto \Cr{P_\omega}^2 \;\Rightarrow\; \eta = \frac{\Cv{P_{2\omega}}}{\Cr{P_\omega}} \propto \Cr{P_\omega}"></div>
+  <ul class="legend"><li><b class="c-fa">ω, P<sub>ω</sub></b> pump (810 nm)</li><li><b class="c-vio">2ω, P<sub>2ω</sub></b> second harmonic (405 nm)</li></ul>
+  <p class="say">In words: two pump photons must meet in the same place at the same time to merge. The chance of finding a partner is proportional to how many photons are there, so the rate goes as (number)². Twice the power gives four times the output, and the efficiency itself grows with power.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: energy and numbers at 20 mW</p>
+    <div class="eq" data-tex="2\times\Cr{1.5307\ \text{eV}} = \Cv{3.061\ \text{eV}} \;(405\ \text{nm}), \qquad \frac{20\ \text{mW}}{2.452\times10^{-19}\ \text{J/photon}} = \Cr{8.2\times10^{16}}\ \text{photons/s}"></div>
+    <div class="mean"><b>→ Meaning.</b> Even when everything is matched the conversion is weak: §4 finds η = 2.5×10⁻⁸ for a 3 mm BBO crystal at 20 mW (w = 0.3 mm), about 1.0×10⁹ violet photons/s, one for every 7.9×10⁷ pump photons. Tiny, but a single-photon detector (chapter 3) sees it easily. The photon budget below follows these photons to the detector.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Pump 5 → 10 mW: the violet count about 4×.</li><li>Pump 20 mW: the line on the right gives about 1.0×10⁹ violet photons/s made in a 3 mm crystal (§4).</li><li>The merging shown is exaggerated about 10⁷× (compared with the §4 estimate) so you can see it.</li></ol></div>
+    <div class="ctl">
+      <label>pump power <input type="range" id="i3p" min="1" max="30" step="0.5" value="10"><output id="o3p"></output></label>
+      <button type="button" id="b3run" aria-pressed="true">Run</button>
+    </div>
+    <canvas id="cv3" aria-label="Red pump photons flowing through a crystal, occasionally merging into violet photons; output rate versus pump power"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="N = N_0\,P^{\Cg{b}} \;\Leftrightarrow\; \log N = \log N_0 + \Cg{b}\,\log P, \qquad \Cg{b} = 2\ \text{for SHG}, \qquad \Cg{b} = 1\ \text{for a one-photon process}"></div>
+  <ul class="legend"><li><b>N</b> count rate</li><li><b>P</b> pump power</li><li><b class="c-ok">b</b> exponent = slope on log-log axes</li><li><b>N₀</b> proportionality constant</li></ul>
+  <p class="say">In words: on log-log axes a power law is a straight line whose slope is the exponent. Each doubling of P multiplies N by 2<sup>b</sup>: ×4 for SHG, ×2 for a process that needs only one photon. Two things bend the line. A constant background adds the same amount to every point and flattens the low-power end, so it is measured with the pump blocked and subtracted first. And the x axis must be the measured pump power, not the diode's drive current: above the threshold current the diode power is a straight line in current that does not start at zero (chapter 5 §5), so plotted against current the line bends.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: counts of 1.0×10⁴, 4.0×10⁴ and 1.6×10⁵ per second at 5, 10 and 20 mW</p>
+    <div class="eq" data-tex="\frac{4.0\times10^4}{1.0\times10^4} = \frac{1.6\times10^5}{4.0\times10^4} = 4 \;\Rightarrow\; \Cg{b} = \frac{\log 4}{\log 2} = 2"></div>
+    <div class="eq" data-tex="\begin{gathered} 2000\ \text{s}^{-1}\ \text{background left in:}\quad \frac{42{,}000}{12{,}000} = 3.50, \quad \frac{162{,}000}{42{,}000} = 3.86 \\ \Cg{b} = \frac{\log(162{,}000/12{,}000)}{\log(20/5)} = \frac{\log 13.5}{\log 4} = 1.88 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The true counts lie on a slope-2 line. Leave a 2000 /s background in and the fitted slope falls to 1.88 (the three points are evenly spaced in log P, so the fitted slope equals the slope between the end points), mostly because of the 5 mW point, where the background is 17% of the count. Subtract the background before fitting.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: the photon budget at 20 mW (3 mm BBO, w = 0.3 mm)</p>
+    <div class="eq" data-tex="\underbrace{1.0\times10^{9}}_{\text{made}} \times \underbrace{0.5}_{\text{separation}} \times \underbrace{0.02}_{\text{fiber}} \times \underbrace{0.10}_{\text{SPD}} = 1.0\times10^{6}\ \text{counts/s}, \qquad \frac{1.0\times10^{6}}{8.2\times10^{16}} = \frac{1}{8.2\times10^{10}}"></div>
+    <div class="mean"><b>→ Meaning.</b> Three losses stand between the crystal and the counter: separating the violet light from the 8.2×10¹⁶ pump photons/s (a prism and a 405 nm bandpass filter, here 50%), coupling it into a fiber (here an assumed 2%) and detecting it (a silicon SPD counts only about one photon in ten at 405 nm, chapter 3). Together they pass one photon in a thousand. 1.0×10⁶ counts/s is already the upper limit for single-photon counting (at this rate dead time loses about 2%, chapter 3 §3). The count still grows as P², and as 1/w²: focusing to w = 0.1 mm makes 9× more (a little less in practice, because of the walk-off of §6).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Beam radius 0.1 → 1 mm: the photons made fall 100× (∝ 1/w²).</li><li>Set one pass fraction to 100% at a time: which loss costs the most?</li><li>SPD efficiency 10% → 50% (what a silicon SPD reaches near 532 nm, chapter 3): five times the count.</li></ol></div>
+    <div class="ctl">
+      <label>beam radius w <input type="range" id="i3w" min="0.05" max="1.5" step="0.01" value="0.3"><output id="o3w"></output></label>
+      <label>prism + filter <input type="range" id="i3t" min="0.1" max="1" step="0.01" value="0.5"><output id="o3t"></output></label>
+      <label>fiber coupling <input type="range" id="i3c" min="0.001" max="0.8" step="0.001" value="0.02"><output id="o3c"></output></label>
+      <label>SPD efficiency <input type="range" id="i3d" min="0.02" max="1" step="0.01" value="0.1"><output id="o3d"></output></label>
+    </div>
+    <canvas id="cv3b" aria-label="Photon budget on a log scale: pump photons, SHG photons made, after prism and filter, after the fiber, and counted by the detector"></canvas>
+    <div class="read" id="r3b" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Two photons in, one photon out, with twice the energy. Output ∝ (pump power)²: slope 2 on log-log axes, after the background is subtracted. Only a small fraction of the photons made are counted.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Maxwell → coupled equation"><span class="no">4</span>From Maxwell's equations to the coupled-amplitude equation</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Electrons shaken by the 810 nm light radiate a little 405 nm light (§1–3). How do these tiny waves add up along 3 mm of crystal, and how strong is the 405 nm beam that comes out? Start from Maxwell's equations.</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>P<sub>NL</sub></dt><dd><b>nonlinear polarization</b>: the χ<sup>(2)</sup> part of P, dipoles oscillating at 2ω. In the wave equation it is the <b>source</b> of the new wave, like the current that drives an antenna.</dd>
+    <dt>envelope, carrier</dt><dd>A beam's field = a slowly changing complex amplitude E<sub>Ω</sub>(z) (the envelope) × the fast oscillation e<sup>i(kz−Ωt)</sup> (the carrier). Ω is the wave's frequency (2ω for SHG).</dd>
+    <dt><span class="mi" data-tex="\mathcal{P}_\Omega"></span></dt><dd>The envelope of P<sub>NL</sub>, written with a different letter so that it is not confused with the power P<sub>2ω</sub> of §3.</dd>
+    <dt>c.c.</dt><dd><b>complex conjugate</b> of the term before it; adding it makes the field real.</dd>
+    <dt>SVEA</dt><dd><b>slowly varying envelope approximation</b>: the envelope hardly changes within one wavelength.</dd>
+    <dt>d<sub>eff</sub></dt><dd><b>effective nonlinear coefficient</b> (pm/V), χ<sup>(2)</sup> = 2d<sub>eff</sub>. About 2 pm/V for Type I BBO at 810 nm (§6).</dd>
+    <dt>κ</dt><dd><b>coupling coefficient</b> of SHG (unit 1/V): how much 2ω field one metre of crystal adds per (V/m)² of pump field.</dd>
+  </dl></div>
+  <p class="say">Four steps. ① From Maxwell's equations, a wave equation with a source (4.1–4.6). ② Write the new wave as envelope × carrier and reduce it to a first-order equation for the envelope (4.7–4.13). ③ Insert the SHG source (4.14–4.15). ④ Integrate over the crystal length (4.16–4.17).</p>
+<ol class="ladder" aria-label="From Maxwell's equations to the SHG sinc² law, one step per line" data-vars="n=1.66;W=4.65e15;c=2.998e8;e0=8.854e-12;D=4.9e5;L=0.003|n=1.69;W=2.3e15;c=3e8;e0=8.9e-12;D=2000;L=0.001">
+<li id="e4-1"><span class="n">(4.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \nabla\times\vec E"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\dfrac{\partial\vec B}{\partial t}"></span></span><span class="why"><span>Faraday's law.</span></span></li>
+<li id="e4-2"><span class="n">(4.2)</span><span class="l"><span class="mi" data-tex="\displaystyle \nabla\times\vec B"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \mu_0\dfrac{\partial\vec D}{\partial t}"></span></span><span class="why"><span>Ampère–Maxwell law. The crystal has no free charge or current and is non-magnetic (B = μ₀H).</span></span></li>
+<li id="e4-3"><span class="n">(4.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \nabla\times\nabla\times\vec E"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\mu_0\dfrac{\partial^2\vec D}{\partial t^2}"></span></span><span class="why"><span>Take the curl of (4.1) and insert (4.2).</span></span></li>
+<li id="e4-4"><span class="n">(4.4)</span><span class="l"><span class="mi" data-tex="\displaystyle \vec D"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \varepsilon_0\vec E + \vec P_L + \Co{\vec P_{NL}} = \varepsilon_0n^2\vec E + \Co{\vec P_{NL}}"></span></span><span class="why"><span>Split the polarization in two. The linear part P<sub>L</sub> = ε₀(n² − 1)E joins ε₀E and becomes the refractive index n, which slows the wave to c/n. Only the nonlinear part is kept separate.</span></span></li>
+<li id="e4-5"><span class="n">(4.5)</span><span class="l"><span class="mi" data-tex="\displaystyle \nabla\times\nabla\times\vec E"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \Cb{\nabla(\nabla\cdot\vec E)} - \nabla^2\vec E \approx -\nabla^2\vec E"></span></span><span class="why"><span>Vector identity. A beam's field points almost exactly across the beam, so ∇·E ≈ 0 (a paraxial beam: its Rayleigh length πw²n/λ = 0.58 m is far longer than 3 mm, so inside the crystal it is almost a plane wave). The small walk-off tilt of BBO's e-ray (§6) is ignored.</span></span></li>
+<li id="e4-6"><span class="n">(4.6)</span><span class="l"><span class="mi" data-tex="\displaystyle \nabla^2\vec E - \dfrac{n^2}{c^2}\dfrac{\partial^2\vec E}{\partial t^2}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{1}{\varepsilon_0c^2}\dfrac{\partial^2\Co{\vec P_{NL}}}{\partial t^2}"></span></span><span class="why"><span>Combine (4.3)–(4.5) and use μ₀ = 1/(ε₀c²). The left side is a wave moving at c/n; the right side is the source.</span></span></li>
+<li id="e4-7"><span class="n">(4.7)</span><span class="l"><span class="mi" data-tex="\displaystyle E"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \Cv{E_\Omega(z)}\,e^{i(kz-\Omega t)} + \text{c.c.}"></span></span><span class="why"><span>Write the new wave (frequency Ω) as envelope × carrier. k = nΩ/c is the wave's own wavenumber. From here on it is a problem along one axis (z).</span></span></li>
+<li id="e4-8"><span class="n">(4.8)</span><span class="l"><span class="mi" data-tex="\displaystyle P_{NL}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \Co{\mathcal{P}_\Omega(z)}\,e^{-i\Omega t} + \text{c.c.}"></span></span><span class="why"><span>The source also oscillates at Ω. Its phase along z stays inside <span class="mi" data-tex="\mathcal{P}_\Omega(z)"></span> (for SHG it follows the pump).</span></span></li>
+<li id="e4-9"><span class="n">(4.9)</span><span class="l"><span class="mi" data-tex="\displaystyle \dfrac{\partial^2}{\partial z^2}\big(\Cv{E_\Omega}e^{ikz}\big)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \big(\Cb{E_\Omega''} + 2ik\,E_\Omega' - \Cg{k^2}E_\Omega\big)e^{ikz}"></span></span><span class="why"><span>Product rule, twice (′ = d/dz).</span></span></li>
+<li id="e4-10" data-chk-l="n**2*W**2/c**2" data-chk="n**2*W**2/c**2 ;; (n*W/c)**2"><span class="n">(4.10)</span><span class="l"><span class="mi" data-tex="\displaystyle -\dfrac{n^2}{c^2}\dfrac{\partial^2}{\partial t^2}e^{-i\Omega t}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = +\dfrac{n^2\Omega^2}{c^2}\,e^{-i\Omega t} = \Cg{k^2}\,e^{-i\Omega t}"></span></span><span class="why"><span>Each ∂/∂t brings down −iΩ, and (−iΩ)² = −Ω². This +k² cancels the −k² of (4.9) exactly.</span></span></li>
+<li id="e4-11"><span class="n">(4.11)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{E_\Omega''} + 2ik\,E_\Omega'"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\dfrac{\Omega^2}{\varepsilon_0c^2}\,\Co{\mathcal{P}_\Omega}\,e^{-ikz}"></span></span><span class="why"><span>Put (4.7)–(4.10) into (4.6) and match the terms that carry e<sup>−iΩt</sup> on both sides (the c.c. terms give the same equation). On the right, ∂²/∂t² also gives −Ω². Finally divide by e<sup>ikz</sup>.</span></span></li>
+<li id="e4-12"><span class="n">(4.12)</span><span class="l"><span class="mi" data-tex="\displaystyle 2ik\,E_\Omega'"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx -\dfrac{\Omega^2}{\varepsilon_0c^2}\,\Co{\mathcal{P}_\Omega}\,e^{-ikz}"></span></span><span class="why"><span>SVEA: |E″| ≪ 2k|E′|, so E″ is dropped. With phase matching the envelope is a straight line and E″ = 0; even without matching, dropped/kept = Δk/(2k) = 0.009.</span></span></li>
+<li id="e4-13" data-chk-l="W**2/(2*(n*W/c)*e0*c**2)" data-chk="W**2/(2*(n*W/c)*e0*c**2) ;; W/(2*n*e0*c)"><span class="n">(4.13)</span><span class="l"><span class="mi" data-tex="\displaystyle \dfrac{dE_\Omega}{dz}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{i\,\Omega^2}{2k\,\varepsilon_0c^2}\,\Co{\mathcal{P}_\Omega}\,e^{-ikz} = \dfrac{i\,\Omega}{2n\varepsilon_0c}\,\Co{\mathcal{P}_\Omega(z)}\,e^{-ikz}"></span></span><span class="why"><span>Divide by 2ik (−1/i = i) and use k = nΩ/c. The equation is first order in z, so it only pushes the envelope forward. In SHG a backward wave would be mismatched by Δk = 2k<sub>ω</sub> + k<sub>2ω</sub> = 5.2×10⁷ /m, at most 1.7×10⁻¹⁰ in power, so it is dropped.</span></span></li>
+<li id="e4-14"><span class="n">(4.14)</span><span class="l"><span class="mi" data-tex="\displaystyle \Co{\mathcal{P}_{2\omega}(z)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \varepsilon_0\chi^{(2)}\,\Cr{E_\omega^2}\,e^{2ik_\omega z}"></span></span><span class="why"><span>The SHG source. Squaring the pump E = E<sub>ω</sub>e<sup>i(k<sub>ω</sub>z−ωt)</sup> + c.c. gives a term E<sub>ω</sub>²e<sup>2i(k<sub>ω</sub>z−ωt)</sup> that oscillates as e<sup>−2iωt</sup>; read off its coefficient in P<sub>NL</sub> = ε₀χ<sup>(2)</sup>E².</span></span></li>
+<li id="e4-15"><span class="n">(4.15)</span><span class="l"><span class="mi" data-tex="\displaystyle \dfrac{d\Cv{E_{2\omega}}}{dz}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{i\,2\omega}{2n_{2\omega}\varepsilon_0c}\,\varepsilon_0\chi^{(2)}\Cr{E_\omega^2}\,e^{2ik_\omega z}e^{-ik_{2\omega}z} = \kappa\,\Cr{E_\omega^2}\,e^{i\Co{\Delta k}z}"></span></span><span class="why"><span>Put Ω = 2ω, k = k<sub>2ω</sub>, n = n<sub>2ω</sub> into (4.13). κ = iωχ<sup>(2)</sup>/(n<sub>2ω</sub>c) = 2iωd<sub>eff</sub>/(n<sub>2ω</sub>c) and Δk = 2k<sub>ω</sub> − k<sub>2ω</sub>: the source advances as 2k<sub>ω</sub>z with the pump, the 405 nm wave as k<sub>2ω</sub>z.</span></span></li>
+<li id="e4-16"><span class="n">(4.16)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{E_{2\omega}(L)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \kappa\,\Cr{E_\omega^2}\int_0^L e^{i\Co{\Delta k}z}\,dz = \kappa\,\Cr{E_\omega^2}\,\dfrac{e^{i\Co{\Delta k}L} - 1}{i\Co{\Delta k}}"></span></span><span class="why"><span>Integrate from z = 0 to L. No 405 nm light enters (E<sub>2ω</sub>(0) = 0), and the pump is taken as undepleted (E<sub>ω</sub> constant, see below).</span></span></li>
+<li id="e4-17" data-chk-l="((cos(D*L)-1)**2+sin(D*L)**2)/D**2" data-chk="4*sin(D*L/2)**2/D**2 ;; L**2*(sin(D*L/2)/(D*L/2))**2"><span class="n">(4.17)</span><span class="l"><span class="mi" data-tex="\displaystyle |\Cv{E_{2\omega}(L)}|^2"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = |\kappa|^2|\Cr{E_\omega}|^4\,\dfrac{4\sin^2(\Co{\Delta k}L/2)}{\Co{\Delta k}^2} = |\kappa|^2|\Cr{E_\omega}|^4\,L^2\,\mathrm{sinc}^2\Big(\dfrac{\Co{\Delta k}L}{2}\Big)"></span></span><span class="why"><span>|e<sup>ix</sup> − 1|² = 4 sin²(x/2) and sinc x = sin x / x. With Δk = 0 it grows as L². The “−1” is what gives this shape.</span></span></li>
+</ol>
+  <p class="say">In words: every slice dz adds a little 405 nm wave κE<sub>ω</sub>²e<sup>iΔkz</sup>dz. These are the small arrows of the phasor sum in §5, and their sum is the sinc² law. The example below writes the intensity as I = 2nε₀c|E|²: the real field is 2|E|cos(kz − ωt + const), and the time average of its square is ½(2|E|)².</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: a 3 mm BBO crystal with a 20 mW pump at 810 nm (w = 0.3 mm, d<sub>eff</sub> = 2 pm/V, n = 1.6603)</p>
+    <div class="eq" data-tex="\begin{gathered} I = \frac{P_\omega}{\pi w^2} = \frac{20\ \text{mW}}{\pi\,(0.3\ \text{mm})^2} = 7.07\times10^{4}\ \text{W/m}^2 \;\Rightarrow\; |\Cr{E_\omega}| = \sqrt{\frac{I}{2n\varepsilon_0c}} = 2833\ \text{V/m} \\ |\kappa| = \frac{2\omega d_{\text{eff}}}{nc} = \frac{2\times2.33\times10^{15}\ \text{s}^{-1}\times2\times10^{-12}\ \text{m/V}}{1.6603\times3.00\times10^{8}\ \text{m/s}} = 1.87\times10^{-5}\ \text{V}^{-1} \\ \Delta k = 0:\quad |\Cv{E_{2\omega}(3\ \text{mm})}| = |\kappa|\,|\Cr{E_\omega}|^2L = 150\ \text{V/m}^2\times3\ \text{mm} = 0.450\ \text{V/m} \\ \eta = \frac{|\Cv{E_{2\omega}}|^2}{|\Cr{E_\omega}|^2} = \Big(\frac{0.450}{2833}\Big)^2 = 2.5\times10^{-8}, \qquad \frac{\eta P_\omega}{\hbar\,2\omega} = \frac{5.0\times10^{-10}\ \text{W}}{4.9\times10^{-19}\ \text{J/photon}} = 1.0\times10^{9}\ \text{photons/s} \\ \Delta n = 0.0316:\quad |\Cv{E_{2\omega}}| \le \frac{2\,|\kappa|\,|\Cr{E_\omega}|^2}{\Delta k} = \frac{2\times150\ \text{V/m}^2}{4.9\times10^{5}\ \text{m}^{-1}} = 6.1\times10^{-4}\ \text{V/m} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The 405 nm field leaving the crystal is about 6,300 times weaker than the pump field. Both waves see the same n and fill the same area, so the power ratio η is the square of the field ratio (a Gaussian beam of radius w gives the same η). Last line: without phase matching (Δn = 0.0316 of §5), |e<sup>iΔkL</sup> − 1| in (4.16) never exceeds 2, so the 405 nm field stays below 6.1×10⁻⁴ V/m, about 2×10⁻⁶ of the matched power.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW THE EQUATION IS BUILT (step through it)</p><ol class="try"><li>Steps 1 → 5 build the equation; the text under the figure gives each step with the numbers of the example above.</li><li>In steps 2–5 switch between <b>phase-matched</b> and <b>not matched</b> (Δn = 0.0316): the envelope grows in a straight line or keeps turning back.</li><li>Step 4: the forward sum grows with the crystal, the backward sum stays near zero.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gWs"><span>step</span><button type="button" data-v="1" aria-pressed="true">1 source</button><button type="button" data-v="2" aria-pressed="false">2 envelope</button><button type="button" data-v="3" aria-pressed="false">3 SVEA</button><button type="button" data-v="4" aria-pressed="false">4 forward only</button><button type="button" data-v="5" aria-pressed="false">5 growth</button></div>
+      <div class="seg" id="gWm"><span>crystal</span><button type="button" data-v="match" aria-pressed="true">phase-matched</button><button type="button" data-v="no" aria-pressed="false">not matched</button></div>
+    </div>
+    <canvas id="cvW" aria-label="Top: the crystal with the pump and the nonlinear dipoles, or the 405 nm wave drawn as envelope times carrier. Bottom: the sizes of the terms at each step, the forward and backward sums, or the growth of the 405 nm field"></canvas>
+    <div class="read" id="rW" aria-live="polite"></div>
+  </div>
+  <p class="say">Let the pump deplete as well (one more equation of the same form for the pump envelope) and, at Δk = 0, η = tanh²ΓL with Γ = |κ||E<sub>ω</sub>(0)|. For small ΓL, tanh²ΓL ≈ (ΓL)², the result above (ΓL = 1.59×10⁻⁴ in this example). Converting half needs ΓL = 0.881, 3.1×10⁷ times the intensity of this example. That is why efficient SHG uses pulsed lasers, and why a CW beam of tens of mW can be treated as undepleted.</p>
+  <p class="key"><b>One line to remember.</b> Maxwell + SVEA give a first-order, forward-only equation: dE<sub>2ω</sub>/dz = κE<sub>ω</sub>²e<sup>iΔkz</sup>. Integrated, |E<sub>2ω</sub>|² ∝ L² sinc²(ΔkL/2); at 20 mW, η = 2.5×10⁻⁸.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Phase matching"><span class="no">5</span>Phase matching: why most of it usually cancels</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The crystal is 3 mm long. Does every slice of it add to the 405 nm beam?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>k</dt><dd><b>wavenumber</b> in the crystal, k = 2πn/λ (phase per metre).</dd>
+    <dt>Δk</dt><dd><b>phase mismatch</b> = 2k<sub>ω</sub> − k<sub>2ω</sub>. Zero means "in step".</dd>
+    <dt>L<sub>c</sub></dt><dd><b>coherence length</b> π/|Δk|. After this distance new 405 nm light starts cancelling the old.</dd>
+    <dt>sinc</dt><dd>sin(x)/x.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Co{\Delta k} = 2k_\omega - k_{2\omega} = \frac{4\pi}{\lambda}\big(n_\omega - n_{2\omega}\big), \qquad E_{2\omega}(L) \propto \int_0^L e^{\,i\Co{\Delta k} z}\,dz \;\Rightarrow\; I_{2\omega} \propto L^2\,\mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k}L}{2}\Big)"></div>
+  <ul class="legend"><li><b class="c-miss">Δk</b> phase mismatch</li><li><b>n<sub>ω</sub>, n<sub>2ω</sub></b> index seen by the pump and by the second harmonic</li><li><b>L</b> crystal length</li></ul>
+  <p class="say">In words: every thin slice makes a little 405 nm wave (the coupled equation of §4: dE<sub>2ω</sub> = κE<sub>ω</sub>²e<sup>iΔkz</sup>dz). That wave travels at the speed set by n(405), while the pump that drives the next slice travels at the speed set by n(810). If the two indices differ, the little waves drift out of step. Draw each slice's little wave as an arrow in the complex plane (a phasor), and each arrow is turned a bit more than the last: the arrows curl into a circle. With Δk = 0 all arrows point the same way and the field grows ∝ L (the power ∝ L²).</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: BBO with both waves in the same polarization (o-rays, §6; no phase-matching trick)</p>
+    <div class="eq" data-tex="n_o(405) - n_o(810) = 1.6919 - 1.6603 = 0.0316 \;\Rightarrow\; L_c = \frac{\lambda}{4\,\Delta n} = \frac{810\ \text{nm}}{4\times0.0316} = 6.4\ \mu\text{m}"></div>
+    <div class="mean"><b>→ Meaning.</b> The 3 mm crystal is 469 coherence lengths long. Without a trick the output stops growing after 6.4 µm and just oscillates: almost all of the crystal is wasted. §6 shows the trick: make n<sub>ω</sub> = n<sub>2ω</sub>.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>No matching</b> (Δn = 0.0316): the arrows curl after a few µm.</li><li><b>Matched</b> (Δn = 0): a straight line. The output grows ∝ L².</li><li>Δn = 0.0001, L = 3 mm: L<sub>c</sub> = 2.0 mm, so at 3 mm the output is only 9.8% of the matched one. How small must Δn be?</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="g4"><span>preset</span><button type="button" data-v="none" aria-pressed="true">No matching</button><button type="button" data-v="match" aria-pressed="false">Matched</button></div>
+      <label>Δn <input type="range" id="i4dn" min="0" max="0.035" step="0.0001" value="0.0316"><output id="o4dn"></output></label>
+      <label>length L <input type="range" id="i4L" min="0" max="1" step="0.001" value="0.425"><output id="o4L"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="Phasor walk: each crystal slice adds a small arrow; and second-harmonic power versus distance"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> I<sub>2ω</sub> ∝ L² sinc²(ΔkL/2). With Δk ≠ 0 the output stops growing after L<sub>c</sub> = λ/(4Δn) (6.4 µm for BBO without phase matching).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Birefringence: θ = 28.8°"><span class="no">6</span>Birefringence and the phase-matching angle</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The index always rises toward the blue (dispersion). How can 405 nm light see the same index as 810 nm light?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>birefringence</dt><dd>Two refractive indices, depending on the polarization. A waveplate (chapter 4) uses the same property: for light travelling perpendicular to the optic axis the two polarizations see n<sub>o</sub> and n<sub>e</sub>(90°), and the smaller index is the fast axis.</dd>
+    <dt>optic axis</dt><dd>The one direction in a uniaxial crystal (a crystal with one special axis, like BBO) along which both polarizations see the same index.</dd>
+    <dt>o-ray</dt><dd><b>ordinary ray</b>. Polarized perpendicular to the plane of the optic axis and k. Always index n<sub>o</sub>.</dd>
+    <dt>e-ray</dt><dd><b>extraordinary ray</b>. Polarized in that plane. Its index n<sub>e</sub>(θ) moves from n<sub>o</sub> at θ = 0 to n<sub>e</sub>(90°) at θ = 90° (θ = angle between the optic axis and k).</dd>
+    <dt>Sellmeier</dt><dd>A fitted formula n(λ). For BBO this chapter uses n² = A + B/(λ² − C) − Dλ² (λ in µm).</dd>
+    <dt>Type I</dt><dd>In SHG, two pump photons with the same polarization (o) make one SH (second-harmonic) photon with the perpendicular polarization (e): "oo → e". In SPDC it runs the other way, e → oo.</dd><dt>walk-off</dt><dd>The energy of an e-ray flows at a small angle ρ from its k direction.</dd>
+  </dl></div>
+<ol class="ladder" aria-label="Ladder for the phase-matching angle θ_pm">
+<li id="e6-1"><span class="n">(6.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \dfrac{1}{n_e(\theta)^2}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{\cos^2\theta}{n_o^2} + \dfrac{\sin^2\theta}{n_e(90^\circ)^2}"></span></span><span class="why"><span>The e-ray index (index ellipse): n<sub>o</sub> at θ = 0, n<sub>e</sub>(90°) at θ = 90°.</span></span></li>
+<li id="e6-2"><span class="n">(6.2)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{n_e(\theta_{pm},\,405)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \Cr{n_o(810)}"></span></span><span class="why"><span>Phase-matching condition: Δk = (4π/λ)(n<sub>ω</sub> − n<sub>2ω</sub>) = 0 (§5).</span></span></li>
+<li id="e6-3"><span class="n">(6.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cr{n_o(810)}^{-2}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \big(1 - \sin^2\theta_{pm}\big)\,n_o(405)^{-2} + \sin^2\theta_{pm}\,n_e(90^\circ, 405)^{-2}"></span></span><span class="why"><span>Put (6.2) into (6.1) at 405 nm and write cos²θ = 1 − sin²θ.</span></span></li>
+<li id="e6-4"><span class="n">(6.4)</span><span class="l"><span class="mi" data-tex="\displaystyle \sin^2\theta_{pm}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{\Cr{n_o(810)}^{-2} - n_o(405)^{-2}}{n_e(90^\circ, 405)^{-2} - n_o(405)^{-2}}"></span></span><span class="why"><span>Solve (6.3) for sin²θ<sub>pm</sub>.</span></span></li>
+</ol>
+  <ul class="legend"><li><b class="c-fa">n<sub>o</sub>(810)</b> index of the pump (o-ray)</li><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> index of the second harmonic (e-ray)</li><li><b>θ</b> angle between the optic axis and the beam</li></ul>
+  <p class="say">In words: the 810 nm pump goes in as an o-ray and always sees n<sub>o</sub>(810) = 1.660. The 405 nm light is born with the perpendicular polarization (e-ray). Its index depends on the angle: 1.692 along the optic axis, 1.567 at 90°. Somewhere in between it equals 1.660 exactly. Cut and tilt the crystal so the beam travels at that angle.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: BBO, 810 → 405 nm (indices from the Sellmeier formula)</p>
+    <ol class="ladder" aria-label="Numbers for θ_pm" data-env="S=lambda l,A,B,C,D: sqrt(A+B/(l**2-C)-D*l**2); no=lambda l: S(l,2.7359,0.01878,0.01822,0.01354); ne=lambda l: S(l,2.3753,0.01224,0.01667,0.01516); a=no(0.81)**-2; b=no(0.405)**-2; c=ne(0.405)**-2">
+<li id="e6-5" data-chk-l="(a-b)/(c-b)" data-chk="(0.362784-0.349347)/(0.407186-0.349347) ;; 0.013437/0.057839 ;; 0.23232"><span class="n">(6.5)</span><span class="l"><span class="mi" data-tex="\displaystyle \sin^2\theta_{pm}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx \dfrac{0.362784 - 0.349347}{0.407186 - 0.349347} \approx \dfrac{0.013437}{0.057839} \approx 0.23232"></span></span><span class="why"><span>Sellmeier values n<sub>o</sub>(810) = 1.66026, n<sub>o</sub>(405) = 1.69189, n<sub>e</sub>(90°, 405) = 1.56712, each to the power −2, in (6.4).</span></span></li>
+<li id="e6-6" data-chk-l="acos(sqrt(1-(a-b)/(c-b)))*180/pi" data-chk="acos(sqrt(1-0.23232))*180/pi ;; 28.8"><span class="n">(6.6)</span><span class="l"><span class="mi" data-tex="\displaystyle \theta_{pm}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx \arcsin\sqrt{0.23232} \approx 28.8^\circ"></span></span><span class="why"><span>Take the arcsine.</span></span></li>
+</ol>
+    <div class="mean"><b>→ Meaning.</b> BBO for this conversion is cut near this angle, so the beam goes in almost perpendicular to the face, and a small tilt does the fine tuning (§7).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>θ = 0: the 405 e-ray index is n<sub>o</sub>(405) = 1.692, too high. Δn = 0.0316 (§5).</li><li>Raise θ until the violet ellipse crosses the red circle on the beam line: 28.8°.</li><li>Right panel: the dashed violet curve n<sub>e</sub>(θ, λ) passes through the red point at 405 nm.</li></ol></div>
+    <div class="ctl">
+      <label>angle θ <input type="range" id="i5th" min="0" max="90" step="0.05" value="15"><output id="o5th"></output></label>
+      <button type="button" id="b5pm">Go to θ<sub>pm</sub></button>
+    </div>
+    <canvas id="cv5" aria-label="Index surfaces: circle for the 810 nm o-ray, ellipse for the 405 nm e-ray, beam direction; and BBO index versus wavelength"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="tbl"><table>
+    <caption>Three ways to phase-match</caption>
+    <thead><tr><th>Type</th><th>Polarizations</th><th>How</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Type 0</td><td>all the same</td><td>periodic poling (flip the crystal every L<sub>c</sub>)</td><td>PPKTP, PPLN</td></tr>
+      <tr><td>Type I</td><td>pump o, SH e (oo → e)</td><td>birefringence, tilt angle</td><td>BBO 28.8° (810 → 405 nm)</td></tr>
+      <tr><td>Type II</td><td>pump has both o and e (oe → e)</td><td>birefringence</td><td>BBO about 42°</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">Why does the 405 nm light come out e-polarized, and where does d<sub>eff</sub> ≈ 2 pm/V come from? χ<sup>(2)</sup> is really a tensor: each component of P responds to several pairs of field components. Once the input and output polarizations and the beam direction are fixed, the sum collapses to one number, d<sub>eff</sub>, with χ<sup>(2)</sup> = 2d<sub>eff</sub>. In the formula below φ is the angle of the beam direction around the optic axis; the crystal is cut so that sin3φ = ±1.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: d<sub>eff</sub> of Type I BBO (oo → e) at θ = 28.8°</p>
+    <div class="eq" data-tex="\begin{gathered} d_{\text{eff}}^{\,oo\to e} = d_{31}\sin\theta - d_{22}\cos\theta\,\sin3\varphi \\ |d_{\text{eff}}| = (0.04\sin28.8^\circ + 2.3\cos28.8^\circ)\ \text{pm/V} = (0.019 + 2.015)\ \text{pm/V} = 2.03\ \text{pm/V} \\ d_{\text{eff}}^{\,oo\to o} = -d_{22}\cos3\varphi = 0 \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> |d<sub>22</sub>| = 2.3 pm/V and |d<sub>31</sub>| = 0.04 pm/V have opposite signs, so the two terms add: |d<sub>eff</sub>| = 2.03 pm/V, the “about 2 pm/V” used in §4 and §9. At this cut the oo → o coefficient is exactly zero, so the second harmonic can only come out e-polarized.</div>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: walk-off: the violet beam drifts sideways</p>
+    <div class="eq" data-tex="\begin{gathered} \tan\rho = \tfrac12\,n_e(\theta)^2\Big(\frac{1}{n_e(90^\circ)^2} - \frac{1}{n_o^2}\Big)\sin2\theta \;\Rightarrow\; \rho = 3.85^\circ = 0.0672\ \text{rad} \\ L\tan\rho = 3\ \text{mm}\times\tan3.85^\circ = 0.20\ \text{mm}, \qquad l_a = \frac{\sqrt{\pi}\,w}{\rho} = \frac{\sqrt{\pi}\times0.3\ \text{mm}}{0.0672} = 7.9\ \text{mm} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> The 405 nm light is an e-ray, so its energy flows at ρ = 3.85° from its k direction. Over 3 mm it drifts 0.20 mm sideways, away from the 810 nm beam that makes it (an o-ray, which does not tilt). The aperture length l<sub>a</sub> is how far the two beams still overlap, and the L² growth lasts roughly that far: 7.9 mm for w = 0.3 mm, no problem for a 3 mm crystal, but 2.6 mm for a tighter w = 0.1 mm, shorter than the crystal (why the “9×” of §3 falls short). It also moves the violet spot sideways, which matters when the light is coupled into a fiber.</div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Birefringence beats dispersion: at θ<sub>pm</sub> = 28.8°, n<sub>e</sub>(θ, 405) = n<sub>o</sub>(810), so Δk = 0.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Angle tuning"><span class="no">7</span>Angle tuning: how precisely must we tilt?</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How far can the crystal be off before the signal drops by half? What happens when the laser warms up?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>internal / external angle</dt><dd>Tilt inside the crystal vs the tilt of the mount. Near normal incidence, Snell's law gives δ<sub>ext</sub> ≈ n δ<sub>int</sub> (n = 1.66).</dd>
+    <dt>FWHM</dt><dd><b>full width at half maximum</b>: the full width of a peak at half its height.</dd><dt>acceptance</dt><dd>The range over which more than half of the output remains (the FWHM): angular acceptance in angle, spectral acceptance in wavelength.</dd>
+  </dl></div>
+  <div class="eq" data-tex="I_{2\omega}(\theta) \propto \mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k(\theta)}\,L}{2}\Big), \qquad \delta\theta_{\text{ext}} \approx n_o\,\delta\theta_{\text{int}}"></div>
+  <p class="say">In words: tilt the crystal and Δk changes fast, so the output follows a narrow sinc² peak. A longer crystal makes more light (L²) but a narrower peak (∝ 1/L). The wavelength of a diode laser moves with its temperature, and the best angle moves with it.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: L = 3 mm, and a laser that drifts by 1 nm</p>
+<ol class="ladder" aria-label="Acceptance and a 1 nm drift, one step per line" data-env="S=lambda l,A,B,C,D: sqrt(A+B/(l**2-C)-D*l**2); no=lambda l: S(l,2.7359,0.01878,0.01822,0.01354); ne=lambda l: S(l,2.3753,0.01224,0.01667,0.01516); thpm=lambda l: acos(sqrt(1-(no(l)**-2-no(l/2)**-2)/(ne(l/2)**-2-no(l/2)**-2)))*180/pi; n=no(0.81); no4=no(0.405); ne4=ne(0.405); th=thpm(0.81)*pi/180; dn=-n**3*sin(th)*cos(th)*(ne4**-2-no4**-2); L=0.003; lam=810e-9; xh=1.39155737825151; FW=4*xh/(L*4*pi/lam*abs(dn)); FWd=FW*180/pi; dth=thpm(0.811)-thpm(0.81); K=(L/2)*(4*pi/lam)*abs(dn)">
+<li id="e7-1"><span class="n">(7.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \Co{\Delta k(\theta)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{4\pi}{\lambda}\big[n_o(810) - n_e(\theta, 405)\big] \approx -\dfrac{4\pi}{\lambda}\,\dfrac{dn_e}{d\theta}\,(\theta - \theta_{pm})"></span></span><span class="why"><span>Δk of §5 (λ = 810 nm). It is zero at θ<sub>pm</sub> and a straight line near it (first-order Taylor expansion).</span></span></li>
+<li id="e7-2" data-chk-l="-n**3*sin(th)*cos(th)*(ne4**-2-no4**-2)" data-chk="-n**3*sin(th)*cos(th)*(ne4**-2-no4**-2) ;; -0.112"><span class="n">(7.2)</span><span class="l"><span class="mi" data-tex="\displaystyle \dfrac{dn_e}{d\theta}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -n_e(\theta)^3\sin\theta\cos\theta\Big(\dfrac{1}{n_e(90^\circ)^2} - \dfrac{1}{n_o^2}\Big) \approx -0.112\ \text{rad}^{-1}"></span></span><span class="why"><span>Differentiate (6.1) with respect to θ, then use the 405 nm values, θ = θ<sub>pm</sub> = 28.8° and n<sub>e</sub>(θ<sub>pm</sub>) = 1.660.</span></span></li>
+<li id="e7-3" data-chk-l="(sin(1.392)/1.392)**2" data-chk="0.500"><span class="n">(7.3)</span><span class="l"><span class="mi" data-tex="\displaystyle \mathrm{sinc}^2(1.392)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.500"></span></span><span class="why"><span>Output ∝ sinc²x with x = ΔkL/2. Solving numerically, the output is half at x = ±1.392.</span></span></li>
+<li id="e7-4" data-chk-l="4*xh/(L*4*pi/lam*abs(dn))" data-chk="4*1.392/(L*4*pi/lam*abs(dn))"><span class="n">(7.4)</span><span class="l"><span class="mi" data-tex="\displaystyle \text{FWHM}_{\text{int}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx \dfrac{4\times1.392}{L\,(4\pi/\lambda)\,|dn_e/d\theta|}"></span></span><span class="why"><span>The range |x| ≤ 1.392 means |Δk| ≤ 2×1.392/L. Turn it into an angle with (7.1) and double it for both sides.</span></span></li>
+<li id="e7-5" data-chk="5.568/(0.003*1.551e7*0.112)"><span class="n">(7.5)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle \approx \dfrac{5.568}{0.003\ \text{m}\times1.551\times10^{7}\ \text{m}^{-1}\times0.112\ \text{rad}^{-1}}"></span></span><span class="why"><span>Insert the numbers: L = 3 mm, 4π/λ = 1.551×10⁷ m⁻¹ and 0.112 rad⁻¹ from (7.2).</span></span></li>
+<li id="e7-6" data-chk="0.00107 ;; 0.0613*pi/180"><span class="n">(7.6)</span><span class="l"></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 1.07\times10^{-3}\ \text{rad} \approx 0.0613^\circ"></span></span><span class="why"><span>1 rad = 57.3°.</span></span></li>
+<li id="e7-7" data-chk-l="n*FWd" data-chk="n*FWd ;; 1.66*0.0613 ;; 0.10"><span class="n">(7.7)</span><span class="l"><span class="mi" data-tex="\displaystyle \text{FWHM}_{\text{ext}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx n_o(810)\,\text{FWHM}_{\text{int}} \approx 1.66\times0.0613^\circ \approx 0.10^\circ"></span></span><span class="why"><span>The beam enters almost perpendicular to the face, so by Snell's law sin θ<sub>ext</sub> = n sin θ<sub>int</sub> a small angle grows n times.</span></span></li>
+<li id="e7-8" data-chk-l="thpm(0.811)-thpm(0.81)" data-chk="thpm(0.811)-thpm(0.81) ;; -0.0355"><span class="n">(7.8)</span><span class="l"><span class="mi" data-tex="\displaystyle \Delta\theta_{pm}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \theta_{pm}(811\ \text{nm}) - \theta_{pm}(810\ \text{nm}) \approx -0.0355^\circ"></span></span><span class="why"><span>The laser moves by 1 nm: recompute θ<sub>pm</sub> at 811 nm with (6.4) and the Sellmeier formula (internal angle).</span></span></li>
+<li id="e7-9" data-chk-l="K*abs(dth)*pi/180" data-chk="K*abs(dth)*pi/180 ;; 1.392*0.0355/(0.0613/2) ;; 1.613"><span class="n">(7.9)</span><span class="l"><span class="mi" data-tex="\displaystyle x"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{L}{2}\,\dfrac{4\pi}{\lambda}\,\Big|\dfrac{dn_e}{d\theta}\Big|\,|\Delta\theta_{pm}| \approx 1.392\times\dfrac{0.0355^\circ}{0.0613^\circ/2} \approx 1.613"></span></span><span class="why"><span>Without a re-tilt the angle is off by Δθ<sub>pm</sub>. x is proportional to the angle error, so compare it with half the FWHM (x = 1.392, 7.3).</span></span></li>
+<li id="e7-10" data-chk-l="(sin(1.613)/1.613)**2" data-chk="0.384"><span class="n">(7.10)</span><span class="l"><span class="mi" data-tex="\displaystyle \mathrm{sinc}^2(1.613)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.384"></span></span><span class="why"><span>Without a re-tilt 38% of the signal is left. To recover it, tilt by 1.66 × 0.0355° = 0.059° outside the crystal.</span></span></li>
+</ol>
+    <div class="mean"><b>→ Meaning.</b> The whole peak is only 0.10° wide outside the crystal: tilt gently. A 1 nm drift moves the best angle by more than half of that width (0.0355°/0.0613° = 0.58) and leaves 38% of the signal. A drift of about 2 nm puts the old angle on the first zero of sinc², and almost nothing is left. Read in wavelength, the same width is 0.0613° ÷ 0.0355°/nm ≈ 1.7 nm (the spectral acceptance). Read backwards, a measured re-tilt gives the wavelength change: 0.059° outside for every 1 nm.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Δλ 0 → 1 nm: the violet peak moves away from the tilt (dashed line); about 38% is left at the old angle.</li><li>L = 10 mm: the peak is 3.3× narrower. Harder to find, more light when found.</li><li>Drag the tilt (dashed line) back onto the new peak and read the angle.</li></ol></div>
+    <div class="ctl">
+      <label>laser drift Δλ <input type="range" id="i6dl" min="-3" max="3" step="0.05" value="0"><output id="o6dl"></output></label>
+      <label>crystal L <input type="range" id="i6L" min="1" max="10" step="0.5" value="3"><output id="o6L"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="SHG output versus external tilt angle at the original wavelength and after the chosen wavelength drift, with the tilt position"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> For 3 mm BBO the peak is 0.10° wide outside the crystal. A laser drift of about 1 nm already needs a re-tilt.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Backwards: SPDC"><span class="no">8</span>Run it backwards: a preview of SPDC</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If two 810 nm photons can merge into one 405 nm photon, can one 405 nm photon split into two 810 nm photons?</p></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 190" role="img" aria-label="SHG: two 810 nm photons in, one 405 nm out. SPDC: one 405 nm in, two 810 nm out. Same crystal, same angle." style="font-family: var(--sans);">
+      <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="190" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SHG (this chapter)</text>
+      <path d="M30 70H130" stroke="#a01818" stroke-width="3"/><circle cx="60" cy="70" r="7" fill="#a01818"/><circle cx="96" cy="70" r="7" fill="#a01818"/><text x="78" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o)</text>
+      <rect x="140" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 180 70)"/><text x="180" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
+      <path d="M230 70H340" stroke="#6b4fd8" stroke-width="3" marker-end="url(#m8-arrow)"/><circle cx="280" cy="70" r="8" fill="#6b4fd8"/><text x="286" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
+      <text x="190" y="124" font-size="11" text-anchor="middle" fill="var(--muted)">ω + ω = 2ω,  k + k = k₂ω  (Δk = 0)</text>
+      <text x="590" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SPDC (chapter 7)</text>
+      <path d="M430 70H530" stroke="#6b4fd8" stroke-width="3"/><circle cx="480" cy="70" r="8" fill="#6b4fd8"/><text x="480" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
+      <rect x="540" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 580 70)"/><text x="580" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
+      <path d="M630 66L750 50" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><path d="M630 74L750 90" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><circle cx="690" cy="58" r="6" fill="#a01818"/><circle cx="690" cy="82" r="6" fill="#a01818"/><text x="700" y="112" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o), born together</text>
+      <text x="590" y="140" font-size="11" text-anchor="middle" fill="var(--muted)">ωp = ωs + ωi,  kp = ks + ki</text>
+      <rect x="16" y="152" width="748" height="30" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="390" y="172" font-size="11.5" text-anchor="middle" fill="var(--ink)">Same crystal, same 29° cut, same phase-matching condition, read in the opposite direction.</text>
+    </svg>
+  </div>
+  <p class="say">In words: the time-reversed process is spontaneous parametric down-conversion (SPDC). Classical theory says nothing should come out unless a weak 810 nm "seed" is sent in with the pump. Quantum mechanics says the seed is always there: vacuum fluctuations, which the crystal amplifies (§9 works it out). The two 810 nm photons are born at the same instant. Chapter 7 counts them in coincidence. In the figure the subscripts p, s, i stand for pump, signal and idler (§9).</p>
+  <p class="key"><b>One line to remember.</b> SHG: 2 → 1. SPDC: 1 → 2, same phase matching. The pairs are the light source for the rest of Part II.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Parametric amplifier"><span class="no">9</span>The parametric amplifier: gain, and why classical theory predicts no SPDC</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A strong 405 nm pump and a weak 810 nm beam meet in the crystal. Does the weak beam grow? And what comes out if no 810 nm light is sent in at all?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
+    <dt>OPA</dt><dd><b>optical parametric amplifier</b>: a χ<sup>(2)</sup> crystal in which a strong pump amplifies a weak beam.</dd>
+    <dt>signal, idler</dt><dd>The beam that is amplified (ω<sub>s</sub>) and the beam born with it (ω<sub>i</sub> = ω<sub>p</sub> − ω<sub>s</sub>). Degenerate: ω<sub>s</sub> = ω<sub>i</sub> = ω<sub>p</sub>/2, here 810 nm. (Signal and idler are different modes, told apart by direction or polarization, as are the pairs of chapter 7.)</dd>
+    <dt>γ<sub>s</sub>, γ<sub>i</sub></dt><dd>Coupling between signal and idler, γ<sub>j</sub> = 2iω<sub>j</sub>d<sub>eff</sub>E<sub>p</sub>/(n<sub>j</sub>c) (j = s, i): proportional to the pump field.</dd>
+    <dt>Γ</dt><dd><b>parametric gain coefficient</b> (1/m), Γ² = γ<sub>s</sub>γ<sub>i</sub>*. ΓL sets the gain of a crystal of length L.</dd>
+    <dt>G</dt><dd><b>signal gain</b>: output signal power / input signal power.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \Co{\mathcal{P}(\omega_i)} = 2\varepsilon_0\chi^{(2)}\,\Cv{E_p}\,\Cr{E_s^{*}}, \qquad \Cr{\mathcal{P}(\omega_s)} = 2\varepsilon_0\chi^{(2)}\,\Cv{E_p}\,\Co{E_i^{*}}, \qquad \omega_p = \omega_s + \omega_i,\ \ \vec k_p = \vec k_s + \vec k_i \\ \S 4,\ \Delta k = 0,\ E_p \text{ constant:}\quad \frac{d\Cr{E_s}}{dz} = \gamma_s\,\Co{E_i^{*}}, \qquad \frac{d\Co{E_i}}{dz} = \gamma_i\,\Cr{E_s^{*}}, \qquad \gamma_j = \frac{2i\,\omega_j d_{\text{eff}}}{n_jc}\,\Cv{E_p} \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-vio">E<sub>p</sub></b> pump (405 nm), strong and not depleted</li><li><b class="c-fa">E<sub>s</sub></b> signal</li><li><b class="c-miss">E<sub>i</sub></b> idler</li></ul>
+  <p class="say">In words: two of the χ<sup>(2)</sup> mixing terms of §2 work together. The signal beats with the pump and drives a polarization at ω<sub>p</sub> − ω<sub>s</sub> = ω<sub>i</sub>: the idler is born (DFG). The idler beats with the pump and drives a polarization at ω<sub>p</sub> − ω<sub>i</sub> = ω<sub>s</sub>: more signal. More signal makes more idler, and so on: positive feedback. A parametric amplifier is difference-frequency generation running in a loop. The factor 2 counts the two cross terms of E². With perfect phase matching and a pump too strong to be depleted, the SVEA equation of §4 gives two coupled first-order equations.</p>
+  <div class="eq" data-tex="\begin{gathered} \frac{d^2\Cr{E_s}}{dz^2} = \gamma_s\Big(\frac{d\Co{E_i}}{dz}\Big)^{*} = \gamma_s\gamma_i^{*}\,\Cr{E_s} = \Gamma^2\,\Cr{E_s} \\ \Gamma^2 = \frac{4\,\omega_s\omega_i d_{\text{eff}}^2\,|\Cv{E_p}|^2}{n_sn_ic^2} = \frac{2\,\omega_s\omega_i d_{\text{eff}}^2\,I_p}{n_pn_sn_i\,\varepsilon_0c^3} \\ \Cr{E_s(z)} = \Cr{E_s(0)}\cosh\Gamma z + \frac{\gamma_s}{\Gamma}\,\Co{E_i^{*}(0)}\sinh\Gamma z, \qquad \Co{E_i(z)} = \Co{E_i(0)}\cosh\Gamma z + \frac{\gamma_i}{\Gamma}\,\Cr{E_s^{*}(0)}\sinh\Gamma z \\ E_i(0) = 0:\ \ G = \frac{|E_s(L)|^2}{|E_s(0)|^2} = \cosh^2\Gamma L, \quad \frac{|E_i(L)|^2}{|E_s(0)|^2} = \sinh^2\Gamma L\ \ (\text{degenerate}) \\ E_s(0) = E_i(0) = 0:\ \ E_s(z) = E_i(z) = 0 \end{gathered}"></div>
+  <p class="say">In words: differentiate once more and use the other equation. The signal's second derivative is +Γ² times itself, so it grows exponentially (cosh and sinh) instead of oscillating. With a seed and no idler at the input, the signal power grows by G = cosh²ΓL and an idler appears with sinh²ΓL of the seed power. Because cosh² − 1 = sinh², every new signal photon comes with one new idler photon: one pump photon split into two. Now take the seed away. E<sub>s</sub>(0) = E<sub>i</sub>(0) = 0 makes both fields zero at every z, however large the gain: in the classical model, no signal input means no output.</p>
+  <p class="say">Quantum mechanics changes one thing. The fields become operators (chapter 7 §2): Â removes one photon from its mode and Â<sup>†</sup> adds one. The solution keeps the same form, Â<sub>s</sub>(L) = Â<sub>s</sub>(0)coshΓL + (γ<sub>s</sub>/Γ)Â<sub>i</sub><sup>†</sup>(0)sinhΓL. With the vacuum at the input the term with Â<sub>s</sub>(0) gives zero. In the other term you can add a photon to the vacuum but not take one away, so ⟨0|Â<sub>i</sub>Â<sub>i</sub><sup>†</sup>|0⟩ = 1 (and |γ<sub>s</sub>/Γ| = 1 in the degenerate case). So with nothing at the input each signal mode holds sinh²ΓL photons on average (equation below). These are amplified vacuum fluctuations: spontaneous parametric down-conversion. Every such photon has an idler twin.</p>
+  <div class="eq" data-tex="\langle n_s\rangle = \langle \hat A_s^\dagger(L)\,\hat A_s(L)\rangle = \sinh^2\Gamma L\,\langle 0|\hat A_i\hat A_i^\dagger|0\rangle = \sinh^2\Gamma L"></div>
+  <div class="calc">
+    <p class="h">EXAMPLE: a 3 mm BBO crystal as an amplifier (pump 20 mW at 405 nm, w = 0.3 mm, d<sub>eff</sub> = 2 pm/V, L = 3 mm)</p>
+    <div class="eq" data-tex="\Gamma = \sqrt{\frac{2\omega^2 d_{\text{eff}}^2\,I_p}{n^3\varepsilon_0c^3}} = 0.053\ \text{m}^{-1}, \qquad \Gamma L = 1.59\times10^{-4} \;\Rightarrow\; G - 1 = \sinh^2\Gamma L = 2.5\times10^{-8} = \eta_{\text{SHG}}\ (\S 4)"></div>
+    <div class="mean"><b>→ Meaning.</b> The Γ formula takes the degenerate case (ω<sub>s</sub> = ω<sub>i</sub> = ω, 810 nm) with all three indices equal at phase matching (n = 1.660). The gain term equals the SHG efficiency of the 20 mW example in §4: SHG and down-conversion share one Γ, the same process run forwards and backwards. A 1 mW seed at 810 nm would leave only 25 pW stronger, with 25 pW of idler beside it. Real gain (ΓL ≈ 1) needs 4.0×10⁷ times this pump intensity: pulsed lasers. ΓL grows as the square root of the pump power.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li><b>Signal seed</b>, ΓL = 1.5, press ▶: slice by slice the idler is born and both grow (cosh², sinh²).</li><li><b>No seed (classical)</b>: both stay at zero for any gain.</li><li><b>Vacuum seed (quantum)</b>, then move ΓL down to 1.6×10⁻⁴ (the 3 mm, 20 mW example): 2.5×10⁻⁸ photons per mode, the green point on the right.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gAm"><span>input</span><button type="button" data-v="seed" aria-pressed="true">signal seed</button><button type="button" data-v="cl" aria-pressed="false">no seed (classical)</button><button type="button" data-v="q" aria-pressed="false">vacuum seed (quantum)</button></div>
+      <label>gain ΓL <input type="range" id="iAg" min="-5" max="0.477" step="0.001" value="0.176"><output id="oAg"></output></label>
+      <button type="button" id="bAplay" aria-pressed="false">▶ Grow slice by slice</button>
+    </div>
+    <canvas id="cvA" aria-label="Left: signal and idler along the crystal on a log scale for a seed, no seed or the vacuum. Right: gain cosh squared and sinh squared of Gamma L on log-log axes with the 3 mm, 20 mW example marked"></canvas>
+    <div class="read" id="rA" aria-live="polite"></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> Pump + signal → idler, pump + idler → more signal: G = cosh²ΓL. With no seed the classical output is zero; quantum mechanically the vacuum seeds it, ⟨n⟩ = sinh²ΓL per mode (2.5×10⁻⁸ for the 3 mm, 20 mW example).</p>
+</section>
+
+<div class="partdiv" id="part-review"><p class="pt">Review</p><p class="ps">Questions, a summary and the dictionary of terms.</p></div>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="Questions"><span class="no">10</span>Questions</h2>
+  <ol class="plain">
+    <li>Type I SHG needs the 810 nm pump to be an o-ray. If the pump polarization is rotated 45° from the right direction, by how much does the SHG drop? (Only the o-component counts, and SHG ∝ P².)</li>
+    <li>Doubling the pump power multiplies the counts by 3.5–3.9 instead of 4. Name two effects that can pull the log-log slope below 2. (One is in §3; for another, look at the dead time in chapter 3 §3.)</li>
+    <li>A 10 mm crystal gives (10/3)² ≈ 11× more SHG when perfectly phase-matched. What does it cost? (Use the §7 figure: angular and spectral acceptance. Think about the walk-off of §6 too: l<sub>a</sub> = 7.9 mm for w = 0.3 mm.)</li>
+    <li>The pump laser warms up and its wavelength moves +1.5 nm. How much signal is left if you do not re-tilt (§7 figure)? Why is that so much less than at +0.5 nm?</li>
+    <li>A tilt mount turns 0.3° per revolution and has 50 ticks per revolution. How many ticks wide is the 0.10° acceptance peak, and how many ticks does a 1 nm drift need (§7)? If a re-tilt takes more ticks than predicted, either the wavelength reading or the mount's calibration is off: design a quick test for each.</li>
+    <li>Why separate the violet light with a prism plus a 405 nm bandpass filter, not the filter alone? Compare the 8.2×10¹⁶ pump photons/s with the 1.0×10⁹ SHG photons/s of §4: what OD at 810 nm would a filter alone need?</li>
+    <li>An SPD with 10% efficiency at 405 nm counts 2.0×10⁵ /s. How many 405 nm photons per second reach it? If the crystal makes 1.0×10⁹ /s (§4), what fraction is lost before the detector?</li>
+  </ol>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th>Concept</th><th>Formula</th><th>This chapter's number</th></tr></thead>
+    <tbody>
+      <tr><td>Nonlinear polarization</td><td>P = ε₀(χ⁽¹⁾E + χ⁽²⁾E² + …)</td><td>2ω part ∝ (drive)²: ×4.2 for 2× swing</td></tr>
+      <tr><td>New frequencies</td><td>2ω, ω₁ + ω₂, ω₁ − ω₂, DC</td><td>810 → 405 nm; 1064 → 532 nm</td></tr>
+      <tr><td>Photon energy</td><td>ħω + ħω = ħ(2ω)</td><td>2 × 1.5307 eV = 3.061 eV</td></tr>
+      <tr><td>Phase mismatch</td><td>I ∝ L² sinc²(ΔkL/2), L<sub>c</sub> = λ/(4Δn)</td><td>L<sub>c</sub> = 6.4 µm without matching</td></tr>
+      <tr><td>Phase-matching angle</td><td>n<sub>e</sub>(θ, 405) = n<sub>o</sub>(810)</td><td>θ<sub>pm</sub> = 28.8°</td></tr>
+      <tr><td>Acceptance (L = 3 mm)</td><td>sinc² FWHM</td><td>0.10° outside, 1.7 nm</td></tr>
+      <tr><td>Power law</td><td>N ∝ P<sup>b</sup>, log-log slope b</td><td>b = 2 for SHG (×4 per doubling); 1.88 with a 2000 /s background left in</td></tr>
+      <tr><td>Photon budget</td><td>counts = made × separation × fiber × SPD</td><td>1.0×10⁹ × 0.5 × 0.02 × 0.10 = 1.0×10⁶ /s</td></tr>
+      <tr><td>Coupled-amplitude equation (SVEA)</td><td>dE<sub>2ω</sub>/dz = κE<sub>ω</sub>²e<sup>iΔkz</sup></td><td>|E<sub>2ω</sub>(3 mm)| = 0.45 V/m; η = 2.5×10⁻⁸ at 20 mW</td></tr>
+      <tr><td>Parametric gain</td><td>G = cosh²ΓL; vacuum seed ⟨n⟩ = sinh²ΓL</td><td>ΓL = 1.6×10⁻⁴ → 2.5×10⁻⁸ (3 mm, 20 mW)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">DICTIONARY (ALPHABETICAL)</p><dl>
+    <dt>BBO</dt><dd>β-barium borate (β-BaB₂O₄). A uniaxial nonlinear crystal.</dd>
+    <dt>CW</dt><dd>continuous wave.</dd>
+    <dt>DFG</dt><dd>difference-frequency generation.</dd>
+    <dt>DPSS</dt><dd>diode-pumped solid-state laser; the green pointer of chapter 1 (1064 nm → KTP → 532 nm).</dd>
+    <dt>FWHM</dt><dd>full width at half maximum.</dd>
+    <dt>KTP</dt><dd>potassium titanyl phosphate (KTiOPO₄). A nonlinear crystal.</dd>
+    <dt>OD</dt><dd>optical density: a filter passes 10<sup>−OD</sup> of the light.</dd>
+    <dt>OPA</dt><dd>optical parametric amplifier.</dd>
+    <dt>OR</dt><dd>optical rectification.</dd>
+    <dt>PPKTP, PPLN</dt><dd>periodically poled KTP / lithium niobate (Type 0 phase matching).</dd>
+    <dt>SFG</dt><dd>sum-frequency generation.</dd>
+    <dt>SH</dt><dd>second harmonic (2ω, here 405 nm).</dd>
+    <dt>SHG</dt><dd>second-harmonic generation.</dd>
+    <dt>SPD</dt><dd>single-photon detector (chapter 3).</dd>
+    <dt>SPDC</dt><dd>spontaneous parametric down-conversion (chapter 7).</dd>
+    <dt>SVEA</dt><dd>slowly varying envelope approximation.</dd>
+    <dt>Type 0, I, II</dt><dd>kinds of phase matching, by the polarizations of the three waves (§6 table). Type 0 uses one polarization for all and needs periodic poling.</dd>
+    <dt>uniaxial</dt><dd>a crystal with a single optic axis, like BBO.</dd>
+  </dl></div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch06.js"></script>
+</body>
+</html>

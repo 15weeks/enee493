@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ENEE493 5장 · Spectrometer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/ql.css">
+</head>
+<body data-chapter="5" data-base="ch05-spectra-laser-modes">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">ENEE493 QUANTUM LAB · 5장 · PART I</p>
+  <h1>Spectrometer</h1>
+  <p class="topic">spectrum과 laser mode: diffraction grating, monochromator, calibration, resolution, longitudinal mode, threshold, 시간으로 보기, coherence</p>
+  <p class="lead">laser는 한 색이 아니다. 아주 가까운 wavelength 여러 개(longitudinal mode)가 같이 나온다. 이 장은 그것을 보고 쓰는 데 필요한 이론을 쌓는다: diffraction grating이 색을 각도로 바꾸는 법(1절), monochromator에 camera를 달면 spectrometer가 되는 법과 pixel을 wavelength로 calibration하는 법(2–3절), laser cavity가 같은 간격의 mode 빗을 내는 까닭(4절)과 threshold에서 출력이 켜지는 모양(5절), resolution을 무엇이 제한하고 촘촘한 빗을 왜 2차로 보는가(6절), 그리고 spectrum이 2장 Michelson의 fringe 되살아남을 어떻게 예측하는가: Fourier transform으로(7절), 그리고 시간으로 보면 mode가 여럿인 laser의 빛이 cavity를 왕복할 때마다 되풀이되기 때문에(8절). 마지막 절(11절)은 실험에서 무엇을 어떻게 재는지 말한다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 256" role="img" aria-label="이 장의 지도: grating, monochromator, pixel calibration, laser mode와 threshold, resolution, spectrum과 interference, 시간으로 보기, 그리고 실험" style="font-family: var(--sans);">
+      <defs><marker id="m5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">이 장의 지도 (상자를 누르면 그 절로)</text>
+      <a href="#s1"><g transform="translate(16,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M30 86H110" stroke="var(--muted)" stroke-width="4"/><path d="M70 86L40 44" stroke="var(--ink)" stroke-width="1.5"/><path d="M70 86L96 48" stroke="#3fbf3f" stroke-width="2"/><path d="M70 86L104 56" stroke="#4f6fe0" stroke-width="2"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">① grating</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">d sin θ = mλ · 1절</text></g></a>
+      <a href="#s2"><g transform="translate(170,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><rect x="34" y="46" width="72" height="40" rx="4" fill="var(--wash)" stroke="var(--muted)"/><path d="M42 66H62M80 58L98 66" stroke="#3fbf3f" stroke-width="2"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">② monochromator</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">2절</text></g></a>
+      <a href="#s3"><g transform="translate(324,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M20 84H120" stroke="var(--muted)"/><path d="M40 84V58M58 84V50M70 84V62M96 84V54" stroke="#3fbf3f" stroke-width="3"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">③ calibration</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">pixel → nm · 3절</text></g></a>
+      <a href="#s4"><g transform="translate(478,0)"><rect y="34" width="140" height="96" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><path d="M20 84Q70 30 120 84" fill="none" stroke="var(--vio)" stroke-dasharray="4 3"/><path d="M50 84V62M60 84V50M70 84V46M80 84V50M90 84V62" stroke="#6b4fd8" stroke-width="2.5"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">④ mode, threshold</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">Δλ = λ²/(2nL) · 4절, 5절</text></g></a>
+      <a href="#s6"><g transform="translate(632,0)"><rect y="34" width="132" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 84H118" stroke="var(--muted)"/><path d="M22 84Q36 40 50 84M44 84Q58 40 72 84" fill="none" stroke="#6b4fd8" stroke-width="2"/><path d="M80 84Q86 46 92 84M100 84Q106 46 112 84" fill="none" stroke="#6b4fd8" stroke-width="2"/><text x="66" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ resolution</text><text x="66" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">δλ ≈ w/(mD) · 6절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 82H168" marker-end="url(#m5-arrow)"/><path d="M310 82H322" marker-end="url(#m5-arrow)"/><path d="M464 82H476" marker-end="url(#m5-arrow)"/><path d="M618 82H630" marker-end="url(#m5-arrow)"/><path d="M698 130V138H86V142" marker-end="url(#m5-arrow)"/></g>
+      <a href="#s7"><g transform="translate(16,110)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M16 84Q26 42 36 84Q48 76 60 84Q70 42 80 84Q92 76 104 84Q114 42 124 84" fill="none" stroke="var(--ok)" stroke-width="2"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 되살아나는 fringe</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">Δz = λ²/(2Δλ) · 7절</text></g></a>
+      <a href="#s8"><g transform="translate(170,110)"><rect y="34" width="140" height="96" rx="8" fill="var(--surface)" stroke="var(--line)"/><path d="M14 84H126" stroke="var(--muted)"/><path d="M20 84L28 60L36 78L44 52L52 84M62 84L70 60L78 78L86 52L94 84M104 84L112 60L120 78" fill="none" stroke="var(--sig)" stroke-width="1.8"/><text x="70" y="106" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ 시간으로 보기</text><text x="70" y="122" font-size="10.5" text-anchor="middle" fill="var(--sig)">T = 1/Δν · 8절</text></g></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M156 192H168" marker-end="url(#m5-arrow)"/><path d="M310 192H322" marker-end="url(#m5-arrow)"/></g>
+      <a href="#s11"><rect x="324" y="144" width="440" height="96" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="544" y="184" font-size="13.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실험: spectrometer</text><text x="544" y="206" font-size="11" text-anchor="middle" fill="var(--muted)">초록 pointer, threshold 아래와 위의 보라 diode · 11절</text></a>
+    </svg>
+  </div>
+</header>
+
+<div class="partdiv" id="part-theory"><p class="pt">이론</p><p class="ps">개념과 수식, 그리고 계산 예.</p></div>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="grating 방정식"><span class="no">1</span>diffraction grating: 색을 각도로 바꾸기</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>CD 표면이 무지개색으로 보이는 이유는? 같은 원리로 1 nm 차이를 어떻게 가르나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>d</dt><dd>홈(groove) 사이 간격. 1200줄/mm면 d = 833 nm.</dd>
+    <dt>m</dt><dd>diffraction 차수(order). m = 0은 거울 반사, m = ±1, ±2…는 색에 따라 다른 방향.</dd>
+    <dt>Littrow</dt><dd>m차 빛이 들어온 방향으로 되돌아가는 배치. 2d sin θ = mλ.</dd>
+  </dl></div>
+  <div class="eq" data-tex="d\big(\sin\theta_{\text{in}} - \sin\Cg{\theta_m}\big) = \Cr{m}\,\Cb{\lambda} \qquad\Rightarrow\qquad \left|\frac{d\theta_m}{d\lambda}\right| = \frac{|\Cr{m}|}{d\cos\theta_m}"></div>
+  <ul class="legend"><li><b>θ<sub>in</sub></b> 들어오는 빛의 각도</li><li><b class="c-ok">θ<sub>m</sub></b> m차 빛의 각도 (둘 다 grating 면의 normal에서 측정한다)</li><li><b class="c-fa">m</b> 차수</li><li><b class="c-sig">λ</b> wavelength</li></ul>
+  <p class="say">쉽게 말하면: 이웃 홈에서 반사된 빛의 경로 차가 wavelength의 정수배인 방향에서만 밝다. wavelength마다 방향이 달라서 색이 펼쳐진다. 오른쪽 식은 왼쪽 식을 λ로 미분한 것으로, 1 nm가 각도를 얼마나 바꾸는지 준다: 차수 m이 크고 각도가 클수록(cos θ<sub>m</sub>이 작을수록) 더 크게 펼쳐진다. 부호는 m = 0이 거울 반사(θ<sub>0</sub> = θ<sub>in</sub>)가 되도록 잡는다.</p>
+  <div class="calc">
+    <p class="h">예제: 1200줄/mm, 532 nm, Littrow</p>
+    <div class="eq" data-tex="\begin{gathered} \sin\theta = \frac{\lambda}{2d} = \frac{532\ \text{nm}}{2\times833\ \text{nm}} = 0.319 \;\Rightarrow\; \theta = 18.6^\circ \\ \left|\frac{d\theta}{d\lambda}\right| = \frac{1}{d\cos\theta} = \frac{1}{833\ \text{nm}\times\cos 18.6^\circ} = 1.27\times10^{-3}\ \text{rad/nm} = 0.073^\circ/\text{nm} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> grating을 normal에서 18.6° 기울이면 532 nm의 1차 빛이 들어온 방향으로 그대로 돌아간다. 1 nm 차이는 0.073° 차이다: 1 m 떨어진 곳에서 약 1.3 mm 벌어진다. 이렇게 1 nm를 가른다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>λ를 400 → 700 nm: m = 1 빛의 각도가 바뀐다. m = 0(거울 반사)은 그대로.</li><li><b>백색광</b>: m = ±1, ±2에서 무지개가 펼쳐진다. CD와 같다.</li><li>300줄/mm로: 홈이 넓으면 덜 펼쳐진다.</li></ol></div>
+    <div class="ctl">
+      <label>λ <input type="range" id="i1lam" min="380" max="900" step="1" value="532"><output id="o1lam"></output></label>
+      <label>angle of incidence <input type="range" id="i1inc" min="0" max="60" step="1" value="20"><output id="o1inc"></output></label>
+      <div class="seg" id="g1N"><span>홈/mm</span><button type="button" data-v="300" aria-pressed="false">300</button><button type="button" data-v="600" aria-pressed="false">600</button><button type="button" data-v="1200" aria-pressed="true">1200</button></div>
+      <button type="button" id="b1white" aria-pressed="false">백색광</button>
+    </div>
+    <canvas id="cv1" aria-label="반사 grating에 들어온 빛과 차수마다 나가는 빛의 방향"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="photos" style="grid-template-columns: minmax(0, 360px);">
+    <figure class="photo fit"><img src="assets/img/ch05/cd.jpg" alt="빛을 무지개색으로 반사하는 CD"><figcaption>CD의 나선 홈 간격은 약 1.6 µm: 반사 grating이다.</figcaption></figure>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> d(sin θ<sub>in</sub> − sin θ<sub>m</sub>) = mλ. 2차에서는 λ가 2λ의 1차 자리에 온다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="monochromator"><span class="no">2</span>monochromator에서 spectrometer로</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>grating을 돌리면 한 wavelength만 출구로 나온다. 출구에 slit 대신 camera를 두면 무엇을 볼 수 있나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>monochromator</dt><dd>grating을 돌려 한 wavelength만 내보내는 장치 = 아주 좁은 bandpass filter. readout이 nm로 나온다.</dd>
+    <dt>readout</dt><dd>monochromator 눈금(counter)에 나오는 숫자: 1차(m = 1)로 출구에 나오는 wavelength (nm).</dd>
+    <dt>backlash</dt><dd>손잡이를 반대 방향으로 돌리기 시작할 때 grating이 잠깐 따라 돌지 않는 빈 구간. 그래서 늘 같은 방향으로 다가간다.</dd>
+    <dt>X0</dt><dd>zeroth order(m = 0, readout 000)의 slit image가 생기는 pixel.</dd>
+  </dl></div>
+  <div class="stage mapstage short">
+    <svg viewBox="0 0 780 200" role="img" aria-label="monochromator 속: 입구 slit, 오목 거울, 회전하는 grating, 오목 거울, 출구의 digital microscope" style="font-family: var(--sans);">
+      <defs><marker id="m2s-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="150" y="20" width="470" height="160" rx="10" fill="var(--wash)" stroke="var(--muted)"/>
+      <path d="M30 150H160" stroke="#3fbf3f" stroke-width="3"/><text x="30" y="140" font-size="11" fill="var(--ink)">laser</text>
+      <rect x="158" y="138" width="6" height="24" fill="var(--ink)"/><text x="160" y="176" font-size="10.5" text-anchor="middle" fill="var(--ink)">입구 slit</text>
+      <path d="M164 150L300 50" stroke="#3fbf3f" stroke-width="2"/><path d="M290 36Q306 50 296 66" fill="none" stroke="var(--sig)" stroke-width="3"/><text x="316" y="40" font-size="10.5" fill="var(--sig)">오목 거울</text>
+      <path d="M300 52L400 130" stroke="#3fbf3f" stroke-width="2"/><rect x="384" y="124" width="40" height="10" fill="var(--muted)" transform="rotate(-15 404 129)"/><text x="404" y="160" font-size="10.5" text-anchor="middle" fill="var(--ink)">grating (돌린다)</text>
+      <path d="M404 126L506 52" stroke="#3fbf3f" stroke-width="2"/><path d="M404 126L512 60" stroke="#4f6fe0" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M500 38Q516 52 506 68" fill="none" stroke="var(--sig)" stroke-width="3"/>
+      <path d="M506 54L606 148" stroke="#3fbf3f" stroke-width="2"/>
+      <rect x="610" y="136" width="70" height="26" rx="4" fill="var(--fa)" opacity="0.85"/><text x="645" y="153" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">microscope</text>
+      <text x="700" y="140" font-size="10.5" fill="var(--muted)">→ PC</text>
+      <text x="16" y="196" font-size="11" fill="var(--muted)">grating 각도가 readout(nm)을 정한다. 출구에 slit 대신 camera를 두면 readout 주변 몇 nm가 pixel 위에 펼쳐진다 = spectrometer.</text>
+    </svg>
+  </div>
+  <p class="say">쉽게 말하면: 첫 오목 거울이 입구 slit의 빛을 평행하게 만들고, grating이 wavelength마다 다른 각도로 보내며(1절), 둘째 오목 거울이 각도마다 출구 면의 다른 자리에 모은다. 그래서 출구 면의 자리 = wavelength다. 출구 slit은 그중 한 자리만 통과시키므로 monochromator이고, 출구에 camera를 두면 모든 자리를 한꺼번에 찍으므로 spectrometer다. readout은 1차 기준이라, 405 nm 선을 2차(m = 2)로 보면 readout 810(= 2 × 405) 근처에 나온다(1절: 2차의 405 nm는 1차의 810 nm와 같은 각도). 실험에서는 출구에 digital microscope를 달아 쓴다(11절).</p>
+  <p class="key"><b>기억할 한 줄.</b> grating 각도 = readout. 출구의 camera가 그 주변 spectrum을 pixel로 보여 준다. pixel을 nm로 바꾸는 것이 calibration이다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="pixel → nm calibration"><span class="no">3</span>calibration: pixel을 wavelength로</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>화면의 peak가 pixel 736에 있다. 몇 nm인가? 1 nm는 몇 pixel인가?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>D</dt><dd>pixel per nm (linear dispersion). readout을 1 nm 돌릴 때 slit image가 움직이는 pixel 수.</dd>
+    <dt>X<sub>ref</sub>, λ<sub>ref</sub></dt><dd>wavelength를 아는 기준점의 pixel과 wavelength.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\Cb{\lambda}(X) = \lambda_{\text{ref}} - \frac{X - X_{\text{ref}}}{\Cr{D}}, \qquad \Cr{D} = \frac{\Delta X}{\Delta(\text{readout})}"></div>
+  <ul class="legend"><li><b class="c-sig">λ(X)</b> pixel X의 wavelength</li><li><b class="c-fa">D</b> px/nm</li></ul>
+  <p class="say">쉽게 말하면: readout을 1 nm 돌려 slit image가 움직인 pixel 수가 D. 기준점 하나와 D로 모든 pixel의 wavelength를 안다. 기준점은 이렇게 잡는다: readout 000에서 zeroth order slit image가 생기는 pixel X0(2절)를 찾아 둔다. readout을 r로 돌리면 wavelength r인 빛이 1차로 바로 그 pixel X0에 온다. 그래서 X<sub>ref</sub> = X0, λ<sub>ref</sub> = r이다(wavelength를 아는 lamp 선을 써도 된다). 여기서 쓰는 배치에서는 pixel이 커질수록 wavelength가 작아진다.</p>
+  <div class="calc">
+    <p class="h">예제: D = 100 px/nm, 기준 532.00 nm = pixel 750</p>
+    <div class="eq" data-tex="\lambda = 532.00\ \text{nm} - \frac{X - 750\ \text{px}}{100\ \text{px/nm}}: \quad X = 736\ \text{px} \Rightarrow 532.14\ \text{nm}, \qquad X = 764\ \text{px} \Rightarrow 531.86\ \text{nm}"></div>
+    <div class="mean"><b>→ 뜻.</b> peak가 736, 750, 764 px에 있으면 이웃 간격 14 px = 0.14 nm다. D는 camera 배율에 따라 달라지므로 camera를 옮기거나 초점을 다시 맞추면 다시 측정해야 한다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: peak 6개는 등간격인 빗 하나인가? (9절 질문 3)</p>
+    <div class="eq" data-tex="\begin{gathered} \lambda_q = \lambda_0 + q\,\Cb{\Delta\lambda}, \qquad \Cb{\Delta\lambda} = \frac{\sum (q - \bar q)(\lambda_q - \bar\lambda)}{\sum (q - \bar q)^2}\ \ (\text{least squares}) \\ \text{peak } 531.303,\ 531.438,\ 531.581,\ 531.856,\ 532.002,\ 532.420\ \text{nm}:\ \text{간격 } 0.135,\ 0.143,\ 0.275,\ 0.146,\ 0.418\ \text{nm} \\ q = 0, 1, 2, 4, 5, 8 \;\Rightarrow\; \Cb{\Delta\lambda} = 0.1399 \pm 0.0004\ \text{nm},\ \ |\text{residual}| \le 0.0039\ \text{nm} \\ q = 0, 1, \dots, 5\ (\text{빈 곳 없이}) \;\Rightarrow\; \Delta\lambda = 0.22\ \text{nm},\ \ |\text{residual}|\ \text{최대}\ 0.11\ \text{nm} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> laser 빛은 같은 간격 Δλ의 여러 wavelength(mode, 4절)로 되어 있고, 약한 mode는 빠질 수 있다. 그래서 peak마다 정수 mode 번호를 주고 빠진 mode 자리는 비워 둔다. 규칙: 각 간격을 가장 작은 간격으로 나눠 반올림한다(0.275/0.14 ≈ 2, 0.418/0.14 ≈ 3이니 q = 3, 6, 7이 빈다). 그러면 점 (q, λ)를 지나는 직선이 4 pm 안에서 맞는다. 이것이 등간격의 증거이고, 기울기가 mode 간격이다. 빈 곳 없이 번호를 매기면 residual이 약 30배 커진다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>mode 번호 0, 1, 2, 4, 5, 8: peak 6개가 한 직선 위에 놓이고(속 빈 원 = 빈 mode 3, 6, 7) residual은 몇 pm이다.</li><li>빈 곳 없이 0–5로 번호를 매기면: 직선이 맞지 않고 residual이 약 0.1 nm까지 커진다.</li></ol></div>
+    <div class="ctl"><div class="seg" id="g3m"><span>mode 번호</span><button type="button" data-v="gap" aria-pressed="true">0, 1, 2, 4, 5, 8 (빈 mode 포함)</button><button type="button" data-v="seq" aria-pressed="false">0–5 (빈 곳 없이)</button></div></div>
+    <canvas id="cv3m" aria-label="mode 번호에 따른 예제 peak 6개의 wavelength와 least squares 직선, 빈 mode는 속 빈 원, 아래에 pm 단위 residual"></canvas>
+    <div class="read" id="r3m" aria-live="polite"></div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: readout 000에서 측정한 D가 readout 800에서도 맞나?</p>
+    <div class="eq" data-tex="\sin\theta = \frac{800\ \text{nm}}{2\times833\ \text{nm}} = 0.480 \;\Rightarrow\; \theta = 28.7^\circ, \qquad \frac{D(800)}{D(000)} = \frac{1}{\cos 28.7^\circ} = 1.14"></div>
+    <div class="mean"><b>→ 뜻.</b> readout 000에서 grating은 거울처럼 놓이고, readout 800에서는 θ = 28.7° 돌아가 빛을 펼친다. 1절의 dθ/dλ ∝ 1/cos θ 때문에 readout 1 nm당 pixel 수가 1/cos θ = 1.14배 커진다(입구와 출구 팔 사이에 각도가 있는 장치에서는 1.04–1.14배). 그래서 zeroth order 근처에서 측정한 D를 readout 800에서 쓰면 Δλ가 최대 14% 크게 나온다. 할 수 있으면 쓰는 readout 가까이에서 D를 측정한다(800 → 801, 선 하나를 따라가며). backlash 때문에 늘 같은 방향으로 돌린다. 11절 B에서 이것을 쓴다.</div>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D. D는 camera 배율과 readout에 따라 바뀌므로 측정하는 날, 쓰는 readout 가까이에서 측정한다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="laser mode와 gain"><span class="no">4</span>longitudinal mode: 왜 여러 색이 나오나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>laser cavity 안에는 어떤 wavelength가 살 수 있나? 그중 몇 개가 실제로 나오나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>longitudinal mode</dt><dd>거울 사이 왕복 길이가 wavelength의 정수배인 standing wave. 2nL = qλ.</dd>
+    <dt>gain bandwidth</dt><dd>gain medium이 빛을 키울 수 있는 wavelength 폭.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} 2nL = q\,\lambda_q \;\Rightarrow\; \nu_q = \frac{c}{\lambda_q} = \frac{q\,c}{2nL} \;\Rightarrow\; \Cr{\Delta\nu} = \nu_{q+1} - \nu_q = \frac{c}{2nL} \\ |d\lambda| = \frac{c}{\nu^2}\,|d\nu| = \frac{\lambda^2}{c}\,|d\nu| \;\Rightarrow\; \Cb{\Delta\lambda} = \frac{\lambda^2}{c}\,\Cr{\Delta\nu} = \frac{\lambda^2}{2nL} \end{gathered}"></div>
+  <ul class="legend"><li><b>q</b> 큰 정수 (왕복 길이 안의 wavelength 수)</li><li><b>n, L</b> refractive index, cavity 길이</li><li><b class="c-fa">Δν</b> mode frequency 간격</li><li><b class="c-sig">Δλ</b> mode wavelength 간격</li></ul>
+  <p class="say">쉽게 말하면: cavity가 짧을수록 mode 사이가 넓다. gain 곡선 안에 들어오는 mode만 살아남고, threshold 위에서는 그중 가장 센 몇 개만 laser가 된다.</p>
+  <div class="calc">
+    <p class="h">예제: cavity가 0.50 mm인 405 nm GaN diode</p>
+    <div class="eq" data-tex="n = 2.5,\ L = 0.50\ \text{mm} \;\Rightarrow\; \Cb{\Delta\lambda} = \frac{\lambda^2}{2nL} = \frac{(405\ \text{nm})^2}{2\times2.5\times0.50\ \text{mm}} = 0.066\ \text{nm}, \qquad \Cr{\Delta\nu} = \frac{c}{2nL} = 120\ \text{GHz}"></div>
+    <div class="mean"><b>→ 뜻.</b> 0.5 mm짜리 반도체 조각이 cavity다. 보통 405 nm GaN diode의 cavity는 400–600 µm다. 여기서 n = 2.5는 mode 간격을 정하는 index로 둔 예시 값이다(아래 group index). 거꾸로 읽으면, 측정한 간격에서 길이 L = λ²/(2nΔλ)를 얻는다. 같은 간격은 2장에서 fringe가 되살아나는 거울 간격(2장 6절)과 이어진다: λ²/(2Δλ) = nL = 1.25 mm.</div>
+  </div>
+  <p class="say">어느 n인가? GaN처럼 n이 wavelength에 따라 바뀌면 mode 간격에는 n 대신 group index n<sub>g</sub> = n − λ dn/dλ가 들어간다(GaN에서는 n<sub>g</sub> &gt; n). 그래서 index를 모르고 spectrum만으로 확실히 얻는 값은 n<sub>g</sub>L = λ²/(2Δλ)이고, Michelson의 되살아나는 간격(8절)도 같은 값이다. n ≈ 2.5로 나눈 L은 실제보다 조금 길게 나온다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>pump를 threshold 아래로: gain 곡선 전체에 약한 빗.</li><li>pump를 1.2 → 2로: 가운데 몇 개만 강해진다.</li><li>nL을 0.25 mm로: mode 사이가 넓어져 gain 안에 몇 개만 남는다.</li></ol></div>
+    <div class="ctl">
+      <label>nL <input type="range" id="i4nL" min="0.2" max="3" step="0.05" value="1.25"><output id="o4nL"></output></label>
+      <label>gain 폭 <input type="range" id="i4gw" min="0.2" max="3" step="0.1" value="1.0"><output id="o4gw"></output></label>
+      <label>pump <input type="range" id="i4p" min="0.3" max="2" step="0.05" value="1.2"><output id="o4p"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="cavity mode 빗, gain 곡선, threshold 선"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="say">5절은 threshold를 지날 때의 출력 power를 따라간다. 실험에서는 이런 빗을 threshold 아래와 위에서 측정한다(11절).</p>
+  <p class="key"><b>기억할 한 줄.</b> Δλ = λ²/(2nL). threshold 아래: 넓은 빗, 위: 가운데 몇 개.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="threshold와 L–I 곡선"><span class="no">5</span>threshold: L–I 곡선과 spectrum</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>1장 2절은 diode laser를 threshold 전류 아래에서는 거의 어둡고 위에서는 밝은 model로 보았다. 측정한 power에서 threshold 전류를 어떻게 읽나? 그리고 왜 바로 그 전류(I<sub>th</sub>)를 지날 때 spectrum이 넓은 빗에서 몇 줄로 바뀌나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>L–I 곡선</dt><dd>light–current 곡선: L = 빛 출력 power, I = 전류 (4절의 cavity 길이 L과 다르다).</dd>
+    <dt>I<sub>th</sub></dt><dd><b>threshold current</b>: 한 번 왕복할 때의 gain이 처음으로 loss와 같아지는 전류.</dd>
+    <dt>η<sub>s</sub></dt><dd>(eta) <b>slope efficiency</b>: threshold 위에서 전류를 더한 만큼 늘어나는 출력, 단위 mW/mA (= W/A).</dd>
+    <dt>spontaneous emission</dt><dd>들뜬 carrier가 스스로 내는 빛. 방향과 phase가 무작위이고 gain 곡선 전체에 걸친다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="P = \Cb{\eta_s}\,(I - \Cr{I_{\text{th}}}) \quad (I &gt; I_{\text{th}}), \qquad \Cb{\eta_s} = \frac{P_2 - P_1}{I_2 - I_1}, \qquad \Cr{I_{\text{th}}} = I_1 - \frac{P_1}{\Cb{\eta_s}}"></div>
+  <ul class="legend"><li><b class="c-sig">η<sub>s</sub></b> 곧은 부분의 기울기</li><li><b class="c-fa">I<sub>th</sub></b> 그 직선이 power 0에 닿는 곳</li><li><b>(I<sub>1</sub>, P<sub>1</sub>), (I<sub>2</sub>, P<sub>2</sub>)</b> threshold 위의 두 점</li></ul>
+  <p class="say">쉽게 말하면: threshold 아래에서는 gain이 loss보다 작아 spontaneous emission만 나온다. 전류에 따라 천천히 커지는 약한 빛이다. threshold에서 gain이 loss에 닿는다. 그 위에서는 carrier 밀도와 함께 gain이 그 값에 고정되므로, 더 넣은 전자는 모두 stimulated emission에 쓰이고 power가 직선을 따라 오른다(그 photon 일부는 cavity 안에서 흡수되거나 반대쪽 끝면으로 나가므로, 전자 하나당 측정하는 쪽으로 나오는 photon은 1개보다 적다). 그래서 threshold는 이 곧은 부분에서 읽는다: threshold 위의 점들로 직선을 긋고 power 0까지 늘인다. 처음 보이는 빛은 threshold가 아니다. spontaneous emission은 훨씬 낮은 전류에서 시작한다.</p>
+  <p class="say">spectrum도 바로 그 전류(I<sub>th</sub>)에서 바뀐다. threshold 아래에서는 spontaneous emission이 gain 곡선 전체에 걸치고, cavity는 그것을 세기가 비슷하고 약한 mode 빗으로 거를 뿐이다(4절). threshold 위에서는 gain이 loss에 고정되므로 gain peak에 가장 가까운 mode만 laser가 될 만큼 gain을 얻고, 그 mode들이 power를 거의 다 가져간다: 강한 몇 줄. 그래서 threshold 바로 아래와 바로 위의 spectrum이 L–I 곡선의 I<sub>th</sub>를 확인해 준다.</p>
+  <div class="calc">
+    <p class="h">예제: threshold 위의 두 점으로 threshold 구하기 (405 nm diode)</p>
+    <div class="eq" data-tex="\begin{gathered} (I_1, P_1) = (32\ \text{mA},\ 2.0\ \text{mW}), \qquad (I_2, P_2) = (36\ \text{mA},\ 6.0\ \text{mW}) \\ \Cb{\eta_s} = \frac{6.0\ \text{mW} - 2.0\ \text{mW}}{36\ \text{mA} - 32\ \text{mA}} = 1.0\ \tfrac{\text{mW}}{\text{mA}}, \qquad \Cr{I_{\text{th}}} = 32\ \text{mA} - \frac{2.0\ \text{mW}}{1.0\ \text{mW/mA}} = 30\ \text{mA} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 이 점들은 1장 2절의 model diode(I<sub>th</sub> = 30 mA, η<sub>s</sub> = 1 mW/mA)의 것이다. 직선을 power 0까지 늘인 곳이 I<sub>th</sub>다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>전류를 0에서 40 mA로 올려 보라: 30 mA까지는 거의 아무것도 나오지 않다가, 그 뒤로 1 mA마다 1 mW씩 는다. 예제의 두 점을 지나는 빨간 점선은 I<sub>th</sub>(빨간 점)에서 power 0에 닿는다.</li><li>log 눈금: threshold 아래의 약한 spontaneous emission이 보인다(이 model에서 29 mA에 약 15 µW, 31 mA의 1 mW와 비교).</li><li>읽기 칸의 I/I<sub>th</sub> 값으로 4절 그림의 pump slider를 맞추면 그 전류의 spectrum이 보인다.</li></ol></div>
+    <div class="ctl">
+      <label>전류 I <input type="range" id="iLIi" min="0" max="40" step="0.5" value="24"><output id="oLIi"></output></label>
+      <div class="seg" id="gLIs"><span>눈금</span><button type="button" data-v="lin" aria-pressed="true">linear</button><button type="button" data-v="log" aria-pressed="false">log</button></div>
+    </div>
+    <canvas id="cvLI" aria-label="405 nm diode의 model L–I 곡선: 전류에 따른 출력 power, 30 mA의 threshold, 예제의 두 점, power 0까지 늘인 곧은 부분, 고른 전류의 표시"></canvas>
+    <div class="read" id="rLI" aria-live="polite"></div>
+    <p class="note">model: I<sub>th</sub> = 30 mA, η<sub>s</sub> = 1.0 mW/mA, spontaneous emission은 threshold까지 1 mA당 0.5 µW이고 그 위에서는 고정.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> threshold 위에서 P = η<sub>s</sub>(I − I<sub>th</sub>). 그래서 I<sub>th</sub>는 처음 보이는 빛이 아니라 곧은 부분의 power 0 절편이다. threshold 아래는 약하고 넓은 빗, 위는 강한 몇 줄.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="resolution"><span class="no">6</span>resolution: 촘촘한 mode 빗을 왜 2차로 보나</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>완벽하게 가는 laser 선도 pixel 하나에 떨어지지 않는다. 화면에서 얼마나 넓은가, 그 폭은 무엇이 정하나, 보라 diode의 mode를 보려면 왜 2차로 봐야 하나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>instrument function</dt><dd>완벽하게 가는 선이 camera에 찍히는 모양: optics로 흐려진 입구 slit의 image. zeroth order가 그것을 그대로 보여 준다.</dd>
+    <dt>FWHM</dt><dd><b>full width at half maximum</b>, peak의 반 높이 폭. w = pixel로 측정한 slit image의 FWHM.</dd>
+    <dt>δλ</dt><dd>(delta lambda) spectrometer가 나눠 볼 수 있는 가장 작은 wavelength 차이: resolution.</dd>
+    <dt>R</dt><dd><b>resolving power</b> λ/δλ.</dd>
+    <dt>N</dt><dd>beam이 비추는 grating 홈의 수.</dd>
+    <dt>contrast</dt><dd>이웃한 두 선 사이에서 합한 신호의 (최대 − 최소)/(최대 + 최소): 1 = 완전히 갈라짐, 0 = 합쳐짐.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \Cr{\delta\lambda_{\text{inst}}} \approx \frac{w}{\Cg{m}\,D} \qquad (w = \text{slit image의 FWHM (pixel)},\ D = \text{1차의 px/nm}) \\ \text{mode가 갈라지는 조건:}\quad \Delta X = \Cg{m}\,D\,\Cb{\Delta\lambda_{\text{mode}}} \gtrsim w \quad\Longleftrightarrow\quad \Cb{\Delta\lambda_{\text{mode}}} \gtrsim \Cr{\delta\lambda_{\text{inst}}} \\ \text{grating 한계:}\quad R = \frac{\lambda}{\delta\lambda} = \Cg{m}\,N \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-fa">δλ<sub>inst</sub></b> instrument width</li><li><b class="c-ok">m</b> diffraction 차수</li><li><b class="c-sig">Δλ<sub>mode</sub></b> mode 간격</li></ul>
+  <p class="say">쉽게 말하면: 완벽한 선도 pixel 여러 개를 밝힌다. optics로 흐려진 입구 slit의 image다. 입구 slit, grating 크기, detector element가 모두 resolution을 제한한다. zeroth order에서는 모든 wavelength가 같은 자리에 떨어지므로 zeroth order slit image가 즉 instrument function이다. 그 반 높이 폭을 w라 하자. 예를 들어 zeroth order slit image가 w = 8 px이고 1차 calibration이 D = 100 px/nm이면 1차의 instrument width는 8 px/(100 px/nm) = 0.080 nm다. 2차에서는 grating이 wavelength를 두 배로 벌리지만(1 nm가 2D pixel), slit image의 pixel 폭은 그대로라서 instrument width는 절반인 0.040 nm가 된다. 두 선은 대략 slit image 하나보다 더 떨어져 있어야 따로 보인다.</p>
+  <div class="calc">
+    <p class="h">예제: 4절의 0.5 mm diode (Δλ = 0.0656 nm), w = 8 px, D = 100 px/nm (9절 질문 1)</p>
+    <div class="eq" data-tex="\begin{gathered} m = 1:\quad \Delta X = 100\ \text{px/nm}\times0.0656\ \text{nm} = 6.56\ \text{px}, \\ \frac{\Delta X}{w} = \frac{6.56\ \text{px}}{8\ \text{px}} = 0.82 \;\Rightarrow\; \text{합쳐짐 (contrast 0.01)} \\ m = 2:\quad \Delta X = 2\times100\ \text{px/nm}\times0.0656\ \text{nm} = 13.1\ \text{px}, \\ \frac{\Delta X}{w} = \frac{13.1\ \text{px}}{8\ \text{px}} = 1.64 \;\Rightarrow\; \text{갈라짐 (contrast 0.53)} \\ \text{초록 빗},\ \Delta\lambda = 0.14\ \text{nm},\ m = 1:\quad \Delta X = 100\ \text{px/nm}\times0.14\ \text{nm} = 14\ \text{px}, \\ \frac{14\ \text{px}}{8\ \text{px}} = 1.75 \;\Rightarrow\; \text{갈라짐 (contrast 0.61)} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> diode의 mode는 1차에서 평평한 띠로 사라지고 2차에서 뚜렷이 드러난다. 그래서 보라 diode처럼 촘촘한 빗은 2차로 보고, 0.14 nm 간격의 초록 빗은 1차로도 갈라진다. 위 contrast 숫자는 slit image를 Gaussian으로, mode를 모두 같은 세기로 끝없이 이어진다고 두고 계산한 값이다. 실제 contrast는 slit image의 모양에 따라 다르다.</div>
+  </div>
+  <p class="say">grating 자체에도 한계가 있다: R = λ/δλ = mN. 1 mm에 1200개인 grating이 25 mm 비춰지면(N = 30 000) 532 nm 1차에서 δλ = 0.018 nm로, 위 slit 한계 0.080 nm보다 훨씬 작다. 그래서 이 장비의 resolution은 slit image가 정하고, 측정한 peak 폭은 laser line width가 아니라 instrument width다. 7절이 peak의 위치와 높이만 쓰는 까닭이다.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">camera가 mode 빗을 보는 순서 (한 단계씩)</p><ol class="try"><li>m = 1, 1 → 3단계: 6.6 px 간격의 가는 mode 선, 그 선마다 폭 8 px의 slit image, 그리고 그 합: 거의 평평한 띠(contrast 0.01). mode가 보이지 않는다.</li><li>m = 2로 바꿔 보라: 선 사이가 13.1 px가 되고 합에 peak가 따로 보인다(contrast 0.53).</li><li>mode 간격, D, slit 폭을 바꿔 보라: contrast는 ΔX/w에만 달려 있다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gRTm"><span>차수</span><button type="button" data-v="1" aria-pressed="true">m = 1</button><button type="button" data-v="2" aria-pressed="false">m = 2</button></div>
+      <label>mode 간격 <input type="range" id="iRTdl" min="0.02" max="0.2" step="0.0001" value="0.0656"><output id="oRTdl"></output></label>
+      <label>slit image w <input type="range" id="iRTw" min="3" max="15" step="0.01" value="8"><output id="oRTw"></output></label>
+      <label>1차 D <input type="range" id="iRTD" min="60" max="200" step="0.1" value="100"><output id="oRTD"></output></label>
+      <div class="seg" id="gRTst"><span>단계</span><button type="button" data-v="1" aria-pressed="false">1 가는 선</button><button type="button" data-v="2" aria-pressed="false">2 slit image</button><button type="button" data-v="3" aria-pressed="true">3 합</button></div>
+    </div>
+    <canvas id="cvRT" aria-label="camera pixel 축 위의 model mode 빗: 가는 선, 선마다 Gaussian slit image, 그리고 그 합"></canvas>
+    <div class="read" id="rRT" aria-live="polite"></div>
+    <p class="note">model: Gaussian slit image, 모든 mode의 세기가 같다.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> slit image가 resolution을 정한다: δλ ≈ w/(mD). 예를 들어 w = 8 px, D = 100 px/nm이면 1차 0.080 nm, 2차 0.040 nm. slit image 하나보다 촘촘한 빗은 더 높은 차수로 봐야 갈라진다. grating 자체의 한계 λ/(mN)은 보통 그보다 더 작다.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="spectrum과 interference"><span class="no">7</span>spectrum에서 Michelson fringe로</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>측정한 spectrum만으로 2장의 interferometer에서 fringe가 언제 흐려지고 언제 되살아날지 예측할 수 있나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>V(z)</dt><dd>거울을 z 움직였을 때 fringe의 visibility (2장 2절).</dd>
+    <dt>I(λ<sub>k</sub>)</dt><dd>측정한 spectrum의 k번째 peak 높이 (5절의 전류 I와 다르다).</dd>
+  </dl></div>
+  <div class="eq" data-tex="V(z) = \frac{\Big|\sum_k I(\lambda_k)\,e^{\,i4\pi z/\lambda_k}\Big|}{\sum_k I(\lambda_k)}"></div>
+  <ul class="legend"><li><b>z</b> 거울 이동 (경로 차 2z)</li><li><b>4πz/λ<sub>k</sub></b> = 2π·2z/λ<sub>k</sub>: mode k가 만드는 fringe의 phase</li></ul>
+  <p class="say">쉽게 말하면: 각 wavelength의 fringe(cos)를 그 세기만큼 더한다. cos 대신 phasor e<sup>iφ</sup>로 더하면 합의 길이가 fringe의 amplitude다. 모든 I가 같으면 2장 6절의 |phasor 합|/mode 수와 같다. 2장 6절의 계산을 측정한 spectrum으로 한 것이다. 화면의 peak 폭은 laser가 아니라 spectrometer에서 온다(slit image, 6절). 그래서 합에는 peak의 위치와 높이만 들어간다.</p>
+  <div class="calc">
+    <p class="h">예제: mode 간격 0.14 nm인 초록 DPSS 빗</p>
+    <div class="eq" data-tex="\Delta z = \frac{\lambda^2}{2\,\Delta\lambda} = \frac{(532\ \text{nm})^2}{2\times0.14\ \text{nm}} = 1.01\ \text{mm}"></div>
+    <div class="mean"><b>→ 뜻.</b> Michelson 거울을 약 1 mm 움직이면 fringe가 되살아난다. calibration D가 틀리면 Δz도 틀린다: Δλ가 14% 크게 나오면 예측 Δz는 1/1.14배로 작아진다. 거꾸로, 측정한 되살아나는 간격으로 spectrometer의 calibration을 확인할 수 있다. 실험에서 둘을 비교한다(11절).</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δλ = 0.14 nm: 첫 되살아남이 약 1 mm에 있다.</li><li>Δλ를 절반으로: 되살아나는 거리가 두 배가 된다.</li><li>mode를 늘려 보라: 되살아남 사이가 더 깊이 꺼지고 되살아남은 더 뾰족해진다. mode가 둘이면 V(z)는 |cos| 모양이다.</li></ol></div>
+    <div class="ctl">
+      <label>mode 간격 Δλ <input type="range" id="i6m" min="0.05" max="0.3" step="0.005" value="0.14"><output id="o6m"></output></label>
+      <label>mode 수 <input type="range" id="i6n" min="2" max="12" step="1" value="6"><output id="o6n"></output></label>
+    </div>
+    <canvas id="cv6m" aria-label="같은 간격의 mode로 된 model 빗에서 계산한, 거울 이동에 따른 visibility"></canvas>
+    <div class="read" id="r6m" aria-live="polite"></div>
+    <p class="note">model: 532 nm 근처의 같은 간격 mode, mode 세기는 Gaussian 모양(gain 곡선).</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> spectrum의 Fourier transform의 크기(ΣI로 나눈 값) = interference fringe의 visibility. mode 간격 Δλ ↔ 되살아나는 간격 λ²/(2Δλ).</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="시간으로 보기"><span class="no">8</span>시간으로 보기: mode가 여럿인 laser는 왕복마다 되풀이된다</h2>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>7절은 spectrum에서 되살아나는 간격을 구했다. 같은 숫자를 시간에서 볼 수 있나? mode가 여럿인 laser의 빛은 시간에 따라 어떻게 생겼나?</p></div>
+  <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
+    <dt>T</dt><dd><b>round-trip time</b>: 빛이 cavity를 한 번 왕복하는 시간, 2nL/c.</dd>
+    <dt>ν₀</dt><dd>(nu zero) 빛 자체의 frequency, c/λ. 빠르게 진동하는 이 빛 자체를 carrier wave라 한다(5절의 전하 carrier와 다르다).</dd>
+    <dt>F(t)</dt><dd>envelope: 빠른 carrier를 뺀 mode들의 합.</dd>
+    <dt>τ</dt><dd>(tau) Michelson 두 팔 사이의 지연. 거울을 Δz 움직이면 경로는 2Δz 바뀌므로 τ = 2Δz/c.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\begin{gathered} \nu_q = \nu_0 + q\,\Cr{\Delta\nu}, \qquad E(t) = \sum_q a_q\,e^{-i2\pi(\nu_0 + q\Delta\nu)t + i\phi_q} = e^{-i2\pi\nu_0 t}\,\Cb{F(t)}, \qquad \Cb{F(t)} = \sum_q a_q\,e^{-i2\pi q\,\Delta\nu\,t + i\phi_q} \\ \Cb{F}(t + \Cg{T}) = \Cb{F}(t) \quad\text{왜냐하면}\quad e^{-i2\pi q\,\Delta\nu\,T} = 1\ \text{(모든 정수}\ q\text{)} \quad\text{단}\quad \Cg{T} = \frac{1}{\Cr{\Delta\nu}} = \frac{2nL}{c} \\ \text{Michelson:}\quad \tau = \frac{2\Delta z}{c} = \Cg{T} \;\Rightarrow\; \Delta z_{\text{rev}} = \frac{c\,\Cg{T}}{2} = nL = \frac{\lambda^2}{2\Delta\lambda} \end{gathered}"></div>
+  <ul class="legend"><li><b class="c-fa">Δν</b> mode 간격</li><li><b class="c-sig">F(t)</b> envelope</li><li><b class="c-ok">T</b> 왕복 시간</li><li><b>a<sub>q</sub>, φ<sub>q</sub></b> mode q의 amplitude와 phase</li></ul>
+  <p class="say">쉽게 말하면: field를 4절의 mode들의 합으로 쓰고 빠른 carrier를 빼낸다. 남은 envelope F(t)에는 Δν의 정수배만 들어 있고, 그 항 하나하나가 T = 1/Δν 뒤에 처음 값으로 돌아온다. phase φ<sub>q</sub>가 무엇이든 그렇다. 그래서 세기 모양 전체가 cavity를 한 번 왕복할 때마다 되풀이된다: mode가 여럿인 laser의 출력은 주기 T = 1/Δν = 2nL/c를 가진다. phase가 무작위면 한 주기 안의 모양은 noise처럼 보이고, phase가 고정되면 주기마다 짧은 pulse 하나가 된다. Michelson은 beam을 τ = 2Δz/c만큼 늦은 자기 사본과 겹친다. τ = T이면 사본의 envelope가 다시 똑같고 상수 phase 하나만 곱해져 있어서, fringe가 지연 0일 때처럼 또렷하다: 되살아남. 되살아나는 거울 간격은 cT/2 = nL, cavity의 optical length다(group index로, 4절). 7절과 2장 6절의 λ²/(2Δλ)와 같다.</p>
+  <div class="calc">
+    <p class="h">예제: Δλ에서 T로, 초록 빗과 4절의 diode</p>
+    <div class="eq" data-tex="\begin{gathered} \frac{\Delta\nu}{\nu} = \frac{\Delta\lambda}{\lambda} \;\Rightarrow\; \Cr{\Delta\nu} = \frac{c\,\Delta\lambda}{\lambda^2} \;\Rightarrow\; \Cg{T} = \frac{1}{\Delta\nu} = \frac{\lambda^2}{c\,\Delta\lambda} \\ \text{초록:}\ \Delta\lambda = 0.14\ \text{nm},\ 532\ \text{nm} \;\Rightarrow\; \Cr{\Delta\nu} = 148\ \text{GHz},\ \ \Cg{T} = 6.74\ \text{ps}, \\ cT = 2.02\ \text{mm},\ \ \Delta z_{\text{rev}} = 1.01\ \text{mm} \\ \text{보라 (0.5 mm diode):}\ \Delta\lambda = 0.066\ \text{nm},\ 405\ \text{nm} \;\Rightarrow\; \Cr{\Delta\nu} = 120\ \text{GHz},\ \ \Cg{T} = 8.34\ \text{ps}, \\ cT = 2.50\ \text{mm},\ \ \Delta z_{\text{rev}} = 1.25\ \text{mm} \end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 0.5 mm diode의 빛은 8.3 ps마다, 공기 중 2.5 mm마다 되풀이된다. 그래서 Michelson은 거울 1.25 mm마다 되살아난다(경로는 거울 이동의 두 배로 바뀐다). 4절의 nL과 같은 식에서 나왔으니 같다. 실험에서는 spectrometer의 Δλ와 Michelson의 Δz를 따로 측정하여 비교한다(11절). T에는 λ와 Δλ만 필요하다: refractive index도 cavity 길이도 들어가지 않는다.</div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>▶을 누르라: mode 화살표가 서로 다른 빠르기로 돈다(첫 mode에 비해 mode q는 한 주기 T에 q 바퀴). 한 번 왕복하면 모두 처음 방향으로 돌아오고 |F(t)|² 모양이 되풀이된다.</li><li>phase를 고정으로 바꿔 보라: 모든 mode의 phase를 맞추면(mode locking) 주기마다 짧은 pulse 하나가 된다. 주기는 그대로 T다.</li><li>지연 τ를 T로 옮겨 보라: 늦은 사본(점선)이 원래 곡선과 꼭 겹치고 visibility가 1로 돌아온다. 그때 거울 눈금은 cT/2다.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gTPpre"><span>laser</span><button type="button" data-v="g" aria-pressed="true">초록, 0.14 nm</button><button type="button" data-v="v" aria-pressed="false">보라 diode, 0.066 nm</button></div>
+      <label>mode 수 <input type="range" id="iTPn" min="2" max="12" step="1" value="6"><output id="oTPn"></output></label>
+      <div class="seg" id="gTPph"><span>phase</span><button type="button" data-v="r" aria-pressed="true">무작위</button><button type="button" data-v="l" aria-pressed="false">고정</button></div>
+      <label>지연 τ <input type="range" id="iTPtau" min="0" max="2.5" step="0.005" value="0.5"><output id="oTPtau"></output></label>
+      <button type="button" id="bTPplay" aria-pressed="false">▶ 시간 흐르게</button>
+      <button type="button" id="bTPnew">새 무작위 phase</button>
+    </div>
+    <canvas id="cvTP" aria-label="왼쪽: 꼬리에 머리를 이어 더한 mode phasor, 서로 다른 빠르기로 돈다. 오른쪽 위: 세 번 왕복하는 동안 envelope 세기와 τ만큼 늦은 사본. 오른쪽 아래: 지연에 따른 fringe visibility, T와 2T에서 되살아나고 위쪽에 거울 눈금"></canvas>
+    <div class="read" id="rTP" aria-live="polite"></div>
+    <p class="note">model: mode 세기는 Gaussian 모양(gain 곡선)을 따른다.</p>
+  </div>
+  <p class="key"><b>기억할 한 줄.</b> mode 간격이 Δν인 laser는 T = 1/Δν = λ²/(cΔλ)마다 빛이 되풀이된다(0.14 nm 간격의 초록 빗 6.74 ps, 4절의 0.5 mm diode 8.34 ps). Michelson은 거울 간격 cT/2 = λ²/(2Δλ)마다 되살아난다.</p>
+</section>
+
+<div class="partdiv" id="part-review"><p class="pt">정리</p><p class="ps">문제, 요약, 용어 사전.</p></div>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="생각해 볼 질문"><span class="no">9</span>생각해 볼 질문</h2>
+  <ol class="plain">
+    <li>보라 laser를 2차로 보는 이유는? 1차로 보면 무엇이 불리한가?</li>
+    <li>backlash를 무시하고 monochromator의 wavelength 손잡이(readout)를 앞뒤로 돌려 D를 측정하면 어떤 오차가 생기나?</li>
+    <li>빨간 diode laser의 peak 다섯 개가 655.000, 655.122, 655.359, 655.478, 655.841 nm에 있다(간격 0.122, 0.237, 0.119, 0.363 nm). 이것이 등간격인 빗 하나라는 것을 어떻게 보이나? 빈 곳을 둔 mode 번호를 주고 mode 간격을 구하라(3절).</li>
+    <li>I<sub>th</sub> = 30 mA, η<sub>s</sub> = 1.0 mW/mA인 diode(5절)를 24 mA와 33 mA로 켠다. 어느 전류에서 spectrum에 세기가 비슷하고 약한 mode 수십 개가, 어느 전류에서 강한 mode 몇 개가 보이나? gain과 loss로 설명하라(4절, 5절). 33 mA에서 출력은 얼마인가?</li>
+    <li>초록 DPSS pointer의 mode 간격이 532 nm에서 0.14 nm다. cavity의 optical length nL은? (cavity 안의 laser 빛은 1064 nm이지만 532 nm 빛의 mode도 같은 frequency 간격 Δν를 가지므로, λ²/(2Δλ)를 532 nm 숫자로 계산해도 된다.)</li>
+    <li>532 nm 초록 laser로 Michelson 거울을 움직이면 1.0 mm마다 fringe가 되살아나고, camera에서는 이웃 mode가 1차로 12 px 떨어져 있다. 되살아나는 간격이 예측하는 mode 간격은(7절)? 그러면 calibration D는 얼마여야 하나(3절)?</li>
+  </ol>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2 data-short="정리와 약자 사전"><span class="no">10</span>정리와 약자 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에 보기</caption>
+    <thead><tr><th>개념</th><th>식</th><th>계산 예</th></tr></thead>
+    <tbody>
+      <tr><td>grating</td><td>d(sin θ<sub>in</sub> − sin θ<sub>m</sub>) = mλ</td><td>1200/mm, 532 nm Littrow 18.6°</td></tr>
+      <tr><td>calibration</td><td>λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D</td><td>D = 100 px/nm: 14 px = 0.14 nm</td></tr>
+      <tr><td>mode 간격</td><td>Δλ = λ²/(2nL)</td><td>0.5 mm GaN diode, n = 2.5: 0.066 nm, 120 GHz</td></tr>
+      <tr><td>mode 번호 맞춤</td><td>λ<sub>q</sub> = λ<sub>0</sub> + qΔλ (least squares)</td><td>q = 0, 1, 2, 4, 5, 8: 0.1399 nm/mode, residual ≤ 0.0039 nm</td></tr>
+      <tr><td>cavity 길이</td><td>L = λ²/(2nΔλ); n<sub>g</sub>L = λ²/(2Δλ)</td><td>nL = 1.25 mm (n = 2.5로 둔 0.5 mm diode)</td></tr>
+      <tr><td>되살아나는 간격</td><td>Δz = λ²/(2Δλ)</td><td>초록 빗 0.14 nm: 1.01 mm</td></tr>
+      <tr><td>resolution</td><td>δλ ≈ w/(mD), R = mN</td><td>w = 8 px, D = 100 px/nm: 0.080 nm (m = 1), 0.040 nm (m = 2)</td></tr>
+      <tr><td>시간으로 보기</td><td>T = 1/Δν = λ²/(cΔλ)</td><td>초록 빗 6.74 ps, 0.5 mm diode 8.34 ps</td></tr>
+      <tr><td>threshold</td><td>P = η<sub>s</sub>(I − I<sub>th</sub>); I<sub>th</sub> = power 0 절편</td><td>(32 mA, 2.0 mW), (36 mA, 6.0 mW): η<sub>s</sub> = 1.0 mW/mA, I<sub>th</sub> = 30 mA</td></tr>
+    </tbody>
+  </table></div>
+  <div class="abbr"><p class="tag">약자 사전 (알파벳 순)</p><dl>
+    <dt>D</dt><dd>pixel per nm (calibration).</dd>
+    <dt>DPSS</dt><dd>diode-pumped solid-state laser. 초록 pointer (1장 2절).</dd>
+    <dt>GaN</dt><dd>gallium nitride. 보라 diode의 반도체.</dd>
+    <dt>L–I</dt><dd>light–current: 전류에 따른 빛 출력. 곧은 부분에서 threshold를 읽는다.</dd>
+    <dt>ND</dt><dd>neutral density filter. 모든 wavelength를 같은 비율로 줄인다.</dd>
+  </dl></div>
+</section>
+
+<div class="partdiv" id="part-lab"><p class="pt">실험</p><p class="ps">실험에서 무엇을 어떻게 재는지, 장비 구성과 실제 결과.</p></div>
+
+<!-- 11 -->
+<section id="s11">
+  <h2 data-short="실험: spectrometer"><span class="no">11</span>실험: spectrometer</h2>
+  <p>출구에 digital microscope를 단 grating monochromator가 spectrometer가 되고(2절), 두 laser의 mode 빗을 측정한다: 초록 DPSS pointer는 1차로, 보라 GaN diode는 2차로. pixel calibration과 mode 번호 맞춤(3절), mode 간격과 cavity 길이(4절), threshold(5절), resolution(6절), 그리고 spectrum이 예측하는 fringe의 되살아남(7–8절)을 확인한다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 216" role="img" aria-label="실험 장치: 초록 DPSS pointer, 또는 전류·온도 controller에 단 보라 diode(L–I 곡선용 power meter를 앞에 두고, 거울), 그다음 ND filter wheel, 입구 slit, grating monochromator, 출구의 digital microscope, PC" style="font-family: var(--sans);">
+      <defs><marker id="m5l-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="11" fill="var(--muted)">두 laser가 같은 길을 쓴다(한 번에 하나). 초록: 1차. 보라: 2차, readout 2 × 405 = 810 근처(1절).</text>
+      <path d="M108 71H272" stroke="#3fbf3f" stroke-width="3"/>
+      <rect x="16" y="58" width="92" height="26" rx="3" fill="var(--ink)"/><text x="62" y="75" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">초록 pointer</text>
+      <path d="M108 141H186V75" fill="none" stroke="#6b4fd8" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <rect x="16" y="128" width="92" height="26" rx="3" fill="var(--ink)"/><text x="62" y="145" font-size="10" text-anchor="middle" fill="var(--surface)" font-weight="700">405 nm diode</text>
+      <path d="M62 154V168" stroke="var(--muted)" stroke-width="1.2"/><rect x="16" y="168" width="92" height="22" rx="4" fill="var(--wash)" stroke="var(--line)"/><text x="62" y="183" font-size="9.5" text-anchor="middle" fill="var(--ink)">전류, 온도</text>
+      <rect x="128" y="126" width="40" height="30" rx="4" fill="var(--surface)" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="148" y="118" font-size="10.5" text-anchor="middle" fill="var(--ink)">power meter</text><text x="148" y="172" font-size="10" text-anchor="middle" fill="var(--muted)">먼저 L–I (5절)</text>
+      <path d="M176 151L196 131" stroke="var(--ink)" stroke-width="3"/><text x="202" y="152" font-size="10.5" fill="var(--ink)">거울</text>
+      <circle cx="228" cy="71" r="15" fill="var(--wash)" stroke="var(--muted)"/><text x="228" y="102" font-size="10.5" text-anchor="middle" fill="var(--ink)">ND wheel</text>
+      <rect x="270" y="56" width="5" height="30" fill="var(--ink)"/><text x="272" y="118" font-size="10.5" text-anchor="middle" fill="var(--ink)">slit</text>
+      <rect x="282" y="34" width="250" height="132" rx="10" fill="var(--wash)" stroke="var(--muted)"/><text x="407" y="54" font-size="11" font-weight="600" text-anchor="middle" fill="var(--ink)">monochromator (2절)</text>
+      <path d="M275 71H282L407 138L532 71" fill="none" stroke="#3fbf3f" stroke-width="2"/>
+      <rect x="391" y="138" width="32" height="8" fill="var(--muted)"/><text x="407" y="160" font-size="10" text-anchor="middle" fill="var(--muted)">grating 회전: readout (nm)</text>
+      <path d="M532 71H556" stroke="#3fbf3f" stroke-width="2"/>
+      <rect x="556" y="58" width="92" height="26" rx="4" fill="var(--fa)" opacity="0.85"/><text x="602" y="75" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">microscope</text><text x="602" y="102" font-size="10.5" text-anchor="middle" fill="var(--ink)">출구의 camera</text>
+      <path d="M648 71H690" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m5l-arrow)"/><text x="669" y="64" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
+      <rect x="694" y="54" width="70" height="34" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="729" y="75" font-size="10.5" text-anchor="middle" fill="var(--ink)">PC</text><text x="729" y="102" font-size="10.5" text-anchor="middle" fill="var(--ink)">pixel별 세기</text>
+      <text x="16" y="208" font-size="11" fill="var(--fa)">slit에는 약 1 mW 아래로 보낸다. beam을 직접 보지 않는다.</text>
+    </svg>
+  </div>
+  <h3>A. 초록 pointer, 세 가지로 측정하기</h3>
+  <div class="howto"><p class="tag">어떻게</p><ol>
+    <li>초록 beam을 입구 slit에 보내고 camera에서 zeroth order slit image를 찾는다(6절).</li>
+    <li>1차 spectrum으로 돌리고, readout을 1 nm 돌려(늘 같은 방향으로) pixel을 nm로 calibration한다(3절).</li>
+    <li>peak를 찾아 빈 mode 자리를 두고 번호를 매긴 뒤 mode 간격을 맞춘다(3절).</li>
+    <li>세 답을 비교한다: peak 간격, 맞춘 간격, 그리고 Michelson 실험(3장 12절)의 되살아나는 간격을 Δz = λ²/(2Δλ)로(7절).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="ctl">
+      <label>D <input type="range" id="i3D" min="50" max="200" step="0.5" value="81.5"><output id="o3D"></output></label>
+      <label>λ(755 px) <input type="range" id="i3ref" min="530" max="533" step="0.01" value="531.2"><output id="o3ref"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="초록 laser spectrum: pixel 축, wavelength 눈금, peak마다 wavelength"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+    <p class="note"><b>실제 결과</b> (초록 pointer, 1차). D = 81.5 px/nm로 보면 peak 6개가 빈 mode가 있는 빗 하나를 이룬다. mode 번호 0, 1, 2, 5, 6, 10으로 맞추면 간격은 0.145 nm다(residual 7 pm 이하, 3절). 7절에 따르면 이것은 Michelson 거울 0.98 mm마다 되살아남을 예측한다. 2장과 7절의 0.14 nm(→ 1.01 mm)는 이 값을 반올림한 것이다. D를 움직여 보라: 모든 간격이 calibration에 따라 같은 비율로 바뀐다.</p>
+  </div>
+  <h3>B. threshold 아래와 위의 보라 diode</h3>
+  <div class="howto"><p class="tag">어떻게</p><ol>
+    <li>power meter를 앞에 두고 diode 전류를 0에서 올리며 L–I 곡선을 기록하고, 곧은 부분에서 I<sub>th</sub>를 읽는다(5절).</li>
+    <li>beam을 slit으로 보내 2차로 본다. 촘촘한 빗이 2차에서 갈라진다(6절).</li>
+    <li>threshold 조금 위와 바로 아래에서 spectrum을 기록하고, 빗 간격에서 Δλ와 cavity 길이를 구한다(4절).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="ctl">
+      <div class="seg" id="g5"><span>보기</span><button type="button" data-v="both" aria-pressed="true">둘 다</button><button type="button" data-v="24" aria-pressed="false">24 mA</button><button type="button" data-v="30" aria-pressed="false">30 mA</button></div>
+      <label>1차 D <input type="range" id="i5D" min="60" max="200" step="0.1" value="122.8"><output id="o5D"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="보라 diode spectrum: 24 mA(threshold 아래)와 30 mA(위)"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+    <p class="note"><b>실제 결과</b> (보라 diode, 2차). D = 122.8 px/nm는 같은 날 readout 000 → 001에서 측정한 값이다(camera 배율이 A와 달라 81.5와 다르다). 24 mA에서는 mode 44개쯤이 19 px 간격으로 세기가 비슷한 빗을 이룬다: Δλ = 19 px/(2 × 122.8 px/nm) = 0.077 nm. 3절에 따르면 readout 808에서 D는 1.04–1.14배 크므로 실제 간격은 0.068–0.074 nm이고, n<sub>g</sub>L = λ²/(2Δλ) ≈ 1.10–1.21 mm다(4절). n ≈ 2.5로 나누면 L ≈ 0.44–0.48 mm로 보통 GaN diode의 400–600 µm 안에 있다(n<sub>g</sub> &gt; n이라 실제 L은 이보다 조금 짧다). 30 mA에서는 몇 개가 크게 솟는다. 그래서 이 diode의 threshold는 24와 30 mA 사이다(5절의 model diode와는 다른 diode다).</p>
+  </div>
+</section>
+</main>
+</div>
+<script src="assets/plan.js"></script>
+<script src="assets/ql.js"></script>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/data/ch05_data.js"></script>
+<script src="assets/qlfig.js"></script>
+<script src="ch05.js"></script>
+</body>
+</html>
