@@ -15,8 +15,16 @@
 <header class="ch-head">
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 13 · PART IV</p>
   <h1>NV Diamond</h1>
-  <p class="topic">A spin in a diamond: two electrons make a spin 1, zero-field splitting and Zeeman shifts, optical pumping and readout (ODMR), four NV orientations, dip depths, hyperfine lines and sensitivity; lab: an NV magnetometer</p>
-  <p class="lead">A nitrogen atom next to a missing carbon atom in diamond holds an electron spin that works at room temperature. Two electrons make it a spin 1 with three levels (³A₂). Green light puts the spin into one state and makes it glow red; microwaves at the right frequency flip it and the glow dims by a few percent. A magnetic field moves that frequency by 28 MHz per millitesla, and the four NV directions in the crystal turn one field into up to eight dips of different depths. The theory part works through each step with textbook numbers and ends with the field a coil makes and the dips it gives (§10). The last section (§13) says what the experiment measures and how.</p>
+  <p class="topic">A spin in a diamond: the spins of two unpaired electrons add to S = 1, zero-field splitting and Zeeman shifts, optical pumping and readout (ODMR), four NV orientations, dip depths, hyperfine lines and sensitivity; lab: an NV magnetometer</p>
+  <p class="lead">An NV center in diamond is a magnetic-field sensor that works at room temperature. How this chapter goes:</p>
+  <ol class="plain lead">
+    <li>A nitrogen next to a vacancy (a missing carbon) holds two unpaired electrons. Their spins add to a total spin S = 1 with components m<sub>s</sub> = −1, 0, +1 along the NV axis (ground state ³A₂).</li>
+    <li>Green light gathers the spin into m<sub>s</sub> = 0 and makes it glow red.</li>
+    <li>Microwaves at the right frequency flip the spin to ±1 and the glow dims by a few percent (the ODMR dip).</li>
+    <li>A magnetic field moves that frequency by 28 MHz per millitesla.</li>
+    <li>The four NV directions in the crystal turn one field into up to eight dips of different depths.</li>
+    <li>The theory works through each step with textbook numbers and ends with the field a coil makes and the dips it gives (§10). The last section (§13) says what the experiment measures and how.</li>
+  </ol>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: NV center, spin levels, optical readout, one pair gives one field, four orientations, dip depths, hyperfine lines and sensitivity, coil fields, and the lab" style="font-family: var(--sans);">
       <defs><marker id="m13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -39,15 +47,18 @@
 <!-- 1 -->
 <section id="s1">
   <h2 data-short="The NV center"><span class="no">1</span>The NV center: a spin trapped in diamond</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>What is an NV center, and why can it sense magnetic fields at room temperature?</p></div>
-  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>NV⁻</dt><dd><b>nitrogen-vacancy</b> center, negatively charged: a nitrogen atom next to an empty lattice site, holding two unpaired electrons.</dd>
-    <dt>[111]</dt><dd>A cube-diagonal direction of the diamond crystal; each NV axis lies along one of four such directions. A [111] plate is a diamond plate cut with its face perpendicular to [111]: light entering normal to the face then runs along one of the four directions (NV1).</dd>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is an NV center, where are its two unpaired electrons, and why can it sense magnetic fields at room temperature?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS AND TERMS IN THIS SECTION</p><dl>
+    <dt>NV⁻</dt><dd>negatively charged <b>nitrogen-vacancy</b> center. Three parts: ① a nitrogen atom sitting on a carbon site, ② the empty lattice site (vacancy) right next to it, ③ one electron captured from outside (hence the − charge).</dd>
+    <dt>dangling bond</dt><dd>A bond that has lost its partner atom. Each of the four atoms around the vacancy (three carbons, one nitrogen) has one, pointing into the vacancy.</dd>
+    <dt>a₁, e</dt><dd>Names of the NV orbitals built from the four dangling bonds (C<sub>3v</sub> symmetry labels, §2). a₁ = an orbital unchanged by turns about the NV axis (two of them: a₁(1), a₁(2)); e = a pair of orbitals with equal energy (e<sub>x</sub>, e<sub>y</sub>).</dd>
+    <dt>[111]</dt><dd>A cube-diagonal (body-diagonal) direction of the diamond crystal; each NV axis lies along one of four such directions. A [111] plate is a diamond plate cut with its face perpendicular to [111]: light entering normal to the face then runs along one of the four directions (NV1).</dd>
     <dt>ensemble</dt><dd>A sample in which very many NVs are measured at once (as opposed to measuring a single NV).</dd>
     <dt>ppm</dt><dd>parts per million: an ensemble diamond typically has 1–4 NV per million carbon atoms.</dd>
+    <dt>laser spot</dt><dd>The small volume the green laser lights inside the diamond. The signal comes only from the NVs inside it.</dd>
   </dl></div>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 220" role="img" aria-label="Left: carbon lattice with one nitrogen and one vacancy, the NV axis between them. Right: the four possible NV axis directions in the crystal, about 109.5 degrees apart" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 220" role="img" aria-label="Left: a carbon lattice with one nitrogen and one vacancy, and the NV axis between them. Right: the four NV axis directions in the crystal, about 109.5 degrees apart" style="font-family: var(--sans);">
       <g stroke="var(--line)" stroke-width="2" fill="none">
         <path d="M60 60L110 90L160 60L210 90L260 60M110 90L110 150L160 180L210 150L210 90M160 180L160 120M60 60L60 120L110 150M260 60L260 120L210 150"/>
       </g>
@@ -64,41 +75,183 @@
       <text x="420" y="208" font-size="10.5" fill="var(--muted)">four NV directions; in a [111] slice one points along the beam</text>
     </svg>
   </div>
-  <p class="say">In words: two things make it work at room temperature. Most carbon in diamond (¹²C) has no nuclear spin, and the stiff crystal has few lattice vibrations even at room temperature, so an electron spin locked to a defect keeps its quantum state for a long time. And preparing and reading the spin with light (§4–5) works at room temperature. The NV⁻ center has two unpaired electrons whose spins add to S = 1. The N–V line sets the spin's quantization axis (the axis along which m<sub>s</sub> is measured), and in the crystal this axis can point along four directions. An ensemble sample holds many NVs under one green spot (about 10⁹, estimate below), about a quarter in each orientation.</p>
-  <p class="say">Why four directions: every carbon in diamond bonds to four neighbours, toward the corners of a tetrahedron (cubic cell a₀ = 0.357 nm, bond length 0.155 nm). Replace one carbon by N and empty a neighbouring site: the N–V line then lies along one of the four bond directions. The three other carbon neighbours of the vacancy give the 3-fold symmetry about that axis (C<sub>3v</sub>, §2).</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: the angles between NV axes, and how many NVs the spot sees</p>
-    <div class="eq" data-tex="\begin{gathered} \hat n = \tfrac{1}{\sqrt3}(1,1,1),\ \tfrac{1}{\sqrt3}(1,-1,-1),\ \tfrac{1}{\sqrt3}(-1,1,-1),\ \tfrac{1}{\sqrt3}(-1,-1,1): \quad \hat n_i\cdot\hat n_j = -\tfrac13 \;\Rightarrow\; 109.47^\circ \\ \text{field along } \hat n_1:\ |\cos 109.47^\circ| = \cos 70.53^\circ = \tfrac13, \quad \sin 70.53^\circ = \tfrac{\sqrt8}{3} = 0.943 \\ \frac{8}{a_0^3} = 1.76\times10^{23}\ \text{C atoms/cm}^3 \;\Rightarrow\; 1\text{–}4\ \text{ppm} \;\Rightarrow\; 1.8\text{–}7.0\times10^{5}\ \text{NV per }\mu\text{m}^3 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> An NV axis has no front or back, so only the size of the cosine matters: 180° − 109.47° = 70.53° works as well as 109.47°. The −1/3 is where the ⅓ and 0.943 of §7 come from. A green spot 10 µm wide and 100 µm deep (example size, not measured) holds 1.4–5.5 × 10⁹ NVs, so the ensemble signal is an average over about a billion spins.</div>
+  <div class="say"><p><b>Where are the two unpaired electrons?</b> (figure below)</p><ol class="plain">
+    <li>The four atoms around the vacancy (three carbons, one nitrogen) lose the partner of the bond that pointed into the vacancy → four dangling bonds.</li>
+    <li>Count the electrons in those dangling bonds: carbon 3 × 1 + nitrogen 2 + 1 electron from outside = 6.</li>
+    <li>The 6 fill the orbitals from the lowest energy up, two at a time (↑↓): 2 in a₁(1), 2 in a₁(2). These four are paired, so their spins add to 0.</li>
+    <li>The last 2 go one each into e<sub>x</sub> and e<sub>y</sub>, which have equal energy → these two are the <b>unpaired electrons</b>.</li>
+    <li>e<sub>x</sub> and e<sub>y</sub> are built only from the three carbon dangling bonds (equation below; no nitrogen part). So the two unpaired electrons are spread over the three carbons around the vacancy.</li>
+    <li>The two spins have lower energy when they point the same way (Hund's rule) → the ground state has total spin S = 1 (³A₂). §2 looks at this in detail.</li>
+  </ol></div>
+  <div class="stage mapstage short">
+      <svg viewBox="0 0 780 300" role="img" aria-label="Left: one nitrogen and three carbons around the vacancy, each with electrons in its dangling bond toward the vacancy (nitrogen 2, carbon 1 each) plus 1 electron from outside = 6; the orange dashed outline is the e orbitals on the three carbons. Right: the orbital energy ladder, two paired electrons in a₁(1) and in a₁(2), one unpaired electron each in e_x and e_y" style="font-family: var(--sans);">
+      <text x="20" y="24" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600">electrons = C 3 × 1 + N 2 + 1 from outside = 6</text>
+      <ellipse cx="190" cy="194" rx="118" ry="36" fill="var(--miss)" fill-opacity="0.07" stroke="var(--miss)" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <ellipse cx="190" cy="98" rx="11" ry="27" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.4"/>
+      <circle cx="186" cy="92" r="3.6" fill="var(--ink)"/><circle cx="194" cy="104" r="3.6" fill="var(--ink)"/>
+      <ellipse cx="140.5" cy="180.3" rx="26" ry="10" transform="rotate(-31.4 140.5 180.3)" fill="var(--miss)" fill-opacity="0.2" stroke="var(--miss)" stroke-width="1.4"/>
+      <circle cx="140.5" cy="180.3" r="3.6" fill="var(--miss)"/>
+      <ellipse cx="239.5" cy="180.3" rx="26" ry="10" transform="rotate(31.4 239.5 180.3)" fill="var(--miss)" fill-opacity="0.2" stroke="var(--miss)" stroke-width="1.4"/>
+      <circle cx="239.5" cy="180.3" r="3.6" fill="var(--miss)"/>
+      <g opacity="0.75"><ellipse cx="190" cy="206" rx="9" ry="20" fill="var(--miss)" fill-opacity="0.2" stroke="var(--miss)" stroke-width="1.4"/><circle cx="190" cy="206" r="3.6" fill="var(--miss)"/></g>
+      <circle cx="190" cy="152" r="19" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <text x="190" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700">V</text>
+      <text x="165" y="140" font-size="11" fill="var(--muted)" text-anchor="end">vacancy</text>
+      <circle cx="190" cy="50" r="16" fill="var(--sig)"/><text x="190" y="55" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">N</text>
+      <circle cx="100" cy="207" r="15" fill="var(--muted)"/><text x="100" y="212" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C</text>
+      <circle cx="280" cy="207" r="15" fill="var(--muted)"/><text x="280" y="212" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">C</text>
+      <g opacity="0.75"><circle cx="190" cy="242" r="13" fill="var(--muted)"/><text x="190" y="246" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">C</text></g>
+      <text x="174" y="102" font-size="11" fill="var(--sig)" text-anchor="end">N: 2 electrons (paired)</text>
+      <text x="100" y="238" font-size="11" fill="var(--miss)" text-anchor="middle">C: 1 electron</text>
+      <text x="280" y="238" font-size="11" fill="var(--miss)" text-anchor="middle">C: 1 electron</text>
+      <text x="208" y="262" font-size="11" fill="var(--miss)" text-anchor="start">C (behind): 1</text>
+      <circle cx="338" cy="126" r="4.2" fill="var(--fa)"/>
+      <g><path d="M330.0 129.0L221.9 145.8" stroke="var(--fa)" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/><path d="M214.0 147.0L222.5 149.7L221.3 141.8z" fill="var(--fa)"/></g>
+      <text x="300" y="74" font-size="11" fill="var(--fa)" text-anchor="middle">1 electron from outside (charge −)</text>
+      <text x="300" y="89" font-size="10.5" fill="var(--muted)" text-anchor="middle">usually from a nearby nitrogen donor</text>
+      <text x="190" y="290" font-size="11" fill="var(--miss)" text-anchor="middle">orange dashed = the e<tspan font-size="9" dy="3">x</tspan><tspan dy="-3"></tspan>, e<tspan font-size="9" dy="3">y</tspan><tspan dy="-3"></tspan> orbitals, spread over the three carbons</text>
+      <path d="M412 40V286" stroke="var(--line)"/>
+      <text x="430" y="24" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600">fill the 6 electrons from the lowest orbital up</text>
+      <g><path d="M442.0 272.0L442.0 59.0" stroke="var(--muted)" stroke-width="1.3" fill="none"/><path d="M442.0 52.0L438.5 59.0L445.5 59.0z" fill="var(--muted)"/></g>
+      <text x="450" y="58" font-size="10.5" fill="var(--muted)" text-anchor="start">energy</text>
+      <path d="M500 250H580" stroke="var(--ink)" stroke-width="2.5"/>
+      <text x="492" y="254" font-size="11.5" fill="var(--ink)" text-anchor="end">a₁(1)</text>
+      <text x="540" y="245" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="700">↑↓</text>
+      <text x="594" y="254" font-size="10.5" fill="var(--muted)" text-anchor="start">paired (spin sum 0)</text>
+      <path d="M500 200H580" stroke="var(--ink)" stroke-width="2.5"/>
+      <text x="492" y="204" font-size="11.5" fill="var(--ink)" text-anchor="end">a₁(2)</text>
+      <text x="540" y="195" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="700">↑↓</text>
+      <text x="594" y="204" font-size="10.5" fill="var(--muted)" text-anchor="start">paired (spin sum 0)</text>
+      <path d="M490 112H550M570 112H630" stroke="var(--miss)" stroke-width="2.5"/>
+      <text x="520" y="107" font-size="17" fill="var(--miss)" text-anchor="middle" font-weight="700">↑</text><text x="600" y="107" font-size="17" fill="var(--miss)" text-anchor="middle" font-weight="700">↑</text>
+      <text x="520" y="130" font-size="12" fill="var(--ink)" text-anchor="middle">e<tspan font-size="9" dy="3">x</tspan><tspan dy="-3"></tspan></text><text x="600" y="130" font-size="12" fill="var(--ink)" text-anchor="middle">e<tspan font-size="9" dy="3">y</tspan><tspan dy="-3"></tspan></text>
+      <text x="642" y="110" font-size="12" fill="var(--miss)" text-anchor="start" font-weight="700">unpaired</text>
+      <text x="642" y="126" font-size="11" fill="var(--miss)" text-anchor="start">→ S = 1 (§2)</text>
+      <text x="470" y="80" font-size="10.5" fill="var(--muted)" text-anchor="start">parallel spins have the lower energy (Hund's rule)</text>
+      <text x="430" y="288" font-size="10.5" fill="var(--muted)" text-anchor="start">a₁ = nitrogen and the three carbons mixed; e = the three carbons only</text>
+      </svg>
   </div>
-  <p class="key"><b>One line to remember.</b> NV⁻ = nitrogen + vacancy with an S = 1 electron spin; its axis points along one of four crystal directions.</p>
+  <div class="eq" data-tex="e_x = \tfrac{1}{\sqrt6}\,(2\sigma_1 - \sigma_2 - \sigma_3), \qquad e_y = \tfrac{1}{\sqrt2}\,(\sigma_2 - \sigma_3) \qquad (\sigma_1, \sigma_2, \sigma_3 = \text{the three carbon dangling bonds})"></div>
+  <div class="say"><p><b>Why it works at room temperature</b></p><ol class="plain">
+    <li>Most carbon in diamond (¹²C) has no nuclear spin → little magnetic noise to disturb the electron spin.</li>
+    <li>The stiff crystal has few lattice vibrations (phonons) even at room temperature → the electron spin keeps its quantum state for a long time.</li>
+    <li>Preparing and reading the spin with light (§4–5) works at room temperature.</li>
+  </ol></div>
+  <div class="say"><p><b>The NV axis and its four directions</b></p><ol class="plain">
+    <li>The N–V line is the spin's quantization axis: m<sub>s</sub> (§2) is the component along it.</li>
+    <li>Every carbon in diamond bonds to four neighbours, toward the corners of a tetrahedron (cubic cell a₀ = 0.357 nm, bond length 0.155 nm).</li>
+    <li>Replace one carbon by N and empty a neighbouring site: the N–V line lies along one of the four bond directions → the NV axis is one of four directions.</li>
+    <li>The three carbon neighbours of the vacancy give the 3-fold symmetry about that axis (C<sub>3v</sub>, §2).</li>
+    <li>An ensemble sample holds about 10⁹ NVs inside the laser spot (example below), about a quarter in each direction.</li>
+  </ol></div>
+  <div class="calc">
+    <p class="h">EXAMPLE: the angles between NV axes, and how many NVs are in the laser spot</p>
+    <div class="eq" data-tex="\begin{gathered} \hat n = \tfrac{1}{\sqrt3}(1,1,1),\ \tfrac{1}{\sqrt3}(1,-1,-1),\ \tfrac{1}{\sqrt3}(-1,1,-1),\ \tfrac{1}{\sqrt3}(-1,-1,1): \quad \hat n_i\cdot\hat n_j = -\tfrac13 \;\Rightarrow\; 109.47^\circ \\ \text{field along } \hat n_1:\ |\cos 109.47^\circ| = \cos 70.53^\circ = \tfrac13, \quad \sin 70.53^\circ = \tfrac{\sqrt8}{3} = 0.943 \\ \frac{8}{a_0^3} = 1.76\times10^{23}\ \text{C atoms/cm}^3 \;\Rightarrow\; 1\text{–}4\ \text{ppm} \;\Rightarrow\; 1.8\text{–}7.0\times10^{5}\ \text{NV per }\mu\text{m}^3 \\ V_\text{spot} = \pi\,(5\ \mu\text{m})^2 \times 100\ \mu\text{m} = 7.85\times10^{3}\ \mu\text{m}^3 \;\Rightarrow\; N_\text{NV} = 1.4\text{–}5.5\times10^{9} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>An NV axis has no front or back → only the size of the cosine matters: 180° − 109.47° = 70.53° works as well as 109.47°.</li>
+      <li>The ⅓ and 0.943 of §7 come from this −1/3.</li>
+      <li>A laser spot 10 µm wide and 100 µm deep (example size, not measured) holds 1.4–5.5 × 10⁹ NVs → the ensemble signal is an average over about a billion spins.</li>
+    </ul></div>
+  </div>
+  <p class="key"><b>One line to remember.</b> NV⁻ = nitrogen + vacancy + one electron from outside. Its two unpaired electrons sit in the e<sub>x</sub>, e<sub>y</sub> orbitals on the three carbons around the vacancy, and their spins add to S = 1. Its axis points along one of four crystal directions.</p>
 </section>
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="Spin 1 from two electrons"><span class="no">2</span>Spin 1 from two electrons: triplet, singlet and the labels ³A₂, ³E, ¹A₁, ¹E</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>The NV⁻ center has two unpaired electrons, each with spin ½. Why do they act as one spin 1 with three levels m<sub>s</sub> = −1, 0, +1, and what do the labels ³A₂, ³E, ¹A₁, ¹E on every NV level diagram mean?</p></div>
-  <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>S, m<sub>s</sub></dt><dd>Total spin quantum number and its projection on the NV axis: m<sub>s</sub> runs from −S to +S in steps of 1, so there are 2S + 1 values.</dd>
-    <dt>|↑↓⟩</dt><dd>Product state: electron 1 up (m = +½), electron 2 down (m = −½).</dd>
-    <dt>triplet, singlet</dt><dd>The S = 1 family (three states) and the S = 0 state (one state) of two spin-½ electrons.</dd>
+  <h2 data-short="Adding two spins"><span class="no">2</span><span>Adding the spins of two electrons: S and m<sub>s</sub>, triplet and singlet, and the labels ³A₂, ³E, ¹A₁, ¹E</span></h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What are S and m<sub>s</sub>? Why do the two unpaired electrons of §1 (each S = ½) add up to three S = 1 states (m<sub>s</sub> = −1, 0, +1) and one S = 0 state? And what do the labels ³A₂, ³E, ¹A₁, ¹E on every NV level diagram mean?</p></div>
+  <div class="abbr"><p class="tag">ABBREVIATIONS AND TERMS IN THIS SECTION</p><dl>
+    <dt>S</dt><dd>spin quantum number: the number that sets the size of the spin. One electron always has S = ½. Size |<b>S</b>| = √(S(S+1)) ħ.</dd>
+    <dt>m<sub>s</sub></dt><dd>The spin component along a chosen axis (here the NV axis), in units of ħ. It runs from −S to +S in steps of 1 → 2S + 1 values.</dd>
+    <dt>ħ</dt><dd>reduced Planck constant h/2π, the unit of angular momentum.</dd>
+    <dt>product state</dt><dd>A state that gives each electron its own state. |↑↓⟩ = electron 1 up (m = +½), electron 2 down (m = −½).</dd>
+    <dt>symmetric, antisymmetric</dt><dd>A state that stays the same / only flips sign when electrons 1 and 2 are swapped (exchange).</dd>
+    <dt>multiplet</dt><dd>The set of states with the same S (2S + 1 of them). triplet = the S = 1 multiplet (three states), singlet = S = 0 (one state).</dd>
     <dt>C<sub>3v</sub></dt><dd>Symmetry of the NV: unchanged by a 120° turn about the N–V axis and by three mirror planes that contain it.</dd>
     <dt>term symbol</dt><dd>A label like ³A₂: superscript = 2S + 1 (spin), letter = orbital symmetry under C<sub>3v</sub> (A = one orbital state, E = two), subscript = which kind of A.</dd>
   </dl></div>
+  <div class="say"><p><b>Spin basics: S and m<sub>s</sub></b> (figure below)</p><ol class="plain">
+    <li>spin = an angular momentum the electron carries by itself. So an electron feels a magnetic field like a tiny magnet (magnetic moment).</li>
+    <li>S = the number that sets the size of the spin. One electron always has S = ½. The actual size is |<b>S</b>| = √(S(S+1)) ħ.</li>
+    <li>m<sub>s</sub> = the component along one axis (the NV axis). A measurement always gives one of −S, −S + 1, …, +S (in units of ħ) → 2S + 1 values.</li>
+    <li>One electron (S = ½): m<sub>s</sub> = +½ (↑, up), −½ (↓, down) → 2 values.</li>
+    <li>S = 1: m<sub>s</sub> = +1, 0, −1 → 3 values. In a magnetic field the energy is proportional to m<sub>s</sub>, so these become three levels (§3).</li>
+  </ol></div>
+  <div class="stage mapstage short">
+      <svg viewBox="0 0 780 290" role="img" aria-label="Left: spin-½ arrows of length 0.866 ħ with projections +½ and −½ on the NV axis. Right: spin-1 arrows of length 1.414 ħ with projections +1, 0, −1; circles show that the direction around the axis is not fixed" style="font-family: var(--sans);">
+      <text x="30" y="22" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600">one electron: S = ½ → m<tspan font-size="9" dy="3">s</tspan><tspan dy="-3"></tspan> = +½, −½ (2 values)</text>
+      <g><path d="M150.0 236.0L150.0 51.0" stroke="var(--muted)" stroke-width="1.3" fill="none"/><path d="M150.0 44.0L146.5 51.0L153.5 51.0z" fill="var(--muted)"/></g>
+      <text x="158" y="50" font-size="11" fill="var(--muted)" text-anchor="start">NV axis (z)</text>
+      <ellipse cx="150" cy="97.0" rx="63.6" ry="9" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <g><path d="M150.0 142.0L205.5 102.8" stroke="var(--sig)" stroke-width="3" fill="none"/><path d="M213.6 97.0L202.6 98.7L208.4 106.9z" fill="var(--sig)"/></g>
+      <path d="M213.6 97.0H150" stroke="var(--sig)" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <path d="M146 97.0H154" stroke="var(--muted)" stroke-width="1.4"/>
+      <text x="140" y="101.0" font-size="12" fill="var(--sig)" text-anchor="end" font-weight="700">+½</text>
+      <ellipse cx="150" cy="187.0" rx="63.6" ry="9" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <g><path d="M150.0 142.0L205.5 181.2" stroke="var(--miss)" stroke-width="3" fill="none"/><path d="M213.6 187.0L208.4 177.1L202.6 185.3z" fill="var(--miss)"/></g>
+      <path d="M213.6 187.0H150" stroke="var(--miss)" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <path d="M146 187.0H154" stroke="var(--muted)" stroke-width="1.4"/>
+      <text x="140" y="191.0" font-size="12" fill="var(--miss)" text-anchor="end" font-weight="700">−½</text>
+      <text x="220" y="90" font-size="11" fill="var(--sig)" text-anchor="start">|S| = 0.866 ħ</text>
+      <path d="M400 34V230" stroke="var(--line)"/>
+      <text x="420" y="22" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="600">S = 1: m<tspan font-size="9" dy="3">s</tspan><tspan dy="-3"></tspan> = +1, 0, −1 (3 values)</text>
+      <g><path d="M560.0 240.0L560.0 47.0" stroke="var(--muted)" stroke-width="1.3" fill="none"/><path d="M560.0 40.0L556.5 47.0L563.5 47.0z" fill="var(--muted)"/></g>
+      <text x="568" y="46" font-size="11" fill="var(--muted)" text-anchor="start">NV axis (z)</text>
+      <ellipse cx="560" cy="72.0" rx="70.0" ry="9" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <g><path d="M560.0 142.0L622.9 79.1" stroke="var(--fa)" stroke-width="3" fill="none"/><path d="M630.0 72.0L619.4 75.5L626.5 82.6z" fill="var(--fa)"/></g>
+      <path d="M630.0 72.0H560" stroke="var(--fa)" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <path d="M556 72.0H564" stroke="var(--muted)" stroke-width="1.4"/>
+      <text x="550" y="76" font-size="12" fill="var(--fa)" text-anchor="end" font-weight="700">+1</text>
+      <ellipse cx="560" cy="142.0" rx="99.0" ry="13" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <g><path d="M560.0 142.0L649.0 142.0" stroke="var(--sig)" stroke-width="3" fill="none"/><path d="M659.0 142.0L649.0 137.0L649.0 147.0z" fill="var(--sig)"/></g>
+      <path d="M556 142.0H564" stroke="var(--muted)" stroke-width="1.4"/>
+      <text x="550" y="146" font-size="12" fill="var(--sig)" text-anchor="end" font-weight="700">0</text>
+      <ellipse cx="560" cy="212.0" rx="70.0" ry="9" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <g><path d="M560.0 142.0L622.9 204.9" stroke="var(--miss)" stroke-width="3" fill="none"/><path d="M630.0 212.0L626.5 201.4L619.4 208.5z" fill="var(--miss)"/></g>
+      <path d="M630.0 212.0H560" stroke="var(--miss)" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <path d="M556 212.0H564" stroke="var(--muted)" stroke-width="1.4"/>
+      <text x="550" y="216" font-size="12" fill="var(--miss)" text-anchor="end" font-weight="700">−1</text>
+      <text x="636" y="68" font-size="11" fill="var(--fa)" text-anchor="start">|S| = 1.414 ħ</text>
+      <text x="666" y="124" font-size="11" fill="var(--sig)" text-anchor="start">m<tspan font-size="9" dy="3">s</tspan><tspan dy="-3"></tspan> = 0:</text><text x="666" y="139" font-size="11" fill="var(--sig)" text-anchor="start">size √2 ħ,</text><text x="666" y="154" font-size="11" fill="var(--sig)" text-anchor="start">projection 0</text>
+      <text x="30" y="262" font-size="11" fill="var(--muted)" text-anchor="start">arrow length = |S| = √(S(S+1)) ħ · dashed = projection on the NV axis = m<tspan font-size="9" dy="3">s</tspan><tspan dy="-3"></tspan> ħ (what a measurement gives)</text>
+      <text x="30" y="280" font-size="11" fill="var(--muted)" text-anchor="start">circle = which way the arrow points around the axis is not fixed; the arrow never lies along the axis (|S| > the largest m).</text>
+      </svg>
+  </div>
+  <div class="say"><p><b>Adding two spins: ½ + ½ → three S = 1 states (triplet) + one S = 0 state (singlet)</b></p><ol class="plain">
+    <li>product states: each electron ↑ or ↓ → 2 × 2 = 4 (|↑↑⟩, |↑↓⟩, |↓↑⟩, |↓↓⟩).</li>
+    <li>m<sub>s</sub> adds: m<sub>s</sub> = m₁ + m₂ → +1 (↑↑), 0 (↑↓, ↓↑), −1 (↓↓).</li>
+    <li>Swap electrons 1 and 2 (exchange): ↑↑ and ↓↓ stay the same; ↑↓ and ↓↑ turn into each other → the sum (↑↓ + ↓↑)/√2 is symmetric, the difference (↑↓ − ↓↑)/√2 is antisymmetric.</li>
+    <li>The three symmetric states = the <b>triplet</b>: S = 1, m<sub>s</sub> = +1, 0, −1 (2S + 1 = 3).</li>
+    <li>The one antisymmetric state = the <b>singlet</b>: S = 0, m<sub>s</sub> = 0.</li>
+    <li>So 2 × 2 = 4 = 3 + 1 (equation below).</li>
+    <li>Careful: m<sub>s</sub> = 0 of the triplet is not S = 0. Its size is √2 ħ; only its component along the NV axis is 0 (the horizontal arrow in the figure).</li>
+  </ol></div>
   <div class="eq" data-tex="\begin{gathered} \tfrac12 \text{ and } \tfrac12:\quad 2 \times 2 = 4 = \Cb{3}\ (S = 1) + \Co{1}\ (S = 0), \qquad m_s = m_1 + m_2 \\ \Cb{|1,{+1}\rangle = |{\uparrow\uparrow}\rangle, \quad |1,0\rangle = \tfrac{1}{\sqrt2}\big(|{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle\big), \quad |1,{-1}\rangle = |{\downarrow\downarrow}\rangle} \\ \Co{|0,0\rangle = \tfrac{1}{\sqrt2}\big(|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle\big)} \end{gathered}"></div>
-  <p class="say">In words: each electron alone is up (m = +½) or down (m = −½), so the pair has 2 × 2 = 4 product states, and their projections add: m<sub>s</sub> = +1 (↑↑), 0 (↑↓ and ↓↑) and −1 (↓↓). Now swap the two electrons. ↑↑ and ↓↓ do not change. ↑↓ and ↓↑ trade places, so the useful combinations are their sum, which does not change, and their difference, which flips sign. The three states that stay the same under the swap form one family with S = 1. ↑↑ has m<sub>s</sub> = +1, so it can only belong to the S = 1 family. Flip one electron down and, since either electron may be the one flipped, you get the sum (↑↓ + ↓↑)/√2: the m<sub>s</sub> = 0 member of the same family. So, as the rule 2S + 1 = 3 says, the projections +1, 0, −1 form one family. The difference state is left alone with S = 0, the singlet. So m<sub>s</sub> = 0 of the triplet is not "no spin": its total spin is still 1, it only has zero projection on the NV axis.</p>
   <div class="calc">
     <p class="h">EXAMPLE: count the states and check S</p>
     <div class="eq" data-tex="\begin{gathered} S^2 = S(S+1)\,\hbar^2:\quad \Cb{\tfrac{1}{\sqrt2}\big(|{\uparrow\downarrow}\rangle + |{\downarrow\uparrow}\rangle\big)} \to 2\hbar^2, \qquad \Co{\tfrac{1}{\sqrt2}\big(|{\uparrow\downarrow}\rangle - |{\downarrow\uparrow}\rangle\big)} \to 0 \\ |\mathbf S| = \sqrt{S(S+1)}\,\hbar = \sqrt2\,\hbar = 1.414\,\hbar \ \text{for every triplet state, also } m_s = 0 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Both m<sub>s</sub> = 0 combinations have zero projection on the NV axis, but only the sum is a spin 1 of size √2ħ: a spin lying in the plane perpendicular to the NV axis, so its projection on the axis is 0. That state is what the microwaves move to m<sub>s</sub> = ±1 (§3–4). The singlet has no spin at all, so it has no 2.87 GHz splitting (D, §3) and no microwave line; in the NV it only appears as the dark path of §5.</div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>Both m<sub>s</sub> = 0 combinations have zero projection on the NV axis.</li>
+      <li>But only the sum (symmetric) is a spin 1 of size √2ħ: its arrow lies in the plane perpendicular to the NV axis (the horizontal arrow in the figure).</li>
+      <li>That state is what the microwaves move to m<sub>s</sub> = ±1 (§3–4).</li>
+      <li>The singlet has spin 0 → no 2.87 GHz splitting (D, §3) and no microwave line. In the NV it only appears as the ISC path of §5.</li>
+    </ul></div>
   </div>
+  <div class="say"><p><b>Why the triplet is the NV ground state</b></p><ol class="plain">
+    <li>The two unpaired electrons of §1 sit in e<sub>x</sub> and e<sub>y</sub>. One electron has 4 places to go (orbital × spin): e<sub>x</sub>↑, e<sub>x</sub>↓, e<sub>y</sub>↑, e<sub>y</sub>↓.</li>
+    <li>Placing two electrons means choosing 2 of the 4: 6 ways. They form three groups: ³A₂ (3) + ¹E (2) + ¹A₁ (1) = 6.</li>
+    <li>The two electrons repel (Coulomb). An antisymmetric spatial part keeps them further apart, so its energy is lower.</li>
+    <li>The whole two-electron state must be antisymmetric, so the spin part is then symmetric = triplet (Hund's rule).</li>
+    <li>So the lowest state ³A₂ is the triplet, the sensor. The singlets ¹E and ¹A₁ lie above it and serve as the ISC path of §5.</li>
+    <li>The excited state ³E has one electron moved from a₁(2) up to e. That is what green light does (§4).</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">HOW THE PICTURE IS BUILT (step through it)</p><ol class="try"><li>Steps 1 → 4 turn two electrons into a triplet and a singlet; the text under the figure explains each step.</li><li>Step 5 puts the triplet into the NV: move B<sub>∥</sub> and watch only the ±1 levels move.</li><li>Look at the level ladder: the superscript of each label tells you which family it belongs to.</li></ol></div>
+    <div class="guide"><p class="tag">HOW THE PICTURE IS BUILT (step through it)</p><ol class="try"><li>Steps 1 → 4 turn two electrons into a triplet and a singlet; the text under the figure explains each step.</li><li>Step 5 puts the triplet into the NV: move B<sub>∥</sub> and watch only the ±1 levels move.</li><li>Look at the level ladder: the superscript of each label tells you which multiplet it belongs to (3 = triplet, 1 = singlet).</li></ol></div>
     <div class="ctl">
-      <div class="seg" id="gSpStep"><span>step</span><button type="button" data-v="1" aria-pressed="true">1 two electrons</button><button type="button" data-v="2" aria-pressed="false">2 sort by m<sub>s</sub></button><button type="button" data-v="3" aria-pressed="false">3 swap test</button><button type="button" data-v="4" aria-pressed="false">4 triplet + singlet</button><button type="button" data-v="5" aria-pressed="false">5 in the NV</button></div>
+      <div class="seg" id="gSpStep"><span>step</span><button type="button" data-v="1" aria-pressed="true">1 two electrons</button><button type="button" data-v="2" aria-pressed="false">2 sort by m<sub>s</sub></button><button type="button" data-v="3" aria-pressed="false">3 exchange</button><button type="button" data-v="4" aria-pressed="false">4 triplet + singlet</button><button type="button" data-v="5" aria-pressed="false">5 in the NV</button></div>
       <label><span>field along the axis B<sub>∥</sub></span> <input type="range" id="iSpB" min="0" max="3" step="0.05" value="1"><output id="oSpB"></output></label>
     </div>
-    <canvas id="cvSp" aria-label="Two spin one-half electrons: four product states sorted by projection, regrouped into a triplet of three states and a singlet; on the right the NV level ladder with the labels 3E, 1A1, 1E, 3A2; in step 5 the triplet levels in a field"></canvas>
+    <canvas id="cvSp" aria-label="Two spin one-half electrons: four product states sorted by m_s, regrouped into a triplet of three states and a singlet; on the right the NV level ladder with the labels 3E, 1A1, 1E, 3A2; in step 5 the triplet levels in a field"></canvas>
     <div class="read" id="rSp" aria-live="polite"></div>
   </div>
   <div class="tbl"><table>
@@ -111,8 +264,15 @@
       <tr><td>¹E</td><td>singlet, S = 0</td><td>E</td><td>Lower, long-lived singlet: returns mostly to m<sub>s</sub> = 0; ¹A₁ → ¹E emits 1042 nm infrared (§5)</td></tr>
     </tbody>
   </table></div>
-  <p class="say">Why the letter matters: an A state has a single orbital, so the electrons' orbital motion has no preferred sense of rotation (its angular momentum is quenched). Only the spin is left to feel a magnetic field, which is why the spin-only Hamiltonian of §3 (D, E and γ<b>B</b>·<b>S</b>) describes the ground state so well. Three common slips: ³A₂ is one label, not "3 × A₂"; m<sub>s</sub> = 0 is not S = 0; and NV here always means NV⁻ (one electron more than the neutral NV⁰, which is not this S = 1 sensor).</p>
-  <p class="key"><b>One line to remember.</b> Two spin-½: 2 × 2 = 3 + 1. The triplet (S = 1, m<sub>s</sub> = −1, 0, +1) is the sensor; the singlet (S = 0) is the dark detour. In ³A₂: 3 = 2S + 1, A = one orbital state, 2 = which A.</p>
+  <div class="say"><p><b>Why the letter matters</b></p><ol class="plain">
+    <li>An A state has a single orbital → its orbital angular momentum is 0 (quenched).</li>
+    <li>So only the spin is left to feel a magnetic field → the spin Hamiltonian of §3 (D, E and γ<b>B</b>·<b>S</b>) describes the ground state well.</li>
+  </ol><p><b>Three common slips</b></p><ul class="plain">
+    <li>³A₂ is one label, not "3 × A₂".</li>
+    <li>m<sub>s</sub> = 0 is not S = 0.</li>
+    <li>NV here always means NV⁻. The neutral NV⁰ has one electron fewer and is not this S = 1 sensor.</li>
+  </ul></div>
+  <p class="key"><b>One line to remember.</b> S = the size of the spin, m<sub>s</sub> = its component along the NV axis. ½ + ½: 2 × 2 = 3 + 1. The triplet (S = 1, m<sub>s</sub> = −1, 0, +1) is the sensor; the singlet (S = 0) is the dark ISC path. In ³A₂: 3 = 2S + 1, A = one orbital state, 2 = which A.</p>
 </section>
 
 <!-- 3 -->
@@ -127,7 +287,13 @@
   </dl></div>
   <div class="eq" data-tex="\begin{gathered}\frac{H}{h} = \Cb{D}\,S_z^2 + \Cg{E}\,(S_x^2 - S_y^2) + \Co{\gamma}\,\mathbf B\cdot\mathbf S  \\ \;\;\Rightarrow\;\; f_\pm \approx \Cb{D} \pm \Co{\gamma} B_\parallel \quad (\gamma B_\parallel \gg E,\ B_\perp \text{ small})\end{gathered}"></div>
   <div class="eq" data-tex="\begin{gathered} S_z = \begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}, \quad S_x = \frac{1}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix} \\ (\hbar \text{ units; order } m_s = +1, 0, -1) \;\Rightarrow\; \Cb{D}\,S_z^2 = \begin{pmatrix}\Cb{D}&0&0\\0&0&0\\0&0&\Cb{D}\end{pmatrix} \end{gathered}"></div>
-  <p class="say">In words: for spin 1, S<sub>z</sub> is the diagonal matrix diag(1, 0, −1) (above). So D S<sub>z</sub>² = diag(D, 0, D): without a field, m<sub>s</sub> = 0 is the lowest level and the ±1 pair sits D above it, so the spin absorbs microwaves near 2.87 GHz. A field along the NV axis adds γB<sub>∥</sub>S<sub>z</sub> = diag(γB<sub>∥</sub>, 0, −γB<sub>∥</sub>), which pushes +1 up and −1 down and splits one resonance into two. S<sub>x</sub> links m<sub>s</sub> = 0 to +1 and −1 (entries 1/√2), so a field across the axis (γB<sub>⊥</sub>S<sub>x</sub>) mixes the levels; then both lines shift up and the simple ± rule fails (size of the shift: second example). The figures below solve the full 3×3 matrix. The E term mixes +1 and −1 and splits them even at B = 0: with B<sub>⊥</sub> = 0, exactly f<sub>±</sub> = D ± √(E² + (γB<sub>∥</sub>)²), which becomes D ± γB<sub>∥</sub> when γB<sub>∥</sub> is much larger than E.</p>
+  <div class="say"><p><b>Reading the equations</b></p><ol class="plain">
+    <li>For spin 1, S<sub>z</sub> is the diagonal matrix diag(1, 0, −1) (above; order m<sub>s</sub> = +1, 0, −1).</li>
+    <li>D S<sub>z</sub>² = diag(D, 0, D): without a field, m<sub>s</sub> = 0 is the lowest level and the ±1 pair sits D (2.87 GHz) above it → the spin absorbs microwaves near 2.87 GHz.</li>
+    <li>A field along the NV axis adds γB<sub>∥</sub>S<sub>z</sub> = diag(γB<sub>∥</sub>, 0, −γB<sub>∥</sub>): +1 goes up, −1 goes down → one resonance splits into two (f<sub>±</sub> = D ± γB<sub>∥</sub>).</li>
+    <li>S<sub>x</sub> links m<sub>s</sub> = 0 to +1 and −1 (entries 1/√2). So a field across the axis (γB<sub>⊥</sub>S<sub>x</sub>) mixes the levels and moves both lines up → the simple ± rule fails (size: second example). The figures below solve the full 3×3 matrix.</li>
+    <li>The E term mixes +1 and −1 and splits them even at B = 0. With B<sub>⊥</sub> = 0, exactly f<sub>±</sub> = D ± √(E² + (γB<sub>∥</sub>)²) → D ± γB<sub>∥</sub> when γB<sub>∥</sub> is much larger than E.</li>
+  </ol></div>
   <div class="calc">
     <p class="h">EXAMPLE: 1 mT along the NV axis (D = 2870 MHz)</p>
     <div class="eq" data-tex="f_\pm = (2870.0 \pm 28.0)\ \text{MHz} \;\Rightarrow\; 2842.0 \text{ and } 2898.0 \text{ MHz}, \qquad \Delta f = 56.0 \text{ MHz}"></div>

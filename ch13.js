@@ -101,17 +101,17 @@ function nvLadder(ctx, c, p, hl) {
   const KET = st => ({ uu: "|↑↑⟩", ud: st >= 3 ? "(|↑↓⟩ + |↓↑⟩)/√2" : "|↑↓⟩", du: st >= 3 ? "(|↑↓⟩ − |↓↑⟩)/√2" : "|↓↑⟩", dd: "|↓↓⟩" });
   const SUB = st => st === 1 ? { uu: "+½ + ½ = +1", ud: "+½ − ½ = 0", du: "−½ + ½ = 0", dd: "−½ − ½ = −1" }
     : st === 2 ? { uu: "m_s = +1", ud: "m_s = 0", du: "m_s = 0", dd: "m_s = −1" }
-    : st === 3 ? { uu: tr("바꿔도 같다", "swap → same"), ud: tr("바꿔도 같다", "swap → same"), du: tr("바꾸면 부호가 바뀐다", "swap → sign flips"), dd: tr("바꿔도 같다", "swap → same") }
+    : st === 3 ? { uu: "symmetric", ud: "symmetric", du: "antisymmetric", dd: "symmetric" }
     : { uu: "|1, +1⟩", ud: "|1, 0⟩", du: "|0, 0⟩", dd: "|1, −1⟩" };
   const STEP = {
-    1: tr("1단계 · 전자 둘. 전자 하나는 위(m = +½) 아니면 아래(m = −½)다. 그래서 곱 상태는 2 × 2 = 4개다. projection은 더해진다: m_s = m₁ + m₂ = +1, 0, 0, −1.",
+    1: tr("1단계 · 전자 둘. 전자 하나는 up (m = +½) 아니면 down (m = −½)이다 → product state 2 × 2 = 4개. m_s는 더한다: m_s = m₁ + m₂ = +1, 0, 0, −1.",
           "Step 1 · Two electrons. Each is up (m = +½) or down (m = −½): 2 × 2 = 4 product states. The projections add: m_s = m₁ + m₂ = +1, 0, 0, −1."),
-    2: tr("2단계 · m_s로 줄 세우기. +1에 하나(↑↑), 0에 둘(↑↓, ↓↑), −1에 하나(↓↓). m_s 값 셋은 spin 1을 닮았지만 m_s = 0에 상태가 하나 남는다.",
+    2: tr("2단계 · m_s로 정렬. +1에 하나 (↑↑), 0에 둘 (↑↓, ↓↑), −1에 하나 (↓↓). m_s 값 셋은 spin 1을 닮았지만 m_s = 0에 상태가 하나 더 있다.",
           "Step 2 · Sort by m_s. One state at +1 (↑↑), two at 0 (↑↓, ↓↑), one at −1 (↓↓). Three values of m_s look like a spin 1, but m_s = 0 has one state too many."),
-    3: tr("3단계 · 두 전자를 바꿔 보기. ↑↑와 ↓↓는 그대로다. ↑↓와 ↓↑는 서로 자리를 바꾸므로 섞는다: 합 (↑↓ + ↓↑)/√2는 그대로, 차 (↑↓ − ↓↑)/√2는 부호가 바뀐다.",
-          "Step 3 · Swap the electrons. ↑↑ and ↓↓ stay the same. ↑↓ and ↓↑ trade places, so mix them: the sum (↑↓ + ↓↑)/√2 stays the same, the difference (↑↓ − ↓↑)/√2 flips sign."),
-    4: tr("4단계 · 두 가족. 바꿔도 같은 셋은 S = 1: 2S + 1 = 3개 projection (+1, 0, −1), triplet이다. 차 상태 하나는 S = 0, singlet이다. S² = S(S+1)로 확인: triplet은 모두 2 (m_s = 0도), singlet은 0. level 사다리의 위첨자: 3 = triplet (³E, ³A₂), 1 = singlet (¹A₁, ¹E).",
-          "Step 4 · Two families. The three states that stay the same have S = 1: 2S + 1 = 3 projections (+1, 0, −1), the triplet. The difference state alone has S = 0, the singlet. Check with S² = S(S+1): 2 for every triplet state (m_s = 0 too), 0 for the singlet. Superscripts in the level ladder: 3 = triplet (³E, ³A₂), 1 = singlet (¹A₁, ¹E)."),
+    3: tr("3단계 · 전자 1과 2를 맞바꾸기 (exchange). ↑↑와 ↓↓는 그대로다 (symmetric). ↑↓와 ↓↑는 서로 바뀌므로 섞는다: 합 (↑↓ + ↓↑)/√2는 symmetric, 차 (↑↓ − ↓↑)/√2는 antisymmetric (부호가 바뀐다).",
+          "Step 3 · Swap electrons 1 and 2 (exchange). ↑↑ and ↓↓ stay the same (symmetric). ↑↓ and ↓↑ turn into each other, so mix them: the sum (↑↓ + ↓↑)/√2 is symmetric, the difference (↑↓ − ↓↑)/√2 is antisymmetric (it flips sign)."),
+    4: tr("4단계 · multiplet 둘. symmetric 셋은 S = 1: 2S + 1 = 3개 m_s (+1, 0, −1), triplet이다. antisymmetric 하나는 S = 0, singlet이다. S² = S(S+1)로 확인: triplet은 모두 2 (m_s = 0도), singlet은 0. level 사다리의 위첨자: 3 = triplet (³E, ³A₂), 1 = singlet (¹A₁, ¹E).",
+          "Step 4 · Two multiplets. The three symmetric states have S = 1: 2S + 1 = 3 values of m_s (+1, 0, −1), the triplet. The antisymmetric state alone has S = 0, the singlet. Check with S² = S(S+1): 2 for every triplet state (m_s = 0 too), 0 for the singlet. Superscripts in the level ladder: 3 = triplet (³E, ³A₂), 1 = singlet (¹A₁, ¹E)."),
     5: ""
   };
   const H = w => (w >= 600 ? 380 : 520);
@@ -306,7 +306,7 @@ function nvLadder(ctx, c, p, hl) {
       if (m === -1) { ctx.fillStyle = c.bg; ctx.fill(); ctx.strokeStyle = col_; ctx.lineWidth = 1.6; ctx.stroke(); } else { ctx.fillStyle = col_; ctx.fill(); }
       if (pl && pl.red && t >= 0.4 && t < 0.55) { ctx.save(); ctx.strokeStyle = c.fa; ctx.lineWidth = 1.4; ctx.beginPath(); for (let k = 0; k <= 10; k++) { const xx = x + 5 + k * 1.4, yy = y - 5 + 2.2 * Math.sin(k * 1.6); k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); ctx.restore(); }
     });
-    const lg = tr("파랑 = m_s 0, 주황 = ±1 (속 빈 것 −1) · 초록 위 = 520 nm, 빨강 아래 = 637–800 nm, 회색 = singlet 우회로, 보라 = microwave",
+    const lg = tr("파랑 = m_s 0, 주황 = ±1 (속 빈 것 −1) · 초록 위 = 520 nm, 빨강 아래 = 637–800 nm, 회색 = singlet을 거치는 ISC 경로, 보라 = microwave",
       "blue = m_s 0, orange = ±1 (hollow = −1) · green up = 520 nm, red down = 637–800 nm, grey = singlet detour, violet = microwaves");
     wrapTxt(ctx, lg, A.x + 4, yG0 + 18, A.w - 8, 13, { color: c.muted, size: 10.5 });
     /* (나) 주기에 따른 P0와 빨간 빛 / (b) P0 and red light versus cycle */
@@ -338,7 +338,7 @@ function nvLadder(ctx, c, p, hl) {
     if (S.last) s += tr(` · 지난 주기의 빨간 photon ${S.last.red}/${ND} (model ${hh.PL.toFixed(3)} per NV)`, ` · red photons last cycle ${S.last.red}/${ND} (model ${hh.PL.toFixed(3)} per NV)`);
     s += "\n" + tr(`limit에서 주기당 빨간 빛: microwave 끔 ${st.PL.toFixed(3)}, 켬 ${sm.PL.toFixed(3)} → 이 toy model의 dip ${(100 * (1 - sm.PL / st.PL)).toFixed(1)}% (실제 ensemble은 몇 %)`,
       `steady red per cycle: microwaves off ${st.PL.toFixed(3)}, on ${sm.PL.toFixed(3)} → dip in this toy ${(100 * (1 - sm.PL / st.PL)).toFixed(1)}% (real ensembles: a few %)`);
-    if (S.q === 0) s += "\n" + tr("q = 0: 우회로가 없으니 모든 m_s가 똑같이 빛나고 아무것도 m_s 0으로 모이지 않는다.", "q = 0: no detour, so every m_s glows the same and nothing is pumped into m_s 0.");
+    if (S.q === 0) s += "\n" + tr("q = 0: ISC 경로가 없으니 모든 m_s가 똑같이 빛나고 아무것도 m_s 0으로 모이지 않는다.", "q = 0: no detour, so every m_s glows the same and nothing is pumped into m_s 0.");
     if (S.n >= NMAX) s += "\n" + tr(`${NMAX}주기를 다 보였다: "처음부터 (thermal)"을 누르라.`, `${NMAX} cycles shown: press "Start again (thermal)".`);
     $("rPu").textContent = s; if (repaint) paint(f);
   }
