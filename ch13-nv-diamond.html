@@ -237,21 +237,20 @@
       <li>The singlet has spin 0 → no 2.87 GHz splitting (D, §3) and no microwave line. In the NV it only appears as the ISC path of §5.</li>
     </ul></div>
   </div>
-  <div class="say"><p><b>Why the triplet is the NV ground state</b></p><ol class="plain">
-    <li>The two unpaired electrons of §1 sit in e<sub>x</sub> and e<sub>y</sub>. One electron has 4 places to go (orbital × spin): e<sub>x</sub>↑, e<sub>x</sub>↓, e<sub>y</sub>↑, e<sub>y</sub>↓.</li>
-    <li>Placing two electrons means choosing 2 of the 4: 6 ways. They form three groups: ³A₂ (3) + ¹E (2) + ¹A₁ (1) = 6.</li>
-    <li>The two electrons repel (Coulomb). An antisymmetric spatial part keeps them further apart, so its energy is lower.</li>
-    <li>The whole two-electron state must be antisymmetric, so the spin part is then symmetric = triplet (Hund's rule).</li>
-    <li>So the lowest state ³A₂ is the triplet, the sensor. The singlets ¹E and ¹A₁ lie above it and serve as the ISC path of §5.</li>
-    <li>The excited state ³E has one electron moved from a₁(2) up to e. That is what green light does (§4).</li>
+  <div class="say"><p><b>How the NV levels arise, and the transitions (same step numbers as the figure below)</b></p><ol class="plain">
+    <li><b>Starting configuration</b>: a₁(1) and a₁(2) are full, spin sum 0. What sets the levels is the 2 remaining electrons in the e pair (e<sub>x</sub>, e<sub>y</sub>), which have the same energy.</li>
+    <li><b>2 in e</b>: there are 6 ways to put 2 electrons into the 4 seats (e<sub>x</sub>↑, e<sub>x</sub>↓, e<sub>y</sub>↑, e<sub>y</sub>↓). If the electrons did not repel, all 6 would have the same energy.</li>
+    <li><b>Split by repulsion</b>: 6 = ³A₂ (3) + ¹E (2) + ¹A₁ (1). With parallel spins (triplet) Pauli keeps the two electrons from ever being at the same spot, so the repulsion is smallest → ³A₂ is the ground state (Hund's rule). The singlets, with opposite spins, may share an orbital and sit above it: ¹E &lt; ¹A₁.</li>
+    <li><b>Green light → ³E</b>: one a₁(2) electron moves up into e (light does not change the spin). e is left with one empty seat (in e<sub>x</sub> or e<sub>y</sub> → E), and the spin stays a triplet → ³E. Coming back it gives off red light (zero-phonon line 637 nm).</li>
+    <li><b>One optical cycle</b>: ³A₂ ↔ ³E keeps m<sub>s</sub>. From ³E, part of m<sub>s</sub> = ±1 leaks without light to ¹A₁ (ISC) → ¹E (1042 nm infrared) → ³A₂, more of them into m<sub>s</sub> = 0. So ±1 shines less (readout) and the spin collects in 0 (initialisation, §5).</li>
   </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">HOW THE PICTURE IS BUILT (step through it)</p><ol class="try"><li>Steps 1 → 4 turn two electrons into a triplet and a singlet; the text under the figure explains each step.</li><li>Step 5 puts the triplet into the NV: move B<sub>∥</sub> and watch only the ±1 levels move.</li><li>Look at the level ladder: the superscript of each label tells you which multiplet it belongs to (3 = triplet, 1 = singlet).</li></ol></div>
+    <div class="guide"><p class="tag">HOW THE PICTURE IS BUILT (step through it)</p><p>What this figure shows: how the four NV levels (³A₂, ¹E, ¹A₁, ³E) come out of the §1 orbital picture (a₁, e), and how light moves the NV between them. <b>Left = electron configuration, right = the levels it makes.</b> Each step button changes the left side and adds levels on the right.</p><ol class="try"><li><b>1 starting configuration</b>: both a₁ are full; the 2 remaining electrons go into e.</li><li><b>2 two in e: 6 ways</b>: without repulsion all 6 have one energy (one grey line on the right).</li><li><b>3 split by repulsion</b>: the line on the right splits into ³A₂ (3) · ¹E (2) · ¹A₁ (1).</li><li><b>4 green light: ³E</b>: one a₁ electron moves up to e, ³E appears with its green and red arrows.</li><li><b>5 one optical cycle</b>: pick the start with the <b>m<sub>s</sub> = 0 / m<sub>s</sub> = ±1</b> buttons that appear above the figure, and a dot runs along that path.</li></ol></div>
     <div class="ctl">
-      <div class="seg" id="gSpStep"><span>step</span><button type="button" data-v="1" aria-pressed="true">1 two electrons</button><button type="button" data-v="2" aria-pressed="false">2 sort by m<sub>s</sub></button><button type="button" data-v="3" aria-pressed="false">3 exchange</button><button type="button" data-v="4" aria-pressed="false">4 triplet + singlet</button><button type="button" data-v="5" aria-pressed="false">5 in the NV</button></div>
-      <label><span>field along the axis B<sub>∥</sub></span> <input type="range" id="iSpB" min="0" max="3" step="0.05" value="1"><output id="oSpB"></output></label>
+      <div class="seg" id="gSpStep"><span>step</span><button type="button" data-v="1" aria-pressed="true">1 starting configuration</button><button type="button" data-v="2" aria-pressed="false">2 two in e: 6 ways</button><button type="button" data-v="3" aria-pressed="false">3 split by repulsion</button><button type="button" data-v="4" aria-pressed="false">4 green light: ³E</button><button type="button" data-v="5" aria-pressed="false">5 one optical cycle</button></div>
+      <div class="seg" id="gSpPath" style="display:none"><span>start</span><button type="button" data-v="0" aria-pressed="true">m<sub>s</sub> = 0</button><button type="button" data-v="1" aria-pressed="false">m<sub>s</sub> = ±1</button></div>
     </div>
-    <canvas id="cvSp" aria-label="Two spin one-half electrons: four product states sorted by m_s, regrouped into a triplet of three states and a singlet; on the right the NV level ladder with the labels 3E, 1A1, 1E, 3A2; in step 5 the triplet levels in a field"></canvas>
+    <canvas id="cvSp" aria-label="Left: the electron configuration in the a1 and e orbitals; the 6 ways to put 2 electrons into e split by Coulomb repulsion into three 3A2, two 1E and one 1A1 states, and green light lifts one a1 electron into e to make 3E. Right: the level ladder. Step 5: a dot starting in m_s = 0 or ±1 runs through green absorption, red emission, ISC and 1042 nm"></canvas>
     <div class="read" id="rSp" aria-live="polite"></div>
   </div>
   <div class="tbl"><table>

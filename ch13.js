@@ -63,134 +63,266 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
   for (; size > 8; size -= 0.5) { ctx.font = (o.w || "400") + " " + size + "px " + (o.mono ? FM : FS); if (ctx.measureText(s).width <= maxW) break; }
   ctx.restore(); txt(ctx, s, x, y, { ...o, size });
 }
-/* NV level 사다리 (2절, 5절이 같이 쓴다): ³E 위, ¹A₁·¹E 가운데, ³A₂ 아래 / NV level ladder shared by §2 and §5 */
-function nvLadder(ctx, c, p, hl) {
-  const x0 = p.x + 10, x1 = p.x + p.w * 0.52, xs0 = p.x + p.w * 0.6, xs1 = p.x + p.w - 8;
-  const yE = p.y + p.h * 0.2, yA1 = p.y + p.h * 0.43, yE1 = p.y + p.h * 0.6, yG = p.y + p.h * 0.86;
-  const tri = hl >= 4 ? c.sig : c.muted, sng = hl >= 4 ? c.miss : c.muted, a = hl >= 4 ? 1 : 0.55;
-  ctx.save(); ctx.globalAlpha = a;
-  line(ctx, [[x0, yE], [x1, yE]], tri, hl >= 4 ? 3 : 2); line(ctx, [[x0, yG], [x1, yG]], tri, hl >= 5 ? 4.5 : hl >= 4 ? 3 : 2);
-  line(ctx, [[xs0, yA1], [xs1, yA1]], sng, hl >= 4 ? 3 : 2); line(ctx, [[xs0, yE1], [xs1, yE1]], sng, hl >= 4 ? 3 : 2);
-  arrow(ctx, x0 + 14, yG - 2, x0 + 14, yE + 4, "#3aa055", 2.4);
-  arrow(ctx, x0 + 34, yE + 2, x0 + 34, yG - 4, c.fa, 2.4);
-  ctx.setLineDash([4, 3]); arrow(ctx, x1 - 6, yE + 2, xs0 + 8, yA1 - 3, c.muted, 1.4); ctx.setLineDash([]);
-  arrow(ctx, (xs0 + xs1) / 2, yA1 + 2, (xs0 + xs1) / 2, yE1 - 3, c.vio, 1.8);
-  ctx.setLineDash([4, 3]); arrow(ctx, xs0 + 6, yE1 + 3, x1 - 10, yG - 3, c.muted, 1.4); ctx.setLineDash([]);
-  ctx.restore();
-  txt(ctx, "³E", x1 - 2, yE - 7, { color: tri, size: 14, w: "700", align: "right" });
-  txt(ctx, "³A₂", x0 + 46, yG - 7, { color: tri, size: 14, w: "700" });
-  txt(ctx, "¹A₁", xs1, yA1 - 7, { color: sng, size: 14, w: "700", align: "right" });
-  txt(ctx, "¹E", xs1, yE1 + 17, { color: sng, size: 14, w: "700", align: "right" });
-  txt(ctx, "1042 nm", (xs0 + xs1) / 2 + 5, (yA1 + yE1) / 2 + 4, { color: c.vio, size: 10, mono: true });
-  txt(ctx, tr("NV⁻ level (눈금 아님)", "NV⁻ levels (not to scale)"), p.x + 4, p.y + 12, { color: c.muted, size: 10.5 });
-  if (hl >= 4) { txt(ctx, tr("3 = triplet", "3 = triplet"), x0, p.y + p.h - 2, { color: c.sig, size: 10.5, w: "600" }); txt(ctx, tr("1 = singlet", "1 = singlet"), xs0 - 4, p.y + p.h - 2, { color: c.miss, size: 10.5, w: "600" }); }
-  return { yG, x1 };
-}
-
-/* ───────────── 2절: 전자 둘 → triplet + singlet / §2 two electrons → triplet + singlet ───────────── */
+/* ───────────── 2절: orbital 배치 → NV level → 전이 한 바퀴 (Teaching msgs 1000, 1001, 2026-12-24) ─────────────
+   왼쪽 = 전자 배치, 오른쪽 = 그 배치가 만드는 level. 5단계는 사다리 전체에서 점 하나가 빛의 길을 돈다
+   §2: orbital configuration → NV levels → one optical cycle. Left = electron configuration, right = the levels it makes; step 5 runs a dot round the light cycle on the full ladder */
 (function () {
-  const S = { st: 1, prev: 1, u: 1, B: 1 };
-  /* 상자 네 개 (uu, ud, du, dd)가 단계마다 놓이는 자리, 왼쪽 판의 0..1 좌표 / where the four boxes sit in each step (0..1 of the left panel) */
-  const POS = {
-    1: { uu: [0.27, 0.33], ud: [0.73, 0.33], du: [0.27, 0.72], dd: [0.73, 0.72] },
-    2: { uu: [0.56, 0.2], ud: [0.36, 0.53], du: [0.78, 0.53], dd: [0.56, 0.86] },
-    3: { uu: [0.56, 0.2], ud: [0.36, 0.53], du: [0.78, 0.53], dd: [0.56, 0.86] },
-    4: { uu: [0.36, 0.2], ud: [0.36, 0.53], du: [0.8, 0.53], dd: [0.36, 0.86] },
-    5: { uu: [0.36, 0.2], ud: [0.36, 0.53], du: [0.8, 0.53], dd: [0.36, 0.86] }
-  };
-  const KET = st => ({ uu: "|↑↑⟩", ud: st >= 3 ? "(|↑↓⟩ + |↓↑⟩)/√2" : "|↑↓⟩", du: st >= 3 ? "(|↑↓⟩ − |↓↑⟩)/√2" : "|↓↑⟩", dd: "|↓↓⟩" });
-  const SUB = st => st === 1 ? { uu: "+½ + ½ = +1", ud: "+½ − ½ = 0", du: "−½ + ½ = 0", dd: "−½ − ½ = −1" }
-    : st === 2 ? { uu: "m_s = +1", ud: "m_s = 0", du: "m_s = 0", dd: "m_s = −1" }
-    : st === 3 ? { uu: "symmetric", ud: "symmetric", du: "antisymmetric", dd: "symmetric" }
-    : { uu: "|1, +1⟩", ud: "|1, 0⟩", du: "|0, 0⟩", dd: "|1, −1⟩" };
-  const STEP = {
-    1: tr("1단계 · 전자 둘. 전자 하나는 up (m = +½) 아니면 down (m = −½)이다 → product state 2 × 2 = 4개. m_s는 더한다: m_s = m₁ + m₂ = +1, 0, 0, −1.",
-          "Step 1 · Two electrons. Each is up (m = +½) or down (m = −½): 2 × 2 = 4 product states. The projections add: m_s = m₁ + m₂ = +1, 0, 0, −1."),
-    2: tr("2단계 · m_s로 정렬. +1에 하나 (↑↑), 0에 둘 (↑↓, ↓↑), −1에 하나 (↓↓). m_s 값 셋은 spin 1을 닮았지만 m_s = 0에 상태가 하나 더 있다.",
-          "Step 2 · Sort by m_s. One state at +1 (↑↑), two at 0 (↑↓, ↓↑), one at −1 (↓↓). Three values of m_s look like a spin 1, but m_s = 0 has one state too many."),
-    3: tr("3단계 · 전자 1과 2를 맞바꾸기 (exchange). ↑↑와 ↓↓는 그대로다 (symmetric). ↑↓와 ↓↑는 서로 바뀌므로 섞는다: 합 (↑↓ + ↓↑)/√2는 symmetric, 차 (↑↓ − ↓↑)/√2는 antisymmetric (부호가 바뀐다).",
-          "Step 3 · Swap electrons 1 and 2 (exchange). ↑↑ and ↓↓ stay the same (symmetric). ↑↓ and ↓↑ turn into each other, so mix them: the sum (↑↓ + ↓↑)/√2 is symmetric, the difference (↑↓ − ↓↑)/√2 is antisymmetric (it flips sign)."),
-    4: tr("4단계 · multiplet 둘. symmetric 셋은 S = 1: 2S + 1 = 3개 m_s (+1, 0, −1), triplet이다. antisymmetric 하나는 S = 0, singlet이다. S² = S(S+1)로 확인: triplet은 모두 2 (m_s = 0도), singlet은 0. level 사다리의 위첨자: 3 = triplet (³E, ³A₂), 1 = singlet (¹A₁, ¹E).",
-          "Step 4 · Two multiplets. The three symmetric states have S = 1: 2S + 1 = 3 values of m_s (+1, 0, −1), the triplet. The antisymmetric state alone has S = 0, the singlet. Check with S² = S(S+1): 2 for every triplet state (m_s = 0 too), 0 for the singlet. Superscripts in the level ladder: 3 = triplet (³E, ³A₂), 1 = singlet (¹A₁, ¹E)."),
-    5: ""
-  };
-  const H = w => (w >= 600 ? 380 : 520);
-  let raf = 0;
-  const f = fig("cvSp", H, (ctx, w, h, c) => {
-    const side = w >= 600, L = side ? { x: 0, y: 0, w: w * 0.6, h } : { x: 0, y: 0, w, h: 330 }, R = side ? { x: w * 0.6 + 16, y: 0, w: w * 0.4 - 16, h } : { x: 0, y: 344, w, h: h - 344 };
-    const st = S.st, u = S.u, pv = S.prev, ease = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
-    const top = L.y + 30, ph = L.h - 46;
-    const at = (k, s) => [L.x + POS[s][k][0] * L.w, top + POS[s][k][1] * ph];
-    /* 왼쪽: 상자 / left: the boxes */
-    const boxA = st === 5 ? 1 - ease : pv === 5 ? ease : 1;
-    if (boxA > 0.01) {
-      ctx.save(); ctx.globalAlpha = boxA;
-      const bw = Math.min(168, L.w * 0.4), bh = 40, show = st === 5 ? 4 : st;
-      if (show >= 2) {
-        const ax = L.x + 16; line(ctx, [[ax, top + 0.12 * ph], [ax, top + 0.94 * ph]], c.muted, 1.2);
-        [["+1", 0.2], ["0", 0.53], ["−1", 0.86]].forEach(([s, y]) => { txt(ctx, s, ax + 6, top + y * ph + 4, { color: c.muted, size: 11, mono: true }); line(ctx, [[ax - 3, top + y * ph], [ax + 3, top + y * ph]], c.muted, 1.2); });
-        txt(ctx, "m_s", ax - 6, top + 0.08 * ph, { color: c.muted, size: 11, mono: true });
-      }
-      ["uu", "ud", "du", "dd"].forEach(k => {
-        const a = at(k, pv === 5 ? 4 : pv), b = at(k, show), x = a[0] + (b[0] - a[0]) * (st === 5 || pv === 5 ? 1 : ease), y = a[1] + (b[1] - a[1]) * (st === 5 || pv === 5 ? 1 : ease);
-        const sym = show >= 3 && k !== "du", anti = show >= 3 && k === "du";
-        const col_ = anti ? c.miss : sym ? c.sig : c.ink;
-        ctx.fillStyle = anti ? "rgba(184,118,26,0.10)" : sym ? c.sigwash : c.wash; ctx.strokeStyle = col_; ctx.lineWidth = show >= 3 ? 1.8 : 1.2;
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - bw / 2, y - bh / 2, bw, bh, 7) : ctx.rect(x - bw / 2, y - bh / 2, bw, bh); ctx.fill(); ctx.stroke();
-        fitTxt(ctx, KET(show)[k], x, y - 2, bw - 10, { color: c.ink, size: 14, mono: true, w: "600", align: "center" });
-        fitTxt(ctx, SUB(show)[k], x, y + 14, bw - 8, { color: anti ? c.miss : show >= 3 ? c.sig : c.muted, size: 10.5, align: "center" });
-      });
-      if (show === 1) fitTxt(ctx, tr("전자 1 ↑/↓ × 전자 2 ↑/↓ = 4", "electron 1 ↑/↓ × electron 2 ↑/↓ = 4"), L.x + 6, L.y + 16, L.w - 10, { color: c.ink, size: 12, w: "600" });
-      if (show === 4) {
-        const xt = at("uu", 4)[0], xs = at("du", 4)[0];
-        fitTxt(ctx, tr("triplet: S = 1, 상태 3개", "triplet: S = 1, 3 states"), xt, L.y + 16, L.w * 0.42, { color: c.sig, size: 12.5, w: "700", align: "center" });
-        fitTxt(ctx, tr("singlet: S = 0", "singlet: S = 0"), xs, at("du", 4)[1] - 30, L.w * 0.3, { color: c.miss, size: 12.5, w: "700", align: "center" });
-        ctx.save(); ctx.strokeStyle = c.sig; ctx.lineWidth = 1.4; const yb = at("uu", 4)[1] - 24, ye = at("dd", 4)[1] + 24, xb = xt + Math.min(168, L.w * 0.4) / 2 + 8;
-        ctx.beginPath(); ctx.moveTo(xb, yb); ctx.lineTo(xb + 6, yb); ctx.lineTo(xb + 6, ye); ctx.lineTo(xb, ye); ctx.stroke(); ctx.restore();
-      }
-      if (show === 2 || show === 3) txt(ctx, tr("m_s = 0에 상태 둘", "two states at m_s = 0"), L.x + L.w - 4, L.y + 16, { color: c.ink, size: 12, w: "600", align: "right" });
-      ctx.restore();
-    }
-    /* 왼쪽: 5단계의 level / left: the levels of step 5 */
-    const lvA = st === 5 ? ease : 0;
-    if (lvA > 0.01) {
-      ctx.save(); ctx.globalAlpha = lvA;
-      const x0 = L.x + 40, x1 = L.x + L.w * 0.5, y0 = top + ph * 0.9, y1 = top + ph * 0.42, k = (ph * 0.26) / 84, sh = GM * S.B * k;
-      fitTxt(ctx, tr("magnetic field B∥ 속의 ³A₂ (m_s = 0에서 측정한 frequency)", "³A₂ in a field B∥ (frequencies from m_s = 0)"), L.x + 6, L.y + 16, L.w - 10, { color: c.ink, size: 12, w: "600" });
-      line(ctx, [[x0, y0], [x1, y0]], c.sig, 3.5);
-      line(ctx, [[x0, y1 - sh], [x1, y1 - sh]], c.fa, 3.5); line(ctx, [[x0, y1 + sh], [x1, y1 + sh]], c.miss, 3.5);
-      if (S.B < 0.05) line(ctx, [[x0, y1], [x1, y1]], c.ink, 3.5);
-      /* 축 끊김 / axis break */
-      ctx.save(); ctx.strokeStyle = c.muted; ctx.lineWidth = 1.2; const yb = (y0 + y1 + sh) / 2 + 6;
-      ctx.beginPath(); ctx.moveTo(x0 - 18, yb + 4); ctx.lineTo(x0 - 6, yb - 2); ctx.moveTo(x0 - 18, yb + 10); ctx.lineTo(x0 - 6, yb + 4); ctx.stroke(); ctx.restore();
-      txt(ctx, "D", x0 - 26, (y0 + y1) / 2 - 10, { color: c.muted, size: 11, mono: true });
-      arrow(ctx, x0 + (x1 - x0) * 0.3, y0 - 3, x0 + (x1 - x0) * 0.3, y1 + sh + 4, c.vio, 1.8);
-      arrow(ctx, x0 + (x1 - x0) * 0.6, y0 - 3, x0 + (x1 - x0) * 0.6, y1 - sh + 4, c.vio, 1.8);
-      const fp = DT + GM * S.B, fm = DT - GM * S.B, lx = x1 + 8, mw = L.x + L.w - lx - 2;
-      fitTxt(ctx, `m_s = +1: ${fp.toFixed(1)} MHz`, lx, y1 - sh + 4 - (S.B < 0.3 ? 8 : 0), mw, { color: c.fa, size: 11.5, mono: true });
-      fitTxt(ctx, `m_s = −1: ${fm.toFixed(1)} MHz`, lx, y1 + sh + 4 + (S.B < 0.3 ? 8 : 0), mw, { color: c.miss, size: 11.5, mono: true });
-      fitTxt(ctx, tr("m_s = 0 (기준)", "m_s = 0 (reference)"), lx, y0 + 4, mw, { color: c.sig, size: 11.5, mono: true });
-      fitTxt(ctx, tr("보라 화살 = microwave 전이 둘", "violet arrows = the two microwave transitions"), L.x + 6, L.y + L.h - 4, L.w - 10, { color: c.muted, size: 10.5 });
-      ctx.restore();
-    }
-    nvLadder(ctx, c, R, st === 5 ? 5 : st === 4 ? 4 : 0);
-  });
-  function animTo(v) {
-    cancelAnimationFrame(raf); S.prev = S.st; S.st = v;
-    if (REDUCED) { S.u = 1; upd(); return; }
-    S.u = 0; const t0 = performance.now();
-    const loop = t => { S.u = Math.min(1, (t - t0) / 700); paint(f); if (S.u < 1) raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop); upd(false);
+  const S = { st: 1, prev: 1, u: 1, path: "0", t: 0, hold: 0 };
+  const GREEN = "#3aa055";
+  const ease = u => (u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const H = w => (w >= 640 ? 450 : 740);
+  /* 사다리 판의 level 높이 (0..1, 눈금 아님) / level heights in the ladder panel (0..1, not to scale) */
+  const YL = { E3: 0.12, A1: 0.38, E1: 0.62, A2: 0.88, MID: 0.62 };
+
+  /* 막대 위에 서는 spin 화살 / spin arrow standing on a bar */
+  function spin(ctx, x, y, up, len, color, wd) {
+    const y0 = up ? y - 2 : y - len, y1 = up ? y - len : y - 2, hd = Math.max(3, len * 0.3), dir = up ? -1 : 1;
+    line(ctx, [[x, y0], [x, y1 - dir * hd * 0.5]], color, wd);
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x - hd * 0.65, y1 - dir * hd); ctx.lineTo(x + hd * 0.65, y1 - dir * hd); ctx.closePath(); ctx.fill(); ctx.restore();
   }
-  function upd(repaint = true) {
-    let s = STEP[S.st];
-    if (S.st === 5) s = tr(`5단계 · NV 속에서. 바닥 triplet ³A₂가 sensor다: m_s = 0이 가장 낮고 ±1은 D = ${DT.toFixed(1)} MHz 위에 있다 (3절). B∥ = ${S.B.toFixed(2)} mT는 +1을 올리고 −1을 내린다, γB∥ = ${(GM * S.B).toFixed(1)} MHz씩: ${(DT + GM * S.B).toFixed(1)}와 ${(DT - GM * S.B).toFixed(1)} MHz. m_s = 0은 움직이지 않는다 (projection이 0). singlet |0,0⟩은 spin이 없어 microwave 선이 없다.`,
-      `Step 5 · In the NV. The ground triplet ³A₂ is the sensor: m_s = 0 lowest, ±1 at D = ${DT.toFixed(1)} MHz above it (§3). B∥ = ${S.B.toFixed(2)} mT moves +1 up and −1 down by γB∥ = ${(GM * S.B).toFixed(1)} MHz: ${(DT + GM * S.B).toFixed(1)} and ${(DT - GM * S.B).toFixed(1)} MHz. m_s = 0 does not move (zero projection). The singlet |0,0⟩ has no spin, so it has no microwave line.`);
-    $("rSp").textContent = s; if (repaint) paint(f);
+  /* 막대 하나의 전자: "", "↑", "↓", "↑↓" / electrons on one bar */
+  function occ(ctx, cx, y, s, len, color, wd) {
+    if (s === "↑↓") { spin(ctx, cx - len * 0.3, y, true, len, color, wd); spin(ctx, cx + len * 0.3, y, false, len, color, wd); }
+    else if (s === "↑") spin(ctx, cx, y, true, len, color, wd);
+    else if (s === "↓") spin(ctx, cx, y, false, len, color, wd);
+  }
+  /* e 한 쌍의 작은 그림 (왼쪽 막대 e_x, 오른쪽 e_y). 폭을 돌려준다 / mini picture of the e pair (left bar e_x, right e_y); returns its width */
+  const miniW = sc => 39 * sc;
+  function mini(ctx, x, y, sc, o, color) {
+    const bw = 16 * sc, gap = 7 * sc, len = 13 * sc;
+    [[o[0], x - gap / 2 - bw / 2], [o[1], x + gap / 2 + bw / 2]].forEach(([s, cx]) => {
+      line(ctx, [[cx - bw / 2, y], [cx + bw / 2, y]], color, 1.6); occ(ctx, cx, y, s, len, color, 1.4);
+    });
+  }
+  /* 작은 그림 묶음: [o1, 부호, o2] 또는 [o1]을 상자 안에 / a group of minis in a box: [o1, sign, o2] or [o1] */
+  function group(ctx, x, y, sc, g, color, c) {
+    const mw = miniW(sc), two = g.length === 3, w = two ? 2 * mw + 18 : mw, pad = 6;
+    ctx.save(); ctx.strokeStyle = color; ctx.globalAlpha *= 0.5; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - pad, y - 22 * sc - 4, w + 2 * pad, 22 * sc + 12, 5) : ctx.rect(x - pad, y - 22 * sc - 4, w + 2 * pad, 22 * sc + 12); ctx.stroke(); ctx.restore();
+    mini(ctx, x + mw / 2, y, sc, g[0], color);
+    if (two) { txt(ctx, g[1], x + mw + 9, y - 4, { color: c.ink, size: 13, w: "700", align: "center" }); mini(ctx, x + mw + 18 + mw / 2, y, sc, g[2], color); }
+    return w + 2 * pad;
+  }
+  /* 큰 orbital 사다리: a₁(1), a₁(2), e_x·e_y / large orbital ladder */
+  function orbs(ctx, c, b, cf, o = {}) {
+    const cx = b.x + b.w * 0.58, bw = Math.min(52, b.w * 0.3), len = Math.max(12, Math.min(20, b.h * 0.075));
+    const y1 = b.y + b.h * 0.92, y2 = b.y + b.h * 0.64, ye = b.y + b.h * 0.3;
+    const ebw = bw * 0.9, exX = cx - ebw / 2 - 5, eyX = cx + ebw / 2 + 5, ink = o.dim ? c.muted : c.ink, eC = o.eC || c.ink;
+    line(ctx, [[cx - bw / 2, y1], [cx + bw / 2, y1]], ink, 2.2); occ(ctx, cx, y1, cf[0], len, ink, 1.8);
+    line(ctx, [[cx - bw / 2, y2], [cx + bw / 2, y2]], ink, 2.2); occ(ctx, cx, y2, cf[1], len, ink, 1.8);
+    [[exX, cf[2], "e_x"], [eyX, cf[3], "e_y"]].forEach(([x, s, nm]) => {
+      line(ctx, [[x - ebw / 2, ye], [x + ebw / 2, ye]], eC, 2.6); occ(ctx, x, ye, s, len, eC, 1.8);
+      txt(ctx, nm, x, ye + 15, { color: c.muted, size: 11, align: "center" });
+    });
+    txt(ctx, "a₁(1)", cx - bw / 2 - 6, y1 + 4, { color: c.muted, size: 11, align: "right" });
+    txt(ctx, "a₁(2)", cx - bw / 2 - 6, y2 + 4, { color: c.muted, size: 11, align: "right" });
+    if (o.axis) { arrow(ctx, b.x + 8, b.y + b.h, b.x + 8, b.y + b.h * 0.16, c.muted, 1.2); txt(ctx, "energy", b.x + 13, b.y + b.h * 0.16 + 6, { color: c.muted, size: 10.5 }); }
+    return { cx, bw, y1, y2, ye, exX, eyX, ebw, len };
+  }
+
+  /* 왼쪽 판: 단계 1–4 / left panel: steps 1–4 */
+  function drawLeft(ctx, c, L, st, side) {
+    const top = L.y + 26, ph = L.h - 34;
+    const TITLE = { 1: tr("1 · 출발 배치 (1절 그림)", "1 · Starting configuration (the §1 picture)"),
+      2: tr("2 · e에 전자 2개를 넣는 6가지", "2 · Six ways to put 2 electrons into e"),
+      3: tr("3 · Coulomb 반발이 6개를 3 + 2 + 1로 가른다", "3 · Coulomb repulsion splits the 6 into 3 + 2 + 1"),
+      4: tr("4 · 초록 photon: a₁(2)의 전자 하나가 e로", "4 · Green photon: one a₁(2) electron moves up to e") };
+    fitTxt(ctx, TITLE[st], L.x + 6, L.y + 15, L.w - 10, { color: c.ink, size: 12.5, w: "700" });
+    if (st === 1) {
+      const g = orbs(ctx, c, { x: L.x, y: top, w: L.w * 0.5, h: ph }, ["↑↓", "↑↓", "", ""], { axis: true, eC: c.sig });
+      dot(ctx, g.cx - 9, g.ye - g.len - 16, 4.5, c.sig); dot(ctx, g.cx + 9, g.ye - g.len - 16, 4.5, c.sig);
+      txt(ctx, "?", g.cx + 22, g.ye - g.len - 11, { color: c.sig, size: 14, w: "700" });
+      const bx = g.cx + g.bw / 2 + 8; line(ctx, [[bx, g.y2 - g.len - 2], [bx + 5, g.y2 - g.len - 2], [bx + 5, g.y1 + 2], [bx, g.y1 + 2]], c.muted, 1.2);
+      const tx = L.x + L.w * 0.5 + 6, tw = L.w * 0.5 - 10;
+      wrapTxt(ctx, tr("꽉 참 (↑↓): spin 합 0 → level을 가르지 않는다", "full (↑↓): spin sum 0 → does not split the levels"), tx, (g.y1 + g.y2) / 2 - 4, tw, 15, { color: c.muted, size: 11.5 });
+      wrapTxt(ctx, tr("남은 전자 2개 → e 한 쌍의 자리 4개 (e_x↑, e_x↓, e_y↑, e_y↓). 이 2개가 level을 정한다", "2 electrons left → 4 seats in the e pair (e_x↑, e_x↓, e_y↑, e_y↓). These 2 decide the levels"), tx, g.ye - g.len - 12, tw, 15, { color: c.sig, size: 11.5, w: "600" });
+      return;
+    }
+    if (st === 4) {
+      const bw = L.w * 0.42, bh = ph * 0.74;
+      const g0 = orbs(ctx, c, { x: L.x, y: top, w: bw, h: bh }, ["↑↓", "↑↓", "↑", "↑"], { eC: c.sig, dim: true });
+      const g1 = orbs(ctx, c, { x: L.x + L.w * 0.54, y: top, w: bw, h: bh }, ["↑↓", "↑", "↑↓", "↑"], { eC: c.sig });
+      /* 빈 자리 (e_y의 ↓) / the empty seat (↓ in e_y) */
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = c.miss; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(g1.eyX + g1.len * 0.3, g1.ye - g1.len / 2, g1.len * 0.55, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      txt(ctx, tr("빈 자리", "empty seat"), g1.eyX + g1.ebw / 2 + 4, g1.ye - g1.len - 4, { color: c.miss, size: 10.5, w: "600" });
+      /* 올라간 전자 / the electron that moved */
+      ctx.save(); ctx.setLineDash([4, 3]); arrow(ctx, g1.cx + g1.len * 0.3 + 8, g1.y2 - 6, g1.exX + g1.len * 0.3 + 4, g1.ye + 6, GREEN, 1.8); ctx.restore();
+      const ym = top + bh * 0.47; arrow(ctx, L.x + bw + 2, ym, L.x + L.w * 0.54 + 4, ym, GREEN, 3);
+      txt(ctx, tr("초록 photon", "green photon"), L.x + bw * 1.11, ym - 8, { color: GREEN, size: 11, w: "700", align: "center" });
+      const yb = top + bh + 14;
+      fitTxt(ctx, tr("³A₂ (m_s = +1인 예)", "³A₂ (the m_s = +1 example)"), L.x + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
+      fitTxt(ctx, tr("a₁ e³ 배치 → ³E", "a₁ e³ configuration → ³E"), L.x + L.w * 0.54 + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
+      wrapTxt(ctx, tr("빈 자리가 e_x냐 e_y냐 → orbital 상태 2개 (E). spin은 그대로 (m_s = +1) → triplet → ³E", "the empty seat is in e_x or e_y → 2 orbital states (E). Spin unchanged (m_s = +1) → triplet → ³E"), L.x + L.w * 0.5, yb + 18, L.w * 0.5 - 4, 14, { color: c.muted, size: 11 });
+      return;
+    }
+    /* 2, 3단계: 작은 사다리 (넓은 화면만) + 작은 그림들 / steps 2, 3: small ladder (wide screens only) + minis */
+    let gx0 = L.x + 8, gw = L.w - 16;
+    if (side) {
+      const g = orbs(ctx, c, { x: L.x, y: top, w: L.w * 0.34, h: ph }, ["↑↓", "↑↓", "", ""], { axis: true, eC: c.sig });
+      gx0 = L.x + L.w * 0.37; gw = L.w * 0.62;
+      arrow(ctx, g.eyX + g.ebw / 2 + 4, g.ye - 6, gx0 - 2, st === 2 ? top + ph * 0.3 : top + ph * 0.42, c.sig, 1.3);
+    }
+    if (st === 2) {
+      const sc = Math.min(1.3, gw / 3 / 56), list = [["↑", "↑"], ["↓", "↓"], ["↑", "↓"], ["↓", "↑"], ["↑↓", ""], ["", "↑↓"]];
+      fitTxt(ctx, tr("왼쪽 막대 = e_x, 오른쪽 = e_y", "left bar = e_x, right bar = e_y"), gx0, top + 8, gw, { color: c.muted, size: 11 });
+      list.forEach((o, i) => { const cx = gx0 + gw * (i % 3 + 0.5) / 3, cy = top + ph * (i < 3 ? 0.3 : 0.56); mini(ctx, cx, cy, sc, o, c.ink); txt(ctx, String(i + 1), cx, cy + 16, { color: c.muted, size: 10.5, align: "center" }); });
+      wrapTxt(ctx, tr("자리 4개에서 2개 고르기 = (4 × 3) / 2 = 6. 전자끼리 밀지 않는다면 6개 모두 같은 에너지 → 오른쪽 회색 선 하나", "choose 2 of the 4 seats = (4 × 3) / 2 = 6. If the electrons did not repel, all 6 would have the same energy → one grey line on the right"), gx0, top + ph * 0.76, gw, 15, { color: c.ink, size: 11.5 });
+      return;
+    }
+    /* 3단계: 에너지 순서로 세 줄 / step 3: three rows in energy order */
+    const sc = Math.min(1.15, (gw - 70) / (4 * 39 + 60)), lx = gx0, bx0 = gx0 + 62;
+    const ROWS = [
+      { y: 0.2, name: "¹A₁", n: tr("1개", "1"), col: c.miss, gs: [[["↑↓", ""], "+", ["", "↑↓"]]], why: tr("두 전자가 같은 곳에 있을 확률이 가장 크다 → 맨 위", "the two electrons are most often at the same spot → top") },
+      { y: 0.5, name: "¹E", n: tr("2개", "2"), col: c.miss, gs: [[["↑↓", ""], "−", ["", "↑↓"]], [["↑", "↓"], "−", ["↓", "↑"]]], why: tr("spin 반대 (singlet) → 같은 orbital에도 겹쳐 들어간다 → 반발 큼", "opposite spins (singlet) → may share an orbital → more repulsion") },
+      { y: 0.8, name: "³A₂", n: tr("3개", "3"), col: c.sig, gs: [[["↑", "↑"]], [["↓", "↓"]], [["↑", "↓"], "+", ["↓", "↑"]]], why: tr("spin 나란함 (triplet) → Pauli: 같은 곳에 못 온다 → 반발 최소 → ground state", "parallel spins (triplet) → Pauli: never at the same spot → least repulsion → ground state") }];
+    ROWS.forEach(r => {
+      const y = top + ph * r.y;
+      txt(ctx, r.name, lx, y - 2, { color: r.col, size: 15, w: "700" }); txt(ctx, r.n, lx + 30, y - 2, { color: r.col, size: 11.5, w: "600" });
+      let x = bx0; r.gs.forEach(g => { x += group(ctx, x, y, sc, g, r.col, c) + 8; });
+      fitTxt(ctx, r.why, lx, y + 24, gw, { color: c.muted, size: 10.5 });
+    });
+  }
+
+  /* 오른쪽 판: 단계 1–4의 사다리 / right panel: the ladder of steps 1–4 */
+  function drawLadder(ctx, c, P, st, k) {
+    const Y = v => P.y + 26 + v * (P.h - 40), xt0 = P.x + P.w * 0.14, xt1 = P.x + P.w * 0.48, xs0 = P.x + P.w * 0.58, xs1 = P.x + P.w * 0.9;
+    arrow(ctx, P.x + 5, Y(0.98), P.x + 5, Y(0.02), c.muted, 1.2);
+    txt(ctx, tr("energy (눈금 아님)", "energy (not to scale)"), P.x + 11, P.y + 14, { color: c.muted, size: 10.5 });
+    if (st === 1) { wrapTxt(ctx, tr("level은 왼쪽의 전자 배치에서 생긴다 → 2단계부터 하나씩", "the levels come from the electron configuration on the left → from step 2 on"), P.x + P.w * 0.12, Y(0.5), P.w * 0.82, 16, { color: c.muted, size: 12 }); return; }
+    if (st === 2) {
+      line(ctx, [[xt0, Y(YL.MID)], [xs1, Y(YL.MID)]], c.muted, 4);
+      fitTxt(ctx, tr("e에 전자 2개: 6개 (반발 없을 때)", "2 electrons in e: 6 states (no repulsion)"), xt0, Y(YL.MID) - 9, xs1 - xt0, { color: c.ink, size: 12, w: "600" });
+      return;
+    }
+    const k3 = st === 3 ? k : 1, yA2 = lerp(Y(YL.MID), Y(YL.A2), k3), yE1 = Y(YL.E1), yA1 = lerp(Y(YL.MID), Y(YL.A1), k3);
+    line(ctx, [[xt0, yA2], [xt1, yA2]], c.sig, 4); line(ctx, [[xs0, yE1], [xs1, yE1]], c.miss, 4); line(ctx, [[xs0, yA1], [xs1, yA1]], c.miss, 4);
+    txt(ctx, tr("³A₂ · 3개", "³A₂ · 3"), xt0, yA2 + 18, { color: c.sig, size: 13, w: "700" });
+    txt(ctx, tr("¹E · 2개", "¹E · 2"), xs1, yE1 + 18, { color: c.miss, size: 13, w: "700", align: "right" });
+    txt(ctx, tr("¹A₁ · 1개", "¹A₁ · 1"), xs1, yA1 - 8, { color: c.miss, size: 13, w: "700", align: "right" });
+    if (k3 > 0.95) {
+      const bx = P.x + P.w * 0.95; line(ctx, [[bx - 4, Y(YL.A1)], [bx, Y(YL.A1)], [bx, Y(YL.A2)], [bx - 4, Y(YL.A2)]], c.muted, 1.2);
+      txt(ctx, tr("e에 2개", "2 in e"), bx - 2, Y(YL.A2) + 18, { color: c.muted, size: 10.5, align: "right" });
+    }
+    if (st >= 4) {
+      ctx.save(); ctx.globalAlpha *= st === 4 ? k : 1;
+      const yE3 = Y(YL.E3); line(ctx, [[xt0, yE3], [xt1, yE3]], c.sig, 4);
+      txt(ctx, tr("³E · 6개 (a₁ e³)", "³E · 6 (a₁ e³)"), xt0, yE3 - 8, { color: c.sig, size: 13, w: "700" });
+      arrow(ctx, xt0 + 16, yA2 - 3, xt0 + 16, yE3 + 4, GREEN, 2.6); arrow(ctx, xt0 + 40, yE3 + 3, xt0 + 40, yA2 - 4, c.fa, 2.6);
+      txt(ctx, tr("초록", "green"), xt0 + 12, (yA2 + yE3) / 2, { color: GREEN, size: 11, w: "700", align: "right" });
+      txt(ctx, "637 nm", xt0 + 46, (yA2 + yE3) / 2, { color: c.fa, size: 11, w: "700", mono: true });
+      ctx.restore();
+    }
+  }
+
+  /* 5단계: 사다리 전체와 빛의 길 / step 5: the full ladder and the light paths */
+  function geo5(P) {
+    const Y = v => P.y + 40 + v * (P.h - 66), hw = Math.min(62, P.w * 0.085);
+    const c1 = P.x + P.w * 0.22, cs = P.x + P.w * 0.5, c0 = P.x + P.w * 0.8, dG = Math.min(14, P.h * 0.03);
+    return { Y, hw, c1, cs, c0, yE3: Y(YL.E3), yA1: Y(YL.A1), yE1: Y(YL.E1), yA0: Y(YL.A2), yA1g: Y(YL.A2) - dG };
+  }
+  /* 길: [x, y, 종류]. 종류 = 그 점까지 가는 구간 / path: [x, y, kind], kind = the leg that ends at that point */
+  function route(G, p) {
+    if (p === "0") return [[G.c0 - 14, G.yA0, ""], [G.c0 - 14, G.yE3, "green"], [G.c0 + 14, G.yE3, "hop"], [G.c0 + 14, G.yA0, "red"], [G.c0 - 14, G.yA0, "hop"]];
+    return [[G.c1 - 14, G.yA1g, ""], [G.c1 - 14, G.yE3, "green"], [G.c1 + G.hw, G.yE3, "hop"], [G.cs - G.hw * 0.4, G.yA1, "isc"], [G.cs, G.yA1, "hop"], [G.cs, G.yE1, "ir"], [G.cs + G.hw * 0.4, G.yE1, "hop"], [G.c0 - G.hw * 0.5, G.yA0, "isc"], [G.c0 - 14, G.yA0, "hop"]];
+  }
+  const DUR = { green: 0.7, hop: 0.25, red: 0.7, isc: 1.3, ir: 0.6 };
+  function drawFull(ctx, c, P) {
+    const G = geo5(P), { Y, hw, c1, cs, c0 } = G;
+    const bar = (x, y, col, wd = 4) => line(ctx, [[x - hw, y], [x + hw, y]], col, wd);
+    fitTxt(ctx, tr("5 · 전이 한 바퀴: 점 = NV 하나가 밟는 길", "5 · One optical cycle: the dot = the path one NV takes"), P.x + 6, P.y + 15, P.w - 12, { color: c.ink, size: 12.5, w: "700" });
+    bar(c1, G.yE3, c.sig); bar(c0, G.yE3, c.sig); bar(c1, G.yA1g, c.sig); bar(c0, G.yA0, c.sig); bar(cs, G.yA1, c.miss); bar(cs, G.yE1, c.miss);
+    txt(ctx, "m_s = ±1", c1, G.yE3 - 12, { color: c.muted, size: 11.5, align: "center", w: "600" }); txt(ctx, "m_s = 0", c0, G.yE3 - 12, { color: c.muted, size: 11.5, align: "center", w: "600" });
+    txt(ctx, "³E", c1 - hw - 6, G.yE3 + 5, { color: c.sig, size: 14, w: "700", align: "right" });
+    txt(ctx, "³A₂", c1 - hw - 6, G.yA0 + 2, { color: c.sig, size: 14, w: "700", align: "right" });
+    txt(ctx, "¹A₁", cs + hw + 6, G.yA1 + 5, { color: c.miss, size: 14, w: "700" }); txt(ctx, "¹E", cs + hw + 6, G.yE1 + 5, { color: c.miss, size: 14, w: "700" });
+    fitTxt(ctx, tr("±1은 0보다 D = 2.87 GHz 위 (크게 그림)", "±1 sits D = 2.87 GHz above 0 (exaggerated)"), c1 - hw, G.yA0 + 20, P.w * 0.42, { color: c.muted, size: 10.5 });
+    /* 빛 화살 / optical arrows */
+    [c1, c0].forEach(x => { const ya = x === c1 ? G.yA1g : G.yA0; arrow(ctx, x - 14, ya - 3, x - 14, G.yE3 + 4, GREEN, 2); arrow(ctx, x + 14, G.yE3 + 3, x + 14, ya - 4, c.fa, 2); });
+    txt(ctx, tr("초록", "green"), c1 - 20, (G.yA0 + G.yE3) / 2, { color: GREEN, size: 11, w: "700", align: "right" });
+    txt(ctx, tr("빨강", "red"), c0 + 20, (G.yA0 + G.yE3) / 2 - 7, { color: c.fa, size: 11, w: "700" });
+    txt(ctx, "637 nm", c0 + 20, (G.yA0 + G.yE3) / 2 + 8, { color: c.fa, size: 10.5, mono: true });
+    /* ISC와 1042 nm / ISC and 1042 nm */
+    line(ctx, [[c1 + hw, G.yE3 + 3], [cs - hw * 0.4, G.yA1 - 3]], c.ink, 2.2, [5, 4]);
+    txt(ctx, tr("ISC (빛 없음)", "ISC (no light)"), (c1 + hw + cs) / 2 - 4, (G.yE3 + G.yA1) / 2 - 8, { color: c.ink, size: 11, w: "600", align: "center" });
+    line(ctx, [[c0 - hw, G.yE3 + 3], [cs + hw * 0.4, G.yA1 - 3]], c.muted, 1, [3, 4]);
+    txt(ctx, tr("거의 없음", "rare"), (c0 - hw + cs) / 2 + 6, (G.yE3 + G.yA1) / 2 - 6, { color: c.muted, size: 10.5, align: "center" });
+    arrow(ctx, cs, G.yA1 + 3, cs, G.yE1 - 4, c.vio, 2);
+    txt(ctx, "1042 nm", cs + 6, (G.yA1 + G.yE1) / 2 + 4, { color: c.vio, size: 10.5, mono: true });
+    line(ctx, [[cs + hw * 0.4, G.yE1 + 3], [c0 - hw * 0.5, G.yA0 - 3]], c.ink, 2.2, [5, 4]);
+    line(ctx, [[cs - hw * 0.4, G.yE1 + 3], [c1 + hw * 0.5, G.yA1g - 3]], c.muted, 1, [3, 4]);
+    txt(ctx, tr("ISC: 0 쪽이 더 많다", "ISC: more go to 0"), (cs + c0) / 2 + 4, (G.yE1 + G.yA0) / 2 - 10, { color: c.ink, size: 10.5, align: "center" });
+    /* 점과 지나온 길 / the dot and the path so far */
+    const R = route(G, S.path), legs = R.slice(1), tot = legs.reduce((s, p) => s + DUR[p[2]], 0);
+    let tt = S.t * tot, pos = [R[0][0], R[0][1]], red = 0, ir = 0;
+    ctx.save(); ctx.globalAlpha *= 0.35;
+    for (let i = 1; i < R.length && tt > 0; i++) {
+      const d = DUR[R[i][2]], f = Math.min(1, tt / d), a = R[i - 1], b = R[i];
+      pos = [lerp(a[0], b[0], f), lerp(a[1], b[1], f)];
+      const colr = { green: GREEN, red: c.fa, isc: c.ink, ir: c.vio, hop: c.muted }[b[2]];
+      line(ctx, [[a[0], a[1]], pos], colr, 7);
+      if (b[2] === "red" && f > 0.3) red = 1; if (b[2] === "ir" && f > 0.3) ir = 1;
+      tt -= d;
+    }
+    ctx.restore();
+    const ph = S.path === "0" ? G.yA0 : G.yA1g;
+    if (red) { const yy = (G.yE3 + ph) / 2 + 20; ctx.save(); ctx.strokeStyle = c.fa; ctx.lineWidth = 2; ctx.beginPath(); for (let s = 0; s <= 40; s++) ctx.lineTo(c0 + 32 + s * 1.2, yy + 30 + 4 * Math.sin(s / 2.5)); ctx.stroke(); ctx.restore(); txt(ctx, tr("빨간 photon (측정)", "red photon (detected)"), c0 + 30, (G.yE3 + ph) / 2 + 66, { color: c.fa, size: 10.5, w: "600" }); }
+    if (ir) txt(ctx, tr("infrared: 측정 band 밖", "infrared: outside the detected band"), cs + 6, (G.yA1 + G.yE1) / 2 + 18, { color: c.vio, size: 10.5 });
+    dot(ctx, pos[0], pos[1] - 6, 6.5, S.path === "0" ? c.sig : c.miss, c.bg);
+    const res = S.path === "0" ? tr("한 바퀴에 빨간 photon 1개: 밝다, m_s = 0 그대로", "1 red photon per cycle: bright, stays m_s = 0")
+      : tr("빨간 photon 0개: 어둡다 (readout), 끝은 m_s = 0 (초기화)", "0 red photons: dark (readout), ends in m_s = 0 (initialisation)");
+    if (S.t >= 1 || REDUCED) fitTxt(ctx, res, P.x + 6, P.y + P.h - 6, P.w - 12, { color: S.path === "0" ? c.sig : c.miss, size: 12.5, w: "700" });
+  }
+
+  let raf = 0, raf5 = 0, vis = true, last5 = 0;
+  const f = fig("cvSp", H, (ctx, w, h, c) => {
+    const side = w >= 640, L = side ? { x: 0, y: 0, w: w * 0.56, h } : { x: 0, y: 0, w, h: 380 }, R = side ? { x: w * 0.56 + 14, y: 0, w: w * 0.44 - 14, h } : { x: 0, y: 392, w, h: h - 392 };
+    const st = S.st, pv = S.prev, e = ease(S.u), full = { x: 0, y: 0, w, h };
+    if (st === 5) {
+      if (e < 1) { ctx.save(); ctx.globalAlpha = 1 - e; drawLeft(ctx, c, L, pv === 5 ? 4 : pv, side); drawLadder(ctx, c, R, pv === 5 ? 4 : pv, 1); ctx.restore(); }
+      ctx.save(); ctx.globalAlpha = e; drawFull(ctx, c, full); ctx.restore();
+      return;
+    }
+    if (pv === 5 && e < 1) { ctx.save(); ctx.globalAlpha = 1 - e; drawFull(ctx, c, full); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = pv === st ? 1 : (pv === 5 ? e : Math.max(0.15, e)); drawLeft(ctx, c, L, st, side); ctx.restore();
+    ctx.save(); if (pv === 5) ctx.globalAlpha = e; drawLadder(ctx, c, R, st, pv < st ? e : 1); ctx.restore();
+  });
+  const STEP = {
+    1: tr("1단계 · a₁(1), a₁(2)는 꽉 차서 (↑↓) spin 합이 0이다 → level을 가르지 않는다.\n· level을 정하는 것은 에너지가 같은 e 한 쌍 (e_x, e_y)에 들어갈 남은 전자 2개다.",
+          "Step 1 · a₁(1) and a₁(2) are full (↑↓), spin sum 0 → they do not split the levels.\n· What sets the levels is the 2 remaining electrons that go into the e pair (e_x, e_y), which have the same energy."),
+    2: tr("2단계 · 자리 4개 (e_x↑, e_x↓, e_y↑, e_y↓)에 전자 2개 → 6가지.\n· 전자끼리 밀지 않는다면 6개는 모두 같은 에너지다 (오른쪽 회색 선 하나).",
+          "Step 2 · 2 electrons in 4 seats (e_x↑, e_x↓, e_y↑, e_y↓) → 6 ways.\n· If the electrons did not repel, all 6 would have the same energy (one grey line on the right)."),
+    3: tr("3단계 · 전자끼리 미는 힘 (Coulomb)이 6개를 셋으로 가른다: 6 = 3 + 2 + 1.\n· ³A₂ (spin 나란함, triplet): 두 전자가 같은 곳에 올 수 없어 반발이 가장 작다 → ground state.\n· ¹E, ¹A₁ (spin 반대, singlet): 같은 orbital에도 겹쳐 들어가 반발이 크다 → 위. 같은 곳에 있을 확률이 가장 큰 ¹A₁이 맨 위.\n· 상자 속 + 와 − 는 두 배치를 섞는 방법이다.",
+          "Step 3 · The repulsion between the electrons (Coulomb) splits the 6 into three: 6 = 3 + 2 + 1.\n· ³A₂ (parallel spins, triplet): the two electrons can never be at the same spot, so the repulsion is smallest → ground state.\n· ¹E, ¹A₁ (opposite spins, singlet): they may share an orbital, so the repulsion is larger → higher. ¹A₁, where they are most often at the same spot, is on top.\n· The + and − inside a box say how two configurations are mixed."),
+    4: tr("4단계 · 초록 photon이 a₁(2)의 전자 하나를 e로 올린다. 빛은 spin을 바꾸지 않는다.\n· e에는 빈 자리가 하나 남는다: e_x냐 e_y냐 → orbital 상태 2개 (E). spin은 triplet 그대로 → ³E (2 × 3 = 6개).\n· 돌아올 때 빨간 빛을 낸다: zero-phonon line 637 nm = 1.946 eV.",
+          "Step 4 · A green photon lifts one a₁(2) electron into e. Light does not change the spin.\n· e is left with one empty seat: in e_x or in e_y → 2 orbital states (E). The spin stays a triplet → ³E (2 × 3 = 6 states).\n· Coming back it gives off red light: zero-phonon line 637 nm = 1.946 eV.")
+  };
+  const STEP5 = {
+    "0": tr("5단계 · m_s = 0에서 출발: 초록으로 ³E (m_s = 0)에 올라가고, 빨간 photon을 내며 ³A₂ (m_s = 0)로 돌아온다.\n· ¹A₁로 새는 일 (ISC)이 거의 없어 주기마다 빛난다: 밝은 길.",
+            "Step 5 · Start in m_s = 0: green lifts it to ³E (m_s = 0); it returns to ³A₂ (m_s = 0) giving off a red photon.\n· It almost never leaks to ¹A₁ (ISC), so it shines every cycle: the bright path."),
+    "1": tr("5단계 · m_s = ±1에서 출발: ³E (±1)로 올라간 뒤 상당 부분이 빨간 빛 없이 ¹A₁로 샌다 (ISC). spin–orbit coupling이 ±1과 ¹A₁을 이어 주기 때문이다. 점은 이 새는 경우를 보여 준다 (나머지는 빨간 빛을 내고 ±1로 돌아온다).\n· ¹A₁ → ¹E: 1042 nm (1.190 eV) infrared, 측정하는 빨간 band 밖.\n· ¹E → ³A₂: 다시 ISC, m_s = 0 쪽이 더 많다.\n· 그래서 ±1은 덜 빛나고 (readout), 한 바퀴 뒤 0이 된다 (초기화, 5절).",
+            "Step 5 · Start in m_s = ±1: after the lift to ³E (±1) a good part leaks to ¹A₁ with no red light (ISC), because spin–orbit coupling links ±1 to ¹A₁. The dot shows this leak (the rest give off red light and return to ±1).\n· ¹A₁ → ¹E: 1042 nm (1.190 eV) infrared, outside the detected red band.\n· ¹E → ³A₂: ISC again, more of them land in m_s = 0.\n· So ±1 shines less (readout) and ends up in 0 after one cycle (initialisation, §5).")
+  };
+  function upd() { $("rSp").textContent = S.st === 5 ? STEP5[S.path] : STEP[S.st]; $("gSpPath").style.display = S.st === 5 ? "" : "none"; }
+  /* 5단계의 점: 화면에 보이고 5단계일 때만 돈다 / the step-5 dot runs only on screen and in step 5 */
+  function tick(t) {
+    const dt = Math.min(0.05, Math.max(0, (t - last5) / 1000)); last5 = t;
+    if (S.hold > 0) { S.hold -= dt; if (S.hold <= 0) S.t = 0; }
+    else { const tot = route(geo5({ x: 0, y: 0, w: 1, h: 1 }), S.path).slice(1).reduce((s, p) => s + DUR[p[2]], 0); S.t = Math.min(1, S.t + dt / tot); if (S.t >= 1) S.hold = 1.4; }
+    paint(f); raf5 = S.st === 5 && vis ? requestAnimationFrame(tick) : 0;
+  }
+  function start5() { if (REDUCED) { S.t = 1; paint(f); return; } if (!raf5 && S.st === 5 && vis) { last5 = performance.now(); raf5 = requestAnimationFrame(tick); } }
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(en => { vis = en.isIntersecting; start5(); })).observe(f.cv);
+  function animTo(v) {
+    cancelAnimationFrame(raf); S.prev = S.st; S.st = v; S.t = 0; S.hold = 0; upd();
+    if (REDUCED) { S.u = 1; S.t = 1; paint(f); return; }
+    S.u = 0; const t0 = performance.now();
+    const loop = t => { S.u = Math.min(1, (t - t0) / 700); if (!raf5) paint(f); if (S.u < 1) raf = requestAnimationFrame(loop); else if (S.st === 5) start5(); };
+    raf = requestAnimationFrame(loop);
   }
   bindSeg("gSpStep", v => animTo(+v));
-  bindRange("iSpB", "oSpB", v => v.toFixed(2) + " mT", v => { S.B = v; upd(); });
-  S.B = +$("iSpB").value; upd();
+  bindSeg("gSpPath", v => { S.path = v; S.t = 0; S.hold = 0; upd(); if (REDUCED) S.t = 1; paint(f); start5(); });
+  upd();
 })();
 
 /* ───────────── 3절: level과 전이 / §3 levels and transitions ───────────── */

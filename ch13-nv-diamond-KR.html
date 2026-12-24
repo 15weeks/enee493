@@ -237,21 +237,20 @@
       <li>singlet은 spin이 0이다 → 2.87 GHz 간격 (D, 3절)도 microwave line도 없다. NV에서는 5절의 ISC 경로로만 나타난다.</li>
     </ul></div>
   </div>
-  <div class="say"><p><b>NV에서는 왜 triplet이 ground state인가</b></p><ol class="plain">
-    <li>1절의 짝 없는 전자 둘은 e<sub>x</sub>, e<sub>y</sub>에 있다. 전자 하나가 들어갈 자리 (orbital × spin)는 e<sub>x</sub>↑, e<sub>x</sub>↓, e<sub>y</sub>↑, e<sub>y</sub>↓ 4개다.</li>
-    <li>전자 둘을 넣는 방법은 4개 중 2개를 고르는 6가지다. 이것이 세 묶음이 된다: ³A₂ (3) + ¹E (2) + ¹A₁ (1) = 6.</li>
-    <li>두 전자는 서로 밀어낸다 (Coulomb). 공간 부분이 antisymmetric이면 두 전자가 덜 겹쳐서 에너지가 낮다.</li>
-    <li>전자 두 개의 전체 상태는 antisymmetric이어야 하므로, 그때 spin 부분은 symmetric = triplet이다 (Hund's rule).</li>
-    <li>그래서 가장 낮은 ³A₂ = triplet = sensor. singlet ¹E, ¹A₁은 그 위에 있고 5절의 ISC 경로에 쓰인다.</li>
-    <li>excited state ³E는 a₁(2)의 전자 하나가 e로 올라간 배치다. 초록 빛이 하는 일이다 (4절).</li>
+  <div class="say"><p><b>NV level이 생기는 순서와 전이 (아래 그림의 단계 번호와 같다)</b></p><ol class="plain">
+    <li><b>출발 배치</b>: a₁(1), a₁(2)는 꽉 차서 spin 합이 0이다. level을 정하는 것은 에너지가 같은 e 한 쌍 (e<sub>x</sub>, e<sub>y</sub>)에 남은 전자 2개다.</li>
+    <li><b>e에 2개</b>: 자리 4개 (e<sub>x</sub>↑, e<sub>x</sub>↓, e<sub>y</sub>↑, e<sub>y</sub>↓)에 2개를 넣는 방법은 6가지다. 전자끼리 밀지 않는다면 모두 같은 에너지다.</li>
+    <li><b>반발로 갈림</b>: 6 = ³A₂ (3) + ¹E (2) + ¹A₁ (1). spin이 나란하면 (triplet) Pauli 때문에 두 전자가 같은 곳에 올 수 없어 반발이 가장 작다 → ³A₂가 ground state다 (Hund's rule). spin이 반대인 singlet은 같은 orbital에도 겹쳐 들어가 그 위에 있다: ¹E &lt; ¹A₁.</li>
+    <li><b>초록 빛 → ³E</b>: a₁(2)의 전자 하나가 e로 올라간다 (빛은 spin을 바꾸지 않는다). e에 빈 자리가 하나 남고 (e<sub>x</sub> 또는 e<sub>y</sub> → E), spin은 triplet 그대로 → ³E. 돌아올 때 빨간 빛 (zero-phonon line 637 nm)을 낸다.</li>
+    <li><b>전이 한 바퀴</b>: ³A₂ ↔ ³E는 m<sub>s</sub>를 그대로 둔다. ³E의 m<sub>s</sub> = ±1은 일부가 빛 없이 ¹A₁로 샌다 (ISC) → ¹E (1042 nm infrared) → ³A₂, m<sub>s</sub> = 0 쪽이 더 많다. 그래서 ±1은 덜 빛나고 (readout) spin은 0으로 모인다 (초기화, 5절).</li>
   </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">그림을 만드는 순서 (한 단계씩 눌러 보라)</p><ol class="try"><li>1 → 4단계가 전자 둘을 triplet과 singlet으로 바꾼다. 그림 아래 글이 단계마다 설명한다.</li><li>5단계는 triplet을 NV 속에 넣는다: B<sub>∥</sub>를 움직이면 ±1 level만 움직인다.</li><li>level 사다리를 보라: 이름의 위첨자가 어느 multiplet인지 (3 = triplet, 1 = singlet) 알려 준다.</li></ol></div>
+    <div class="guide"><p class="tag">그림을 만드는 순서 (한 단계씩 눌러 보라)</p><p>이 그림이 보여 주는 것: 1절의 orbital 그림 (a₁, e)에서 NV level 넷 (³A₂, ¹E, ¹A₁, ³E)이 어떻게 생기고, 빛이 그 사이를 어떻게 도는가. <b>왼쪽 = 전자 배치, 오른쪽 = 그 배치가 만드는 level.</b> 단계 button마다 왼쪽이 바뀌고 오른쪽에 level이 하나씩 생긴다.</p><ol class="try"><li><b>1 출발 배치</b>: a₁ 둘은 꽉 차 있다. 남은 전자 2개가 e로 간다.</li><li><b>2 e에 2개: 6가지</b>: 반발이 없다면 6개가 같은 에너지 (오른쪽 회색 선 하나).</li><li><b>3 반발로 갈림</b>: 오른쪽 선이 ³A₂ (3) · ¹E (2) · ¹A₁ (1)로 갈린다.</li><li><b>4 초록 빛: ³E</b>: a₁ 전자 하나가 e로 올라가 ³E가 생기고, 초록·빨강 화살이 붙는다.</li><li><b>5 전이 한 바퀴</b>: 그림 위에 나오는 <b>m<sub>s</sub> = 0 / m<sub>s</sub> = ±1</b> button으로 출발점을 고르면, 점이 그 길을 돈다.</li></ol></div>
     <div class="ctl">
-      <div class="seg" id="gSpStep"><span>단계</span><button type="button" data-v="1" aria-pressed="true">1 전자 둘</button><button type="button" data-v="2" aria-pressed="false">2 m<sub>s</sub>로 정렬</button><button type="button" data-v="3" aria-pressed="false">3 exchange</button><button type="button" data-v="4" aria-pressed="false">4 triplet + singlet</button><button type="button" data-v="5" aria-pressed="false">5 NV 속에서</button></div>
-      <label><span>축 방향 magnetic field B<sub>∥</sub></span> <input type="range" id="iSpB" min="0" max="3" step="0.05" value="1"><output id="oSpB"></output></label>
+      <div class="seg" id="gSpStep"><span>단계</span><button type="button" data-v="1" aria-pressed="true">1 출발 배치</button><button type="button" data-v="2" aria-pressed="false">2 e에 2개: 6가지</button><button type="button" data-v="3" aria-pressed="false">3 반발로 갈림</button><button type="button" data-v="4" aria-pressed="false">4 초록 빛: ³E</button><button type="button" data-v="5" aria-pressed="false">5 전이 한 바퀴</button></div>
+      <div class="seg" id="gSpPath" style="display:none"><span>출발점</span><button type="button" data-v="0" aria-pressed="true">m<sub>s</sub> = 0</button><button type="button" data-v="1" aria-pressed="false">m<sub>s</sub> = ±1</button></div>
     </div>
-    <canvas id="cvSp" aria-label="spin ½인 전자 둘: m_s로 정렬한 product state 넷을 triplet 셋과 singlet 하나로 다시 묶는다; 오른쪽은 3E, 1A1, 1E, 3A2 이름이 붙은 NV level 사다리; 5단계는 magnetic field 속 triplet level"></canvas>
+    <canvas id="cvSp" aria-label="왼쪽: a1과 e orbital의 전자 배치; e에 전자 2개를 넣는 6가지가 Coulomb 반발로 3A2 셋, 1E 둘, 1A1 하나로 갈리고, 초록 빛이 a1 전자 하나를 e로 올려 3E를 만든다. 오른쪽: 그 level 사다리. 5단계: m_s = 0과 ±1에서 출발한 점이 초록 흡수, 빨강 방출, ISC, 1042 nm를 거쳐 도는 길"></canvas>
     <div class="read" id="rSp" aria-live="polite"></div>
   </div>
   <div class="tbl"><table>
