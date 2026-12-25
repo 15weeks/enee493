@@ -433,7 +433,7 @@
       <li>magnetic field 0에서 작은 strain E (또는 작은 떠돌이 magnetic field)는 dip을 2E 떨어진 짝으로 나눈다 (그림의 ④).</li>
       <li>출력을 s = 0.5에서 8로 올리면 dip은 2.7배 깊어지지만 2.4배 넓어진다 (그림의 ⑤).</li>
       <li>깊이 1%당 폭 w/C는 2.45, 1.73, 2.25 MHz이므로, sensitivity (9절)를 정하는 가장 가파른 옆면은 s = 2에서 나온다.</li>
-      <li>ensemble의 contrast는 보통 몇 %다. 실험에서는 실제 dip 짝을 측정한다 (13절).</li>
+      <li>ensemble의 contrast는 보통 몇 %다.</li>
     </ul></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 초록 빛이 m<sub>s</sub> = 0을 만들고 읽는다. resonance microwave는 빨간 빛을 몇 % 어둡게 하고, 출력을 올리면 dip이 깊어지고 넓어진다.</p>
@@ -487,7 +487,7 @@
     <li>초록 photon (520 nm, 2.384 eV)은 lattice 진동 없이 나오는 zero-phonon line, 637 nm (1.946 eV)보다 에너지가 많다. 남는 0.438 eV는 lattice 진동 (phonon)으로 가므로 absorption은 넓은 band이고, 어떤 초록 laser도 쓸 수 있다; 532 nm와 520 nm laser를 흔히 쓴다 (그림의 ①: 초록 선과 초록 띠).</li>
     <li>내려올 때 상온에서는 photon 대부분이 phonon도 만들고 더 빨간 650–800 nm로 나온다: phonon sideband (그림의 ②: 넓은 빨간 띠).</li>
     <li>zero-phonon line에 들어가는 빛은 약 3%뿐이다 (그림의 ③: 637 nm의 좁은 선).</li>
-    <li>dichroic mirror와 long-pass filter (장치는 13절)가 초록을 막고 이 sideband를 통과시키며, 이것이 신호를 나른다. 어두운 길은 이 band에서 빛을 거의 내지 않는다 (그림의 ④: 괄호).</li>
+    <li>dichroic mirror와 long-pass filter가 초록을 막고 이 sideband를 통과시키며, 이것이 신호를 나른다. 어두운 길은 이 band에서 빛을 거의 내지 않는다 (그림의 ④: 괄호).</li>
   </ol></div>
   <div class="stage mapstage short"><svg data-fig="ch13-s5" viewBox="0 0 780 236" role="img" aria-label="이 그림의 번호는 위 목록의 1–4와 같다. 가로축 = wavelength (nm). 초록 선 = 520 nm laser (2.384 eV), 초록 띠 = 넓은 absorption band. 빨간 뾰족한 선 = zero-phonon line 637 nm (1.946 eV), 빛의 약 3%. 빨간 넓은 띠 = phonon sideband 650–800 nm, 신호의 대부분. 위 괄호 = dichroic mirror와 long-pass filter 뒤에 detector가 보는 band. 모양은 sketch" style="font-family: var(--sans);">
       <path d="M50 52V186H750" stroke="var(--muted)" stroke-width="1" fill="none"/>
@@ -576,7 +576,7 @@
   <div class="calc">
     <p class="h">예제: 2814.0과 2926.0 MHz의 두 dip</p>
     <div class="eq" data-tex="\begin{gathered}\Delta f = 2926.0 - 2814.0 = 112.0 \text{ MHz} \;\Rightarrow\; B_\parallel = \frac{112.0\ \text{MHz}}{56.05\ \text{MHz/mT}} = 2.00 \text{ mT} \\ \text{가운데 } \frac{2814.0 + 2926.0}{2} = 2870.0 \text{ MHz} = D\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 가운데가 D에 있으니 두 선을 함께 옮긴 것은 없다. 짝 하나는 NV 축 하나 방향의 component만 준다. magnetic field 전체를 알려면 다른 방향이 필요하다 (7절). 실험에서는 실제 짝을 이렇게 읽는다 (13절).</div>
+    <div class="mean"><b>→ 뜻.</b> 가운데가 D에 있으니 두 선을 함께 옮긴 것은 없다. 짝 하나는 NV 축 하나 방향의 component만 준다. magnetic field 전체를 알려면 다른 방향이 필요하다 (7절).</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> B<sub>∥</sub> = Δf / 2γ: 그 NV 축 방향 mT당 56 MHz 벌어진다.</p>
 </section>
@@ -667,7 +667,7 @@
   <div class="calc">
     <p class="h">예제: noise σ = 0.1%, w = 4 MHz, C = 2% (예시 값)</p>
     <div class="eq" data-tex="\delta f = \frac{\sigma w}{1.299\,C} = \frac{0.001 \times 4.0\ \text{MHz}}{1.299 \times 0.02} = 0.154 \text{ MHz} \;\Rightarrow\; \delta B = \frac{154 \text{ kHz}}{28.0 \text{ kHz}/\mu\text{T}} \approx \text{점당 } 5.5 \ \mu\text{T}"></div>
-    <div class="mean"><b>→ 뜻.</b> frequency 점마다 지구 magnetic field(~50 µT)의 약 1/9이다. 점이나 sweep N개를 평균하면 σ와 δB가 √N배 줄고, dip이 깊거나 좁으면 바로 좋아진다. 폭 4 MHz의 선은 2.16 MHz 세 겹을 가린다. 실험에서도 직접 측정한 scan의 δB를 같은 방법으로 계산할 수 있다 (13절).</div>
+    <div class="mean"><b>→ 뜻.</b> frequency 점마다 지구 magnetic field(~50 µT)의 약 1/9이다. 점이나 sweep N개를 평균하면 σ와 δB가 √N배 줄고, dip이 깊거나 좁으면 바로 좋아진다. 폭 4 MHz의 선은 2.16 MHz 세 겹을 가린다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> δB ≈ σw / (1.3 γ C): σ = 0.1%, w = 4 MHz, C = 2%이면 점당 약 5.5 µT. hyperfine 세 겹은 w ≲ 2.5 MHz가 필요하다.</p>
 </section>

@@ -114,7 +114,7 @@
   <div class="calc">
     <p class="h">예제: 두 arm의 세기가 4 : 1로 다르면</p>
     <div class="eq" data-tex="V = \frac{2\sqrt{4\times1}}{4 + 1} = \frac{4}{5} = 0.8"></div>
-    <div class="mean"><b>→ 뜻.</b> 한 arm이 4배 밝아도 V는 0.8로 꽤 높다. 실제로 V가 낮게 나오는 주된 이유는 세기 차이보다 두 beam이 겹치지 않거나 방향이 어긋난 것이다(5절). 실험에서 이것을 측정한다 (3장 12절).</div>
+    <div class="mean"><b>→ 뜻.</b> 한 arm이 4배 밝아도 V는 0.8로 꽤 높다. 실제로 V가 낮게 나오는 주된 이유는 세기 차이보다 두 beam이 겹치지 않거나 방향이 어긋난 것이다(5절).</div>
   </div>
   <div class="calc">
     <p class="h">예제: detector 신호에서 V 읽기 (최대 60 mV, 최소 4 mV, laser를 막았을 때 2 mV)</p>
@@ -228,7 +228,7 @@
   <div class="calc">
     <p class="h">예제: 최대 100, 최소 4, 한 arm 막음 30 (dark 값을 뺀 값, 단위는 아무것이나)</p>
     <div class="eq" data-tex="\begin{gathered} I = P_1 + P_2 + 2\gamma\sqrt{P_1P_2}\,\cos\delta \\ \Rightarrow\; \text{최대} + \text{최소} = 2(P_1 + P_2), \quad \text{최대} - \text{최소} = 4\gamma\sqrt{P_1P_2}, \quad \text{arm 2 막음} = P_1 \\ P_1 = 30, \qquad P_1 + P_2 = \tfrac{100 + 4}{2} = 52 \;\Rightarrow\; P_2 = 22, \qquad \gamma = \frac{100 - 4}{4\sqrt{30\times22}} = \frac{96}{102.8} = 0.934 \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 이 예에서 30%는 주로 두 arm의 세기 차이(P<sub>2</sub>/P<sub>1</sub> = 0.73)에서 오고, 겹침은 좋다(γ = 0.934). 확인하려면 다른 arm을 대신 막는다: P<sub>2</sub>/최대 = 22%가 나와야 한다. 실험에서 이것을 측정한다 (3장 12절).</div>
+    <div class="mean"><b>→ 뜻.</b> 이 예에서 30%는 주로 두 arm의 세기 차이(P<sub>2</sub>/P<sub>1</sub> = 0.73)에서 오고, 겹침은 좋다(γ = 0.934). 확인하려면 다른 arm을 대신 막는다: P<sub>2</sub>/최대 = 22%가 나와야 한다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> detector로 가는 두 길은 모두 r·t를 지니므로 I<sub>det</sub> = 2RT(1 + cos δ): 어떤 분배 비율에서도 완전히 어두워지고, 한 arm을 막으면 정확히 최대의 ¼. 50:50이 필요한 것은 laser 쪽 출력뿐이다.</p>
 </section>
@@ -268,7 +268,7 @@
   <div class="calc">
     <p class="h">예제: 지름 2 mm beam 안에 fringe 4줄</p>
     <div class="eq" data-tex="N = 4 \;\Rightarrow\; \Cr{\theta} = \frac{4\lambda}{2w} = \frac{4\times532\ \text{nm}}{2\ \text{mm}} = 1.06\ \text{mrad}, \qquad \text{거울 기울기 } \alpha = \theta/2 = 0.53\ \text{mrad}"></div>
-    <div class="mean"><b>→ 뜻.</b> 0.5 mrad는 1 m 앞에서 0.5 mm 어긋나는 각도다. 즉 fringe 수를 세면 정렬이 얼마나 어긋났는지 안다. 목표는 "fringe 0개": 그때 PZT (전압으로 거울을 nm 단위로 미는 부품, 7절)나 진동이 beam 전체의 밝기를 함께 바꾼다. 실험에서 이 눈금을 쓴다 (3장 12절).</div>
+    <div class="mean"><b>→ 뜻.</b> 0.5 mrad는 1 m 앞에서 0.5 mm 어긋나는 각도다. 즉 fringe 수를 세면 정렬이 얼마나 어긋났는지 안다. 목표는 "fringe 0개": 그때 PZT (전압으로 거울을 nm 단위로 미는 부품, 7절)나 진동이 beam 전체의 밝기를 함께 바꾼다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> fringe 수 ≈ 2wθ/λ. fringe 0개 = 두 beam이 같은 방향 (같은 곳에 있는지는 card에서 두 점을 겹쳐 확인한다).</p>
 </section>
@@ -311,9 +311,9 @@
   <div class="eq" data-tex="\Cr{\Delta\nu} = \frac{c}{2nL} \qquad\Rightarrow\qquad \Cg{\Delta z} = \frac{c}{2\,\Cr{\Delta\nu}} = nL = \frac{\lambda^2}{2\,\Delta\lambda}"></div>
   <ul class="legend"><li><b class="c-fa">Δν</b> mode 간격</li><li><b class="c-ok">Δz</b> fringe가 되살아나는 거울 이동 간격</li></ul>
   <div class="calc">
-    <p class="h">예제: mode 간격이 0.14 nm인 초록 pointer (5장에서 측정한 값)</p>
+    <p class="h">예제: mode 간격이 0.14 nm인 초록 pointer (예시 값)</p>
     <div class="eq" data-tex="\Cg{\Delta z} = \frac{(532\ \text{nm})^2}{2\times0.14\ \text{nm}} = 1.01\ \text{mm}, \qquad \Cr{\Delta\nu} = \frac{c\,\Delta\lambda}{\lambda^2} = 148\ \text{GHz}"></div>
-    <div class="mean"><b>→ 뜻.</b> 거울을 약 1 mm 움직일 때마다 fringe가 다시 또렷해진다. 보라 diode laser (n ≈ 2.5, L ≈ 0.5 mm)는 Δz = nL ≈ 1.25 mm (Δν = 120 GHz). 5장은 이 Δλ를 spectrometer로 직접 측정한다. 실험에서 이것을 측정한다 (3장 12절).</div>
+    <div class="mean"><b>→ 뜻.</b> 거울을 약 1 mm 움직일 때마다 fringe가 다시 또렷해진다. 보라 diode laser (n ≈ 2.5, L ≈ 0.5 mm)는 Δz = nL ≈ 1.25 mm (Δν = 120 GHz). 5장은 이 Δλ를 spectrometer로 직접 측정한다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> fringe가 되살아나는 거울 간격 = λ²/(2Δλ) = laser cavity의 optical length.</p>
 </section>
@@ -378,7 +378,7 @@
     <li>PZT가 fringe 중간 (φ₀ = 90°)을 중심으로 거울을 100 Hz, β = 2.8 rad로 흔든다. detector 신호를 frequency로 나눠 보면 300 Hz component가 100 Hz의 약 3분의 2다. 7절의 식으로 설명하라. 200 Hz component는 왜 없나?</li>
     <li>532 nm에서 PZT가 거울을 ±100 nm 흔든다(β = 2.36 rad). 같은 PZT에 전압을 2배 걸면 신호 모양은 어떻게 바뀔까?</li>
     <li>최대 출력일 때 두 번째 출력(laser 쪽)은 어떤 상태인가? 에너지는 어디에 있나?</li>
-    <li>실험에서 되살아나는 간격을 측정했다면, 그것으로 이 초록 laser의 cavity optical length와 Δλ를 구하라. 5장에서 spectrometer로 측정한 Δλ (0.14 nm)와 비교하라.</li>
+    <li>거울을 옮기며 되살아나는 간격을 측정했다면, 그것으로 이 초록 laser의 cavity optical length와 Δλ를 구하라. 6절 예제의 Δλ (0.14 nm, 5장은 이것을 spectrometer로 측정한다)와 비교하라.</li>
     <li>한 arm을 막았을 때 최대의 25%가 아니라 30%가 나왔다. beam splitter의 분배 비율로는 이것을 설명할 수 없음을 보여라(4절). 두 arm의 세기가 같다면 어떤 겹침 γ가, 겹침이 완전하다면 어떤 세기 비 P<sub>2</sub>/P<sub>1</sub>이 이것을 설명하나? 다른 arm을 막아 보면 둘을 어떻게 가를 수 있나?</li>
     <li>(3장 미리 보기) detector를 어둡게 맞춘 Michelson에 photon이 1초에 10⁵개씩 들어온다면, 한 arm을 막았을 때 detector의 count rate는 어떻게 될까? photon은 어느 길로 갔나?</li>
   </ol>

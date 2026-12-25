@@ -16,7 +16,7 @@
   <p class="kicker">ENEE493 QUANTUM LAB · 15장 · PART IV</p>
   <h1>SQUID</h1>
   <p class="topic">superconductivity, magnetic flux quantization과 Meissner effect, Josephson junction과 Josephson 관계 둘, dc SQUID와 V–Φ 곡선, 열 noise와 β<sub>L</sub>, flux-locked loop, 그리고 qubit으로 가는 길; 실험: 액체질소 속 YBCO SQUID</p>
-  <p class="lead">약한 연결 두 개가 있는 superconducting 고리는 magnetic flux를 전압으로 바꾸고, 그 전압은 magnetic flux quantum h/2e = 2.07 × 10⁻¹⁵ Wb마다 되풀이된다. 이 장은 그 생각을 한 단계씩 쌓는다: superconductor가 왜 magnetic flux를 양자화하고 magnetic field를 밀어내는지 (1–2절), Josephson junction이 어떻게 전압 없이 초전류를 나르고 전압이 걸리면 진동하는지 (3–4절), 고리 속 junction 둘이 왜 임계 전류와 전압을 Φ<sub>0</sub> 주기로 만드는지 (5절), 77 K의 열 noise가 왜 그 응답을 줄이는지 (6절), flux-locked loop가 그것을 어떻게 선형 magnetometer로 만드는지 (7절), 그리고 같은 junction을 훨씬 작게 만들어 millikelvin까지 식히면 어떻게 superconducting qubit이 되는지 (8절; 그런 qubit을 읽는 종류의 microwave cavity는 14장에서 측정한다). 마지막 절 (11절)은 실험에서 무엇을 어떻게 재는지 알려 준다.</p>
+  <p class="lead">약한 연결 두 개가 있는 superconducting 고리는 magnetic flux를 전압으로 바꾸고, 그 전압은 magnetic flux quantum h/2e = 2.07 × 10⁻¹⁵ Wb마다 되풀이된다. 이 장은 그 생각을 한 단계씩 쌓는다: superconductor가 왜 magnetic flux를 양자화하고 magnetic field를 밀어내는지 (1–2절), Josephson junction이 어떻게 전압 없이 초전류를 나르고 전압이 걸리면 진동하는지 (3–4절), 고리 속 junction 둘이 왜 임계 전류와 전압을 Φ<sub>0</sub> 주기로 만드는지 (5절), 77 K의 열 noise가 왜 그 응답을 줄이는지 (6절), flux-locked loop가 그것을 어떻게 선형 magnetometer로 만드는지 (7절), 그리고 같은 junction을 훨씬 작게 만들어 millikelvin까지 식히면 어떻게 superconducting qubit이 되는지 (8절; 그런 qubit을 읽는 종류의 microwave cavity는 14장에서 다룬다). 마지막 절 (11절)은 실험에서 무엇을 어떻게 재는지 알려 준다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="이 장의 지도: superconductivity와 flux quantization, Josephson junction, dc SQUID, flux-locked loop, qubit, β_L과 열 noise, 실험 부분" style="font-family: var(--sans);">
       <defs><marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -162,7 +162,7 @@
   <div class="calc">
     <p class="h">예제: I<sub>c</sub> = 20 µA, R<sub>N</sub> = 2 Ω인 junction 둘로 된 SQUID</p>
     <div class="eq" data-tex="\begin{gathered}\text{평평한 구간 } -40 \sim +40\ \mu\text{A: 폭 } 80\ \mu\text{A} = 4I_c, \qquad \text{기울기 } \tfrac{R_N}{2} = 1\ \Omega, \qquad I_cR_N = 40\ \mu\text{V} \\ \Phi = 0,\ I = 60\ \mu\text{A}:\quad V = \tfrac{R_N}{2}\sqrt{I^2 - (2I_c)^2} = 1\ \Omega \times \sqrt{60^2 - 40^2}\ \mu\text{A} = 44.7\ \mu\text{V}\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 거꾸로 읽으면 측정한 V–I 곡선이 junction을 알려 준다: 평평한 폭의 4분의 1이 I<sub>c</sub>, 끝 기울기의 두 배가 R<sub>N</sub>이다. 그 곱 I<sub>c</sub>R<sub>N</sub>이 SQUID 전압 응답이 얼마나 클 수 있는지 정한다 (5절, 6절). 실험에서는 직접 측정한 곡선에서 이것을 읽는다 (11절).</div>
+    <div class="mean"><b>→ 뜻.</b> 거꾸로 읽으면 측정한 V–I 곡선이 junction을 알려 준다: 평평한 폭의 4분의 1이 I<sub>c</sub>, 끝 기울기의 두 배가 R<sub>N</sub>이다. 그 곱 I<sub>c</sub>R<sub>N</sub>이 SQUID 전압 응답이 얼마나 클 수 있는지 정한다 (5절, 6절).</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> junction: I<sub>c</sub>까지 전압 0, 그다음 √(I² − I<sub>c</sub>²) R<sub>N</sub>. 병렬 junction 둘: 폭 4I<sub>c</sub>(±2I<sub>c</sub>)인 평평한 부분과 기울기 R<sub>N</sub>/2.</p>
 </section>
@@ -264,7 +264,7 @@
     <li>Φ가 바뀌면 SQUID 임계 전류가 움직인다: Φ = 0에서 가장 크고 Φ<sub>0</sub>/2에서 가장 작다. β<sub>L</sub>가 크면 그 깊이가 얕아진다 (그림 왼쪽 ⑥: 파랑 Φ = 0, 빨강 Φ<sub>0</sub>/2, 보라 = 고른 Φ).</li>
     <li>그래서 V–I 곡선도 Φ마다 다르고, 고정 bias (초록 선)에서 읽는 전압이 다르다 (그림 가운데 ⑦).</li>
     <li>고정 bias의 전압 V(Φ)는 Φ = 0에서 낮고 Φ<sub>0</sub>/2에서 높으며 주기 Φ<sub>0</sub>로 되풀이된다. 흔들림 ΔV (peak–골)와 가장 가파른 기울기, transfer coefficient V<sub>Φ</sub> = ∂V/∂Φ가 SQUID가 보일 수 있는 가장 작은 flux 변화를 정한다. flux-locked loop (7절)는 SQUID를 그 가장 가파른 점에 붙잡아 둔다 (그림 오른쪽 ⑧: 빨강 ΔV, 주황 기울기).</li>
-    <li>실제로는 작은 coil이 flux를 넣으므로 Φ = MI<sub>coil</sub>이고, 곡선의 한 주기는 coil 전류 ΔI = Φ<sub>0</sub>/M이다 (아래 예제; 11절 실험 그림의 초록 화살).</li>
+    <li>실제로는 작은 coil이 flux를 넣으므로 Φ = MI<sub>coil</sub>이고, 곡선의 한 주기는 coil 전류 ΔI = Φ<sub>0</sub>/M이다 (아래 예제).</li>
   </ol></div>
   <div class="stage">
     <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: <b>왼쪽 = SQUID 임계 전류 대 Φ</b> (검정 실선 = 고른 β<sub>L</sub>, 회색 점선 = β<sub>L</sub> = 0), <b>가운데 = 세 Φ의 V–I 곡선</b>, <b>오른쪽 = 고정 bias에서 V 대 Φ</b> (빨강 화살 = ΔV, 주황 = 가장 가파른 기울기 V<sub>Φ</sub>). 점 색은 세 그림에서 같다: 파랑 = Φ = 0, 빨강 = Φ<sub>0</sub>/2, 보라 = 고른 Φ; 초록 = bias 전류. badge ⑥–⑧ = 위 목록.</p><ol class="try"><li><b>magnetic flux Φ</b>: 보라 점이 세 그림에서 함께 움직인다. 오른쪽 곡선을 따라가는 것이 V–Φ 곡선이다.</li><li><b>β<sub>L</sub></b>: 올리면 왼쪽 실선의 골이 얕아지고 오른쪽 ΔV가 준다.</li><li><b>bias 전류</b>: 초록 선을 옮긴다. 2I<sub>c</sub> (40 µA) 근처에서 ΔV가 가장 크고, bias가 아주 크거나 작으면 흔들림이 작아진다.</li></ol></div>
@@ -300,21 +300,21 @@
     <li>(i)은 고리 inductance와 임계 전류만 쓴다: L = 50 pH, I<sub>c</sub> = 20 µA → 0.97 (그림 오른쪽 ①: 초록 수평선).</li>
     <li>열 noise가 없을 때 ΔV ≈ (4/π) I<sub>c</sub>R<sub>N</sub>/(1 + β<sub>L</sub>): junction이 줄 수 있는 전압 I<sub>c</sub>R<sub>N</sub>과 보이는 modulation ΔV를 비교한다. β<sub>L</sub> = 0.97이면 25.9 µV (그림 왼쪽 ②: 회색 막대).</li>
     <li>77 K에서는 열 에너지 k<sub>B</sub>T가 flux 에너지 Φ<sub>0</sub>²/2L에 비해 더는 작지 않다 (L = 50 pH: k<sub>B</sub>T ÷ (Φ<sub>0</sub>²/2L) = 0.025). (iii)의 괄호 인자는 √(k<sub>B</sub>TL)/Φ<sub>0</sub> = 0.111을 써서 1 − 3.57 × 0.111 ≈ 0.60 (3.57은 simulation에 맞춘 상수): noise가 modulation의 약 40%를 씻어 내 15.6 µV가 된다 (그림 왼쪽 ③: 빨간 막대).</li>
-    <li>(ii)는 noise 없는 식을 β<sub>L</sub>에 대해 푼 것이라, 측정한 15 µV에서 2.40으로 (i)의 2.5배다: 너무 크다 (그림 오른쪽 ④: 회색 점선).</li>
+    <li>(ii)는 noise 없는 식을 β<sub>L</sub>에 대해 푼 것이라, 예시 값 15 µV에서 2.40으로 (i)의 2.5배다: 너무 크다 (그림 오른쪽 ④: 회색 점선).</li>
     <li>(iii)은 그 열 인자를 넣어 1.04로 (i)에 가깝다. T를 4 K로 내리면 인자가 0.91로 1에 다가가고 (iii)이 (ii) 쪽으로 간다: 저온 superconducting SQUID에는 이 문제가 거의 없었다 (그림 오른쪽 ⑤: 빨간 곡선과 77 K 점).</li>
   </ol></div>
   <div class="calc">
     <p class="h">예제: L = 50 pH, I<sub>c</sub> = 20 µA, I<sub>c</sub>R<sub>N</sub> = 40 µV, ΔV = 15 µV, T = 77 K</p>
     <div class="eq" data-tex="\begin{gathered}\text{(i)}\ 0.97, \qquad \text{(ii)}\ \frac{4 \times 40}{\pi \times 15} - 1 = 2.40 \\ \text{(iii)}\ 3.395 \times 0.602 - 1 = 1.04\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 열 인자 0.602는 77 K의 noise가 modulation의 약 40%를 가져간다는 뜻이다. 보정이 없으면 (ii)는 2.40으로, (i)의 설계값 0.97 (L = 50 pH)의 2.5배다; 보정하면 (iii)은 1.04로 (i)에 가깝다. 실험에서는 실제 device의 세 값을 비교한다 (11절).</div>
+    <div class="mean"><b>→ 뜻.</b> 열 인자 0.602는 77 K의 noise가 modulation의 약 40%를 가져간다는 뜻이다. 보정이 없으면 (ii)는 2.40으로, (i)의 설계값 0.97 (L = 50 pH)의 2.5배다; 보정하면 (iii)은 1.04로 (i)에 가깝다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: <b>왼쪽 = ΔV 막대</b> (회색 = noise 없을 때 expected value, 빨강 = 77 K 열 인자를 곱한 값, 검정 = 측정한 ΔV), <b>오른쪽 = 같은 ΔV로 구한 β<sub>L</sub> 대 온도</b> (초록 = (i), 회색 점선 = (ii), 빨강 = (iii), 파란 점선 = 77 K). badge ①–⑤ = 위 목록.</p><ol class="try"><li><b>ΔV</b>: 검정 막대가 움직이고 (ii)와 (iii)이 따라 움직인다. (i)은 그대로다. 검정 막대가 빨간 막대와 같으면 (iii) = (i).</li><li><b>L</b>: (i)과 열 인자가 함께 바뀐다. L이 크면 77 K에서 잃는 몫이 커진다.</li></ol></div>
+    <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: <b>왼쪽 = ΔV 막대</b> (회색 = noise 없을 때 expected value, 빨강 = 77 K 열 인자를 곱한 값, 검정 = 보이는 ΔV, 예시 값), <b>오른쪽 = 같은 ΔV로 구한 β<sub>L</sub> 대 온도</b> (초록 = (i), 회색 점선 = (ii), 빨강 = (iii), 파란 점선 = 77 K). badge ①–⑤ = 위 목록.</p><ol class="try"><li><b>ΔV</b>: 검정 막대가 움직이고 (ii)와 (iii)이 따라 움직인다. (i)은 그대로다. 검정 막대가 빨간 막대와 같으면 (iii) = (i).</li><li><b>L</b>: (i)과 열 인자가 함께 바뀐다. L이 크면 77 K에서 잃는 몫이 커진다.</li></ol></div>
     <div class="ctl">
       <label>ΔV <input type="range" id="i6v" min="3" max="30" step="0.1" value="15"><output id="o6v"></output></label>
       <label>L <input type="range" id="i6l" min="20" max="120" step="1" value="50"><output id="o6l"></output></label>
     </div>
-    <canvas id="cv6" aria-label="번호는 위 글의 1–5와 같다. 왼쪽: noise 없을 때 기대 ΔV, 77 K 열 인자를 곱한 ΔV, 측정한 ΔV의 가로 막대 셋. 오른쪽: 온도에 따른 세 공식의 screening parameter, 77 K 표시"></canvas>
+    <canvas id="cv6" aria-label="번호는 위 글의 1–5와 같다. 왼쪽: noise 없을 때 기대 ΔV, 77 K 열 인자를 곱한 ΔV, 보이는 ΔV (예시 값)의 가로 막대 셋. 오른쪽: 온도에 따른 세 공식의 screening parameter, 77 K 표시"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
     <p class="note">위 예 값의 MODEL (I<sub>c</sub> = 20 µA, I<sub>c</sub>R<sub>N</sub> = 40 µV).</p>
   </div>
@@ -351,7 +351,7 @@
   <div class="calc">
     <p class="h">예제: volt에서 tesla로</p>
     <div class="eq" data-tex="\begin{gathered}k_{\text{FLL}} = 0.414\ \tfrac{\text{V}}{\Phi_0},\ B_\Phi = 1\ \tfrac{\mu\text{T}}{\Phi_0} \Rightarrow \frac{B_\Phi}{k_{\text{FLL}}} = 2.42\ \tfrac{\mu\text{T}}{\text{V}} \\ 0.1\ \text{V}_{\text{pp}} \times 2.42\ \tfrac{\mu\text{T}}{\text{V}} = 0.242\ \mu\text{T}_{\text{pp}} \ (60 \text{ Hz})\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 잠긴 SQUID의 출력에 60 Hz로 peak–골 0.1 V가 보이면 약 0.24 µT의 전력선 magnetic field를 보는 것이다. B<sub>Φ</sub> = 1 µT/Φ<sub>0</sub>는 A<sub>eff</sub> = Φ<sub>0</sub>/B<sub>Φ</sub> = 2068 µm², 한 변 약 45 µm인 정사각형이라는 뜻이다. 실험에서는 실제 SQUID를 보정한다 (11절).</div>
+    <div class="mean"><b>→ 뜻.</b> 잠긴 SQUID의 출력에 60 Hz로 peak–골 0.1 V가 보이면 약 0.24 µT의 전력선 magnetic field를 보는 것이다. B<sub>Φ</sub> = 1 µT/Φ<sub>0</sub>는 A<sub>eff</sub> = Φ<sub>0</sub>/B<sub>Φ</sub> = 2068 µm², 한 변 약 45 µm인 정사각형이라는 뜻이다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: <b>위 = 시간에 따른 flux</b> (검정 점선 = 바깥 flux Φ<sub>ext</sub>, 초록 = 잠긴 FLL 출력을 k<sub>FLL</sub>로 나눈 값), <b>아래 = loop 없는 SQUID 전압</b> (회색, Φ<sub>0</sub>마다 접힘).</p><ol class="try"><li><b>바깥 flux amplitude</b>: 여러 Φ<sub>0</sub>로 키우면 회색 전압은 접혀서 0.2 Φ<sub>0</sub>와 1.2 Φ<sub>0</sub>를 구별할 수 없지만, 초록은 검정 점선을 그대로 따라간다.</li><li><b>loop gain</b>: 낮추면 초록이 늦어지다가 결국 Φ<sub>0</sub> 단위로 미끄러진다 (읽기 칸 "잠금이 풀려").</li></ol></div>
@@ -380,7 +380,7 @@
     <li>L<sub>J</sub> + C: LC 진동자는 level 간격이 모두 같지만, transmon은 위로 갈수록 간격이 약 E<sub>C</sub>/h (0.24 GHz)씩 준다. 그래서 |0⟩ → |1⟩ (f<sub>01</sub>)만 따로 다룰 수 있다: qubit (그림 왼쪽 ②: 회색 LC 사다리 대 보라 transmon 사다리).</li>
     <li>5 GHz 근처가 되려면 80 fF capacitor와 함께 L<sub>J</sub> ≈ 11 nH, 즉 I<sub>c</sub> ≈ 30 nA여야 한다. 20 µA SQUID junction이면 약 138 GHz (그림 오른쪽 ③: 보라 곡선과 점, 파란 점 = SQUID junction).</li>
     <li>온도는 hf/k<sub>B</sub> ≈ 0.24 K보다 훨씬 낮아야 해서 qubit은 약 10–20 mK에서 돌린다 (그림 오른쪽 ④: 빨간 열 띠 k<sub>B</sub>T/h).</li>
-    <li>읽기는 14장에서 VNA (vector network analyzer)로 측정한 것과 같은 종류의 microwave cavity로 한다.</li>
+    <li>읽기는 14장에서 다룬 것과 같은 종류의 microwave cavity로 한다: qubit 상태가 cavity frequency를 옮기고, VNA (vector network analyzer)가 그 차이를 읽는다 (14장 1절).</li>
   </ol></div>
   <div class="calc">
     <p class="h">예제: SQUID junction 대 transmon junction</p>

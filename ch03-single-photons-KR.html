@@ -126,7 +126,6 @@
     <canvas id="cv2" aria-label="줄이는 단계마다 남는 photon 수 (log 막대, 막대마다 곱한 수)와 SPD가 셀 수 있는 count 범위"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="note">실험에서 이것을 측정한다 (12절).</p>
   <p class="key"><b>기억할 한 줄.</b> 줄이는 단계를 모두 곱한다. SPD를 켜기 전에 예상 count가 10⁶/s 아래인지 계산한다.</p>
 </section>
 
@@ -198,7 +197,6 @@
     <canvas id="cv4" aria-label="SPD 출력 pulse를 oscilloscope로 본 모습 (simulation): 창 T 안의 pulse N개와, dead time 안에 와서 놓친 photon (빨강 삼각형)"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
-  <p class="note">실험에서 이것을 측정한다 (12절).</p>
   <p class="key"><b>기억할 한 줄.</b> R = N/T, 오차 δR = √N/T. 오래 셀수록 상대 오차가 1/√N로 준다.</p>
 </section>
 
@@ -268,7 +266,6 @@
     <canvas id="cv5" aria-label="같은 창으로 200번 센 수의 histogram, Poisson distribution, 평균과 noise 폭 ±√평균"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="note">실험에서 이것을 측정한다 (12절).</p>
   <div class="calc">
     <p class="h">예제: 기록으로 variance = 평균을 얼마나 잘 확인할 수 있나? (약 2000 count인 bin 100개)</p>
     <div class="eq" data-tex="\text{variance의 상대 오차} \approx \sqrt{\frac{2}{N_{\text{bins}} - 1}} = \sqrt{\frac{2}{99}} = 0.14"></div>
@@ -406,7 +403,7 @@
     <li>한 arm을 막으면 photon 절반은 어디로 가나? 그 photon은 "막힌 길로 갔던" 것인가?</li>
     <li>shot noise 측정에서 variance/평균 = 1.4가 나왔다. 무엇을 뜻하나?</li>
     <li>photon이 어느 길로 갔는지 막지 않고 알아낼 방법이 있다면(예: 두 arm의 polarization을 직각으로), interference는 어떻게 될까? (4장과 10장 미리 보기)</li>
-    <li>bin 100개인 shot noise 기록이 variance/평균 = 1.02 ± 0.14를 준다(6절, 12절의 실험 기록). variance/평균 = 1.05가 1에서 standard error 2개 이상 떨어지려면 bin이 몇 개 필요한가?</li>
+    <li>bin 100개로 구한 variance/평균의 오차는 ±0.14다(6절 예제). variance/평균 = 1.05가 1에서 standard error 2개 이상 떨어지려면 bin이 몇 개 필요한가?</li>
   </ol>
 </section>
 
@@ -453,7 +450,7 @@
 <!-- 12 -->
 <section id="s12"><h2 data-short="실험: Michelson"><span class="no">12</span>실험: Michelson interferometer</h2>
   <p>532 nm laser와 Michelson interferometer 하나로 하는 실험이다. A에서는 classical 빛으로 interferometer를 세우고 정렬해서 fringe visibility, PZT의 phase 흔들기, fringe가 되살아나는 거리, 한 arm 막기를 측정한다(2장 1–6절과 2장 7절). B에서는 같은 빛을 photon이 하나씩 지나갈 때까지 줄이고 single photon detector로 센다: fringe가 남는가(1–4절, 6절, 9절)?</p>
-  <h3 id="lab-week1" data-short="A. classical fringe">A. laser로 보는 classical fringe</h3>
+  <h3 id="lab-a" data-short="A. classical fringe">A. laser로 보는 classical fringe</h3>
   <ol class="plain">
     <li>power meter 앞에서 laser를 켜고 확인한다(1장 10절). beam splitter와 거울 두 개를 거의 같은 거리에 놓아 interferometer를 세운다.</li>
     <li>돌아온 두 beam을 겹치고, microscope objective로 beam을 넓혀 card에 비춰 본다. 두 beam이 같은 방향이 되도록 거울을 기울여, 줄무늬 없이 화면 전체가 함께 밝아지고 어두워지게 한다(2장 5절).</li>
@@ -494,7 +491,7 @@
     <div class="read" id="rMI" aria-live="polite"></div>
     <p class="note">실제 결과. PZT가 거울 하나를 흔들 때 잘 정렬된 interferometer는 2.24 mV의 dark 위에서 65.45와 4.25 mV 사이를 오간다: V = 0.938 (2장 2절). 덜 정렬된 것은 바닥이 41 mV에 머물러 V = 0.24: 겹치지 않는 빛은 어두워지지 않는다. 꺾인 모양은 2장 7절의 2β &gt; π 경우다 (β = PZT가 흔드는 phase의 amplitude, 이 기록의 fit은 β ≈ 2.8 rad).</p>
   </div>
-  <h3 id="lab-week2" data-short="B. single photon">B. single photon fringe</h3>
+  <h3 id="lab-b" data-short="B. single photon">B. single photon fringe</h3>
   <ol class="plain">
     <li>A의 interferometer를 classical 빛으로 다시 맞춰 visibility를 가장 크게 한다.</li>
     <li>측정한 ND filter, fiber coupling, detector 효율로 count rate를 예측하고, 10⁶ count/s 아래가 될 때까지 beam을 줄인다(ND4 두 장과 aperture, 2절). 그때까지 single photon detector는 끄고 선을 뺀 채로 둔다.</li>

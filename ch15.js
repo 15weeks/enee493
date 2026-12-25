@@ -598,7 +598,7 @@ function diodeModel(V1, T1, V2, T2) {
     fitTxt(ctx, tr("ΔV: 77 K의 noise가 modulation을 줄인다", "ΔV: noise at 77 K shrinks the modulation"), A.x + 2, A.y + 14, A.w - 4, { color: c.ink, size: 12, w: "700" });
     const e0 = 4 * EX.IcRN / (Math.PI * (1 + b31())), eT = e0 * fac(77), xmax = Math.max(30, e0, S.dV) * 1.05;
     const bl = A.x + 24, bw = A.w - 24 - 62, X = v => bl + v / xmax * bw;
-    const rows = [[e0, c.muted, tr("noise 없을 때 기대 ΔV (β_L = (i))", "expected ΔV with no noise (β_L = (i))"), 2], [eT, c.fa, tr(`× 77 K 열 인자 ${fac(77).toFixed(3)}`, `× thermal factor at 77 K ${fac(77).toFixed(3)}`), 3], [S.dV, c.ink, tr("측정한 ΔV (slider)", "measured ΔV (slider)"), 0]];
+    const rows = [[e0, c.muted, tr("noise 없을 때 기대 ΔV (β_L = (i))", "expected ΔV with no noise (β_L = (i))"), 2], [eT, c.fa, tr(`× 77 K 열 인자 ${fac(77).toFixed(3)}`, `× thermal factor at 77 K ${fac(77).toFixed(3)}`), 3], [S.dV, c.ink, tr("보이는 ΔV (예시 값, slider)", "observed ΔV (example value, slider)"), 0]];
     const rh = (A.h - 70) / 3;
     rows.forEach(([v, col, lab, n], j) => { const y = A.y + 40 + j * rh;
       fitTxt(ctx, lab, bl, y + 4, A.w - 26, { color: col === c.muted ? c.ink : col, size: 10.5, w: "600" });

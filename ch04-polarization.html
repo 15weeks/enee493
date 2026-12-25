@@ -272,7 +272,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: the path of H as a λ/4 plate turns</p>
     <div class="eq" data-tex="\theta: 0 \to 180^\circ \;\Rightarrow\; \text{axis } 2\theta: 0 \to 360^\circ \;\Rightarrow\; \text{the point traces a figure eight}"></div>
-    <div class="mean"><b>→ Meaning.</b> A quarter turn about the axis at 2θ takes H to (S1, S2, S3) = (cos²2θ, cos 2θ sin 2θ, sin 2θ): the point starts at H, reaches R (north pole) at θ = 45°, comes back to H at 90° and reaches L (south pole) at 135°. Two loops that cross at H make the figure eight. With a λ/2 plate the point goes twice around the equator. The lab records this path on a polarimeter screen (§13).</div>
+    <div class="mean"><b>→ Meaning.</b> A quarter turn about the axis at 2θ takes H to (S1, S2, S3) = (cos²2θ, cos 2θ sin 2θ, sin 2θ): the point starts at H, reaches R (north pole) at θ = 45°, comes back to H at 90° and reaches L (south pole) at 135°. Two loops that cross at H make the figure eight. With a λ/2 plate the point goes twice around the equator.</div>
   </div>
   <div class="photos two">
     <figure class="photo fit"><img src="assets/img/ch04/poincare-diagram.jpg" alt="Poincaré sphere: linear on the equator, circular at the poles"><figcaption>Poincaré sphere: equator = linear, poles = circular.</figcaption></figure>
@@ -338,7 +338,7 @@
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="Partially polarized light"><span class="no">7</span>Partially polarized light: why Stokes and not Jones</h2>
-  <div class="ask"><p class="tag">QUESTION</p><p>A polarimeter pointed at room light reads a DOP far below 1 (the lab measures it, §13). A Jones vector always gives DOP = 1. What is light with DOP &lt; 1, and where is it on the sphere?</p></div>
+  <div class="ask"><p class="tag">QUESTION</p><p>A polarimeter pointed at room light reads a DOP far below 1. A Jones vector always gives DOP = 1. What is light with DOP &lt; 1, and where is it on the sphere?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>monochromatic</dt><dd>One single frequency. Then a and b are fixed numbers and the light is fully polarized.</dd>
     <dt>⟨ ⟩</dt><dd>Time average over the detector's response time (nanoseconds or longer; one optical cycle at 532 nm lasts 1.8 fs). Not the ⟨φ|ψ⟩ of §6 and §10.</dd>
@@ -349,7 +349,7 @@
   <div class="say"><p><b>Mixing waves adds their Stokes vectors, and the average moves inside the ball (numbers = the badges in the figure below)</b></p><ol class="plain">
     <li>Real light is a sum of many waves with different frequencies and phases (a lamp, room light). Each single wave is monochromatic and always a point on the surface of the sphere (the blue dots at left in the figure).</li>
     <li>A detector records the power averaged over a time much longer than one optical period. Meanwhile the relative phase of different waves wanders, so the cross terms a<sub>j</sub>*b<sub>k</sub> (j ≠ k) average to 0 and the Stokes vectors of the waves simply add. The average of vectors pointing different ways is shorter: the point moves inside the ball (the black arrow; green dashed = theory). No Jones vector describes this average: a Jones vector describes one wave, a Stokes vector also describes a mixture.</li>
-    <li>The length of the arrow is the DOP. The more waves averaged, the closer it settles to the theory value (the curve at right). Example: 20% H + 80% unpolarized → length 0.2. If all the mixed waves share one polarization, the point stays on the sphere (the real screen in §13 shows DOP 98%).</li>
+    <li>The length of the arrow is the DOP. The more waves averaged, the closer it settles to the theory value (the curve at right). Example: 20% H + 80% unpolarized → length 0.2. If all the mixed waves share one polarization, the point stays on the sphere (for example, laser light after a polarizer has a DOP of almost 100%).</li>
   </ol></div>
   <div class="stage">
     <div class="guide">
@@ -386,7 +386,7 @@
   <h2 data-short="How a polarimeter works"><span class="no">8</span>How a polarimeter measures</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>How can a polarimeter measure S1, S2 and S3 with a single detector?</p></div>
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
-    <dt>rotating-waveplate polarimeter</dt><dd>A λ/4 plate spins continuously in front of a polarizer fixed along H and a photodiode. The lab's Thorlabs PAX1000 works this way (§13).</dd>
+    <dt>rotating-waveplate polarimeter</dt><dd>A λ/4 plate spins continuously in front of a polarizer fixed along H and a photodiode. Commercial polarimeters (for example the Thorlabs PAX1000) work this way.</dd>
     <dt>α, χ</dt><dd>(alpha) <b>azimuth</b>: tilt of the ellipse's long axis from H. (chi) <b>ellipticity angle</b>: tan χ = short axis / long axis, with the sign of S3.</dd>
   </dl></div>
   <div class="say"><p><b>A spinning λ/4 + a fixed polarizer + one detector: splitting the signal by frequency gives S1, S2, S3 (numbers = the badges in the figure below)</b></p><ol class="plain">
@@ -437,7 +437,7 @@
   </dl></div>
   <div class="say"><p><b>A fiber = a set of changing waveplates, 3D glasses = λ/4 + polarizer (numbers = the badges in the figure below)</b></p><ol class="plain">
     <li>A whole single-mode fiber acts like several waveplates in a row: each bend and pressure point adds weak birefringence (① at the top of the figure).</li>
-    <li>Moving the fiber changes those waveplates, so the output becomes an unknown ellipse and its point wanders over the sphere (②; recorded in the lab, §13).</li>
+    <li>Moving the fiber changes those waveplates, so the output becomes an unknown ellipse and its point wanders over the sphere (②).</li>
     <li>A paddle controller (λ/4, λ/2, λ/4) or a squeezer brings it back to the wanted state (H here) (③). QKD does this calibration first in every run (chapter 11).</li>
     <li>3D glasses: each lens has a λ/4 plate (45°) on the screen side and a linear polarizer on the eye side (a circular polarizer). The screen sends the two eyes' images as R and L. The λ/4 turns R → V and L → H (④ at the bottom).</li>
     <li>The eye-side V polarizer passes V and blocks H: this eye sees only the R image. The other eye's lens is the reverse (⑤). Circular polarization does not change when the head tilts, which makes it better than linear. Light sent through the lens from the other side gives a different result (why: §11, question 4).</li>

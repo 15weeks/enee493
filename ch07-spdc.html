@@ -198,7 +198,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: BBO, L = 3 mm, pump 405 nm, θ = 28.82°</p>
     <div class="eq" data-tex="\text{spectrum FWHM} = 78.5\ \text{nm}\ (772.63\text{–}851.17\ \text{nm}) \gg 10\ \text{nm filter}"></div>
-    <div class="mean"><b>→ Meaning.</b> The filter keeps only a slice of the pairs. Through the 810/10 filter the collinear count falls to half at a tilt of about ±0.05° outside the crystal (±0.03° inside, a width of about 0.06° inside), much like the SHG acceptance of chapter 6 §7 (0.061° inside). Real fiber collimators also collect slightly non-collinear light, so the measured angular range is wider: treat this as the narrowest case.</div>
+    <div class="mean"><b>→ Meaning.</b> The filter keeps only a slice of the pairs. Through the 810/10 filter the collinear count falls to half at a tilt of about ±0.05° outside the crystal (±0.03° inside, a width of about 0.06° inside), much like the SHG acceptance of chapter 6 §7 (0.061° inside). A fiber collimator also collects slightly non-collinear light, so the count it collects falls to half over a wider range of tilt: this is the narrowest case.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What this figure shows: how phase matching picks the pairs. <b>Top left</b> = ΔkL/2 against the signal wavelength (black = the tilt now, grey dashed = Δθ = ±0.2° for comparison). <b>Bottom left</b> = the spectrum S(λ<sub>s</sub>) = sinc²(ΔkL/2) it makes (red) and the 810/10 filter (blue). <b>Right</b> = the count through the filter against the tilt. Badges ①–⑥ = the list above.</p><ol class="try"><li><b>tilt Δθ</b>: moves the black curve. At −0.2° it crosses 0 twice: two red peaks at 739 and 896 nm, both outside the filter. At +0.2° it never reaches 0: no collinear pairs.</li><li><b>crystal L</b>: a longer crystal stretches ΔkL/2, so the curve leaves the band sooner: the spectrum and the tilt curve get narrower.</li></ol></div>
@@ -378,10 +378,10 @@
     <div class="mean"><b>→ Meaning.</b> No attenuated laser can give g<sup>(2)</sup> = 101 between two detectors behind a beam splitter. Only a few percent of the photons are detected, so only 1 in 2500 pairs gives a coincidence (7.16). These estimates treat all singles as SPDC light; background in the singles makes η look smaller (next example).</div>
   </div>
   <div class="calc">
-    <p class="h">EXAMPLE: another setup whose singles carry a background: is C<sub>pair</sub> ∝ pump power?</p>
+    <p class="h">EXAMPLE: another case, with a background in the singles (example values): is C<sub>pair</sub> ∝ pump power?</p>
     <div class="eq" data-tex="\begin{gathered} \text{pump } P:\ R_2 = 50{,}000,\ C_{\text{pair}} = 900; \qquad \text{pump } P/2:\ R_2 = 27{,}500,\ C_{\text{pair}} = 450 \\ (\text{background in } R_2 = 5000\ \text{s}^{-1}) \end{gathered}"></div>
     <div class="eq" data-tex="\frac{C_{\text{pair}}}{R_2}:\ 1.80\% \to 1.64\%, \qquad \frac{C_{\text{pair}}}{R_2 - 5000}:\ 2.00\% \to 2.00\%"></div>
-    <div class="mean"><b>→ Meaning.</b> The raw ratio suggests that C<sub>pair</sub> falls faster than the singles, but the 5000 /s background (measured with the pump blocked) does not scale with the pump. After subtracting it the ratio is constant: coincidences ∝ pair photons ∝ pump power, one pump photon → one pair.</div>
+    <div class="mean"><b>→ Meaning.</b> The raw ratio suggests that C<sub>pair</sub> falls faster than the singles, but the 5000 /s background (the count with the pump blocked) does not scale with the pump. After subtracting it the ratio is constant: coincidences ∝ pair photons ∝ pump power, one pump photon → one pair.</div>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE: does g<sup>(2)</sup> = 100 prove that the light is quantum?</p>

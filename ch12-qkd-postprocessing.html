@@ -176,7 +176,7 @@
   </dl></div>
 
   <p class="say"><b>① What is measured, and why.</b> After sifting the two keys are mostly the same, but equipment noise makes a few bits differ (clock 9 in the §1 example). The fraction of differing bits is the error rate p. It is needed for two reasons. First, Eve's measurements add errors (④ below), so a p higher than usual is the sign of Eve. Second, the error-correction step (§4) needs to know how many errors there are.</p>
-  <p class="say"><b>② Why compare only part of the key (a sample).</b> To see whether a bit differs, its value has to be said over the public channel. A bit said in public is known to Eve, so it can no longer be key. Comparing the whole key would leave no key. So Alice and Bob compare the values at <b>n random positions</b> only, and both throw those n bits away. This set of n bits is the sample. The positions are random because if Eve knew in advance which positions would be compared, she could leave just those alone. In the class run, 1000 of the 17,941 sifted bits were compared (§12).</p>
+  <p class="say"><b>② Why compare only part of the key (a sample).</b> To see whether a bit differs, its value has to be said over the public channel. A bit said in public is known to Eve, so it can no longer be key. Comparing the whole key would leave no key. So Alice and Bob compare the values at <b>n random positions</b> only, and both throw those n bits away. This set of n bits is the sample. The positions are random because if Eve knew in advance which positions would be compared, she could leave just those alone. For example, of an 18,000-bit sifted key, 1000 bits are compared.</p>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Each cell is one bit position of the key. Grey: Alice's and Bob's values agree; red: they differ (8 of the 400 bits, 2%). The blue outlines are the sample picked this time.</li><li>Press <b>Draw a new sample</b> several times: the key stays the same, but the number of red cells inside the sample changes, so p̂ jumps between 0%, 2.5% and 5%. Each draw adds a dot to the strip below. When the same p̂ comes up again, the dot stacks on top, and the vertical scale gives the count.</li><li>Enlarge the sample from 20 to 100 bits: the dots gather tightly around the true 2%. A larger sample gives a more accurate estimate.</li><li>Turn on <b>Eve intercepts all</b>: about 26% of the key turns red, and every sample gives a large p̂ (④).</li></ol></div>
     <div class="ctl">
@@ -225,7 +225,7 @@
   <div class="eq" data-tex="\begin{gathered} p_{\text{Eve}} = \underbrace{\tfrac12}_{\text{Eve's basis wrong}} \times \underbrace{\tfrac12}_{\text{so Bob wrong}} = 25\% \\[6pt] \text{with 2\% noise}: \\ p = \underbrace{0.02 \times 0.75}_{\text{only noise flips}} + \underbrace{0.98 \times 0.25}_{\text{only Eve flips}} \\ = 0.015 + 0.245 = 0.26 \end{gathered}"></div>
   <p class="say">In words: if Eve intercepts every photon, a quarter of the kept bits are wrong. Add 2% equipment noise and it is 26% (not 27%, because a bit flipped by noise and flipped again by Eve is right again). So the error rate is <b>about 2% without Eve and about 26% if Eve intercepts everything</b>: very different.</p>
 
-  <p class="say"><b>⑤ The alarm level: where to draw the line.</b> Before starting, Alice and Bob fix one line: if the sample's p̂ is above it, they assume Eve is there, throw the key away and stop. The line must be well above the usual value (2%) and well below the value with Eve (26%). The class program uses <b>13%</b>, close to the middle of 2% and 26%. (If Eve intercepts only some photons or uses a cleverer attack, she adds fewer errors; §8 shows that a line safe against every attack must be below 11%.)</p>
+  <p class="say"><b>⑤ The alarm level: where to draw the line.</b> Before starting, Alice and Bob fix one line: if the sample's p̂ is above it, they assume Eve is there, throw the key away and stop. The line must be well above the usual value (2%) and well below the value with Eve (26%). This chapter's example puts the alarm line at <b>13%</b>, close to the middle of 2% and 26%. (If Eve intercepts only some photons or uses a cleverer attack, she adds fewer errors; §8 shows that a line safe against every attack must be below 11%.)</p>
   <p class="say"><b>⑥ Is the sample large enough?</b> Two mistakes are possible: without Eve, p̂ lands above 13% by chance (a false alarm: a good key is thrown away); with Eve, p̂ lands below 13% by chance (a missed Eve: an overheard key is used). How rare each one is can be seen roughly from how many σ the line is from each case's mean (the exact probability is counted with the binomial distribution, Example 3). For example, the distance 0.11 between the 13% line and the 2% mean, divided by σ = 0.0044, is 25: the distance 0.11 = 25σ.</p>
   <div class="calc">
     <p class="h">EXAMPLE 2: the 13% alarm with 1000-bit and 50-bit samples</p>
@@ -237,7 +237,7 @@
         <tr><td>1000</td><td>± 0.44% (25σ to the line)</td><td>practically 0</td><td>± 1.4% (9.4σ<sub>E</sub> to the line)</td><td>practically 0</td></tr>
       </tbody>
     </table></div>
-    <div class="mean"><b>→ Meaning.</b> The probabilities are exact binomial sums (worked out in example 3). A 50-bit sample almost never gives a false alarm, but it misses Eve once in 75 runs, because the line is only 2.1σ<sub>E</sub> from Eve's mean. With 1000 bits neither mistake practically ever happens. That is why the class program compares 1000 bits.</div>
+    <div class="mean"><b>→ Meaning.</b> The probabilities are exact binomial sums (worked out in example 3). A 50-bit sample almost never gives a false alarm, but it misses Eve once in 75 runs, because the line is only 2.1σ<sub>E</sub> from Eve's mean. With 1000 bits neither mistake practically ever happens. That is why this chapter's example compares 1000 bits.</div>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE 3: where the 0.006% false alarm at n = 50 comes from</p>
@@ -255,7 +255,7 @@
     <div class="read" id="r3" aria-live="polite"></div>
     <p class="note">Model: each sample bit is wrong with probability p (no Eve p = 2%, Eve intercepts all p = 26%). The hills are the binomial distribution itself.</p>
   </div>
-  <p class="key"><b>One line to remember.</b> Compare n random key bits (the sample) in public and throw them away: p̂ = differing bits / n, σ = √(p(1−p)/n). Full intercept-resend gives ½ × ½ = 25% errors (26% with 2% noise). Choose n so that the alarm line (13% in class) is many σ from both means: 1000 bits is plenty, 50 bits misses Eve once in 75 runs.</p>
+  <p class="key"><b>One line to remember.</b> Compare n random key bits (the sample) in public and throw them away: p̂ = differing bits / n, σ = √(p(1−p)/n). Full intercept-resend gives ½ × ½ = 25% errors (26% with 2% noise). Choose n so that the alarm line (13% in the example) is many σ from both means: 1000 bits is plenty, 50 bits misses Eve once in 75 runs.</p>
 </section>
 
 <!-- 3 -->
@@ -371,7 +371,7 @@
     <li>Message 1 is sent with the uncorrected key k₁ … k₁₆, as in §3 (① in the figure, top row).</li>
     <li>The correction of §4 makes no new bits: the corrected key is the 12 bits left after dropping pair 3 (k₅, k₆) and pair 7 (k₁₃, k₁₄) (② in the figure, dashed cells).</li>
     <li>Sending message 2 with the corrected key from the start uses the same key bits again: k₁–k₄ at the same positions, k₇–k₁₂ shifted by 2, k₁₅ and k₁₆ shifted by 4 (③ in the figure, blue lines). Each dropped pair shifts the rest by 2.</li>
-    <li>The dropped pair numbers are public, so Eve lines the positions up and XORs (④ in the figure): the key cancels and the m₁ ⊕ m₂ of the formula above is left. The lab in §12 goes through exactly this sequence.</li>
+    <li>The dropped pair numbers are public, so Eve lines the positions up and XORs (④ in the figure): the key cancels and the m₁ ⊕ m₂ of the formula above is left.</li>
   </ol></div>
   <div class="stage mapstage short">
 <!-- fig12:s5-reuse -->
@@ -721,7 +721,7 @@
       <div class="seg" id="gRstep"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 axes</button><button type="button" data-v="2" aria-pressed="false">2 Bob</button><button type="button" data-v="3" aria-pressed="false">3 Eve</button><button type="button" data-v="4" aria-pressed="false">4 two points</button><button type="button" data-v="5" aria-pressed="false">5 crossing</button><button type="button" data-v="6" aria-pressed="true">everything</button></div>
       <label>intercepted fraction f <input type="range" id="iRf" min="0" max="1" step="0.01" value="1"><output id="oRf"></output></label>
     </div>
-    <canvas id="cvR" aria-label="Information known versus error q: Bob's curve 1 − h(q) and the intercept-resend Eve line 2q up to q = 25%. Left of q = 17.05% Bob knows more and a key is possible; right of it Eve knows more and there is no key. Note cards explain Eve's point, Bob's point and the gap at the current f; the 2% class key is at the far left"></canvas>
+    <canvas id="cvR" aria-label="Information known versus error q: Bob's curve 1 − h(q) and the intercept-resend Eve line 2q up to q = 25%. Left of q = 17.05% Bob knows more and a key is possible; right of it Eve knows more and there is no key. Note cards explain Eve's point, Bob's point and the gap at the current f; the example key (q = 2%) is at the far left"></canvas>
     <div class="read" id="rR" aria-live="polite"></div>
   </div>
   <p class="say"><b>⑥ Checking it photon by photon.</b> The red line 2q is an average over very many photons. The simulation below builds the same points by counting photons one at a time.</p>
@@ -835,7 +835,7 @@
     </tbody>
   </table></div>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 196" role="img" aria-label="Values on the q axis: 2% the class key, 11% the limit for all attacks, 13% the class alarm, 14.6% the best individual attack, 17.05% intercept-resend, 25% full interception, 26% with 2% noise" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 196" role="img" aria-label="Values on the q axis: 2% the example key, 11% the limit for all attacks, 13% the example alarm line of §2, 14.6% the best individual attack, 17.05% intercept-resend, 25% full interception, 26% with 2% noise" style="font-family: var(--sans);">
       <rect x="40" y="92" width="256.7" height="14" fill="var(--okwash)" stroke="var(--ok)"/>
       <rect x="296.7" y="92" width="141.1" height="14" fill="var(--wash)" stroke="var(--line)"/>
       <rect x="437.8" y="92" width="302.2" height="14" fill="var(--surface)" stroke="var(--fa)"/>
@@ -845,9 +845,9 @@
       <path d="M40 106H740" stroke="var(--ink)" stroke-width="1.4"/>
       <g font-size="10" fill="var(--muted)" text-anchor="middle"><text x="40" y="120">0%</text><text x="156.7" y="120">5%</text><text x="273.3" y="120">10%</text><text x="390" y="120">15%</text><text x="506.7" y="120">20%</text><text x="623.3" y="120">25%</text><text x="740" y="120">30%</text></g>
       <g stroke-width="2"><path d="M86.7 92V140" stroke="var(--ok)"/><path d="M296.7 46V92" stroke="var(--miss)"/><path d="M343.3 106V140" stroke="var(--ink)" stroke-dasharray="4 3"/><path d="M381.6 68V92" stroke="var(--vio)"/><path d="M437.8 106V162" stroke="var(--fa)"/><path d="M623.3 46V92" stroke="var(--fa)"/><path d="M646.7 106V140" stroke="var(--fa)"/></g>
-      <text x="60" y="152" font-size="11" fill="var(--ok)" font-weight="700">2%: class key, r = 0.72</text>
+      <text x="60" y="152" font-size="11" fill="var(--ok)" font-weight="700">2%: example key, r = 0.72</text>
       <text x="296.7" y="42" font-size="11" text-anchor="middle" fill="var(--miss)" font-weight="700">11.00%: limit for all attacks (④)</text>
-      <text x="343.3" y="152" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">13%: class alarm (§2 ⑤)</text>
+      <text x="343.3" y="152" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">13%: alarm line (§2 ⑤ example)</text>
       <text x="386" y="66" font-size="11" fill="var(--vio)" font-weight="700">14.64%: best individual (③)</text>
       <text x="441" y="176" font-size="11" fill="var(--fa)" font-weight="700">17.05%: intercept-resend (§7)</text>
       <text x="623.3" y="42" font-size="11" text-anchor="middle" fill="var(--fa)" font-weight="700">25%: full interception</text>
@@ -855,18 +855,18 @@
     </svg>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Blue curve = Bob; the other three = the three Eves. The vertical line is the current q, and the table inside the graph says how much each one knows there and whether a key is possible. A key is possible against an Eve only where she knows less than Bob.</li><li>Each dot ● is the q where that Eve knows as much as Bob (17.05%, 14.64%, 11.00%). Turn the three Eves on and off.</li><li>At q = 13% (the class alarm) only the coherent Eve knows more than Bob. Move q to 2%: all three Eves know far less than Bob.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Blue curve = Bob; the other three = the three Eves. The vertical line is the current q, and the table inside the graph says how much each one knows there and whether a key is possible. A key is possible against an Eve only where she knows less than Bob.</li><li>Each dot ● is the q where that Eve knows as much as Bob (17.05%, 14.64%, 11.00%). Turn the three Eves on and off.</li><li>At q = 13% (the alarm line of §2) only the coherent Eve knows more than Bob. Move q to 2%: all three Eves know far less than Bob.</li></ol></div>
     <div class="ctl">
       <label>error probability q <input type="range" id="iAq" min="0" max="0.5" step="0.0005" value="0.13"><output id="oAq"></output></label>
       <div class="seg" id="gA"><span>Eve</span><button type="button" data-v="ir" aria-pressed="true">intercept-resend</button><button type="button" data-v="opt" aria-pressed="true">best individual</button><button type="button" data-v="coh" aria-pressed="true">coherent</button></div>
     </div>
-    <canvas id="cvA" aria-label="Information known versus error q: Bob's curve I_AB = 1 − h(q) and three Eve curves, each labelled with its formula (intercept-resend 2q, best copier 1 − h(½ − √(q(1−q))), coherent h(q) = 1 − I_AB), the point where each Eve catches up with Bob (17.05%, 14.64%, 11.00%), the 13% class alarm, and a table of what each knows at the current q and whether a key is possible"></canvas>
+    <canvas id="cvA" aria-label="Information known versus error q: Bob's curve I_AB = 1 − h(q) and three Eve curves, each labelled with its formula (intercept-resend 2q, best copier 1 − h(½ − √(q(1−q))), coherent h(q) = 1 − I_AB), the point where each Eve catches up with Bob (17.05%, 14.64%, 11.00%), the 13% example alarm line of §2, and a table of what each knows at the current q and whether a key is possible"></canvas>
     <div class="read" id="rA" aria-live="polite"></div>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE: is an alarm at 13% safe?</p>
     <div class="eq" data-tex="\begin{gathered} q = 13\%:\quad \Cb{I_{AB}} = 1 - h(0.13) \approx 0.443 \\ \Cr{I_{AE}^{\text{I/R}}} = 2q = 0.26, \qquad \Cv{I_{AE}^{\text{opt}}} \approx 0.357 \\ \Co{I_{AE}^{\text{coh}}} = h(0.13) \approx 0.557 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> At 13% a key is still possible against intercept-resend (margin 0.443 − 0.26 ≈ 0.18) and against the best individual attack (margin 0.09), but not against a coherent attack (0.557 &gt; 0.443). So the 13% alarm is enough to catch an Eve who intercepts everything (26%), but if the error rate comes out between 11% and 13% the alarm stays silent although a strong Eve could know the whole key. The real rule is therefore not a single alarm line: compute r = 1 − 2h(q) from the q measured on the sample, <b>keep a key only if r &gt; 0 (q &lt; 11%)</b>, and let r set how much to keep (§9 ①). The class key with q = 2% has r = 1 − 2h(0.02) ≈ 0.72 and is safe against every attack.</div>
+    <div class="mean"><b>→ Meaning.</b> At 13% a key is still possible against intercept-resend (margin 0.443 − 0.26 ≈ 0.18) and against the best individual attack (margin 0.09), but not against a coherent attack (0.557 &gt; 0.443). So the 13% alarm is enough to catch an Eve who intercepts everything (26%), but if the error rate comes out between 11% and 13% the alarm stays silent although a strong Eve could know the whole key. The real rule is therefore not a single alarm line: compute r = 1 − 2h(q) from the q measured on the sample, <b>keep a key only if r &gt; 0 (q &lt; 11%)</b>, and let r set how much to keep (§9 ①). The example key with q = 2% has r = 1 − 2h(0.02) ≈ 0.72 and is safe against every attack.</div>
   </div>
   <p class="key"><b>One line to remember.</b> How Eve does better: copy a little into a probe instead of measuring, wait for the basis announcement, and read all probes together at the very end. The red curve rises from 2q to 1 − h(½ − √(q(1−q))) to h(q), and the limit falls from 17% to 14.6% to 11%. So the rule for keeping a key is r = 1 − 2h(q) &gt; 0 (q &lt; 11%).</p>
 </section>
@@ -1043,7 +1043,7 @@
       <tr><td>Minimum disclosure for error correction</td><td>n·h(q)</td><td>10,000 bits, q = 2% → 1,414 bits (XOR pairs: 5,000)</td></tr>
       <tr><td>Intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>key possible below q = 17.05%</td></tr>
       <tr><td>Best individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>limit 14.64%</td></tr>
-      <tr><td>Coherent attack</td><td>I<sub>AE</sub> = h(q) (Shor–Preskill, quoted)</td><td>limit 11.00%: the class alarm of 13% is above it, so keep a key only if r &gt; 0 (q &lt; 11%)</td></tr>
+      <tr><td>Coherent attack</td><td>I<sub>AE</sub> = h(q) (Shor–Preskill, quoted)</td><td>limit 11.00%: the example alarm line of 13% (§2) is above it, so keep a key only if r &gt; 0 (q &lt; 11%)</td></tr>
       <tr><td>Secret fraction</td><td>r = 1 − 2h(q), 0 at 11%</td><td>0.72 for q = 2%</td></tr>
       <tr><td>Privacy amplification</td><td>XOR pairs: κ → κ²</td><td>κ = 0.1 → 0.01, cost: half the key length</td></tr>
       <tr><td>Two-way pair check</td><td>p<sub>keep</sub> = (1 − q)² + q², q<sub>B</sub>′ = q²/p<sub>keep</sub></td><td>Bob and Eve both at 20% error: gap 0 → 0.2167; BB84 limit 11% → 18.9% (never past 25%)</td></tr>
@@ -1129,7 +1129,7 @@
     <li><b>Set Alice's four states.</b> One laser at a time goes into a polarimeter (chapter 4); turn its fiber paddles until the state sits on H, V, D or A.</li>
     <li><b>Make the pulses weak.</b> The attenuator in the air gap brings them to well below one photon per clock (Poisson statistics, chapter 11 §6); the link fiber carries them to Bob.</li>
     <li><b>Align Bob to Alice.</b> While Alice sends H, Bob turns his H/V paddles until the V detector is nearly dark; while she sends D, his D/A paddles until the A detector is nearly dark. A leftover rotation δ gives errors sin²δ. After this nobody touches the fibers.</li>
-    <li><b>Record.</b> Alice runs her random 512-step list over and over (a simplification of the course equipment that a real system must not use, §9 ⑥); the time tagger stores every detection (detector 1–4) and every clock pulse with its time. Take three runs.</li>
+    <li><b>Record.</b> Alice runs her random 512-step list over and over (a simplification of this setup that a real system must not use, §9 ⑥); the time tagger stores every detection (detector 1–4) and every clock pulse with its time. Take three runs.</li>
     <li><b>Eve.</b> Put a polarizer in the air gap and record one more run.</li>
   </ol>
   <div class="stage">
@@ -1147,7 +1147,7 @@
   <p>Alice and Bob work on two computers and pass each other only public files: bases and clock numbers, the BER sample, pair parities and the ciphertext. Short Python programs, some for Alice and some for Bob, do the steps.</p>
   <ol class="plain">
     <li><b>Sifting (§1).</b> Bob turns the time tags into single detections (clock number, detector) and announces only the basis of each; Alice compares with her list, and both keep the same-basis clocks as bits.</li>
-    <li><b>Error rate (§2).</b> Alice reveals the first 1000 key bits, Bob counts the errors, and both drop those bits (a classroom simplification: the positions should be random, as in §2, so that Eve cannot spare exactly the compared bits). Above the 13% alarm, stop.</li>
+    <li><b>Error rate (§2).</b> Alice reveals the first 1000 key bits, Bob counts the errors, and both drop those bits (a simplification of this lab: the positions should be random, as in §2, so that Eve cannot spare exactly the compared bits). Above the 13% alarm, stop.</li>
     <li><b>Message (§3).</b> Alice encrypts a short text with her key; Bob decrypts it with his and counts the wrong characters.</li>
     <li><b>XOR correction (§4–5).</b> Alice publishes the parity of every bit pair, both keep the pairs whose parities agree, and the message is sent again: now it arrives clean, but it reuses the first key bits.</li>
     <li><b>Eve (§7–8).</b> Take the polarizer run through the same steps and compare its error rate with the 11% and 17% limits.</li>
@@ -1157,7 +1157,7 @@
     <div class="ctl"><div class="seg" id="gL2"><span>run</span><button type="button" data-v="0" aria-pressed="true">run A</button><button type="button" data-v="1" aria-pressed="false">run B</button><button type="button" data-v="2" aria-pressed="false">run 1</button><button type="button" data-v="3" aria-pressed="false">run 2</button><button type="button" data-v="5" aria-pressed="false">run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
     <canvas id="cvL2" aria-label="Bit counts after each step for the chosen run: clocks, single detections, sifted key, after the BER sample, after XOR correction"></canvas>
     <div class="read" id="rL2" aria-live="polite"></div>
-    <p class="note"><b>Real result</b> (real runs): the bits left after each step. In run A, 135,245 clocks give 35,505 single detections, 17,941 sifted bits (50.5%), a BER of 1.8% measured on a 1000-bit sample (the true value counted over the whole key is 1.84%), and 16,318 bits after XOR correction, 12% of the clocks. Because of the public parities, at most half of these are secret: the course does no privacy amplification. With a polarizer in the fiber the BER is 47%, far above the 11% limit: no key. It is 47% rather than 25% because the fiber turns Alice's states elliptical, so they match the polarizer even less (chapter 11 §5).</p>
+    <p class="note"><b>Real result</b> (real runs): the bits left after each step. In run A, 135,245 clocks give 35,505 single detections, 17,941 sifted bits (50.5%), a BER of 1.8% measured on a 1000-bit sample (the true value counted over the whole key is 1.84%), and 16,318 bits after XOR correction, 12% of the clocks. Because of the public parities, at most half of these are secret: this lab does no privacy amplification. With a polarizer in the fiber the BER is 47%, far above the 11% limit: no key. It is 47% rather than 25% because the fiber turns Alice's states elliptical, so they match the polarizer even less (chapter 11 §5).</p>
   </div>
 </section>
 </main>

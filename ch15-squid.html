@@ -16,7 +16,7 @@
   <p class="kicker">ENEE493 QUANTUM LAB · CHAPTER 15 · PART IV</p>
   <h1>SQUID</h1>
   <p class="topic">Superconductivity, flux quantization and the Meissner effect, Josephson junctions and the two Josephson relations, the dc SQUID and its V–Φ curve, thermal noise and β<sub>L</sub>, the flux-locked loop, and the road to qubits; lab: a YBCO SQUID in liquid nitrogen</p>
-  <p class="lead">A superconducting ring with two weak links turns a magnetic flux into a voltage that repeats every flux quantum, h/2e = 2.07 × 10⁻¹⁵ Wb. This chapter builds that idea step by step: why a superconductor quantizes flux and pushes a field out (§1–2), how a Josephson junction carries a supercurrent with no voltage and oscillates once a voltage appears (§3–4), why two junctions in a ring make the critical current and the voltage periodic in Φ<sub>0</sub> (§5), why thermal noise at 77 K shrinks that response (§6), how a flux-locked loop turns it into a linear magnetometer (§7), and how the same junction, made much smaller and cooled to millikelvin, becomes a superconducting qubit (§8; chapter 14 measures the kind of microwave cavity that reads such qubits). The last section (§11) says what the experiment measures and how.</p>
+  <p class="lead">A superconducting ring with two weak links turns a magnetic flux into a voltage that repeats every flux quantum, h/2e = 2.07 × 10⁻¹⁵ Wb. This chapter builds that idea step by step: why a superconductor quantizes flux and pushes a field out (§1–2), how a Josephson junction carries a supercurrent with no voltage and oscillates once a voltage appears (§3–4), why two junctions in a ring make the critical current and the voltage periodic in Φ<sub>0</sub> (§5), why thermal noise at 77 K shrinks that response (§6), how a flux-locked loop turns it into a linear magnetometer (§7), and how the same junction, made much smaller and cooled to millikelvin, becomes a superconducting qubit (§8; chapter 14 covers the kind of microwave cavity that reads such qubits). The last section (§11) says what the experiment measures and how.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 226" role="img" aria-label="Chapter map: superconductivity and flux quantization, Josephson junction, dc SQUID, flux-locked loop, qubits, beta L and thermal noise, lab part" style="font-family: var(--sans);">
       <defs><marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -162,7 +162,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: a SQUID with two junctions of I<sub>c</sub> = 20 µA, R<sub>N</sub> = 2 Ω</p>
     <div class="eq" data-tex="\begin{gathered}\text{flat from } -40 \text{ to } +40\ \mu\text{A: width } 80\ \mu\text{A} = 4I_c, \qquad \text{slope } \tfrac{R_N}{2} = 1\ \Omega, \qquad I_cR_N = 40\ \mu\text{V} \\ \Phi = 0,\ I = 60\ \mu\text{A}:\quad V = \tfrac{R_N}{2}\sqrt{I^2 - (2I_c)^2} = 1\ \Omega \times \sqrt{60^2 - 40^2}\ \mu\text{A} = 44.7\ \mu\text{V}\end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Read backward, a measured V–I curve gives the junction: a quarter of the flat width is I<sub>c</sub>, twice the end slope is R<sub>N</sub>. Their product I<sub>c</sub>R<sub>N</sub> sets how large the SQUID's voltage response can be (§5, §6). The lab reads these from its own curve (§11).</div>
+    <div class="mean"><b>→ Meaning.</b> Read backward, a measured V–I curve gives the junction: a quarter of the flat width is I<sub>c</sub>, twice the end slope is R<sub>N</sub>. Their product I<sub>c</sub>R<sub>N</sub> sets how large the SQUID's voltage response can be (§5, §6).</div>
   </div>
   <p class="key"><b>One line to remember.</b> Junction: zero voltage up to I<sub>c</sub>, then √(I² − I<sub>c</sub>²) R<sub>N</sub>. Two junctions in parallel: a flat part 4I<sub>c</sub> wide (±2I<sub>c</sub>) and slope R<sub>N</sub>/2.</p>
 </section>
@@ -264,7 +264,7 @@
     <li>As Φ changes the SQUID critical current moves: largest at Φ = 0, smallest at Φ<sub>0</sub>/2. A larger β<sub>L</sub> makes the dip shallower (figure left ⑥: blue Φ = 0, red Φ<sub>0</sub>/2, violet = chosen Φ).</li>
     <li>So the V–I curve differs with Φ too, and the voltage read at the fixed bias (green line) differs (figure middle ⑦).</li>
     <li>At the fixed bias the voltage V(Φ) is low at Φ = 0, high at Φ<sub>0</sub>/2 and repeats with period Φ<sub>0</sub>. The swing ΔV (peak to valley) and the steepest slope, the transfer coefficient V<sub>Φ</sub> = ∂V/∂Φ, say how small a flux change the SQUID can show. The flux-locked loop (§7) holds the SQUID at that steepest point (figure right ⑧: red ΔV, orange slope).</li>
-    <li>In practice the flux comes from a small coil, Φ = MI<sub>coil</sub>, so one period of the curve is ΔI = Φ<sub>0</sub>/M of coil current (example below; the green arrow in the lab figure of §11).</li>
+    <li>In practice the flux comes from a small coil, Φ = MI<sub>coil</sub>, so one period of the curve is ΔI = Φ<sub>0</sub>/M of coil current (example below).</li>
   </ol></div>
   <div class="stage">
     <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>left = SQUID critical current versus Φ</b> (black solid = chosen β<sub>L</sub>, grey dashed = β<sub>L</sub> = 0), <b>middle = V–I curves at three values of Φ</b>, <b>right = V versus Φ at the fixed bias</b> (red arrow = ΔV, orange = steepest slope V<sub>Φ</sub>). The dot colours are the same in all three: blue = Φ = 0, red = Φ<sub>0</sub>/2, violet = chosen Φ; green = bias current. Badges ⑥–⑧ = the list above.</p><ol class="try"><li><b>flux Φ</b>: the violet dot moves in all three panels together. Its path along the right-hand curve is the V–Φ curve.</li><li><b>β<sub>L</sub></b>: raising it makes the dip of the solid curve on the left shallower and shrinks ΔV on the right.</li><li><b>bias current</b>: moves the green line. ΔV is largest near 2I<sub>c</sub> (40 µA); a very large or small bias makes the swing small.</li></ol></div>
@@ -300,21 +300,21 @@
     <li>(i) uses only the loop inductance and the critical current: L = 50 pH, I<sub>c</sub> = 20 µA → 0.97 (figure right ①: green horizontal line).</li>
     <li>With no thermal noise ΔV ≈ (4/π) I<sub>c</sub>R<sub>N</sub>/(1 + β<sub>L</sub>): it compares the voltage the junctions could give, I<sub>c</sub>R<sub>N</sub>, with the modulation we see, ΔV. For β<sub>L</sub> = 0.97 this is 25.9 µV (figure left ②: grey bar).</li>
     <li>At 77 K the thermal energy k<sub>B</sub>T is no longer tiny compared with the flux energy Φ<sub>0</sub>²/2L (L = 50 pH: k<sub>B</sub>T ÷ (Φ<sub>0</sub>²/2L) = 0.025). The bracket factor of (iii) uses √(k<sub>B</sub>TL)/Φ<sub>0</sub> = 0.111: 1 − 3.57 × 0.111 ≈ 0.60 (3.57 is a constant fitted to simulations): noise washes out about 40% of the modulation, leaving 15.6 µV (figure left ③: red bar).</li>
-    <li>(ii) is the noise-free formula solved for β<sub>L</sub>, so the measured 15 µV gives 2.40, 2.5 times (i): too large (figure right ④: grey dashed).</li>
+    <li>(ii) is the noise-free formula solved for β<sub>L</sub>, so the example value 15 µV gives 2.40, 2.5 times (i): too large (figure right ④: grey dashed).</li>
     <li>(iii) puts the thermal factor in and gives 1.04, close to (i). Lowering T to 4 K brings the factor to 0.91, close to 1, and (iii) moves toward (ii): low-temperature superconducting SQUIDs hardly had this problem (figure right ⑤: red curve and the 77 K dot).</li>
   </ol></div>
   <div class="calc">
     <p class="h">EXAMPLE: L = 50 pH, I<sub>c</sub> = 20 µA, I<sub>c</sub>R<sub>N</sub> = 40 µV, ΔV = 15 µV, T = 77 K</p>
     <div class="eq" data-tex="\begin{gathered}\text{(i)}\ 0.97, \qquad \text{(ii)}\ \frac{4 \times 40}{\pi \times 15} - 1 = 2.40 \\ \text{(iii)}\ 3.395 \times 0.602 - 1 = 1.04\end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The thermal factor 0.602 says noise at 77 K takes away about 40% of the modulation. Without the correction, (ii) gives 2.40, 2.5 times the design value 0.97 of (i) (L = 50 pH); with it, (iii) gives 1.04, close to (i). The lab compares the three for its own device (§11).</div>
+    <div class="mean"><b>→ Meaning.</b> The thermal factor 0.602 says noise at 77 K takes away about 40% of the modulation. Without the correction, (ii) gives 2.40, 2.5 times the design value 0.97 of (i) (L = 50 pH); with it, (iii) gives 1.04, close to (i).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>left = ΔV bars</b> (grey = expected with no noise, red = times the 77 K thermal factor, black = measured ΔV), <b>right = β<sub>L</sub> from the same ΔV versus temperature</b> (green = (i), grey dashed = (ii), red = (iii), blue dashed = 77 K). Badges ①–⑤ = the list above.</p><ol class="try"><li><b>ΔV</b>: the black bar moves, and (ii) and (iii) move with it. (i) stays. When the black bar equals the red bar, (iii) = (i).</li><li><b>L</b>: changes (i) and the thermal factor together. A larger L loses more at 77 K.</li></ol></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>left = ΔV bars</b> (grey = expected with no noise, red = times the 77 K thermal factor, black = observed ΔV, an example value), <b>right = β<sub>L</sub> from the same ΔV versus temperature</b> (green = (i), grey dashed = (ii), red = (iii), blue dashed = 77 K). Badges ①–⑤ = the list above.</p><ol class="try"><li><b>ΔV</b>: the black bar moves, and (ii) and (iii) move with it. (i) stays. When the black bar equals the red bar, (iii) = (i).</li><li><b>L</b>: changes (i) and the thermal factor together. A larger L loses more at 77 K.</li></ol></div>
     <div class="ctl">
       <label>ΔV <input type="range" id="i6v" min="3" max="30" step="0.1" value="15"><output id="o6v"></output></label>
       <label>L <input type="range" id="i6l" min="20" max="120" step="1" value="50"><output id="o6l"></output></label>
     </div>
-    <canvas id="cv6" aria-label="The numbers match items 1–5 of the text. Left: three horizontal bars, the expected ΔV with no noise, ΔV times the 77 K thermal factor, and the measured ΔV. Right: screening parameter from the three formulas versus temperature, with 77 K marked"></canvas>
+    <canvas id="cv6" aria-label="The numbers match items 1–5 of the text. Left: three horizontal bars, the expected ΔV with no noise, ΔV times the 77 K thermal factor, and the observed ΔV (example value). Right: screening parameter from the three formulas versus temperature, with 77 K marked"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
     <p class="note">MODEL with the example values above (I<sub>c</sub> = 20 µA, I<sub>c</sub>R<sub>N</sub> = 40 µV).</p>
   </div>
@@ -351,7 +351,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: from volts to tesla</p>
     <div class="eq" data-tex="\begin{gathered}k_{\text{FLL}} = 0.414\ \tfrac{\text{V}}{\Phi_0} \text{ and } B_\Phi = 1\ \tfrac{\mu\text{T}}{\Phi_0} \Rightarrow \frac{B_\Phi}{k_{\text{FLL}}} = 2.42\ \tfrac{\mu\text{T}}{\text{V}} \\ 0.1\ \text{V}_{\text{pp}} \times 2.42\ \tfrac{\mu\text{T}}{\text{V}} = 0.242\ \mu\text{T}_{\text{pp}} \text{ at } 60 \text{ Hz}\end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> A locked SQUID whose output shows 0.1 V peak to peak at 60 Hz sees a mains field of about 0.24 µT. B<sub>Φ</sub> = 1 µT/Φ<sub>0</sub> means A<sub>eff</sub> = Φ<sub>0</sub>/B<sub>Φ</sub> = 2068 µm², about a 45 µm square. The lab calibrates its own SQUID (§11).</div>
+    <div class="mean"><b>→ Meaning.</b> A locked SQUID whose output shows 0.1 V peak to peak at 60 Hz sees a mains field of about 0.24 µT. B<sub>Φ</sub> = 1 µT/Φ<sub>0</sub> means A<sub>eff</sub> = Φ<sub>0</sub>/B<sub>Φ</sub> = 2068 µm², about a 45 µm square.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>top = flux versus time</b> (black dashed = outside flux Φ<sub>ext</sub>, green = locked FLL output divided by k<sub>FLL</sub>), <b>bottom = SQUID voltage without the loop</b> (grey, folds every Φ<sub>0</sub>).</p><ol class="try"><li><b>applied flux amplitude</b>: at several Φ<sub>0</sub> the grey voltage folds over, so 0.2 Φ<sub>0</sub> and 1.2 Φ<sub>0</sub> cannot be told apart, while the green trace follows the black dashed one exactly.</li><li><b>loop gain</b>: lowering it makes the green trace lag and finally slip by whole flux quanta (readout "lock lost").</li></ol></div>
@@ -380,7 +380,7 @@
     <li>L<sub>J</sub> + C: an LC oscillator has equally spaced levels, but in a transmon each step up is smaller by about E<sub>C</sub>/h (0.24 GHz). So |0⟩ → |1⟩ (f<sub>01</sub>) can be addressed alone: a qubit (figure left ②: grey LC ladder versus violet transmon ladder).</li>
     <li>To land near 5 GHz with an 80 fF capacitor, L<sub>J</sub> ≈ 11 nH, i.e. I<sub>c</sub> ≈ 30 nA. A 20 µA SQUID junction would give about 138 GHz (figure right ③: violet curve and dot, blue dot = SQUID junction).</li>
     <li>The temperature must be far below hf/k<sub>B</sub> ≈ 0.24 K, so qubits run at about 10–20 mK (figure right ④: red thermal band k<sub>B</sub>T/h).</li>
-    <li>They are read out by the same kind of microwave cavity as the ones measured with the VNA (vector network analyzer) in chapter 14.</li>
+    <li>They are read out by the same kind of microwave cavity as in chapter 14: the qubit state moves the cavity frequency, and a VNA (vector network analyzer) reads the difference (chapter 14 §1).</li>
   </ol></div>
   <div class="calc">
     <p class="h">EXAMPLE: a SQUID junction versus a transmon junction</p>

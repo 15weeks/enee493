@@ -147,10 +147,11 @@ const cfmt = (a, d = 3) => `${cabs(a).toFixed(d)}∠${(Math.abs(cang(a)) < 0.05 
 /* ───────────── 4절: coupler, receiver, I/Q / §4 couplers, receivers, I/Q ───────────── */
 (function () {
   const S = { dir: "fwd", df: 0, dr: 0, t: 0 };
-  const o = SC14.open.fit, kap = o.f0 / o.Q, k1 = o.k1 * kap, k2 = o.k2 * kap;
+  /* 예시 값: f0 = 4000 MHz, Q_L = 110, κ1/κ = 0.27, κ2/κ = 0.66 (κi/κ = 0.07) / EXAMPLE VALUES */
+  const o = { f0: 4000, Q: 110, k1: 0.27, k2: 0.66 }, kap = o.f0 / o.Q, k1 = o.k1 * kap, k2 = o.k2 * kap;
   /* coupler: 16 dB → amplitude 0.158, 10 dB → 0.316; main line 0.987, 0.949; test/ref = 1.87 S (tools/ch14_theory_numbers.py) */
   const KR = 10 ** (-16 / 20), KT = 10 ** (-10 / 20), T16 = Math.sqrt(1 - 10 ** -1.6), T10 = Math.sqrt(1 - 0.1), KTT = KT * T16 * T10, KF = KTT / KR;
-  /* 장치: 맞춘 κ1, κ2, κi로 만든 screw 없는 cavity (10절과 같은 model) / device: the no-screw cavity from the fitted κ1, κ2, κi (same model as §10) */
+  /* 장치: 예시 값 κ1, κ2, κi로 만든 overcoupled cavity (10절과 같은 model) / device: an overcoupled cavity from the example κ1, κ2, κi (same model as §10) */
   const dev = df => { const den = [kap / 2, df], r1 = cdiv([k1, 0], den), r2 = cdiv([k2, 0], den), t = cdiv([Math.sqrt(k1 * k2), 0], den);
     return { s11: [1 - r1[0], -r1[1]], s22: [1 - r2[0], -r2[1]], s21: t, s12: t }; };
   /* receiver의 복소 amplitude (source amplitude 1) / complex amplitudes at the receivers (source amplitude 1) */

@@ -114,7 +114,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: arm intensities in a 4 : 1 ratio</p>
     <div class="eq" data-tex="V = \frac{2\sqrt{4\times1}}{4 + 1} = \frac{4}{5} = 0.8"></div>
-    <div class="mean"><b>→ Meaning.</b> Even with one arm four times brighter, V is still 0.8. In practice a low V comes mainly from beams that do not overlap or point in slightly different directions (§5), not from unequal intensities. The lab measures this (chapter 3 §12).</div>
+    <div class="mean"><b>→ Meaning.</b> Even with one arm four times brighter, V is still 0.8. In practice a low V comes mainly from beams that do not overlap or point in slightly different directions (§5), not from unequal intensities.</div>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE: reading V from a detector trace (maximum 60 mV, minimum 4 mV, 2 mV with the laser blocked)</p>
@@ -228,7 +228,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: max 100, min 4, one arm blocked 30 (dark level subtracted, any unit)</p>
     <div class="eq" data-tex="\begin{gathered} I = P_1 + P_2 + 2\gamma\sqrt{P_1P_2}\,\cos\delta \\ \Rightarrow\; \text{max} + \text{min} = 2(P_1 + P_2), \quad \text{max} - \text{min} = 4\gamma\sqrt{P_1P_2}, \quad \text{arm 2 blocked} = P_1 \\ P_1 = 30, \qquad P_1 + P_2 = \tfrac{100 + 4}{2} = 52 \;\Rightarrow\; P_2 = 22, \qquad \gamma = \frac{100 - 4}{4\sqrt{30\times22}} = \frac{96}{102.8} = 0.934 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Here the 30% comes mostly from unequal arms (P<sub>2</sub>/P<sub>1</sub> = 0.73) while the overlap is good (γ = 0.934). To check, block the other arm instead: P<sub>2</sub>/max = 22% should come out. The lab measures this (chapter 3 §12).</div>
+    <div class="mean"><b>→ Meaning.</b> Here the 30% comes mostly from unequal arms (P<sub>2</sub>/P<sub>1</sub> = 0.73) while the overlap is good (γ = 0.934). To check, block the other arm instead: P<sub>2</sub>/max = 22% should come out.</div>
   </div>
   <p class="key"><b>One line to remember.</b> Both paths to the detector carry r·t, so I<sub>det</sub> = 2RT(1 + cos δ): it goes fully dark, and one blocked arm gives exactly ¼ of the maximum, for any split ratio. Only the output back to the laser needs 50:50.</p>
 </section>
@@ -268,7 +268,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: 4 fringes across a 2 mm beam</p>
     <div class="eq" data-tex="N = 4 \;\Rightarrow\; \Cr{\theta} = \frac{4\lambda}{2w} = \frac{4\times532\ \text{nm}}{2\ \text{mm}} = 1.06\ \text{mrad}, \qquad \text{mirror tilt } \alpha = \theta/2 = 0.53\ \text{mrad}"></div>
-    <div class="mean"><b>→ Meaning.</b> 0.5 mrad is 0.5 mm off at 1 m. So counting fringes tells you how far the alignment is off. The goal is zero fringes: then the PZT (a part that pushes the mirror by nanometres with a voltage, §7) or a vibration changes the brightness of the whole beam together. The lab uses this gauge (chapter 3 §12).</div>
+    <div class="mean"><b>→ Meaning.</b> 0.5 mrad is 0.5 mm off at 1 m. So counting fringes tells you how far the alignment is off. The goal is zero fringes: then the PZT (a part that pushes the mirror by nanometres with a voltage, §7) or a vibration changes the brightness of the whole beam together.</div>
   </div>
   <p class="key"><b>One line to remember.</b> Number of fringes ≈ 2wθ/λ. Zero fringes = both beams in the same direction (whether they are in the same place is checked by overlapping the two spots on a card).</p>
 </section>
@@ -311,9 +311,9 @@
   <div class="eq" data-tex="\Cr{\Delta\nu} = \frac{c}{2nL} \qquad\Rightarrow\qquad \Cg{\Delta z} = \frac{c}{2\,\Cr{\Delta\nu}} = nL = \frac{\lambda^2}{2\,\Delta\lambda}"></div>
   <ul class="legend"><li><b class="c-fa">Δν</b> mode spacing</li><li><b class="c-ok">Δz</b> mirror travel between revivals</li></ul>
   <div class="calc">
-    <p class="h">EXAMPLE: a green pointer whose modes are 0.14 nm apart (the value measured in chapter 5)</p>
+    <p class="h">EXAMPLE: a green pointer whose modes are 0.14 nm apart (example value)</p>
     <div class="eq" data-tex="\Cg{\Delta z} = \frac{(532\ \text{nm})^2}{2\times0.14\ \text{nm}} = 1.01\ \text{mm}, \qquad \Cr{\Delta\nu} = \frac{c\,\Delta\lambda}{\lambda^2} = 148\ \text{GHz}"></div>
-    <div class="mean"><b>→ Meaning.</b> Move the mirror about 1 mm and the fringes sharpen again. For a violet diode laser (n ≈ 2.5, L ≈ 0.5 mm), Δz = nL ≈ 1.25 mm (Δν = 120 GHz). Chapter 5 measures this Δλ directly with a spectrometer. The lab measures this (chapter 3 §12).</div>
+    <div class="mean"><b>→ Meaning.</b> Move the mirror about 1 mm and the fringes sharpen again. For a violet diode laser (n ≈ 2.5, L ≈ 0.5 mm), Δz = nL ≈ 1.25 mm (Δν = 120 GHz). Chapter 5 measures this Δλ directly with a spectrometer.</div>
   </div>
   <p class="key"><b>One line to remember.</b> Mirror travel between fringe revivals = λ²/(2Δλ) = the optical length of the laser cavity.</p>
 </section>
@@ -378,7 +378,7 @@
     <li>A PZT shakes the mirror at 100 Hz with β = 2.8 rad around the middle of a fringe (φ₀ = 90°). A frequency analysis of the detector signal shows a 300 Hz component about two thirds as large as the 100 Hz one. Explain this with the formulas in §7. Why is there no 200 Hz component?</li>
     <li>At 532 nm a PZT shakes the mirror by ±100 nm (β = 2.36 rad). What would the signal look like if you doubled the PZT voltage?</li>
     <li>At maximum output, what is the second output (toward the laser) doing? Where is the energy?</li>
-    <li>If you measure the revival spacing in the lab, find this green laser's cavity optical length and Δλ from it. Compare with the Δλ measured with the spectrometer in chapter 5 (0.14 nm).</li>
+    <li>If you measure the revival spacing by moving the mirror, find this green laser's cavity optical length and Δλ from it. Compare with the Δλ of the §6 example (0.14 nm, which chapter 5 measures with a spectrometer).</li>
     <li>Blocking one arm gave 30% of the maximum instead of 25%. Show that no split ratio of the beam splitter can explain this (§4). With equal arms, what overlap γ would explain it; with perfect overlap, what power ratio P<sub>2</sub>/P<sub>1</sub>? How does blocking the other arm tell the two apart?</li>
     <li>(Preview of chapter 3) If photons enter a Michelson set to dark at the detector at 10⁵ per second, what happens to the detector count rate when you block one arm? Which path did the photons take?</li>
   </ol>

@@ -66,7 +66,7 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
   for (; size > 8; size -= 0.5) { ctx.font = (o.w || "400") + " " + size + "px " + (o.mono ? FM : FS); if (ctx.measureText(s).width <= maxW) break; }
   ctx.restore(); txt(ctx, s, x, y, { ...o, size });
 }
-/* ───────────── 2절: orbital 배치 → NV level → 전이 한 바퀴 (Teaching msgs 1000, 1001, 2026-12-24) ─────────────
+/* ───────────── 2절: orbital 배치 → NV level → 전이 한 바퀴 ─────────────
    왼쪽 = 전자 배치, 오른쪽 = 그 배치가 만드는 level. 5단계는 사다리 전체에서 점 하나가 빛의 길을 돈다
    §2: orbital configuration → NV levels → one optical cycle. Left = electron configuration, right = the levels it makes; step 5 runs a dot round the light cycle on the full ladder */
 (function () {

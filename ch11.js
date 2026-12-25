@@ -20,7 +20,7 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
 /* ───────────── 2절: BB84 한 줄씩 / §2 BB84 clock by clock ───────────── */
 (function () {
   const S = { eve: false, seed: 11 };
-  const st = (basis, bit) => (basis === 0 ? (bit ? "H" : "V") : (bit ? "D" : "A"));   // 강의 code 규칙 / course code rule
+  const st = (basis, bit) => (basis === 0 ? (bit ? "H" : "V") : (bit ? "D" : "A"));   // 이 장의 bit 규칙 (H, D = 1) / this chapter's bit rule (H, D = 1)
   function run(n, seed, eve) {
     const r = makeRng(seed), out = [];
     for (let i = 0; i < n; i++) {
@@ -408,8 +408,8 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     const P = panels(w, h, 2, 24, 240);
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 62, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 1], [0, 0.3], { xt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), yt: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3].map(v => [v, pct(v, 0)]), xlabel: tr("가로챈 비율 f", "fraction intercepted f"), ylabel: "QBER" });
-      /* 13% = 수업 경보 (회색 점선), 11% = 보안 한계 (빨간 점선): 12장 그림과 같은 색 / 13% course alarm grey dotted, 11% security limit red dashed: same colours as chapter 12 */
-      line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.muted, 1.3, [2, 3]); txt(ctx, tr("수업 경보 13%", "course alarm 13%"), box.l + box.w - 4, Y(0.13) - 5, { color: c.muted, size: 10, align: "right" });
+      /* 13% = 경보선 예 (회색 점선), 11% = 보안 한계 (빨간 점선): 12장 그림과 같은 색 / 13% example alarm line grey dotted, 11% security limit red dashed: same colours as chapter 12 */
+      line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.muted, 1.3, [2, 3]); txt(ctx, tr("경보선 13% (예)", "alarm line 13% (example)"), box.l + box.w - 4, Y(0.13) - 5, { color: c.muted, size: 10, align: "right" });
       line(ctx, [[box.l, Y(0.11)], [box.l + box.w, Y(0.11)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("보안 한계 11%", "security limit 11%"), box.l + box.w - 4, Y(0.11) + 13, { color: c.fa, size: 10, align: "right", w: "600" });
       badge(ctx, box.l + 14, Y(0.12), 5, c);
       line(ctx, [[X(0), Y(0)], [X(1), Y(0.25)]], c.ink, 2.2);

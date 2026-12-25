@@ -50,7 +50,7 @@
     <li>그래서 qubit을 microwave cavity (f<sub>0</sub> ≈ 4 GHz) 안에 둔다. qubit 상태에 따라 cavity resonance가 f<sub>0</sub> + χ (|g⟩, 파랑) 또는 f<sub>0</sub> − χ (|e⟩, 빨강)에 있다 (그림 아래 왼쪽).</li>
     <li>VNA source가 고정된 probe frequency 하나의 tone (보라)을 cavity로 보낸다.</li>
     <li>두 상태는 서로 다른 파를 내보낸다: amplitude (화살의 길이)도 phase (화살의 각)도 다르다 (그림 아래 오른쪽). VNA receiver가 둘 다 측정한다.</li>
-    <li>실험 (15절)에서는 qubit 대신 plastic sample이나 금속 screw가 cavity frequency를 옮긴다.</li>
+    <li>qubit 대신 plastic sample이나 금속 screw도 cavity frequency를 옮긴다 (11절).</li>
   </ol></div>
   <div class="stage mapstage short">
     <svg data-fig="c14s1" viewBox="0 0 780 376" role="img" aria-label="이 그림의 번호는 위 글의 1–5와 같다. 위: VNA source가 고정된 frequency f의 tone (보라)을 qubit이 든 cavity로 보내고, 나온 파를 VNA receiver가 받는다. 아래 왼쪽: cavity resonance가 qubit 상태에 따라 f₀ + χ (|g⟩, 파랑) 또는 f₀ − χ (|e⟩, 빨강)에 있고, 보라 점선이 probe frequency다. 아래 오른쪽: 두 상태가 IQ 평면에 길이와 각이 다른 화살 둘을 준다" style="font-family: var(--sans);">
@@ -87,7 +87,7 @@
       <path d="M470.0 284.0L553.9 242.1" stroke="var(--sig)" stroke-width="2.2" fill="none"/><path d="M559.6 239.2L554.5 245.4L551.6 239.5z" fill="var(--sig)"/><text x="567.6" y="233.2" font-size="11.5" fill="var(--sig)" text-anchor="start" font-weight="700">|g⟩</text>
       <path d="M470.0 284.0L501.0 330.4" stroke="var(--fa)" stroke-width="2.2" fill="none"/><path d="M504.5 335.8L497.7 331.5L503.2 327.9z" fill="var(--fa)"/><text x="512.5146788762365" y="349.77201831435474" font-size="11.5" fill="var(--fa)" text-anchor="start" font-weight="700">|e⟩</text>
       <text x="632" y="262" font-size="10.5" fill="var(--ink)" text-anchor="start">길이 = amplitude</text><text x="632" y="278" font-size="10.5" fill="var(--ink)" text-anchor="start">각 = phase</text><text x="632" y="330" font-size="9.5" fill="var(--muted)" text-anchor="start">모양만 (눈금 아님)</text>
-      <circle cx="28" cy="364" r="8.5" fill="var(--sig)"/><text x="28" y="367.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="42" y="368" font-size="10.5" fill="var(--muted)" text-anchor="start">실험 (15절): qubit 대신 plastic sample이나 screw가 f<tspan font-size="0.75em" dy="3">0</tspan><tspan dy="-3">를 옮긴다</tspan></text>
+      <circle cx="28" cy="364" r="8.5" fill="var(--sig)"/><text x="28" y="367.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="42" y="368" font-size="10.5" fill="var(--muted)" text-anchor="start">qubit 대신 plastic sample이나 screw도 f<tspan font-size="0.75em" dy="3">0</tspan><tspan dy="-3">를 옮긴다 (11절)</tspan></text>
       </svg>
   </div>
   <p class="key"><b>기억할 한 줄.</b> qubit 상태 → cavity frequency ±χ → 지나온 microwave의 amplitude와 phase.</p>
@@ -175,7 +175,7 @@
   <div class="calc">
     <p class="h">예제: power는 어디로 가나</p>
     <div class="eq" data-tex="|S_{21}| = 0.80\ (-1.9 \text{ dB}),\ |S_{11}| = 0.50\ (-6.0 \text{ dB}) \;\Rightarrow\; \text{loss} = 1 - 0.25 - 0.64 = 0.11"></div>
-    <div class="mean"><b>→ 뜻.</b> power의 64%가 지나가고 25%가 되돌아오며, 남은 11%는 장치 안에서 흡수되거나 복사된다. dB 값은 이렇게 더할 수 없다: 먼저 |S|²로 바꾼다. 실험에서는 실제 cavity의 이 몫을 측정한다 (15절).</div>
+    <div class="mean"><b>→ 뜻.</b> power의 64%가 지나가고 25%가 되돌아오며, 남은 11%는 장치 안에서 흡수되거나 복사된다. dB 값은 이렇게 더할 수 없다: 먼저 |S|²로 바꾼다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> b = S a. S<sub>11</sub> 반사, S<sub>21</sub> 투과, 둘 다 복소수; |S<sub>11</sub>|² + |S<sub>21</sub>|² ≤ 1.</p>
 </section>
@@ -214,7 +214,7 @@
     </div>
     <canvas id="cvNa" aria-label="이 그림의 번호는 위 글의 1–5와 같다. 왼쪽: coupler와 receiver 넷이 있는 2-port VNA 구성도와 움직이는 파. 오른쪽 위: receiver의 IF 신호. 오른쪽 아래: receiver마다 X + iY 화살, 그리고 S11, S21을 주는 비"></canvas>
     <div class="read" id="rNa" aria-live="polite"></div>
-    <p class="note">MODEL: overcoupled 2-port cavity (15절의 screw 없는 cavity 1에서 맞춘 값); IF는 느리게 그렸다.</p>
+    <p class="note">MODEL, 예시 값: overcoupled 2-port cavity (f<sub>0</sub> = 4000 MHz, Q<sub>L</sub> = 110, κ<sub>1</sub>/κ = 0.27, κ<sub>2</sub>/κ = 0.66); IF는 느리게 그렸다.</p>
   </div>
   <p class="key"><b>기억할 한 줄.</b> VNA는 비를 측정한다: S<sub>11</sub> = b<sub>1</sub>/a<sub>1</sub>, S<sub>21</sub> = b<sub>2</sub>/a<sub>1</sub>, 각각 IF로 내린 뒤 X + iY로 읽는다. directional coupler가 복사본을 댄다 (16 dB coupler: 2.5%, 10 dB coupler: 10%).</p>
 </section>
@@ -264,7 +264,7 @@
   <div class="calc">
     <p class="h">예제: cable 1 m와 loss가 있는 error box 둘이 보정 전 측정에 하는 일</p>
     <div class="eq" data-tex="\begin{gathered} \tau = \frac{1.0\ \text{m}}{0.70\,c} = 4.77\ \text{ns} \;\Rightarrow\; \frac{d\phi}{df} = -360^\circ\,\tau = -1.72^\circ/\text{MHz}, \quad \frac{1}{\tau} = 210\ \text{MHz마다 한 바퀴} \\ \text{error box마다 } -6\ \text{dB}: \ |S_{21}|_{\text{보정 전, dB}} = |S_{21}|_{\text{dB}} - 12\ \text{dB} \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> cable 안의 파는 c/√ε<sub>r</sub> ≈ 0.70c로 간다 (PTFE, ε<sub>r</sub> ≈ 2). cavity는 resonance를 지나며 phase를 180°만 돌리지만, S<sub>21</sub>이 지나는 cable 1 m는 보정 전 phase를 210 MHz마다 360°씩 돌린다 (반사 S<sub>11</sub>은 cable을 왕복하므로 두 배 빨리 돈다). 그래서 보정 전 phase는 대부분 장비의 것이다. 투과 경로는 error box 둘을 모두 지나므로 두 loss가 더해진다. calibration이 지연과 loss를 모두 없앤다. cable을 구부리거나 옮기면 그것이 바뀌므로 calibration을 다시 해야 한다. 실험에서는 측정할 때마다 먼저 이렇게 calibration한다 (15절).</div>
+    <div class="mean"><b>→ 뜻.</b> cable 안의 파는 c/√ε<sub>r</sub> ≈ 0.70c로 간다 (PTFE, ε<sub>r</sub> ≈ 2). cavity는 resonance를 지나며 phase를 180°만 돌리지만, S<sub>21</sub>이 지나는 cable 1 m는 보정 전 phase를 210 MHz마다 360°씩 돌린다 (반사 S<sub>11</sub>은 cable을 왕복하므로 두 배 빨리 돈다). 그래서 보정 전 phase는 대부분 장비의 것이다. 투과 경로는 error box 둘을 모두 지나므로 두 loss가 더해진다. calibration이 지연과 loss를 모두 없앤다. cable을 구부리거나 옮기면 그것이 바뀌므로 calibration을 다시 해야 한다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> SOLT: port마다 아는 반사 셋 + thru → error box → 참 S.</p>
 </section>
@@ -429,7 +429,7 @@
   <div class="calc">
     <p class="h">예제: f<sub>0</sub> = 4000 MHz, Q<sub>L</sub> = 400</p>
     <div class="eq" data-tex="\begin{gathered} \text{FWHM} = \frac{4000}{400} = 10.0\ \text{MHz}, \qquad f_0 \pm 5\ \text{MHz}:\ \frac{|S_{21}|}{A} = \frac{1}{\sqrt2} = 0.707,\ \ \text{phase } \mp 45^\circ \\ \frac{2\pi}{Q_L} = 1.57\%\ \text{: 주기마다 잃는 저장 에너지의 몫}, \qquad \text{4 GHz의 } \lambda/4 \text{ 기둥: } \frac{c}{4f} = 18.74\ \text{mm} \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> power가 peak의 절반인 곳 (|S<sub>21</sub>|² = A²/2)은 f<sub>0</sub>에서 line width의 절반만큼 떨어진 곳이다. 그곳에서 phase는 45° 돌았고, 점은 원의 맨 위나 맨 아래에 있다. 실제 기둥은 끝의 capacitance 때문에 보통 c/4f보다 짧다 (11절). 실험에서는 측정한 resonance를 이렇게 맞춘다 (15절).</div>
+    <div class="mean"><b>→ 뜻.</b> power가 peak의 절반인 곳 (|S<sub>21</sub>|² = A²/2)은 f<sub>0</sub>에서 line width의 절반만큼 떨어진 곳이다. 그곳에서 phase는 45° 돌았고, 점은 원의 맨 위나 맨 아래에 있다. 실제 기둥은 끝의 capacitance 때문에 보통 c/4f보다 짧다 (11절).</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> Lorentzian 크기, 180° phase 회전, IQ의 원: Q<sub>L</sub> = f<sub>0</sub>/FWHM.</p>
 </section>
@@ -453,7 +453,7 @@
   <div class="calc">
     <p class="h">예제: 같은 벽 (Q<sub>i</sub> = 2000), 다른 port 둘</p>
     <div class="eq" data-tex="\begin{gathered} Q_{e1} = Q_{e2} = 1000:\quad Q_L = 400,\ \ \kappa_1 : \kappa_2 : \kappa_i = 0.40 : 0.40 : 0.20 \\ \Rightarrow\; |S_{21}| = 0.80\ (-1.9\ \text{dB}),\ |S_{11}| = |S_{22}| = 0.20 \\[6pt] Q_{e1} = Q_{e2} = 10000:\quad Q_L = 1429,\ \ \kappa_1 : \kappa_2 : \kappa_i = 0.14 : 0.14 : 0.71 \\ \Rightarrow\; |S_{21}| = 0.29\ (-10.9\ \text{dB}),\ |S_{11}| = |S_{22}| = 0.71 \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 벽은 같은데 첫 cavity의 선이 3.6배 넓다: port가 벽보다 더 많이 새므로 (overcoupled) 투과가 크다. 둘째는 undercoupled다: 선이 좁고 투과가 약하다. line width만으로는 벽 loss와 port 누출을 구별할 수 없고, resonance에서의 크기 셋은 구별한다. 실험에서는 실제 cavity에서 이것을 나눈다 (15절).</div>
+    <div class="mean"><b>→ 뜻.</b> 벽은 같은데 첫 cavity의 선이 3.6배 넓다: port가 벽보다 더 많이 새므로 (overcoupled) 투과가 크다. 둘째는 undercoupled다: 선이 좁고 투과가 약하다. line width만으로는 벽 loss와 port 누출을 구별할 수 없고, resonance에서의 크기 셋은 구별한다.</div>
   </div>
 <div class="say"><p><b>같은 몫이 complex plane에서 곡선의 모양을 정한다 (f<sub>0</sub> 근처에서 둘 다 원, 9절)</b></p><ol class="plain" start="4">
     <li>S<sub>21</sub> (초록)은 원점에서 시작하는 원이고 지름이 2√(κ<sub>1</sub>κ<sub>2</sub>)/κ다.</li>
@@ -525,7 +525,7 @@
   <div class="eq" data-tex="\frac{\Delta f}{f_0} \approx -\frac{\varepsilon_r - 1}{2}\,\Cv{\eta}, \qquad \frac{1}{Q_i'} \approx \frac{1}{Q_i} + \Cv{\eta}\,\varepsilon_r \tan\delta \quad (E\text{-field 안의 작은 sample})"></div>
 <div class="say"><p><b>electric field가 센 곳의 dielectric은 capacitance를 늘려 frequency를 낮추고, 흡수하면 Q<sub>i</sub>도 낮춘다</b></p><ul class="plain">
     <li>이동량은 sample이 장 에너지의 얼마 (filling factor η)를 차지하는지 알려 준다 (위 식).</li>
-    <li>금속 screw를 기둥 쪽으로 밀어도 좁은 틈에 장이 모여 capacitance가 늘고 frequency가 크게 내려가며 loss도 는다 (15절의 cavity 2: Q<sub>i</sub> 약 1390 → 815).</li>
+    <li>금속 screw를 기둥 쪽으로 밀어도 좁은 틈에 장이 모여 capacitance가 늘고 frequency가 크게 내려가며 loss도 는다 (예시 값: Q<sub>i</sub> 약 1400 → 800).</li>
   </ul></div>
   <div class="calc">
     <p class="h">예제: 같은 −50 MHz 이동을 filling factor로 (ε<sub>r</sub> = 2.5)</p>
@@ -537,7 +537,7 @@
   <div class="calc">
     <p class="h">예제: Q<sub>i</sub> = 2000인 벽에 같은 −50 MHz sample (ε<sub>r</sub> = 2.5, η = 1.67%)</p>
     <div class="eq" data-tex="\begin{gathered} \tan\delta = 0.001:\quad \Delta(1/Q_i) = 0.0167 \times 2.5 \times 0.001 = 4.17\times10^{-5} \;\Rightarrow\; Q_i' = 1846 \\ \tan\delta = 0.01:\quad \Delta(1/Q_i) = 4.17\times10^{-4} \;\Rightarrow\; Q_i' = 1091 \\ \frac{\Delta(1/Q_i)}{|\Delta f|/f_0} = \frac{4.17\times10^{-4}}{0.0125} = 0.0333 = \frac{2 \times 2.5 \times 0.01}{1.5} \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> cavity를 똑같이 50 MHz 옮기는 sample 둘도 Q<sub>i</sub>는 아주 다르게 낮출 수 있다: loss가 작은 plastic (tan δ = 0.001)은 8%, loss가 큰 것 (tan δ = 0.01)은 45%. sample 여러 개의 frequency 이동을 더해진 loss Δ(1/Q<sub>i</sub>)에 대해 그리면, 크기와 위치를 몰라도 물질별로 나뉜다. 실험에서는 실제 sample의 이동과 loss를 측정한다 (15절).</div>
+    <div class="mean"><b>→ 뜻.</b> cavity를 똑같이 50 MHz 옮기는 sample 둘도 Q<sub>i</sub>는 아주 다르게 낮출 수 있다: loss가 작은 plastic (tan δ = 0.001)은 8%, loss가 큰 것 (tan δ = 0.01)은 45%. sample 여러 개의 frequency 이동을 더해진 loss Δ(1/Q<sub>i</sub>)에 대해 그리면, 크기와 위치를 몰라도 물질별로 나뉜다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> cavity는 단락된 coax line에 끝 capacitance가 붙은 것이다; f<sub>0</sub> 근처에서 병렬 LC (C<sub>eq</sub>, L<sub>eq</sub>)이고, sample은 ΔC = C<sub>eq</sub>[(f<sub>0</sub>/f)<sup>2</sup> − 1] ≈ (ε<sub>r</sub> − 1)ηC<sub>eq</sub>를 더한다; loss가 있는 sample은 Q<sub>i</sub>도 낮추고, 더해진 loss와 이동의 비가 그 tan δ를 준다.</p>
 </section>

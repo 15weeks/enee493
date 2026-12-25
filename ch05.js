@@ -1,11 +1,11 @@
 /* 5장 Spectrometer 그림 (한·영 두 page가 같이 쓴다). assets/qlfig.js 다음에 읽는다
    Chapter 5 Spectrometer figures (shared by both languages). Load after assets/qlfig.js
    색 하나에 뜻 하나 (장 전체): 빛의 색 (wlColor) = 그 wavelength의 빛·mode, 검정 = 들어오는 빛·합 신호, 회색 = gain·m = 0·옛 자리,
-   빨강 = 경로 차·loss·threshold·slit image 폭 w, 파랑 = 맞춘 직선·Δλ·ΔX·envelope F(t), 주황 = 측정한 peak·늦은 사본·되살아나는 거리,
+   빨강 = 경로 차·loss·threshold·slit image 폭 w, 파랑 = 맞춘 직선·Δλ·ΔX·envelope F(t), 주황 = peak (3절 예시 값, 11절 실제 spectrum)·늦은 사본·되살아나는 거리,
    초록 (ok) = visibility. 파란 원 번호 = 글의 번호
    One meaning per colour (whole chapter): the light's colour (wlColor) = light or modes of that wavelength, black = incoming light or summed signal,
    grey = gain, m = 0 or old places, red = path difference, loss, threshold, slit-image width w, blue = fitted line, Δλ, ΔX, envelope F(t),
-   orange = measured peaks, delayed copy, revival distance, green (ok) = visibility. Blue numbered circles = the numbers in the text */
+   orange = peaks (§3 example values, §11 real spectrum), delayed copy, revival distance, green (ok) = visibility. Blue numbered circles = the numbers in the text */
 "use strict";
 const D5 = CH05_DATA.sets;
 
@@ -265,9 +265,9 @@ function fitFig(o) {
     line(ctx, [[g1.X(-0.3), g1.Y(L(-0.3))], [g1.X(qm + 0.3), g1.Y(L(qm + 0.3))]], c.sig, 1.8);
     if (S.as === "gap") o.MISS.forEach(q => dot(ctx, g1.X(q), g1.Y(L(q)), 4.5, c.bg, c.muted));
     F.q.forEach((q, i) => dot(ctx, g1.X(q), g1.Y(F.y[i]), 5, c.miss, c.ink));
-    /* 1 측정한 peak, 2 빠진 mode, 3 기울기 = Δλ / 1 measured peaks, 2 missing modes, 3 slope = Δλ */
-    tag(ctx, c, b1.l + 8, b1.t + 16, 1, tr("측정한 peak (주황 점)", "measured peaks (orange dots)"), { color: c.miss });
-    if (S.as === "gap") tag(ctx, c, b1.l + b1.w - 4, b1.t + b1.h - 8, 2, tr(`빠진 mode q = ${o.MISS.join(", ")} (속 빈 원)`, `missing modes q = ${o.MISS.join(", ")} (hollow circles)`), { color: c.muted, align: "right" });
+    /* 1 예시 peak, 2 빠진 mode, 3 기울기 = Δλ / 1 example peaks, 2 missing modes, 3 slope = Δλ */
+    tag(ctx, c, b1.l + 8, b1.t + 16, 1, tr("예시 peak (주황 점)", "example peaks (orange dots)"), { color: c.miss });
+    if (S.as === "gap") tag(ctx, c, b1.l + b1.w - 4, b1.t + b1.h - 8, 2, tr(`빠진 mode q = ${o.MISS.join(", ")} (속 빈 원)`, (o.MISS.length > 1 ? `missing modes q = ${o.MISS.join(", ")} (hollow circles)` : `missing mode q = ${o.MISS[0]} (hollow circle)`)), { color: c.muted, align: "right" });
     tag(ctx, c, b1.l + b1.w, b1.t - 6, 3, tr(`파란 직선의 기울기 Δλ = ${F.sl.toFixed(4)} nm/mode`, `slope of the blue line Δλ = ${F.sl.toFixed(4)} nm/mode`), { color: c.sig, align: "right" });
     const rm = Math.max(10, F.mx * 1e3 * 1.25);
     const g2 = axes(ctx, c, b2, [-0.5, qm + 0.5], [-rm, rm], { xt: Array.from({ length: qm + 1 }, (_, v) => [v, String(v)]), yt: [[-rm, (-rm).toFixed(0)], [0, "0"], [rm, rm.toFixed(0)]], xlabel: tr("mode 번호 q", "mode number q") });
@@ -278,15 +278,16 @@ function fitFig(o) {
   function upd() {
     const F = fit(), qs = o.Q.gap.join(", "), ms = o.MISS.join(", "), n1 = o.Q.seq.length - 1;
     $(o.read).textContent = S.as === "gap"
-      ? tr(`q = ${qs}: Δλ = ${F.sl.toFixed(4)} ± ${F.se.toFixed(4)} nm/mode, 가장 큰 |residual| = ${(F.mx * 1e3).toFixed(1)} pm → 등간격인 빗 하나. 빈 mode: q = ${ms}.`, `q = ${qs}: Δλ = ${F.sl.toFixed(4)} ± ${F.se.toFixed(4)} nm/mode, largest |residual| = ${(F.mx * 1e3).toFixed(1)} pm → one evenly spaced comb. Missing modes: q = ${ms}.`)
+      ? tr(`q = ${qs}: Δλ = ${F.sl.toFixed(4)} ± ${F.se.toFixed(4)} nm/mode, 가장 큰 |residual| = ${(F.mx * 1e3).toFixed(1)} pm → 등간격인 빗 하나. 빈 mode: q = ${ms}.`, `q = ${qs}: Δλ = ${F.sl.toFixed(4)} ± ${F.se.toFixed(4)} nm/mode, largest |residual| = ${(F.mx * 1e3).toFixed(1)} pm → one evenly spaced comb. ${o.MISS.length > 1 ? "Missing modes" : "Missing mode"}: q = ${ms}.`)
       : tr(`q = 0–${n1}: 기울기 ${F.sl.toFixed(3)} nm/mode, residual 최대 ${(F.mx * 1e3).toFixed(0)} pm → 직선에 맞지 않는다. 이 번호 매기기는 틀렸다.`, `q = 0–${n1}: slope ${F.sl.toFixed(3)} nm/mode, residuals up to ${(F.mx * 1e3).toFixed(0)} pm → no straight line: this numbering is wrong.`);
     paint(f);
   }
   bindSeg(o.seg, v => { S.as = v; upd(); });
   upd();
 }
-/* 이론: 교과서 예 peak 6개 (tools/ch05_theory_numbers.py) / theory: six textbook peaks */
-fitFig({ cv: "cv3m", read: "r3m", seg: "g3m", lams: () => [531.303, 531.438, 531.581, 531.856, 532.002, 532.420], Q: { gap: [0, 1, 2, 4, 5, 8], seq: [0, 1, 2, 3, 4, 5] }, MISS: [3, 6, 7], qmax: 8 });
+/* 이론: 예시 peak 6개, 0.140 nm 빗에서 mode 4가 빠짐 (예시 값, tools/ch05_theory_numbers.py)
+   theory: six example peaks, a 0.140 nm comb with mode 4 missing (example values) */
+fitFig({ cv: "cv3m", read: "r3m", seg: "g3m", lams: () => [531.300, 531.442, 531.578, 531.721, 532.002, 532.139], Q: { gap: [0, 1, 2, 3, 5, 6], seq: [0, 1, 2, 3, 4, 5] }, MISS: [4], qmax: 6 });
 
 /* ───────────── 4절: cavity mode와 gain, 글의 1–4 = 그림의 번호. 왼쪽 = cavity, 오른쪽 위 = gain과 loss, 아래 = 출력 spectrum
    §4 cavity modes and gain, items 1–4 = badges. Left = the cavity, right top = gain and loss, bottom = output spectrum ───────────── */

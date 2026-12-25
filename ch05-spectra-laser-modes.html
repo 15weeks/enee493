@@ -150,7 +150,7 @@
       <text x="16" y="292" font-size="10.5" fill="var(--muted)" text-anchor="start">Readout = the wavelength that reaches the exit centre in first order (m = 1). 405 nm in second order appears near readout 810 (§1).</text>
       </svg>
   </div>
-  <p class="say">The readout is marked for first order, so a 405 nm line viewed in second order (m = 2) appears near readout 810 (= 2 × 405) (§1: 405 nm in second order leaves at the same angle as 810 nm in first). The lab puts a digital microscope at the exit (§11).</p>
+  <p class="say">The readout is marked for first order, so a 405 nm line viewed in second order (m = 2) appears near readout 810 (= 2 × 405) (§1: 405 nm in second order leaves at the same angle as 810 nm in first).</p>
   <p class="key"><b>One line to remember.</b> Grating angle = readout. The exit camera shows the nearby spectrum in pixels. Turning pixels into nm is the calibration.</p>
 </section>
 
@@ -221,28 +221,28 @@
     <div class="mean"><b>→ Meaning.</b> With peaks at 736, 750 and 764 px, the 14 px gap between neighbours = 0.14 nm. D depends on the camera's magnification, so it must be measured again whenever the camera is moved or refocused.</div>
   </div>
   <div class="say"><p><b>A laser's peaks form a comb with one spacing Δλ. Number them with gaps for the missing modes and they lie on one straight line</b> (figure below: its numbers are the numbers of this list)</p><ol class="plain">
-    <li>Six measured peaks: 531.303 … 532.420 nm (the orange dots).</li>
-    <li>Weak modes can be missing. Divide each gap by the smallest gap and round: q = 3, 6, 7 are empty (the hollow circles).</li>
-    <li>The slope of the least-squares line through the points (q, λ<sub>q</sub>) = the mode spacing Δλ = 0.1399 nm (the blue line).</li>
-    <li>If every point is within 4 pm of the line (the residual), the spacing is even (the red bars at the bottom).</li>
+    <li>For example, six peaks at 531.300 … 532.139 nm (example values, the orange dots).</li>
+    <li>Weak modes can be missing. Divide each gap by the smallest gap and round: q = 4 is empty (the hollow circle).</li>
+    <li>The slope of the least-squares line through the points (q, λ<sub>q</sub>) = the mode spacing Δλ = 0.1400 nm (the blue line).</li>
+    <li>If every point is within 3 pm of the line (the residual), the spacing is even (the red bars at the bottom).</li>
   </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>Top = peak wavelength against mode number q (orange = measured peaks, hollow circles = missing modes, blue = least-squares line). Bottom = how far each peak lies from the line (red, pm).</p><ol class="try"><li><b>mode numbers</b>: with '0, 1, 2, 4, 5, 8' the residuals are a few picometres. Switch to '0–5 (no gaps)': no straight line fits and the residuals grow to about 0.1 nm.</li></ol></div>
-    <div class="ctl"><div class="seg" id="g3m"><span>mode numbers</span><button type="button" data-v="gap" aria-pressed="true">0, 1, 2, 4, 5, 8 (missing modes)</button><button type="button" data-v="seq" aria-pressed="false">0–5 (no gaps)</button></div></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>Top = peak wavelength against mode number q (orange = example peaks, hollow circles = missing modes, blue = least-squares line). Bottom = how far each peak lies from the line (red, pm).</p><ol class="try"><li><b>mode numbers</b>: with '0, 1, 2, 3, 5, 6' the residuals stay within 3 pm. Switch to '0–5 (no gaps)': no straight line fits and the residuals grow to about 0.06 nm.</li></ol></div>
+    <div class="ctl"><div class="seg" id="g3m"><span>mode numbers</span><button type="button" data-v="gap" aria-pressed="true">0, 1, 2, 3, 5, 6 (missing modes)</button><button type="button" data-v="seq" aria-pressed="false">0–5 (no gaps)</button></div></div>
     <canvas id="cv3m" aria-label="The numbers match items 1–4 above. Top: six example peak wavelengths (orange) against their mode numbers with the least-squares line (blue), missing modes as hollow circles. Bottom: the residuals in picometres (red)"></canvas>
     <div class="read" id="r3m" aria-live="polite"></div>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE: are six peaks one evenly spaced comb? (§9 Q3)</p>
-    <div class="eq" data-tex="\begin{gathered} \lambda_q = \lambda_0 + q\,\Cb{\Delta\lambda}, \qquad \Cb{\Delta\lambda} = \frac{\sum (q - \bar q)(\lambda_q - \bar\lambda)}{\sum (q - \bar q)^2}\ \ (\text{least squares}) \\ \text{peaks } 531.303,\ 531.438,\ 531.581,\ 531.856,\ 532.002,\ 532.420\ \text{nm}:\ \text{gaps } 0.135,\ 0.143,\ 0.275,\ 0.146,\ 0.418\ \text{nm} \\ q = 0, 1, 2, 4, 5, 8 \;\Rightarrow\; \Cb{\Delta\lambda} = 0.1399 \pm 0.0004\ \text{nm},\ \ |\text{residual}| \le 0.0039\ \text{nm} \\ q = 0, 1, \dots, 5\ (\text{no gaps}) \;\Rightarrow\; \Delta\lambda = 0.22\ \text{nm},\ \ |\text{residual}|\ \text{up to}\ 0.11\ \text{nm} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Laser light consists of several wavelengths with the same spacing Δλ (modes, §4), and weak modes can be missing. So give each peak an integer mode number and leave gaps for the missing ones. Rule: divide each gap by the smallest gap and round (0.275/0.14 ≈ 2, 0.418/0.14 ≈ 3, so q = 3, 6, 7 are empty). A straight line through the points (q, λ) then fits to within 4 pm, which shows the spacing is even; its slope is the mode spacing. Numbering the peaks without gaps leaves residuals about 30 times larger.</div>
+    <div class="eq" data-tex="\begin{gathered} \lambda_q = \lambda_0 + q\,\Cb{\Delta\lambda}, \qquad \Cb{\Delta\lambda} = \frac{\sum (q - \bar q)(\lambda_q - \bar\lambda)}{\sum (q - \bar q)^2}\ \ (\text{least squares}) \\ \text{example peaks } 531.300,\ 531.442,\ 531.578,\ 531.721,\ 532.002,\ 532.139\ \text{nm} \\ \text{neighbour gaps } 0.142,\ 0.136,\ 0.143,\ 0.281,\ 0.137\ \text{nm} \\ q = 0, 1, 2, 3, 5, 6 \;\Rightarrow\; \Cb{\Delta\lambda} = 0.1400 \pm 0.0004\ \text{nm},\ \ |\text{residual}| \le 0.0024\ \text{nm} \\ q = 0, 1, \dots, 5\ (\text{no gaps}) \;\Rightarrow\; \Delta\lambda = 0.17\ \text{nm},\ \ |\text{residual}|\ \text{up to}\ 0.06\ \text{nm} \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b> Laser light consists of several wavelengths with the same spacing Δλ (modes, §4), and weak modes can be missing. So give each peak an integer mode number and leave gaps for the missing ones. Rule: divide each gap by the smallest gap and round (0.281/0.136 ≈ 2, so q = 4 is empty; a gap k times the smallest leaves k − 1 modes empty). A straight line through the points (q, λ) then fits to within 3 pm, which shows the spacing is even; its slope is the mode spacing. Numbering the peaks without gaps leaves residuals about 26 times larger.</div>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE: is D measured at readout 000 still right at readout 800?</p>
     <div class="eq" data-tex="\sin\theta = \frac{800\ \text{nm}}{2\times833\ \text{nm}} = 0.480 \;\Rightarrow\; \theta = 28.7^\circ, \qquad \frac{D(800)}{D(000)} = \frac{1}{\cos 28.7^\circ} = 1.14"></div>
-    <div class="mean"><b>→ Meaning.</b> At readout 000 the grating sits like a mirror; at readout 800 it is turned by θ = 28.7° and disperses. Because of §1's dθ/dλ ∝ 1/cos θ, the pixels per readout-nm grow by 1/cos θ = 1.14 (1.04–1.14 in an instrument with an angle between the entrance and exit arms). A D measured near the zeroth order therefore makes Δλ near readout 800 up to 14% too large. Measure D near the working readout when you can (800 → 801, following one line), always turning in the same direction because of backlash. Part B of §11 uses this.</div>
+    <div class="mean"><b>→ Meaning.</b> At readout 000 the grating sits like a mirror; at readout 800 it is turned by θ = 28.7° and disperses. Because of §1's dθ/dλ ∝ 1/cos θ, the pixels per readout-nm grow by 1/cos θ = 1.14 (1.04–1.14 in an instrument with an angle between the entrance and exit arms). A D measured near the zeroth order therefore makes Δλ near readout 800 up to 14% too large. Measure D near the working readout when you can (800 → 801, following one line), always turning in the same direction because of backlash.</div>
   </div>
-  <p class="key"><b>One line to remember.</b> λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D. D changes with the camera magnification and with the readout, so measure it on the day, near the working readout.</p>
+  <p class="key"><b>One line to remember.</b> λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D. D changes with the camera magnification and with the readout, so find it again whenever the camera is moved or refocused, near the working readout.</p>
 </section>
 
 <!-- 4 -->
@@ -277,7 +277,7 @@
     <div class="mean"><b>→ Meaning.</b> A 0.5 mm piece of semiconductor is the cavity; typical 405 nm GaN diode cavities are 400–600 µm long. Here n = 2.5 is an example value for the index that sets the mode spacing (see the group index below). Read backwards, a measured spacing gives the length, L = λ²/(2nΔλ). The same spacing ties to the chapter 2 revival spacing (chapter 2 §6): λ²/(2Δλ) = nL = 1.25 mm.</div>
   </div>
   <p class="say">Which n? When n changes with wavelength, as in GaN, the mode spacing contains the group index n<sub>g</sub> = n − λ dn/dλ instead of n (in GaN n<sub>g</sub> &gt; n). So what the spectrum gives for sure, without knowing the index, is n<sub>g</sub>L = λ²/(2Δλ), the same value the Michelson revival measures (§8). Dividing by n ≈ 2.5 gives an L that is a little too long.</p>
-  <p class="say">§5 follows the output power through threshold; the lab measures such a comb below and above threshold (§11).</p>
+  <p class="say">§5 follows the output power through threshold.</p>
   <p class="key"><b>One line to remember.</b> Δλ = λ²/(2nL). Below threshold: a broad comb; above: a few.</p>
 </section>
 
@@ -388,9 +388,9 @@
   <ul class="legend"><li><b>z</b> mirror displacement (path difference 2z)</li><li><b>4πz/λ<sub>k</sub></b> = 2π·2z/λ<sub>k</sub>: phase of the fringe made by mode k</li></ul>
   <p class="say">With all I equal this is the |phasor sum| / number of modes of chapter 2 §6: the chapter 2 §6 calculation done with a measured spectrum.</p>
   <div class="calc">
-    <p class="h">EXAMPLE: a green DPSS comb with mode spacing 0.14 nm</p>
+    <p class="h">EXAMPLE: the comb of a green DPSS pointer, mode spacing 0.14 nm (example value)</p>
     <div class="eq" data-tex="\Delta z = \frac{\lambda^2}{2\,\Delta\lambda} = \frac{(532\ \text{nm})^2}{2\times0.14\ \text{nm}} = 1.01\ \text{mm}"></div>
-    <div class="mean"><b>→ Meaning.</b> Move the Michelson mirror by about 1 mm and the fringes revive. An error in the calibration D carries over: if Δλ comes out 14% too large, the predicted Δz shrinks by 1/1.14; conversely, a measured revival spacing can check the spectrometer calibration. The lab compares the two (§11).</div>
+    <div class="mean"><b>→ Meaning.</b> Move the Michelson mirror by about 1 mm and the fringes revive. An error in the calibration D carries over: if Δλ comes out 14% too large, the predicted Δz shrinks by 1/1.14; conversely, a measured revival spacing can check the spectrometer calibration.</div>
   </div>
   <p class="key"><b>One line to remember.</b> |Fourier transform of the spectrum| (divided by ΣI) = fringe visibility. Mode spacing Δλ ↔ revival spacing λ²/(2Δλ).</p>
 </section>
@@ -431,7 +431,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: from Δλ to T, for a green comb and for the diode of §4</p>
     <div class="eq" data-tex="\begin{gathered} \frac{\Delta\nu}{\nu} = \frac{\Delta\lambda}{\lambda} \;\Rightarrow\; \Cr{\Delta\nu} = \frac{c\,\Delta\lambda}{\lambda^2} \;\Rightarrow\; \Cg{T} = \frac{1}{\Delta\nu} = \frac{\lambda^2}{c\,\Delta\lambda} \\ \text{green:}\ \Delta\lambda = 0.14\ \text{nm at } 532\ \text{nm} \;\Rightarrow\; \Cr{\Delta\nu} = 148\ \text{GHz},\ \ \Cg{T} = 6.74\ \text{ps}, \\ cT = 2.02\ \text{mm},\ \ \Delta z_{\text{rev}} = 1.01\ \text{mm} \\ \text{violet (0.5 mm diode):}\ \Delta\lambda = 0.066\ \text{nm at } 405\ \text{nm} \;\Rightarrow\; \Cr{\Delta\nu} = 120\ \text{GHz},\ \ \Cg{T} = 8.34\ \text{ps}, \\ cT = 2.50\ \text{mm},\ \ \Delta z_{\text{rev}} = 1.25\ \text{mm} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The light of the 0.5 mm diode repeats every 8.3 ps, 2.5 mm of travel in air, so a Michelson shows a revival every 1.25 mm of mirror travel (the path changes by twice the mirror step). It equals nL of §4 because it comes from the same formula; the lab measures the spectrometer's Δλ and the Michelson's Δz separately and compares them (§11). T needs only λ and Δλ: no refractive index and no cavity length enter.</div>
+    <div class="mean"><b>→ Meaning.</b> The light of the 0.5 mm diode repeats every 8.3 ps, 2.5 mm of travel in air, so a Michelson shows a revival every 1.25 mm of mirror travel (the path changes by twice the mirror step). It equals nL of §4 because it comes from the same formula. T needs only λ and Δλ: no refractive index and no cavity length enter.</div>
   </div>
   <p class="key"><b>One line to remember.</b> A laser with mode spacing Δν repeats its light every T = 1/Δν = λ²/(cΔλ) (6.74 ps for a 0.14 nm green comb, 8.34 ps for the 0.5 mm diode of §4); a Michelson revives at mirror steps cT/2 = λ²/(2Δλ).</p>
 </section>
@@ -446,7 +446,7 @@
     <li>What error appears if you ignore backlash and turn the monochromator's wavelength knob (readout) back and forth to measure D?</li>
     <li>Five peaks of a red diode laser sit at 655.000, 655.122, 655.359, 655.478 and 655.841 nm (gaps 0.122, 0.237, 0.119, 0.363 nm). How do you show they are one evenly spaced comb? Give them mode numbers with gaps and find the mode spacing (§3).</li>
     <li>A diode with I<sub>th</sub> = 30 mA and η<sub>s</sub> = 1.0 mW/mA (§5) runs at 24 mA and at 33 mA. At which current does the spectrum show dozens of even, weak modes, and at which a few strong ones? Explain with gain and loss (§4, §5). How much power comes out at 33 mA?</li>
-    <li>A green DPSS pointer shows a mode spacing of 0.14 nm at 532 nm. What is the cavity's optical length nL? (The laser light inside the cavity is at 1064 nm, but the 532 nm modes have the same frequency spacing Δν, so λ²/(2Δλ) may be computed with the 532 nm numbers.)</li>
+    <li>Suppose a green DPSS pointer has a mode spacing of 0.14 nm at 532 nm. What is the cavity's optical length nL? (The laser light inside the cavity is at 1064 nm, but the 532 nm modes have the same frequency spacing Δν, so λ²/(2Δλ) may be computed with the 532 nm numbers.)</li>
     <li>A green 532 nm laser gives Michelson fringe revivals every 1.0 mm of mirror travel, and on the camera its neighbouring modes are 12 px apart in first order. What mode spacing does the revival predict (§7), and what calibration D does that imply (§3)?</li>
   </ol>
 </section>
@@ -461,7 +461,7 @@
       <tr><td>Grating</td><td>d(sin θ<sub>in</sub> − sin θ<sub>m</sub>) = mλ</td><td>1200/mm, 532 nm Littrow 18.6°</td></tr>
       <tr><td>Calibration</td><td>λ = λ<sub>ref</sub> − (X − X<sub>ref</sub>)/D</td><td>D = 100 px/nm: 14 px = 0.14 nm</td></tr>
       <tr><td>Mode spacing</td><td>Δλ = λ²/(2nL)</td><td>0.5 mm GaN diode, n = 2.5: 0.066 nm, 120 GHz</td></tr>
-      <tr><td>Mode-number fit</td><td>λ<sub>q</sub> = λ<sub>0</sub> + qΔλ (least squares)</td><td>q = 0, 1, 2, 4, 5, 8: 0.1399 nm/mode, residuals ≤ 0.0039 nm</td></tr>
+      <tr><td>Mode-number fit</td><td>λ<sub>q</sub> = λ<sub>0</sub> + qΔλ (least squares)</td><td>q = 0, 1, 2, 3, 5, 6: 0.1400 nm/mode, residuals ≤ 0.0024 nm</td></tr>
       <tr><td>Cavity length</td><td>L = λ²/(2nΔλ); n<sub>g</sub>L = λ²/(2Δλ)</td><td>nL = 1.25 mm (0.5 mm diode with n = 2.5)</td></tr>
       <tr><td>Revival spacing</td><td>Δz = λ²/(2Δλ)</td><td>green comb 0.14 nm: 1.01 mm</td></tr>
       <tr><td>Resolution</td><td>δλ ≈ w/(mD), R = mN</td><td>w = 8 px, D = 100 px/nm: 0.080 nm (m = 1), 0.040 nm (m = 2)</td></tr>
@@ -522,7 +522,7 @@
     </div>
     <canvas id="cv3" aria-label="Real green laser spectrum (first order): pixel axis, wavelength ticks on top, an orange dot on each peak with its wavelength and fitted mode number q"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
-    <p class="note"><b>Real result</b> (green pointer, first order). With D = 81.5 px/nm the six peaks form one comb with missing modes. Numbering them 0, 1, 2, 5, 6, 10 gives a spacing of 0.145 nm (residuals 7 pm or less, §3); by §7 this predicts Michelson revivals every 0.98 mm of mirror travel. The 0.14 nm (→ 1.01 mm) of chapter 2 and §7 is this value rounded. Move D: every gap scales with the calibration.</p>
+    <p class="note"><b>Real result</b> (green pointer, first order). With D = 81.5 px/nm the six peaks form one comb with missing modes. Numbering them 0, 1, 2, 5, 6, 10 gives a spacing of 0.145 nm (residuals 7 pm or less, §3); by §7 this predicts Michelson revivals every 0.98 mm of mirror travel. The example value 0.14 nm (→ 1.01 mm) of chapter 2 and §7 is close to it. Move D: every gap scales with the calibration.</p>
   </div>
   <h3>B. The violet diode below and above threshold</h3>
   <div class="howto"><p class="tag">HOW</p><ol>

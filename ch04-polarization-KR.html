@@ -272,7 +272,7 @@
   <div class="calc">
     <p class="h">예제: H를 λ/4로 돌릴 때의 trajectory</p>
     <div class="eq" data-tex="\theta: 0 \to 180^\circ \;\Rightarrow\; \text{축 } 2\theta: 0 \to 360^\circ \;\Rightarrow\; \text{점이 8자를 그린다}"></div>
-    <div class="mean"><b>→ 뜻.</b> 2θ 방향의 축 둘레로 1/4바퀴 돌리면 H는 (S1, S2, S3) = (cos²2θ, cos 2θ sin 2θ, sin 2θ)로 간다: 점은 H에서 출발해 θ = 45°에서 R(북극)에 닿고, 90°에서 H로 돌아오고, 135°에서 L(남극)에 닿는다. H에서 엇갈리는 두 고리가 8자를 만든다. λ/2로 바꾸면 점은 적도를 두 바퀴 돈다. 실험에서는 이 trajectory를 polarimeter 화면에 기록한다(13절).</div>
+    <div class="mean"><b>→ 뜻.</b> 2θ 방향의 축 둘레로 1/4바퀴 돌리면 H는 (S1, S2, S3) = (cos²2θ, cos 2θ sin 2θ, sin 2θ)로 간다: 점은 H에서 출발해 θ = 45°에서 R(북극)에 닿고, 90°에서 H로 돌아오고, 135°에서 L(남극)에 닿는다. H에서 엇갈리는 두 고리가 8자를 만든다. λ/2로 바꾸면 점은 적도를 두 바퀴 돈다.</div>
   </div>
   <div class="photos two">
     <figure class="photo fit"><img src="assets/img/ch04/poincare-diagram.jpg" alt="Poincaré sphere: 적도에 linear polarization, 극에 circular polarization"><figcaption>Poincaré sphere: 적도 = 선형, 극 = 원.</figcaption></figure>
@@ -338,7 +338,7 @@
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="부분 polarization"><span class="no">7</span>부분 polarization: 왜 Jones가 아니라 Stokes인가</h2>
-  <div class="ask"><p class="tag">알고 싶은 것</p><p>polarimeter를 방 조명에 대면 DOP가 1보다 훨씬 작게 나온다(실험에서 측정한다, 13절). Jones vector로는 늘 DOP = 1이다. DOP &lt; 1인 빛은 어떤 빛이고, 구 위의 어디에 있나?</p></div>
+  <div class="ask"><p class="tag">알고 싶은 것</p><p>polarimeter를 방 조명에 대면 DOP가 1보다 훨씬 작게 나온다. Jones vector로는 늘 DOP = 1이다. DOP &lt; 1인 빛은 어떤 빛이고, 구 위의 어디에 있나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
     <dt>monochromatic</dt><dd>frequency가 하나뿐인 빛. 그러면 a와 b는 고정된 숫자이고 빛은 완전히 polarized다.</dd>
     <dt>⟨ ⟩</dt><dd>detector가 반응하는 시간 동안의 시간 평균 (nanosecond 이상. 532 nm 빛의 한 주기는 1.8 fs). 6절, 10절의 ⟨φ|ψ⟩와는 다른 기호다.</dd>
@@ -349,7 +349,7 @@
   <div class="say"><p><b>wave를 섞으면 Stokes vector가 더해지고, 평균이 공 안으로 들어간다 (번호 = 아래 그림의 badge)</b></p><ol class="plain">
     <li>실제 빛은 frequency와 phase가 다른 많은 wave의 합이다 (전등, 방 조명). wave 하나는 monochromatic이라 늘 구 표면 위의 점이다 (그림 왼쪽의 파란 점).</li>
     <li>detector는 빛의 한 주기보다 훨씬 긴 시간 동안 평균한 power를 기록한다. 그동안 서로 다른 wave의 상대 phase가 흔들려 교차 항 a<sub>j</sub>*b<sub>k</sub> (j ≠ k)는 평균이 0이 되고, 각 wave의 Stokes vector가 그대로 더해진다. 방향이 다른 vector의 평균은 짧다: 점이 공 안으로 들어간다 (그림의 검은 화살표; 초록 점선 = 이론). 이 평균을 나타내는 Jones vector는 없다: Jones vector는 wave 하나, Stokes vector는 섞임도 나타낸다.</li>
-    <li>화살표의 길이가 DOP다. 평균한 wave가 많아질수록 이론값에 자리 잡는다 (그림 오른쪽의 곡선). 예: H 20% + unpolarized 80% → 길이 0.2. 섞인 wave의 polarization이 모두 같으면 점은 구 위에 남는다 (13절의 실제 화면은 DOP 98%).</li>
+    <li>화살표의 길이가 DOP다. 평균한 wave가 많아질수록 이론값에 자리 잡는다 (그림 오른쪽의 곡선). 예: H 20% + unpolarized 80% → 길이 0.2. 섞인 wave의 polarization이 모두 같으면 점은 구 위에 남는다 (예: polarizer를 지난 laser 빛은 DOP가 거의 100%다).</li>
   </ol></div>
   <div class="stage">
     <div class="guide">
@@ -386,7 +386,7 @@
   <h2 data-short="polarimeter의 원리"><span class="no">8</span>polarimeter는 어떻게 측정하나</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>polarimeter는 detector 하나로 어떻게 S1, S2, S3를 다 측정할 수 있나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>회전 waveplate polarimeter</dt><dd>λ/4 판이 계속 돌고, 그 뒤에 H 방향으로 고정된 polarizer와 photodiode가 있다. 실험의 Thorlabs PAX1000이 이 방식이다(13절).</dd>
+    <dt>회전 waveplate polarimeter</dt><dd>λ/4 판이 계속 돌고, 그 뒤에 H 방향으로 고정된 polarizer와 photodiode가 있다. 상용 polarimeter (예: Thorlabs PAX1000)가 이 방식이다.</dd>
     <dt>α, χ</dt><dd>(alpha) <b>azimuth</b>: 타원의 긴 축이 H에서 기운 각도. (chi) <b>ellipticity angle</b>: tan χ = 짧은 축 / 긴 축, 부호는 S3의 부호.</dd>
   </dl></div>
   <div class="say"><p><b>도는 λ/4 + 고정 polarizer + detector 하나: 신호를 frequency로 나누면 S1, S2, S3가 나온다 (번호 = 아래 그림의 badge)</b></p><ol class="plain">
@@ -437,7 +437,7 @@
   </dl></div>
   <div class="say"><p><b>fiber = 바뀌는 waveplate 모음, 3D 안경 = λ/4 + polarizer (번호 = 아래 그림의 badge)</b></p><ol class="plain">
     <li>single mode fiber 전체는 waveplate 여러 개를 이은 것과 같다: 굽힘과 눌림마다 약한 birefringence가 생긴다 (그림 위 ①).</li>
-    <li>fiber를 움직이면 그 waveplate들이 바뀌어 출력이 알 수 없는 타원이 되고, 출력 점이 Poincaré sphere 위에서 계속 움직인다 (그림 ②; 실험에서 기록한다, 13절).</li>
+    <li>fiber를 움직이면 그 waveplate들이 바뀌어 출력이 알 수 없는 타원이 되고, 출력 점이 Poincaré sphere 위에서 계속 움직인다 (그림 ②).</li>
     <li>paddle (λ/4, λ/2, λ/4)이나 squeezer로 다시 원하는 상태 (여기서는 H)에 맞춘다 (그림 ③). QKD는 실험마다 먼저 이 calibration을 한다 (11장).</li>
     <li>3D 안경: lens마다 화면 쪽에 λ/4 판 (45°), 눈 쪽에 선형 polarizer가 있다 (circular polarizer). 화면은 두 눈의 영상을 R과 L로 보낸다. λ/4가 R → V, L → H로 바꾼다 (그림 아래 ④).</li>
     <li>눈 쪽의 V polarizer가 V는 통과시키고 H는 막는다: 이 눈은 R 영상만 본다. 다른 눈의 lens는 반대다 (그림 ⑤). circular polarization은 머리를 기울여도 바뀌지 않아서 선형보다 좋다. lens 반대쪽에서 빛을 보내면 결과가 다르다 (그 까닭은 11절 질문 4).</li>

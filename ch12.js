@@ -320,8 +320,8 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
           "Step 4 · Two points. Move f: both squares move together at q = f/4 and the notes change with them. At f = 1 both agree with Alice on 75% of the bits, but Eve knows which bits are right (0.5 bit) and Bob does not (about 0.19 bit; the example in ③)."),
     5: tr("5단계 · 교차. 간격 r = I_AB − I_AE가 양수면 한쪽 방향 공개 대화로 비밀 key를 만들 수 있다 (④). 두 선은 q ≈ 17.05% (f ≈ 68%)에서 만난다 (⑤). 이것은 intercept-resend Eve에 대해서만이다: 더 강한 Eve의 선은 파란 곡선과 더 일찍 만난다 (8절).",
           "Step 5 · Crossing. While the gap r = I_AB − I_AE is positive, a secret key can be made with one-way public discussion (④). The lines meet at q ≈ 17.05% (f ≈ 68%) (⑤). This holds only against an intercept-resend Eve: a stronger Eve's line meets the blue curve earlier (§8)."),
-    6: tr("전체. 초록 = Bob이 더 안다 (key 가능), 빨강 = Eve가 더 안다 (key 없음). 수업 key (q = 2%)는 왼쪽 끝이다: 오류가 모두 intercept-resend 때문이라 해도 간격이 bit당 약 0.82 bit다. f를 움직이면 두 네모와 설명이 함께 바뀐다.",
-          "Everything. Green = Bob knows more (a key is possible), red = Eve knows more (no key). The class key (q = 2%) is at the far left: even if every error came from intercept-resend, the gap is about 0.82 bit per bit. Move f: both squares and the notes change together.")
+    6: tr("전체. 초록 = Bob이 더 안다 (key 가능), 빨강 = Eve가 더 안다 (key 없음). 예시 key (q = 2%)는 왼쪽 끝이다: 오류가 모두 intercept-resend 때문이라 해도 간격이 bit당 약 0.82 bit다. f를 움직이면 두 네모와 설명이 함께 바뀐다.",
+          "Everything. Green = Bob knows more (a key is possible), red = Eve knows more (no key). The example key (q = 2%) is at the far left: even if every error came from intercept-resend, the gap is about 0.82 bit per bit. Move f: both squares and the notes change together.")
   };
   let raf = 0;
   const f = fig("cvR", w => (w >= 640 ? 410 : 430), (ctx, w, h, c) => {
@@ -350,10 +350,10 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
         if (fr) txt(ctx, `f = ${fr}`, X(fr / 4) - 8, Y(fr / 2) - 9, { color: c.fa, size: 10.5, mono: true, align: "right" }); });
       txt(ctx, wide ? "Eve: I_AE = 2q" : "Eve: 2q", X(0.085), Y(0.03), { color: c.fa, size: s + 0.5, w: "700" });
     }
-    if (st >= 6 && S.f / 4 > (wide ? 0.1 : 0.16)) { /* 수업 key 2% (지금 점과 겹치지 않을 때만) / the class key at 2% (only while it does not overlap the current point) */
+    if (st >= 6 && S.f / 4 > (wide ? 0.1 : 0.16)) { /* 예시 key 2% (지금 점과 겹치지 않을 때만) / the example key at 2% (only while it does not overlap the current point) */
       const x = X(QEX), a = IAB(QEX), y2 = Y(wide ? 0.43 : 0.33);
       line(ctx, [[x, Y(2 * QEX)], [x, Y(a)]], c.ok, 1.8); dot(ctx, x, Y(a), 4, c.sig, c.bg); dot(ctx, x, Y(2 * QEX), 4, c.fa, c.bg);
-      txt(ctx, wide ? tr("수업 key, q = 2%", "class key, q = 2%") : tr("수업 2%", "class 2%"), x + 8, y2 - s - 3, { color: c.ok, size: s, w: "700" });
+      txt(ctx, wide ? tr("예시 key, q = 2%", "example key, q = 2%") : tr("예시 2%", "example 2%"), x + 8, y2 - s - 3, { color: c.ok, size: s, w: "700" });
       txt(ctx, tr("간격 0.82 → key", "gap 0.82 → key"), x + 8, y2, { color: c.ok, size: s });
     }
     if (st >= 3) { /* 지금의 f: Eve 네모, Bob 네모, 간격 / current f: Eve's square, Bob's square, the gap */
@@ -514,7 +514,7 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
     const wide = w >= 640, inl = w >= INL, box = { l: 48, t: 26, w: w - 70, h: h - 74 - (inl ? 0 : LEG) }, q = S.q, ab = IAB(q), s = wide ? 11.5 : 10.5;
     const { X, Y } = axes(ctx, c, box, [0, 0.5], [0, 1], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("Alice와 Bob이 측정하는 오류 q", "error q that Alice and Bob measure"), ylabel: tr("아는 양 (bit, sifting한 bit 하나당)", "information known (bits per sifted bit)") });
     const curve = (fn, a, b, col_, wd, dash) => { const p = []; for (let i = 0; i <= 300; i++) { const x = a + (b - a) * i / 300; p.push([X(x), Y(Math.min(1, fn(x)))]); } line(ctx, p, col_, wd, dash); };
-    line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.muted, 1, [2, 4]); txt(ctx, tr("수업 경보 13% (2절)", "class alarm 13% (§2)"), X(0.13) + 5, Y(0.97), { color: c.muted, size: 10.5 });
+    line(ctx, [[X(0.13), box.t], [X(0.13), box.t + box.h]], c.muted, 1, [2, 4]); txt(ctx, tr("경보선 13% (2절)", "alarm line 13% (§2)"), X(0.13) + 5, Y(0.97), { color: c.muted, size: 10.5 });
     line(ctx, [[X(QEX), Y(0)], [X(QEX), Y(0.05)]], c.ok, 2); txt(ctx, "2%", X(QEX) + 5, Y(0.02), { color: c.ok, size: 10.5, w: "600" });
     curve(IAB, 0, 0.5, c.sig, 2.8);
     /* Eve: [이름, 색, 아는 양, 한계 q, 한계 글, 곡선 옆 이름·식 자리 [q, 이름 y, 식 y (null = 이름과 한 줄)], 식의 위첨자, 식의 나머지]

@@ -332,7 +332,7 @@
     <li>Eve가 basis를 틀리면 (½) 틀린 basis의 상태 (예: H 대신 D나 A)를 다시 보낸다 (아래 가지).</li>
     <li>Bob은 Alice의 basis로 측정한 clock만 남긴다 (sifting). D나 A를 + basis로 측정하면 동전 던지기라 절반이 틀린다: ½ × ½ = ¼ = 25% (빨간 상자).</li>
     <li>photon 중 f만큼만 가로채면 오류가 f/4 늘어난다 (아래 그림 왼쪽의 검은 선).</li>
-    <li>Alice와 Bob은 key 일부를 비교해 (12장) 오류가 크면 그만둔다. 보안 한계 11% (3절): 넘으면 key를 쓸 수 없고, f &gt; 0.44면 Eve의 오류만으로 넘는다 (빨간 점선). 수업 program의 경보 13%: 평소 오류 2%와 모두 가로챌 때 26%의 거의 가운데 (회색 점선; 12장 2절).</li>
+    <li>Alice와 Bob은 key 일부를 비교해 (12장) 오류가 크면 그만둔다. 보안 한계 11% (3절): 넘으면 key를 쓸 수 없고, f &gt; 0.44면 Eve의 오류만으로 넘는다 (빨간 점선). 경보선 13% (예): 평소 오류 2%와 모두 가로챌 때 26%의 거의 가운데 (회색 점선; 12장 2절).</li>
   </ol></div>
   <div class="stage mapstage short">
     <svg data-gen="ch11-ir" viewBox="0 0 780 290" role="img" aria-label="번호는 위 글의 1–3과 같다. Alice가 H (bit 1)를 보낸 photon을 Eve가 가로챈다. 1: Eve가 + basis를 고르면 (½) H를 얻어 H를 다시 보내고 Bob은 맞다. 2: Eve가 × basis를 고르면 (½) D나 A를 다시 보낸다. 3: Bob은 + basis로 측정해 H와 V를 반반 얻으므로, 틀릴 확률은 ½ × ½ = ¼ = 25%" style="font-family: var(--sans);">
@@ -371,16 +371,16 @@
       <li>H photon은 cos²α로 통과하고, 그중 sin²α가 Bob의 V detector로 간다. V photon도 같은 양만큼 틀리므로 H/V basis 오류는 ½ sin²2α, 같은 계산으로 D/A basis는 ½ cos²2α다 (아래 그림 오른쪽의 파랑, 보라).</li>
       <li>둘의 평균은 α와 상관없이 25%이고 (검은 점선), α는 두 basis 사이의 나눔만 바꾼다: H polarizer는 H/V 0%와 D/A 50%, α = 22.5°이면 둘 다 25%. H polarizer를 고정해 두면 남은 H/V bit는 모두 1이라 (H는 통과, V는 막힘) key가 무작위도 아니다.</li>
       <li>polarizer는 α가 무엇이든 photon을 평균 절반 없앤다 (T̄ = ½): Bob의 count rate가 절반이 된다. Eve가 channel의 loss를 3 dB (2배) 줄이면 (예: loss가 더 적은 fiber) count는 숨길 수 있지만 error rate는 남는다: 믿을 수 있는 경보는 error rate다.</li>
-      <li>실제 fiber에서는 25%보다 클 수 있다: polarizer 앞의 fiber가 Alice의 상태를 elliptical polarization으로 바꿔 놓으면 polarizer와 더 어긋나 오류가 50%를 향해 커진다 (수업 실험의 47%, 12장 12절).</li>
+      <li>실제 fiber에서는 25%보다 클 수 있다: polarizer 앞의 fiber가 Alice의 상태를 elliptical polarization으로 바꿔 놓으면 polarizer와 더 어긋나 오류가 50%를 향해 커진다.</li>
     </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: <b>왼쪽 = 가로챈 비율 f에 따른 QBER = f/4</b> (검은 선), 보안 한계 11% (빨간 점선), 수업 경보 13% (회색 점선). <b>오른쪽 = channel에 넣은 polarizer의 각 α에 따른 basis별 오류</b>: 파랑 = H/V basis, 보라 = D/A basis, 검은 점선 = 두 basis 평균 25%. badge ④⑤ = 위 목록.</p><ol class="try"><li><b>가로챈 비율 f</b>: 0 → 1에서 왼쪽 점이 25%까지 오른다. f = 0.44에서 빨간 11% 선을 넘는다.</li><li><b>polarizer 각 α</b>: 오른쪽 두 점이 위아래로 엇갈리지만 평균 (흰 점)은 25%에 머문다. 아래 글에 네 상태의 통과율과 평균 50% (count rate 절반)가 나온다.</li></ol></div>
+    <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: <b>왼쪽 = 가로챈 비율 f에 따른 QBER = f/4</b> (검은 선), 보안 한계 11% (빨간 점선), 경보선 13% (예, 회색 점선). <b>오른쪽 = channel에 넣은 polarizer의 각 α에 따른 basis별 오류</b>: 파랑 = H/V basis, 보라 = D/A basis, 검은 점선 = 두 basis 평균 25%. badge ④⑤ = 위 목록.</p><ol class="try"><li><b>가로챈 비율 f</b>: 0 → 1에서 왼쪽 점이 25%까지 오른다. f = 0.44에서 빨간 11% 선을 넘는다.</li><li><b>polarizer 각 α</b>: 오른쪽 두 점이 위아래로 엇갈리지만 평균 (흰 점)은 25%에 머문다. 아래 글에 네 상태의 통과율과 평균 50% (count rate 절반)가 나온다.</li></ol></div>
     <div class="ctl">
       <label>가로챈 비율 f <input type="range" id="i3f" min="0" max="1" step="0.01" value="0.4"><output id="o3f"></output></label>
       <label>polarizer 각 α <input type="range" id="i3a" min="0" max="180" step="1" value="0"><output id="o3a"></output></label>
     </div>
-    <canvas id="cv3" aria-label="번호는 위 글의 4–5와 같다. 왼쪽: 가로챈 비율 f에 따른 QBER = f/4 (4)와 보안 한계 11%, 수업 경보 13% (5). 오른쪽: polarizer 각에 따른 H/V basis 오류 (파랑), D/A basis 오류 (보라), 평균 25% (검은 점선)"></canvas>
+    <canvas id="cv3" aria-label="번호는 위 글의 4–5와 같다. 왼쪽: 가로챈 비율 f에 따른 QBER = f/4 (4)와 보안 한계 11%, 경보선 13% (예) (5). 오른쪽: polarizer 각에 따른 H/V basis 오류 (파랑), D/A basis 오류 (보라), 평균 25% (검은 점선)"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> Eve는 복사할 수 없으니 (4절) 측정해야 한다: 모두 가로채 다시 보내면 오류 25%, polarizer도 평균 25%이고 그 각에 따라 두 basis에 나뉜다. QBER가 11%를 넘으면 key를 쓸 수 없다.</p>

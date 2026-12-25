@@ -708,7 +708,7 @@ const sci2 = v => (v === 0 ? "0" : v >= 0.01 ? v.toFixed(v >= 0.1 ? 3 : 4) : sci
 
 /* ───────────── 12절 B: 실제 shot noise 기록 (3장 실험 부분 보관본의 그림을 옮김) / §12 part B: the real shot-noise record (figure moved from the archived chapter 3 lab part) ───────────── */
 /* B 기록의 vector 그림 (EMF)에서 읽은 0.5 s bin 100개 (±2 count). tools/ch03_theory_numbers.py가 같은지 확인한다
-   100 bins of 0.5 s read from the vector chart (EMF) of the week-2 record (±2 counts); tools/ch03_theory_numbers.py checks this table */
+   100 bins of 0.5 s read from the vector chart (EMF) of the part-B record (±2 counts); tools/ch03_theory_numbers.py checks this table */
 const SN35 = [1876, 1937, 1963, 1912, 1948, 1936, 1988, 1959, 1962, 1926, 1944, 1961, 1950, 1975, 1917, 1885, 1931, 1989, 1953, 1915, 1974, 2041, 2018, 1884, 1940, 1942, 1992, 1993, 1993, 1984, 1964, 1952, 1931, 1969, 1925, 1915, 2009, 1994, 1963, 1898, 2001, 1975, 1945, 2001, 1917, 1974, 1909, 1974, 1979, 2002, 2011, 1888, 1984, 1953, 1993, 1909, 2037, 1937, 1968, 1909, 1918, 1997, 1971, 1907, 1984, 1925, 1903, 1936, 1933, 1999, 1954, 2022, 1927, 1874, 1813, 1885, 1905, 1951, 1923, 1998, 1935, 2011, 1983, 1979, 2032, 1932, 1952, 1909, 1925, 1897, 1950, 1834, 1912, 1875, 1881, 1995, 1877, 1908, 1897, 1922];
 (function () {
   const S = { k: SN35.length, sim: false, tAcc: 0 }, NB = SN35.length;

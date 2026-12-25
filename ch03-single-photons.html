@@ -126,7 +126,6 @@
     <canvas id="cv2" aria-label="Photon rate after each dimming stage as log bars, each bar labelled with the factor it multiplies by, and the band of count rates the SPD can count"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="note">The lab measures this (§12).</p>
   <p class="key"><b>One line to remember.</b> Multiply every dimming stage. Before switching on the SPD, check that the predicted count is below 10⁶/s.</p>
 </section>
 
@@ -198,7 +197,6 @@
     <canvas id="cv4" aria-label="SPD output pulses as seen on an oscilloscope (simulated): N pulses in the window T, and red triangles for photons missed inside the dead time"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
-  <p class="note">The lab measures this (§12).</p>
   <p class="key"><b>One line to remember.</b> R = N/T with error δR = √N/T. Count longer and the relative error falls as 1/√N.</p>
 </section>
 
@@ -268,7 +266,6 @@
     <canvas id="cv5" aria-label="Histogram of 200 counts with the same window, the Poisson distribution, the mean and the noise width plus or minus the square root of the mean"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="note">The lab measures this (§12).</p>
   <div class="calc">
     <p class="h">EXAMPLE: how well can a record test variance = mean? (100 bins of about 2000 counts)</p>
     <div class="eq" data-tex="\text{relative error of the variance} \approx \sqrt{\frac{2}{N_{\text{bins}} - 1}} = \sqrt{\frac{2}{99}} = 0.14"></div>
@@ -406,7 +403,7 @@
     <li>When one arm is blocked, where does half of the photons go? Did those photons "take the blocked path"?</li>
     <li>A shot-noise measurement gave variance/mean = 1.4. What does that mean?</li>
     <li>If you could find out the path without blocking it (e.g. make the two arms' polarizations perpendicular), what would happen to the interference? (Preview of chapters 4 and 10.)</li>
-    <li>A shot-noise record of 100 bins gives variance/mean = 1.02 ± 0.14 (§6; the lab record in §12). How many bins would you need for variance/mean = 1.05 to lie two standard errors or more away from 1?</li>
+    <li>With 100 bins, variance/mean carries an error of ±0.14 (the §6 example). How many bins would you need for variance/mean = 1.05 to lie two standard errors or more away from 1?</li>
   </ol>
 </section>
 
@@ -453,7 +450,7 @@
 <!-- 12 -->
 <section id="s12"><h2 data-short="Lab: Michelson"><span class="no">12</span>Lab: the Michelson interferometer</h2>
   <p>One Michelson interferometer with a 532 nm laser. Part A builds and aligns it with classical light and measures the fringe visibility, the PZT phase shake, the fringe revivals and the blocked arm (chapter 2 §1–6 and chapter 2 §7). Part B dims the same light until photons pass one at a time and counts them with a single-photon detector: do the fringes survive (§1–4, §6, §9)?</p>
-  <h3 id="lab-week1" data-short="A. classical fringes">A. Classical fringes with the laser</h3>
+  <h3 id="lab-a" data-short="A. classical fringes">A. Classical fringes with the laser</h3>
   <ol class="plain">
     <li>Switch the laser on in front of the power meter and check it (chapter 1 §10). Build the interferometer: a beam splitter and two mirrors at about equal distances.</li>
     <li>Overlap the two returning beams and widen them onto a card with a microscope objective. Tilt the mirrors until the beams are parallel: no stripes, the whole spot brightens and darkens together (chapter 2 §5).</li>
@@ -494,7 +491,7 @@
     <div class="read" id="rMI" aria-live="polite"></div>
     <p class="note">Real result. With the PZT shaking one mirror, the well-aligned interferometer swings between 65.45 and 4.25 mV over a 2.24 mV dark level: V = 0.938 (chapter 2 §2). The poorly aligned one keeps its bottom at 41 mV, V = 0.24: light that does not overlap never goes dark. The folded shape is the 2β &gt; π case of chapter 2 §7 (β = amplitude of the PZT phase shake; the fit to this record gives β ≈ 2.8 rad).</p>
   </div>
-  <h3 id="lab-week2" data-short="B. single photons">B. Single-photon fringes</h3>
+  <h3 id="lab-b" data-short="B. single photons">B. Single-photon fringes</h3>
   <ol class="plain">
     <li>Realign the interferometer of part A with classical light for the highest visibility.</li>
     <li>Predict the count rate from the measured ND filters, the fiber coupling and the detector efficiency, and dim the beam (two ND4 filters and the aperture) until it is below 10⁶ counts/s (§2). The single-photon detector stays off and unplugged until then.</li>

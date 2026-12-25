@@ -50,7 +50,7 @@
     <li>So the qubit sits inside a microwave cavity (f<sub>0</sub> ≈ 4 GHz). Depending on the qubit state the cavity resonance is at f<sub>0</sub> + χ (|g⟩, blue) or f<sub>0</sub> − χ (|e⟩, red) (lower left).</li>
     <li>The VNA source sends a tone at one fixed probe frequency (violet) into the cavity.</li>
     <li>The two states send out different waves: different amplitude (arrow length) and different phase (arrow angle) (lower right). The VNA receiver measures both.</li>
-    <li>In the lab (§15) a plastic sample or a metal screw moves the cavity frequency instead of a qubit.</li>
+    <li>In place of a qubit, a plastic sample or a metal screw also moves the cavity frequency (§11).</li>
   </ol></div>
   <div class="stage mapstage short">
     <svg data-fig="c14s1" viewBox="0 0 780 376" role="img" aria-label="The numbers match items 1–5 of the text above. Top: the VNA source sends a tone at one fixed frequency f (violet) into the cavity holding a qubit, and the VNA receiver takes the wave that comes out. Lower left: the cavity resonance sits at f₀ + χ (|g⟩, blue) or f₀ − χ (|e⟩, red) depending on the qubit state; the violet dashed line is the probe frequency. Lower right: the two states give two arrows of different length and angle in the IQ plane" style="font-family: var(--sans);">
@@ -87,7 +87,7 @@
       <path d="M470.0 284.0L553.9 242.1" stroke="var(--sig)" stroke-width="2.2" fill="none"/><path d="M559.6 239.2L554.5 245.4L551.6 239.5z" fill="var(--sig)"/><text x="567.6" y="233.2" font-size="11.5" fill="var(--sig)" text-anchor="start" font-weight="700">|g⟩</text>
       <path d="M470.0 284.0L501.0 330.4" stroke="var(--fa)" stroke-width="2.2" fill="none"/><path d="M504.5 335.8L497.7 331.5L503.2 327.9z" fill="var(--fa)"/><text x="512.5146788762365" y="349.77201831435474" font-size="11.5" fill="var(--fa)" text-anchor="start" font-weight="700">|e⟩</text>
       <text x="632" y="262" font-size="10.5" fill="var(--ink)" text-anchor="start">length = amplitude</text><text x="632" y="278" font-size="10.5" fill="var(--ink)" text-anchor="start">angle = phase</text><text x="632" y="330" font-size="9.5" fill="var(--muted)" text-anchor="start">shape only (not to scale)</text>
-      <circle cx="28" cy="364" r="8.5" fill="var(--sig)"/><text x="28" y="367.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="42" y="368" font-size="10.5" fill="var(--muted)" text-anchor="start">lab (§15): a plastic sample or a screw moves f<tspan font-size="0.75em" dy="3">0</tspan><tspan dy="-3"> instead of a qubit</tspan></text>
+      <circle cx="28" cy="364" r="8.5" fill="var(--sig)"/><text x="28" y="367.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="42" y="368" font-size="10.5" fill="var(--muted)" text-anchor="start">in place of a qubit, a plastic sample or a screw also moves f<tspan font-size="0.75em" dy="3">0</tspan><tspan dy="-3"> (§11)</tspan></text>
       </svg>
   </div>
   <p class="key"><b>One line to remember.</b> Qubit state → cavity frequency ±χ → amplitude and phase of the transmitted microwave.</p>
@@ -175,7 +175,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: where the power goes</p>
     <div class="eq" data-tex="|S_{21}| = 0.80\ (-1.9 \text{ dB}),\ |S_{11}| = 0.50\ (-6.0 \text{ dB}) \;\Rightarrow\; \text{loss} = 1 - 0.25 - 0.64 = 0.11"></div>
-    <div class="mean"><b>→ Meaning.</b> 64% of the power goes through, 25% comes back, and the remaining 11% is absorbed or radiated inside the device. dB values cannot be added this way: convert to |S|² first. The lab measures this balance for a real cavity (§15).</div>
+    <div class="mean"><b>→ Meaning.</b> 64% of the power goes through, 25% comes back, and the remaining 11% is absorbed or radiated inside the device. dB values cannot be added this way: convert to |S|² first.</div>
   </div>
   <p class="key"><b>One line to remember.</b> b = S a. S<sub>11</sub> reflection, S<sub>21</sub> transmission, both complex; |S<sub>11</sub>|² + |S<sub>21</sub>|² ≤ 1.</p>
 </section>
@@ -214,7 +214,7 @@
     </div>
     <canvas id="cvNa" aria-label="The numbers match items 1–5 of the text above. Left: block diagram of a two-port VNA with couplers, four receivers and the moving waves. Upper right: the receivers' IF signals. Lower right: one X + iY arrow per receiver and the ratios that give S11 and S21"></canvas>
     <div class="read" id="rNa" aria-live="polite"></div>
-    <p class="note">MODEL: an overcoupled two-port cavity (values fitted to the no-screw cavity 1 of §15); the IF is drawn slow.</p>
+    <p class="note">MODEL with EXAMPLE VALUES: an overcoupled two-port cavity (f<sub>0</sub> = 4000 MHz, Q<sub>L</sub> = 110, κ<sub>1</sub>/κ = 0.27, κ<sub>2</sub>/κ = 0.66); the IF is drawn slow.</p>
   </div>
   <p class="key"><b>One line to remember.</b> A VNA measures ratios, S<sub>11</sub> = b<sub>1</sub>/a<sub>1</sub> and S<sub>21</sub> = b<sub>2</sub>/a<sub>1</sub>, each read as X + iY after mixing down; directional couplers supply the copies (a 16 dB coupler: 2.5%, a 10 dB coupler: 10%).</p>
 </section>
@@ -264,7 +264,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: what 1 m of cable and two lossy error boxes do to a raw reading</p>
     <div class="eq" data-tex="\begin{gathered} \tau = \frac{1.0\ \text{m}}{0.70\,c} = 4.77\ \text{ns} \;\Rightarrow\; \frac{d\phi}{df} = -360^\circ\,\tau = -1.72^\circ/\text{MHz}, \quad \text{one full turn every } \frac{1}{\tau} = 210\ \text{MHz} \\ \text{error boxes of } -6\ \text{dB each}: \ |S_{21}|_{\text{raw, dB}} = |S_{21}|_{\text{dB}} - 12\ \text{dB} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Waves in the cable travel at c/√ε<sub>r</sub> ≈ 0.70c (PTFE, ε<sub>r</sub> ≈ 2). A cavity turns its phase by only 180° across its resonance, but a metre of cable in the S<sub>21</sub> path turns the raw phase by a full 360° every 210 MHz (a reflection S<sub>11</sub> crosses its cable twice, so it turns twice as fast), so the raw phase is mostly the instrument. The transmission path passes both error boxes, so their losses add. Calibration removes both the delay and the loss. Bending or moving a cable changes them, so the calibration must then be repeated. The lab calibrates this way before every measurement (§15).</div>
+    <div class="mean"><b>→ Meaning.</b> Waves in the cable travel at c/√ε<sub>r</sub> ≈ 0.70c (PTFE, ε<sub>r</sub> ≈ 2). A cavity turns its phase by only 180° across its resonance, but a metre of cable in the S<sub>21</sub> path turns the raw phase by a full 360° every 210 MHz (a reflection S<sub>11</sub> crosses its cable twice, so it turns twice as fast), so the raw phase is mostly the instrument. The transmission path passes both error boxes, so their losses add. Calibration removes both the delay and the loss. Bending or moving a cable changes them, so the calibration must then be repeated.</div>
   </div>
   <p class="key"><b>One line to remember.</b> SOLT: three known reflections per port + a thru → error boxes → true S.</p>
 </section>
@@ -429,7 +429,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: f<sub>0</sub> = 4000 MHz, Q<sub>L</sub> = 400</p>
     <div class="eq" data-tex="\begin{gathered} \text{FWHM} = \frac{4000}{400} = 10.0\ \text{MHz}, \qquad f_0 \pm 5\ \text{MHz}:\ \frac{|S_{21}|}{A} = \frac{1}{\sqrt2} = 0.707,\ \ \text{phase } \mp 45^\circ \\ \frac{2\pi}{Q_L} = 1.57\%\ \text{of the stored energy lost per cycle}, \qquad \lambda/4 \text{ post for 4 GHz: } \frac{c}{4f} = 18.74\ \text{mm} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Half the peak power (|S<sub>21</sub>|² = A²/2) is reached half a linewidth from f<sub>0</sub>, where the phase has turned by 45° and the point sits at the top or bottom of the circle. A real post is usually shorter than c/4f, because the capacitance at its tip loads it (§11). The lab fits a measured resonance this way (§15).</div>
+    <div class="mean"><b>→ Meaning.</b> Half the peak power (|S<sub>21</sub>|² = A²/2) is reached half a linewidth from f<sub>0</sub>, where the phase has turned by 45° and the point sits at the top or bottom of the circle. A real post is usually shorter than c/4f, because the capacitance at its tip loads it (§11).</div>
   </div>
   <p class="key"><b>One line to remember.</b> Lorentzian magnitude, 180° phase turn, circle in IQ: Q<sub>L</sub> = f<sub>0</sub>/FWHM.</p>
 </section>
@@ -453,7 +453,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: the same walls (Q<sub>i</sub> = 2000), two kinds of ports</p>
     <div class="eq" data-tex="\begin{gathered} Q_{e1} = Q_{e2} = 1000:\quad Q_L = 400,\ \ \kappa_1 : \kappa_2 : \kappa_i = 0.40 : 0.40 : 0.20 \\ \Rightarrow\; |S_{21}| = 0.80\ (-1.9\ \text{dB}),\ |S_{11}| = |S_{22}| = 0.20 \\[6pt] Q_{e1} = Q_{e2} = 10000:\quad Q_L = 1429,\ \ \kappa_1 : \kappa_2 : \kappa_i = 0.14 : 0.14 : 0.71 \\ \Rightarrow\; |S_{21}| = 0.29\ (-10.9\ \text{dB}),\ |S_{11}| = |S_{22}| = 0.71 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The walls are the same, yet the first cavity's line is 3.6 times wider: its ports leak more than its walls absorb (overcoupled), so it transmits strongly. The second is undercoupled: a narrow line and weak transmission. The linewidth alone cannot tell wall loss from port leakage; the three magnitudes at resonance can. The lab separates them for real cavities (§15).</div>
+    <div class="mean"><b>→ Meaning.</b> The walls are the same, yet the first cavity's line is 3.6 times wider: its ports leak more than its walls absorb (overcoupled), so it transmits strongly. The second is undercoupled: a narrow line and weak transmission. The linewidth alone cannot tell wall loss from port leakage; the three magnitudes at resonance can.</div>
   </div>
 <div class="say"><p><b>The same shares set the shape of each curve in the complex plane (near f<sub>0</sub> both are circles, §9)</b></p><ol class="plain" start="4">
     <li>S<sub>21</sub> (green) is a circle starting at the origin with diameter 2√(κ<sub>1</sub>κ<sub>2</sub>)/κ.</li>
@@ -525,7 +525,7 @@
   <div class="eq" data-tex="\begin{gathered}\frac{\Delta f}{f_0} \approx -\frac{\varepsilon_r - 1}{2}\,\Cv{\eta} \\ \frac{1}{Q_i'} \approx \frac{1}{Q_i} + \Cv{\eta}\,\varepsilon_r \tan\delta \quad (\text{small sample in the } E\text{-field})\end{gathered}"></div>
 <div class="say"><p><b>A dielectric where the electric field is strong adds capacitance and lowers the frequency; if it absorbs, it lowers Q<sub>i</sub> too</b></p><ul class="plain">
     <li>The shift tells what share of the field energy the sample holds (filling factor η) (equation above).</li>
-    <li>A metal screw pushed toward the post also gathers the field in a narrow gap: more capacitance, a large drop in frequency, and more loss (cavity 2 of §15: Q<sub>i</sub> about 1390 → 815).</li>
+    <li>A metal screw pushed toward the post also gathers the field in a narrow gap: more capacitance, a large drop in frequency, and more loss (example values: Q<sub>i</sub> about 1400 → 800).</li>
   </ul></div>
   <div class="calc">
     <p class="h">EXAMPLE: the same −50 MHz shift as a filling factor (ε<sub>r</sub> = 2.5)</p>
@@ -537,7 +537,7 @@
   <div class="calc">
     <p class="h">EXAMPLE: the same −50 MHz sample (ε<sub>r</sub> = 2.5, η = 1.67%) in walls with Q<sub>i</sub> = 2000</p>
     <div class="eq" data-tex="\begin{gathered} \tan\delta = 0.001:\quad \Delta(1/Q_i) = 0.0167 \times 2.5 \times 0.001 = 4.17\times10^{-5} \;\Rightarrow\; Q_i' = 1846 \\ \tan\delta = 0.01:\quad \Delta(1/Q_i) = 4.17\times10^{-4} \;\Rightarrow\; Q_i' = 1091 \\ \frac{\Delta(1/Q_i)}{|\Delta f|/f_0} = \frac{4.17\times10^{-4}}{0.0125} = 0.0333 = \frac{2 \times 2.5 \times 0.01}{1.5} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Two samples that shift the cavity by the same 50 MHz can lower Q<sub>i</sub> very differently: a low-loss plastic (tan δ = 0.001) by 8%, a lossy one (tan δ = 0.01) by 45%. Plotting the frequency shift against the added loss Δ(1/Q<sub>i</sub>) for several samples sorts them by material, even when their size and position are not known. The lab measures the shifts and losses of real samples (§15).</div>
+    <div class="mean"><b>→ Meaning.</b> Two samples that shift the cavity by the same 50 MHz can lower Q<sub>i</sub> very differently: a low-loss plastic (tan δ = 0.001) by 8%, a lossy one (tan δ = 0.01) by 45%. Plotting the frequency shift against the added loss Δ(1/Q<sub>i</sub>) for several samples sorts them by material, even when their size and position are not known.</div>
   </div>
   <p class="key"><b>One line to remember.</b> The cavity is a shorted coax line plus a tip capacitance; near f<sub>0</sub> it is a parallel LC (C<sub>eq</sub>, L<sub>eq</sub>), and a sample adds ΔC = C<sub>eq</sub>[(f<sub>0</sub>/f)<sup>2</sup> − 1] ≈ (ε<sub>r</sub> − 1)ηC<sub>eq</sub>; a lossy sample also lowers Q<sub>i</sub>, and the ratio of added loss to shift gives its tan δ.</p>
 </section>

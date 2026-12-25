@@ -198,7 +198,7 @@
   <div class="calc">
     <p class="h">예제: BBO, L = 3 mm, pump 405 nm, θ = 28.82°</p>
     <div class="eq" data-tex="\text{spectrum FWHM} = 78.5\ \text{nm}\ (772.63\text{–}851.17\ \text{nm}) \gg 10\ \text{nm filter}"></div>
-    <div class="mean"><b>→ 뜻.</b> filter는 pair의 한 조각만 남긴다. 810/10 filter를 지나는 collinear count는 crystal 밖에서 약 ±0.05° (안에서 ±0.03°, 안에서 폭 약 0.06°) 기울이면 반으로 준다. 6장 7절의 SHG acceptance(안에서 0.061°)와 비슷하다. 실제 fiber collimator는 약간 비스듬한 빛도 모으므로 측정한 각도 범위는 더 넓다. 이 값은 가장 좁은 경우로 보자.</div>
+    <div class="mean"><b>→ 뜻.</b> filter는 pair의 한 조각만 남긴다. 810/10 filter를 지나는 collinear count는 crystal 밖에서 약 ±0.05° (안에서 ±0.03°, 안에서 폭 약 0.06°) 기울이면 반으로 준다. 6장 7절의 SHG acceptance(안에서 0.061°)와 비슷하다. fiber collimator는 약간 비스듬한 빛도 모으므로, collimator로 센 count는 이보다 넓은 각도 범위에서 반으로 준다. 이 값은 가장 좁은 경우다.</div>
   </div>
   <div class="stage">
     <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: phase matching이 pair를 고르는 방법. <b>왼쪽 위</b> = signal wavelength에 따른 ΔkL/2 (검정 = 지금 기울기, 회색 점선 = 비교용 Δθ = ±0.2°). <b>왼쪽 아래</b> = 그것이 만드는 spectrum S(λ<sub>s</sub>) = sinc²(ΔkL/2) (빨강)와 810/10 filter (파랑). <b>오른쪽</b> = 기울기에 따라 filter를 지나는 count. badge ①–⑥ = 위 목록.</p><ol class="try"><li><b>기울기 Δθ</b>: 검은 곡선을 옮긴다. −0.2°에서는 0을 두 번 지난다: 739 nm와 896 nm의 빨간 peak 둘, 둘 다 filter 밖. +0.2°에서는 0에 닿지 않는다: collinear pair 없음.</li><li><b>crystal L</b>: crystal이 길면 ΔkL/2가 늘어나 곡선이 띠를 더 빨리 벗어난다: spectrum과 기울기 곡선이 좁아진다.</li></ol></div>
@@ -378,10 +378,10 @@
     <div class="mean"><b>→ 뜻.</b> beam splitter 뒤 두 detector 사이의 g<sup>(2)</sup> = 101은 어떤 약한 laser로도 만들 수 없다. 각 photon의 몇 %만 검출되므로 pair 2500개 중 하나만 coincidence가 된다(7.16). 이 estimate는 singles를 모두 SPDC 빛으로 본다. singles에 배경이 섞이면 η가 작아 보인다(다음 예제).</div>
   </div>
   <div class="calc">
-    <p class="h">예제: singles에 배경이 섞인 다른 장치에서 C<sub>pair</sub> ∝ pump power인가?</p>
+    <p class="h">예제: singles에 배경이 섞인 다른 예 (예시 값): C<sub>pair</sub> ∝ pump power인가?</p>
     <div class="eq" data-tex="\begin{gathered} \text{pump } P:\ R_2 = 50{,}000,\ C_{\text{pair}} = 900; \qquad \text{pump } P/2:\ R_2 = 27{,}500,\ C_{\text{pair}} = 450 \\ (R_2 \text{의 배경} = 5000\ \text{s}^{-1}) \end{gathered}"></div>
     <div class="eq" data-tex="\frac{C_{\text{pair}}}{R_2}:\ 1.80\% \to 1.64\%, \qquad \frac{C_{\text{pair}}}{R_2 - 5000}:\ 2.00\% \to 2.00\%"></div>
-    <div class="mean"><b>→ 뜻.</b> 그대로의 비는 C<sub>pair</sub>가 singles보다 빨리 떨어지는 것처럼 보이지만, 초당 5000의 배경(pump를 막고 측정한 값)은 pump를 따라 변하지 않는다. 배경을 빼면 비가 일정하다: coincidence ∝ pair photon ∝ pump power, pump photon 하나 → pair 하나.</div>
+    <div class="mean"><b>→ 뜻.</b> 그대로의 비는 C<sub>pair</sub>가 singles보다 빨리 떨어지는 것처럼 보이지만, 초당 5000의 배경(pump를 막았을 때의 count)은 pump를 따라 변하지 않는다. 배경을 빼면 비가 일정하다: coincidence ∝ pair photon ∝ pump power, pump photon 하나 → pair 하나.</div>
   </div>
   <div class="calc">
     <p class="h">예제: g<sup>(2)</sup> = 100이면 빛이 quantum임을 증명하나?</p>

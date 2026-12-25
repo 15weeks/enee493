@@ -176,7 +176,7 @@
   </dl></div>
 
   <p class="say"><b>① 무엇을, 왜 측정하나.</b> sifting 뒤 두 key는 대부분 같지만, 장비의 noise 때문에 몇 bit는 다르다 (1절 예제의 clock 9). 다른 bit의 비율이 error rate p다. p가 필요한 이유는 둘이다. 첫째, Eve가 photon을 측정하면 오류가 늘어난다 (아래 ④): p가 평소보다 크면 Eve가 있다는 신호다. 둘째, 오류를 고치는 단계 (4절)가 오류가 얼마나 있는지 알아야 한다.</p>
-  <p class="say"><b>② 왜 일부만 비교하나 (sample).</b> bit가 다른지 보려면 값을 공개 channel로 말해야 한다. 그런데 공개한 bit는 Eve도 알게 되니 key로 쓸 수 없다. key 전체를 비교하면 key가 남지 않는다. 그래서 key에서 <b>무작위 자리 n개</b>만 골라 값을 비교하고, 그 n개는 양쪽 모두 버린다. 이 n개 bit의 묶음이 sample이다. 자리를 무작위로 고르는 이유: Eve가 어느 자리를 비교할지 미리 알면 그 자리만 건드리지 않을 수 있다. 수업 run에서는 sifting한 key 17,941 bit 가운데 1000 bit를 비교했다 (12절).</p>
+  <p class="say"><b>② 왜 일부만 비교하나 (sample).</b> bit가 다른지 보려면 값을 공개 channel로 말해야 한다. 그런데 공개한 bit는 Eve도 알게 되니 key로 쓸 수 없다. key 전체를 비교하면 key가 남지 않는다. 그래서 key에서 <b>무작위 자리 n개</b>만 골라 값을 비교하고, 그 n개는 양쪽 모두 버린다. 이 n개 bit의 묶음이 sample이다. 자리를 무작위로 고르는 이유: Eve가 어느 자리를 비교할지 미리 알면 그 자리만 건드리지 않을 수 있다. 예: sifting한 key가 18,000 bit면 그 가운데 1000 bit를 비교한다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>그림의 칸 하나가 key의 bit 한 자리다. 회색은 Alice와 Bob의 값이 같은 자리, 빨강은 다른 자리다 (key 400 bit 중 8개, 2%). 파란 테두리가 이번에 고른 sample이다.</li><li><b>sample 다시 뽑기</b>를 여러 번 눌러 보라: key는 그대로인데 sample 안의 빨간 칸 수가 바뀌어 p̂가 0%, 2.5%, 5%로 흔들린다. 뽑을 때마다 아래 칸에 점이 하나씩 쌓인다. 같은 p̂가 여러 번 나오면 점이 위로 쌓이고, 세로 눈금이 그 횟수다.</li><li>sample을 20 → 100 bit로 키워 보라: 점들이 실제 값 2% 둘레로 좁게 모인다. sample이 클수록 추정이 정확하다.</li><li><b>Eve가 모두 가로챔</b>을 켜면 빨간 칸이 key의 약 26%가 되고, 어떤 sample을 뽑아도 p̂가 크게 나온다 (④).</li></ol></div>
     <div class="ctl">
@@ -225,7 +225,7 @@
   <div class="eq" data-tex="\begin{gathered} p_{\text{Eve}} = \underbrace{\tfrac12}_{\text{Eve가 basis를 틀림}} \times \underbrace{\tfrac12}_{\text{그래서 Bob이 틀림}} = 25\% \\[6pt] \text{noise 2\%와 함께}: \\ p = \underbrace{0.02 \times 0.75}_{\text{noise만 뒤집음}} + \underbrace{0.98 \times 0.25}_{\text{Eve만 뒤집음}} \\ = 0.015 + 0.245 = 0.26 \end{gathered}"></div>
   <p class="say">쉽게 말하면: Eve가 모든 photon을 가로채면 남은 bit의 4분의 1이 틀린다. 장비 noise 2%가 더해지면 26%다 (27%가 아닌 이유: noise로 틀린 bit를 Eve가 한 번 더 뒤집으면 다시 맞게 된다). 그래서 error rate는 <b>Eve가 없으면 약 2%, Eve가 모두 가로채면 약 26%</b>로 크게 다르다.</p>
 
-  <p class="say"><b>⑤ 경보 수준: 어디서 선을 긋나.</b> Alice와 Bob은 시작 전에 선 하나를 정해 둔다: sample의 p̂가 이 선을 넘으면 Eve가 있다고 보고 key를 버리고 멈춘다. 선은 평소 값 (2%)보다 충분히 위, Eve가 있을 때의 값 (26%)보다 충분히 아래여야 한다. 수업 program은 <b>13%</b>를 쓴다: 2%와 26%의 거의 가운데다. (Eve가 모든 photon이 아니라 일부만 가로채거나 더 영리한 공격을 쓰면 오류가 덜 늘어난다. 모든 공격에 안전하려면 선이 11% 아래여야 한다는 것을 8절에서 다룬다.)</p>
+  <p class="say"><b>⑤ 경보 수준: 어디서 선을 긋나.</b> Alice와 Bob은 시작 전에 선 하나를 정해 둔다: sample의 p̂가 이 선을 넘으면 Eve가 있다고 보고 key를 버리고 멈춘다. 선은 평소 값 (2%)보다 충분히 위, Eve가 있을 때의 값 (26%)보다 충분히 아래여야 한다. 이 장의 예는 경보선을 <b>13%</b>에 둔다: 2%와 26%의 거의 가운데다. (Eve가 모든 photon이 아니라 일부만 가로채거나 더 영리한 공격을 쓰면 오류가 덜 늘어난다. 모든 공격에 안전하려면 선이 11% 아래여야 한다는 것을 8절에서 다룬다.)</p>
   <p class="say"><b>⑥ sample은 충분히 큰가.</b> 두 가지 실수가 있을 수 있다. Eve가 없는데 p̂가 우연히 13%를 넘는 것 (잘못된 경보: key를 괜히 버림), 그리고 Eve가 있는데 p̂가 우연히 13% 아래로 나오는 것 (놓친 Eve: 엿들은 key를 씀). 둘이 얼마나 드문지는 경보선이 각 경우의 평균에서 σ 몇 개만큼 떨어져 있는지로 대강 본다 (정확한 확률은 binomial로 센다, 예제 3). 예: 경보선 13%와 평균 2%의 거리 0.11을 σ = 0.0044로 나누면 25, 즉 거리 0.11 = 25σ다.</p>
   <div class="calc">
     <p class="h">예제 2: 13% 경보와 sample 1000 bit, 50 bit</p>
@@ -237,7 +237,7 @@
         <tr><td>1000</td><td>± 0.44% (경보선까지 25σ)</td><td>사실상 0</td><td>± 1.4% (경보선까지 9.4σ<sub>E</sub>)</td><td>사실상 0</td></tr>
       </tbody>
     </table></div>
-    <div class="mean"><b>→ 뜻.</b> 확률은 binomial distribution으로 정확히 센 값이다 (계산은 예제 3). 50 bit sample은 잘못된 경보는 거의 없지만, Eve를 75번에 한 번 놓친다: 경보선이 Eve 쪽 평균에서 2.1σ<sub>E</sub>밖에 떨어져 있지 않기 때문이다. 1000 bit면 두 실수 모두 사실상 일어나지 않는다. 그래서 수업 program은 1000 bit를 비교한다.</div>
+    <div class="mean"><b>→ 뜻.</b> 확률은 binomial distribution으로 정확히 센 값이다 (계산은 예제 3). 50 bit sample은 잘못된 경보는 거의 없지만, Eve를 75번에 한 번 놓친다: 경보선이 Eve 쪽 평균에서 2.1σ<sub>E</sub>밖에 떨어져 있지 않기 때문이다. 1000 bit면 두 실수 모두 사실상 일어나지 않는다. 그래서 이 장의 예는 1000 bit를 비교한다.</div>
   </div>
   <div class="calc">
     <p class="h">예제 3: n = 50에서 잘못된 경보 0.006%는 어떻게 나오나</p>
@@ -255,7 +255,7 @@
     <div class="read" id="r3" aria-live="polite"></div>
     <p class="note">Model: sample의 bit마다 확률 p로 틀린다 (Eve 없음 p = 2%, Eve가 모두 가로챔 p = 26%). 언덕은 binomial distribution을 그대로 그린 것이다.</p>
   </div>
-  <p class="key"><b>기억할 한 줄.</b> key의 무작위 bit n개 (sample)를 공개해 비교하고 버린다: p̂ = 다른 bit / n, σ = √(p(1−p)/n). Eve가 모두 가로채면 오류는 ½ × ½ = 25% (noise 2%와 함께 26%). 경보선 (수업은 13%)이 두 경우의 평균에서 모두 σ 여러 개 떨어지도록 n을 고른다: 1000 bit면 넉넉하고 50 bit면 Eve를 75번에 한 번 놓친다.</p>
+  <p class="key"><b>기억할 한 줄.</b> key의 무작위 bit n개 (sample)를 공개해 비교하고 버린다: p̂ = 다른 bit / n, σ = √(p(1−p)/n). Eve가 모두 가로채면 오류는 ½ × ½ = 25% (noise 2%와 함께 26%). 경보선 (예: 13%)이 두 경우의 평균에서 모두 σ 여러 개 떨어지도록 n을 고른다: 1000 bit면 넉넉하고 50 bit면 Eve를 75번에 한 번 놓친다.</p>
 </section>
 
 <!-- 3 -->
@@ -371,7 +371,7 @@
     <li>메시지 1은 3절처럼 정정 전 key k₁ … k₁₆으로 보낸다 (그림의 ①, 위 줄).</li>
     <li>4절의 정정은 새 bit를 만들지 않는다: 버린 짝 3 (k₅, k₆)과 짝 7 (k₁₃, k₁₄)을 뺀 나머지 12 bit가 고친 key다 (그림의 ②, 점선 칸).</li>
     <li>메시지 2를 고친 key로 처음부터 보내면 같은 key bit가 다시 쓰인다: k₁–k₄는 같은 자리에서, k₇–k₁₂는 2자리 밀려서, k₁₅, k₁₆은 4자리 밀려서 (그림의 ③, 파란 선). 버린 짝마다 2자리씩 밀린다.</li>
-    <li>버린 짝 번호는 공개되어 있으니 Eve는 자리를 맞춰 XOR한다 (그림의 ④): key가 지워지고 위 식의 m₁ ⊕ m₂가 남는다. 12절 실험이 바로 이 순서로 진행된다.</li>
+    <li>버린 짝 번호는 공개되어 있으니 Eve는 자리를 맞춰 XOR한다 (그림의 ④): key가 지워지고 위 식의 m₁ ⊕ m₂가 남는다.</li>
   </ol></div>
   <div class="stage mapstage short">
 <!-- fig12:s5-reuse -->
@@ -721,7 +721,7 @@
       <div class="seg" id="gRstep"><span>단계</span><button type="button" data-v="1" aria-pressed="false">1 축</button><button type="button" data-v="2" aria-pressed="false">2 Bob</button><button type="button" data-v="3" aria-pressed="false">3 Eve</button><button type="button" data-v="4" aria-pressed="false">4 두 점</button><button type="button" data-v="5" aria-pressed="false">5 교차</button><button type="button" data-v="6" aria-pressed="true">전체</button></div>
       <label>가로챈 비율 f <input type="range" id="iRf" min="0" max="1" step="0.01" value="1"><output id="oRf"></output></label>
     </div>
-    <canvas id="cvR" aria-label="오류 q에 따른 아는 양: Bob 곡선 1 − h(q)와 q = 25%까지의 intercept-resend Eve 선 2q. q = 17.05% 왼쪽은 Bob이 더 알아 key 가능, 오른쪽은 Eve가 더 알아 key 없음. 지금 f의 Eve 점, Bob 점, 간격에 설명 card, 왼쪽 끝에 수업 key 2%"></canvas>
+    <canvas id="cvR" aria-label="오류 q에 따른 아는 양: Bob 곡선 1 − h(q)와 q = 25%까지의 intercept-resend Eve 선 2q. q = 17.05% 왼쪽은 Bob이 더 알아 key 가능, 오른쪽은 Eve가 더 알아 key 없음. 지금 f의 Eve 점, Bob 점, 간격에 설명 card, 왼쪽 끝에 예시 key (q = 2%)"></canvas>
     <div class="read" id="rR" aria-live="polite"></div>
   </div>
   <p class="say"><b>⑥ photon 하나하나로 확인.</b> 빨간 선 2q는 아주 많은 photon의 평균이다. 아래 시뮬레이션은 같은 점을 photon 하나씩 세어 만든다.</p>
@@ -835,7 +835,7 @@
     </tbody>
   </table></div>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 196" role="img" aria-label="q 축 위의 값: 2% 수업 key, 11% 모든 공격의 한계, 13% 수업 경보, 14.6% 최선 individual, 17.05% intercept-resend, 25% 모두 가로챔, 26% noise 2%와 함께" style="font-family: var(--sans);">
+    <svg viewBox="0 0 780 196" role="img" aria-label="q 축 위의 값: 2% 예시 key, 11% 모든 공격의 한계, 13% 경보선 (2절의 예), 14.6% 최선 individual, 17.05% intercept-resend, 25% 모두 가로챔, 26% noise 2%와 함께" style="font-family: var(--sans);">
       <rect x="40" y="92" width="256.7" height="14" fill="var(--okwash)" stroke="var(--ok)"/>
       <rect x="296.7" y="92" width="141.1" height="14" fill="var(--wash)" stroke="var(--line)"/>
       <rect x="437.8" y="92" width="302.2" height="14" fill="var(--surface)" stroke="var(--fa)"/>
@@ -845,9 +845,9 @@
       <path d="M40 106H740" stroke="var(--ink)" stroke-width="1.4"/>
       <g font-size="10" fill="var(--muted)" text-anchor="middle"><text x="40" y="120">0%</text><text x="156.7" y="120">5%</text><text x="273.3" y="120">10%</text><text x="390" y="120">15%</text><text x="506.7" y="120">20%</text><text x="623.3" y="120">25%</text><text x="740" y="120">30%</text></g>
       <g stroke-width="2"><path d="M86.7 92V140" stroke="var(--ok)"/><path d="M296.7 46V92" stroke="var(--miss)"/><path d="M343.3 106V140" stroke="var(--ink)" stroke-dasharray="4 3"/><path d="M381.6 68V92" stroke="var(--vio)"/><path d="M437.8 106V162" stroke="var(--fa)"/><path d="M623.3 46V92" stroke="var(--fa)"/><path d="M646.7 106V140" stroke="var(--fa)"/></g>
-      <text x="60" y="152" font-size="11" fill="var(--ok)" font-weight="700">2%: 수업 key, r = 0.72</text>
+      <text x="60" y="152" font-size="11" fill="var(--ok)" font-weight="700">2%: 예시 key, r = 0.72</text>
       <text x="296.7" y="42" font-size="11" text-anchor="middle" fill="var(--miss)" font-weight="700">11.00%: 모든 공격의 한계 (④)</text>
-      <text x="343.3" y="152" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">13%: 수업 경보 (2절 ⑤)</text>
+      <text x="343.3" y="152" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">13%: 경보선 (2절 ⑤의 예)</text>
       <text x="386" y="66" font-size="11" fill="var(--vio)" font-weight="700">14.64%: 최선 individual (③)</text>
       <text x="441" y="176" font-size="11" fill="var(--fa)" font-weight="700">17.05%: intercept-resend (7절)</text>
       <text x="623.3" y="42" font-size="11" text-anchor="middle" fill="var(--fa)" font-weight="700">25%: 모두 가로챔</text>
@@ -855,18 +855,18 @@
     </svg>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>파란 곡선 = Bob, 나머지 셋 = 세 Eve. 세로선이 지금 q이고, 그래프 안의 표가 그 q에서 각자 아는 양과 key가 가능한지를 말한다. Eve가 Bob보다 적게 아는 q에서만 그 Eve에게 key를 만들 수 있다.</li><li>점 ●은 각 Eve가 Bob과 같은 양을 아는 q다 (17.05%, 14.64%, 11.00%). 세 Eve를 켜고 꺼 보라.</li><li>q를 13% (수업 경보)에 두면 coherent Eve만 Bob보다 더 안다. q를 2%로 옮겨 보라: 세 Eve 모두 Bob보다 훨씬 적게 안다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>파란 곡선 = Bob, 나머지 셋 = 세 Eve. 세로선이 지금 q이고, 그래프 안의 표가 그 q에서 각자 아는 양과 key가 가능한지를 말한다. Eve가 Bob보다 적게 아는 q에서만 그 Eve에게 key를 만들 수 있다.</li><li>점 ●은 각 Eve가 Bob과 같은 양을 아는 q다 (17.05%, 14.64%, 11.00%). 세 Eve를 켜고 꺼 보라.</li><li>q를 13% (2절의 경보선)에 두면 coherent Eve만 Bob보다 더 안다. q를 2%로 옮겨 보라: 세 Eve 모두 Bob보다 훨씬 적게 안다.</li></ol></div>
     <div class="ctl">
       <label>오류 확률 q <input type="range" id="iAq" min="0" max="0.5" step="0.0005" value="0.13"><output id="oAq"></output></label>
       <div class="seg" id="gA"><span>Eve</span><button type="button" data-v="ir" aria-pressed="true">intercept-resend</button><button type="button" data-v="opt" aria-pressed="true">최선 individual</button><button type="button" data-v="coh" aria-pressed="true">coherent</button></div>
     </div>
-    <canvas id="cvA" aria-label="오류 q에 따른 아는 양: Bob 곡선 I_AB = 1 − h(q)와 식을 붙인 세 Eve 곡선 (intercept-resend 2q, 최선 copier 1 − h(½ − √(q(1−q))), coherent h(q) = 1 − I_AB), 각 Eve가 Bob을 넘는 점 (17.05%, 14.64%, 11.00%), 13% 수업 경보, 지금 q에서 각자 아는 양과 key 가능 여부의 표"></canvas>
+    <canvas id="cvA" aria-label="오류 q에 따른 아는 양: Bob 곡선 I_AB = 1 − h(q)와 식을 붙인 세 Eve 곡선 (intercept-resend 2q, 최선 copier 1 − h(½ − √(q(1−q))), coherent h(q) = 1 − I_AB), 각 Eve가 Bob을 넘는 점 (17.05%, 14.64%, 11.00%), 13% 경보선 (2절의 예), 지금 q에서 각자 아는 양과 key 가능 여부의 표"></canvas>
     <div class="read" id="rA" aria-live="polite"></div>
   </div>
   <div class="calc">
     <p class="h">예제: 13%에 둔 경보는 안전한가?</p>
     <div class="eq" data-tex="\begin{gathered} q = 13\%:\quad \Cb{I_{AB}} = 1 - h(0.13) \approx 0.443 \\ \Cr{I_{AE}^{\text{I/R}}} = 2q = 0.26, \qquad \Cv{I_{AE}^{\text{opt}}} \approx 0.357 \\ \Co{I_{AE}^{\text{coh}}} = h(0.13) \approx 0.557 \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 13%에서는 intercept-resend (여유 0.443 − 0.26 ≈ 0.18)와 가장 좋은 individual attack (여유 0.09)에 대해서는 key가 가능하지만, coherent attack에는 안 된다 (0.557 &gt; 0.443). 그러니 13% 경보는 모두 가로채는 Eve (26%)를 잡는 데는 충분하지만, 오류가 11%와 13% 사이로 나오면 강한 Eve가 key를 전부 알 수 있는데도 경보가 울리지 않는다. 그래서 실제 규칙은 경보선 하나가 아니다: sample로 측정한 q로 r = 1 − 2h(q)를 계산해 <b>r &gt; 0일 때만 (q &lt; 11%) key를 남기고</b>, 남길 길이도 r로 정한다 (9절 ①). 수업의 q = 2% key는 r = 1 − 2h(0.02) ≈ 0.72로 모든 공격에 대해 안전하다.</div>
+    <div class="mean"><b>→ 뜻.</b> 13%에서는 intercept-resend (여유 0.443 − 0.26 ≈ 0.18)와 가장 좋은 individual attack (여유 0.09)에 대해서는 key가 가능하지만, coherent attack에는 안 된다 (0.557 &gt; 0.443). 그러니 13% 경보는 모두 가로채는 Eve (26%)를 잡는 데는 충분하지만, 오류가 11%와 13% 사이로 나오면 강한 Eve가 key를 전부 알 수 있는데도 경보가 울리지 않는다. 그래서 실제 규칙은 경보선 하나가 아니다: sample로 측정한 q로 r = 1 − 2h(q)를 계산해 <b>r &gt; 0일 때만 (q &lt; 11%) key를 남기고</b>, 남길 길이도 r로 정한다 (9절 ①). 예시 key (q = 2%)는 r = 1 − 2h(0.02) ≈ 0.72로 모든 공격에 대해 안전하다.</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> Eve가 더 잘하는 법: 측정해 버리지 말고 probe에 조금씩 옮기고, basis 공개를 기다리고, probe를 모아 마지막에 한꺼번에 읽는다. 빨간 선이 2q → 1 − h(½ − √(q(1−q))) → h(q)로 올라가고, 한계는 17% → 14.6% → 11%로 내려온다. 그래서 key를 남기는 기준은 r = 1 − 2h(q) &gt; 0 (q &lt; 11%)이다.</p>
 </section>
@@ -1043,7 +1043,7 @@
       <tr><td>error correction의 최소 공개</td><td>n·h(q)</td><td>10,000 bit, q = 2% → 1,414 bit (XOR 짝은 5,000)</td></tr>
       <tr><td>intercept-resend</td><td>q = f/4, I<sub>AE</sub> = f/2 = 2q</td><td>q = 17.05% 아래에서 key 가능</td></tr>
       <tr><td>최선 individual attack</td><td>Pe<sub>E</sub> = ½ − √(Pe<sub>B</sub>(1 − Pe<sub>B</sub>))</td><td>한계 14.64%</td></tr>
-      <tr><td>coherent attack</td><td>I<sub>AE</sub> = h(q) (Shor–Preskill, 증명 없이)</td><td>한계 11.00%: 수업 경보 13%는 이보다 위라서, key는 r &gt; 0 (q &lt; 11%)일 때만 남긴다</td></tr>
+      <tr><td>coherent attack</td><td>I<sub>AE</sub> = h(q) (Shor–Preskill, 증명 없이)</td><td>한계 11.00%: 2절의 경보선 예 13%는 이보다 위라서, key는 r &gt; 0 (q &lt; 11%)일 때만 남긴다</td></tr>
       <tr><td>비밀 비율</td><td>r = 1 − 2h(q), 11%에서 0</td><td>q = 2%에서 0.72</td></tr>
       <tr><td>privacy amplification</td><td>XOR 짝: κ → κ²</td><td>κ = 0.1 → 0.01, 대가: key 길이 절반</td></tr>
       <tr><td>양방향 짝 비교</td><td>p<sub>keep</sub> = (1 − q)² + q², q<sub>B</sub>′ = q²/p<sub>keep</sub></td><td>Bob·Eve 모두 오류 20%: 간격 0 → 0.2167; BB84 한계 11% → 18.9% (25%는 못 넘음)</td></tr>
@@ -1129,7 +1129,7 @@
     <li><b>Alice의 상태 넷 맞추기.</b> laser를 하나씩 polarimeter (4장)에 넣고, 상태가 H, V, D, A에 놓일 때까지 그 fiber paddle을 돌린다.</li>
     <li><b>pulse를 약하게.</b> air gap의 attenuator가 pulse를 clock당 photon 하나보다 훨씬 적게 줄이고 (Poisson 통계, 11장 6절), 연결 fiber가 Bob에게 나른다.</li>
     <li><b>Bob을 Alice에 맞추기.</b> Alice가 H를 보내는 동안 Bob은 V detector가 거의 조용해질 때까지 H/V paddle을 돌리고, D를 보내는 동안 A detector가 거의 조용해질 때까지 D/A paddle을 돌린다. 남은 회전 δ는 오류 sin²δ를 낸다. 그 뒤로는 아무도 fiber를 건드리지 않는다.</li>
-    <li><b>기록.</b> Alice가 512단계 무작위 목록을 반복해 돌리고 (수업 장비의 단순화: 실제 system에서는 안 된다, 9절 ⑥), time tagger가 모든 detection (detector 1–4)과 모든 clock pulse를 시각과 함께 저장한다. run 세 개를 기록한다.</li>
+    <li><b>기록.</b> Alice가 512단계 무작위 목록을 반복해 돌리고 (이 실험 장비의 단순화: 실제 system에서는 안 된다, 9절 ⑥), time tagger가 모든 detection (detector 1–4)과 모든 clock pulse를 시각과 함께 저장한다. run 세 개를 기록한다.</li>
     <li><b>Eve.</b> air gap에 polarizer를 넣고 run 하나를 더 기록한다.</li>
   </ol>
   <div class="stage">
@@ -1147,7 +1147,7 @@
   <p>Alice와 Bob은 computer 두 대에서 일하고, 공개 file만 주고받는다: basis와 clock 번호, BER sample, 짝 parity, ciphertext. Alice용과 Bob용 짧은 Python program들이 단계를 처리한다.</p>
   <ol class="plain">
     <li><b>Sifting (1절).</b> Bob이 time tag를 single detection (clock 번호, detector)으로 바꾸고 각각의 basis만 알린다. Alice는 자기 목록과 비교하고, 둘 다 basis가 같은 clock을 bit로 남긴다.</li>
-    <li><b>error rate (2절).</b> Alice가 처음 key bit 1000개를 공개하고, Bob이 오류를 세고, 둘 다 그 bit를 버린다 (수업의 단순화: 2절처럼 무작위 자리를 골라야 Eve가 비교할 bit만 피해 갈 수 없다). 13% 경보를 넘으면 멈춘다.</li>
+    <li><b>error rate (2절).</b> Alice가 처음 key bit 1000개를 공개하고, Bob이 오류를 세고, 둘 다 그 bit를 버린다 (이 실험의 단순화: 2절처럼 무작위 자리를 골라야 Eve가 비교할 bit만 피해 갈 수 없다). 13% 경보를 넘으면 멈춘다.</li>
     <li><b>메시지 (3절).</b> Alice가 자기 key로 짧은 글을 암호화하고, Bob이 자기 key로 풀어 틀린 글자를 센다.</li>
     <li><b>XOR 정정 (4–5절).</b> Alice가 bit 짝마다 parity를 공개하고, 둘 다 parity가 같은 짝을 남긴 뒤 메시지를 다시 보낸다: 이제 깨끗하게 오지만, 처음 key bit를 다시 쓴다.</li>
     <li><b>Eve (7–8절).</b> polarizer run을 같은 단계로 처리하고, 그 error rate를 11%와 17% 한계와 비교한다.</li>
@@ -1157,7 +1157,7 @@
     <div class="ctl"><div class="seg" id="gL2"><span>run</span><button type="button" data-v="0" aria-pressed="true">run A</button><button type="button" data-v="1" aria-pressed="false">run B</button><button type="button" data-v="2" aria-pressed="false">run 1</button><button type="button" data-v="3" aria-pressed="false">run 2</button><button type="button" data-v="5" aria-pressed="false">run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
     <canvas id="cvL2" aria-label="고른 run의 단계별 bit 수: clock, single detection, sifting한 key, BER sample 뒤, XOR 정정 뒤"></canvas>
     <div class="read" id="rL2" aria-live="polite"></div>
-    <p class="note"><b>실제 결과</b> (실제 run): 단계마다 남는 bit 수. run A에서는 clock 135,245개가 single detection 35,505개, sifting한 bit 17,941개 (50.5%), 1000-bit sample로 측정한 BER 1.8% (전체 key로 센 실제 값은 1.84%), XOR 정정 뒤 16,318 bit (clock의 12%)가 된다. 공개한 parity 때문에 이 중 비밀은 많아야 절반이다: 수업은 privacy amplification을 하지 않는다. fiber에 polarizer를 넣으면 BER이 47%로 11% 한계보다 훨씬 높다: key가 없다. 25%가 아니라 47%인 것은 fiber가 Alice의 상태를 elliptical polarization으로 바꿔 polarizer와 더 어긋나게 하기 때문이다 (11장 5절).</p>
+    <p class="note"><b>실제 결과</b> (실제 run): 단계마다 남는 bit 수. run A에서는 clock 135,245개가 single detection 35,505개, sifting한 bit 17,941개 (50.5%), 1000-bit sample로 측정한 BER 1.8% (전체 key로 센 실제 값은 1.84%), XOR 정정 뒤 16,318 bit (clock의 12%)가 된다. 공개한 parity 때문에 이 중 비밀은 많아야 절반이다: 이 실험은 privacy amplification을 하지 않는다. fiber에 polarizer를 넣으면 BER이 47%로 11% 한계보다 훨씬 높다: key가 없다. 25%가 아니라 47%인 것은 fiber가 Alice의 상태를 elliptical polarization으로 바꿔 polarizer와 더 어긋나게 하기 때문이다 (11장 5절).</p>
   </div>
 </section>
 </main>

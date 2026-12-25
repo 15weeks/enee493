@@ -146,8 +146,8 @@ function resize(f) {
 function paint(f) { if (!f.w) resize(f); if (!f.w) return; const c = col(); f.ctx.clearRect(0, 0, f.w, f.h); f.draw(f.ctx, f.w, f.h, c); }
 const repaintAll = () => figs.forEach(paint);
 function txt(ctx, s, x, y, o = {}) {
-  // 기호 아래첨자 (R_in)와 10^e 위첨자는 작게 내리거나 올려 그린다 (2026-12-18, Teaching msg 799)
-  // symbol subscripts (R_in) and 10^e exponents are drawn small and lowered or raised (2026-12-18, Teaching msg 799)
+  // 기호 아래첨자 (R_in)와 10^e 위첨자는 작게 내리거나 올려 그린다
+  // symbol subscripts (R_in) and 10^e exponents are drawn small and lowered or raised
   const size = o.size || 11.5, w = o.w || "400", fam = o.mono ? FM : FS;
   ctx.save(); ctx.font = w + " " + size + "px " + fam;
   ctx.fillStyle = o.color || "#000"; ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "alphabetic";

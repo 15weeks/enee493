@@ -65,7 +65,7 @@
     </div>
     <canvas id="cv1" aria-label="The numbers match items 1–5 above. Left: the photons/s ladder with detector bands, from the photon rate of 1 mW (1) down the OD arrow (2) to the present rate. Right: photons in a stretch of the beam, the mean-spacing bar (3), the 3 cm interferometer as a violet band (4)"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
-    <div class="note"><p>Detector bands in the figure (lab rules):</p><ul class="plain">
+    <div class="note"><p>Detector bands in the figure (rules for using the SPD):</p><ul class="plain">
       <li>A silicon SPD counts photons correctly one by one up to about 10⁶/s.</li>
       <li>Above 3×10⁶/s it is switched off at once: it misses more and more counts, and much brighter light can damage it.</li>
       <li>If the count with the laser blocked (dark count = pulses with no light, plus stray room light) exceeds about 10³/s, cover the setup to cut the stray light.</li>
@@ -259,13 +259,13 @@
   <div class="say"><p><b>Dimming light exactly with OD (the numbers match the figure below)</b></p><ol class="plain">
     <li>T = P<sub>out</sub>/P<sub>in</sub> = 10<sup>−OD</sup>: OD is an exponent. OD 8 = one part in 10⁸ (the green line under the figure, ①).</li>
     <li>For stacked filters, ODs add and transmissions multiply (the red line under the figure, ②).</li>
-    <li>Don't trust the label: measure each filter. The two filters labelled ND4 measured 3.92 and 4.05 (the "OD … meas." under the filters, ③; the other filters use their label values).</li>
-    <li>After the stack only 10.7 pW (2.9×10⁷ photons/s) remains, too little for a power meter, so it is predicted by adding the measured ODs (the orange number, ④; lab in §10).</li>
+    <li>Don't trust the label: measure each filter. For example, two filters labelled ND4 may measure OD 3.90 and 4.10 (example values; the "OD … meas." under the filters, ③; the other filters use their label values).</li>
+    <li>After the stack only 10.0 pW (2.7×10⁷ photons/s) remains, too little for a power meter, so it is predicted by adding the measured ODs (the orange number, ④).</li>
   </ol></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><p>What the figure shows: a 1 mW, 532 nm laser → stacked ND filters (grey, darker = larger OD) → detector (red). Orange numbers = the power at that point; under the detector = photons/s and which detector can be used. The numbers match items 1–4 above.</p><ol class="try">
-      <li>Two ND4 (default = the example below): OD 3.92 + 4.05 = 7.97 → 10.7 pW, 2.9×10⁷/s → no SPD.</li>
-      <li>Add ND2: OD 9.97 → 2.9×10⁵/s → the SPD can count it.</li>
+      <li>Two ND4 (default = the example below): OD 3.90 + 4.10 = 8.00 → 10.0 pW, 2.7×10⁷/s → no SPD.</li>
+      <li>Add ND2: OD 10.00 → 2.7×10⁵/s → the SPD can count it.</li>
       <li>Remove all filters: 1 mW, measured with the power meter.</li>
     </ol></div>
     <div class="ctl"><div class="seg" id="g7"><span>filters</span><button type="button" data-v="n05" aria-pressed="false">ND0.5</button><button type="button" data-v="n1" aria-pressed="false">ND1</button><button type="button" data-v="n2" aria-pressed="false">ND2</button><button type="button" data-v="n3" aria-pressed="false">ND3</button><button type="button" data-v="n4a" aria-pressed="true">ND4 #1</button><button type="button" data-v="n4b" aria-pressed="true">ND4 #2</button></div></div>
@@ -275,14 +275,14 @@
   <div class="eq" data-tex="\Cg{T} = \frac{\Co{P_{\text{out}}}}{\Cb{P_{\text{in}}}} = 10^{-\Cr{\text{OD}}} \qquad \Cr{\text{OD}_{\text{total}}} = \sum_i \Cr{\text{OD}_i} \qquad \text{dB} = 10\,\Cr{\text{OD}}"></div>
   <ul class="legend"><li><b class="c-ok">T</b> transmittance</li><li><b class="c-miss">P<sub>out</sub></b> after the filter</li><li><b class="c-sig">P<sub>in</sub></b> before the filter</li><li><b class="c-fa">OD</b> optical density</li></ul>
   <div class="calc">
-    <p class="h">EXAMPLE: checking two filters labelled ND4</p>
-    <p>1.00 mW goes in and 0.120 µW comes out of the first filter.</p>
-    <div class="eq" data-tex="\Cg{T} = \frac{\Co{0.120\ \mu\text{W}}}{\Cb{1.00\ \text{mW}}} = 1.20\times10^{-4} \quad\Rightarrow\quad \Cr{\text{OD}} = -\log_{10}(1.20\times10^{-4}) = 3.92"></div>
-    <p>The second filter measures OD 4.05. Stacked, the ODs add:</p>
-    <div class="eq" data-tex="\Cr{\text{OD}_{\text{total}}} = 3.92 + 4.05 = 7.97 \quad\Rightarrow\quad \Co{P_{\text{out}}} = 1.00\ \text{mW}\times10^{-7.97} = 10.7\ \text{pW}"></div>
+    <p class="h">EXAMPLE: checking two filters labelled ND4 (example values)</p>
+    <p>1.00 mW goes in and 0.126 µW comes out of the first filter.</p>
+    <div class="eq" data-tex="\Cg{T} = \frac{\Co{0.126\ \mu\text{W}}}{\Cb{1.00\ \text{mW}}} = 1.26\times10^{-4} \quad\Rightarrow\quad \Cr{\text{OD}} = -\log_{10}(1.26\times10^{-4}) = 3.90"></div>
+    <p>The second filter measures OD 4.10. Stacked, the ODs add:</p>
+    <div class="eq" data-tex="\Cr{\text{OD}_{\text{total}}} = 3.90 + 4.10 = 8.00 \quad\Rightarrow\quad \Co{P_{\text{out}}} = 1.00\ \text{mW}\times10^{-8.00} = 10.0\ \text{pW}"></div>
     <div class="mean"><b>→ Meaning.</b><ul class="plain">
-      <li>A filter labelled ND4 is not exactly OD 4 (here 3.92 and 4.05), and the OD also depends on wavelength.</li>
-      <li>The stack leaves only about 10 pW, too little for a power meter, so it is predicted by adding the measured ODs (§10).</li>
+      <li>A filter labelled ND4 is not exactly OD 4 (here 3.90 and 4.10), and the OD also depends on wavelength.</li>
+      <li>The stack leaves only 10 pW, too little for a power meter, so it is predicted by adding the measured ODs.</li>
     </ul></div>
   </div>
   <div class="calc">
@@ -428,7 +428,7 @@
     <li>TIA: the current flows through the feedback resistor R<sub>f</sub> and makes a voltage V = R<sub>f</sub>·I<sub>ph</sub>. The gain is in V/A = Ω (②).</li>
     <li>A small C<sub>f</sub> across R<sub>f</sub> blocks fast changes: f<sub>3dB</sub> = 1/(2πR<sub>f</sub>C<sub>f</sub>), rise time t<sub>r</sub> ≈ 0.35/f<sub>3dB</sub> (③; the t<sub>r</sub> mark in the time figure).</li>
     <li>Gain ↔ bandwidth: 10× the R<sub>f</sub> gives 10× the signal and one tenth of the bandwidth. The output clips at 10 V (saturation) (right side of the time figure, ④).</li>
-    <li>With no light the output is still not 0 V (the offset): the amplifier's offset voltage + dark current × R<sub>f</sub> + room light. Subtracting the offset measured with the laser blocked leaves the signal; its jitter (standard deviation) is the noise (the scope in the circuit figure, ⑤; real recording in §10).</li>
+    <li>With no light the output is still not 0 V (the offset): the amplifier's offset voltage + dark current × R<sub>f</sub> + room light. Subtracting the offset measured with the laser blocked leaves the signal; its jitter (standard deviation) is the noise (the scope in the circuit figure, ⑤).</li>
   </ol></div>
   <div class="stage mapstage short">
     <svg data-gen="ch01-tia" viewBox="0 0 780 212" role="img" aria-label="The numbers match the items in the text above. 1: light P becomes a current I_ph = R·P in the photodiode. 2: the TIA sends that current through the feedback resistor R_f and makes the voltage V = R_f·I_ph. 3: the small C_f across R_f blocks fast changes. 5: on the oscilloscope the output is not 0 V even with the light off (offset)" style="font-family: var(--sans);">
@@ -487,7 +487,6 @@
     <canvas id="cv9" aria-label="Left: chopped light (dashed) and the TIA output voltage (blue), with the signal V and the rise time t_r marked. Right (4): signal V against bandwidth f_3dB for the four R_f values (log scales), the chosen R_f and the chopping frequency"></canvas>
     <div class="read" id="r9" aria-live="polite"></div>
   </div>
-  <p class="say">The lab records a real detector signal, its offset and its noise (§10).</p>
   <p class="key"><b>One line to remember.</b> V = R<sub>f</sub>·R(λ)·P. More gain means slower and easier to saturate. Record the no-light offset first and subtract it.</p>
 </section>
 
@@ -521,7 +520,7 @@
       <tr><td>Laser output</td><td>P = η<sub>s</sub>(I − I<sub>th</sub>)</td><td>50 mA → 20 mW (illustrative model)</td></tr>
       <tr><td>Focusing by the eye</td><td>(d<sub>beam</sub>/d<sub>spot</sub>)²</td><td>×10⁴, 318 W/cm²</td></tr>
       <tr><td>Responsivity</td><td>I = R(λ)P, R ≈ η·λ[nm]/1240 A/W</td><td>532 nm: 0.20 A/W, η = 0.47</td></tr>
-      <tr><td>ND filter</td><td>T = 10<sup>−OD</sup>, ODs add</td><td>ND4 label → OD 3.92; 3.92 + 4.05 = 7.97</td></tr>
+      <tr><td>ND filter</td><td>T = 10<sup>−OD</sup>, ODs add</td><td>ND4 label → OD 3.90 (example); 3.90 + 4.10 = 8.00</td></tr>
       <tr><td>OD error</td><td>δOD = (1/ln 10)·√((δP<sub>in</sub>/P<sub>in</sub>)² + (δP<sub>out</sub>/P<sub>out</sub>)²)</td><td>1% each → 0.006</td></tr>
       <tr><td>Thin lens</td><td>1/s + 1/s′ = 1/f</td><td>f 50, s 75 → s′ 150, M −2</td></tr>
       <tr><td>Focal spot</td><td>2w₀ = 4λf/(πD)</td><td>8.5 µm</td></tr>

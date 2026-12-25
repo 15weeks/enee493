@@ -506,13 +506,17 @@ function bgTxt(ctx, s, x, y, o, bg) {
 })();
 
 /* ───────────── 5절: ND filter 쌓기 / §5 stacking ND filters ─────────────
-   ND4 두 장은 예제에서 측정한 OD (3.92, 4.05), 나머지는 label 값. 번호 badge = 글의 1–4
-   The two ND4 filters carry the ODs measured in the example (3.92, 4.05); the rest use their labels. Badges = text items 1–4 */
+   ND4 두 장은 예제의 측정 OD (예시 값 3.90, 4.10, 소수 둘째 자리로 표시), 나머지는 label 값. 번호 badge = 글의 1–4
+   The two ND4 filters carry the example's measured ODs (example values 3.90, 4.10, shown to two decimals); the rest use their labels. Badges = text items 1–4 */
 (function () {
   const FIL = [{ id: "n05", nm: "ND0.5", od: 0.5, meas: false }, { id: "n1", nm: "ND1", od: 1, meas: false }, { id: "n2", nm: "ND2", od: 2, meas: false },
-    { id: "n3", nm: "ND3", od: 3, meas: false }, { id: "n4a", nm: "ND4 #1", od: 3.92, meas: true }, { id: "n4b", nm: "ND4 #2", od: 4.05, meas: true }];
+    { id: "n3", nm: "ND3", od: 3, meas: false }, { id: "n4a", nm: "ND4 #1", od: 3.90, meas: true }, { id: "n4b", nm: "ND4 #2", od: 4.10, meas: true }];
   const S = { on: new Set(["n4a", "n4b"]) };
   const odSum = used => Math.round(used.reduce((s, F) => s + F.od, 0) * 100) / 100;
+  /* 측정 OD는 소수 둘째 자리 (3.90), label은 그대로 (2); 측정 filter가 있으면 합도 둘째 자리
+     Measured ODs to two decimals (3.90), labels as they are (2); the sum gets two decimals when a measured filter is in */
+  const odTxt = F => (F.meas ? F.od.toFixed(2) : String(F.od));
+  const sumTxt = used => (used.some(F => F.meas) ? odSum(used).toFixed(2) : String(odSum(used)));
   const zone = N => (N > 1e10 ? tr("power meter로 측정", "power meter can measure") : N > 3e6 ? tr("SPD 금지 (> 3×10⁶/s)", "no SPD (> 3×10⁶/s)") : N > 1e3 ? tr("SPD로 셀 수 있음", "SPD can count") : tr("배경 수준", "background level"));
   const f = fig("cv7", w => (w >= 640 ? 230 : 260), (ctx, w, h, c) => {
     const used = FIL.filter(F => S.on.has(F.id)), n = Math.max(1, used.length);
@@ -533,7 +537,7 @@ function bgTxt(ctx, s, x, y, o, bg) {
         const F = used[k], fx = x0 + seg * 0.82, tw = Math.min(seg - 4, 86);
         ctx.save(); ctx.fillStyle = `rgba(40,40,40,${Math.min(0.92, 0.22 + F.od * 0.17)})`; ctx.fillRect(fx - 7, mid - 32, 14, 64); ctx.restore();
         fitTxt(ctx, F.nm, fx, mid + 46, tw, { color: c.ink, w: "700", size: 10.5, align: "center" });
-        fitTxt(ctx, "OD " + F.od + (F.meas ? tr(" 측정", " meas.") : " label"), fx, mid + 60, tw, { color: c.fa, size: 10.3, align: "center", w: F.meas ? "700" : "400" });
+        fitTxt(ctx, "OD " + odTxt(F) + (F.meas ? tr(" 측정", " meas.") : " label"), fx, mid + 60, tw, { color: c.fa, size: 10.3, align: "center", w: F.meas ? "700" : "400" });
         if (F.id === "n4a") badge(ctx, fx - 7, mid - 42, 3, c);
         od += F.od;
       }
@@ -547,15 +551,15 @@ function bgTxt(ctx, s, x, y, o, bg) {
     const y2 = mid + 108;
     badge(ctx, l + 8, y2 - 4, 2, c);
     const sz = w >= 640 ? 11.5 : 10.5;
-    runTxt(ctx, ["OD", ["total", "sub"], " = " + (used.length ? used.map(F => F.od).join(" + ") + " = " + tot : "0") + tr("  (OD는 더한다)", "  (ODs add)")], l + 22, y2, { color: c.fa, size: sz, w: "700" });
+    runTxt(ctx, ["OD", ["total", "sub"], " = " + (used.length ? used.map(odTxt).join(" + ") + " = " + sumTxt(used) : "0") + tr("  (OD는 더한다)", "  (ODs add)")], l + 22, y2, { color: c.fa, size: sz, w: "700" });
     badge(ctx, l + 8, y2 - 24, 1, c);
     runTxt(ctx, ["T = 10", ["−OD", "sup"], " = " + sci(Math.pow(10, -tot)) + tr("  (T는 곱한다)", "  (transmissions multiply)")], l + 22, y2 - 20, { color: c.ok, size: sz, w: "700" });
   });
   function upd() {
     const used = FIL.filter(F => S.on.has(F.id)), od = odSum(used);
     const T = Math.pow(10, -od), P = 1e-3 * T, N = P / photonJ(532);
-    $("r7").textContent = `${tr("넣은 filter", "Filters in")}: ${used.map(F => F.nm + " (OD " + F.od + ")").join(" + ") || tr("없음", "none")}\n` +
-      `${tr("OD 합", "total OD")} = ${od} → T = ${sci(T)} (${(10 * od).toFixed(1)} dB) → P = ${fmtP(P)} → ${sci(N)} photon/s → ${zone(N)}`;
+    $("r7").textContent = `${tr("넣은 filter", "Filters in")}: ${used.map(F => F.nm + " (OD " + odTxt(F) + ")").join(" + ") || tr("없음", "none")}\n` +
+      `${tr("OD 합", "total OD")} = ${used.length ? sumTxt(used) : od} → T = ${sci(T)} (${(10 * od).toFixed(1)} dB) → P = ${fmtP(P)} → ${sci(N)} photon/s → ${zone(N)}`;
     paint(f);
   }
   document.querySelectorAll("#g7 button[data-v]").forEach(b => {

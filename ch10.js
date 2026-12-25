@@ -312,7 +312,7 @@ function playLoop(f, btn, step, labels) {
    §5 classical waves and pre-set polarizations (theory model, C₀ = 500). Badges = items 1–4 of the text (right plane) ───────────── */
 (function () {
   const NB = 13, BINS = Array.from({ length: NB }, (_, j) => -90 + 22.5 * j), CMAX = 500;
-  const S = { m: "psi", V45: 0.79, n: 0, k: [new Array(NB).fill(0), new Array(NB).fill(0)], rng: makeRng(1024) };
+  const S = { m: "psi", V45: 0.8, n: 0, k: [new Array(NB).fill(0), new Array(NB).fill(0)], rng: makeRng(1024) };
   const m2 = x => Math.cos(rad(x)) ** 2;                       /* Malus */
   /* model마다 correlation E(θ,φ) / the correlation E(θ,φ) of each model */
   const EM = {
