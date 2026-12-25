@@ -52,7 +52,7 @@
     <dt>NV⁻</dt><dd>negatively charged <b>nitrogen-vacancy</b> center. 세 부분으로 되어 있다: ① carbon 자리를 차지한 nitrogen 원자 하나, ② 바로 옆의 빈 lattice 자리 (vacancy) 하나, ③ 밖에서 잡아 온 전자 하나 (그래서 charge가 −).</dd>
     <dt>dangling bond</dt><dd>짝 원자를 잃은 bond. vacancy를 둘러싼 원자 넷 (carbon 셋, nitrogen 하나)이 저마다 vacancy 쪽으로 하나씩 가진다.</dd>
     <dt>a₁, e</dt><dd>dangling bond 넷을 섞어 만든 NV의 orbital 이름 (C<sub>3v</sub> symmetry label, 2절). a₁ = NV 축 둘레로 돌려도 그대로인 orbital (둘: a₁(1), a₁(2)). e = 에너지가 같은 orbital 한 쌍 (e<sub>x</sub>, e<sub>y</sub>).</dd>
-    <dt>[111]</dt><dd>diamond crystal의 cube 대각선 (body diagonal) 방향. NV 축은 이런 네 방향 중 하나를 따른다. [111] 판 = 면이 [111]에 수직이 되게 자른 diamond 판: 빛이 면에 수직으로 들어가면 네 방향 중 하나 (NV1)가 beam 방향이다.</dd>
+    <dt>[111]</dt><dd>diamond crystal의 cube 대각선 (body diagonal) 방향. NV 축은 이런 네 방향 중 하나를 따른다. [111] plate = 면이 [111]에 수직이 되게 자른 diamond plate: 빛이 면에 수직으로 들어가면 네 방향 중 하나 (NV1)가 beam 방향이다.</dd>
     <dt>ensemble</dt><dd>NV를 아주 많이 한꺼번에 측정하는 sample (NV 하나를 측정하는 실험과 반대).</dd>
     <dt>ppm</dt><dd>parts per million: ensemble diamond에는 보통 carbon 원자 백만 개당 NV가 1–4개 있다.</dd>
     <dt>laser spot</dt><dd>초록 laser가 diamond 안에서 비추는 작은 부피. 신호는 이 안에 있는 NV에서만 온다.</dd>
@@ -297,13 +297,22 @@
   </dl></div>
   <div class="eq" data-tex="\begin{gathered}\frac{H}{h} = \Cb{D}\,S_z^2 + \Cg{E}\,(S_x^2 - S_y^2) + \Co{\gamma}\,\mathbf B\cdot\mathbf S  \\ \;\;\Rightarrow\;\; f_\pm \approx \Cb{D} \pm \Co{\gamma} B_\parallel \quad (\gamma B_\parallel \gg E,\ B_\perp \text{ 작을 때})\end{gathered}"></div>
   <div class="eq" data-tex="\begin{gathered} S_z = \begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}, \quad S_x = \frac{1}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix} \\ (\hbar \text{ 단위, 순서 } m_s = +1, 0, -1) \;\Rightarrow\; \Cb{D}\,S_z^2 = \begin{pmatrix}\Cb{D}&0&0\\0&0&0\\0&0&\Cb{D}\end{pmatrix} \end{gathered}"></div>
-  <div class="say"><p><b>식 읽기</b></p><ol class="plain">
-    <li>spin 1의 S<sub>z</sub>는 대각 matrix diag(1, 0, −1)이다 (위 식, 순서 m<sub>s</sub> = +1, 0, −1).</li>
-    <li>D S<sub>z</sub>² = diag(D, 0, D): magnetic field가 없어도 m<sub>s</sub> = 0이 가장 낮고 ±1 짝이 D (2.87 GHz) 위에 있다 → spin은 2.87 GHz 근처의 microwave를 흡수한다.</li>
-    <li>NV 축 방향 magnetic field 항 γB<sub>∥</sub>S<sub>z</sub> = diag(γB<sub>∥</sub>, 0, −γB<sub>∥</sub>): +1을 올리고 −1을 내린다 → resonance 하나가 둘로 나뉜다 (f<sub>±</sub> = D ± γB<sub>∥</sub>).</li>
-    <li>S<sub>x</sub>는 m<sub>s</sub> = 0을 +1, −1과 잇는다 (원소 1/√2). 그래서 축을 가로지르는 magnetic field (γB<sub>⊥</sub>S<sub>x</sub>)는 level을 섞고 두 line을 함께 올린다 → 간단한 ± 규칙이 맞지 않는다 (크기: 두 번째 예제). 아래 그림은 3×3 matrix를 그대로 푼다.</li>
-    <li>E 항은 +1과 −1을 섞어 B = 0에서도 둘을 나눈다. B<sub>⊥</sub> = 0이면 정확히 f<sub>±</sub> = D ± √(E² + (γB<sub>∥</sub>)²) → γB<sub>∥</sub>가 E보다 훨씬 크면 D ± γB<sub>∥</sub>.</li>
+  <div class="say"><p><b>식 읽기</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>spin 1의 S<sub>z</sub>는 대각 matrix diag(1, 0, −1)이다 (위 식, 순서 m<sub>s</sub> = +1, 0, −1). 그래서 level마다 m<sub>s</sub>로 이름을 붙인다 (그림의 ①: 파랑 m<sub>s</sub> = 0, 빨강 +1, 주황 −1).</li>
+    <li>D S<sub>z</sub>² = diag(D, 0, D): magnetic field가 없어도 m<sub>s</sub> = 0이 가장 낮고 ±1 짝이 D (2.87 GHz) 위에 있다 → spin은 2.87 GHz 근처의 microwave를 흡수한다 (그림의 ②: 왼쪽 B = 0 기둥의 괄호, 오른쪽 두 선이 출발하는 점).</li>
+    <li>NV 축 방향 magnetic field 항 γB<sub>∥</sub>S<sub>z</sub> = diag(γB<sub>∥</sub>, 0, −γB<sub>∥</sub>): +1을 올리고 −1을 내린다 → resonance 하나가 둘로 나뉜다, f<sub>±</sub> = D ± γB<sub>∥</sub> (그림의 ③: 왼쪽 ±γB<sub>∥</sub> 화살, α = 0일 때 오른쪽 두 직선).</li>
+    <li>S<sub>x</sub>는 m<sub>s</sub> = 0을 +1, −1과 잇는다 (원소 1/√2). 그래서 축을 가로지르는 magnetic field (γB<sub>⊥</sub>S<sub>x</sub>)는 level을 섞어 0을 내리고 ±1을 올리며, 두 선이 함께 점선 (선형 규칙) 위로 오른다 (그림의 ④: α &gt; 0으로 놓아 보라; 크기: 아래 두 번째 예제). 그림은 3×3 matrix를 그대로 푼다.</li>
+    <li>E 항은 +1과 −1을 섞어 B = 0에서도 둘을 나눈다. B<sub>⊥</sub> = 0이면 정확히 f<sub>±</sub> = D ± √(E² + (γB<sub>∥</sub>)²) → γB<sub>∥</sub>가 E보다 훨씬 크면 D ± γB<sub>∥</sub> (그림의 ⑤: 그림은 E = 0; E = 3 MHz인 magnetic field 0의 dip 짝은 4절).</li>
   </ol></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: ground state ³A₂의 spin level 셋과 그 사이의 microwave 전이 둘. <b>왼쪽 = B = 0과 고른 B에서의 level</b> (energy/h, MHz; m<sub>s</sub> = 0과 ±1 짝 사이는 축을 끊었다), <b>오른쪽 = B에 따른 두 전이 frequency</b>. 파랑 = m<sub>s</sub> = 0, 빨강 = +1과 f<sub>+</sub> (0 ↔ +1), 주황 = −1과 f<sub>−</sub> (0 ↔ −1); 회색 점선 = 선형 규칙 D ± γB cos α. badge ①–⑤ = 위 목록.</p><ol class="try"><li><b>B와 NV 축 사이 각 α</b>: 0°이면 magnetic field가 축 방향이라 오른쪽에 두 직선 D ± γB가 보인다. 90°이면 축을 가로지르는 magnetic field: 두 선이 함께 오르고, 작은 B에서는 거의 안 나뉜다 (④).</li><li><b>B</b>: 오른쪽의 점선 표시와 왼쪽 level을 옮긴다. 1 mT, α = 0°이면 f<sub>±</sub> = 2842.0, 2898.0 MHz.</li></ol></div>
+    <div class="ctl">
+      <label>B와 NV 축 사이 각 α <input type="range" id="i2a" min="0" max="90" step="1" value="0"><output id="o2a"></output></label>
+      <label>B <input type="range" id="i2b" min="0" max="6" step="0.05" value="1"><output id="o2b"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="고른 각에서 magnetic field에 따른 세 spin 상태의 level과 두 transition frequency"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
   <div class="calc">
     <p class="h">예제: NV 축 방향 1 mT (D = 2870 MHz)</p>
     <div class="eq" data-tex="f_\pm = (2870.0 \pm 28.0)\ \text{MHz} \;\Rightarrow\; 2842.0, \ 2898.0 \text{ MHz}, \qquad \Delta f = 56.0 \text{ MHz}"></div>
@@ -312,16 +321,12 @@
   <div class="calc">
     <p class="h">예제: 축을 가로지르는 magnetic field는 선을 얼마나 올리나?</p>
     <div class="eq" data-tex="\begin{gathered} f_\pm \approx D \pm \gamma B_\parallel + \frac{3(\gamma B_\perp)^2}{2D} \ \ \big(\gamma B_\parallel \gg (\gamma B_\perp)^2/D\big) \\ \text{NV1 방향 } 1\ \text{mT, 나머지 셋 } (B_\perp = 0.943\ \text{mT}):\ +0.365\ \text{MHz} \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 가로 항 γB<sub>⊥</sub>S<sub>x</sub>는 m<sub>s</sub> = 0을 D 떨어진 +1, −1과 저마다 γB<sub>⊥</sub>/√2의 세기로 잇는다 (S<sub>x</sub>의 원소 1/√2). 간격 D만큼 떨어진 두 level이 약하게 이어지면 서로 밀어내고, 그 이동은 대략 (잇는 세기)²/(간격)이다. 그래서 m<sub>s</sub> = 0은 두 level에 밀려 2 × (γB<sub>⊥</sub>/√2)²/D = (γB<sub>⊥</sub>)²/D 내려가고 ±1은 저마다 (γB<sub>⊥</sub>)²/2D 올라가므로, 두 선이 함께 3(γB<sub>⊥</sub>)²/2D 오르고 그 거리, 즉 magnetic field 읽기는 바뀌지 않는다 (정확한 3×3: 2861.023과 2879.707 MHz, 여전히 18.683 MHz 간격).</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>α = 0 (축 방향 magnetic field): 두 직선 D ± γB.</li><li>α = 90° (축을 가로지르는 magnetic field): 두 선이 함께 오르고, 작은 B에서는 거의 안 나뉜다.</li><li>점선(선형 규칙)과 정확한 곡선을 비교하라.</li></ol></div>
-    <div class="ctl">
-      <label>B와 NV 축 사이 각 α <input type="range" id="i2a" min="0" max="90" step="1" value="0"><output id="o2a"></output></label>
-      <label>B <input type="range" id="i2b" min="0" max="6" step="0.05" value="1"><output id="o2b"></output></label>
-    </div>
-    <canvas id="cv2" aria-label="고른 각에서 magnetic field에 따른 세 spin 상태의 level과 두 transition frequency"></canvas>
-    <div class="read" id="r2" aria-live="polite"></div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>가로 항 γB<sub>⊥</sub>S<sub>x</sub>는 m<sub>s</sub> = 0을 D 떨어진 +1, −1과 저마다 γB<sub>⊥</sub>/√2의 세기로 잇는다 (S<sub>x</sub>의 원소 1/√2).</li>
+      <li>간격 D만큼 떨어진 두 level이 약하게 이어지면 서로 밀어내고, 그 이동은 대략 (잇는 세기)²/(간격)이다.</li>
+      <li>m<sub>s</sub> = 0은 두 level에 밀려 2 × (γB<sub>⊥</sub>/√2)²/D = (γB<sub>⊥</sub>)²/D 내려가고, ±1은 저마다 (γB<sub>⊥</sub>)²/2D 올라간다 → 두 선이 함께 3(γB<sub>⊥</sub>)²/2D 오른다 (그림의 ④).</li>
+      <li>두 선의 거리, 즉 magnetic field 읽기는 바뀌지 않는다 (정확한 3×3: 2861.023과 2879.707 MHz, 여전히 18.683 MHz 간격).</li>
+    </ul></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> magnetic field 0에서 D = 2.87 GHz. 축 방향 magnetic field가 D ± γB<sub>∥</sub>로 나눈다: mT당 28 MHz.</p>
 </section>
@@ -337,24 +342,99 @@
     <dt>C, w</dt><dd>contrast (dip 깊이)와 dip의 FWHM 폭. C<sub>∞</sub> = s가 아주 클 때의 깊이, w<sub>0</sub> = s가 아주 작을 때의 폭.</dd>
     <dt>s</dt><dd>saturation parameter: s = (microwave가 m<sub>s</sub> = 0을 ±1로 옮기는 빠르기) ÷ (초록 빛이 0으로 되돌리는 빠르기). microwave 출력에 비례한다.</dd>
   </dl></div>
+  <div class="say"><p><b>빛이 spin을 읽는 방법</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>초록 빛이 ³A₂를 ³E로 올리고 빨간 빛이 돌아온다. 둘 다 m<sub>s</sub>를 그대로 둔다. m<sub>s</sub> = 0에서는 이 순환이 거의 늘 밝다 (그림의 ①: 초록, 빨간 화살).</li>
+    <li>±1에서는 spin이 자주 singlet을 거치는 어두운 ISC 경로를 타고 m<sub>s</sub> = 0으로 돌아오며, 빨간 빛을 내지 않는다 (그림의 ②: 회색 점선; 왜 그런지는 5절에서 한 단계씩). 그래서 빛은 m<sub>s</sub> = 0을 만들기도 하고 읽기도 한다.</li>
+    <li>resonance의 microwave (magnetic field 0에서는 D ± E, magnetic field 안에서는 f<sub>±</sub>, 3절)가 m<sub>s</sub> = 0을 ±1로 옮긴다 (그림의 ③: 보라 화살).</li>
+    <li>그러면 더 많은 NV가 어두운 길을 타고, 그 frequency에서 빨간 빛이 몇 % 어두워진다: ODMR dip (그림의 ④: D ± E의 magnetic field 0 dip 짝).</li>
+    <li>microwave 출력을 올리면 dip이 깊어지고 넓어진다 (그림의 ⑤). 깊이에는 한계 C<sub>∞</sub>가 있다: 옮기는 빠르기가 되돌리는 빠르기보다 훨씬 커져도 옮겨 간 비율은 더 늘지 않는다 (s/(1 + s)). 폭은 커진다: 강한 microwave는 resonance에서 조금 벗어난 frequency에서도 spin을 옮기기 때문이다 (power broadening). 법칙은 아래 식.</li>
+  </ol></div>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 210" role="img" aria-label="level 그림: 초록 빛이 triplet ground state를 excited triplet으로 올리고 빨간 빛이 돌아온다; ±1에서는 singlet을 거치는 어두운 길이 m_s = 0으로 돌아온다; microwave가 0과 ±1을 오가게 한다" style="font-family: var(--sans);">
-      <g stroke="var(--ink)" stroke-width="2.5"><path d="M60 170H200"/><path d="M60 150H200"/><path d="M60 40H200"/><path d="M60 24H200"/><path d="M300 100H380"/><path d="M300 130H380"/></g>
-      <text x="30" y="174" font-size="11" fill="var(--ink)">m=0</text><text x="24" y="154" font-size="11" fill="var(--ink)">m=±1</text><text x="210" y="168" font-size="11" fill="var(--muted)">³A₂ 바닥</text><text x="210" y="36" font-size="11" fill="var(--muted)">³E 들뜸</text><text x="390" y="118" font-size="11" fill="var(--muted)">singlet (어두움)</text>
-      <path d="M90 170V44" stroke="#3aa055" stroke-width="3"/><text x="96" y="110" font-size="10.5" fill="#3aa055">520 nm</text>
-      <path d="M140 40C150 80 130 120 145 168" fill="none" stroke="var(--fa)" stroke-width="3"/><text x="150" y="110" font-size="10.5" fill="var(--fa)">red PL</text>
-      <path d="M200 26L300 98" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/><path d="M300 132L200 168" stroke="var(--muted)" stroke-dasharray="4 3" stroke-width="1.5"/>
-      <text x="236" y="72" font-size="10" fill="var(--muted)">ISC (±1에서)</text><text x="230" y="168" font-size="10" fill="var(--muted)">0으로</text>
-      <path d="M180 168V152" stroke="var(--vio)" stroke-width="2.5"/><text x="168" y="196" font-size="10.5" fill="var(--vio)">microwave 0 ↔ ±1</text>
-      <g transform="translate(520,30)"><path d="M0 40H70Q80 40 84 90Q90 120 96 90Q100 40 110 40H220" fill="none" stroke="var(--fa)" stroke-width="2.5"/><text x="0" y="24" font-size="11" fill="var(--ink)">microwave frequency에 따른 빨간 빛</text><text x="96" y="140" font-size="10.5" fill="var(--muted)" text-anchor="middle">resonance: 몇 % 어두움</text></g>
-    </svg>
+    <svg data-fig="ch13-s4" viewBox="0 0 780 340" role="img" aria-label="이 그림의 번호는 위 글의 1–5와 같다. 왼쪽: NV level. 초록 화살 (520 nm)이 ³A₂를 ³E로 올리고 빨간 화살이 내려오며 m_s를 그대로 둔다. ±1에서는 회색 점선 ISC 경로가 singlet ¹A₁, ¹E를 거쳐 m_s = 0으로 돌아온다. 보라 화살 = microwave가 0을 ±1로 옮긴다. 오른쪽 위: magnetic field 0의 scan, D ± E의 dip 둘. 오른쪽 아래: dip 하나를 microwave 출력 s = 0.5, 2, 8로: 깊어지다가 C∞ = 3%에서 멈추고 넓어진다" style="font-family: var(--sans);">
+      <path d="M112 50H236" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+      <path d="M112 66H236" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+      <path d="M112 258H236" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+      <path d="M112 280H236" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+      <text x="90" y="54" font-size="10.5" fill="var(--muted)" text-anchor="end">m<tspan font-size="0.75em" dy="3">s</tspan><tspan dy="-3"> = ±1</tspan></text><text x="90" y="70" font-size="10.5" fill="var(--muted)" text-anchor="end">m<tspan font-size="0.75em" dy="3">s</tspan><tspan dy="-3"> = 0</tspan></text>
+      <text x="90" y="262" font-size="10.5" fill="var(--muted)" text-anchor="end">m<tspan font-size="0.75em" dy="3">s</tspan><tspan dy="-3"> = ±1</tspan></text><text x="90" y="284" font-size="10.5" fill="var(--muted)" text-anchor="end">m<tspan font-size="0.75em" dy="3">s</tspan><tspan dy="-3"> = 0</tspan></text>
+      <text x="174" y="40" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">³E (excited triplet)</text>
+      <text x="174" y="302" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">³A₂ (ground triplet)</text>
+      <path d="M290 138H350" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M290 196H350" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+      <text x="354" y="142" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">¹A₁</text><text x="354" y="200" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">¹E</text>
+      <text x="320" y="128" font-size="10.5" fill="var(--muted)" text-anchor="middle">singlet</text>
+      <g><path d="M140.0 278.0L140.0 73.8" stroke="#3aa055" stroke-width="2.6" fill="none"/><path d="M140.0 69.0L143.3 76.3L136.7 76.3z" fill="#3aa055"/></g>
+      <g><path d="M156.0 68.0L156.0 272.2" stroke="var(--fa)" stroke-width="2.6" fill="none"/><path d="M156.0 277.0L152.7 269.7L159.3 269.7z" fill="var(--fa)"/></g>
+      <g><path d="M196.0 256.0L196.0 57.8" stroke="#3aa055" stroke-width="2.6" fill="none"/><path d="M196.0 53.0L199.3 60.3L192.7 60.3z" fill="#3aa055"/></g>
+      <g><path d="M212.0 52.0L212.0 250.2" stroke="var(--fa)" stroke-width="2.6" fill="none"/><path d="M212.0 255.0L208.7 247.7L215.3 247.7z" fill="var(--fa)"/></g>
+      <text x="134" y="196" font-size="10.5" fill="#3aa055" text-anchor="end" font-weight="600">초록 520 nm</text>
+      <text x="218" y="178" font-size="10.5" fill="var(--fa)" text-anchor="start" font-weight="600">빨강 650–800 nm</text>
+      <circle cx="22" cy="118" r="8.5" fill="var(--sig)"/><text x="22" y="121.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="34" y="122" font-size="10.5" fill="var(--ink)" text-anchor="start" font-weight="600">빛은 m<tspan font-size="0.75em" dy="3">s</tspan><tspan dy="-3">를 그대로</tspan></text>
+      <text x="34" y="138" font-size="10.5" fill="var(--muted)" text-anchor="start">m<tspan font-size="0.75em" dy="3">s</tspan><tspan dy="-3"> = 0: 주기마다</tspan></text>
+      <text x="34" y="152" font-size="10.5" fill="var(--muted)" text-anchor="start">빨간 빛</text>
+      <g><path d="M238.0 52.0L291.3 131.0" stroke="var(--muted)" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/><path d="M294.0 135.0L287.2 130.8L292.6 127.1z" fill="var(--muted)"/></g>
+      <g><path d="M320.0 141.0L320.0 187.2" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/><path d="M320.0 192.0L316.7 184.7L323.3 184.7z" fill="var(--muted)"/></g>
+      <text x="326" y="171" font-size="10" fill="var(--muted)" text-anchor="start">1042 nm</text>
+      <g><path d="M292.0 199.0L242.7 273.0" stroke="var(--muted)" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/><path d="M240.0 277.0L241.3 269.1L246.8 272.7z" fill="var(--muted)"/></g>
+      <circle cx="306" cy="232" r="8.5" fill="var(--sig)"/><text x="306" y="235.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <text x="318" y="236" font-size="10.5" fill="var(--ink)" text-anchor="start" font-weight="600">±1: ISC → singlet</text>
+      <text x="318" y="250" font-size="10.5" fill="var(--muted)" text-anchor="start">→ m<tspan font-size="0.75em" dy="3">s</tspan><tspan dy="-3"> = 0으로</tspan></text>
+      <text x="318" y="264" font-size="10.5" fill="var(--muted)" text-anchor="start">빨간 빛 없음</text>
+      <g><path d="M102.0 273.2L102.0 264.8" stroke="var(--vio)" stroke-width="2.4" fill="none"/><path d="M102.0 260.0L105.3 267.3L98.7 267.3z" fill="var(--vio)"/><path d="M102.0 278.0L98.7 270.7L105.3 270.7z" fill="var(--vio)"/></g>
+      <circle cx="22" cy="206" r="8.5" fill="var(--sig)"/><text x="22" y="209.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="34" y="210" font-size="10.5" fill="var(--vio)" text-anchor="start" font-weight="600">microwave</text>
+      <text x="34" y="225" font-size="10.5" fill="var(--vio)" text-anchor="start">0 → ±1로 옮긴다</text>
+      <text x="34" y="239" font-size="10.5" fill="var(--vio)" text-anchor="start">(≈ 2.87 GHz)</text>
+      <path d="M84 244L99 262" stroke="var(--vio)" stroke-width="1" fill="none" stroke-dasharray="2 2"/>
+      <path d="M424 20V330" stroke="var(--line)"/>
+      <circle cx="446" cy="20" r="8.5" fill="var(--sig)"/><text x="446" y="23.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="458" y="24" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="600">magnetic field 0의 scan: D ± E의 dip 둘 (E = 3.0 MHz, s = 2)</text>
+      <path d="M486 48V134H756" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="531" y="147" font-size="10" fill="var(--muted)" text-anchor="middle">2860</text>
+      <text x="594" y="147" font-size="9.5" fill="var(--muted)" text-anchor="middle">2867</text>
+      <text x="621" y="147" font-size="10" fill="var(--muted)" text-anchor="middle">2870</text>
+      <text x="648" y="147" font-size="9.5" fill="var(--muted)" text-anchor="middle">2873</text>
+      <text x="711" y="147" font-size="10" fill="var(--muted)" text-anchor="middle">2880</text>
+      <text x="621" y="161" font-size="10.5" fill="var(--muted)" text-anchor="middle">microwave frequency (MHz)</text>
+      <text x="481" y="60.7143" font-size="9.5" fill="var(--muted)" text-anchor="end">1.00</text>
+      <text x="481" y="122.143" font-size="9.5" fill="var(--muted)" text-anchor="end">0.98</text>
+      <text x="456" y="44" font-size="10" fill="var(--muted)" text-anchor="start">빨간 빛</text>
+      <path d="M486.0 59.0L487.1 59.1L488.2 59.1L489.4 59.1L490.5 59.2L491.6 59.2L492.8 59.2L493.9 59.3L495.0 59.3L496.1 59.4L497.2 59.4L498.4 59.5L499.5 59.5L500.6 59.6L501.8 59.6L502.9 59.7L504.0 59.7L505.1 59.8L506.2 59.8L507.4 59.9L508.5 59.9L509.6 60.0L510.8 60.1L511.9 60.1L513.0 60.2L514.1 60.3L515.2 60.4L516.4 60.4L517.5 60.5L518.6 60.6L519.8 60.7L520.9 60.8L522.0 60.9L523.1 61.0L524.2 61.1L525.4 61.2L526.5 61.3L527.6 61.4L528.8 61.6L529.9 61.7L531.0 61.8L532.1 62.0L533.2 62.1L534.4 62.3L535.5 62.4L536.6 62.6L537.8 62.8L538.9 63.0L540.0 63.2L541.1 63.4L542.2 63.6L543.4 63.9L544.5 64.1L545.6 64.4L546.8 64.7L547.9 65.0L549.0 65.3L550.1 65.6L551.2 66.0L552.4 66.4L553.5 66.8L554.6 67.2L555.8 67.7L556.9 68.2L558.0 68.7L559.1 69.3L560.2 69.9L561.4 70.6L562.5 71.3L563.6 72.0L564.8 72.9L565.9 73.8L567.0 74.8L568.1 75.8L569.2 77.0L570.4 78.2L571.5 79.6L572.6 81.1L573.8 82.7L574.9 84.4L576.0 86.3L577.1 88.3L578.2 90.5L579.4 92.9L580.5 95.4L581.6 98.1L582.8 100.9L583.9 103.8L585.0 106.8L586.1 109.8L587.2 112.7L588.4 115.5L589.5 118.0L590.6 120.1L591.8 121.8L592.9 122.9L594.0 123.4L595.1 123.2L596.2 122.5L597.4 121.2L598.5 119.5L599.6 117.3L600.8 115.0L601.9 112.5L603.0 109.9L604.1 107.3L605.2 104.8L606.4 102.5L607.5 100.2L608.6 98.2L609.8 96.4L610.9 94.7L612.0 93.2L613.1 92.0L614.2 90.9L615.4 90.0L616.5 89.2L617.6 88.7L618.8 88.2L619.9 88.0L621.0 87.9L622.1 88.0L623.2 88.2L624.4 88.7L625.5 89.2L626.6 90.0L627.8 90.9L628.9 92.0L630.0 93.2L631.1 94.7L632.2 96.4L633.4 98.2L634.5 100.2L635.6 102.5L636.8 104.8L637.9 107.3L639.0 109.9L640.1 112.5L641.2 115.0L642.4 117.3L643.5 119.5L644.6 121.2L645.8 122.5L646.9 123.2L648.0 123.4L649.1 122.9L650.2 121.8L651.4 120.1L652.5 118.0L653.6 115.5L654.8 112.7L655.9 109.8L657.0 106.8L658.1 103.8L659.2 100.9L660.4 98.1L661.5 95.4L662.6 92.9L663.8 90.5L664.9 88.3L666.0 86.3L667.1 84.4L668.2 82.7L669.4 81.1L670.5 79.6L671.6 78.2L672.8 77.0L673.9 75.8L675.0 74.8L676.1 73.8L677.2 72.9L678.4 72.0L679.5 71.3L680.6 70.6L681.8 69.9L682.9 69.3L684.0 68.7L685.1 68.2L686.2 67.7L687.4 67.2L688.5 66.8L689.6 66.4L690.8 66.0L691.9 65.6L693.0 65.3L694.1 65.0L695.2 64.7L696.4 64.4L697.5 64.1L698.6 63.9L699.8 63.6L700.9 63.4L702.0 63.2L703.1 63.0L704.2 62.8L705.4 62.6L706.5 62.4L707.6 62.3L708.8 62.1L709.9 62.0L711.0 61.8L712.1 61.7L713.2 61.6L714.4 61.4L715.5 61.3L716.6 61.2L717.8 61.1L718.9 61.0L720.0 60.9L721.1 60.8L722.2 60.7L723.4 60.6L724.5 60.5L725.6 60.4L726.8 60.4L727.9 60.3L729.0 60.2L730.1 60.1L731.2 60.1L732.4 60.0L733.5 59.9L734.6 59.9L735.8 59.8L736.9 59.8L738.0 59.7L739.1 59.7L740.2 59.6L741.4 59.6L742.5 59.5L743.6 59.5L744.8 59.4L745.9 59.4L747.0 59.3L748.1 59.3L749.2 59.2L750.4 59.2L751.5 59.2L752.6 59.1L753.8 59.1L754.9 59.1L756.0 59.0" stroke="var(--fa)" stroke-width="2.2" fill="none"/>
+      <path d="M621 50V134" stroke="var(--muted)" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+      <text x="621" y="46" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="700">D</text>
+      <g><path d="M594.0 62.0L594.0 118.6" stroke="var(--ink)" stroke-width="1.1" fill="none"/><path d="M594.0 123.4L590.7 116.1L597.3 116.1z" fill="var(--ink)"/><path d="M594.0 57.2L597.3 64.5L590.7 64.5z" fill="var(--ink)"/></g>
+      <text x="579.6" y="101.75" font-size="10" fill="var(--ink)" text-anchor="end">몇 % 어두움</text>
+      <circle cx="446" cy="170" r="8.5" fill="var(--sig)"/><text x="446" y="173.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="458" y="174" font-size="11" fill="var(--ink)" text-anchor="start" font-weight="600">같은 dip, microwave 출력만 올림: 깊어지고 넓어진다</text>
+      <path d="M486 196V300H656" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="495.444" y="313" font-size="10" fill="var(--muted)" text-anchor="middle">−8</text>
+      <text x="533.222" y="313" font-size="10" fill="var(--muted)" text-anchor="middle">−4</text>
+      <text x="571" y="313" font-size="10" fill="var(--muted)" text-anchor="middle">0</text>
+      <text x="608.778" y="313" font-size="10" fill="var(--muted)" text-anchor="middle">4</text>
+      <text x="646.556" y="313" font-size="10" fill="var(--muted)" text-anchor="middle">8</text>
+      <text x="571" y="327" font-size="10.5" fill="var(--muted)" text-anchor="middle">resonance에서 떨어진 frequency (MHz)</text>
+      <text x="481" y="207.932" font-size="9.5" fill="var(--muted)" text-anchor="end">1.00</text>
+      <text x="481" y="264.149" font-size="9.5" fill="var(--muted)" text-anchor="end">0.98</text>
+      <path d="M486 288.757H656" stroke="var(--fa)" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+      <text x="490" y="300.757" font-size="10" fill="var(--fa)" text-anchor="start">C∞ = 3%: 깊이 한계</text>
+      <text x="664" y="204" font-size="10" fill="var(--muted)" text-anchor="start">s: 깊이 C, 폭 w</text>
+      <path d="M486.0 204.9L486.7 205.0L487.4 205.0L488.1 205.0L488.8 205.0L489.5 205.0L490.2 205.0L491.0 205.0L491.7 205.0L492.4 205.0L493.1 205.0L493.8 205.0L494.5 205.1L495.2 205.1L495.9 205.1L496.6 205.1L497.3 205.1L498.0 205.1L498.8 205.1L499.5 205.1L500.2 205.2L500.9 205.2L501.6 205.2L502.3 205.2L503.0 205.2L503.7 205.2L504.4 205.3L505.1 205.3L505.8 205.3L506.5 205.3L507.2 205.3L508.0 205.3L508.7 205.4L509.4 205.4L510.1 205.4L510.8 205.4L511.5 205.5L512.2 205.5L512.9 205.5L513.6 205.5L514.3 205.6L515.0 205.6L515.8 205.6L516.5 205.6L517.2 205.7L517.9 205.7L518.6 205.7L519.3 205.8L520.0 205.8L520.7 205.8L521.4 205.9L522.1 205.9L522.8 206.0L523.5 206.0L524.2 206.1L525.0 206.1L525.7 206.2L526.4 206.2L527.1 206.3L527.8 206.3L528.5 206.4L529.2 206.4L529.9 206.5L530.6 206.6L531.3 206.6L532.0 206.7L532.8 206.8L533.5 206.9L534.2 207.0L534.9 207.0L535.6 207.1L536.3 207.2L537.0 207.3L537.7 207.5L538.4 207.6L539.1 207.7L539.8 207.8L540.5 208.0L541.2 208.1L542.0 208.3L542.7 208.4L543.4 208.6L544.1 208.8L544.8 209.0L545.5 209.2L546.2 209.5L546.9 209.7L547.6 210.0L548.3 210.2L549.0 210.5L549.8 210.9L550.5 211.2L551.2 211.6L551.9 212.0L552.6 212.4L553.3 212.8L554.0 213.3L554.7 213.9L555.4 214.4L556.1 215.0L556.8 215.7L557.5 216.4L558.2 217.1L559.0 217.9L559.7 218.8L560.4 219.7L561.1 220.6L561.8 221.6L562.5 222.7L563.2 223.8L563.9 224.9L564.6 226.0L565.3 227.1L566.0 228.2L566.8 229.2L567.5 230.1L568.2 230.9L568.9 231.6L569.6 232.1L570.3 232.4L571.0 232.5L571.7 232.4L572.4 232.1L573.1 231.6L573.8 230.9L574.5 230.1L575.2 229.2L576.0 228.2L576.7 227.1L577.4 226.0L578.1 224.9L578.8 223.8L579.5 222.7L580.2 221.6L580.9 220.6L581.6 219.7L582.3 218.8L583.0 217.9L583.8 217.1L584.5 216.4L585.2 215.7L585.9 215.0L586.6 214.4L587.3 213.9L588.0 213.3L588.7 212.8L589.4 212.4L590.1 212.0L590.8 211.6L591.5 211.2L592.2 210.9L593.0 210.5L593.7 210.2L594.4 210.0L595.1 209.7L595.8 209.5L596.5 209.2L597.2 209.0L597.9 208.8L598.6 208.6L599.3 208.4L600.0 208.3L600.8 208.1L601.5 208.0L602.2 207.8L602.9 207.7L603.6 207.6L604.3 207.5L605.0 207.3L605.7 207.2L606.4 207.1L607.1 207.0L607.8 207.0L608.5 206.9L609.2 206.8L610.0 206.7L610.7 206.6L611.4 206.6L612.1 206.5L612.8 206.4L613.5 206.4L614.2 206.3L614.9 206.3L615.6 206.2L616.3 206.2L617.0 206.1L617.8 206.1L618.5 206.0L619.2 206.0L619.9 205.9L620.6 205.9L621.3 205.8L622.0 205.8L622.7 205.8L623.4 205.7L624.1 205.7L624.8 205.7L625.5 205.6L626.2 205.6L627.0 205.6L627.7 205.6L628.4 205.5L629.1 205.5L629.8 205.5L630.5 205.5L631.2 205.4L631.9 205.4L632.6 205.4L633.3 205.4L634.0 205.3L634.8 205.3L635.5 205.3L636.2 205.3L636.9 205.3L637.6 205.3L638.3 205.2L639.0 205.2L639.7 205.2L640.4 205.2L641.1 205.2L641.8 205.2L642.5 205.1L643.2 205.1L644.0 205.1L644.7 205.1L645.4 205.1L646.1 205.1L646.8 205.1L647.5 205.1L648.2 205.0L648.9 205.0L649.6 205.0L650.3 205.0L651.0 205.0L651.8 205.0L652.5 205.0L653.2 205.0L653.9 205.0L654.6 205.0L655.3 205.0L656.0 204.9" stroke="var(--fa)" stroke-width="2" fill="none" opacity="0.4"/>
+      <path d="M573 232.541L658 232.541L662 218" stroke="var(--fa)" stroke-width="0.8" fill="none" stroke-dasharray="2 2" opacity="0.4"/>
+      <text x="664" y="222" font-size="9.5" fill="var(--ink)" text-anchor="start">s = 0.5: 1.00%, 2.45 MHz</text>
+      <path d="M486.0 206.4L486.7 206.5L487.4 206.5L488.1 206.5L488.8 206.6L489.5 206.6L490.2 206.6L491.0 206.7L491.7 206.7L492.4 206.8L493.1 206.8L493.8 206.8L494.5 206.9L495.2 206.9L495.9 207.0L496.6 207.0L497.3 207.1L498.0 207.1L498.8 207.2L499.5 207.2L500.2 207.3L500.9 207.3L501.6 207.4L502.3 207.4L503.0 207.5L503.7 207.6L504.4 207.6L505.1 207.7L505.8 207.8L506.5 207.8L507.2 207.9L508.0 208.0L508.7 208.1L509.4 208.1L510.1 208.2L510.8 208.3L511.5 208.4L512.2 208.5L512.9 208.6L513.6 208.7L514.3 208.8L515.0 208.9L515.8 209.0L516.5 209.1L517.2 209.2L517.9 209.3L518.6 209.4L519.3 209.5L520.0 209.7L520.7 209.8L521.4 210.0L522.1 210.1L522.8 210.2L523.5 210.4L524.2 210.6L525.0 210.7L525.7 210.9L526.4 211.1L527.1 211.3L527.8 211.5L528.5 211.7L529.2 211.9L529.9 212.1L530.6 212.4L531.3 212.6L532.0 212.9L532.8 213.1L533.5 213.4L534.2 213.7L534.9 214.0L535.6 214.3L536.3 214.7L537.0 215.0L537.7 215.4L538.4 215.7L539.1 216.2L539.8 216.6L540.5 217.0L541.2 217.5L542.0 218.0L542.7 218.5L543.4 219.0L544.1 219.6L544.8 220.2L545.5 220.8L546.2 221.5L546.9 222.2L547.6 222.9L548.3 223.7L549.0 224.5L549.8 225.4L550.5 226.2L551.2 227.2L551.9 228.2L552.6 229.2L553.3 230.3L554.0 231.5L554.7 232.7L555.4 233.9L556.1 235.2L556.8 236.6L557.5 238.0L558.2 239.4L559.0 240.9L559.7 242.4L560.4 244.0L561.1 245.5L561.8 247.1L562.5 248.7L563.2 250.3L563.9 251.8L564.6 253.2L565.3 254.6L566.0 255.9L566.8 257.1L567.5 258.1L568.2 259.0L568.9 259.7L569.6 260.2L570.3 260.5L571.0 260.6L571.7 260.5L572.4 260.2L573.1 259.7L573.8 259.0L574.5 258.1L575.2 257.1L576.0 255.9L576.7 254.6L577.4 253.2L578.1 251.8L578.8 250.3L579.5 248.7L580.2 247.1L580.9 245.5L581.6 244.0L582.3 242.4L583.0 240.9L583.8 239.4L584.5 238.0L585.2 236.6L585.9 235.2L586.6 233.9L587.3 232.7L588.0 231.5L588.7 230.3L589.4 229.2L590.1 228.2L590.8 227.2L591.5 226.2L592.2 225.4L593.0 224.5L593.7 223.7L594.4 222.9L595.1 222.2L595.8 221.5L596.5 220.8L597.2 220.2L597.9 219.6L598.6 219.0L599.3 218.5L600.0 218.0L600.8 217.5L601.5 217.0L602.2 216.6L602.9 216.2L603.6 215.7L604.3 215.4L605.0 215.0L605.7 214.7L606.4 214.3L607.1 214.0L607.8 213.7L608.5 213.4L609.2 213.1L610.0 212.9L610.7 212.6L611.4 212.4L612.1 212.1L612.8 211.9L613.5 211.7L614.2 211.5L614.9 211.3L615.6 211.1L616.3 210.9L617.0 210.7L617.8 210.6L618.5 210.4L619.2 210.2L619.9 210.1L620.6 210.0L621.3 209.8L622.0 209.7L622.7 209.5L623.4 209.4L624.1 209.3L624.8 209.2L625.5 209.1L626.2 209.0L627.0 208.9L627.7 208.8L628.4 208.7L629.1 208.6L629.8 208.5L630.5 208.4L631.2 208.3L631.9 208.2L632.6 208.1L633.3 208.1L634.0 208.0L634.8 207.9L635.5 207.8L636.2 207.8L636.9 207.7L637.6 207.6L638.3 207.6L639.0 207.5L639.7 207.4L640.4 207.4L641.1 207.3L641.8 207.3L642.5 207.2L643.2 207.2L644.0 207.1L644.7 207.1L645.4 207.0L646.1 207.0L646.8 206.9L647.5 206.9L648.2 206.8L648.9 206.8L649.6 206.8L650.3 206.7L651.0 206.7L651.8 206.6L652.5 206.6L653.2 206.6L653.9 206.5L654.6 206.5L655.3 206.5L656.0 206.4" stroke="var(--fa)" stroke-width="2" fill="none" opacity="0.7"/>
+      <path d="M573 260.649L658 260.649L662 234" stroke="var(--fa)" stroke-width="0.8" fill="none" stroke-dasharray="2 2" opacity="0.7"/>
+      <text x="664" y="238" font-size="9.5" fill="var(--ink)" text-anchor="start">s = 2: 2.00%, 3.46 MHz</text>
+      <path d="M486.0 211.9L486.7 212.0L487.4 212.2L488.1 212.3L488.8 212.4L489.5 212.5L490.2 212.6L491.0 212.8L491.7 212.9L492.4 213.0L493.1 213.2L493.8 213.3L494.5 213.5L495.2 213.6L495.9 213.8L496.6 213.9L497.3 214.1L498.0 214.3L498.8 214.4L499.5 214.6L500.2 214.8L500.9 215.0L501.6 215.1L502.3 215.3L503.0 215.5L503.7 215.7L504.4 215.9L505.1 216.1L505.8 216.3L506.5 216.6L507.2 216.8L508.0 217.0L508.7 217.3L509.4 217.5L510.1 217.8L510.8 218.0L511.5 218.3L512.2 218.6L512.9 218.8L513.6 219.1L514.3 219.4L515.0 219.7L515.8 220.0L516.5 220.4L517.2 220.7L517.9 221.0L518.6 221.4L519.3 221.7L520.0 222.1L520.7 222.5L521.4 222.9L522.1 223.3L522.8 223.7L523.5 224.1L524.2 224.6L525.0 225.0L525.7 225.5L526.4 226.0L527.1 226.5L527.8 227.0L528.5 227.5L529.2 228.0L529.9 228.6L530.6 229.2L531.3 229.8L532.0 230.4L532.8 231.0L533.5 231.6L534.2 232.3L534.9 233.0L535.6 233.7L536.3 234.4L537.0 235.2L537.7 235.9L538.4 236.7L539.1 237.5L539.8 238.3L540.5 239.2L541.2 240.1L542.0 241.0L542.7 241.9L543.4 242.9L544.1 243.8L544.8 244.8L545.5 245.8L546.2 246.9L546.9 247.9L547.6 249.0L548.3 250.1L549.0 251.3L549.8 252.4L550.5 253.6L551.2 254.7L551.9 255.9L552.6 257.1L553.3 258.3L554.0 259.5L554.7 260.8L555.4 262.0L556.1 263.2L556.8 264.4L557.5 265.6L558.2 266.8L559.0 267.9L559.7 269.0L560.4 270.1L561.1 271.2L561.8 272.2L562.5 273.2L563.2 274.1L563.9 275.0L564.6 275.8L565.3 276.5L566.0 277.2L566.8 277.7L567.5 278.2L568.2 278.6L568.9 279.0L569.6 279.2L570.3 279.3L571.0 279.4L571.7 279.3L572.4 279.2L573.1 279.0L573.8 278.6L574.5 278.2L575.2 277.7L576.0 277.2L576.7 276.5L577.4 275.8L578.1 275.0L578.8 274.1L579.5 273.2L580.2 272.2L580.9 271.2L581.6 270.1L582.3 269.0L583.0 267.9L583.8 266.8L584.5 265.6L585.2 264.4L585.9 263.2L586.6 262.0L587.3 260.8L588.0 259.5L588.7 258.3L589.4 257.1L590.1 255.9L590.8 254.7L591.5 253.6L592.2 252.4L593.0 251.3L593.7 250.1L594.4 249.0L595.1 247.9L595.8 246.9L596.5 245.8L597.2 244.8L597.9 243.8L598.6 242.9L599.3 241.9L600.0 241.0L600.8 240.1L601.5 239.2L602.2 238.3L602.9 237.5L603.6 236.7L604.3 235.9L605.0 235.2L605.7 234.4L606.4 233.7L607.1 233.0L607.8 232.3L608.5 231.6L609.2 231.0L610.0 230.4L610.7 229.8L611.4 229.2L612.1 228.6L612.8 228.0L613.5 227.5L614.2 227.0L614.9 226.5L615.6 226.0L616.3 225.5L617.0 225.0L617.8 224.6L618.5 224.1L619.2 223.7L619.9 223.3L620.6 222.9L621.3 222.5L622.0 222.1L622.7 221.7L623.4 221.4L624.1 221.0L624.8 220.7L625.5 220.4L626.2 220.0L627.0 219.7L627.7 219.4L628.4 219.1L629.1 218.8L629.8 218.6L630.5 218.3L631.2 218.0L631.9 217.8L632.6 217.5L633.3 217.3L634.0 217.0L634.8 216.8L635.5 216.6L636.2 216.3L636.9 216.1L637.6 215.9L638.3 215.7L639.0 215.5L639.7 215.3L640.4 215.1L641.1 215.0L641.8 214.8L642.5 214.6L643.2 214.4L644.0 214.3L644.7 214.1L645.4 213.9L646.1 213.8L646.8 213.6L647.5 213.5L648.2 213.3L648.9 213.2L649.6 213.0L650.3 212.9L651.0 212.8L651.8 212.6L652.5 212.5L653.2 212.4L653.9 212.3L654.6 212.2L655.3 212.0L656.0 211.9" stroke="var(--fa)" stroke-width="2" fill="none" opacity="1.0"/>
+      <path d="M573 279.387L658 279.387L662 250" stroke="var(--fa)" stroke-width="0.8" fill="none" stroke-dasharray="2 2" opacity="1.0"/>
+      <text x="664" y="254" font-size="9.5" fill="var(--ink)" text-anchor="start">s = 8: 2.67%, 6.00 MHz</text>
+      </svg>
   </div>
-  <p class="say">쉽게 말하면: 초록 빛이 spin을 excited state로 올리고 빨간 빛이 돌아온다. m<sub>s</sub> = 0에서는 이 순환이 거의 늘 밝다. ±1에서는 spin이 자주 어두운 ISC 경로 (singlet을 거치는 길)를 타고 0으로 돌아온다 (왜 그런지는 5절에서 한 단계씩). 그래서 빛은 m<sub>s</sub> = 0을 만들기도 하고 읽기도 한다: microwave가 resonance에 맞으면 ±1로 옮겨 가는 비율이 늘고 빛이 어두워진다. microwave 출력을 올리면 dip이 깊어지지만 넓어지기도 한다. 깊이에는 한계가 있다: 옮기는 빠르기가 되돌리는 빠르기보다 훨씬 커져도 옮겨 간 비율은 C<sub>∞</sub>에서 멈춘다 (s/(1 + s)). 폭은 커진다: 강한 microwave는 resonance에서 조금 벗어난 frequency에서도 spin을 옮기기 때문이다 (power broadening). 그래서 깊이와 폭은 아래 법칙을 따른다.</p>
   <div class="eq" data-tex="\Cr{C} = C_\infty\,\frac{s}{1 + s}, \qquad \Cb{w} = w_0\sqrt{1 + s} \qquad \Rightarrow \qquad \frac{\Cr{C}}{\Cb{w}} \propto \frac{s}{(1 + s)^{3/2}} \ \text{는 } s = 2\text{에서 가장 크다}"></div>
   <div class="calc">
     <p class="h">예제: magnetic field 0의 dip 짝과 출력 넓어짐 (예시 값)</p>
     <div class="eq" data-tex="\begin{gathered} D = 2870.0,\ E = 3.0 \text{ MHz} \;\Rightarrow\; D \pm E = 2867.0,\ 2873.0 \text{ MHz의 두 dip} \\ C_\infty = 3\%,\ w_0 = 2 \text{ MHz}: \\ s = 0.5 \to C = 1.00\%,\ w = 2.45 \text{ MHz}; \quad s = 2 \to 2.00\%,\ 3.46 \text{ MHz}; \quad s = 8 \to 2.67\%,\ 6.00 \text{ MHz} \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> magnetic field 0에서 작은 strain E(또는 작은 떠돌이 magnetic field)는 dip을 2E 떨어진 짝으로 나눈다. 출력을 s = 0.5에서 8로 올리면 dip은 2.7배 깊어지지만 2.4배 넓어진다. 깊이 1%당 폭 w/C는 2.45, 1.73, 2.25 MHz이므로, sensitivity (9절)를 정하는 가장 가파른 옆면은 s = 2에서 나온다. ensemble의 contrast는 보통 몇 %다. 실험에서는 실제 dip 짝을 측정한다 (13절).</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>magnetic field 0에서 작은 strain E (또는 작은 떠돌이 magnetic field)는 dip을 2E 떨어진 짝으로 나눈다 (그림의 ④).</li>
+      <li>출력을 s = 0.5에서 8로 올리면 dip은 2.7배 깊어지지만 2.4배 넓어진다 (그림의 ⑤).</li>
+      <li>깊이 1%당 폭 w/C는 2.45, 1.73, 2.25 MHz이므로, sensitivity (9절)를 정하는 가장 가파른 옆면은 s = 2에서 나온다.</li>
+      <li>ensemble의 contrast는 보통 몇 %다. 실험에서는 실제 dip 짝을 측정한다 (13절).</li>
+    </ul></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 초록 빛이 m<sub>s</sub> = 0을 만들고 읽는다. resonance microwave는 빨간 빛을 몇 % 어둡게 하고, 출력을 올리면 dip이 깊어지고 넓어진다.</p>
 </section>
@@ -372,19 +452,16 @@
     <dt>q, p</dt><dd>초록 빛 한 주기 (초록 photon 하나를 흡수하고 ³A₂로 내려오기까지 한 번)의 toy model 숫자: q = ±1 가운데 ISC 경로로 0에 돌아오는 비율, p = 0 가운데 ±1로 새는 비율.</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered} {}^3A_2 \xrightarrow{\ \text{초록}\ } {}^3E \xrightarrow{\ \text{빨강}\ } {}^3A_2:\ \Delta m_s \approx 0, \qquad {}^3E\,(m_s = \pm1) \xrightarrow{\ q\ } {}^1A_1 \to {}^1E \to {}^3A_2\,(m_s = 0) \\ \Cb{P_0}(n+1) = \Cb{P_0}(n) + q\,\big[1 - \Cb{P_0}(n)\big] - p\,\Cb{P_0}(n), \qquad \Cb{P_0}(\infty) = \frac{q}{q + p} \\ \Cr{\text{NV 하나가 주기마다 내는 빨간 photon}} = \Cb{P_0} + (1 - \Cb{P_0})(1 - q) = 1 - q\,\big(1 - \Cb{P_0}\big) \end{gathered}"></div>
-  <p class="say">쉽게 말하면, 한 단계씩. (1) 초록 빛이 ³A₂를 ³E로 올리고 빨간 빛이 되돌리는데, 둘 다 m<sub>s</sub>를 그대로 둔다. (2) 길이 이것뿐이라면 모든 m<sub>s</sub>가 똑같이 빛나고 무엇도 m<sub>s</sub>를 바꾸지 못한다: 빛은 spin을 준비하지도 읽지도 못한다. (3) 그런데 ³E의 m<sub>s</sub> = ±1에서는 꽤 큰 비율 q가 singlet으로 건너간다 (intersystem crossing, ISC). 이 ISC 경로는 오래 머물고 1042 nm의 약한 infrared photon만 내는데, 이것은 측정하는 빨간 band 밖이다. 그래서 ±1의 주기는 자주 어두운 주기가 된다. (4) singlet은 주로 m<sub>s</sub> = 0으로 돌아가므로, 주기마다 ±1의 population이 0으로 옮겨 간다. (5) 몇 주기 뒤에는 NV 대부분이 m<sub>s</sub> = 0에 있다: 이것이 초기화다. (6) resonance microwave가 NV를 다시 ±1로 밀면 더 많은 주기가 어두운 길을 타고 빨간 빛이 dip을 만든다: 이것이 readout이다 (4절). 밝음과 어두움은 상대적이다: ±1은 더 흐릴 뿐 깜깜하지 않다.</p>
-  <div class="calc">
-    <p class="h">예제: 빛이 없으면 spin은 전혀 준비되지 않는다</p>
-    <div class="eq" data-tex="h D = 11.9\ \mu\text{eV} \ll k_B T = 25.4\ \text{meV}\ (295\ \text{K}) \;\Rightarrow\; \Cb{P_0} = \frac{1}{1 + 2\,e^{-hD/k_BT}} = 0.33344 \approx \tfrac13"></div>
-    <div class="mean"><b>→ 뜻.</b> 2.87 GHz 간격은 열 에너지보다 약 2100배 작다 (hD/k<sub>B</sub>T = 4.67 × 10⁻⁴). 그래서 어둠 속에서 m<sub>s</sub> = 0은 1/3보다 겨우 0.01 %p 더 많다. spin을 준비하는 것은 냉각이 아니라 optical pumping이다.</div>
-  </div>
-  <div class="calc">
-    <p class="h">예제: toy model을 한 주기씩 (MODEL, 예시 값 q = 0.3, p = 0.03)</p>
-    <div class="eq" data-tex="\begin{gathered}\Cb{P_0}:\ 0.333 \to 0.523\ (1) \to 0.736\ (3) \to 0.831\ (5) \to 0.899\ (10) \to \frac{0.3}{0.33} = 0.909 \\ \Cr{\text{주기당 빨간 빛}}:\ 0.800 \to 0.973\end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 초록 빛 몇 주기면 NV 대부분이 m<sub>s</sub> = 0에 들어가고, 빛도 함께 밝아진다 (NV 하나가 주기마다 0.800 → 0.973 photon). p = 0이면 pumping이 완전해지고 (10주기 뒤 0.981), q = 0이면 아무것도 pumping되지 않고 모든 주기가 1.000이다: ISC 경로가 없으면 readout도 없다. 이 toy에서 주기마다 0과 −1 population 차의 1/4을 옮기는 microwave (예시 값)는 빨간 빛을 9.8% 낮춘다. 실제 ensemble은 몇 %뿐이다 (4절): laser와 microwave 출력, spin relaxation, 다른 빛 (NV⁰ 등의 background), NV의 방향이 모두 contrast를 낮춘다. 여기의 q와 p는 측정값이 아니라 설명용이다.</div>
-  </div>
+  <div class="say"><p><b>한 단계씩</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>초록 빛이 ³A₂를 ³E로 올리고 빨간 빛이 되돌리는데, 둘 다 m<sub>s</sub>를 그대로 둔다 (그림의 ①: 초록, 빨간 화살).</li>
+    <li>길이 이것뿐이라면 모든 m<sub>s</sub>가 똑같이 빛나고 무엇도 m<sub>s</sub>를 바꾸지 못한다: 빛은 spin을 준비하지도 읽지도 못한다 (그림의 ②: q = 0이면 P<sub>0</sub>는 1/3에 머문다).</li>
+    <li>³E의 m<sub>s</sub> = ±1에서는 비율 q가 singlet으로 건너간다 (ISC). 이 경로는 오래 머물고 1042 nm의 약한 infrared photon만 내는데, 이것은 측정하는 빨간 band 밖이다. 그래서 ±1의 주기는 자주 어둡다 (그림의 ③: ¹A₁로 가는 회색 점선).</li>
+    <li>singlet은 주로 m<sub>s</sub> = 0으로 돌아가므로, 주기마다 ±1의 population이 0으로 옮겨 간다 (그림의 ④: ¹E에서 나오는 회색 점선).</li>
+    <li>몇 주기 뒤에는 NV 대부분이 m<sub>s</sub> = 0에 있다: 초기화 (그림의 ⑤: 파란 곡선이 q/(q + p)로 오른다).</li>
+    <li>resonance microwave가 NV를 다시 ±1로 밀면 더 많은 주기가 어두운 길을 타고 빨간 빛이 dip을 만든다: readout, 4절 (그림의 ⑥: 보라 화살; 보라로 칠한 주기에서 빨간 곡선이 내려간다). 밝음과 어두움은 상대적이다: ±1은 더 흐릴 뿐 깜깜하지 않다.</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것 (MODEL, 예시 값)</p><ol class="try"><li>▶을 누르라: NV 24개가 m<sub>s</sub>마다 1/3씩으로 (thermal 상태) 시작한다. 주기마다 ±1 점 일부가 회색 ISC 경로를 타고 0에 내려앉고, 파란 곡선이 q/(q + p)로 오른다.</li><li>q = 0 (ISC 경로 없음)으로 놓아 보라: 아무것도 pumping되지 않고 모든 NV가 똑같이 빛난다. 빛만으로는 spin을 볼 수 없다.</li><li>점들이 자리 잡으면 microwave를 켜라: 점이 0에서 −1로 밀리고, 더 많이 어두운 길을 타서 빨간 photon 수가 준다.</li></ol></div>
+    <div class="guide"><p class="tag">그림 읽는 법 (MODEL, 예시 값)</p><p>이 그림이 보여 주는 것: 초록 빛 주기를 도는 NV 24개. <b>왼쪽 = level과 점으로 그린 NV 24개</b> (파랑 = m<sub>s</sub> = 0, 주황 = ±1, 속 빈 것 = −1; 초록 위 = 520 nm, 빨강 아래 = 빨간 빛, 회색 점선 = singlet 경로, 보라 = microwave). <b>오른쪽 = 주기에 따른 m<sub>s</sub> = 0의 비율 (파랑)과 NV 하나가 주기마다 내는 빨간 빛 (빨강)</b>; 선 = model, 원 = 점 24개. badge ①–⑥ = 위 목록.</p><ol class="try"><li><b>▶ 주기 돌리기 / 한 주기</b>: NV 24개가 m<sub>s</sub>마다 1/3씩 (thermal 상태)으로 시작한다. 주기마다 ±1 점 일부가 회색 경로를 타고 0에 내려앉고, 파란 곡선이 q/(q + p)로 오른다 (⑤).</li><li><b>ISC 비율 q</b>: q = 0이면 아무것도 pumping되지 않고 모든 NV가 똑같이 빛난다 (②): 빛만으로는 spin을 볼 수 없다.</li><li><b>새는 비율 p</b>: 주기마다 m<sub>s</sub> = 0에서 ±1로 새는 비율; limit q/(q + p)를 낮춘다.</li><li><b>microwave 0 ↔ −1</b>: 점들이 자리 잡으면 켜라 (⑥). 점이 0에서 −1로 밀리고, 더 많이 어두운 길을 타서 빨간 곡선이 내려간다.</li><li><b>처음부터 (thermal)</b>: m<sub>s</sub>마다 1/3씩으로 되돌린다.</li></ol></div>
     <div class="ctl">
       <button type="button" id="bPuPlay" aria-pressed="false">▶ 주기 돌리기</button>
       <button type="button" id="bPuStep">한 주기</button>
@@ -396,7 +473,56 @@
     <canvas id="cvPu" aria-label="왼쪽: 점 24개가 있는 NV level 그림; 초록 화살 위로, 빨간 화살 아래로, singlet을 거쳐 m s 0으로 가는 회색 ISC 경로. 오른쪽: 주기에 따른 m s 0의 비율과 주기당 빨간 photon, model 곡선과 시뮬레이션 점"></canvas>
     <div class="read" id="rPu" aria-live="polite"></div>
   </div>
-  <p class="say">빨간 빛은 어디서 오나. 초록 photon (520 nm, 2.384 eV)은 ³E에 필요한 것보다 에너지가 많다: lattice 진동 없이 나오는 zero-phonon line은 637 nm (1.946 eV)다. 남는 0.438 eV는 lattice 진동 (phonon)으로 가므로 absorption은 넓은 band이고, 어떤 초록 laser도 쓸 수 있다 (532 nm와 520 nm laser를 흔히 쓴다). 내려올 때 상온에서는 photon 대부분이 phonon도 하나 이상 만들고 더 빨간 650–800 nm로 나온다: phonon sideband다. zero-phonon line에 들어가는 빛은 약 3%뿐이다. dichroic mirror와 long-pass filter(장치는 13절)가 초록을 막고 이 sideband를 통과시키며, 이것이 신호를 나른다. 어두운 길은 이 band에서 빛을 거의 내지 않는다.</p>
+  <div class="calc">
+    <p class="h">예제: 빛이 없으면 spin은 전혀 준비되지 않는다</p>
+    <div class="eq" data-tex="h D = 11.9\ \mu\text{eV} \ll k_B T = 25.4\ \text{meV}\ (295\ \text{K}) \;\Rightarrow\; \Cb{P_0} = \frac{1}{1 + 2\,e^{-hD/k_BT}} = 0.33344 \approx \tfrac13"></div>
+    <div class="mean"><b>→ 뜻.</b> 2.87 GHz 간격은 열 에너지보다 약 2100배 작다 (hD/k<sub>B</sub>T = 4.67 × 10⁻⁴). 그래서 어둠 속에서 m<sub>s</sub> = 0은 1/3보다 겨우 0.01 %p 더 많다. spin을 준비하는 것은 냉각이 아니라 optical pumping이다.</div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: toy model을 한 주기씩 (MODEL, 예시 값 q = 0.3, p = 0.03)</p>
+    <div class="eq" data-tex="\begin{gathered}\Cb{P_0}:\ 0.333 \to 0.523\ (1) \to 0.736\ (3) \to 0.831\ (5) \to 0.899\ (10) \to \frac{0.3}{0.33} = 0.909 \\ \Cr{\text{주기당 빨간 빛}}:\ 0.800 \to 0.973\end{gathered}"></div>
+    <div class="mean"><b>→ 뜻.</b> 초록 빛 몇 주기면 NV 대부분이 m<sub>s</sub> = 0에 들어가고, 빛도 함께 밝아진다 (NV 하나가 주기마다 0.800 → 0.973 photon). p = 0이면 pumping이 완전해지고 (10주기 뒤 0.981), q = 0이면 아무것도 pumping되지 않고 모든 주기가 1.000이다: ISC 경로가 없으면 readout도 없다. 이 toy에서 주기마다 0과 −1 population 차의 1/4을 옮기는 microwave (예시 값)는 빨간 빛을 9.8% 낮춘다. 실제 ensemble은 몇 %뿐이다 (4절): laser와 microwave 출력, spin relaxation, 다른 빛 (NV⁰ 등의 background), NV의 방향이 모두 contrast를 낮춘다. 여기의 q와 p는 측정값이 아니라 설명용이다.</div>
+  </div>
+  <div class="say"><p><b>빨간 빛은 어디서 오나</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>초록 photon (520 nm, 2.384 eV)은 lattice 진동 없이 나오는 zero-phonon line, 637 nm (1.946 eV)보다 에너지가 많다. 남는 0.438 eV는 lattice 진동 (phonon)으로 가므로 absorption은 넓은 band이고, 어떤 초록 laser도 쓸 수 있다; 532 nm와 520 nm laser를 흔히 쓴다 (그림의 ①: 초록 선과 초록 띠).</li>
+    <li>내려올 때 상온에서는 photon 대부분이 phonon도 만들고 더 빨간 650–800 nm로 나온다: phonon sideband (그림의 ②: 넓은 빨간 띠).</li>
+    <li>zero-phonon line에 들어가는 빛은 약 3%뿐이다 (그림의 ③: 637 nm의 좁은 선).</li>
+    <li>dichroic mirror와 long-pass filter (장치는 13절)가 초록을 막고 이 sideband를 통과시키며, 이것이 신호를 나른다. 어두운 길은 이 band에서 빛을 거의 내지 않는다 (그림의 ④: 괄호).</li>
+  </ol></div>
+  <div class="stage mapstage short"><svg data-fig="ch13-s5" viewBox="0 0 780 236" role="img" aria-label="이 그림의 번호는 위 목록의 1–4와 같다. 가로축 = wavelength (nm). 초록 선 = 520 nm laser (2.384 eV), 초록 띠 = 넓은 absorption band. 빨간 뾰족한 선 = zero-phonon line 637 nm (1.946 eV), 빛의 약 3%. 빨간 넓은 띠 = phonon sideband 650–800 nm, 신호의 대부분. 위 괄호 = dichroic mirror와 long-pass filter 뒤에 detector가 보는 band. 모양은 sketch" style="font-family: var(--sans);">
+      <path d="M50 52V186H750" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <path d="M108.333 186v4" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="108.333" y="201" font-size="10" fill="var(--muted)" text-anchor="middle">500</text>
+      <path d="M147.222 186v4" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="147.222" y="201" font-size="10" fill="var(--ink)" text-anchor="middle" font-weight="600">520</text>
+      <path d="M302.778 186v4" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="302.778" y="201" font-size="10" fill="var(--muted)" text-anchor="middle">600</text>
+      <path d="M374.722 186v4" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="374.722" y="201" font-size="10" fill="var(--ink)" text-anchor="middle" font-weight="600">637</text>
+      <path d="M497.222 186v4" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="497.222" y="201" font-size="10" fill="var(--muted)" text-anchor="middle">700</text>
+      <path d="M691.667 186v4" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="691.667" y="201" font-size="10" fill="var(--muted)" text-anchor="middle">800</text>
+      <text x="750" y="218" font-size="10.5" fill="var(--muted)" text-anchor="end">wavelength (nm)</text>
+      <text x="54" y="48" font-size="10" fill="var(--muted)" text-anchor="start">세기</text>
+      <text x="750" y="16" font-size="10" fill="var(--muted)" text-anchor="end">ILLUSTRATION: 모양은 sketch, wavelength와 3%는 본문 값</text>
+      <path d="M50.0 184.8L51.7 184.7L53.3 184.6L55.0 184.5L56.6 184.4L58.3 184.3L59.9 184.1L61.6 184.0L63.2 183.8L64.9 183.6L66.5 183.4L68.2 183.3L69.8 183.0L71.5 182.8L73.1 182.6L74.8 182.3L76.4 182.1L78.1 181.8L79.8 181.5L81.4 181.2L83.1 180.9L84.7 180.5L86.4 180.2L88.0 179.8L89.7 179.4L91.3 179.0L93.0 178.5L94.6 178.1L96.3 177.6L97.9 177.1L99.6 176.5L101.2 176.0L102.9 175.4L104.5 174.8L106.2 174.2L107.8 173.5L109.5 172.8L111.2 172.1L112.8 171.4L114.5 170.7L116.1 169.9L117.8 169.1L119.4 168.3L121.1 167.4L122.7 166.5L124.4 165.6L126.0 164.7L127.7 163.7L129.3 162.7L131.0 161.7L132.6 160.7L134.3 159.7L135.9 158.6L137.6 157.5L139.2 156.4L140.9 155.3L142.6 154.1L144.2 153.0L145.9 151.8L147.5 150.6L149.2 149.4L150.8 148.2L152.5 147.0L154.1 145.8L155.8 144.6L157.4 143.4L159.1 142.2L160.7 140.9L162.4 139.7L164.0 138.5L165.7 137.3L167.3 136.1L169.0 134.9L170.7 133.8L172.3 132.6L174.0 131.5L175.6 130.4L177.3 129.3L178.9 128.3L180.6 127.2L182.2 126.2L183.9 125.3L185.5 124.3L187.2 123.5L188.8 122.6L190.5 121.8L192.1 121.0L193.8 120.3L195.4 119.6L197.1 119.0L198.8 118.4L200.4 117.9L202.1 117.4L203.7 117.0L205.4 116.6L207.0 116.3L208.7 116.1L210.3 115.9L212.0 115.7L213.6 115.6L215.3 115.6L216.9 115.6L218.6 115.7L220.2 115.9L221.9 116.1L223.5 116.3L225.2 116.6L226.8 117.0L228.5 117.4L230.2 117.9L231.8 118.4L233.5 119.0L235.1 119.6L236.8 120.3L238.4 121.0L240.1 121.8L241.7 122.6L243.4 123.5L245.0 124.3L246.7 125.3L248.3 126.2L250.0 127.2L251.6 128.3L253.3 129.3L254.9 130.4L256.6 131.5L258.2 132.6L259.9 133.8L261.6 134.9L263.2 136.1L264.9 137.3L266.5 138.5L268.2 139.7L269.8 140.9L271.5 142.2L273.1 143.4L274.8 144.6L276.4 145.8L278.1 147.0L279.7 148.2L281.4 149.4L283.0 150.6L284.7 151.8L286.3 153.0L288.0 154.1L289.7 155.3L291.3 156.4L293.0 157.5L294.6 158.6L296.3 159.7L297.9 160.7L299.6 161.7L301.2 162.7L302.9 163.7L304.5 164.7L306.2 165.6L307.8 166.5L309.5 167.4L311.1 168.3L312.8 169.1L314.4 169.9L316.1 170.7L317.8 171.4L319.4 172.1L321.1 172.8L322.7 173.5L324.4 174.2L326.0 174.8L327.7 175.4L329.3 176.0L331.0 176.5L332.6 177.1L334.3 177.6L335.9 178.1L337.6 178.5L339.2 179.0L340.9 179.4L342.5 179.8L344.2 180.2L345.8 180.5L347.5 180.9L349.2 181.2L350.8 181.5L352.5 181.8L354.1 182.1L355.8 182.3L357.4 182.6L359.1 182.8L360.7 183.0L362.4 183.3L364.0 183.4L365.7 183.6L367.3 183.8L369.0 184.0L370.6 184.1L372.3 184.3L373.9 184.4L375.6 184.5L377.2 184.6L378.9 184.7L380.6 186.0L380.556 186L50 186z" stroke="#3aa055" stroke-width="1.2" fill="#3aa055" fill-opacity="0.13" stroke-dasharray="4 3"/>
+      <path d="M380.6 186.0L382.0 186.0L383.5 186.0L384.9 184.9L386.4 181.5L387.8 178.2L389.3 175.0L390.8 171.9L392.2 168.9L393.7 165.9L395.1 163.0L396.6 160.2L398.1 157.4L399.5 154.7L401.0 152.1L402.4 149.6L403.9 147.1L405.3 144.6L406.8 142.3L408.3 140.0L409.7 137.8L411.2 135.6L412.6 133.5L414.1 131.4L415.6 129.4L417.0 127.5L418.5 125.6L419.9 123.7L421.4 122.0L422.8 120.2L424.3 118.5L425.8 116.9L427.2 115.3L428.7 113.8L430.1 112.3L431.6 110.9L433.1 109.5L434.5 108.2L436.0 106.9L437.4 105.6L438.9 104.4L440.3 103.2L441.8 102.1L443.3 101.0L444.7 100.0L446.2 99.0L447.6 98.1L449.1 97.2L450.6 96.3L452.0 95.5L453.5 94.7L454.9 93.9L456.4 93.2L457.8 92.5L459.3 91.9L460.8 91.3L462.2 90.7L463.7 90.2L465.1 89.7L466.6 89.3L468.1 88.8L469.5 88.5L471.0 88.1L472.4 87.8L473.9 87.5L475.3 87.3L476.8 87.0L478.3 86.9L479.7 86.7L481.2 86.6L482.6 86.5L484.1 86.4L485.6 86.4L487.0 86.4L488.5 86.5L489.9 86.5L491.4 86.6L492.8 86.7L494.3 86.9L495.8 87.1L497.2 87.3L498.7 87.5L500.1 87.7L501.6 88.0L503.1 88.3L504.5 88.7L506.0 89.0L507.4 89.4L508.9 89.8L510.3 90.2L511.8 90.7L513.3 91.2L514.7 91.7L516.2 92.2L517.6 92.7L519.1 93.3L520.6 93.9L522.0 94.5L523.5 95.1L524.9 95.7L526.4 96.4L527.8 97.0L529.3 97.7L530.8 98.4L532.2 99.1L533.7 99.9L535.1 100.6L536.6 101.4L538.1 102.1L539.5 102.9L541.0 103.7L542.4 104.5L543.9 105.4L545.3 106.2L546.8 107.0L548.3 107.9L549.7 108.7L551.2 109.6L552.6 110.5L554.1 111.4L555.6 112.3L557.0 113.2L558.5 114.1L559.9 115.0L561.4 115.9L562.8 116.8L564.3 117.7L565.8 118.7L567.2 119.6L568.7 120.5L570.1 121.5L571.6 122.4L573.1 123.3L574.5 124.3L576.0 125.2L577.4 126.1L578.9 127.1L580.3 128.0L581.8 128.9L583.3 129.9L584.7 130.8L586.2 131.7L587.6 132.7L589.1 133.6L590.6 134.5L592.0 135.4L593.5 136.3L594.9 137.2L596.4 138.1L597.8 139.0L599.3 139.9L600.8 140.8L602.2 141.6L603.7 142.5L605.1 143.4L606.6 144.2L608.1 145.0L609.5 145.9L611.0 146.7L612.4 147.5L613.9 148.3L615.3 149.1L616.8 149.9L618.3 150.7L619.7 151.5L621.2 152.3L622.6 153.0L624.1 153.8L625.6 154.5L627.0 155.2L628.5 155.9L629.9 156.7L631.4 157.4L632.8 158.0L634.3 158.7L635.8 159.4L637.2 160.0L638.7 160.7L640.1 161.3L641.6 161.9L643.1 162.6L644.5 163.2L646.0 163.8L647.4 164.3L648.9 164.9L650.3 165.5L651.8 166.0L653.3 166.6L654.7 167.1L656.2 167.6L657.6 168.1L659.1 168.6L660.6 169.1L662.0 169.6L663.5 170.1L664.9 170.5L666.4 171.0L667.8 171.4L669.3 171.9L670.8 172.3L672.2 172.7L673.7 173.1L675.1 173.5L676.6 173.9L678.1 174.3L679.5 174.6L681.0 175.0L682.4 175.3L683.9 175.7L685.3 176.0L686.8 176.3L688.3 176.6L689.7 176.9L691.2 177.2L692.6 177.5L694.1 177.8L695.6 178.1L697.0 178.4L698.5 178.6L699.9 178.9L701.4 179.1L702.8 179.4L704.3 179.6L705.8 179.8L707.2 180.0L708.7 180.2L710.1 180.4L711.6 180.6L713.1 180.8L714.5 181.0L716.0 181.2L717.4 181.4L718.9 181.6L720.3 181.7L721.8 181.9L723.3 182.0L724.7 182.2L726.2 182.3L727.6 182.5L729.1 182.6L730.6 182.7L730.556 186L380.556 186z" stroke="var(--fa)" stroke-width="2" fill="var(--fa)" fill-opacity="0.18"/>
+      <path d="M371.806 186L374.722 106.64L377.639 186" stroke="var(--fa)" stroke-width="2" fill="none"/>
+      <path d="M147.222 186V64.4" stroke="#3aa055" stroke-width="3" fill="none"/>
+      <circle cx="133.222" cy="66.4" r="8.5" fill="var(--sig)"/><text x="133.222" y="70.2" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="153.222" y="70.4" font-size="11" fill="#3aa055" text-anchor="start" font-weight="700">520 nm laser (2.384 eV)</text>
+      <text x="153.222" y="84.4" font-size="10" fill="var(--muted)" text-anchor="start">filter가 막는다</text>
+      <text x="217.222" y="150.16" font-size="10" fill="var(--ink)" text-anchor="middle">absorption: 넓은 band</text>
+      <text x="217.222" y="163.16" font-size="10" fill="var(--muted)" text-anchor="middle">(남는 0.438 eV → phonon)</text>
+      <circle cx="360.722" cy="102.64" r="8.5" fill="var(--sig)"/><text x="360.722" y="106.44" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+      <text x="348.722" y="106.64" font-size="10.5" fill="var(--fa)" text-anchor="end" font-weight="700">ZPL 637 nm (1.946 eV)</text>
+      <text x="348.722" y="119.64" font-size="10.5" fill="var(--muted)" text-anchor="end">빛의 약 3%</text>
+      <circle cx="578.722" cy="97.52" r="8.5" fill="var(--sig)"/><text x="578.722" y="101.32" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <text x="590.722" y="101.52" font-size="10.5" fill="var(--fa)" text-anchor="start" font-weight="700">phonon sideband 650–800 nm</text>
+      <text x="590.722" y="114.52" font-size="10.5" fill="var(--muted)" text-anchor="start">신호의 대부분</text>
+      <path d="M400 44V36H691.667V44" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
+      <circle cx="386" cy="36" r="8.5" fill="var(--sig)"/><text x="386" y="39.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="545.833" y="30" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-weight="600">detector가 보는 band (dichroic mirror + long-pass filter 뒤)</text>
+      </svg></div>
   <p class="key"><b>기억할 한 줄.</b> 빛은 m<sub>s</sub>를 그대로 둔다. m<sub>s</sub>에 따라 타는 비율이 다른 singlet을 거치는 ISC 경로 (±1이 훨씬 자주 타고, 주로 0으로 내려온다)만이 빛의 밝기를 m<sub>s</sub>에 따라 다르게 하고, 주기마다 spin을 m<sub>s</sub> = 0으로 조금씩 더 모은다.</p>
 </section>
 
@@ -405,7 +531,48 @@
   <h2 data-short="짝 하나, component 하나"><span class="no">6</span>dip 짝 하나가 magnetic field component 하나를 준다</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>dip 두 개가 있으면 magnetic field는 얼마인가?</p></div>
   <div class="eq" data-tex="\Cb{B_\parallel} = \frac{\Co{\Delta f}}{2\gamma} = \frac{f_+ - f_-}{2 \times 28.024\ \text{MHz/mT}}"></div>
-  <p class="say">쉽게 말하면: 두 선은 γB<sub>∥</sub>씩 반대로 움직이므로 그 거리는 2γB<sub>∥</sub>이다. (2870에서 얼마나 옮겼는지가 아니라) 거리를 쓰면 온도로 D가 바뀌는 것처럼 두 선을 함께 옮기는 효과가 지워진다. NV 방향 하나는 그 축 방향 component만 알려 준다.</p>
+  <div class="say"><p><b>짝 하나 읽기</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>두 선은 γB<sub>∥</sub>씩 반대로 움직이므로 그 거리는 Δf = 2γB<sub>∥</sub>이다 → B<sub>∥</sub> = Δf/2γ (그림의 ①: 양쪽 화살).</li>
+    <li>(2870에서 얼마나 옮겼는지가 아니라) 거리를 쓰면 온도로 D가 바뀌는 것처럼 두 선을 함께 옮기는 효과가 지워진다 (그림의 ②: 회색 점선, 두 dip이 함께 움직여도 Δf는 같다).</li>
+    <li>NV 방향 하나는 그 축 방향 component B<sub>∥</sub> = B cos α만 알려 준다. α는 3절처럼 B와 그 축 사이의 각이다 (그림의 ③: 오른쪽 NV 축).</li>
+  </ol></div>
+  <div class="stage mapstage short"><svg data-fig="ch13-s6" viewBox="0 0 780 250" role="img" aria-label="이 그림의 번호는 위 글의 1–3과 같다. 2814.0과 2926.0 MHz의 dip 둘: 가운데 2870.0 MHz = D, 두 dip은 저마다 γB∥ = 56.0 MHz씩 반대로 움직였다, 간격 Δf = 112.0 MHz → B∥ = 2.00 mT. 회색 점선 = 온도로 D가 바뀌면 두 dip이 함께 움직이지만 Δf는 그대로. 오른쪽: NV 축과 B, 축 방향 component B∥ = B cos α" style="font-family: var(--sans);">
+      <path d="M60 62V190H490" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="86.875" y="204" font-size="10" fill="var(--muted)" text-anchor="middle">2800</text>
+      <text x="124.5" y="204" font-size="10" fill="var(--ink)" text-anchor="middle" font-weight="600">2814</text>
+      <text x="221.25" y="204" font-size="10" fill="var(--muted)" text-anchor="middle">2850</text>
+      <text x="275" y="204" font-size="10" fill="var(--ink)" text-anchor="middle">2870</text>
+      <text x="355.625" y="204" font-size="10" fill="var(--muted)" text-anchor="middle">2900</text>
+      <text x="425.5" y="204" font-size="10" fill="var(--ink)" text-anchor="middle" font-weight="600">2926</text>
+      <text x="490" y="204" font-size="10" fill="var(--muted)" text-anchor="middle">2950</text>
+      <text x="275" y="220" font-size="10.5" fill="var(--muted)" text-anchor="middle">microwave frequency (MHz)</text>
+      <text x="64" y="58" font-size="10" fill="var(--muted)" text-anchor="start">빨간 빛</text>
+      <path d="M60.0 84.2L61.1 84.2L62.2 84.3L63.2 84.3L64.3 84.3L65.4 84.4L66.5 84.4L67.5 84.4L68.6 84.5L69.7 84.5L70.8 84.6L71.8 84.6L72.9 84.7L74.0 84.7L75.0 84.8L76.1 84.9L77.2 84.9L78.3 85.0L79.3 85.1L80.4 85.1L81.5 85.2L82.6 85.3L83.7 85.4L84.7 85.5L85.8 85.6L86.9 85.7L88.0 85.9L89.0 86.0L90.1 86.1L91.2 86.3L92.2 86.4L93.3 86.6L94.4 86.8L95.5 87.0L96.5 87.2L97.6 87.5L98.7 87.7L99.8 88.0L100.8 88.3L101.9 88.7L103.0 89.1L104.1 89.5L105.2 90.0L106.2 90.5L107.3 91.1L108.4 91.7L109.5 92.4L110.5 93.3L111.6 94.2L112.7 95.2L113.8 96.4L114.8 97.8L115.9 99.4L117.0 101.2L118.0 103.3L119.1 105.8L120.2 108.7L121.3 112.1L122.3 116.0L123.4 120.6L124.5 125.9L125.6 132.0L126.7 138.8L127.7 146.0L128.8 153.4L129.9 160.1L131.0 165.4L132.0 168.3L133.1 168.3L134.2 165.4L135.2 160.1L136.3 153.4L137.4 146.0L138.5 138.8L139.5 132.0L140.6 125.9L141.7 120.6L142.8 116.0L143.8 112.1L144.9 108.7L146.0 105.8L147.1 103.3L148.2 101.2L149.2 99.4L150.3 97.8L151.4 96.4L152.5 95.2L153.5 94.2L154.6 93.3L155.7 92.5L156.8 91.7L157.8 91.1L158.9 90.5L160.0 90.0L161.0 89.5L162.1 89.1L163.2 88.7L164.3 88.4L165.3 88.1L166.4 87.8L167.5 87.5L168.6 87.3L169.7 87.0L170.7 86.8L171.8 86.6L172.9 86.5L174.0 86.3L175.0 86.2L176.1 86.0L177.2 85.9L178.2 85.8L179.3 85.7L180.4 85.6L181.5 85.5L182.5 85.4L183.6 85.3L184.7 85.2L185.8 85.1L186.8 85.0L187.9 85.0L189.0 84.9L190.1 84.8L191.2 84.8L192.2 84.7L193.3 84.7L194.4 84.6L195.5 84.6L196.5 84.5L197.6 84.5L198.7 84.5L199.8 84.4L200.8 84.4L201.9 84.3L203.0 84.3L204.0 84.3L205.1 84.3L206.2 84.2L207.3 84.2L208.3 84.2L209.4 84.1L210.5 84.1L211.6 84.1L212.7 84.1L213.7 84.1L214.8 84.0L215.9 84.0L217.0 84.0L218.0 84.0L219.1 84.0L220.2 83.9L221.2 83.9L222.3 83.9L223.4 83.9L224.5 83.9L225.5 83.9L226.6 83.9L227.7 83.8L228.8 83.8L229.8 83.8L230.9 83.8L232.0 83.8L233.1 83.8L234.2 83.8L235.2 83.8L236.3 83.8L237.4 83.8L238.5 83.7L239.5 83.7L240.6 83.7L241.7 83.7L242.8 83.7L243.8 83.7L244.9 83.7L246.0 83.7L247.0 83.7L248.1 83.7L249.2 83.7L250.3 83.7L251.3 83.7L252.4 83.7L253.5 83.7L254.6 83.6L255.7 83.6L256.7 83.6L257.8 83.6L258.9 83.6L260.0 83.6L261.0 83.6L262.1 83.6L263.2 83.6L264.2 83.6L265.3 83.6L266.4 83.6L267.5 83.6L268.5 83.6L269.6 83.6L270.7 83.6L271.8 83.6L272.8 83.6L273.9 83.6L275.0 83.6L276.1 83.6L277.2 83.6L278.2 83.6L279.3 83.6L280.4 83.6L281.5 83.6L282.5 83.6L283.6 83.6L284.7 83.6L285.8 83.6L286.8 83.6L287.9 83.6L289.0 83.6L290.0 83.6L291.1 83.6L292.2 83.6L293.3 83.6L294.3 83.6L295.4 83.6L296.5 83.6L297.6 83.6L298.7 83.6L299.7 83.6L300.8 83.6L301.9 83.6L303.0 83.6L304.0 83.6L305.1 83.6L306.2 83.6L307.2 83.6L308.3 83.6L309.4 83.6L310.5 83.6L311.5 83.6L312.6 83.7L313.7 83.7L314.8 83.7L315.8 83.7L316.9 83.7L318.0 83.7L319.1 83.7L320.2 83.7L321.2 83.7L322.3 83.7L323.4 83.7L324.5 83.7L325.5 83.7L326.6 83.7L327.7 83.7L328.8 83.8L329.8 83.8L330.9 83.8L332.0 83.8L333.0 83.8L334.1 83.8L335.2 83.8L336.3 83.8L337.3 83.8L338.4 83.8L339.5 83.9L340.6 83.9L341.7 83.9L342.7 83.9L343.8 83.9L344.9 83.9L346.0 83.9L347.0 84.0L348.1 84.0L349.2 84.0L350.2 84.0L351.3 84.0L352.4 84.1L353.5 84.1L354.5 84.1L355.6 84.1L356.7 84.1L357.8 84.2L358.8 84.2L359.9 84.2L361.0 84.3L362.1 84.3L363.2 84.3L364.2 84.3L365.3 84.4L366.4 84.4L367.5 84.5L368.5 84.5L369.6 84.5L370.7 84.6L371.8 84.6L372.8 84.7L373.9 84.7L375.0 84.8L376.0 84.8L377.1 84.9L378.2 85.0L379.3 85.0L380.3 85.1L381.4 85.2L382.5 85.3L383.6 85.4L384.7 85.5L385.7 85.6L386.8 85.7L387.9 85.8L389.0 85.9L390.0 86.0L391.1 86.2L392.2 86.3L393.2 86.5L394.3 86.6L395.4 86.8L396.5 87.0L397.5 87.3L398.6 87.5L399.7 87.8L400.8 88.1L401.8 88.4L402.9 88.7L404.0 89.1L405.1 89.5L406.2 90.0L407.2 90.5L408.3 91.1L409.4 91.7L410.5 92.5L411.5 93.3L412.6 94.2L413.7 95.2L414.8 96.4L415.8 97.8L416.9 99.4L418.0 101.2L419.0 103.3L420.1 105.8L421.2 108.7L422.3 112.1L423.3 116.0L424.4 120.6L425.5 125.9L426.6 132.0L427.7 138.8L428.7 146.0L429.8 153.4L430.9 160.1L432.0 165.4L433.0 168.3L434.1 168.3L435.2 165.4L436.2 160.1L437.3 153.4L438.4 146.0L439.5 138.8L440.5 132.0L441.6 125.9L442.7 120.6L443.8 116.0L444.8 112.1L445.9 108.7L447.0 105.8L448.1 103.3L449.2 101.2L450.2 99.4L451.3 97.8L452.4 96.4L453.5 95.2L454.5 94.2L455.6 93.3L456.7 92.4L457.8 91.7L458.8 91.1L459.9 90.5L461.0 90.0L462.0 89.5L463.1 89.1L464.2 88.7L465.3 88.3L466.3 88.0L467.4 87.7L468.5 87.5L469.6 87.2L470.7 87.0L471.7 86.8L472.8 86.6L473.9 86.4L475.0 86.3L476.0 86.1L477.1 86.0L478.2 85.9L479.2 85.7L480.3 85.6L481.4 85.5L482.5 85.4L483.5 85.3L484.6 85.2L485.7 85.1L486.8 85.1L487.8 85.0L488.9 84.9L490.0 84.9" stroke="var(--muted)" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+      <path d="M60.0 84.5L61.1 84.5L62.2 84.6L63.2 84.6L64.3 84.7L65.4 84.7L66.5 84.8L67.5 84.8L68.6 84.9L69.7 85.0L70.8 85.0L71.8 85.1L72.9 85.2L74.0 85.3L75.0 85.4L76.1 85.5L77.2 85.6L78.3 85.7L79.3 85.8L80.4 85.9L81.5 86.1L82.6 86.2L83.7 86.4L84.7 86.5L85.8 86.7L86.9 86.9L88.0 87.1L89.0 87.4L90.1 87.6L91.2 87.9L92.2 88.2L93.3 88.5L94.4 88.9L95.5 89.3L96.5 89.7L97.6 90.2L98.7 90.8L99.8 91.4L100.8 92.1L101.9 92.8L103.0 93.7L104.1 94.7L105.2 95.8L106.2 97.1L107.3 98.6L108.4 100.3L109.5 102.2L110.5 104.5L111.6 107.2L112.7 110.3L113.8 113.9L114.8 118.2L115.9 123.2L117.0 128.9L118.0 135.3L119.1 142.4L120.2 149.7L121.3 156.9L122.3 163.0L123.4 167.2L124.5 168.7L125.6 167.2L126.7 163.0L127.7 156.9L128.8 149.7L129.9 142.4L131.0 135.3L132.0 128.9L133.1 123.2L134.2 118.2L135.2 114.0L136.3 110.3L137.4 107.2L138.5 104.5L139.5 102.2L140.6 100.3L141.7 98.6L142.8 97.1L143.8 95.8L144.9 94.7L146.0 93.7L147.1 92.8L148.2 92.1L149.2 91.4L150.3 90.8L151.4 90.2L152.5 89.7L153.5 89.3L154.6 88.9L155.7 88.5L156.8 88.2L157.8 87.9L158.9 87.6L160.0 87.4L161.0 87.2L162.1 86.9L163.2 86.7L164.3 86.6L165.3 86.4L166.4 86.2L167.5 86.1L168.6 86.0L169.7 85.8L170.7 85.7L171.8 85.6L172.9 85.5L174.0 85.4L175.0 85.3L176.1 85.2L177.2 85.2L178.2 85.1L179.3 85.0L180.4 84.9L181.5 84.9L182.5 84.8L183.6 84.8L184.7 84.7L185.8 84.7L186.8 84.6L187.9 84.6L189.0 84.5L190.1 84.5L191.2 84.4L192.2 84.4L193.3 84.4L194.4 84.3L195.5 84.3L196.5 84.3L197.6 84.2L198.7 84.2L199.8 84.2L200.8 84.2L201.9 84.1L203.0 84.1L204.0 84.1L205.1 84.1L206.2 84.0L207.3 84.0L208.3 84.0L209.4 84.0L210.5 84.0L211.6 84.0L212.7 83.9L213.7 83.9L214.8 83.9L215.9 83.9L217.0 83.9L218.0 83.9L219.1 83.9L220.2 83.8L221.2 83.8L222.3 83.8L223.4 83.8L224.5 83.8L225.5 83.8L226.6 83.8L227.7 83.8L228.8 83.8L229.8 83.7L230.9 83.7L232.0 83.7L233.1 83.7L234.2 83.7L235.2 83.7L236.3 83.7L237.4 83.7L238.5 83.7L239.5 83.7L240.6 83.7L241.7 83.7L242.8 83.7L243.8 83.7L244.9 83.7L246.0 83.7L247.0 83.6L248.1 83.6L249.2 83.6L250.3 83.6L251.3 83.6L252.4 83.6L253.5 83.6L254.6 83.6L255.7 83.6L256.7 83.6L257.8 83.6L258.9 83.6L260.0 83.6L261.0 83.6L262.1 83.6L263.2 83.6L264.2 83.6L265.3 83.6L266.4 83.6L267.5 83.6L268.5 83.6L269.6 83.6L270.7 83.6L271.8 83.6L272.8 83.6L273.9 83.6L275.0 83.6L276.1 83.6L277.2 83.6L278.2 83.6L279.3 83.6L280.4 83.6L281.5 83.6L282.5 83.6L283.6 83.6L284.7 83.6L285.8 83.6L286.8 83.6L287.9 83.6L289.0 83.6L290.0 83.6L291.1 83.6L292.2 83.6L293.3 83.6L294.3 83.6L295.4 83.6L296.5 83.6L297.6 83.6L298.7 83.6L299.7 83.6L300.8 83.6L301.9 83.6L303.0 83.6L304.0 83.7L305.1 83.7L306.2 83.7L307.2 83.7L308.3 83.7L309.4 83.7L310.5 83.7L311.5 83.7L312.6 83.7L313.7 83.7L314.8 83.7L315.8 83.7L316.9 83.7L318.0 83.7L319.1 83.7L320.2 83.7L321.2 83.8L322.3 83.8L323.4 83.8L324.5 83.8L325.5 83.8L326.6 83.8L327.7 83.8L328.8 83.8L329.8 83.8L330.9 83.9L332.0 83.9L333.0 83.9L334.1 83.9L335.2 83.9L336.3 83.9L337.3 83.9L338.4 84.0L339.5 84.0L340.6 84.0L341.7 84.0L342.7 84.0L343.8 84.0L344.9 84.1L346.0 84.1L347.0 84.1L348.1 84.1L349.2 84.2L350.2 84.2L351.3 84.2L352.4 84.2L353.5 84.3L354.5 84.3L355.6 84.3L356.7 84.4L357.8 84.4L358.8 84.4L359.9 84.5L361.0 84.5L362.1 84.6L363.2 84.6L364.2 84.7L365.3 84.7L366.4 84.8L367.5 84.8L368.5 84.9L369.6 84.9L370.7 85.0L371.8 85.1L372.8 85.2L373.9 85.2L375.0 85.3L376.0 85.4L377.1 85.5L378.2 85.6L379.3 85.7L380.3 85.8L381.4 86.0L382.5 86.1L383.6 86.2L384.7 86.4L385.7 86.6L386.8 86.7L387.9 86.9L389.0 87.2L390.0 87.4L391.1 87.6L392.2 87.9L393.2 88.2L394.3 88.5L395.4 88.9L396.5 89.3L397.5 89.7L398.6 90.2L399.7 90.8L400.8 91.4L401.8 92.1L402.9 92.8L404.0 93.7L405.1 94.7L406.2 95.8L407.2 97.1L408.3 98.6L409.4 100.3L410.5 102.2L411.5 104.5L412.6 107.2L413.7 110.3L414.8 114.0L415.8 118.2L416.9 123.2L418.0 128.9L419.0 135.3L420.1 142.4L421.2 149.7L422.3 156.9L423.3 163.0L424.4 167.2L425.5 168.7L426.6 167.2L427.7 163.0L428.7 156.9L429.8 149.7L430.9 142.4L432.0 135.3L433.0 128.9L434.1 123.2L435.2 118.2L436.2 113.9L437.3 110.3L438.4 107.2L439.5 104.5L440.5 102.2L441.6 100.3L442.7 98.6L443.8 97.1L444.8 95.8L445.9 94.7L447.0 93.7L448.1 92.8L449.2 92.1L450.2 91.4L451.3 90.8L452.4 90.2L453.5 89.7L454.5 89.3L455.6 88.9L456.7 88.5L457.8 88.2L458.8 87.9L459.9 87.6L461.0 87.4L462.0 87.1L463.1 86.9L464.2 86.7L465.3 86.5L466.3 86.4L467.4 86.2L468.5 86.1L469.6 85.9L470.7 85.8L471.7 85.7L472.8 85.6L473.9 85.5L475.0 85.4L476.0 85.3L477.1 85.2L478.2 85.1L479.2 85.0L480.3 85.0L481.4 84.9L482.5 84.8L483.5 84.8L484.6 84.7L485.7 84.7L486.8 84.6L487.8 84.6L488.9 84.5L490.0 84.5" stroke="var(--fa)" stroke-width="2.4" fill="none"/>
+      <path d="M275 62V190" stroke="var(--ink)" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+      <text x="280" y="182" font-size="10.5" fill="var(--ink)" text-anchor="start">가운데 = D = 2870.0 MHz</text>
+      <g><path d="M275.0 125.9L133.3 125.9" stroke="var(--sig)" stroke-width="1.6" fill="none"/><path d="M128.5 125.9L135.8 122.6L135.8 129.1z" fill="var(--sig)"/></g><g><path d="M275.0 125.9L416.7 125.9" stroke="var(--sig)" stroke-width="1.6" fill="none"/><path d="M421.5 125.9L414.2 129.1L414.2 122.6z" fill="var(--sig)"/></g>
+      <text x="199.75" y="119.862" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">−γB<tspan font-size="0.75em" dy="3">∥</tspan><tspan dy="-3"> = −56.0 MHz</tspan></text>
+      <text x="350.25" y="119.862" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">+γB<tspan font-size="0.75em" dy="3">∥</tspan><tspan dy="-3"> = +56.0 MHz</tspan></text>
+      <g><path d="M129.3 42.0L420.7 42.0" stroke="var(--ink)" stroke-width="1.4" fill="none"/><path d="M425.5 42.0L418.2 45.3L418.2 38.7z" fill="var(--ink)"/><path d="M124.5 42.0L131.8 38.7L131.8 45.3z" fill="var(--ink)"/></g>
+      <path d="M124.5 46V166.621" stroke="var(--line)" stroke-width="1" fill="none"/><path d="M425.5 46V166.621" stroke="var(--line)" stroke-width="1" fill="none"/>
+      <circle cx="153" cy="20" r="8.5" fill="var(--sig)"/><text x="153" y="23.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="165" y="24" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="700">Δf = 112.0 MHz = 2γB<tspan font-size="0.75em" dy="3">∥</tspan><tspan dy="-3"> → B</tspan><tspan font-size="0.75em" dy="3">∥</tspan><tspan dy="-3"> = 2.00 mT</tspan></text>
+      <circle cx="508" cy="104" r="8.5" fill="var(--sig)"/><text x="508" y="107.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <text x="520" y="108" font-size="10.5" fill="var(--muted)" text-anchor="start">두 dip이 함께 움직여도</text>
+      <text x="520" y="122" font-size="10.5" fill="var(--muted)" text-anchor="start">(온도 → D, 회색 점선)</text>
+      <text x="520" y="136" font-size="10.5" fill="var(--muted)" text-anchor="start">Δf는 그대로</text>
+      <path d="M712 210L712 72" stroke="var(--sig)" stroke-width="3" fill="none"/>
+      <text x="718" y="82" font-size="10.5" fill="var(--sig)" text-anchor="start" font-weight="600">NV 축</text>
+      <g><path d="M712.0 196.0L758.6 131.9" stroke="var(--ink)" stroke-width="2.6" fill="none"/><path d="M761.4 128.0L759.7 135.9L754.4 132.0z" fill="var(--ink)"/></g>
+      <text x="765.374" y="130.043" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700">B</text>
+      <path d="M761.374 128.043L712 128.043" stroke="var(--muted)" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+      <path d="M707 196V128.043" stroke="var(--sig)" stroke-width="5" fill="none" opacity="0.45"/>
+      <path d="M712 170A26 26 0 0 1 727.282 174.966" stroke="var(--muted)" stroke-width="1" fill="none"/>
+      <text x="720" y="166" font-size="11" fill="var(--muted)" text-anchor="start">α</text>
+      <circle cx="612" cy="158.021" r="8.5" fill="var(--sig)"/><text x="612" y="161.821" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="700" y="162.021" font-size="11" fill="var(--sig)" text-anchor="end" font-weight="700">B<tspan font-size="0.75em" dy="3">∥</tspan><tspan dy="-3"> = B cos α</tspan></text>
+      <text x="700" y="177.021" font-size="10" fill="var(--muted)" text-anchor="end">축 방향 component만</text>
+      <text x="700" y="190.021" font-size="10" fill="var(--muted)" text-anchor="end">읽힌다</text>
+      </svg></div>
   <div class="calc">
     <p class="h">예제: 2814.0과 2926.0 MHz의 두 dip</p>
     <div class="eq" data-tex="\begin{gathered}\Delta f = 2926.0 - 2814.0 = 112.0 \text{ MHz} \;\Rightarrow\; B_\parallel = \frac{112.0\ \text{MHz}}{56.05\ \text{MHz/mT}} = 2.00 \text{ mT} \\ \text{가운데 } \frac{2814.0 + 2926.0}{2} = 2870.0 \text{ MHz} = D\end{gathered}"></div>
@@ -419,14 +586,14 @@
   <h2 data-short="네 방향"><span class="no">7</span>네 방향: magnetic field 하나, dip 최대 여덟</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>자석 하나가 방향에 따라 왜 dip을 둘, 넷, 여덟 개 만드나?</p></div>
   <div class="eq" data-tex="\begin{gathered}B_{\parallel,i} = \mathbf B \cdot \hat n_i, \quad i = 1..4 \\ \mathbf B \parallel \hat n_1:\ |B_{\parallel,i}| = \{1, \tfrac13, \tfrac13, \tfrac13\}\,B \\ \mathbf B \perp \hat n_1:\ |B_{\parallel,i}| = 0 \ (i = 1), \quad 0.943\,|\cos(\varphi - \varphi_i)|\,B \ (i = 2, 3, 4)\end{gathered}"></div>
-  <p class="say">쉽게 말하면: 네 방향은 저마다 다른 component를 본다. magnetic field가 한 NV를 따르면(예를 들어 축이 beam 방향인 coil) 그 NV가 바깥 짝을 만들고, 109.5° 기운 나머지 셋은 magnetic field의 1/3을 함께 본다 (부호는 −이지만 f₊와 f₋를 바꿀 뿐 간격은 같다): 간격이 바깥의 1/3인 안쪽 짝이다. beam을 가로지르는 magnetic field에서는 beam 축 NV는 축 방향 component가 0이라 갈라지지 않고 D 근처 (조금 위, 3절)에 남는다 (가운데 dip). 나머지 셋은 평면 안 magnetic field 각 φ에 따라 달라진다 (φ = NV1 축에 수직인 평면에서 B의 방향각, φ<sub>i</sub> = 그 평면에 비친 NV<sub>i</sub> 축의 방향, 120° 간격; 0.943 = sin 70.53°, 1절): diamond를 돌리면 움직인다. cube 축 [100] 방향이면 넷 모두 1/√3을 보고 한 짝으로 합쳐진다.</p>
-  <div class="calc">
-    <p class="h">예제: NV1 방향 1 mT</p>
-    <div class="eq" data-tex="\text{바깥: } (2870.0 \pm 28.0)\ \text{MHz}, \qquad \text{안쪽 (세 방향): } \approx 2870.0 \pm 9.3 \text{ MHz} \ \ (\text{정확히: } 2861.0,\ 2879.7)"></div>
-    <div class="mean"><b>→ 뜻.</b> 방향마다 깊이가 같다면 안쪽 dip은 세 방향이 겹쳐서 세 배 깊을 것이다. 측정한 spectrum은 다른 비를 보이는 일이 많다: 방향마다 구동이 같지 않기 때문이다 (8절). 안쪽 선은 hyperfine line이 아니라 다른 NV의 전자 선이다. 정확한 안쪽 짝은 선형 규칙보다 0.36 MHz 위에 있다 (3절).</div>
-  </div>
+  <div class="say"><p><b>네 개의 투영</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>네 방향은 저마다 자기 투영 B<sub>∥,i</sub> = <b>B</b> · n̂<sub>i</sub>만 보고 자기 짝을 만든다 (그림의 ①: 왼쪽의 네 축과 B; cos 값은 아래 숫자).</li>
+    <li>magnetic field가 NV1 방향 (예를 들어 축이 beam 방향인 coil): NV1이 바깥 짝을 만든다. 109.5° 기운 나머지 셋은 저마다 magnetic field의 1/3을 보므로, 간격이 바깥의 1/3인 안쪽 짝 하나가 된다 (그림의 ②: preset "NV1 방향"). 부호 −는 f<sub>+</sub>와 f<sub>−</sub>를 바꿀 뿐이다.</li>
+    <li>beam을 가로지르는 magnetic field: NV1은 축 방향 component가 0이라 갈라지지 않고 D 근처 (조금 위, 3절)에 남는다: 가운데 dip. 나머지 셋은 φ에 따라 달라진다. φ = NV1에 수직인 평면에서 B의 방향, φ<sub>i</sub> = 그 평면에 비친 NV<sub>i</sub> 축의 방향 (120° 간격); 0.943 = sin 70.53° (1절; 그림의 ③: preset "NV1 가로"에서 φ를 돌린다).</li>
+    <li>cube 축 [100] 방향이면 넷 모두 1/√3을 보고 한 짝으로 합쳐진다 (그림의 ④: preset "[100] 방향").</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>preset: NV1 방향, NV1 가로, [100] 방향.</li><li>NV1 가로에서 φ를 돌리면: NV2–4의 짝 셋이 움직이고, 어떤 φ에서는 둘이 겹친다.</li><li>B를 올리면: 가로 magnetic field의 선이 위로 휜다 (± 아님).</li></ol></div>
+    <div class="guide"><p class="tag">그림 읽는 법</p><p>이 그림이 보여 주는 것: magnetic field B 하나와, 그것이 네 NV 방향에서 만드는 짝. <b>왼쪽 = 네 NV 축과 B</b> (NV1 = beam 축), <b>오른쪽 = microwave frequency에 따른 빨간 빛</b> (검정, model)과 그 아래 방향마다 한 줄씩, 그 방향의 두 선이 있는 자리. NV1 파랑, NV2 빨강, NV3 초록, NV4 주황. badge ①–④ = 위 목록.</p><ol class="try"><li><b>preset</b>: NV1 방향 (②), NV1 가로 (③), [100] 방향 (④).</li><li><b>|B|</b>: magnetic field 세기. 올리면 축을 가로지르는 magnetic field의 선이 ±로 나뉘지 않고 위로 휜다 (3절).</li><li><b>NV1에서 θ</b>: B와 NV1 사이의 각.</li><li><b>φ</b>: NV1 둘레에서 B의 방향. NV1 가로에서 돌리면 NV2–4의 짝 셋이 움직이고, 어떤 φ에서는 둘이 겹친다.</li></ol></div>
     <div class="ctl">
       <div class="seg" id="g5"><span>preset</span><button type="button" data-v="ax" aria-pressed="true">NV1 방향</button><button type="button" data-v="tr" aria-pressed="false">NV1 가로</button><button type="button" data-v="c" aria-pressed="false">[100] 방향</button></div>
       <label>|B| <input type="range" id="i5b" min="0" max="5" step="0.05" value="1"><output id="o5b"></output></label>
@@ -435,6 +602,11 @@
     </div>
     <canvas id="cv5" aria-label="NV 네 축과 magnetic field 방향, 그에 따른 resonance 선 여덟 개와 model spectrum"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="calc">
+    <p class="h">예제: NV1 방향 1 mT</p>
+    <div class="eq" data-tex="\text{바깥: } (2870.0 \pm 28.0)\ \text{MHz}, \qquad \text{안쪽 (세 방향): } \approx 2870.0 \pm 9.3 \text{ MHz} \ \ (\text{정확히: } 2861.0,\ 2879.7)"></div>
+    <div class="mean"><b>→ 뜻.</b> 방향마다 깊이가 같다면 안쪽 dip은 세 방향이 겹쳐서 세 배 깊을 것이다. 측정한 spectrum은 다른 비를 보이는 일이 많다: 방향마다 구동이 같지 않기 때문이다 (8절). 안쪽 선은 hyperfine line이 아니라 다른 NV의 전자 선이다. 정확한 안쪽 짝은 선형 규칙보다 0.36 MHz 위에 있다 (3절).</div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 네 방향 → 네 component → 짝 최대 넷. NV1 방향이면 바깥 짝 + B/3의 세 겹 안쪽 짝.</p>
 </section>
@@ -451,20 +623,25 @@
     <dt>s</dt><dd>saturation parameter: microwave 구동을 그것을 되돌리는 optical pumping과 비교한 값 (4절 출력 model).</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered} B = 0:\ \ \text{dip 둘 각각} = \textstyle\sum_{i=1}^{4} \Cv{a_i} \quad (\text{네 방향 모두 } D \pm E) \\ f_{R,i} = \frac{\gamma\,B_{\text{mw}}\,\sin\Cr{\beta_i}}{\sqrt2}, \qquad s_i = s_0 \sin^2\Cr{\beta_i} \ (\propto f_{R,i}^{\,2}), \qquad \Cv{a_i} \propto \frac{s_i}{1 + s_i} \end{gathered}"></div>
-  <p class="say">쉽게 말하면, 한 단계씩. (1) 나눠 갖기. magnetic field 0에서는 네 방향이 같은 두 frequency에서 흡수하므로 그 몫이 dip 한 짝에 쌓인다: 선 하나가 2.0%이면, 넷이 같을 때 방향 하나는 0.50%다. magnetic field가 이것을 선 최대 여덟 개로 벌리면 선마다 그 방향의 몫만 남으므로, 갈라질수록 dip이 모두 얕아진다. (2) 구동. microwave는 NV 축에 수직인 magnetic field component로만 m<sub>s</sub>를 뒤집는다: 뒤집기는 S<sub>x</sub>와 S<sub>y</sub>가 하고, 축 방향 component는 γB<sub>mw,∥</sub>S<sub>z</sub>를 더할 뿐이라 level을 조금 옮기지만 spin을 뒤집지는 못한다. 잇는 세기는 γB<sub>mw,⊥</sub> × (S<sub>x</sub>의 0–±1 원소 1/√2, 3절) = γB<sub>mw,⊥</sub>/√2이고, 이것을 Rabi frequency f<sub>R</sub>라 한다. (3) 포화. 깊이는 4절의 출력 법칙 C = C<sub>∞</sub> s/(1 + s)처럼 구동과 함께 자란다. 뒤집는 빠르기는 f<sub>R</sub>²에 비례하므로 s ∝ f<sub>R</sub>² ∝ sin²β<sub>i</sub>이고, s<sub>0</sub>은 B<sub>mw</sub>가 축에 수직일 때의 s다. (4) 배치. 평평한 loop가 diamond의 [111] 면 위에 놓이고 빛 점이 그 가운데에 있으면, 거기서 B<sub>mw</sub>는 beam 방향, 즉 NV1 방향이다. 그러면 NV1은 거의 구동되지 않고 (β₁ ≈ 0), 나머지 셋은 B<sub>mw</sub>의 sin 70.53° = 0.943을 느낀다.</p>
+  <div class="say"><p><b>한 단계씩</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li><b>나눠 갖기.</b> magnetic field 0에서는 네 방향이 같은 두 frequency에서 흡수하므로 그 몫이 dip 한 짝에 쌓인다: 선 하나가 2.0%이면, 넷이 같을 때 방향 하나는 0.50%다. magnetic field가 이것을 선 최대 여덟 개로 벌리면 선마다 그 방향의 몫만 남아 dip이 모두 얕아진다 (그림의 ①: 1, 2단계).</li>
+    <li><b>구동.</b> microwave는 NV 축에 수직인 magnetic field component로만 m<sub>s</sub>를 뒤집는다: 뒤집기는 S<sub>x</sub>와 S<sub>y</sub>가 하고, 축 방향 component는 γB<sub>mw,∥</sub>S<sub>z</sub>를 더할 뿐이라 level을 옮기지만 spin을 뒤집지는 못한다. 잇는 세기는 γB<sub>mw,⊥</sub> × (S<sub>x</sub>의 0–±1 원소 1/√2, 3절) = γB<sub>mw,⊥</sub>/√2, 즉 Rabi frequency f<sub>R</sub>다 (그림의 ②: 3단계의 보라 B<sub>mw</sub> 화살).</li>
+    <li><b>포화.</b> 깊이는 4절의 출력 법칙 C = C<sub>∞</sub> s/(1 + s)처럼 구동과 함께 자란다. 뒤집는 빠르기는 f<sub>R</sub>²에 비례하므로 s ∝ f<sub>R</sub>² ∝ sin²β<sub>i</sub>이고, s<sub>0</sub>은 B<sub>mw</sub>가 축에 수직일 때의 s다 (그림의 ③: 깊이 막대).</li>
+    <li><b>배치.</b> 평평한 loop가 diamond의 [111] 면 위에 놓이고 빛 점이 그 가운데에 있으면, 거기서 B<sub>mw</sub>는 beam 방향, 즉 NV1 방향이다. 그러면 NV1은 거의 구동되지 않고 (β₁ ≈ 0), 나머지 셋은 B<sub>mw</sub>의 sin 70.53° = 0.943을 느낀다 (그림의 ④: 3단계 0°에서 바깥 짝이 사라진다).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">그림을 만드는 순서 (단계별로 보기; MODEL, 예시 값)</p><p>이 그림이 보여 주는 것: dip마다 깊이가 정해지는 방법. <b>왼쪽 = 네 NV 축, NV1 방향의 정적 magnetic field B, 3단계에서는 microwave magnetic field B<sub>mw</sub> (보라); 아래는 방향마다 깊이 막대 하나. 오른쪽 = microwave frequency에 따른 빨간 빛</b> (검정, model)과 방향마다 선의 자리를 알리는 색 눈금. NV1 파랑, NV2 빨강, NV3 초록, NV4 주황. badge ①–④ = 위 목록.</p><ol class="try"><li><b>1 magnetic field 0</b>: 모든 방향이 D ± E의 같은 dip 짝에 있다; 막대 넷이 같다 (①).</li><li><b>2 같은 깊이로</b>: NV1 방향 1 mT, 깊이가 같으면 안쪽 dip이 바깥의 3배 (①).</li><li><b>3 구동 각</b>: slider <b>NV1에서 B<sub>mw</sub>가 기운 각</b>이 나타난다. B<sub>mw</sub>를 NV1 (0°, ④: 바깥 짝 없음)에서 NV2 (109.5°, 비 2) 쪽으로 기울이며 막대 (③)와 안쪽/바깥 비를 보라.</li></ol></div>
+    <div class="ctl">
+      <div class="seg" id="gDrStep"><span>단계</span><button type="button" data-v="1" aria-pressed="true">1 magnetic field 0</button><button type="button" data-v="2" aria-pressed="false">2 같은 깊이로</button><button type="button" data-v="3" aria-pressed="false">3 구동 각</button></div>
+      <label id="lDrT"><span>NV1에서 B<sub>mw</sub>가 기운 각</span> <input type="range" id="iDrT" min="0" max="120" step="0.5" value="0"><output id="oDrT"></output></label>
+    </div>
+    <canvas id="cvDr" aria-label="왼쪽: NV 네 축, NV1 방향의 정적인 magnetic field와 microwave magnetic field 화살, 방향마다 깊이 막대. 오른쪽: 그 깊이로 그린 NV1 방향 1 mT의 model spectrum"></canvas>
+    <div class="read" id="rDr" aria-live="polite"></div>
+  </div>
   <div class="calc">
     <p class="h">예제: NV1 방향 1 mT, 구동 각이 정하는 깊이 (MODEL, 예시 값 s₀ = 2, magnetic field 0의 선 하나 2.0%)</p>
     <div class="eq" data-tex="\begin{gathered} \text{같은 구동: } \Cv{a_i} = 0.50\%\ \text{씩} \;\Rightarrow\; \frac{\text{안쪽}}{\text{바깥}} = \frac{3 \times 0.50}{0.50} = 3 \\ \mathbf B_{\text{mw}} \parallel \hat n_1:\ \sin\Cr{\beta_i} = 0,\ 0.943,\ 0.943,\ 0.943 \;\Rightarrow\; s_i = 0,\ 1.78,\ 1.78,\ 1.78 \\ \Rightarrow\; \Cv{a_i} = 0,\ 0.667,\ 0.667,\ 0.667\% \;\Rightarrow\; \frac{\text{안쪽}}{\text{바깥}} \to \infty \\ \mathbf B_{\text{mw}} \parallel \hat n_2:\ \Cv{a_i} = 0.667,\ 0,\ 0.667,\ 0.667\% \\ \Rightarrow\; \frac{\text{안쪽}}{\text{바깥}} = \frac{0 + 0.667 + 0.667}{0.667} = 2 \end{gathered}"></div>
     <div class="mean"><b>→ 뜻.</b> 같은 정적 magnetic field에서도 microwave magnetic field가 어디를 향하느냐만으로 안쪽/바깥 비가 셋으로 달라진다: 같은 구동이면 3, B<sub>mw</sub>가 NV1 방향이면 바깥 짝이 아예 없고 (바깥 짝을 만드는 방향이 구동되지 않는다), B<sub>mw</sub>가 안쪽 방향 하나를 따르면 2. 구동되는 방향은 s = 2 × 0.943² = 1.78, s/(1 + s) = 0.640으로 셋이 같다. 그래서 비는 saturation과 무관하고, 깊이는 네 몫의 합이 magnetic field 0 선 하나의 2.0%가 되도록 맞춘 값이다: 2.0% ÷ 3 = 0.667%.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">그림을 만드는 순서 (MODEL, 예시 값)</p><ol class="try"><li>1단계: magnetic field 0. 모든 방향이 D ± E의 같은 dip 짝에 있다.</li><li>2단계: NV1 방향 1 mT, 같은 깊이: 안쪽 dip이 바깥의 3배.</li><li>3단계: B<sub>mw</sub>를 NV1(0°)에서 NV2(109.5°) 쪽으로 기울이며 막대와 비를 보라.</li></ol></div>
-    <div class="ctl">
-      <div class="seg" id="gDrStep"><span>단계</span><button type="button" data-v="1" aria-pressed="true">1 magnetic field 0</button><button type="button" data-v="2" aria-pressed="false">2 같은 깊이로</button><button type="button" data-v="3" aria-pressed="false">3 구동 각</button></div>
-      <label><span>NV1에서 B<sub>mw</sub>가 기운 각</span> <input type="range" id="iDrT" min="0" max="120" step="0.5" value="0"><output id="oDrT"></output></label>
-    </div>
-    <canvas id="cvDr" aria-label="왼쪽: NV 네 축, NV1 방향의 정적인 magnetic field와 microwave magnetic field 화살, 방향마다 깊이 막대. 오른쪽: 그 깊이로 그린 NV1 방향 1 mT의 model spectrum"></canvas>
-    <div class="read" id="rDr" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 갈라지면 magnetic field 0의 dip을 선들이 나눠 갖고, NV 축에 수직인 B<sub>mw</sub>만 구동한다 (f<sub>R</sub> = γB<sub>mw,⊥</sub>/√2). 같은 구동이면 안쪽 dip은 바깥의 3배다. B<sub>mw</sub>가 NV 축 하나를 따르면 그 방향은 구동되지 않는다 (B<sub>mw</sub> ∥ NV1: 바깥 짝 없음; B<sub>mw</sub> ∥ NV2: 비 2).</p>
 </section>
@@ -474,17 +651,23 @@
   <h2 data-short="Hyperfine과 sensitivity"><span class="no">9</span>Hyperfine line과 sensitivity</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>ODMR magnetometer가 볼 수 있는 가장 작은 magnetic field 변화는 무엇이 정하고, ¹⁴N hyperfine 세 겹 선은 언제 보이나?</p></div>
   <div class="eq" data-tex="\begin{gathered}\delta B \approx \frac{\sigma}{\gamma \cdot \max|dy/df|} = \frac{\sigma\, w}{1.3\, \gamma\, C} \\ \text{hyperfine: 선 하나} \to 2.16 \text{ MHz 간격 3 선}\end{gathered}"></div>
-  <p class="say">쉽게 말하면: dip의 가파른 옆면에서 신호를 보며 magnetic field를 측정한다. y = 빨간 빛 ÷ resonance 밖의 빨간 빛, σ = 한 frequency 점에서 y의 noise (standard deviation)다. y가 δy 바뀌면 frequency로는 δf = δy ÷ (기울기 dy/df), magnetic field로는 δB = δf/γ다: δB는 σ만큼의 흔들림에 가려지지 않는 가장 작은 magnetic field다. dip이 깊고(C) 좁을수록(w), 점마다 noise(σ)가 작을수록 더 작은 magnetic field를 본다. hyperfine은 전자 spin과 nitrogen nuclear spin 사이의 magnetic 상호작용이다. ¹⁴N 핵은 spin 1이라 m<sub>I</sub> = −1, 0, +1 셋 (2I + 1 = 3, 2절 규칙)이 있고, 선을 저마다 2.16 MHz × m<sub>I</sub>만큼 옮겨서 모든 선이 2.16 MHz 간격의 셋으로 나뉜다. w가 약 2.7 MHz보다 작으면 선 사이에 골이 처음 생기고, 분명히 보려면 (골이 약 4%) w ≲ 2.5 MHz가 필요하다. 그러려면 microwave 출력을 낮춰야 하고 (power broadening, 4절), laser 출력도 낮춘다: laser도 spin을 계속 다시 초기화해서 선을 넓힌다. 1.3은 3√3/4 = 1.299다: 깊이 C, 폭 w인 Lorentzian dip은 중심에서 w/(2√3) 떨어진 곳에서 가장 가파르고, 거기 기울기가 1.299 C/w다.</p>
+  <div class="say"><p><b>한 단계씩</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>dip의 가파른 옆면에서 신호를 보며 magnetic field를 측정한다. y = 빨간 빛 ÷ resonance 밖의 빨간 빛, σ = 한 frequency 점에서 y의 noise (standard deviation)다 (그림의 ①: 회색 띠).</li>
+    <li>y가 δy 바뀌면 frequency로는 δf = δy ÷ (기울기 dy/df), magnetic field로는 δB = δf/γ다: δB는 σ만큼의 흔들림에 가려지지 않는 가장 작은 magnetic field다 (그림의 ②: tangent 위의 삼각형, 5배로 그림: 5σ ↔ 5 δf).</li>
+    <li>깊이 C, 폭 w인 Lorentzian dip은 중심에서 w/(2√3) 떨어진 곳에서 가장 가파르고, 거기 기울기가 1.299 C/w다 (1.299 = 3√3/4) → δB = σw/(1.3γC) (그림의 ③: 파란 점).</li>
+    <li>dip이 깊고 (C) 좁을수록 (w), 점마다 noise (σ)가 작을수록 더 작은 magnetic field를 본다 (그림의 ④: C와 w).</li>
+    <li>hyperfine은 전자 spin과 nitrogen nuclear spin 사이의 magnetic 상호작용이다. ¹⁴N 핵은 spin 1이라 m<sub>I</sub> = −1, 0, +1 셋 (2I + 1 = 3, 2절 규칙)이 있고, 선을 저마다 2.16 MHz × m<sub>I</sub>만큼 옮겨서 모든 선이 2.16 MHz 간격의 셋으로 나뉜다. w가 약 2.7 MHz보다 작으면 선 사이에 골이 처음 생기고, 분명히 보려면 (골이 약 4%) w ≲ 2.5 MHz가 필요하다. 즉 microwave 출력을 낮추고 (power broadening, 4절) laser 출력도 낮춘다: laser도 spin을 계속 다시 초기화해서 선을 넓힌다 (그림의 ⑤: 오른쪽).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">그림 읽는 법 (MODEL, 예시 값 σ = 0.1%, C = 2%)</p><p>이 그림이 보여 주는 것: 볼 수 있는 가장 작은 magnetic field 변화를 정하는 것, 그리고 hyperfine 선이 보이는 때. <b>왼쪽 = noise 띠와 가장 가파른 점이 있는 dip 하나</b> (검정 = y, 회색 = ±σ, 파랑 = 가장 가파른 점의 tangent), <b>오른쪽 = 같은 폭 w를 ¹⁴N hyperfine 세 선에</b> (점선 = 선 하나씩, 검정 = 합). badge ①–⑤ = 위 목록.</p><ol class="try"><li><b>line width w</b>: 왼쪽 dip이 좁아지고 기울기가 커지며, 아래 숫자의 δf, δB가 준다 (②–④). 오른쪽은 약 2.7 MHz 아래에서 세 선 사이에 골이 생긴다 (⑤).</li></ol></div>
+    <div class="ctl"><label>line width w <input type="range" id="i8w" min="0.5" max="8" step="0.1" value="4"><output id="o8w"></output></label></div>
+    <canvas id="cv8" aria-label="왼쪽: noise 띠, 가장 가파른 점과 tangent가 있는 dip 하나. 오른쪽: 고른 line width의 hyperfine 세 선, 2.16 MHz 간격의 Lorentzian dip 셋과 그 합"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+  </div>
   <div class="calc">
     <p class="h">예제: noise σ = 0.1%, w = 4 MHz, C = 2% (예시 값)</p>
     <div class="eq" data-tex="\delta f = \frac{\sigma w}{1.299\,C} = \frac{0.001 \times 4.0\ \text{MHz}}{1.299 \times 0.02} = 0.154 \text{ MHz} \;\Rightarrow\; \delta B = \frac{154 \text{ kHz}}{28.0 \text{ kHz}/\mu\text{T}} \approx \text{점당 } 5.5 \ \mu\text{T}"></div>
     <div class="mean"><b>→ 뜻.</b> frequency 점마다 지구 magnetic field(~50 µT)의 약 1/9이다. 점이나 sweep N개를 평균하면 σ와 δB가 √N배 줄고, dip이 깊거나 좁으면 바로 좋아진다. 폭 4 MHz의 선은 2.16 MHz 세 겹을 가린다. 실험에서도 직접 측정한 scan의 δB를 같은 방법으로 계산할 수 있다 (13절).</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것 (MODEL, 예시 값 σ = 0.1%, C = 2%)</p><ol class="try"><li>폭을 낮춰 보라: ~2.7 MHz 아래에서 세 겹이 보이기 시작한다.</li><li>δB를 보라: 좁은 선이 더 좋은 sensitivity를 준다.</li></ol></div>
-    <div class="ctl"><label>line width w <input type="range" id="i8w" min="0.5" max="8" step="0.1" value="4"><output id="o8w"></output></label></div>
-    <canvas id="cv8" aria-label="고른 line width의 hyperfine 세 겹 선: 2.16 MHz 간격 Lorentzian 선 셋과 그 합"></canvas>
-    <div class="read" id="r8" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> δB ≈ σw / (1.3 γ C): σ = 0.1%, w = 4 MHz, C = 2%이면 점당 약 5.5 µT. hyperfine 세 겹은 w ≲ 2.5 MHz가 필요하다.</p>
 </section>
@@ -500,7 +683,23 @@
     <dt>r</dt><dd>coil 중심에서 축을 따라 측정한 거리.</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered} \text{긴 coil } (l \gg a):\quad \Cb{B} = \mu_0\, n\, \Co{I} \\ \text{짧은 coil, 축 위}:\quad \Cb{B}(r) = \frac{\mu_0 n \Co{I}}{2}\left[\frac{r + l}{\sqrt{(r+l)^2 + a^2}} - \frac{r - l}{\sqrt{(r-l)^2 + a^2}}\right] \\ \mathbf B \parallel \hat n_1:\quad \Delta f_{\text{바깥}} = 2\gamma \Cb{B}, \qquad \Delta f_{\text{안쪽}} \approx \tfrac{2}{3}\,\gamma \Cb{B} \end{gathered}"></div>
-  <p class="say">쉽게 말하면: 감은 선 한 바퀴는 작은 전류 고리이고, coil을 따라 고리들을 더하면 괄호 속 식이 된다. 괄호의 두 항은 점 r에서 coil 두 끝을 보는 각의 cosine이다. 긴 coil의 깊은 안쪽에서는 두 끝이 멀어서 괄호가 2가 되고 B = μ<sub>0</sub>nI다. 짧은 coil은 중심에서 그보다 작고, coil 밖에서는 magnetic field가 빠르게 줄어든다. 어느 쪽이든 magnetic field는 전류에 비례하므로, coil은 전류로 정하는 알려진 magnetic field를 만든다. coil 축이 NV1 방향이면 ([111] 판에서 beam 방향, 1절) magnetic field도 NV1 방향이다: 바깥 짝은 2γB, 안쪽 짝은 그 1/3만큼 벌어지고 (6–7절), 그 간격을 거꾸로 읽으면 B가 나온다.</p>
+  <div class="say"><p><b>식 읽기</b> (번호 = 아래 그림의 badge)</p><ol class="plain">
+    <li>감은 선 한 바퀴는 작은 전류 고리이고, coil을 따라 고리들을 더하면 괄호 속 식이 된다. 괄호의 첫 항은 cos θ<sub>1</sub>, 둘째 항은 (− 부호와 함께) cos θ<sub>2</sub>다. θ<sub>1</sub>, θ<sub>2</sub> = 점 r에서 축과 coil 두 끝을 잇는 선 사이의 각 (그림의 ①: coil 단면).</li>
+    <li>긴 coil의 깊은 안쪽에서는 두 끝이 멀어서 두 cosine이 1이 되고, 괄호가 2가 되어 B = μ<sub>0</sub>nI다 (그림의 ②: 점선).</li>
+    <li>짧은 coil은 중심에서 그보다 작고 (여기서는 2 대신 0.707 + 0.707), coil 밖에서는 magnetic field가 빠르게 줄어든다 (그림의 ③: coil 끝을 지난 곡선).</li>
+    <li>어느 쪽이든 magnetic field는 전류에 비례하므로, coil은 전류로 정하는 알려진 magnetic field를 만든다 (그림의 ④: 오른쪽 선이 I에 비례해 벌어진다).</li>
+    <li>coil 축이 NV1 방향이면 ([111] 판에서 beam 방향, 1절) magnetic field도 NV1 방향이다: 바깥 짝은 2γB, 안쪽 짝은 그 1/3만큼 벌어지고 (6–7절), 그 간격을 거꾸로 읽으면 B가 나온다 (그림의 ⑤: 바깥 짝과 안쪽 짝).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">그림 읽는 법 (MODEL, 예시 값)</p><p>이 그림이 보여 주는 것: coil이 diamond 자리에 만드는 magnetic field와 그것이 주는 dip. <b>왼쪽 = coil 단면</b> (위쪽 절반, 눈금 그대로, diamond에서 두 끝을 보는 각 θ<sub>1</sub>, θ<sub>2</sub>) <b>과 그 아래 coil 축을 따른 magnetic field B</b> (검정; 칠한 곳 = coil 안; 점선 = 긴 coil 값). <b>오른쪽 = coil 전류에 따른 diamond의 dip frequency</b>: 파랑 = 바깥 짝 (NV1), 색 셋의 점선 = 안쪽 짝 (NV2–4가 겹침). badge ①–⑤ = 위 목록.</p><ol class="try"><li><b>coil 전류 I</b>: 왼쪽 곡선 전체를 키우고 줄인다; 오른쪽에서는 표시가 움직이고 짝이 벌어진다 (④).</li><li><b>diamond 위치 r</b>: diamond를 축을 따라 옮긴다. coil 안에서는 magnetic field가 중심 값에 가깝고, 끝을 지나면 빠르게 줄며 (③), θ<sub>1</sub>, θ<sub>2</sub>가 바뀐다 (①).</li></ol></div>
+    <div class="ctl">
+      <label>coil 전류 I <input type="range" id="i7i" min="0" max="1" step="0.01" value="0.5"><output id="o7i"></output></label>
+      <label>diamond 위치 r <input type="range" id="i7r" min="0" max="40" step="0.5" value="0"><output id="o7r"></output></label>
+    </div>
+    <canvas id="cv7" aria-label="왼쪽: diamond에서 두 끝을 보는 각이 있는 coil 단면, 그리고 짧은 coil 축 위의 위치에 따른 magnetic field, 긴 coil 값과 diamond 위치. 오른쪽: NV1 방향 magnetic field에서 coil 전류에 따른 바깥 짝과 안쪽 짝의 dip frequency"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+    <p class="note">MODEL, 예시 값: N = 100, 2l = 20 mm, a = 10 mm; D = 2870 MHz, E = 0; 3×3 정확한 선 위치 (3절).</p>
+  </div>
   <div class="calc">
     <p class="h">예제: 감은 수 N = 100, 길이 20 mm, 반지름 10 mm, 0.5 A</p>
     <div class="eq" data-tex="\begin{gathered} n = \frac{100}{0.020\ \text{m}} = 5000\ \text{m}^{-1}: \quad \mu_0 n I = 4\pi\times10^{-7}\ \text{T}\cdot\text{m/A} \times 5000\ \text{m}^{-1} \times 0.5\ \text{A} = 3.14\ \text{mT} \ \ (\text{긴 coil}) \\ r = 0:\ \ \tfrac12\Big[\tfrac{10}{\sqrt{10^2 + 10^2}} + \tfrac{10}{\sqrt{10^2 + 10^2}}\Big] = 0.707 \;\Rightarrow\; B = 2.22\ \text{mT} = 4.44\ \text{mT/A} \times 0.5\ \text{A} \\ r = 20\ \text{mm}:\ \ \tfrac12\Big[\tfrac{30}{\sqrt{30^2 + 10^2}} - \tfrac{10}{\sqrt{10^2 + 10^2}}\Big] = 0.121 \;\Rightarrow\; B = 0.38\ \text{mT} \end{gathered}"></div>
@@ -510,16 +709,6 @@
     <p class="h">예제: NV1 방향 2.22 mT의 dip (D = 2870 MHz, E = 0)</p>
     <div class="eq" data-tex="\begin{gathered} \text{바깥 (NV1)}: 2870.0 \pm 62.25 \;\Rightarrow\; 2807.7,\ 2932.3\ \text{MHz}, \quad \Delta f = 124.5\ \text{MHz} \\ \text{안쪽 (NV2–4)}: \Delta f \approx \tfrac{124.5}{3} = 41.5\ \text{MHz} \ \ (\text{정확히: } 2851.0,\ 2892.6) \\ B = \frac{\Delta f_{\text{바깥}}}{2\gamma} = \frac{124.5\ \text{MHz}}{56.05\ \text{MHz/mT}} = 2.22\ \text{mT} \end{gathered}"></div>
     <div class="mean"><b>→ 뜻.</b> 간격은 전류에 비례해 커진다: 이 coil에서는 A당 바깥 간격 249 MHz다. 안쪽 짝은 선형 규칙보다 1.8 MHz 위에 있지만 (3절의 2차 shift), 그 간격은 여전히 magnetic field의 1/3을 준다. 그래서 dip에서 읽은 |B|를 전류에 대해 그리면 0을 지나는 직선이고, 기울기는 공식의 4.44 mT/A여야 한다.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것 (MODEL, 예시 값)</p><ol class="try"><li>왼쪽: diamond를 coil 축을 따라 옮겨 보라. coil 안에서는 magnetic field가 중심 값에 가깝고, 끝을 지나면 빠르게 줄어든다.</li><li>오른쪽: 전류를 올려 보라. 바깥 짝은 2γB로, 안쪽 짝은 그 1/3로 벌어진다.</li><li>점선인 긴 coil 값 μ<sub>0</sub>nI와 짧은 coil을 비교하라.</li></ol></div>
-    <div class="ctl">
-      <label>coil 전류 I <input type="range" id="i7i" min="0" max="1" step="0.01" value="0.5"><output id="o7i"></output></label>
-      <label>diamond 위치 r <input type="range" id="i7r" min="0" max="40" step="0.5" value="0"><output id="o7r"></output></label>
-    </div>
-    <canvas id="cv7" aria-label="왼쪽: 짧은 coil 축 위의 위치에 따른 magnetic field, 긴 coil 값과 diamond 위치. 오른쪽: NV1 방향 magnetic field에서 coil 전류에 따른 바깥 짝과 안쪽 짝의 dip frequency"></canvas>
-    <div class="read" id="r7" aria-live="polite"></div>
-    <p class="note">MODEL, 예시 값: N = 100, 2l = 20 mm, a = 10 mm; D = 2870 MHz, E = 0; 3×3 정확한 선 위치 (3절).</p>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 긴 coil에서 B = μ<sub>0</sub>nI, 짧은 coil에서는 그보다 작다 (길이와 지름이 같은 coil의 중심에서 0.707배). NV1 방향이면 바깥 짝이 2γB, mT당 56 MHz 벌어지므로 dip이 coil의 magnetic field를 거꾸로 읽어 준다.</p>
 </section>
@@ -579,52 +768,66 @@
 <section id="s13"><h2 data-short="실험: NV diamond"><span class="no">13</span>실험: NV diamond magnetometry</h2>
   <p>NV diamond를 magnetometer로 만드는 실험이다. 초록 빛이 NV spin을 pumping하고 읽으며 (4–5절), microwave sweep이 ODMR dip을 찾고, coil 전류가 그 dip을 나눈다. 짝마다 간격이 NV 축 하나 방향의 magnetic field를 주고 (6–7절), 이것을 solenoid 공식과 비교한다 (10절). dip의 깊이, 폭, noise로 sensitivity를 구한다 (9절).</p>
   <div class="warn"><p class="tag">안전</p><p>초록 laser: beam은 cage 안에 두고 절대 들여다보지 않는다. coil은 큰 전류에서 뜨거워진다: 전류 한계를 정해 두고 측정 사이에는 끈다. constant-current mode는 coil이 데워져 저항이 늘어도 전류, 즉 magnetic field를 일정하게 둔다.</p></div>
-  <p><b>어떻게</b></p>
+  <p><b>어떻게</b> (번호 = 아래 장비 그림의 badge)</p>
   <ol class="plain">
-    <li>초록 laser를 dichroic mirror와 lens를 거쳐 diamond에 보내고, photodiode를 long-pass filter 뒤에 두어 빨간 빛만 보게 한다 (5절).</li>
-    <li>coil 전류 없이 2.87 GHz 근처에서 microwave를 켰다 끈다: resonance에서 빨간 신호가 몇 % 줄어든다. 그다음 frequency를 sweep해서 coil 전류 0의 dip 짝을 기록한다: D, E, contrast, 폭 (3–4절). 지구 magnetic field (약 0.05 mT, 선을 1.4 MHz까지 옮김)는 남아 있으므로, 여기서 읽은 E에는 strain과 남은 magnetic field가 함께 들어 있다.</li>
-    <li>diamond를 axial coil 중심에 두고 (magnetic field는 beam 방향, 즉 거의 NV1 방향) 여러 전류에서 sweep한다: dip이 바깥 짝과 안쪽 짝으로 나뉜다 (7절, 10절).</li>
-    <li>transverse coil (beam을 가로지르는 magnetic field)로 되풀이하고 diamond를 돌린다: dip 최대 여덟 개가 움직인다 (7절).</li>
-    <li>짝마다 Δf → B<sub>∥</sub> = Δf/2γ를 읽고, |B|를 전류에 대해 coil 공식과 함께 그리고, C, w, noise로 δB를 구한다 (6절, 9절, 10절).</li>
+    <li>초록 laser를 dichroic mirror와 lens를 거쳐 diamond에 보내고, photodiode를 long-pass filter 뒤에 두어 빨간 빛만 보게 한다 (5절; 그림의 ①: photodiode, PD).</li>
+    <li>coil 전류 없이 2.87 GHz 근처에서 microwave를 켰다 끈다: resonance에서 빨간 신호가 몇 % 줄어든다. 그다음 frequency를 sweep해서 coil 전류 0의 dip 짝을 기록한다: D, E, contrast, 폭 (3–4절). 지구 magnetic field (약 0.05 mT, 선을 1.4 MHz까지 옮김)는 남아 있으므로, 여기서 읽은 E에는 strain과 남은 magnetic field가 함께 들어 있다 (그림의 ②: microwave generator와 loop).</li>
+    <li>diamond를 axial coil 중심에 두고 (magnetic field는 beam 방향, 즉 거의 NV1 방향) 여러 전류에서 sweep한다: dip이 바깥 짝과 안쪽 짝으로 나뉜다 (7절, 10절; 그림의 ③: axial coil).</li>
+    <li>transverse coil (beam을 가로지르는 magnetic field)로 되풀이하고 diamond를 돌린다: dip 최대 여덟 개가 움직인다 (7절; 그림의 ④: transverse coil).</li>
+    <li>짝마다 Δf → B<sub>∥</sub> = Δf/2γ를 읽고, |B|를 전류에 대해 coil 공식과 함께 그리고, C, w, noise로 δB를 구한다 (6절, 9절, 10절; 그림의 ⑤).</li>
   </ol>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 272" role="img" aria-label="장비 구성: 520 nm laser beam이 mirror와 dichroic mirror를 지나 lens로 coil 안의 NV diamond에 간다. diamond 위에는 microwave loop가 있다. 빨간 빛은 lens, dichroic mirror, long-pass filter를 지나 photodiode로 돌아오고 oscilloscope가 읽는다. computer가 microwave generator의 frequency를 바꾸고 oscilloscope를 기록하며, current supply가 coil에 전류를 보낸다" style="font-family: var(--sans);">
-      <defs><marker id="m13L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
-      <text x="16" y="20" font-size="11" fill="var(--muted)">위에서 본 그림 (눈금 아님)</text>
-      <rect x="170" y="14" width="96" height="26" rx="3" fill="var(--ink)"/><text x="218" y="31" font-size="10.5" text-anchor="middle" fill="var(--surface)" font-weight="700">520 nm laser</text>
-      <rect x="494" y="98" width="52" height="44" rx="4" fill="none" stroke="var(--vio)" stroke-width="1.5"/>
-      <path d="M500 98V142M506 98V142M512 98V142M518 98V142M524 98V142M530 98V142M536 98V142M542 98V142" stroke="var(--vio)" stroke-width="1" opacity="0.55"/>
-      <path d="M266 27H300V116H514" fill="none" stroke="#3aa055" stroke-width="3"/>
-      <path d="M508 124H136" fill="none" stroke="var(--fa)" stroke-width="2.5"/>
-      <path d="M290 17L310 37" stroke="var(--muted)" stroke-width="4"/><text x="318" y="24" font-size="10.5" fill="var(--muted)">mirror</text>
-      <path d="M286 106L314 134" stroke="var(--sig)" stroke-width="4"/>
-      <text x="292" y="160" font-size="10.5" text-anchor="end" fill="var(--sig)" font-weight="600">dichroic mirror:</text><text x="292" y="173" font-size="10.5" text-anchor="end" fill="var(--muted)">초록은 반사, 빨강은 통과</text>
-      <ellipse cx="410" cy="120" rx="6" ry="24" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/><text x="410" y="88" font-size="10.5" text-anchor="middle" fill="var(--ink)">lens</text>
-      <text x="355" y="142" font-size="10.5" text-anchor="middle" fill="var(--fa)">빨간 PL</text>
+    <svg data-fig="ch13-s13" viewBox="0 0 780 300" role="img" aria-label="이 그림의 번호는 위 '어떻게'의 1–5와 같다. 장비 구성: 520 nm laser beam이 mirror와 dichroic mirror를 지나 lens로 coil 안의 NV diamond에 간다. diamond 위에는 microwave loop가 있다. 빨간 빛은 lens, dichroic mirror, long-pass filter를 지나 photodiode로 돌아오고 oscilloscope가 읽는다. computer가 microwave generator의 frequency를 바꾸고 oscilloscope를 기록하며, current supply가 axial coil (beam 방향 magnetic field)과 transverse coil (beam을 가로지름)에 전류를 보낸다" style="font-family: var(--sans);">
+      <text x="16" y="20" font-size="11" fill="var(--muted)" text-anchor="start">위에서 본 그림 (눈금 아님)</text>
+      <rect x="170" y="14" width="96" height="26" rx="3" fill="var(--ink)"/><text x="218" y="31" font-size="10.5" fill="var(--surface)" text-anchor="middle" font-weight="700">520 nm laser</text>
+      <path d="M266 27H300V116H508" stroke="#3aa055" stroke-width="3" fill="none"/>
+      <path d="M508 124H136" stroke="var(--fa)" stroke-width="2.5" fill="none"/>
+      <path d="M290 17L310 37" stroke="var(--muted)" stroke-width="4" fill="none"/><text x="318" y="24" font-size="10.5" fill="var(--muted)" text-anchor="start">mirror</text>
+      <path d="M286 106L314 134" stroke="var(--sig)" stroke-width="4" fill="none"/>
+      <text x="292" y="160" font-size="10.5" fill="var(--sig)" text-anchor="end" font-weight="600">dichroic mirror:</text><text x="292" y="173" font-size="10.5" fill="var(--muted)" text-anchor="end">초록은 반사, 빨강은 통과</text>
+      <ellipse cx="410" cy="120" rx="6" ry="24" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/><text x="410" y="88" font-size="10.5" fill="var(--ink)" text-anchor="middle">lens</text>
+      <text x="355" y="142" font-size="10.5" fill="var(--fa)" text-anchor="middle">빨간 PL</text>
+      <rect x="494" y="98" width="52" height="44" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+      <path d="M500 98V142M506 98V142M512 98V142M518 98V142M524 98V142M530 98V142M536 98V142M542 98V142" stroke="var(--ink)" stroke-width="1" fill="none" opacity="0.45"/>
+      <rect x="500" y="70" width="40" height="14" rx="3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="3 2"/>
+      <rect x="500" y="156" width="40" height="14" rx="3" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="3 2"/>
       <path d="M520 109L531 120L520 131L509 120Z" fill="var(--fa)" fill-opacity="0.35" stroke="var(--fa)" stroke-width="1.5"/>
-      <circle cx="520" cy="120" r="15" fill="none" stroke="var(--miss)" stroke-width="2"/>
-      <text x="520" y="84" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="600">NV diamond</text>
-      <text x="520" y="160" font-size="10.5" text-anchor="middle" fill="var(--vio)">coil: beam 방향 magnetic field</text><text x="520" y="173" font-size="10" text-anchor="middle" fill="var(--muted)">(transverse coil: beam을 가로지름)</text>
-      <path d="M531 110L566 76V46H580" fill="none" stroke="var(--miss)" stroke-width="1.5"/><text x="574" y="94" font-size="10" fill="var(--miss)">loop</text>
-      <rect x="580" y="24" width="184" height="44" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="42" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">microwave generator</text><text x="672" y="58" font-size="10" text-anchor="middle" fill="var(--muted)">2.7–3.0 GHz sweep → loop</text>
-      <path d="M546 132H580" fill="none" stroke="var(--vio)" stroke-width="1.5"/>
-      <rect x="580" y="108" width="150" height="44" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="655" y="126" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">current supply</text><text x="655" y="142" font-size="10" text-anchor="middle" fill="var(--muted)">일정 전류 → coil</text>
-      <rect x="204" y="104" width="10" height="40" fill="var(--fa)" fill-opacity="0.45" stroke="var(--fa)"/><text x="209" y="96" font-size="10.5" text-anchor="middle" fill="var(--ink)">long-pass filter</text>
-      <rect x="100" y="104" width="36" height="40" rx="4" fill="var(--fa)" opacity="0.85"/><text x="118" y="128" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">PD</text><text x="118" y="96" font-size="10.5" text-anchor="middle" fill="var(--ink)">photodiode</text>
-      <path d="M118 144V200" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#m13L)"/>
-      <rect x="44" y="200" width="150" height="46" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="119" y="219" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">oscilloscope</text><text x="119" y="235" font-size="10" text-anchor="middle" fill="var(--muted)">빨간 신호 (V)</text>
-      <path d="M194 223H580" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#m13L)"/>
-      <rect x="580" y="200" width="184" height="46" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="219" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">computer</text><text x="672" y="235" font-size="10" text-anchor="middle" fill="var(--muted)">frequency sweep, scope 읽기</text>
-      <path d="M752 200V68" fill="none" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#m13L)"/>
-      <text x="16" y="266" font-size="10.5" fill="var(--muted)">초록: spin을 pumping하는 520 nm 빛 · 빨강: detector로 돌아오는 PL · 주황: microwave · 보라: coil 전류</text>
-    </svg>
+      <text x="520" y="62" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-weight="600">NV diamond</text>
+      <text x="520" y="186" font-size="10.5" fill="var(--ink)" text-anchor="middle">axial coil: beam 방향 B</text>
+      <text x="520" y="199" font-size="10" fill="var(--muted)" text-anchor="middle">transverse coil: beam을 가로지르는 B</text>
+      <circle cx="520" cy="120" r="15" fill="none" stroke="var(--vio)" stroke-width="2"/>
+      <path d="M531 110L566 76V46H580" stroke="var(--vio)" stroke-width="1.6" fill="none"/><text x="572" y="92" font-size="10" fill="var(--vio)" text-anchor="start">loop</text>
+      <rect x="580" y="24" width="184" height="44" rx="6" fill="var(--surface)" stroke="var(--vio)"/>
+      <text x="672" y="42" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">microwave generator</text><text x="672" y="58" font-size="10" fill="var(--vio)" text-anchor="middle">2.7–3.0 GHz sweep → loop</text>
+      <path d="M546 132H580" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+      <rect x="580" y="108" width="150" height="44" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="655" y="126" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">current supply</text><text x="655" y="142" font-size="10" fill="var(--muted)" text-anchor="middle">일정 전류 → coil</text>
+      <rect x="204" y="104" width="10" height="40" fill="var(--fa)" fill-opacity="0.45" stroke="var(--fa)"/><text x="209" y="96" font-size="10.5" fill="var(--ink)" text-anchor="middle">long-pass filter</text>
+      <rect x="100" y="104" width="36" height="40" rx="4" fill="var(--fa)" opacity="0.85"/><text x="118" y="128" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">PD</text><text x="118" y="96" font-size="10.5" fill="var(--ink)" text-anchor="middle">photodiode</text>
+      <g><path d="M118.0 144.0L118.0 209.2" stroke="var(--ink)" stroke-width="1.2" fill="none"/><path d="M118.0 214.0L114.7 206.7L121.3 206.7z" fill="var(--ink)"/></g>
+      <rect x="44" y="214" width="150" height="46" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="119" y="233" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">oscilloscope</text><text x="119" y="249" font-size="10" fill="var(--muted)" text-anchor="middle">빨간 신호 (V)</text>
+      <g><path d="M194.0 237.0L575.2 237.0" stroke="var(--ink)" stroke-width="1.2" fill="none"/><path d="M580.0 237.0L572.7 240.3L572.7 233.7z" fill="var(--ink)"/></g>
+      <rect x="580" y="214" width="184" height="46" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="672" y="233" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">computer</text><text x="672" y="249" font-size="10" fill="var(--muted)" text-anchor="middle">frequency sweep, scope 읽기</text>
+      <g><path d="M752.0 214.0L752.0 72.8" stroke="var(--ink)" stroke-width="1.2" fill="none"/><path d="M752.0 68.0L755.3 75.3L748.7 75.3z" fill="var(--ink)"/></g>
+      <circle cx="84" cy="124" r="8.5" fill="var(--sig)"/><text x="84" y="127.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="30" y="168" font-size="10" fill="var(--fa)" text-anchor="start">빨간 빛만 photodiode로</text>
+      <circle cx="770" cy="46" r="8.5" fill="var(--sig)"/><text x="770" y="49.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <circle cx="484" cy="150" r="8.5" fill="var(--sig)"/><text x="484" y="153.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+      <circle cx="490" cy="76" r="8.5" fill="var(--sig)"/><text x="490" y="79.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+      <circle cx="386" cy="230" r="8.5" fill="var(--sig)"/><text x="386" y="233.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="386" y="256" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-weight="600">Δf → B<tspan font-size="0.75em" dy="3">∥</tspan><tspan dy="-3"> = Δf/2γ</tspan></text>
+      <text x="16" y="290" font-size="10.5" fill="var(--muted)" text-anchor="start">초록 = spin을 pumping하는 520 nm 빛 · 빨강 = detector로 돌아오는 PL · 보라 = microwave · 검정 = coil과 그 전류 (정적 magnetic field B)</text>
+      </svg>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>두 cursor를 바깥 dip으로 끌어 보라: B<sub>∥</sub>를 읽는다.</li><li>안쪽 짝에 놓으면: 더 작은 component (다른 방향).</li></ol></div>
+    <div class="guide"><p class="tag">그림 읽는 법 (REAL DATA)</p><p>이 그림이 보여 주는 것: 이 실험의 실제 ODMR scan과 거기서 magnetic field를 읽는 방법. 검정 = microwave frequency에 따른 측정한 빨간 빛, 회색 = cursor 둘 f<sub>−</sub>, f<sub>+</sub>, 위의 색 눈금 = dip 여덟 개를 함께 맞춘 결과에서 방향마다 선의 자리 (길이 = 맞춘 깊이; NV1 파랑, NV2 빨강, NV3 초록, NV4 주황). badge ①–④ = 아래 "실제 결과" 목록.</p><ol class="try"><li><b>scan</b>: axial 0.25 A (NV1에 가까운 magnetic field: 바깥 짝과 안쪽 짝) 또는 transverse 1 A (beam을 가로지르는 magnetic field: dip 최대 여덟 개).</li><li><b>cursor 끌기</b>: 바깥 dip에 놓으면 B<sub>∥</sub>를 읽는다 (①); 안쪽 짝에 놓으면 더 작은 component (다른 방향).</li></ol></div>
     <div class="ctl"><div class="seg" id="g4"><span>scan</span><button type="button" data-v="a1" aria-pressed="true">axial 0.25 A</button><button type="button" data-v="t2" aria-pressed="false">transverse 1 A</button></div></div>
-    <canvas id="cv4" aria-label="끌 수 있는 frequency cursor 두 개가 있는 실제 ODMR scan"></canvas>
+    <canvas id="cv4" aria-label="끌 수 있는 frequency cursor 두 개와 여덟 dip 맞춤의 선 자리를 알리는 색 눈금이 있는 실제 ODMR scan"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
-    <p class="note"><b>실제 결과.</b> axial coil에 0.25 A를 흘리면 바깥 짝이 2839.5와 2899.0 MHz에 있다 (cursor로 읽음): Δf = 59.5 MHz이므로 B<sub>∥</sub> = 59.5 MHz / 56.05 MHz/mT = 1.06 mT다. 이 실험의 axial coil (감은 수 92, 반지름 12 mm, 길이 12 mm)에 10절의 짧은 coil 공식을 쓰면 중심에서 4.31 mT/A × 0.25 A = 1.08 mT로 가깝다. 두 가지를 알아 두자. 바깥 dip은 깊이가 약 0.1%로 다른 방향의 dip (0.36–0.49%)보다 얕다: loop의 B<sub>mw</sub>가 NV1에 가까워 NV1이 약하게 구동되기 때문이다 (8절). 그래서 cursor 읽기는 1–2 MHz쯤 흔들린다. 그리고 dip 여덟 개를 함께 맞추면 |B| = 1.11 mT이고 coil 축은 NV1에서 약 10° 기울어 있다: 실제 coil 축은 NV1과 정확히 같지 않다.</p>
+    <div class="note"><p><b>실제 결과</b> (번호 = 위 scan의 badge)</p><ol class="plain">
+      <li>axial coil에 0.25 A를 흘리면 바깥 짝이 2839.5와 2899.0 MHz에 있다 (cursor로 읽음): Δf = 59.5 MHz이므로 B<sub>∥</sub> = 59.5 MHz / 56.05 MHz/mT = 1.06 mT다.</li>
+      <li>이 실험의 axial coil (감은 수 92, 반지름 12 mm, 길이 12 mm)에 10절의 짧은 coil 공식을 쓰면 중심에서 4.31 mT/A × 0.25 A = 1.08 mT로 가깝다.</li>
+      <li>바깥 dip은 깊이가 약 0.1%로 다른 방향의 dip (0.36–0.49%)보다 얕다: loop의 B<sub>mw</sub>가 NV1에 가까워 NV1이 약하게 구동되기 때문이다 (8절). 그래서 cursor 읽기는 1–2 MHz쯤 흔들린다.</li>
+      <li>dip 여덟 개를 함께 맞추면 |B| = 1.11 mT이고 coil 축은 NV1에서 약 10° 기울어 있다: 실제 coil 축은 NV1과 정확히 같지 않다.</li>
+    </ol></div>
   </div>
 </section>
 </main>
