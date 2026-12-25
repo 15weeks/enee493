@@ -45,9 +45,42 @@
     <dt>QKD</dt><dd><b>quantum key distribution</b>. Making the shared random key with single photons.</dd>
   </dl></div>
   <div class="eq" data-tex="c = m \oplus k \;\;(\text{Alice}), \qquad m = c \oplus k \;\;(\text{Bob})"></div>
-  <p class="say">In words: Alice sends, Bob receives and Eve (the eavesdropper) listens. m is a message bit, k a key bit and c the bit actually sent (the ciphertext). With a truly random key as long as the message, used once, c tells Eve nothing (Shannon). The whole difficulty moves to sharing k. Copying a classical signal is undetectable; QKD sends k on single photons, and any copying attempt shows up as errors.</p>
+  <div class="say"><p><b>A random key used once makes c tell nothing. The hard part is sharing that key (numbers = badges in the figure below)</b></p><ol class="plain">
+    <li>Alice (the sender) XORs the message bit m with the key bit k and gets the bit she actually sends, c = m ⊕ k (the ciphertext) (left of the figure).</li>
+    <li>Only c travels on the public channel. Eve (the eavesdropper) sees c, but if the key is random, as long as the message and used once, c cannot be told from random bits: Eve learns nothing about m (Shannon) (orange, middle of the figure).</li>
+    <li>Bob (the receiver) XORs once more with the same k and gets m = c ⊕ k back (right of the figure).</li>
+    <li>For that, Alice and Bob must first share k in secret. Copying a classical signal leaves no trace. QKD makes k out of single photons, and any attempt to copy or measure them shows up as errors (blue dashed line at the bottom of the figure; §2–6).</li>
+  </ol></div>
+  <div class="stage mapstage short">
+    <svg data-gen="ch11-otp" viewBox="0 0 780 250" role="img" aria-label="The numbers match items 1–4 of the text above. 1: Alice XORs the message m = 01010100 (the letter T) with the key k = 10110010 and gets c = 11100110. 2: only c travels on the public channel; Eve sees c but cannot tell it from random bits. 3: Bob XORs with the same k and gets m back. 4: the blue dashed line below: k must first be shared secretly, which QKD does with single photons" style="font-family: var(--sans);">
+      <rect x="16" y="34" width="200" height="124" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+      <circle cx="32" cy="54" r="8.5" fill="var(--sig)"/><text x="32" y="57.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="46" y="58" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">Alice: c = m ⊕ k</text>
+      <text x="32" y="86" font-size="12.5" fill="var(--ink)" text-anchor="start" font-family="var(--mono)">m = 01010100 ('T')</text>
+      <text x="32" y="110" font-size="12.5" fill="var(--sig)" text-anchor="start" font-family="var(--mono)">k = 10110010</text>
+      <text x="32" y="134" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)">c = 11100110</text>
+      <path d="M32 121H200" stroke="var(--line)"/>
+      <rect x="564" y="34" width="200" height="124" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+      <circle cx="580" cy="54" r="8.5" fill="var(--sig)"/><text x="580" y="57.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="594" y="58" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">Bob: m = c ⊕ k</text>
+      <text x="580" y="86" font-size="12.5" fill="var(--ink)" text-anchor="start" font-family="var(--mono)">c = 11100110</text>
+      <text x="580" y="110" font-size="12.5" fill="var(--sig)" text-anchor="start" font-family="var(--mono)">k = 10110010</text>
+      <text x="580" y="134" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700" font-family="var(--mono)">m = 01010100 = 'T'</text>
+      <path d="M580 121H748" stroke="var(--line)"/>
+      <path d="M218.0 80.0L553.0 80.0" stroke="var(--ink)" stroke-width="1.8" fill="none"/><path d="M560.0 80.0L553.0 83.2L553.0 76.8z" fill="var(--ink)"/>
+      <text x="389" y="70" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="600">public channel: c = 11100110</text>
+      <path d="M389 84V104" stroke="var(--miss)" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <rect x="279" y="104" width="220" height="62" rx="8" fill="var(--surface)" stroke="var(--miss)" stroke-width="1.5"/>
+      <circle cx="293" cy="120" r="8.5" fill="var(--sig)"/><text x="293" y="123.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="307" y="124" font-size="12" fill="var(--miss)" text-anchor="start" font-weight="700">Eve: sees only c</text>
+      <text x="293" y="143" font-size="10.5" fill="var(--miss)" text-anchor="start">it looks like random bits</text><text x="293" y="158" font-size="10.5" fill="var(--miss)" text-anchor="start">→ learns nothing about m</text>
+      <path d="M116 158V196H664V158" stroke="var(--sig)" stroke-width="1.8" fill="none" stroke-dasharray="6 4"/>
+      <circle cx="150" cy="196" r="8.5" fill="var(--sig)"/><text x="150" y="199.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+      <rect x="164" y="186" width="450" height="20" fill="var(--surface)"/>
+      <text x="389" y="200" font-size="12" fill="var(--sig)" text-anchor="middle" font-weight="700">k must be shared secretly first → QKD (single photons)</text>
+      <text x="389" y="222" font-size="10.5" fill="var(--muted)" text-anchor="middle">copying a classical signal leaves no trace; copying or measuring a photon leaves errors (§2–6)</text>
+      <text x="16" y="244" font-size="10.5" fill="var(--muted)" text-anchor="start">black = message and ciphertext · blue = key k · orange = Eve</text>
+      </svg>
+  </div>
   <div class="calc">
-    <p class="h">EXAMPLE: one character</p>
+    <p class="h">EXAMPLE: one character (the numbers in the figure)</p>
     <div class="eq" data-tex="\text{'T'} = 01010100,\ \ k = 10110010 \;\Rightarrow\; c = 11100110 \;\Rightarrow\; c \oplus k = 01010100 = \text{'T'}"></div>
     <div class="mean"><b>→ Meaning.</b> Every character costs 8 key bits. If one of Bob's key bits differs from Alice's, one bit of the message Bob decodes is flipped. That is why chapter 12 cares about the key's bit error rate.</div>
   </div>
@@ -61,7 +94,7 @@
   <div class="abbr"><p class="tag">ABBREVIATIONS IN THIS SECTION</p><dl>
     <dt>BB84</dt><dd>Bennett and Brassard, 1984.</dd>
     <dt>clock</dt><dd>One time slot in which Alice sends one pulse (one period of the clock signal). This chapter counts time slots as clocks.</dd>
-    <dt>basis</dt><dd>H/V ("+", rectilinear) or D/A ("×", diagonal).</dd>
+    <dt>basis</dt><dd>H/V ("+", rectilinear; also called Z) or D/A ("×", diagonal; X).</dd>
     <dt>sifting</dt><dd>Keeping only the clocks where Bob happened to measure in Alice's basis.</dd>
     <dt>QBER</dt><dd><b>quantum bit error rate</b>: the fraction of sifted bits on which Alice and Bob disagree (chapter 12 calls the same thing BER).</dd>
     <dt>PBS</dt><dd><b>polarizing beam splitter</b>: passes H and reflects V, so its two outputs make an H/V measurement.</dd>
@@ -69,30 +102,76 @@
     <dt>intercept-resend</dt><dd>Eve catches a photon, measures it in a random basis and sends Bob a new photon in the state she found.</dd>
   </dl></div>
   <div class="eq" data-tex="\text{bit } 1:\ H \text{ or } D, \qquad \text{bit } 0:\ V \text{ or } A \quad(\text{this book}), \qquad P(\text{same basis}) = \tfrac12"></div>
-  <p class="say">In words: for every clock Alice picks a random bit and a random basis and sends one photon. Bob picks his basis at random too (in a passive receiver a 50:50 beam splitter picks it for him, as described below). Afterwards Bob announces only his basis for each detection; Alice says which ones matched. Those bits agree (apart from errors); the rest are thrown away. The bits themselves never travel in the open. Many clocks lose their photon or the detector misses it, so Bob speaks only about clocks with a click (detections). Announcing the bases comes too late to help Eve: it happens after the photon has reached Bob, so an Eve who measures and resends had to measure without knowing the basis. And the name of a basis (H/V or D/A) does not tell the bit value (H or V).</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: how close to one half?</p>
-    <div class="eq" data-tex="\text{kept} \sim \text{Binomial}\big(N, \tfrac12\big): \qquad N = 1000 \;\Rightarrow\; \bar n = 500,\quad \sigma = \sqrt{N \cdot \tfrac12 \cdot \tfrac12} = 15.8 \;\Rightarrow\; 50\% \pm 1.6\%"></div>
-    <div class="mean"><b>→ Meaning.</b> Each detection is kept with probability ½, independently of the others, so the number kept is binomial. If 470 or 530 of 1000 detections survive, the run is about 2σ off and worth a look: unequal detector efficiencies, or a basis-choosing beam splitter (below) that is not 50:50. Chapter 12 follows the sifted bits through error estimation and correction.</div>
-  </div>
+  <div class="say"><p><b>Send no bits, announce only bases: keep the clocks measured in the same basis and both have the same bits (numbers = badges in the table below)</b></p><ol class="plain">
+    <li>Alice: for every clock she picks a random bit and a random basis and sends one photon with that polarization (top three rows of the table).</li>
+    <li>Bob: picks a basis at random and measures (rows Bob basis and Bob result). In the other basis the result is a coin flip (§3).</li>
+    <li>Public comparison: for each detection Bob announces only his basis, and Alice says which clocks matched. Only same-basis columns are kept = sifting, about half (green columns; ✓ in the row kept?).</li>
+    <li>In the kept columns Bob's bit = Alice's bit: this is the sifted key (row Bob bit; discarded columns show ·). The bit values are never announced.</li>
+    <li>If Eve intercepts and resends (button): about ¼ of the kept columns are wrong (red columns; orange = Eve's two rows; §5).</li>
+  </ol><ul>
+    <li>Announcing the bases comes too late to help Eve: it happens after the photon has reached Bob, so Eve had to measure without knowing the basis. The name of a basis (H/V or D/A) does not tell the bit value (H or V).</li>
+    <li>Many clocks lose their photon or the detector misses it, so Bob speaks only about clocks with a click (detections). The table shows only clocks with a detection.</li>
+  </ul></div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>New photons: about half the rows are kept (green).</li><li>Kept rows: Bob's bit always equals Alice's.</li><li>Turn on <b>Eve</b> (intercept and resend): some kept rows turn red.</li></ol></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: 16 clocks with a detection (10 on narrow screens), one per column. <b>Top = what Alice chose, middle = what Bob measured, bottom = what is kept after the public comparison.</b> + = H/V basis (blue), × = D/A basis (violet); green column = same basis, kept; red column = kept but wrong; orange rows = Eve. Badges ①–⑤ = the list above.</p><ol class="try"><li><b>New photons</b>: draws new random choices. About half the columns are always green, and in green columns Bob's bit = Alice's bit.</li><li><b>Eve: intercept and resend</b>: adds Eve's basis and resent-photon rows (orange), and some green columns turn red. The 4000-clock simulation in the readout gives QBER ≈ 25%.</li></ol></div>
     <div class="ctl">
       <button type="button" id="b2new">New photons</button>
       <button type="button" id="b2eve" aria-pressed="false">Eve: intercept and resend</button>
     </div>
-    <canvas id="cv2" aria-label="Table of 16 clocks: Alice's bit, basis and polarization, Bob's basis and result, which are kept, and errors"></canvas>
+    <canvas id="cv2" aria-label="The numbers match items 1–5 of the text above. Table of 16 clocks with a detection: 1 Alice's bit, basis and photon sent; 2 Bob's basis and result; 3 the columns kept because the bases match (green); 4 Bob's bit (kept columns only); 5 with Eve on, Eve's basis and resent photon (orange), and kept columns that are wrong (red)"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="say">How Bob's receiver measures: in a passive receiver Bob does not choose a basis himself. A 50:50 beam splitter sends each photon at random into an H/V arm or a D/A arm. Each arm ends in a PBS with one single-photon detector on each output. A PBS only sorts H from V, so the D/A arm has a λ/2 plate in front of its PBS. The four detectors thus stand for H, V, D and A. A λ/2 plate mirrors a linear polarization about its fast axis, so an input at angle φ leaves at 2θ − φ (chapter 4 §3). With the axis at θ = 22.5°, D (45°) leaves as H (0°) and A (−45°) as V (90°): "λ/2 at 22.5° + PBS" is a D/A analyzer, an H/V PBS turned by 45°. W(θ) in the equation below is the matrix that a λ/2 plate with its axis at θ applies to a Jones vector (chapter 4 §3). The state notation |H⟩ = (1, 0)ᵀ, |D⟩ = (1, 1)ᵀ/√2 is explained in §3.</p>
+  <div class="calc">
+    <p class="h">EXAMPLE: how close to one half?</p>
+    <div class="eq" data-tex="\text{kept} \sim \text{Binomial}\big(N, \tfrac12\big): \qquad N = 1000 \;\Rightarrow\; \bar n = 500,\quad \sigma = \sqrt{N \cdot \tfrac12 \cdot \tfrac12} = 15.8 \;\Rightarrow\; 50\% \pm 1.6\%"></div>
+    <div class="mean"><b>→ Meaning.</b> Each detection is kept with probability ½ on its own, so the number kept is binomial. If 470 or 530 of 1000 survive (about 2σ), the run is worth a look: unequal detector efficiencies, or a basis-choosing beam splitter (below) that is not 50:50.</div>
+  </div>
+  <div class="say"><p><b>Bob's passive receiver: a beam splitter picks the basis, and four detectors stand for H, V, D and A (numbers = badges in the figure below)</b></p><ol class="plain">
+    <li>A 50:50 beam splitter sends each photon at random into the H/V arm or the D/A arm: this is Bob's random basis choice (left of the figure).</li>
+    <li>H/V arm: a PBS passes H and reflects V → the H detector and the V detector (upper arm, blue).</li>
+    <li>D/A arm: a PBS only sorts H from V, so a λ/2 plate sits in front of it. A λ/2 plate mirrors a polarization about its fast axis: light entering at angle φ leaves at 2θ − φ (chapter 4 §3). With the axis at θ = 22.5°, D (45°) → H (0°) and A (−45°) → V (90°): the same kind of PBS now sorts D from A (lower arm, violet; equation and figure below).</li>
+    <li>Four detectors = four results (green). If exactly one detector clicks in a clock, its result is used; two or more clicks are discarded (§6).</li>
+  </ol></div>
+  <div class="stage mapstage short">
+    <svg data-gen="ch11-rx" viewBox="0 0 780 300" role="img" aria-label="The numbers match items 1–4 of the text above. 1: Alice's photon goes at random into the H/V arm or the D/A arm at a 50:50 beam splitter: Bob's basis choice. 2: the PBS of the H/V arm passes H and reflects V, to the H and V detectors. 3: in the D/A arm a half-wave plate with its axis at 22.5 degrees turns D into H and A into V, and the same kind of PBS sorts them to the D and A detectors. 4: the four green detectors are the four results" style="font-family: var(--sans);">
+      <path d="M16.0 100.0L105.0 100.0" stroke="var(--ink)" stroke-width="2" fill="none"/><path d="M112.0 100.0L105.0 103.2L105.0 96.8z" fill="var(--ink)"/>
+      <text x="16" y="122" font-size="11" fill="var(--ink)" text-anchor="start">Alice's photon</text><text x="16" y="137" font-size="10.5" fill="var(--muted)" text-anchor="start">(H, V, D or A)</text>
+      <path d="M106 86L134 114" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="100" cy="58" r="8.5" fill="var(--sig)"/><text x="100" y="61.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="112" y="62" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="600">50:50 beam splitter</text><text x="112" y="77" font-size="10.5" fill="var(--muted)" text-anchor="start">picks an arm at random = Bob's basis</text>
+      <path d="M120 100V200H362" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+      <path d="M106 186L134 214" stroke="var(--muted)" stroke-width="4"/>
+      <path d="M134 100H362" stroke="var(--ink)" stroke-width="1.6"/>
+      <text x="240" y="118" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700">H/V arm (+ basis)</text>
+      <rect x="362" y="82" width="36" height="36" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.3"/><path d="M362 118L398 82" stroke="var(--ink)" stroke-width="1.2"/>
+      <circle cx="346" cy="68" r="8.5" fill="var(--sig)"/><text x="346" y="71.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="406" y="72" font-size="10.5" fill="var(--ink)" text-anchor="start">PBS: passes H, reflects V</text>
+      <path d="M398 100H482M380 82V48" stroke="var(--ink)" stroke-width="1.6"/>
+      <path d="M482 86h6a14 14 0 0 1 0 28h-6z" fill="var(--ok)" fill-opacity="0.85" stroke="var(--ok)"/><path d="M366 48v-6a14 14 0 0 1 28 0v6z" fill="var(--ok)" fill-opacity="0.85" stroke="var(--ok)"/>
+      <text x="510" y="104" font-size="13" fill="var(--sig)" text-anchor="start" font-weight="700">H</text><text x="524" y="104" font-size="10.5" fill="var(--muted)" text-anchor="start">detector</text>
+      <text x="402" y="36" font-size="13" fill="var(--sig)" text-anchor="start" font-weight="700">V</text><text x="416" y="36" font-size="10.5" fill="var(--muted)" text-anchor="start">detector</text>
+      <text x="190" y="218" font-size="11.5" fill="var(--vio)" text-anchor="middle" font-weight="700">D/A arm (× basis)</text>
+      <rect x="244" y="178" width="12" height="44" fill="var(--vio)" fill-opacity="0.25" stroke="var(--vio)" stroke-width="1.4"/>
+      <circle cx="204" cy="166" r="8.5" fill="var(--sig)"/><text x="204" y="169.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="250" y="170" font-size="11" fill="var(--vio)" text-anchor="middle" font-weight="700">λ/2, axis 22.5°</text>
+      <text x="309" y="192" font-size="10.5" fill="var(--vio)" text-anchor="middle" font-weight="600">D → H, A → V</text>
+      <rect x="362" y="182" width="36" height="36" fill="var(--wash)" stroke="var(--ink)" stroke-width="1.3"/><path d="M362 182L398 218" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="356" y="240" font-size="10.5" fill="var(--ink)" text-anchor="end">PBS</text>
+      <path d="M398 200H482M380 218V252" stroke="var(--ink)" stroke-width="1.6"/>
+      <path d="M482 186h6a14 14 0 0 1 0 28h-6z" fill="var(--ok)" fill-opacity="0.85" stroke="var(--ok)"/><path d="M366 252v6a14 14 0 0 0 28 0v-6z" fill="var(--ok)" fill-opacity="0.85" stroke="var(--ok)"/>
+      <text x="510" y="204" font-size="13" fill="var(--vio)" text-anchor="start" font-weight="700">D</text><text x="524" y="204" font-size="10.5" fill="var(--muted)" text-anchor="start">detector</text>
+      <text x="402" y="270" font-size="13" fill="var(--vio)" text-anchor="start" font-weight="700">A</text><text x="416" y="270" font-size="10.5" fill="var(--muted)" text-anchor="start">detector</text>
+      <circle cx="586" cy="136" r="8.5" fill="var(--sig)"/><text x="586" y="139.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="600" y="140" font-size="11.5" fill="var(--ok)" text-anchor="start" font-weight="700">four detectors = four results</text>
+      <text x="600" y="158" font-size="10.5" fill="var(--ink)" text-anchor="start">one click in a clock → that result</text><text x="600" y="174" font-size="10.5" fill="var(--ink)" text-anchor="start">two or more clicks → discarded (§6)</text>
+      <text x="16" y="294" font-size="10.5" fill="var(--muted)" text-anchor="start">black line = photon path · thick grey line = mirror · green = single-photon detector · blue = H/V arm · violet = D/A arm</text>
+      </svg>
+  </div>
+  <p class="say">W(θ) in the equation below is the matrix that a λ/2 plate with its axis at θ applies to a Jones vector (chapter 4 §3). The state notation |H⟩ = (1, 0)ᵀ, |D⟩ = (1, 1)ᵀ/√2 is explained in §3.</p>
   <div class="eq" data-tex="\begin{gathered} W_{\lambda/2}(\theta) = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix} \\ W(22.5^\circ)\,\Cv{|D\rangle} = \tfrac{1}{\sqrt2}\begin{pmatrix}1 & 1 \\ 1 & -1\end{pmatrix} \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix} = \Cb{|H\rangle}, \qquad W(22.5^\circ)\,\Cv{|A\rangle} = \Cb{|V\rangle} \end{gathered}"></div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Plate at 0°: D and A each leave 50/50. The PBS alone only sorts H from V.</li><li>Plate at 22.5°: D always leaves by the H port (the D detector), A by the V port (the A detector).</li><li>Plate at 25°: D leaves 5° off H and 0.8% of the D photons reach the A detector: the sin²δ error of a turned frame (§3).</li></ol></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: the D/A arm (③ in the figure above), enlarged. <b>Left = polarization directions seen facing the light</b>: black = the incoming photon, grey dashed = the λ/2 fast axis (angle θ), orange = the outgoing direction (its mirror image about the axis). <b>Right = the share sent to each PBS port</b>: green = right detector, red = wrong detector, grey = an H/V-basis photon (a coin flip in this arm).</p><ol class="try"><li><b>λ/2 plate axis θ</b>: at 22.5° D leaves by the H port (D detector) 100% of the time. At 0° D leaves at −45°, 50/50. At 25° D leaves 5° off H and 0.76% reach the A detector: the sin²δ error of a turned frame (§3).</li><li><b>photon H, V, D, A</b>: picks the incoming state. H or V is always 50/50 in this arm: such clocks are discarded in sifting.</li></ol></div>
     <div class="ctl">
       <label>λ/2 plate axis θ <input type="range" id="iWt" min="0" max="90" step="0.5" value="22.5"><output id="oWt"></output></label>
       <div class="seg" id="gWi"><span>photon</span><button type="button" data-v="H" aria-pressed="false">H</button><button type="button" data-v="V" aria-pressed="false">V</button><button type="button" data-v="D" aria-pressed="true">D</button><button type="button" data-v="A" aria-pressed="false">A</button></div>
     </div>
-    <canvas id="cvW" aria-label="Polarization dial with the input direction, the half-wave plate axis and the mirrored output direction; bars for the two output ports of the polarizing beam splitter"></canvas>
+    <canvas id="cvW" aria-label="The D/A arm of the figure above (item 3), enlarged. Left: the incoming polarization direction (black), the half-wave plate axis (grey dashed) and the outgoing direction mirrored about the axis (orange). Right: bars for the share reaching the two output ports of the polarizing beam splitter (D detector, A detector), green = right detector, red = wrong detector"></canvas>
     <div class="read" id="rW" aria-live="polite"></div>
   </div>
   <p class="key"><b>One line to remember.</b> Random bit + random basis; announce bases, keep matches (~50%); the kept bits are the sifted key. A 50:50 splitter can choose Bob's basis, and λ/2 at 22.5° + PBS measures D/A.</p>
@@ -110,33 +189,55 @@
     <dt>δ</dt><dd>The angle by which Bob's analyzers are turned against Alice's states: a leftover error of their shared reference frame.</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered} P(b \mid a) = |\langle b|a\rangle|^2: \qquad \Cb{|H\rangle = \begin{pmatrix}1\\0\end{pmatrix},\ \ |V\rangle = \begin{pmatrix}0\\1\end{pmatrix}}, \qquad \Cv{|D\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\ \ |A\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}} \\ \text{same basis: } \langle H|H\rangle = (1\ \ 0)\begin{pmatrix}1\\0\end{pmatrix} = 1 \to P = 1, \qquad \langle V|H\rangle = (0\ \ 1)\begin{pmatrix}1\\0\end{pmatrix} = 0 \to P = 0 \\ \text{other basis: } \langle D|H\rangle = \tfrac{1}{\sqrt2}(1\ \ 1)\begin{pmatrix}1\\0\end{pmatrix} = \tfrac{1}{\sqrt2}, \qquad \langle A|H\rangle = \tfrac{1}{\sqrt2}(1\ \ {-1})\begin{pmatrix}1\\0\end{pmatrix} = \tfrac{1}{\sqrt2} \;\to\; P = \tfrac12 \end{gathered}"></div>
-  <p class="say">In words: a state is a column vector (a ket). Written as a row with every entry complex-conjugated it becomes a bra, and bra times ket is one number, the inner product. The probability of a result is the squared magnitude of the inner product between the state that result stands for and the state that was sent. Inside one basis the two states are orthogonal, so the result is certain: H always gives H. Across H/V and D/A every pair overlaps by 1/√2, so every result has probability ½: a measurement in H/V tells nothing about a D/A bit, and the other way round. Two bases with this property are called mutually unbiased. On the Poincaré sphere (chapter 4 §5) the same rule reads P(b | a) = (1 + <b>a</b>·<b>b</b>)/2 for the Stokes vectors <b>a</b> and <b>b</b>, so unbiased bases are perpendicular axes. Angles on the sphere are twice the angles between polarization directions: H and D are 45° apart as directions and 90° apart on the sphere. Every other angle in this chapter (δ, θ, α) is an angle between directions. Circular polarization R/L (|R⟩ = (1, −i)ᵀ/√2, |L⟩ = (1, i)ᵀ/√2, chapter 4 §1) is perpendicular to both H/V and D/A: it is the third mutually unbiased basis of a qubit.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: what the ½ costs and what it buys</p>
-    <div class="eq" data-tex="\begin{gathered} \text{error before sifting} = \underbrace{\tfrac12}_{\text{same basis}} \times 0 + \underbrace{\tfrac12}_{\text{other basis}} \times \tfrac12 = 25\%, \qquad \text{Eve with random bases: also } 25\% \text{ wrong} \\ \text{three bases (H/V, D/A, R/L):}\quad \text{kept} = \tfrac13, \qquad \text{full intercept-resend: QBER} = \underbrace{\tfrac23}_{\text{Eve's basis wrong}} \times \tfrac12 = 33.3\% \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Without the basis announcement Bob's bits would be 25% wrong, so sifting is not optional. The same ½ × ½ works against Eve. Guessing bases, she reads 25% of the bits wrong. And the chance ½ that she picks the wrong basis × the chance ½ that Bob then reads that photon wrong = Bob's 25% error: that is where the 25% of intercept-resend comes from (§5). With one basis only, Eve could measure in it, learn every bit and resend it perfectly; two orthogonal states can even be copied (§4). With three unbiased bases (the six-state protocol, Bruß 1998) only ⅓ of the clocks survive sifting, but Eve's basis is wrong ⅔ of the time and full intercept-resend leaves 33.3% errors instead of 25%: eavesdropping becomes harder still.</div>
-  </div>
+  <div class="say"><p><b>In the same basis the result is certain, in the other basis it is a coin flip: H/V and D/A are mutually unbiased (numbers = badges in the figure below)</b></p><ol class="plain">
+    <li>Probability = |⟨b|a⟩|²: write the state of result b as a complex-conjugated row (the bra), multiply by the column (the ket) of the state a that was sent, and square (equation above; the cells of the table on the left).</li>
+    <li>The two states of one basis are orthogonal → P = 1 or 0: the result is certain; H always gives H (green 1 and 0 in the table; the same point or opposite points on the sphere).</li>
+    <li>Across the bases every pair overlaps by 1/√2 → P = ½: a measurement in H/V tells nothing about a D/A bit, and the other way round. Two such bases are mutually unbiased (grey ½ in the table; 90° apart on the sphere).</li>
+    <li>On the Poincaré sphere (chapter 4 §5) P = (1 + cos (angle on the sphere))/2: unbiased bases = perpendicular axes. An angle on the sphere = twice the angle between polarization directions (H and D: 45° as directions, 90° on the sphere). Every other angle in this chapter (δ, θ, α) is an angle between directions (sphere on the right and the formula under it).</li>
+    <li>Circular polarization R/L (|R⟩ = (1, −i)ᵀ/√2, |L⟩ = (1, i)ᵀ/√2, chapter 4 §1) is perpendicular to both H/V and D/A: the third mutually unbiased basis of a qubit (button bases 3).</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Press ▶: the table fills cell by cell, and the text under the figure shows the row-times-column arithmetic and the two points on the sphere.</li><li>Click any cell. Same basis: the two points are equal or opposite on the sphere, so P = 1 or 0. Other basis: they are 90° apart, so P = ½.</li><li>Switch to three bases: R/L joins, every cell outside the diagonal blocks is still ½, and the readout shows ⅓ kept and 33.3% for intercept-resend.</li></ol></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>left = the probability table</b> (rows = state Alice sends, columns = Bob's result, cell = |⟨result|sent⟩|²), <b>right = the two states of the selected cell (black outline) on the Poincaré sphere</b> (black = state sent, colour = result). Blue = H/V, violet = D/A, orange = R/L; green cell = certain result, grey cell = coin flip. Badges ①–⑤ = the list above.</p><ol class="try"><li><b>Click a cell</b>: its row-times-column arithmetic appears in the readout, and the two points with the angle between them on the sphere. Same basis: 0° or 180°; other basis: 90°.</li><li><b>▶ Fill the table</b>: clears the table and fills it again cell by cell.</li><li><b>bases 3</b>: R/L rows and columns join. Every cell outside the diagonal blocks is still ½, and the readout shows ⅓ kept and 33.3% for intercept-resend.</li></ol></div>
     <div class="ctl">
       <div class="seg" id="gUb"><span>bases</span><button type="button" data-v="2" aria-pressed="true">2 (BB84)</button><button type="button" data-v="3" aria-pressed="false">3 (six-state)</button></div>
       <button type="button" id="bUplay" aria-pressed="false">▶ Fill the table</button>
     </div>
-    <canvas id="cvU" aria-label="Probability table: rows are the states Alice sends, columns the results Bob can get in each basis, each cell the squared inner product; beside it the Poincaré sphere with the two states of the selected cell"></canvas>
+    <canvas id="cvU" aria-label="The numbers match items 1–5 of the text above. Left: probability table, rows are the states Alice sends, columns Bob's results, each cell the squared inner product (1); same-basis cells are 1 or 0 (2), cross-basis cells are all ½ (3). Right: the Poincaré sphere with the two states of the selected cell and P = (1 + cos angle)/2 (4), and the R/L axis (5)"></canvas>
     <div class="read" id="rU" aria-live="polite"></div>
   </div>
-  <p class="say">The bases only work if Alice and Bob agree on what "H" and "D" mean: they need a shared polarization reference frame. A fiber turns polarization in a way nobody knows in advance (bends, twists and temperature act as random waveplates), so before a key is sent Alice sends known reference states and Bob turns his analyzers until they match: he minimizes the V detector while she sends H, and the A detector while she sends D. Two non-orthogonal reference states are needed. Fixing H alone fixes only the H/V axis of the Poincaré sphere, and a rotation about that axis would still turn D into R. Any leftover turn δ of Bob's frame sends a fraction sin²δ of the same-basis photons to the wrong detector: a bit error that is there even without Eve.</p>
-  <div class="eq" data-tex="\text{Bob's frame turned by } \delta:\quad P(\text{wrong detector} \mid \text{same basis}) = \sin^2\delta, \qquad P(\text{D or A} \mid \text{H sent}) = \tfrac12\,(1 \mp \sin 2\delta)"></div>
+  <div class="calc">
+    <p class="h">EXAMPLE: what the ½ costs and what it buys</p>
+    <div class="eq" data-tex="\begin{gathered} \text{error before sifting} = \underbrace{\tfrac12}_{\text{same basis}} \times 0 + \underbrace{\tfrac12}_{\text{other basis}} \times \tfrac12 = 25\%, \qquad \text{Eve with random bases: also } 25\% \text{ wrong} \\ \text{three bases (H/V, D/A, R/L):}\quad \text{kept} = \tfrac13, \qquad \text{full intercept-resend: QBER} = \underbrace{\tfrac23}_{\text{Eve's basis wrong}} \times \tfrac12 = 33.3\% \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>Without the basis announcement Bob's bits would be 25% wrong: sifting is not optional.</li>
+      <li>The same ½ × ½ works against Eve: the chance ½ that she picks the wrong basis × the chance ½ that Bob then reads that photon wrong = Bob's 25% error. That is where the 25% of intercept-resend comes from (§5).</li>
+      <li>With one basis only, Eve could measure in it, learn every bit and resend it perfectly. Two orthogonal states can even be copied (§4).</li>
+      <li>Three unbiased bases (the six-state protocol, Bruß 1998): only ⅓ of the clocks survive sifting, but Eve's basis is wrong ⅔ of the time and the error is 33.3% instead of 25%: eavesdropping becomes harder still.</li>
+    </ul></div>
+  </div>
+  <div class="say"><p><b>Two bases only work if both agree on what "H" and "D" mean: a shared polarization reference frame (numbers = badges in the figure below)</b></p><ol class="plain">
+    <li>A fiber turns polarization in a way nobody knows in advance (bends, twists and temperature act as random waveplates). So Bob's frame can be turned by an angle δ against Alice's (horizontal axis on the right; the slider).</li>
+    <li>Alignment 1: before a key is sent, while Alice sends H, Bob turns his analyzers until the V detector is at its minimum (the H row, V column of the table on the left).</li>
+    <li>Alignment 2: while Alice sends D he sets the A detector to its minimum (the D row, A column). Two non-orthogonal reference states are needed: fixing H alone fixes only the H/V axis of the Poincaré sphere, and a rotation about that axis could still turn D into R.</li>
+    <li>A leftover turn δ sends a fraction sin²δ of the same-basis photons to the wrong detector: a bit error that is there even without Eve (red cells in the table; the curve on the right). The cross-basis cells split unevenly, ½(1 ∓ sin 2δ), but such clocks are discarded in sifting (grey cells).</li>
+    <li>At about 19° this error alone reaches the 11% security limit (red dashed line on the right; example below).</li>
+  </ol></div>
+  <div class="eq" data-tex="\begin{gathered} \text{Bob's frame turned by } \delta: \\ P(\text{wrong detector} \mid \text{same basis}) = \sin^2\delta, \qquad P(\text{D or A} \mid \text{H sent}) = \tfrac12\,(1 \mp \sin 2\delta) \end{gathered}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: a passive receiver whose frame is turned by δ (model). <b>Left = state sent (row) × Bob's detector (column)</b>, cell = the chance ½ that the splitter sends the photon to that arm × the chance of that result in the arm (each row adds to 100%). Bold boxes = same basis (kept): green = right, red = error; grey = other basis (discarded). <b>Right = the same-basis error sin²δ</b> (black curve) and the 11% security limit (red dashed). Badges ①–⑤ = the list above.</p><ol class="try"><li><b>frame turned by δ</b>: at 0° the red cells are 0% and every grey cell is 25%. At 10° the red cells hold 1.5% (3.0% of that basis) and the grey cells split into 16.4% and 33.6%. From 19.5° on, the dot on the right sits above the red dashed line (sin²δ = 11% at 19.4°).</li></ol></div>
+    <div class="ctl"><label>frame turned by δ <input type="range" id="i7d" min="0" max="25" step="0.5" value="10"><output id="o7d"></output></label></div>
+    <canvas id="cv7" aria-label="The numbers match items 1–5 of the text above. Left: model table of sent versus detected polarization for a passive receiver whose frame is turned by delta; the H row, V column (2) and the D row, A column (3) that Bob minimizes when aligning, and the red same-basis error cells (4). Right: the same-basis error sine squared delta versus delta (1), with the 11 percent security limit (5)"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
   <div class="calc">
     <p class="h">EXAMPLE: how well must the frames be aligned?</p>
     <div class="eq" data-tex="\delta = 5^\circ:\ \sin^2 5^\circ = 0.76\%, \qquad \delta = 10^\circ:\ \sin^2 10^\circ = 3.0\%, \qquad \sin^2\delta = 11\% \;\Rightarrow\; \delta = 19.4^\circ"></div>
-    <div class="mean"><b>→ Meaning.</b> The error grows with the square of the angle: a few degrees cost less than 1%, 10° costs 3%, and about 19° alone would reach 11%. 11% is the security limit of BB84: above it, nothing of the key stays secret after error correction and privacy amplification (the step that erases what Eve knows; derived in chapter 12 §8–9). Alice and Bob cannot tell alignment errors from Eve's, so they must count them as Eve's: a poor alignment eats into the margin below the limit. In the other basis a frame turned by 5° splits the photons 41.3% to 58.7% instead of 50:50; those clocks are discarded in sifting anyway.</div>
-  </div>
-  <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Each cell = the chance ½ that the splitter sends the photon to that arm × the chance of that result in the arm. δ = 0: in the same-basis arm each row is 50% right and 0% wrong; every cell of the other-basis arm is 25%.</li><li>δ = 10°: 1.5% of each row lands on the wrong detector of the same basis (3.0% of that basis), and the cross-basis cells split unevenly.</li><li>Right panel: the same-basis error sin²δ against δ, with the 11% limit.</li></ol></div>
-    <div class="ctl"><label>frame turned by δ <input type="range" id="i7d" min="0" max="25" step="0.5" value="10"><output id="o7d"></output></label></div>
-    <canvas id="cv7" aria-label="Model table of sent versus detected polarization for a passive receiver whose frame is turned by delta, and the same-basis error sine squared delta versus delta"></canvas>
-    <div class="read" id="r7" aria-live="polite"></div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>The error grows with the square of the angle: a few degrees cost less than 1%, 10° costs 3%, and about 19° alone reaches 11%.</li>
+      <li>11% is the security limit of BB84: above it, nothing of the key stays secret after error correction and privacy amplification (the step that erases what Eve knows; derived in chapter 12 §8–9).</li>
+      <li>Alice and Bob cannot tell alignment errors from Eve's, so they must count them as Eve's: a poor alignment eats into the margin below the limit.</li>
+      <li>In the other basis a frame turned by 5° splits the photons 41.3% to 58.7% instead of 50:50; those clocks are discarded in sifting anyway.</li>
+    </ul></div>
   </div>
   <p class="key"><b>One line to remember.</b> P = |⟨b|a⟩|². H/V and D/A are mutually unbiased (every cross-basis probability is ½), so a wrong-basis result is a coin flip, for Bob and for Eve alike. Both sides must share a reference frame: a leftover turn δ costs sin²δ errors.</p>
 </section>
@@ -155,43 +256,64 @@
     <dt>fidelity</dt><dd>F = |⟨wanted|made⟩|²: the probability that what a machine made passes a test for what was wanted (chapter 4 §10; computed step by step below).</dd>
   </dl></div>
   <div class="eq" data-tex="\begin{gathered} \text{copier: } \hat U\big(|\psi\rangle_1 \otimes |e\rangle_2\big) = |\psi\rangle_1 \otimes |\psi\rangle_2 \quad \text{for every } |\psi\rangle \\ \text{linear: } \hat U\big[(c_1|\psi_1\rangle + c_2|\psi_2\rangle) \otimes |e\rangle\big] = c_1\,\hat U|\psi_1, e\rangle + c_2\,\hat U|\psi_2, e\rangle \end{gathered}"></div>
-  <p class="say">In words: a copier takes the photon |ψ⟩ and a second photon |e⟩ and returns the original and a copy, for every |ψ⟩. With a copy Eve could store it, measure it in the right basis after the bases are announced, and learn every bit, just as anyone can split and measure bright classical light (chapter 4 §10). Quantum mechanics allows only unitary matrices as operations, and a matrix is linear: it acts on a sum term by term (second line). Linearity alone already breaks the copier.</p>
+  <div class="say"><p><b>With a copier Eve would learn every bit unseen. Quantum operations are linear, so no such machine exists</b></p><ul>
+    <li>Copier = a machine that takes an unknown photon |ψ⟩ and a blank photon |e⟩ and returns the original and a copy |ψ⟩|ψ⟩, for every |ψ⟩ (first line above).</li>
+    <li>Eve would store the copy, measure it in the right basis after the bases are announced and learn every bit, while the original reaches Bob untouched. Anyone can split and measure bright classical light this way (chapter 4 §10).</li>
+    <li>Quantum mechanics allows only unitary matrices as operations, and a matrix is linear: it acts on a sum term by term (second line). Linearity alone already breaks the copier: the example and the step figure below, then the general proof.</li>
+  </ul></div>
   <div class="calc">
     <p class="h">EXAMPLE: a machine that copies H and V</p>
     <div class="eq" data-tex="\begin{gathered} H \otimes e = \begin{pmatrix}1\\0\end{pmatrix} \otimes \begin{pmatrix}r\\s\end{pmatrix} = \begin{pmatrix}r\\s\\0\\0\end{pmatrix} \to \begin{pmatrix}1\\0\\0\\0\end{pmatrix} = HH, \qquad V \otimes e = \begin{pmatrix}0\\0\\r\\s\end{pmatrix} \to \begin{pmatrix}0\\0\\0\\1\end{pmatrix} = VV \\ D \otimes e = \tfrac{1}{\sqrt2}(H + V) \otimes e \;\xrightarrow{\ \text{linear}\ }\; \Co{\tfrac{1}{\sqrt2}(HH + VV) = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\\0\\1\end{pmatrix}} \;\neq\; \Cb{D \otimes D = \tfrac12\begin{pmatrix}1\\1\\1\\1\end{pmatrix}} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The machine copies H and V perfectly but turns D into (HH + VV)/√2, the entangled Bell state φ⁺ of chapter 10 §1, not two D photons. Rewritten in the D/A basis it is (DD + AA)/√2: two D's or two A's at random. As a copy of D it passes only half the time: the fidelity is F = |⟨DD|out⟩|² = 0.500. For A it is worse: the output (HH − VV)/√2 = (DA + AD)/√2 never contains AA, so F = 0. The next example computes both numbers step by step.</div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>The machine copies H and V perfectly but turns D into (HH + VV)/√2, the entangled Bell state φ⁺ of chapter 10 §1, not two D photons.</li>
+      <li>Rewritten in the D/A basis it is (DD + AA)/√2: two D's or two A's at random → a test for "two D's" passes only half the time: fidelity F = |⟨DD|out⟩|² = 0.500.</li>
+      <li>For A it is worse: the output (HH − VV)/√2 = (DA + AD)/√2 never contains AA, so F = 0. The next example computes both numbers.</li>
+    </ul></div>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE: the copier's fidelity, step by step</p>
     <div class="eq" data-tex="\begin{gathered} \text{D in:}\quad \Cb{\langle DD| = \tfrac12\,(1\ \ 1\ \ 1\ \ 1)}, \qquad \Co{|\text{out}\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\\0\\1\end{pmatrix}} \\ \langle DD|\text{out}\rangle = \tfrac12 \cdot \tfrac{1}{\sqrt2}\,(\Cb{1}\cdot\Co{1} + \Cb{1}\cdot 0 + \Cb{1}\cdot 0 + \Cb{1}\cdot\Co{1}) = \tfrac{2}{2\sqrt2} = \tfrac{1}{\sqrt2} = 0.707 \;\Rightarrow\; F = 0.707^2 = 0.500 \\ \text{A in:}\quad \langle AA| = \tfrac12\,(1\ \ {-1}\ \ {-1}\ \ 1), \qquad |\text{out}\rangle = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\0\\0\\-1\end{pmatrix} \;\Rightarrow\; \langle AA|\text{out}\rangle = \tfrac{1}{2\sqrt2}\,(1 + 0 + 0 - 1) = 0 \;\Rightarrow\; F = 0 \\ \text{any angle } \theta:\quad \langle\psi\psi| = (\cos^2\theta\ \ \cos\theta\sin\theta\ \ \sin\theta\cos\theta\ \ \sin^2\theta),\ \ |\text{out}\rangle = \begin{pmatrix}\cos\theta\\0\\0\\\sin\theta\end{pmatrix} \;\Rightarrow\; F(\theta) = (\cos^3\theta + \sin^3\theta)^2 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> The fidelity is computed exactly like a probability in chapter 4 §10, only with four entries instead of two: the amplitudes of HH, HV, VH and VV, in that order (chapter 10 §1). Step 1: write the wanted state as a row and complex-conjugate every entry (here all entries are real, so nothing changes). Step 2: multiply it entry by entry with the column of what the machine made, and add. Step 3: square the magnitude. For D only the HH and VV entries meet, which gives 1/√2 and F = ½: a test for "two D photons" passes half the time. For A the HH and VV terms cancel, so the test never passes. The figure below draws F(θ) for every input angle: 1 only at H (0°) and V (90°), ½ at D (45°), 0 at A (135°).</div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>The fidelity is computed exactly like a probability in chapter 4 §10, only with four entries instead of two: the amplitudes of HH, HV, VH and VV, in that order (chapter 10 §1).</li>
+      <li>The recipe: write the wanted state as a row and complex-conjugate every entry (here all are real, so nothing changes) → multiply entry by entry with the column the machine made, and add → square the magnitude.</li>
+      <li>For D only the HH and VV entries meet, giving 1/√2 → F = ½. For A the HH and VV terms cancel → F = 0.</li>
+      <li>The figure below draws F(θ) for every input angle: 1 only at H (0°) and V (90°), ½ at D (45°), 0 at A (135°).</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">HOW THE ARGUMENT IS BUILT (step through it)</p><ol class="try"><li>Step through 1 → 5; the text under the figure explains each step with numbers.</li><li>In step 4 move θ: the orange bars (what the machine makes) match the blue bars (two true copies) only at 0°, 90° and 180°.</li><li>Step 5: Eve puts this machine in the channel between Alice and Bob. Read Bob's error in each basis and what Eve learns.</li></ol></div>
+    <div class="guide"><p class="tag">HOW THE FIGURE IS BUILT (step through it)</p><p>What the figure shows: what comes out when other states are fed to a machine Û built to copy H and V perfectly. <b>Left = the machine and the amplitude bars of its output</b> (HH, HV, VH, VV): orange = what the machine actually makes, blue = two true copies ψ⊗ψ. <b>Right = fidelity</b>: black = the probability that both photons together pass a test for ψ⊗ψ, grey dashed = each photon passing alone. Each step button changes the input once, and the top line of the figure names the step.</p><ol class="try"><li><b>1 copy H</b>: orange = blue = HH. Fidelity 1 (point H on the right).</li><li><b>2 copy V</b>: orange = blue = VV. Also 1 (point V).</li><li><b>3 feed D</b>: orange is 0.71 only at HH and VV, blue is 0.50 at all four → fidelity 0.500 (point D).</li><li><b>4 any angle</b>: the <b>input angle θ</b> slider, shown only in this step, turns the input. The F(θ) curve is drawn on the right; orange and blue agree only at 0°, 90° and 180°.</li><li><b>5 Eve uses it</b>: Eve puts the machine in the channel and keeps photon 2. Table on the left = Bob's error for each state sent; bars on the right = Bob's error (red) and what Eve learns (orange) per basis.</li></ol></div>
     <div class="ctl">
-      <div class="seg" id="gKstep"><span>step</span><button type="button" data-v="1" aria-pressed="false">1 copy H</button><button type="button" data-v="2" aria-pressed="false">2 copy V</button><button type="button" data-v="3" aria-pressed="false">3 feed D</button><button type="button" data-v="4" aria-pressed="true">4 any angle</button><button type="button" data-v="5" aria-pressed="false">5 Eve uses it</button></div>
-      <label>input angle θ <input type="range" id="iKt" min="0" max="180" step="1" value="45"><output id="oKt"></output></label>
+      <div class="seg" id="gKstep"><span>step</span><button type="button" data-v="1" aria-pressed="true">1 copy H</button><button type="button" data-v="2" aria-pressed="false">2 copy V</button><button type="button" data-v="3" aria-pressed="false">3 feed D</button><button type="button" data-v="4" aria-pressed="false">4 any angle</button><button type="button" data-v="5" aria-pressed="false">5 Eve uses it</button></div>
+      <label id="lKt" style="display:none">input angle θ <input type="range" id="iKt" min="0" max="180" step="1" value="45"><output id="oKt"></output></label>
     </div>
-    <canvas id="cvK" aria-label="The H/V copier: amplitudes of HH, HV, VH and VV that the machine makes next to those of two true copies, the fidelity versus input angle, and Bob's error per basis when Eve uses the machine"></canvas>
+    <canvas id="cvK" aria-label="The H/V copier step by step. Left: the machine U (input psi and a blank photon e, output photons 1 and 2) and the HH, HV, VH, VV amplitudes it makes (orange) next to those of two true copies (blue). Right: fidelity versus input angle (black). Step 5: when Eve uses the machine, Bob's error for each state sent, and per basis Bob's error (red) and what Eve learns (orange)"></canvas>
     <div class="read" id="rK" aria-live="polite"></div>
   </div>
-  <p class="say">In words: the example is not the fault of one design. Suppose any machine copies two states ψ and φ. Write both copy equations and take their inner product: the bra of the first (⟨ψ, e|Û†) times the second. On the left, Û†Û = 1 drops out and ⟨e|e⟩ = 1, leaving ⟨ψ|φ⟩. On the right the two copies give ⟨ψ|φ⟩ twice. So the overlap x = ⟨ψ|φ⟩ must equal its own square, and x = x² has only two solutions: x = 0 (orthogonal states) or x = 1 (the same state). In pictures: a unitary is a rotation of the state space, so it keeps the angle between two states, while copying would square their overlap and pull them apart (H and D: from 45° to 60°).</p>
+  <div class="say"><p><b>Any machine: a unitary keeps the overlap, copying would have to square it (numbers = badges in the figure below)</b></p><ol class="plain">
+    <li>Suppose a machine copies two states ψ and φ: Û|ψ, e⟩ = |ψ, ψ⟩ and Û|φ, e⟩ = |φ, φ⟩ (first line of the equation below).</li>
+    <li>Take the inner product of the two equations: the bra of the first (⟨ψ, e|Û†) times the second. On the left Û†Û = 1 drops out and ⟨e|e⟩ = 1, leaving x = ⟨ψ|φ⟩: a unitary keeps the overlap (orange line y = x on the right; orange angle on the left).</li>
+    <li>On the right the two copies give ⟨ψ|φ⟩ twice: x² (blue curve y = x²; blue angle, 45° → 60° for H and D).</li>
+    <li>The two must be equal, so x = x² → only x = 0 (orthogonal states) or x = 1 (the same state) (the two green circles). Every pair in between leaves a red gap x − x² &gt; 0 and cannot be copied.</li>
+  </ol></div>
   <div class="eq" data-tex="\begin{gathered} \hat U|\psi, e\rangle = |\psi, \psi\rangle, \qquad \hat U|\varphi, e\rangle = |\varphi, \varphi\rangle \\ \langle\psi, e|\,\hat U^\dagger \hat U\,|\varphi, e\rangle = \langle\psi, \psi|\varphi, \varphi\rangle \;\Rightarrow\; \Co{\langle\psi|\varphi\rangle\,\langle e|e\rangle} = \Cb{\langle\psi|\varphi\rangle\,\langle\psi|\varphi\rangle} \;\Rightarrow\; \Co{x} = \Cb{x^2} \;\Rightarrow\; x = 0 \ \text{or}\ x = 1 \end{gathered}"></div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move the angle between ψ and φ: the orange dot (what any unitary gives) and the blue dot (what two copies need) meet only at 0° and 90°.</li><li>H and D (45°): the overlap is 0.707 before; copies would need 0.500, an angle of 60°.</li><li>Press ▶ to sweep the angle and watch the gap open and close.</li></ol></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>left = two state vectors ψ, φ and the angle between them</b> (orange = the angle that survives any unitary, blue dashed = the angle two copies would need). <b>Right = overlap after versus overlap before, x</b>: orange line y = x (unitary), blue curve y = x² (copies), red bar = the gap, green circles = the two copyable cases. Angles are between Jones vectors (half the angle on the Poincaré sphere). Badges ②–④ = the list above.</p><ol class="try"><li><b>angle between ψ and φ</b>: the two dots on the right (orange, blue) meet only at 0° and 90°.</li><li><b>pair: same / H and D / H and V</b>: jumps to 0° (x = 1), 45° (0.707 versus 0.500, angles 45° versus 60°) or 90° (x = 0).</li><li><b>▶ Sweep</b>: moves the angle between 0° and 90° and shows the red gap opening and closing.</li></ol></div>
     <div class="ctl">
       <label>angle between ψ and φ <input type="range" id="iPd" min="0" max="90" step="0.5" value="45"><output id="oPd"></output></label>
       <div class="seg" id="gPd"><span>pair</span><button type="button" data-v="0" aria-pressed="false">same</button><button type="button" data-v="45" aria-pressed="true">H and D</button><button type="button" data-v="90" aria-pressed="false">H and V</button></div>
       <button type="button" id="bPplay" aria-pressed="false">▶ Sweep</button>
     </div>
-    <canvas id="cvP" aria-label="Two state vectors at an angle, the angle any unitary keeps and the larger angle two copies would need; overlap after versus overlap before with the line y equals x and the curve y equals x squared"></canvas>
+    <canvas id="cvP" aria-label="The numbers match items 2–4 of the text above. Left: two state vectors at an angle, the angle any unitary keeps (orange) and the larger angle two copies would need (blue). Right: overlap after versus overlap before, the line y equals x (2, orange) and the curve y equals x squared (3, blue), meeting only at x = 0 and x = 1 (4, green circles)"></canvas>
     <div class="read" id="rP" aria-live="polite"></div>
-    <p class="note">Angles are between Jones vectors (half the angle on the Poincaré sphere).</p>
   </div>
   <div class="calc">
     <p class="h">EXAMPLE: Eve builds the H/V copier anyway</p>
     <div class="eq" data-tex="\begin{gathered} \text{H, V sent: Bob's photon untouched} \to 0\%, \qquad \text{D, A sent: Bob's D/A result is 50/50 (example above)} \to 50\% \\ \text{QBER} = \tfrac12 \times 0 + \tfrac12 \times \tfrac12 = 25\%, \qquad I_{AE} = \tfrac12 \times 1 + \tfrac12 \times 0 = 0.5 \text{ bit per sifted bit} \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> H and V alone are orthogonal, so they can be copied: a protocol with one basis would be open to a silent copier. That is why BB84 needs the second, unbiased basis (Question 1 in §7). With it, this copier leaves Bob 25% errors and gives Eve all of the H/V bits and nothing about the D/A bits. I<sub>AE</sub> is what Eve knows about one of Alice's bits (1 bit = everything, 0 = a coin flip). The numbers are the same as for full intercept-resend (QBER 25%, I<sub>AE</sub> = 0.5 bit). Every copying attempt leaves errors, and what Eve learns is tied to the error rate: this trade-off is the basis of QKD. Machines that make imperfect copies do exist: better machines and their limits are the subject of chapter 12 §8.</div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>H and V alone are orthogonal, so they can be copied: a protocol with one basis would be open to a silent copier. That is why BB84 needs the second, unbiased basis (Question 1 in §7).</li>
+      <li>With two bases this copier leaves Bob 25% errors and gives Eve all of the H/V bits and nothing about the D/A bits (step 5 of the figure). I<sub>AE</sub> is what Eve knows about one of Alice's bits (1 bit = everything, 0 = a coin flip). The numbers are the same as for full intercept-resend.</li>
+      <li>Every copying attempt leaves errors, and what Eve learns is tied to the error rate: this trade-off is the basis of QKD. Better machines that make imperfect copies, and their limits, are the subject of chapter 12 §8.</li>
+    </ul></div>
   </div>
   <p class="key"><b>One line to remember.</b> A unitary keeps overlaps; a copier would square them (x = x²), so only identical or orthogonal states can be copied. One basis could be copied, two unbiased bases cannot: Eve must disturb, and leaves errors.</p>
 </section>
@@ -205,19 +327,60 @@
     <dt>α</dt><dd>The polarizer's transmission axis (H = 0°). A photon with linear polarization at angle φ passes with probability cos²(φ − α) (Malus's law) and then leaves polarized at α.</dd>
   </dl></div>
   <div class="eq" data-tex="\text{QBER}_{\text{Eve}} = f \times \underbrace{\tfrac12}_{\text{wrong basis}} \times \underbrace{\tfrac12}_{\text{Bob then wrong}} = \frac{f}{4}"></div>
-  <p class="say">In words: Eve must measure, because she cannot copy (§4). Half the time she picks the wrong basis, destroys Alice's state and resends the wrong one; Bob, in Alice's basis, then gets a random answer, wrong half the time. If she does this to a fraction f of the photons, she adds f/4 to the error rate. Alice and Bob compare a sample of their key (chapter 12) and abort if the error is too high. There are two lines. The course program's alarm at 13% sits roughly halfway between the normal 2% error and the 26% of a full intercept, so it catches an Eve who intercepts everything. To stop an Eve who intercepts only part of the photons, or a cleverer one, the QBER must stay below the 11% security limit (§3) before the key can be used.</p>
+  <div class="say"><p><b>Eve cannot copy (§4), so she must measure. Half of the photons she measured in the wrong basis become errors for Bob (numbers = badges in the two figures below)</b></p><ol class="plain">
+    <li>If Eve picks the right basis (probability ½), she gets Alice's state and resends the same state: Bob is right (upper branch of the figure).</li>
+    <li>If she picks the wrong basis (½), she resends a state of the wrong basis (for example D or A instead of H) (lower branch).</li>
+    <li>Bob keeps only the clocks he measured in Alice's basis (sifting). D or A measured in the + basis is a coin flip, wrong half the time: ½ × ½ = ¼ = 25% (red box).</li>
+    <li>If she intercepts only a fraction f of the photons, she adds f/4 to the error rate (black line on the left of the figure below).</li>
+    <li>Alice and Bob compare a sample of the key (chapter 12) and abort if the error is high. Security limit 11% (§3): above it the key cannot be used, and Eve's errors alone pass it once f &gt; 0.44 (red dashed). The course program's 13% alarm: roughly halfway between the normal 2% error and the 26% of a full intercept (grey dotted; chapter 12 §2).</li>
+  </ol></div>
+  <div class="stage mapstage short">
+    <svg data-gen="ch11-ir" viewBox="0 0 780 290" role="img" aria-label="The numbers match items 1–3 of the text above. Eve intercepts a photon that Alice sent as H (bit 1). 1: if Eve picks the + basis (½) she gets H, resends H and Bob is right. 2: if she picks the × basis (½) she resends D or A. 3: Bob measures in + and gets H or V half and half, so he is wrong with probability ½ × ½ = ¼ = 25%" style="font-family: var(--sans);">
+      <text x="12" y="20" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="600">Eve intercepts a photon Alice sent as H (bit 1) · Bob uses Alice's + basis (a clock kept by sifting)</text>
+      <rect x="12" y="116" width="120" height="56" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="72" y="139" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">Alice</text><text x="72" y="158" font-size="11" fill="var(--ink)" text-anchor="middle">sends H (bit 1)</text>
+      <path d="M132.0 134.0L190.6 84.5" stroke="var(--muted)" stroke-width="1.6" fill="none"/><path d="M196.0 80.0L192.7 86.9L188.6 82.1z" fill="var(--muted)"/><path d="M132.0 154.0L190.6 203.5" stroke="var(--muted)" stroke-width="1.6" fill="none"/><path d="M196.0 208.0L188.6 205.9L192.7 201.1z" fill="var(--muted)"/>
+      <text x="150" y="100" font-size="13.5" fill="var(--sig)" text-anchor="start" font-weight="700">½</text><text x="150" y="200" font-size="13.5" fill="var(--sig)" text-anchor="start" font-weight="700">½</text>
+      <rect x="198" y="48" width="212" height="58" rx="8" fill="var(--surface)" stroke="var(--miss)" stroke-width="1.6"/>
+      <circle cx="198" cy="48" r="8.5" fill="var(--sig)"/><text x="198" y="51.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+      <text x="304" y="72" font-size="12" fill="var(--miss)" text-anchor="middle" font-weight="700">Eve: + basis (right)</text><text x="304" y="91" font-size="11" fill="var(--ink)" text-anchor="middle">gets H, resends H</text>
+      <rect x="198" y="182" width="212" height="58" rx="8" fill="var(--surface)" stroke="var(--miss)" stroke-width="1.6"/>
+      <circle cx="198" cy="182" r="8.5" fill="var(--sig)"/><text x="198" y="185.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <text x="304" y="206" font-size="12" fill="var(--miss)" text-anchor="middle" font-weight="700">Eve: × basis (wrong)</text><text x="304" y="225" font-size="11" fill="var(--ink)" text-anchor="middle">gets D or A, resends it</text>
+      <path d="M410.0 77.0L461.0 77.0" stroke="var(--muted)" stroke-width="1.6" fill="none"/><path d="M468.0 77.0L461.0 80.2L461.0 73.8z" fill="var(--muted)"/>
+      <rect x="470" y="52" width="152" height="50" rx="8" fill="var(--okwash)" stroke="var(--ok)"/>
+      <text x="546" y="73" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700">Bob (+): H</text><text x="546" y="91" font-size="11" fill="var(--ok)" text-anchor="middle" font-weight="600">right</text>
+      <path d="M410.0 202.0L461.5 182.5" stroke="var(--muted)" stroke-width="1.6" fill="none"/><path d="M468.0 180.0L462.6 185.4L460.3 179.5z" fill="var(--muted)"/><path d="M410.0 222.0L461.5 243.3" stroke="var(--muted)" stroke-width="1.6" fill="none"/><path d="M468.0 246.0L460.3 246.2L462.7 240.4z" fill="var(--muted)"/>
+      <text x="430" y="182" font-size="13.5" fill="var(--sig)" text-anchor="start" font-weight="700">½</text><text x="430" y="254" font-size="13.5" fill="var(--sig)" text-anchor="start" font-weight="700">½</text>
+      <rect x="470" y="160" width="152" height="40" rx="8" fill="var(--okwash)" stroke="var(--ok)"/>
+      <text x="546" y="185" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="600">Bob (+): H · right</text>
+      <rect x="470" y="228" width="152" height="40" rx="8" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/>
+      <text x="546" y="253" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700">Bob (+): V · wrong</text><circle cx="470" cy="228" r="8.5" fill="var(--sig)"/><text x="470" y="231.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+      <text x="470" y="128" font-size="10.5" fill="var(--muted)" text-anchor="start">D or A measured in +</text><text x="470" y="143" font-size="10.5" fill="var(--muted)" text-anchor="start">gives H or V 50/50 (§3)</text>
+      <text x="634" y="82" font-size="11.5" fill="var(--ink)" text-anchor="start">probability ½</text><text x="634" y="185" font-size="11.5" fill="var(--ink)" text-anchor="start">½ × ½ = ¼</text><text x="634" y="253" font-size="11.5" fill="var(--fa)" text-anchor="start" font-weight="700">½ × ½ = ¼</text>
+      <rect x="632" y="110" width="140" height="54" rx="6" fill="var(--wash)" stroke="var(--line)"/>
+      <text x="642" y="132" font-size="11.5" fill="var(--ink)" text-anchor="start">right ½ + ¼ = ¾</text><text x="642" y="153" font-size="12.5" fill="var(--fa)" text-anchor="start" font-weight="700">wrong ¼ = 25%</text>
+      <text x="12" y="284" font-size="10.5" fill="var(--muted)" text-anchor="start">orange = Eve · green = Bob right · red = Bob wrong · blue ½ = branch probability</text>
+      </svg>
+  </div>
   <div class="calc">
     <p class="h">EXAMPLE: a polarizer as a crude Eve</p>
     <div class="eq" data-tex="\begin{gathered} \text{H: passes } \cos^2\alpha,\ \text{then at } \alpha \;\Rightarrow\; \text{Bob's error (V) } \sin^2\alpha \\ \Cb{\text{QBER}_{H/V} = \frac{\cos^2\alpha\,\sin^2\alpha + \sin^2\alpha\,\cos^2\alpha}{\cos^2\alpha + \sin^2\alpha} = \tfrac12\sin^2 2\alpha} \\ \Cv{\text{QBER}_{D/A} = \tfrac12\cos^2 2\alpha}, \qquad \text{mean} = \tfrac14\big(\sin^2 2\alpha + \cos^2 2\alpha\big) = 25\% \\ \text{H polarizer } (\alpha = 0):\ \Cb{0\%} \text{ and } \Cv{50\%} \\ \bar T = \tfrac14\big[\cos^2\alpha + \sin^2\alpha + \cos^2(45^\circ - \alpha) + \sin^2(45^\circ - \alpha)\big] = \tfrac12 \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> A polarizer is a crude Eve: every photon that gets through leaves polarized at α. First line: an H photon passes with probability cos²α, and of those that pass, sin²α reach Bob's V detector. A V photon errs by the same amount, so the H/V basis error is ½ sin²2α, and the same calculation gives ½ cos²2α for D/A. Their mean is 25% for any α; only the split between the bases changes with α. An H polarizer leaves the H/V bits untouched and makes every D/A bit a coin flip; at α = 22.5° both bases show 25%. With a fixed H polarizer every kept H/V bit is a 1 (H passes, V is blocked), so the key is not even random. The polarizer also removes on average half of Alice's photons for any α (T̄ = ½): Bob's count rate halves. If Eve could cut the channel loss by 3 dB (a factor 2), for example with a lower-loss fiber, she could hide the drop in counts, but the error rate stays: it is the reliable alarm. In a real fiber the error can exceed 25%: if the fiber before the polarizer turns Alice's states elliptical, the polarizer matches them even less and the error rises toward 50% (the 47% of the course experiment, chapter 12 §12).</div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>A polarizer is a crude Eve: every photon that gets through leaves polarized at α.</li>
+      <li>An H photon passes with probability cos²α, and of those that pass, sin²α reach Bob's V detector. A V photon errs by the same amount, so the H/V basis error is ½ sin²2α, and the same calculation gives ½ cos²2α for D/A (blue and violet on the right of the figure below).</li>
+      <li>Their mean is 25% for any α (black dashed); α only changes the split between the bases: an H polarizer gives H/V 0% and D/A 50%, and at α = 22.5° both show 25%. With a fixed H polarizer every kept H/V bit is a 1 (H passes, V is blocked), so the key is not even random.</li>
+      <li>For any α the polarizer removes on average half of the photons (T̄ = ½): Bob's count rate halves. If Eve cut the channel loss by 3 dB (a factor 2), for example with a lower-loss fiber, she could hide the drop in counts, but the error rate stays: it is the reliable alarm.</li>
+      <li>In a real fiber the error can exceed 25%: if the fiber before the polarizer turns Alice's states elliptical, the polarizer matches them even less and the error rises toward 50% (the 47% of the course experiment, chapter 12 §12).</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Intercept fraction 0 → 1: QBER rises to 25%. Above f = 0.44 Eve's errors alone pass the 11% limit.</li><li>Second panel: turn the polarizer angle α and watch the errors move between the H/V and D/A bases while their mean stays at 25%.</li></ol></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>left = QBER = f/4 versus the intercepted fraction f</b> (black line), with the 11% security limit (red dashed) and the 13% course alarm (grey dotted). <b>Right = the error in each basis versus the angle α of a polarizer in the channel</b>: blue = H/V basis, violet = D/A basis, black dashed = the mean of both, 25%. Badges ④⑤ = the list above.</p><ol class="try"><li><b>intercept fraction f</b>: from 0 to 1 the dot on the left rises to 25%. At f = 0.44 it crosses the red 11% line.</li><li><b>polarizer angle α</b>: the two dots on the right swap up and down while their mean (white dot) stays at 25%. The readout lists the four states' transmissions and their 50% mean (the count rate halves).</li></ol></div>
     <div class="ctl">
       <label>intercept fraction f <input type="range" id="i3f" min="0" max="1" step="0.01" value="0.4"><output id="o3f"></output></label>
       <label>polarizer angle α <input type="range" id="i3a" min="0" max="180" step="1" value="0"><output id="o3a"></output></label>
     </div>
-    <canvas id="cv3" aria-label="QBER versus intercepted fraction with the 11 percent limit and the 13 percent alarm; polarizer error in each basis versus polarizer angle"></canvas>
+    <canvas id="cv3" aria-label="The numbers match items 4–5 of the text above. Left: QBER = f/4 versus intercepted fraction f (4), with the 11 percent security limit and the 13 percent course alarm (5). Right: H/V basis error (blue), D/A basis error (violet) and their 25 percent mean (black dashed) versus polarizer angle"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
   <p class="key"><b>One line to remember.</b> Eve cannot copy (§4), so she must measure: full intercept-resend adds 25% errors, and so does a polarizer on average, split between the bases by its angle. Above 11% QBER the key cannot be used.</p>
@@ -236,28 +399,103 @@
     <dt>R<sub>d</sub></dt><dd>Dark-count rate of one detector: clicks per second with no light.</dd>
   </dl></div>
   <div class="eq" data-tex="P(n) = \frac{\mu^n e^{-\mu}}{n!}: \qquad P(0) = e^{-\mu},\quad P(1) = \mu e^{-\mu},\quad P(\ge2) = 1 - e^{-\mu}(1 + \mu)"></div>
-  <p class="say">In words: an attenuated laser pulse is a coherent state (chapter 3): its photon number is Poisson. A detector cannot count photons; it only clicks. So Bob's program sorts each clock into "no click", "one detector clicks" (kept) and "two or more detectors click" (thrown away). From the fraction of empty clocks alone, μ = −ln P(0) predicts the other two.</p>
-  <div class="calc">
-    <p class="h">EXAMPLE: Alice's pulses, μ<sub>A</sub> = 0.1 versus 1</p>
-    <div class="eq" data-tex="\begin{gathered} \mu_A = 0.1:\quad P(0) = 0.905,\ \ P(1) = 0.0905,\ \ P(\ge2) = 0.0047 \;\Rightarrow\; \frac{P(\ge2)}{1 - P(0)} = 4.9\% \\ \mu_A = 1:\quad P(0) = P(1) = 0.368,\ \ P(\ge2) = 0.264 \;\Rightarrow\; \frac{P(\ge2)}{1 - P(0)} = 41.8\% \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Weak pulses trade rate for security. At μ<sub>A</sub> = 0.1 only one pulse in ten holds a photon, but fewer than 5% of the pulses holding photons hold two or more that Eve could split (PNS). At μ<sub>A</sub> = 1 pulses with photons come 6.6 times as often, but 42% of them are multiples. Real systems keep μ<sub>A</sub> near 0.1–0.5 or add decoy states.</div>
-  </div>
+  <div class="say"><p><b>The photon number of a weak laser pulse is Poisson. Bob sorts clocks by their clicks into three kinds, and the fraction of empty clocks gives μ (numbers = badges in the figure below)</b></p><ol class="plain">
+    <li>An attenuated laser pulse is a coherent state (chapter 3), so its photon number follows the Poisson distribution P(n) (bars on the left of the figure).</li>
+    <li>A detector cannot count photons; it only clicks. So Bob's program sorts each clock into "no click" (grey), "one detector clicks" (kept, green) and "two or more detectors click" (thrown away, red).</li>
+    <li>From the fraction of empty clocks alone, μ = −ln P(0) predicts the other two (right of the figure: three dots at the same μ).</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>μ = 0.10: nine clocks in ten are empty, and almost every clock with a photon holds just one.</li><li>Raise μ: single detections grow, but multiples grow faster (∝ μ² while μ is small).</li><li>Find where single detections peak: μ = 1, at 36.8% of the clocks.</li></ol></div>
+    <div class="guide"><p class="tag">HOW TO READ THE FIGURE</p><p>What the figure shows: <b>left = the fraction of clocks with 0, 1 or 2 or more detections at the chosen μ</b> (Poisson). <b>Right = the same three fractions as curves versus μ</b>; black dashed = the current μ. Grey = no click, green = one click (kept), red = two or more (thrown away). Badges ①–③ = the list above.</p><ol class="try"><li><b>μ</b>: at 0.10 nine clocks in ten are empty, and almost every clock with a photon holds just one. Raising μ makes green grow, but red grows faster (∝ μ² while μ is small). Green peaks at μ = 1, at 36.8% of the clocks.</li></ol></div>
     <div class="ctl"><label>μ <input type="range" id="i4m" min="0.05" max="2" step="0.01" value="0.1"><output id="o4m"></output></label></div>
-    <canvas id="cv4" aria-label="Poisson fractions of clocks with zero, one and two or more detections at the chosen mu, and the three fractions versus mu"></canvas>
+    <canvas id="cv4" aria-label="The numbers match items 1–3 of the text above. Left: Poisson fractions of clocks with zero (grey, no click), one (green, kept) and two or more detections (red, thrown away) at the chosen mu (1, 2). Right: the three fractions versus mu, with three dots at the current mu (3)"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
   <div class="calc">
-    <p class="h">EXAMPLE: from a laser pulse to μ = 0.1 (a photon budget)</p>
-    <div class="eq" data-tex="\begin{gathered} N = \frac{P}{f_{\text{rep}}\,h\nu} = \frac{1\ \mu\text{W}}{1\ \text{MHz} \times 2.48\times10^{-19}\ \text{J}} = 4.03\times10^{6} \text{ photons per pulse}\ (800\ \text{nm}) \\ \mu = \eta N = 0.1 \;\Rightarrow\; \eta = \frac{0.1}{4.03\times10^{6}} = 2.48\times10^{-8}\ (-76.1\ \text{dB}) \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> A laser pulse train of 1 µW average power at a 1 MHz repetition rate carries about four million photons per pulse. Loss does not change the kind of statistics: a filter or beam splitter that keeps a fraction η of the photons turns a coherent pulse of mean N into a coherent pulse of mean ηN, still Poisson. So the "single photons" of BB84 are laser pulses weakened until μ ≪ 1, where nearly every pulse that holds a photon holds exactly one. Every loss counts in η (attenuators, couplers, the fiber, the detector efficiency), so μ at the detectors is set by the total loss, here 76 dB.</div>
+    <p class="h">EXAMPLE: Alice's pulses, μ<sub>A</sub> = 0.1 versus 1</p>
+    <div class="eq" data-tex="\begin{gathered} \mu_A = 0.1:\quad P(0) = 0.905,\ \ P(1) = 0.0905,\ \ P(\ge2) = 0.0047 \;\Rightarrow\; \frac{P(\ge2)}{1 - P(0)} = 4.9\% \\ \mu_A = 1:\quad P(0) = P(1) = 0.368,\ \ P(\ge2) = 0.264 \;\Rightarrow\; \frac{P(\ge2)}{1 - P(0)} = 41.8\% \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>Weak pulses trade rate for security.</li>
+      <li>μ<sub>A</sub> = 0.1: only one pulse in ten holds a photon, but fewer than 5% of the pulses holding photons hold two or more that Eve could split (PNS).</li>
+      <li>μ<sub>A</sub> = 1: pulses with photons come 6.6 times as often, but 42% of them are multiples. Real systems keep μ<sub>A</sub> near 0.1–0.5 or add decoy states.</li>
+    </ul></div>
   </div>
-  <p class="say">Telling which clock a detection belongs to needs its arrival time. A clock signal travels with the pulses, so Bob knows when each one should arrive. He accepts a detection only inside a short window τ after each clock, and gating switches the detectors on only around that time. Light arrives only inside the window anyway, but dark counts (clicks with no light) and stray light arrive at any time, so the window cuts them by the ratio of window to clock period. A dark click is a random bit: in the sifted key it is wrong half the time, an error that is there even without Eve. The chance that one of the four detectors clicks in the dark during one window is d = 4R<sub>d</sub>τ, and dark clicks make up a fraction d/(μ + d) of the detections. Half of them are wrong, so the error is d / [2(μ + d)].</p>
+  <div class="stage mapstage short">
+    <svg data-gen="ch11-budget" viewBox="0 0 780 124" role="img" aria-label="A laser pulse (1 µW, 1 MHz, 800 nm) holds 4.03×10⁶ photons per pulse. After the attenuator, couplers and fiber and the detector efficiency, whose product is η = 2.48×10⁻⁸ (−76.1 dB), the detectors see μ = ηN = 0.1, still Poisson" style="font-family: var(--sans);">
+      <rect x="12" y="20" width="176" height="66" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="100" y="40" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700">laser pulse</text><text x="100" y="57" font-size="10.5" fill="var(--muted)" text-anchor="middle">1 µW, 1 MHz, 800 nm</text><text x="100" y="75" font-size="11" fill="var(--ink)" text-anchor="middle" font-weight="600">N = 4.03×10⁶ photons/pulse</text>
+      <path d="M188.0 53.0L205.0 53.0" stroke="var(--ink)" stroke-width="1.6" fill="none"/><path d="M212.0 53.0L205.0 56.1L205.0 49.9z" fill="var(--ink)"/>
+      <rect x="214" y="34" width="104" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/>
+      <text x="266" y="57" font-size="10.5" fill="var(--ink)" text-anchor="middle">attenuator</text>
+      <path d="M318.0 53.0L327.0 53.0" stroke="var(--ink)" stroke-width="1.6" fill="none"/><path d="M334.0 53.0L327.0 56.1L327.0 49.9z" fill="var(--ink)"/>
+      <rect x="336" y="34" width="104" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/>
+      <text x="388" y="57" font-size="10.5" fill="var(--ink)" text-anchor="middle">couplers · fiber</text>
+      <path d="M440.0 53.0L449.0 53.0" stroke="var(--ink)" stroke-width="1.6" fill="none"/><path d="M456.0 53.0L449.0 56.1L449.0 49.9z" fill="var(--ink)"/>
+      <rect x="458" y="34" width="104" height="38" rx="6" fill="var(--wash)" stroke="var(--line)"/>
+      <text x="510" y="57" font-size="10.5" fill="var(--ink)" text-anchor="middle">detector efficiency</text>
+      <path d="M562.0 53.0L577.0 53.0" stroke="var(--ink)" stroke-width="1.6" fill="none"/><path d="M584.0 53.0L577.0 56.1L577.0 49.9z" fill="var(--ink)"/>
+      <path d="M214 80V86H562V80" stroke="var(--muted)" fill="none"/>
+      <text x="388" y="104" font-size="11" fill="var(--ink)" text-anchor="middle" font-weight="600">η = product of every loss = 2.48×10⁻⁸ (−76.1 dB)</text>
+      <rect x="588" y="20" width="180" height="66" rx="8" fill="var(--okwash)" stroke="var(--ok)"/>
+      <text x="678" y="40" font-size="10.5" fill="var(--muted)" text-anchor="middle">at the detectors</text><text x="678" y="58" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700">μ = ηN = 0.1 per clock</text><text x="678" y="76" font-size="10.5" fill="var(--ink)" text-anchor="middle">still Poisson after loss</text>
+      </svg>
+  </div>
+  <div class="calc">
+    <p class="h">EXAMPLE: from a laser pulse to μ = 0.1 (a photon budget, figure above)</p>
+    <div class="eq" data-tex="\begin{gathered} N = \frac{P}{f_{\text{rep}}\,h\nu} = \frac{1\ \mu\text{W}}{1\ \text{MHz} \times 2.48\times10^{-19}\ \text{J}} = 4.03\times10^{6} \text{ photons per pulse}\ (800\ \text{nm}) \\ \mu = \eta N = 0.1 \;\Rightarrow\; \eta = \frac{0.1}{4.03\times10^{6}} = 2.48\times10^{-8}\ (-76.1\ \text{dB}) \end{gathered}"></div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>A laser pulse train of 1 µW average power at a 1 MHz repetition rate carries about four million photons per pulse.</li>
+      <li>Loss does not change the kind of statistics: a filter or beam splitter that keeps a fraction η of the photons turns a coherent pulse of mean N into a coherent pulse of mean ηN (still Poisson).</li>
+      <li>Every loss counts in η (attenuators, couplers, the fiber, the detector efficiency): μ at the detectors is set by the total loss, here 76 dB. With μ ≪ 1 nearly every pulse that holds a photon holds exactly one: these are the "single photons" of BB84.</li>
+    </ul></div>
+  </div>
+  <div class="say"><p><b>Accepting detections only in a short window after each clock removes almost all dark counts (numbers = badges in the figure below)</b></p><ol class="plain">
+    <li>Telling which clock a detection belongs to needs its arrival time. A clock signal travels with the pulses, so Bob knows when each one should arrive (clock ticks in the figure, period 1/f<sub>rep</sub>).</li>
+    <li>Bob accepts a detection only inside a short window τ after each clock; gating switches the detectors on only around that time (green boxes).</li>
+    <li>Light arrives only inside the window anyway. Dark counts (clicks with no light) and stray light arrive at any time, so dropping those outside the windows leaves only the ratio of window to clock period (grey crosses).</li>
+    <li>A dark click inside a window is a random bit: in the sifted key it is wrong half the time, an error that is there even without Eve. The chance that one of the four detectors clicks in the dark during one window is d = 4R<sub>d</sub>τ, dark clicks make up a fraction d/(μ + d) of the detections, and half of them are wrong, so the error is d / [2(μ + d)] (red circle).</li>
+  </ol></div>
+  <div class="stage mapstage short">
+    <svg data-gen="ch11-win" viewBox="0 0 780 290" role="img" aria-label="The numbers match items 1–4 of the text above. 1: clock ticks on Bob's time axis, period 1/f_rep = 10 µs. 2: only clicks inside a short window τ after each clock (green, drawn wide) are accepted; photon detections (black dots) arrive only inside the windows. 3: dark counts and stray light (grey crosses) arrive at any time, and those outside a window are dropped. 4: a dark click inside a window (red circle) is a random bit, wrong half the time" style="font-family: var(--sans);">
+      <text x="12" y="18" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="600">Bob's time axis (all four detectors on one line; windows drawn wide)</text>
+      <rect x="64" y="54" width="26" height="70" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.2"/>
+      <rect x="244" y="54" width="26" height="70" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.2"/>
+      <rect x="424" y="54" width="26" height="70" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.2"/>
+      <rect x="604" y="54" width="26" height="70" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.2"/>
+      <path d="M30.0 124.0L759.0 124.0" stroke="var(--ink)" stroke-width="1.5" fill="none"/><path d="M766.0 124.0L759.0 127.2L759.0 120.8z" fill="var(--ink)"/>
+      <text x="766" y="140" font-size="10.5" fill="var(--muted)" text-anchor="end">time</text>
+      <path d="M60 118V132" stroke="var(--ink)" stroke-width="2"/>
+      <text x="60" y="146" font-size="10.5" fill="var(--muted)" text-anchor="middle">clock</text>
+      <path d="M240 118V132" stroke="var(--ink)" stroke-width="2"/>
+      <text x="240" y="146" font-size="10.5" fill="var(--muted)" text-anchor="middle">clock</text>
+      <path d="M420 118V132" stroke="var(--ink)" stroke-width="2"/>
+      <text x="420" y="146" font-size="10.5" fill="var(--muted)" text-anchor="middle">clock</text>
+      <path d="M600 118V132" stroke="var(--ink)" stroke-width="2"/>
+      <text x="600" y="146" font-size="10.5" fill="var(--muted)" text-anchor="middle">clock</text>
+      <path d="M60 152V158H240V152" stroke="var(--muted)" fill="none"/>
+      <text x="150" y="172" font-size="10.5" fill="var(--ink)" text-anchor="middle">1/f<tspan font-size="8.5" dy="3">rep</tspan><tspan dy="-3"> = 10 µs</tspan></text>
+      <path d="M73 124V80" stroke="var(--ink)" stroke-width="2"/><circle cx="73" cy="77" r="4.5" fill="var(--ink)"/>
+      <path d="M433 124V80" stroke="var(--ink)" stroke-width="2"/><circle cx="433" cy="77" r="4.5" fill="var(--ink)"/>
+      <text x="150" y="108" font-size="17" fill="var(--muted)" text-anchor="middle" font-weight="700">×</text>
+      <text x="330" y="108" font-size="17" fill="var(--muted)" text-anchor="middle" font-weight="700">×</text>
+      <text x="515" y="108" font-size="17" fill="var(--muted)" text-anchor="middle" font-weight="700">×</text>
+      <text x="700" y="108" font-size="17" fill="var(--muted)" text-anchor="middle" font-weight="700">×</text>
+      <text x="617" y="108" font-size="17" fill="var(--muted)" text-anchor="middle" font-weight="700">×</text><circle cx="617" cy="102" r="10" fill="none" stroke="var(--fa)" stroke-width="2"/>
+      <circle cx="29" cy="142" r="8.5" fill="var(--sig)"/><text x="29" y="145.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><circle cx="73" cy="40" r="8.5" fill="var(--sig)"/><text x="73" y="43.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><circle cx="330" cy="84" r="8.5" fill="var(--sig)"/><text x="330" y="87.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><circle cx="646" cy="92" r="8.5" fill="var(--sig)"/><text x="646" y="95.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+      <circle cx="20" cy="196" r="8.5" fill="var(--sig)"/><text x="20" y="199.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="34" y="200" font-size="11" fill="var(--ink)" text-anchor="start">the clock signal travels with the pulses → Bob knows when a photon can arrive</text>
+      <circle cx="20" cy="214" r="8.5" fill="var(--sig)"/><text x="20" y="217.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="34" y="218" font-size="11" fill="var(--ok)" text-anchor="start" font-weight="600">window τ (e.g. 5 ns): only clicks inside it count · gating = detectors on only then</text>
+      <circle cx="20" cy="232" r="8.5" fill="var(--sig)"/><text x="20" y="235.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="34" y="236" font-size="11" fill="var(--ink)" text-anchor="start">dark counts · stray light: at any time → dropped outside the windows (5 ns / 10 µs = 1/2,000 remain)</text>
+      <circle cx="20" cy="250" r="8.5" fill="var(--sig)"/><text x="20" y="253.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="34" y="254" font-size="11" fill="var(--fa)" text-anchor="start" font-weight="600">a dark click inside a window = a random bit → wrong half the time: d = 4R<tspan font-size="8.5" dy="3">d</tspan><tspan dy="-3">τ, error ≈ d / [2(μ + d)]</tspan></text>
+      <text x="34" y="280" font-size="10.5" fill="var(--muted)" text-anchor="start">● = photon detection (only inside a window) · × = a click without light</text>
+      </svg>
+  </div>
   <div class="calc">
     <p class="h">EXAMPLE: dark counts with and without a window</p>
     <div class="eq" data-tex="\begin{gathered} d = 4R_d\tau, \qquad \text{QBER}_{\text{dark}} \approx \frac{d}{2(\mu + d)}: \qquad R_d = 500\ \text{s}^{-1},\ \ \mu = 0.1,\ \ f_{\text{rep}} = 100\ \text{kHz} \\ \text{no window } (\tau = 1/f_{\text{rep}} = 10\ \mu\text{s}):\ d = 0.020,\ \text{QBER} \approx 8.3\% \\ \tau = 5\ \text{ns}:\ d = 1.0\times10^{-5},\ \text{QBER} \approx 0.005\% \end{gathered}"></div>
-    <div class="mean"><b>→ Meaning.</b> Listening through the whole 10 µs clock period, dark clicks make up one detection in six and push the error to 8.3%, close to the 11% limit (§3) before Eve does anything. A 5 ns window lets in 2,000 times fewer dark counts, and their error drops to 0.005%. The window must still be wider than the spread of the photons' arrival times (pulse length and detector timing jitter).</div>
+    <div class="mean"><b>→ Meaning.</b><ul class="plain">
+      <li>Listening through the whole 10 µs clock period, dark clicks make up one detection in six and push the error to 8.3%, close to the 11% limit (§3), before Eve does anything.</li>
+      <li>A 5 ns window lets in 2,000 times fewer dark counts, and their error drops to 0.005%.</li>
+      <li>The window must still be wider than the spread of the photons' arrival times (pulse length and detector timing jitter).</li>
+    </ul></div>
   </div>
   <p class="key"><b>One line to remember.</b> Weak laser pulses are Poisson: μ = −ln P(0) = ηN. Keep μ low enough that multiples stay small, and accept detections only in a short window after each clock.</p>
 </section>

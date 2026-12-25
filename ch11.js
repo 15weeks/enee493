@@ -5,6 +5,17 @@ const rad = d => d * Math.PI / 180, pct = (v, d = 1) => (100 * v).toFixed(d) + "
 /* polarization 기호: H 0°, V 90°, D 45°, A −45° / polarization glyphs */
 const ANG = { H: 0, V: 90, D: 45, A: -45 };
 function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x - r * Math.cos(a), y + r * Math.sin(a)], [x + r * Math.cos(a), y - r * Math.sin(a)]], color, 2.4); }
+/* 글의 번호와 같은 badge (1–8장과 같은 모양) / badge with the text's item number (same look as chapters 1–8) */
+function badge(ctx, x, y, n, c) { dot(ctx, x, y, 8.5, c.sig); txt(ctx, String(n), x, y + 3.8, { color: "#fff", size: 10.5, w: "700", align: "center" }); }
+/* 글자 폭 (px)을 구한다 / measure a label width (px) */
+function textW(ctx, s, size = 11.5, w = "400") { ctx.save(); ctx.font = w + " " + size + "px " + FS; const v = ctx.measureText(s).width; ctx.restore(); return v; }
+/* 글자를 폭 안에 맞춰 줄인다 (ch13.js와 같다) / shrink a label until it fits a width (same as ch13.js) */
+function fitTxt(ctx, s, x, y, maxW, o = {}) {
+  let size = o.size || 12;
+  ctx.save();
+  for (; size > 8; size -= 0.5) { ctx.font = (o.w || "400") + " " + size + "px " + (o.mono ? FM : FS); if (ctx.measureText(s).width <= maxW) break; }
+  ctx.restore(); txt(ctx, s, x, y, { ...o, size });
+}
 
 /* ───────────── 2절: BB84 한 줄씩 / §2 BB84 clock by clock ───────────── */
 (function () {
@@ -22,29 +33,37 @@ function polGlyph(ctx, x, y, p, r, color) { const a = rad(ANG[p]); line(ctx, [[x
     }
     return out;
   }
-  const ncol = w => (w < 560 ? 10 : 16), LW = 104, RH = 26;
-  const rowsOf = () => (S.eve ? ["ab", "aB", "ap", "eB", "ph", "bB", "bp", "bb", "keep"] : ["ab", "aB", "ap", "bB", "bp", "bb", "keep"]);
+  const ncol = w => (w < 560 ? 10 : 16), LW = 126, RH = 26, T0 = 24;
+  /* 줄 순서 = 글의 순서: Alice ①, (Eve ⑤), Bob ②, 남김 ③, Bob bit ④ / row order follows the text: Alice 1, (Eve 5), Bob 2, kept 3, Bob bit 4 */
+  const rowsOf = () => (S.eve ? ["ab", "aB", "ap", "eB", "ph", "bB", "bp", "keep", "bb"] : ["ab", "aB", "ap", "bB", "bp", "keep", "bb"]);
+  const BADGE = { ab: 1, bB: 2, keep: 3, bb: 4, eB: 5 }, EVE = k => k === "eB" || k === "ph";
   const LAB = () => ({ ab: tr("Alice bit", "Alice bit"), aB: tr("Alice basis", "Alice basis"), ap: tr("보낸 photon", "photon sent"), eB: tr("Eve basis", "Eve basis"), ph: tr("Eve가 다시 보냄", "Eve resends"),
-    bB: tr("Bob basis", "Bob basis"), bp: tr("Bob 결과", "Bob result"), bb: tr("Bob bit", "Bob bit"), keep: tr("남김?", "kept?") });
-  const f = fig("cv2", () => rowsOf().length * RH + 34, (ctx, w, h, c) => {
-    const n = ncol(w), rows = run(n, S.seed, S.eve), R = rowsOf(), L = LAB(), cw = (w - LW) / n;
+    bB: tr("Bob basis", "Bob basis"), bp: tr("Bob 결과", "Bob result"), bb: tr("Bob bit", "Bob bit"), keep: tr("남김? (같은 basis)", "kept? (same basis)") });
+  const f = fig("cv2", w => rowsOf().length * RH + T0 + (w < 700 ? 46 : 32), (ctx, w, h, c) => {
+    const n = ncol(w), rows = run(n, S.seed, S.eve), R = rowsOf(), L = LAB(), cw = (w - LW) / n, top = T0;
+    txt(ctx, tr("한 열 = detection이 난 clock 하나", "one column = one clock with a detection"), 4, 15, { color: c.ink, size: 11.5, w: "700" });
+    if (!S.eve) { const s = tr("Eve button → 주황 두 줄, 빨간 열", "Eve button → two orange rows, red columns"), sw = textW(ctx, s, 10.5);
+      badge(ctx, w - sw - 16, 11, 5, c); txt(ctx, s, w - 4, 15, { color: c.miss, size: 10.5, align: "right", w: "600" }); }
     rows.forEach((d, j) => { const x = LW + j * cw;
-      if (d.keep) { ctx.fillStyle = d.err ? "rgba(214,69,65,0.16)" : c.okwash; ctx.fillRect(x + 1, 4, cw - 2, R.length * RH); } });
-    R.forEach((k, i) => { const y = 4 + i * RH + RH / 2;
-      txt(ctx, L[k], 4, y + 4, { color: k === "eB" || k === "ph" ? c.fa : c.ink, size: 11, w: "600" });
-      if (i) { ctx.strokeStyle = c.line; ctx.beginPath(); ctx.moveTo(0, 4 + i * RH); ctx.lineTo(w, 4 + i * RH); ctx.stroke(); }
+      if (d.keep) { ctx.fillStyle = d.err ? "rgba(214,69,65,0.16)" : c.okwash; ctx.fillRect(x + 1, top, cw - 2, R.length * RH); } });
+    R.forEach((k, i) => { if (EVE(k)) { ctx.save(); ctx.globalAlpha = 0.10; ctx.fillStyle = c.miss; ctx.fillRect(0, top + i * RH, w, RH); ctx.restore(); } });
+    R.forEach((k, i) => { const y = top + i * RH + RH / 2;
+      if (BADGE[k]) badge(ctx, 11, y, BADGE[k], c);
+      txt(ctx, L[k], 25, y + 4, { color: EVE(k) ? c.miss : c.ink, size: 11, w: "600" });
+      if (i) { ctx.strokeStyle = c.line; ctx.beginPath(); ctx.moveTo(0, top + i * RH); ctx.lineTo(w, top + i * RH); ctx.stroke(); }
       rows.forEach((d, j) => { const x = LW + (j + 0.5) * cw;
         if (k === "ab" || k === "bb") { const show = k === "ab" || d.keep; txt(ctx, show ? String(d[k]) : "·", x, y + 5, { color: k === "bb" && d.err ? c.fa : c.ink, size: 13, align: "center", mono: true, w: "600" }); }
-        else if (k === "aB" || k === "bB" || k === "eB") txt(ctx, d[k] === 0 ? "+" : "×", x, y + 5, { color: k === "eB" ? c.fa : d[k] === 0 ? c.sig : c.vio, size: 15, align: "center", w: "700" });
-        else if (k === "ap" || k === "ph" || k === "bp") polGlyph(ctx, x, y, d[k], Math.min(9, cw * 0.3), k === "ph" ? c.fa : c.ink);
+        else if (k === "aB" || k === "bB" || k === "eB") txt(ctx, d[k] === 0 ? "+" : "×", x, y + 5, { color: k === "eB" ? c.miss : d[k] === 0 ? c.sig : c.vio, size: 15, align: "center", w: "700" });
+        else if (k === "ap" || k === "ph" || k === "bp") polGlyph(ctx, x, y, d[k], Math.min(9, cw * 0.3), k === "ph" ? c.miss : c.ink);
         else if (k === "keep") txt(ctx, d.keep ? (d.err ? "✗" : "✓") : "–", x, y + 5, { color: d.err ? c.fa : d.keep ? c.ok : c.muted, size: 13, align: "center", w: "700" }); });
     });
-    txt(ctx, tr("+ = H/V basis, × = D/A basis · 초록 = basis가 같아 남김, 빨강 = 남겼는데 틀림", "+ = H/V basis, × = D/A basis · green = same basis, kept; red = kept but wrong"), 4, h - 8, { color: c.muted, size: 10.5 });
+    wrapTxt(ctx, tr("+ = H/V basis (파랑), × = D/A basis (보라) · 초록 열 = 같은 basis라 남김 · 빨간 열 = 남겼는데 틀림 · 주황 줄 = Eve · Bob bit의 · = 버린 열",
+      "+ = H/V basis (blue), × = D/A basis (violet) · green column = same basis, kept · red column = kept but wrong · orange rows = Eve · · in Bob bit = discarded column"), 4, top + R.length * RH + 16, w - 8, 14, { color: c.muted, size: 10.5 });
   });
   function upd() {
     const n = ncol(f.w || 800), rows = run(n, S.seed, S.eve), k = rows.filter(d => d.keep).length, e = rows.filter(d => d.err).length;
     const big = run(4000, S.seed + 7, S.eve), K = big.filter(d => d.keep).length, E = big.filter(d => d.err).length;
-    $("r2").textContent = `${tr("이 표", "this table")}: ${tr(`${n}개 중 ${k}개 남김, 오류 ${e}개`, `${k} of ${n} kept, ${e} errors`)} · ${tr("4000 clock 모의", "4000-clock simulation")}: ${tr("남김", "kept")} ${pct(K / 4000)}, QBER ${pct(E / K)}` +
+    $("r2").textContent = `${tr("이 표", "this table")}: ${tr(`${n}개 중 ${k}개 남김, 오류 ${e}개`, `${k} of ${n} kept, ${e} error${e === 1 ? "" : "s"}`)} · ${tr("4000 clock 모의", "4000-clock simulation")}: ${tr("남김", "kept")} ${pct(K / 4000)}, QBER ${pct(E / K)}` +
       (S.eve ? tr(" (Eve: 이론 25%)", " (Eve: theory 25%)") : tr(" (Eve 없음: 0%)", " (no Eve: 0%)"));
     paint(f);
   }
@@ -113,7 +132,8 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     /* (가) 확률표 / (a) the probability table */
     const LW = 54, HD = 70, cs = Math.min((T.w - LW - 6) / N, (T.h - HD - 50) / N), x0 = T.x + LW, y0 = T.y + HD;
     geo = { x0, y0, cs, N };
-    wrapTxt(ctx, tr("행 = Alice가 보낸 상태, 열 = Bob의 결과, 칸 = |⟨결과|보낸 상태⟩|²", "rows = state Alice sends, columns = Bob's result, cell = |⟨result|sent⟩|²"), T.x + 2, T.y + 13, T.w - 4, 14, { color: c.muted, size: 10.5 });
+    badge(ctx, T.x + 10, T.y + 10, 1, c);
+    wrapTxt(ctx, tr("행 = Alice가 보낸 상태, 열 = Bob의 결과, 칸 = |⟨결과|보낸 상태⟩|²", "rows = state Alice sends, columns = Bob's result, cell = |⟨result|sent⟩|²"), T.x + 23, T.y + 14, T.w - 25, 14, { color: c.ink, size: 10.5, w: "600" });
     for (let g = 0; g < S.nb; g++) {
       const gx = x0 + 2 * g * cs;
       txt(ctx, ["H/V", "D/A", "R/L"][g], gx + cs, y0 - 28, { color: BC[g], size: 11.5, align: "center", w: "700" });
@@ -130,17 +150,21 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
         txt(ctx, fmtP(p), x + cs / 2, y + cs / 2 + 5, { color: c.ink, size: cs > 44 ? 16 : 13, align: "center", w: "600" });
       } else txt(ctx, "·", x + cs / 2, y + cs / 2 + 4, { color: c.muted, size: 12, align: "center" });
     }
-    if (S.cur) { const [i, j] = S.cur; ctx.strokeStyle = c.fa; ctx.lineWidth = 2.5; ctx.strokeRect(x0 + j * cs + 1.5, y0 + i * cs + 1.5, cs - 3, cs - 3); }
-    wrapTxt(ctx, tr("초록 1 = 결과 확실 · 빈칸 0 · 회색 ½ = 동전 던지기 · 칸을 눌러 보라", "green 1 = certain · blank 0 · grey ½ = coin flip · click a cell"), T.x + 2, y0 + N * cs + 18, T.w - 4, 14, { color: c.muted, size: 10.5 });
+    /* ② 같은 basis 칸, ③ 다른 basis 칸 / 2 a same-basis cell, 3 a cross-basis cell */
+    badge(ctx, x0 + 11, y0 + 11, 2, c); badge(ctx, x0 + 11, y0 + 2 * cs + 11, 3, c);
+    if (S.cur) { const [i, j] = S.cur; ctx.strokeStyle = c.ink; ctx.lineWidth = 2.5; ctx.strokeRect(x0 + j * cs + 1.5, y0 + i * cs + 1.5, cs - 3, cs - 3); }
+    wrapTxt(ctx, tr("② 초록 1 = 결과 확실, 0 = 절대 안 나옴 · ③ 회색 ½ = 동전 던지기 · 검은 테두리 = 고른 칸 (칸을 눌러 보라)", "② green 1 = certain, 0 = never · ③ grey ½ = coin flip · black outline = selected cell (click a cell)"), T.x + 2, y0 + N * cs + 18, T.w - 4, 14, { color: c.muted, size: 10.5 });
     /* (나) Poincaré sphere와 고른 칸의 두 점 / (b) the Poincaré sphere with the two states of the selected cell */
     const R = Math.min(G.w * 0.34, (G.h - 110) / 2.3), cx = G.x + G.w / 2, cy = G.y + 58 + R * 1.12;
-    wrapTxt(ctx, tr("Poincaré sphere (4장 5절): basis = 반대쪽 두 점, unbiased = 직각인 축", "Poincaré sphere (chapter 4 §5): a basis = two opposite points; unbiased = perpendicular axes"), G.x + 2, G.y + 13, G.w - 4, 14, { color: c.muted, size: 10.5 });
+    badge(ctx, G.x + 10, G.y + 10, 4, c);
+    wrapTxt(ctx, tr("Poincaré sphere (4장 5절): basis = 반대쪽 두 점, unbiased = 직각인 축", "Poincaré sphere (chapter 4 §5): a basis = two opposite points; unbiased = perpendicular axes"), G.x + 23, G.y + 14, G.w - 25, 14, { color: c.ink, size: 10.5, w: "600" });
     ctx.save(); const gr = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R); gr.addColorStop(0, c.sigwash); gr.addColorStop(1, c.wash); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.strokeStyle = c.muted; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
     const circ = (fn, col_) => { let prev = null; for (let k = 0; k <= 96; k++) { const t = k / 96 * 2 * Math.PI, p = proj(fn(t), cx, cy, R); if (prev) line(ctx, [[prev[0], prev[1]], [p[0], p[1]]], col_, p[2] > 0 ? 0.6 : 1.1, p[2] > 0 ? [3, 3] : null); prev = p; } };
     circ(t => [Math.cos(t), Math.sin(t), 0], c.muted); circ(t => [Math.cos(t), 0, Math.sin(t)], c.line); circ(t => [0, Math.cos(t), Math.sin(t)], c.line);
     [["H", "V", 0], ["D", "A", 1], ["R", "L", 2]].forEach(([a, b, g]) => { const on = g < S.nb, p1 = proj(SV[a], cx, cy, R), p2 = proj(SV[b], cx, cy, R);
       line(ctx, [[p1[0], p1[1]], [p2[0], p2[1]]], on ? BC[g] : c.line, on ? 1.4 : 0.8, [4, 3]);
-      [a, b].forEach(s => { const q = proj(SV[s].map(v => v * 1.16), cx, cy, R); txt(ctx, s, q[0], q[1] + 4, { color: on ? BC[g] : c.muted, size: 12, w: "700", align: "center" }); }); });
+      [a, b].forEach(s => { const q = proj(SV[s].map(v => v * 1.16), cx, cy, R); txt(ctx, s, q[0], q[1] + 4, { color: on ? BC[g] : c.muted, size: 12, w: "700", align: "center" });
+        if (s === "R") badge(ctx, q[0] + 17, q[1], 5, c); }); });
     if (S.cur) {
       const a = NM[S.cur[0]], b = NM[S.cur[1]], va = SV[a], vb = SV[b], th = Math.acos(Math.max(-1, Math.min(1, dot3(va, vb))));
       const o = proj([0, 0, 0], cx, cy, R), pa = proj(va, cx, cy, R), pb = proj(vb, cx, cy, R);
@@ -151,9 +175,9 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
           if (perp) v = va.map((x, m) => Math.cos(Math.PI * t) * x + Math.sin(Math.PI * t) * perp[m]);
           else v = va.map((x, m) => (Math.sin((1 - t) * th) * x + Math.sin(t * th) * vb[m]) / Math.sin(th));
           const q = proj(v.map(x => x * 0.42), cx, cy, R); pts.push([q[0], q[1]]); }
-        line(ctx, pts, c.fa, 2);
+        line(ctx, pts, c.ink, 2);
         const mid = pts[20], dx = mid[0] - o[0], dy = mid[1] - o[1], dl = Math.hypot(dx, dy) || 1;
-        txt(ctx, `${Math.round(th * 180 / Math.PI)}°`, mid[0] + dx / dl * 14, mid[1] + dy / dl * 14 + 4, { color: c.fa, size: 11.5, align: "center", w: "700", mono: true });
+        txt(ctx, `${Math.round(th * 180 / Math.PI)}°`, mid[0] + dx / dl * 14, mid[1] + dy / dl * 14 + 4, { color: c.ink, size: 11.5, align: "center", w: "700", mono: true });
       }
       arrow(ctx, o[0], o[1], pa[0], pa[1], c.ink, 2.2); arrow(ctx, o[0], o[1], pb[0], pb[1], BC[basisOf(b)], 2.2);
       dot(ctx, pa[0], pa[1], 5, c.ink, c.bg); dot(ctx, pb[0], pb[1], 5, BC[basisOf(b)], c.bg);
@@ -200,7 +224,15 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
 
 /* ───────────── 4절 (1): H와 V를 복사하는 기계 / §4 (1) a machine that copies H and V ───────────── */
 (function () {
-  const S = { st: 4, th: 45, t: 1 };
+  const S = { st: 1, th: 45, t: 1 }, TB = 24;
+  /* 그림 위 줄: 그 단계가 보여 주는 것 / top line: what the step shows */
+  const TITLE = {
+    1: () => tr("1 · H를 넣으면: 기계가 만든 것 (주황) = 진짜 복사 HH (파랑) → fidelity 1", "1 · Feed H: what the machine makes (orange) = two true copies HH (blue) → fidelity 1"),
+    2: () => tr("2 · V를 넣으면: 주황 = 파랑 = VV → fidelity 1. H와 V는 완벽히 복사된다", "2 · Feed V: orange = blue = VV → fidelity 1. H and V are copied perfectly"),
+    3: () => tr("3 · D = (H + V)/√2를 넣으면: 주황 (HH + VV)/√2 ≠ 파랑 D⊗D → fidelity 0.5", "3 · Feed D = (H + V)/√2: orange (HH + VV)/√2 ≠ blue D⊗D → fidelity 0.5"),
+    4: () => tr("4 · 아무 각 θ (slider): 주황과 파랑은 0°, 90°, 180°에서만 같다", "4 · Any angle θ (slider): orange and blue agree only at 0°, 90° and 180°"),
+    5: () => tr("5 · Eve가 이 기계를 쓰면: Bob의 오류 25%, Eve가 아는 것 0.5 bit", "5 · Eve uses the machine: Bob's error 25%, Eve learns 0.5 bit")
+  };
   const amp = th => { const c_ = Math.cos(rad(th)), s_ = Math.sin(rad(th)); return { m: [c_, 0, 0, s_], q: [c_ * c_, c_ * s_, c_ * s_, s_ * s_], fj: (c_ ** 3 + s_ ** 3) ** 2, f1: c_ ** 4 + s_ ** 4 }; };
   const thOf = () => (S.st === 1 ? 0 : S.st === 2 ? 90 : S.st === 3 ? 45 : S.th);
   const z = v => (Math.abs(v) < 5e-4 ? 0 : v);
@@ -208,8 +240,8 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   let raf = 0;
   /* 5단계: Eve가 BB84에 이 기계를 쓸 때 / step 5: Eve uses the machine on BB84 */
   function drawEve(ctx, w, h, c, wide) {
-    const L = wide ? { x: 0, y: 0, w: w * 0.56, h } : { x: 0, y: 0, w, h: 330 };
-    const Rp = wide ? { x: w * 0.56 + 18, y: 0, w: w * 0.44 - 18, h } : { x: 0, y: 340, w, h: h - 340 };
+    const L = wide ? { x: 0, y: TB, w: w * 0.56, h: h - TB } : { x: 0, y: TB, w, h: 330 };
+    const Rp = wide ? { x: w * 0.56 + 18, y: TB, w: w * 0.44 - 18, h: h - TB } : { x: 0, y: TB + 340, w, h: h - TB - 340 };
     const cols = [tr("보냄", "sent"), tr("기계가 만듦", "machine makes"), tr("Bob의 photon만", "Bob's photon alone"), tr("Bob 오류", "Bob's error"), tr("Eve가 아는 것", "Eve learns")];
     const rows = [["H", "HH", "H", "0", tr("bit 그대로", "the bit")], ["V", "VV", "V", "0", tr("bit 그대로", "the bit")],
       ["D", "(DD + AA)/√2", tr("unpolarized", "unpolarized"), "½", tr("없음", "nothing")], ["A", "(DA + AD)/√2", tr("unpolarized", "unpolarized"), "½", tr("없음", "nothing")]];
@@ -226,18 +258,19 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     const box = { l: Rp.x + 44, t: Rp.y + 40, w: Rp.w - 56, h: Rp.h - 40 - 62 };
     const { X, Y } = axes(ctx, c, box, [0, 2], [0, 1.05], { xt: [[0.5, tr("H/V bit", "H/V bits")], [1.5, tr("D/A bit", "D/A bits")]], yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), grid: true });
     [[0, 1], [0.5, 0]].forEach(([e, k], g) => { const bw = box.w / 2 * 0.28;
-      [[e, c.fa, X(g + 0.5) - bw - 3], [k, c.vio, X(g + 0.5) + 3]].forEach(([v, col_, x]) => { if (v > 0) { ctx.fillStyle = col_; ctx.globalAlpha = 0.85; ctx.fillRect(x, Y(v), bw, Y(0) - Y(v)); ctx.globalAlpha = 1; }
+      [[e, c.fa, X(g + 0.5) - bw - 3], [k, c.miss, X(g + 0.5) + 3]].forEach(([v, col_, x]) => { if (v > 0) { ctx.fillStyle = col_; ctx.globalAlpha = 0.85; ctx.fillRect(x, Y(v), bw, Y(0) - Y(v)); ctx.globalAlpha = 1; }
         txt(ctx, v === 0.5 ? "½" : String(v), x + bw / 2, Y(v) - 5, { color: col_, size: 13, align: "center", w: "700" }); }); });
-    line(ctx, [[box.l, Y(0.25)], [box.l + box.w, Y(0.25)]], c.fa, 1.4, [5, 4]); line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.vio, 1.4, [5, 4]);
+    line(ctx, [[box.l, Y(0.25)], [box.l + box.w, Y(0.25)]], c.fa, 1.4, [5, 4]); line(ctx, [[box.l, Y(0.5)], [box.l + box.w, Y(0.5)]], c.miss, 1.4, [5, 4]);
     txt(ctx, "QBER 25%", box.l + box.w - 2, Y(0.25) + 13, { color: c.fa, size: 10.5, align: "right", w: "600" });
-    txt(ctx, "I_AE = 0.5", box.l + box.w - 2, Y(0.5) - 5, { color: c.vio, size: 10.5, align: "right", w: "600" });
-    wrapTxt(ctx, tr("빨강 = Bob의 오류 비율, 보라 = Eve가 아는 정보 (bit), 점선 = sifting한 key 평균", "red = Bob's error rate, violet = what Eve knows (bits), dashed = sifted-key average"), Rp.x + 4, Rp.y + 13, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
+    txt(ctx, "I_AE = 0.5 bit", box.l + box.w - 2, Y(0.5) - 5, { color: c.miss, size: 10.5, align: "right", w: "600" });
+    wrapTxt(ctx, tr("빨강 = Bob의 오류 비율, 주황 = Eve가 아는 것 (bit), 점선 = sifting한 key 평균", "red = Bob's error rate, orange = what Eve learns (bits), dashed = sifted-key average"), Rp.x + 4, Rp.y + 13, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
   }
-  const f = fig("cvK", w => (w >= 620 ? 370 : 700), (ctx, w, h, c) => {
+  const f = fig("cvK", w => (w >= 620 ? 370 + TB : 700 + TB), (ctx, w, h, c) => {
     const wide = w >= 620;
+    fitTxt(ctx, TITLE[S.st](), 6, 16, w - 12, { color: c.ink, size: 12.5, w: "700" });
     if (S.st === 5) { drawEve(ctx, w, h, c, wide); return; }
-    const L = wide ? { x: 0, y: 0, w: w * 0.54, h } : { x: 0, y: 0, w, h: 360 };
-    const Rp = wide ? { x: w * 0.54 + 18, y: 0, w: w * 0.46 - 18, h } : { x: 0, y: 370, w, h: h - 370 };
+    const L = wide ? { x: 0, y: TB, w: w * 0.54, h: h - TB } : { x: 0, y: TB, w, h: 360 };
+    const Rp = wide ? { x: w * 0.54 + 18, y: TB, w: w * 0.46 - 18, h: h - TB } : { x: 0, y: TB + 370, w, h: h - TB - 370 };
     const th = thOf(), A_ = amp(th);
     /* 위: 기계 그림 / top: the machine */
     const bx = L.x + L.w / 2, by = L.y + 44;
@@ -246,13 +279,13 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     txt(ctx, tr("H, V 복사기", "H/V copier"), bx, by + 19, { color: c.muted, size: 9.5, align: "center" });
     const xi = Math.max(L.x + 40, bx - 150), xo = Math.min(L.x + L.w - 70, bx + 150);
     [[by - 13, "ψ"], [by + 13, "e"]].forEach(([y, s]) => { arrow(ctx, xi + 22, y, bx - 40, y, c.muted, 1.3); txt(ctx, s, xi - 4, y + 5, { color: c.ink, size: 13, align: "right", w: "700", mono: true }); });
-    const gx = xi + 10, gy = by - 13, gr = 8, ga = rad(th); line(ctx, [[gx - gr * Math.cos(ga), gy + gr * Math.sin(ga)], [gx + gr * Math.cos(ga), gy - gr * Math.sin(ga)]], c.fa, 2.4);
-    txt(ctx, `θ = ${th}°`, gx, by - 27, { color: c.fa, size: 10.5, align: "center", mono: true });
+    const gx = xi + 10, gy = by - 13, gr = 8, ga = rad(th); line(ctx, [[gx - gr * Math.cos(ga), gy + gr * Math.sin(ga)], [gx + gr * Math.cos(ga), gy - gr * Math.sin(ga)]], c.ink, 2.4);
+    txt(ctx, `θ = ${th}°`, gx, by - 27, { color: c.ink, size: 10.5, align: "center", mono: true });
     txt(ctx, tr("빈 photon", "blank"), xi - 18, by + 17, { color: c.muted, size: 9.5, align: "right" });
     [[by - 13, "1"], [by + 13, "2"]].forEach(([y, s]) => { arrow(ctx, bx + 40, y, xo - 4, y, c.muted, 1.3); txt(ctx, "photon " + s, xo, y + 4, { color: c.ink, size: 10.5 }); });
     /* 막대: 기계가 만드는 것 vs 진짜 복사 / bars: what the machine makes vs two true copies */
     const box = { l: L.x + 42, t: L.y + 96, w: L.w - 52, h: L.h - 96 - 54 };
-    const { X, Y } = axes(ctx, c, box, [0, 4], [-1, 1], { xt: [[0.5, "HH"], [1.5, "HV"], [2.5, "VH"], [3.5, "VV"]], yt: [-1, -0.5, 0, 0.5, 1].map(v => [v, v.toFixed(1)]), ylabel: "amplitude" });
+    const { X, Y } = axes(ctx, c, box, [0, 4], [-1, 1.2], { xt: [[0.5, "HH"], [1.5, "HV"], [2.5, "VH"], [3.5, "VV"]], yt: [-1, -0.5, 0, 0.5, 1].map(v => [v, v.toFixed(1)]), ylabel: "amplitude" });
     line(ctx, [[box.l, Y(0)], [box.l + box.w, Y(0)]], c.muted, 1);
     for (let k = 0; k < 4; k++) { const bw = box.w / 4 * 0.3, xm = X(k + 0.5);
       [[A_.m[k], c.miss, xm - bw - 2], [A_.q[k], c.sig, xm + 2]].forEach(([v, col_, x]) => { v = z(v); if (!v) return;
@@ -262,32 +295,31 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     /* 오른쪽: fidelity를 점으로, 4단계부터 곡선으로 / right: fidelity as points, as curves from step 4 */
     const bx2 = { l: Rp.x + 44, t: Rp.y + 56, w: Rp.w - 64, h: Rp.h - 56 - 54 };
     const g = axes(ctx, c, bx2, [0, 180], [0, 1.05], { xt: [[0, "0° H"], [45, "45° D"], [90, "90° V"], [135, "135° A"], [180, "180°"]], yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("입력 각 θ", "input angle θ"), ylabel: "fidelity" });
-    wrapTxt(ctx, tr("보라 = 두 photon이 ψ⊗ψ로 통과할 확률 · 회색 점선 = photon 하나씩 ψ로 통과할 확률", "violet = both photons pass as ψ⊗ψ · grey dashed = each photon alone passes as ψ"), Rp.x + 4, Rp.y + 13, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
+    wrapTxt(ctx, tr("검정 = 두 photon이 함께 ψ⊗ψ로 통과할 확률 (fidelity) · 회색 점선 = photon 하나씩 ψ로 통과할 확률", "black = both photons pass together as ψ⊗ψ (fidelity) · grey dashed = each photon alone passes as ψ"), Rp.x + 4, Rp.y + 13, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
     if (S.st >= 4) {
       const tm = 180 * S.t, pj = [], p1 = [];
       for (let i = 0; i <= 360; i++) { const t = i / 2; if (t > tm) break; const a = amp(t); pj.push([g.X(t), g.Y(a.fj)]); p1.push([g.X(t), g.Y(a.f1)]); }
-      if (pj.length > 1) { line(ctx, p1, c.muted, 1.6, [5, 4]); line(ctx, pj, c.vio, 2.4); }
-      if (S.t >= 1) { dot(ctx, g.X(th), g.Y(A_.f1), 4.5, c.muted, c.ink); dot(ctx, g.X(th), g.Y(A_.fj), 6, c.vio, c.ink);
-        const lo = A_.fj < 0.6; txt(ctx, A_.fj.toFixed(3), g.X(th) + (th > 140 ? -10 : 10), g.Y(A_.fj) + (lo ? 18 : -10), { color: c.vio, size: 11, mono: true, w: "700", align: th > 140 ? "right" : "left" }); }
+      if (pj.length > 1) { line(ctx, p1, c.muted, 1.6, [5, 4]); line(ctx, pj, c.ink, 2.4); }
+      if (S.t >= 1) { dot(ctx, g.X(th), g.Y(A_.f1), 4.5, c.muted, c.ink); dot(ctx, g.X(th), g.Y(A_.fj), 6, c.ink, c.bg);
+        const lo = A_.fj < 0.6; txt(ctx, A_.fj.toFixed(3), g.X(th) + (th > 140 ? -10 : 10), g.Y(A_.fj) + (lo ? 18 : -10), { color: c.ink, size: 11, mono: true, w: "700", align: th > 140 ? "right" : "left" }); }
     }
     [[0, 1, 1, "H: 1"], [90, 1, 2, "V: 1"], [45, 0.5, 3, "D: 0.5"]].forEach(([t, v, k, s]) => { if (S.st >= k) {
-      ctx.fillStyle = c.vio; ctx.fillRect(g.X(t) - 5, g.Y(v) - 5, 10, 10); ctx.strokeStyle = c.ink; ctx.lineWidth = 1; ctx.strokeRect(g.X(t) - 5, g.Y(v) - 5, 10, 10);
-      if (S.st <= 3) txt(ctx, s, g.X(t) + (t === 0 ? 9 : 0), g.Y(v) + (v > 0.9 ? 18 : -10), { color: c.vio, size: 11, mono: true, w: "700", align: t === 0 ? "left" : "center" }); } });
+      ctx.fillStyle = c.ink; ctx.fillRect(g.X(t) - 5, g.Y(v) - 5, 10, 10);
+      if (S.st <= 3) txt(ctx, s, g.X(t) + (t === 0 ? 9 : 0), g.Y(v) + (v > 0.9 ? 18 : -10), { color: c.ink, size: 11, mono: true, w: "700", align: t === 0 ? "left" : "center" }); } });
   });
   const STEP = {
-    1: () => tr("1단계 · H 복사. 기계는 이렇게 만들어졌다: (1, 0) ⊗ (r, s) = (r, s, 0, 0) → (1, 0, 0, 0) = HH. 주황과 파랑 막대가 같다: fidelity 1.",
-      "Step 1 · Copy H. The machine is built to do this: (1, 0) ⊗ (r, s) = (r, s, 0, 0) → (1, 0, 0, 0) = HH. Orange and blue bars agree: fidelity 1."),
-    2: () => tr("2단계 · V 복사. (0, 1) ⊗ (r, s) = (0, 0, r, s) → (0, 0, 0, 1) = VV. 이것도 완벽하다. H와 V는 orthogonal이라 이런 기계가 있을 수 있다 (아래의 일반 증명).",
-      "Step 2 · Copy V. (0, 1) ⊗ (r, s) = (0, 0, r, s) → (0, 0, 0, 1) = VV. Also perfect: H and V are orthogonal, so such a machine can exist (general proof below)."),
-    3: () => tr("3단계 · D = (H + V)/√2를 넣는다. 기계는 matrix라 H와 V에 따로 작용한다: (HH + VV)/√2 = (0.707, 0, 0, 0.707). 진짜 복사는 D⊗D = (0.500, 0.500, 0.500, 0.500). 기계가 만든 것은 entangled pair (Bell state φ⁺)이지 D photon 두 개가 아니다: fidelity |⟨DD|out⟩|² = 0.500.",
-      "Step 3 · Feed D = (H + V)/√2. The machine is a matrix, so it acts on H and V separately: (HH + VV)/√2 = (0.707, 0, 0, 0.707). Two copies would be D⊗D = (0.500, 0.500, 0.500, 0.500). It made an entangled pair (the Bell state φ⁺), not two D photons: fidelity |⟨DD|out⟩|² = 0.500."),
+    1: () => tr("H 복사: (1, 0) ⊗ (r, s) = (r, s, 0, 0) → (1, 0, 0, 0) = HH. 기계는 이렇게 만들어졌다.",
+      "Copy H: (1, 0) ⊗ (r, s) = (r, s, 0, 0) → (1, 0, 0, 0) = HH. The machine is built to do this."),
+    2: () => tr("V 복사: (0, 1) ⊗ (r, s) = (0, 0, r, s) → (0, 0, 0, 1) = VV. H와 V는 orthogonal이라 이런 기계가 있을 수 있다 (아래 증명).",
+      "Copy V: (0, 1) ⊗ (r, s) = (0, 0, r, s) → (0, 0, 0, 1) = VV. H and V are orthogonal, so such a machine can exist (proof below)."),
+    3: () => tr("D 넣기: 기계는 linear라 H와 V에 따로 작용한다 → (HH + VV)/√2 = (0.707, 0, 0, 0.707). 진짜 복사 D⊗D = (0.500, 0.500, 0.500, 0.500).\nentangled pair (Bell state φ⁺)이지 D photon 두 개가 아니다: fidelity |⟨DD|out⟩|² = 0.500.",
+      "Feed D: the machine is linear, so it acts on H and V separately → (HH + VV)/√2 = (0.707, 0, 0, 0.707). Two true copies D⊗D = (0.500, 0.500, 0.500, 0.500).\nAn entangled pair (the Bell state φ⁺), not two D photons: fidelity |⟨DD|out⟩|² = 0.500."),
     4: () => { const th = S.th, a = amp(th);
-      return tr(`4단계 · 아무 각 θ: ψ = (cos θ, sin θ). 기계: (cos θ, 0, 0, sin θ). 진짜 복사: (cos²θ, cos θ sin θ, cos θ sin θ, sin²θ). HV, VH 막대는 cos θ sin θ = 0, 즉 θ = 0°, 90°, 180°에서만 맞는다.`,
-        `Step 4 · Any angle θ: ψ = (cos θ, sin θ). Machine: (cos θ, 0, 0, sin θ). Two copies: (cos²θ, cos θ sin θ, cos θ sin θ, sin²θ). The HV and VH bars can only agree where cos θ sin θ = 0: θ = 0°, 90°, 180°.`) +
-        `\nθ = ${th}°: ${tr("기계", "machine")} ${v4(a.m)}, ${tr("복사", "copies")} ${v4(a.q)} → fidelity (cos³θ + sin³θ)² = ${a.fj.toFixed(3)}, ${tr("photon 하나씩", "each photon alone")} cos⁴θ + sin⁴θ = ${a.f1.toFixed(3)}` +
+      return `θ = ${th}°: ${tr("기계", "machine")} (cos θ, 0, 0, sin θ) = ${v4(a.m)}, ${tr("진짜 복사", "true copies")} (cos²θ, cos θ sin θ, cos θ sin θ, sin²θ) = ${v4(a.q)}` +
+        `\nfidelity (cos³θ + sin³θ)² = ${a.fj.toFixed(3)} · ${tr("photon 하나씩", "each photon alone")} cos⁴θ + sin⁴θ = ${a.f1.toFixed(3)} · ${tr("HV, VH 막대는 cos θ sin θ = 0에서만 맞는다", "the HV and VH bars agree only where cos θ sin θ = 0")}` +
         (Math.abs(th - 135) < 0.5 ? tr(" · A: (HH − VV)/√2 = (DA + AD)/√2라 AA가 전혀 없다", " · A: (HH − VV)/√2 = (DA + AD)/√2 contains no AA at all") : ""); },
-    5: () => tr("5단계 · Eve가 이 기계를 channel에 넣고 photon 2를 갖는다. H, V: Bob의 photon은 그대로 (오류 0%), Eve의 복사는 완벽하다. D, A: Bob의 D/A 결과가 반반이라 (3단계) 절반이 틀리고, Eve의 photon은 Alice의 bit에 대해 아무것도 알려 주지 않는다. sifting한 key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit. 모두 가로채 다시 보내기와 같은 숫자다. 11% 한계를 훨씬 넘는다.",
-      "Step 5 · Eve puts the machine in the channel and keeps photon 2. H, V: Bob's photon is untouched (0% error) and Eve's copy is perfect. D, A: Bob's D/A result is 50/50 (step 3), so he is wrong half the time, and Eve's photon tells her nothing about Alice's bit. Sifted key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit, the same numbers as full intercept-resend. Far above the 11% limit.")
+    5: () => tr("H, V: Bob의 photon은 그대로 (오류 0), Eve의 복사는 완벽하다. D, A: Bob의 D/A 결과가 반반이라 (3단계) 오류 ½, Eve는 아무것도 모른다.\nsifting한 key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit: 모두 가로채 다시 보내기와 같은 숫자, 11% 한계를 훨씬 넘는다.",
+      "H, V: Bob's photon is untouched (0 error) and Eve's copy is perfect. D, A: Bob's D/A result is 50/50 (step 3), error ½, and Eve learns nothing.\nSifted key: QBER = ½ × 0 + ½ × ½ = 25%, I_AE = ½ × 1 + ½ × 0 = 0.5 bit: the same numbers as full intercept-resend, far above the 11% limit.")
   };
   function grow() { /* 4단계 곡선은 그려지듯 나타난다 / the step-4 curves appear as if being drawn */
     cancelAnimationFrame(raf); if (REDUCED || S.st !== 4) { S.t = 1; paint(f); return; }
@@ -295,7 +327,8 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     const loop = t => { S.t = Math.min(1, (t - t0) / 1200); paint(f); if (S.t < 1) raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
   }
-  function upd() { $("rK").textContent = STEP[S.st](); paint(f); }
+  /* θ slider는 4단계에서만 보인다 / the θ slider shows only in step 4 */
+  function upd() { $("rK").textContent = STEP[S.st](); $("lKt").style.display = S.st === 4 ? "" : "none"; paint(f); }
   const syncSeg = () => document.querySelectorAll("#gKstep button").forEach(b => setPressed(b, +b.dataset.v === S.st));
   bindSeg("gKstep", v => { S.st = +v; upd(); grow(); });
   bindRange("iKt", "oKt", v => v + "°", v => { S.th = v; if (S.st !== 4) { S.st = 4; syncSeg(); S.t = 1; } upd(); });
@@ -327,13 +360,16 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     txt(ctx, tr(`ψ와 φ: ${ds}°`, `ψ and φ: ${ds}°`), L.x + L.w - 4, L.y + 50, { color: c.miss, size: 11.5, w: "700", align: "right" });
     txt(ctx, tr(`복사 ψψ와 φφ: ${d2.toFixed(1)}°`, `copies ψψ and φφ: ${d2.toFixed(1)}°`), L.x + L.w - 4, L.y + 68, { color: c.sig, size: 11.5, w: "700", align: "right" });
     /* (나) 복사 뒤 overlap vs 복사 전 overlap / (b) overlap after versus overlap before */
-    wrapTxt(ctx, tr("초록 원 = 복사할 수 있는 두 경우뿐: x = 0 (orthogonal), x = 1 (같은 상태)", "green circles = the only copyable pairs: x = 0 (orthogonal) and x = 1 (the same state)"), Rp.x + 4, Rp.y + 13, Rp.w - 8, 13, { color: c.muted, size: 10.5 });
+    badge(ctx, Rp.x + 10, Rp.y + 10, 4, c);
+    wrapTxt(ctx, tr("초록 원 = 복사할 수 있는 두 경우뿐: x = 0 (orthogonal), x = 1 (같은 상태)", "green circles = the only copyable pairs: x = 0 (orthogonal) and x = 1 (the same state)"), Rp.x + 23, Rp.y + 14, Rp.w - 25, 13, { color: c.ink, size: 10.5, w: "600" });
     const box = { l: Rp.x + 46, t: Rp.y + 44, w: Rp.w - 60, h: Rp.h - 44 - 54 };
     const g = axes(ctx, c, box, [0, 1], [0, 1.02], { xt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("복사 전 overlap x = ⟨ψ|φ⟩", "overlap before, x = ⟨ψ|φ⟩"), ylabel: tr("뒤의 overlap", "overlap after") });
     line(ctx, [[g.X(0), g.Y(0)], [g.X(1), g.Y(1)]], c.miss, 2.4);
     const q = []; for (let i = 0; i <= 100; i++) { const u = i / 100; q.push([g.X(u), g.Y(u * u)]); } line(ctx, q, c.sig, 2.4);
-    txt(ctx, tr("y = x: 어떤 unitary든", "y = x: any unitary"), g.X(0.04), g.Y(0.42), { color: c.miss, size: 11, w: "700" });
-    txt(ctx, tr("y = x²: 복사 두 개", "y = x²: two copies"), g.X(0.97), g.Y(0.4), { color: c.sig, size: 11, w: "700", align: "right" });
+    badge(ctx, g.X(0.04) + 8, g.Y(0.42) - 4, 2, c);
+    txt(ctx, tr("y = x: 어떤 unitary든", "y = x: any unitary"), g.X(0.04) + 21, g.Y(0.42), { color: c.miss, size: 11, w: "700" });
+    const l3 = tr("y = x²: 복사 두 개", "y = x²: two copies");
+    txt(ctx, l3, g.X(0.97), g.Y(0.4), { color: c.sig, size: 11, w: "700", align: "right" }); badge(ctx, g.X(0.97) - textW(ctx, l3, 11, "700") - 13, g.Y(0.4) - 4, 3, c);
     [[0, 0], [1, 1]].forEach(([u, v]) => { ctx.strokeStyle = c.ok; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(g.X(u), g.Y(v), 8, 0, 7); ctx.stroke(); });
     if (x - x2 > 0.004) line(ctx, [[g.X(x), g.Y(x)], [g.X(x), g.Y(x2)]], c.fa, 2.2);
     dot(ctx, g.X(x), g.Y(x), 6, c.miss, c.ink); dot(ctx, g.X(x), g.Y(x2), 6, c.sig, c.ink);
@@ -372,10 +408,16 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     const P = panels(w, h, 2, 24, 240);
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 62, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 1], [0, 0.3], { xt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), yt: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3].map(v => [v, pct(v, 0)]), xlabel: tr("가로챈 비율 f", "fraction intercepted f"), ylabel: "QBER" });
-      line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("수업 경보 13%", "course alarm 13%"), box.l + box.w - 4, Y(0.13) - 5, { color: c.fa, size: 10, align: "right" });
-      line(ctx, [[box.l, Y(0.11)], [box.l + box.w, Y(0.11)]], c.muted, 1.2, [2, 3]); txt(ctx, tr("보안 한계 11%", "security limit 11%"), box.l + box.w - 4, Y(0.11) + 13, { color: c.muted, size: 10, align: "right" });
-      line(ctx, [[X(0), Y(0)], [X(1), Y(0.25)]], c.vio, 2.2);
-      dot(ctx, X(S.f), Y(S.f / 4), 6, c.vio, c.ink); }
+      /* 13% = 수업 경보 (회색 점선), 11% = 보안 한계 (빨간 점선): 12장 그림과 같은 색 / 13% course alarm grey dotted, 11% security limit red dashed: same colours as chapter 12 */
+      line(ctx, [[box.l, Y(0.13)], [box.l + box.w, Y(0.13)]], c.muted, 1.3, [2, 3]); txt(ctx, tr("수업 경보 13%", "course alarm 13%"), box.l + box.w - 4, Y(0.13) - 5, { color: c.muted, size: 10, align: "right" });
+      line(ctx, [[box.l, Y(0.11)], [box.l + box.w, Y(0.11)]], c.fa, 1.4, [5, 4]); txt(ctx, tr("보안 한계 11%", "security limit 11%"), box.l + box.w - 4, Y(0.11) + 13, { color: c.fa, size: 10, align: "right", w: "600" });
+      badge(ctx, box.l + 14, Y(0.12), 5, c);
+      line(ctx, [[X(0), Y(0)], [X(1), Y(0.25)]], c.ink, 2.2);
+      /* f = 0.44에서 11%를 넘는다 / crosses 11% at f = 0.44 */
+      dot(ctx, X(0.44), Y(0.11), 4.5, c.bg, c.fa); txt(ctx, "f = 0.44", X(0.44) + 7, Y(0.11) + 14, { color: c.fa, size: 10, mono: true, w: "600" });
+      const l4 = "QBER = f/4"; txt(ctx, l4, X(0.84), Y(0.21) - 8, { color: c.ink, size: 11.5, w: "700", align: "right" });
+      badge(ctx, X(0.84) - textW(ctx, l4, 11.5, "700") - 13, Y(0.21) - 12, 4, c);
+      dot(ctx, X(S.f), Y(S.f / 4), 6, c.ink, c.bg); }
     /* 둘째 칸: polarizer 각에 따른 basis별 오류 / second panel: error in each basis versus polarizer angle */
     { const p = P[1];
       const nl = wrapTxt(ctx, tr("polarizer 각 α에 따른 basis별 오류 · 파랑 H/V basis, 보라 D/A basis, 점선 = 평균 25%", "error in each basis versus polarizer angle α · blue H/V basis, violet D/A basis, dashed = mean 25%"), p.x + 4, p.y + 13, p.w - 8, 13, { color: c.muted, size: 10.5 });
@@ -407,18 +449,22 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     const P = panels(w, h, 2, 24, 240), m = S.mu;
     /* (가) 고른 μ의 세 비율 / (a) the three fractions at the chosen μ */
     { const p = P[0], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
-      const { X, Y } = axes(ctx, c, box, [0, 3], [0, 1], { xt: [[0.5, tr("0개", "none")], [1.5, tr("1개", "one")], [2.5, tr("2개 이상", "two or more")]], yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), grid: true, xlabel: tr("한 clock의 detection 수", "detections in one clock"), ylabel: tr("clock 비율", "fraction of clocks") });
-      [[P0(m), c.muted], [P1(m), c.sig], [P2(m), c.fa]].forEach(([v, col], i) => {
+      const { X, Y } = axes(ctx, c, box, [0, 3], [0, 1], { xt: [[0.5, tr("0개 (click 없음)", "none (no click)")], [1.5, tr("1개 (남김)", "one (kept)")], [2.5, tr("2개 이상 (버림)", "two or more (dropped)")]], yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), grid: true, xlabel: tr("한 clock의 detection 수", "detections in one clock"), ylabel: tr("clock 비율", "fraction of clocks") });
+      [[P0(m), c.muted], [P1(m), c.ok], [P2(m), c.fa]].forEach(([v, col], i) => {
         const bw = box.w / 3 * 0.5, x0 = X(i + 0.5) - bw / 2; ctx.fillStyle = col; ctx.globalAlpha = 0.75; ctx.fillRect(x0, Y(v), bw, Y(0) - Y(v)); ctx.globalAlpha = 1;
         txt(ctx, pct(v), X(i + 0.5), Y(v) - 6, { color: c.ink, size: 10.5, align: "center", mono: true }); });
-      txt(ctx, `μ = ${m.toFixed(2)} · Poisson`, box.l + box.w, box.t - 8, { color: c.muted, size: 10.5, align: "right" }); }
+      const l1 = `μ = ${m.toFixed(2)} · Poisson`; txt(ctx, l1, box.l + box.w, box.t - 8, { color: c.ink, size: 10.5, align: "right", w: "600" });
+      badge(ctx, box.l + box.w - textW(ctx, l1, 10.5, "600") - 13, box.t - 12, 1, c);
+      const l2 = tr("회색 click 없음 · 초록 하나 (남김) · 빨강 둘 이상 (버림)", "grey no click · green one (kept) · red two or more (dropped)");
+      txt(ctx, l2, box.l + box.w - 4, box.t + 12, { color: c.muted, size: 10, align: "right" }); badge(ctx, box.l + box.w - textW(ctx, l2, 10) - 17, box.t + 8, 2, c); }
     /* (나) μ에 따른 세 비율 / (b) the three fractions versus μ */
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 2], [0, 1], { xt: [0, 0.5, 1, 1.5, 2].map(v => [v, v.toFixed(1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, pct(v, 0)]), xlabel: tr("평균 detection 수 μ", "mean detections μ"), ylabel: tr("clock 비율", "fraction of clocks") });
-      [[P0, c.muted], [P1, c.sig], [P2, c.fa]].forEach(([fn, col]) => { const q = []; for (let i = 0; i <= 200; i++) { const x = i / 100; q.push([X(x), Y(fn(x))]); } line(ctx, q, col, 2); });
-      line(ctx, [[X(m), box.t], [X(m), box.t + box.h]], c.vio, 1.2, [4, 3]);
-      [[P0, c.muted], [P1, c.sig], [P2, c.fa]].forEach(([fn, col]) => dot(ctx, X(m), Y(fn(m)), 5, col, c.ink));
-      txt(ctx, tr("회색 0개, 파랑 1개, 빨강 2개 이상", "grey none, blue one, red two or more"), box.l + box.w - 4, box.t + 10, { color: c.muted, size: 10.5, align: "right" }); }
+      [[P0, c.muted], [P1, c.ok], [P2, c.fa]].forEach(([fn, col]) => { const q = []; for (let i = 0; i <= 200; i++) { const x = i / 100; q.push([X(x), Y(fn(x))]); } line(ctx, q, col, 2); });
+      line(ctx, [[X(m), box.t], [X(m), box.t + box.h]], c.ink, 1.2, [4, 3]);
+      [[P0, c.muted], [P1, c.ok], [P2, c.fa]].forEach(([fn, col]) => dot(ctx, X(m), Y(fn(m)), 5, col, c.ink));
+      const l3 = tr("검은 점선 = 지금 μ, 그 위의 세 점: μ = −ln P(0)", "black dashed = current μ, three dots on it: μ = −ln P(0)");
+      txt(ctx, l3, box.l + box.w - 4, box.t - 8, { color: c.ink, size: 10, align: "right", w: "600" }); badge(ctx, box.l + box.w - textW(ctx, l3, 10, "600") - 17, box.t - 12, 3, c); }
   });
   function upd() {
     const m = S.mu;
@@ -434,9 +480,12 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
   const S = { th: 22.5, inp: "D" }, PHI = { H: 0, V: 90, D: 45, A: -45 };
   const norm = a => { let x = ((a % 180) + 180) % 180; if (x > 90) x -= 180; return x; };   /* 선의 방향은 180° 주기 / a line's direction repeats every 180° */
   const outA = () => norm(2 * S.th - PHI[S.inp]);
-  const f = fig("cvW", w => (w >= 600 ? 300 : 540), (ctx, w, h, c) => {
-    const wide = w >= 600, L = wide ? { x: 0, y: 0, w: w * 0.48, h } : { x: 0, y: 0, w, h: 290 };
-    const R = wide ? { x: w * 0.48 + 16, y: 0, w: w * 0.52 - 16, h } : { x: 0, y: 300, w, h: h - 300 };
+  const TB = 24;
+  const f = fig("cvW", w => (w >= 600 ? 300 + TB : 540 + TB), (ctx, w, h, c) => {
+    badge(ctx, 11, 11, 3, c);
+    fitTxt(ctx, tr("위 그림 ③의 D/A arm: λ/2 plate가 방향을 돌리고, PBS가 둘로 가른다", "The D/A arm (③ above): the λ/2 plate turns the direction, the PBS splits it in two"), 25, 15, w - 30, { color: c.ink, size: 12, w: "700" });
+    const wide = w >= 600, L = wide ? { x: 0, y: TB, w: w * 0.48, h: h - TB } : { x: 0, y: TB, w, h: 290 };
+    const R = wide ? { x: w * 0.48 + 16, y: TB, w: w * 0.52 - 16, h: h - TB } : { x: 0, y: TB + 300, w, h: h - TB - 300 };
     const out = outA(), phi = PHI[S.inp];
     /* (가) polarization 방향 그림 / (a) polarization dial */
     const cx = L.x + L.w / 2, cy = L.y + L.h / 2 + 8, r = Math.min(L.w, L.h) * 0.34;
@@ -445,11 +494,11 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
     ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
     dl(0, r, c.sig, 1, [3, 3]); dl(90, r, c.sig, 1, [3, 3]); dl(45, r, c.vio, 1, [3, 3]); dl(-45, r, c.vio, 1, [3, 3]);
     [["H", 0, c.sig], ["V", 90, c.sig], ["D", 45, c.vio], ["A", -45, c.vio]].forEach(([s, a, col_]) => { const p = dir(a, r + 13); txt(ctx, s, p[0], p[1] + 4, { color: col_, size: 12, w: "700", align: "center" }); });
-    dl(S.th, r * 1.08, c.fa, 2, [7, 5]);
+    dl(S.th, r * 1.08, c.muted, 2, [7, 5]);
     dl(phi, r * 0.78, c.ink, 3.2); dl(out, r * 0.9, c.miss, 3.2);
     const lt = (deg, rr, s, col_) => { const p = dir(deg, rr); txt(ctx, s, p[0], p[1] + 4, { color: col_, size: 11, w: "700", align: p[0] < cx - 4 ? "right" : p[0] > cx + 4 ? "left" : "center" }); };
-    lt(S.th + 180, r * 1.08 + 6, tr(`축 ${S.th}°`, `axis ${S.th}°`), c.fa);
-    wrapTxt(ctx, tr("검정 = 들어오는 photon, 빨강 점선 = λ/2 fast axis, 주황 = 나가는 방향 (축에 대해 거울상)", "black = incoming photon, red dashed = λ/2 fast axis, orange = outgoing direction (mirror image about the axis)"), L.x + 4, L.y + 13, L.w - 8, 13, { color: c.muted, size: 10.5 });
+    lt(S.th + 180, r * 1.08 + 6, tr(`축 ${S.th}°`, `axis ${S.th}°`), c.muted);
+    wrapTxt(ctx, tr("검정 = 들어오는 photon, 회색 점선 = λ/2 fast axis, 주황 = 나가는 방향 (축에 대해 거울상)", "black = incoming photon, grey dashed = λ/2 fast axis, orange = outgoing direction (mirror image about the axis)"), L.x + 4, L.y + 13, L.w - 8, 13, { color: c.muted, size: 10.5 });
     /* (나) PBS와 두 출구 / (b) the PBS and its two ports */
     const pH = Math.cos(rad(out)) ** 2, pV = 1 - pH, daIn = S.inp === "D" || S.inp === "A";
     const bx = R.x + 20, by = R.y + 54, bs = 40;
@@ -495,15 +544,20 @@ function wrapTxt(ctx, s, x, y, maxW, lh, o = {}) {
           ctx.fillStyle = !sameB ? c.muted : i === j ? c.ok : c.fa; ctx.globalAlpha = !sameB ? 0.08 + 0.3 * fr : 0.12 + 0.75 * Math.min(1, fr * 1.4); ctx.fillRect(x + 2, y + 2, cell - 4, cell - 4); ctx.globalAlpha = 1;
           txt(ctx, pct(fr), x + cell / 2, y + cell / 2 + 4, { color: c.ink, size: cell > 60 ? 12 : 10.5, align: "center", mono: true, w: "600" }); }
       }
+      /* ② H행 V칸, ③ D행 A칸: 맞출 때 최소로 하는 칸 / 2 H row V column, 3 D row A column: the cells minimized when aligning */
+      badge(ctx, x0 + cell + 10, y0 + 10, 2, c); badge(ctx, x0 + 3 * cell + 10, y0 + 2 * cell + 10, 3, c);
       ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(x0 + 1, y0 + 1, 2 * cell - 2, 2 * cell - 2); ctx.strokeRect(x0 + 2 * cell + 1, y0 + 2 * cell + 1, 2 * cell - 2, 2 * cell - 2);
       txt(ctx, tr("굵은 칸 = 같은 basis (남김) · 초록 맞음, 빨강 오류, 회색 버림 · 줄마다 합 100%", "bold boxes = same basis (kept) · green right, red error, grey discarded · each row adds to 100%"), p.x + 4, y0 + 4 * cell + 22, { color: c.muted, size: 10 }); }
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 25], [0, 0.2], { xt: [0, 5, 10, 15, 20, 25].map(v => [v, v + "°"]), yt: [0, 0.05, 0.1, 0.15, 0.2].map(v => [v, pct(v, 0)]), xlabel: tr("frame 회전 δ", "frame turned by δ"), ylabel: tr("같은 basis 오류", "same-basis error") });
-      line(ctx, [[box.l, Y(0.11)], [box.l + box.w, Y(0.11)]], c.fa, 1.2, [5, 4]); txt(ctx, tr("보안 한계 11%", "security limit 11%"), box.l + 6, Y(0.11) - 5, { color: c.fa, size: 10 });
-      const q = []; for (let i = 0; i <= 250; i++) { const d = i / 10; q.push([X(d), Y(Math.sin(rad(d)) ** 2)]); } line(ctx, q, c.vio, 2.2);
+      line(ctx, [[box.l, Y(0.11)], [box.l + box.w, Y(0.11)]], c.fa, 1.4, [5, 4]); badge(ctx, box.l + 12, Y(0.11) - 10, 5, c);
+      txt(ctx, tr("보안 한계 11%", "security limit 11%"), box.l + 25, Y(0.11) - 6, { color: c.fa, size: 10, w: "600" });
+      const q = []; for (let i = 0; i <= 250; i++) { const d = i / 10; q.push([X(d), Y(Math.sin(rad(d)) ** 2)]); } line(ctx, q, c.ink, 2.2);
+      badge(ctx, X(23.5) - 14, Y(Math.sin(rad(23.5)) ** 2) - 4, 4, c);
       const e = Math.sin(rad(S.d)) ** 2, right = S.d > 15;
-      line(ctx, [[box.l, Y(e)], [X(S.d), Y(e)], [X(S.d), Y(0)]], c.vio, 1.2, [4, 3]); dot(ctx, X(S.d), Y(e), 6, c.vio, c.ink);
-      txt(ctx, `δ = ${S.d}° → ${pct(e, 2)}`, X(S.d) + (right ? -10 : 10), Y(e) + (right ? -10 : 4), { color: c.vio, size: 10.5, w: "600", align: right ? "right" : "left" }); }
+      line(ctx, [[box.l, Y(e)], [X(S.d), Y(e)], [X(S.d), Y(0)]], c.ink, 1.2, [4, 3]); dot(ctx, X(S.d), Y(e), 6, c.ink, c.bg);
+      txt(ctx, `δ = ${S.d}° → ${pct(e, 2)}`, X(S.d) + (right ? -10 : 10), Y(e) + (right ? -10 : 4), { color: c.ink, size: 10.5, w: "600", align: right ? "right" : "left" });
+      const xl = tr("frame 회전 δ", "frame turned by δ"); badge(ctx, box.l + box.w / 2 - textW(ctx, xl) / 2 - 13, box.t + box.h + 26, 1, c); }
   });
   function upd() {
     const e = Math.sin(rad(S.d)) ** 2, cr = Math.sin(rad(2 * S.d));
