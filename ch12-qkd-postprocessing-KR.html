@@ -31,7 +31,7 @@
       <a href="#s7"><rect x="170" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="240" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ Eve가 아는 양</text><text x="240" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)"><tspan font-style="italic">I</tspan><tspan dy="3.15" font-size="7.56">AE</tspan><tspan dy="-3.15"> = f/2 = 2q · 7절</tspan></text></a>
       <a href="#s8"><rect x="324" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="394" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑧ Eve가 더 잘하려면</text><text x="394" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)">17% → 14.6% → 11% · 8절</text></a>
       <a href="#s9"><rect x="478" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--sig)"/><text x="548" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑨ Bob이 더 잘하려면</text><text x="548" y="192" font-size="10.5" text-anchor="middle" fill="var(--sig)">PA · 양방향 18.9% · 9절</text></a>
-      <a href="#s12"><rect x="632" y="144" width="132" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="698" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실험: BB84 QKD</text><text x="698" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">2주 · 12절</text></a>
+      <a href="#s12"><rect x="632" y="144" width="132" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="698" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">실험: BB84 QKD</text><text x="698" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">1부 · 2부 · 12절</text></a>
     </svg>
   </div>
 </header>
@@ -49,8 +49,98 @@
     <dt>raw key</dt><dd>single detection마다 Bob이 얻은 결과 목록, 그리고 같은 clock에 Alice가 보낸 상태 목록 (basis를 비교하기 전).</dd>
     <dt>sifted key</dt><dd>raw key에서 basis가 같은 clock만 남겨 bit로 바꾼 것 (error correction 전).</dd>
   </dl></div>
+  <div class="say"><p><b>Sifting은 이렇게 한다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>Bob은 single detection이 있는 clock마다 자기 basis만 공개 channel로 알린다. 결과 (H, V, D, A)는 알리지 않는다 (그림의 ①).</li>
+    <li>Alice는 자기 basis와 비교해 basis가 같은 clock 번호를 알린다: 그림에서는 clock 1과 4 (②, 초록 칸). basis가 다른 clock에서 Bob의 결과는 Alice의 bit와 상관없이 반반이므로 (11장 3절) 버린다.</li>
+    <li>둘 다 남은 clock의 polarization을 bit로 바꾼다: H, D → 1, V, A → 0 (그림의 ③ 줄). 양쪽 basis가 무작위이므로 clock의 약 절반이 남는다.</li>
+    <li>공개 channel로는 basis와 clock 번호만 오가고, bit 값은 절대 오가지 않는다 (그림의 ④).</li>
+  </ol></div>
+  <div class="stage mapstage short">
+<!-- fig12:s1-sift -->
+<svg viewBox="0 0 780 336" role="img" aria-label="이 그림의 번호는 위 글의 1–4와 같다. 아래 예제 표의 clock 1–4. 위: Alice가 quantum channel로 H, D, V, A photon을 보내고, Bob은 무작위 basis + + × ×로 측정해 H, V, A, A를 얻는다. 아래 공개 channel: 1 Bob이 basis만 알리고, 2 Alice가 basis가 같은 clock 1과 4를 남기라고 알린다. 3 둘 다 남은 clock을 bit로 바꾼다 (H → 1, A → 0). 4 bit 값은 공개 channel로 가지 않는다. 초록 칸 = 남는 clock" style="font-family: var(--sans);">
+<defs><marker id="m12s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<defs><marker id="m12s1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<text x="12" y="18" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="600">아래 예제 표의 clock 1–4: 누가 어느 channel로 무엇을 보내나</text>
+<rect x="12" y="30" width="214" height="164" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="24" y="50" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">Alice</text>
+<rect x="99" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<rect x="189" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<text x="24" y="75" font-size="11" fill="var(--muted)" text-anchor="start">clock</text>
+<text x="112" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">1</text>
+<text x="142" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">2</text>
+<text x="172" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">3</text>
+<text x="202" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">4</text>
+<text x="24" y="99" font-size="11" fill="var(--muted)" text-anchor="start">보냄</text>
+<text x="112" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">H</text>
+<text x="142" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">D</text>
+<text x="172" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">V</text>
+<text x="202" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">A</text>
+<text x="24" y="123" font-size="11" fill="var(--muted)" text-anchor="start">basis</text>
+<text x="112" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="142" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<text x="172" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="202" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<path d="M20 134H218" stroke="var(--line)" stroke-width="1" fill="none"/>
+<circle cx="30" cy="152" r="8.5" fill="var(--sig)"/><text x="30" y="155.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="44" y="156" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="600">bit</text>
+<text x="112" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">1</text>
+<text x="142" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="172" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="202" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0</text>
+<text x="24" y="184" font-size="10.5" fill="var(--muted)" text-anchor="start">H, D → 1 · V, A → 0</text>
+<rect x="554" y="30" width="214" height="164" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="566" y="50" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">Bob</text>
+<rect x="641" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<rect x="731" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<text x="566" y="75" font-size="11" fill="var(--muted)" text-anchor="start">clock</text>
+<text x="654" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">1</text>
+<text x="684" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">2</text>
+<text x="714" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">3</text>
+<text x="744" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">4</text>
+<text x="566" y="99" font-size="11" fill="var(--muted)" text-anchor="start">basis</text>
+<text x="654" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="684" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="714" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<text x="744" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<text x="566" y="123" font-size="11" fill="var(--muted)" text-anchor="start">얻음</text>
+<text x="654" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">H</text>
+<text x="684" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">V</text>
+<text x="714" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">A</text>
+<text x="744" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">A</text>
+<path d="M562 134H760" stroke="var(--line)" stroke-width="1" fill="none"/>
+<circle cx="572" cy="152" r="8.5" fill="var(--sig)"/><text x="572" y="155.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="586" y="156" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="600">bit</text>
+<text x="654" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">1</text>
+<text x="684" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="714" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="744" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0</text>
+<text x="566" y="184" font-size="10.5" fill="var(--muted)" text-anchor="start">H, D → 1 · V, A → 0</text>
+<path d="M228 98H550" stroke="var(--ink)" stroke-width="1.8" fill="none" marker-end="url(#m12s1k)"/>
+<text x="390" y="72" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="600">quantum channel: clock마다 photon 하나</text>
+<circle cx="300" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M293.5 98.0L306.5 98.0" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="300" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">H</text>
+<circle cx="350" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M345.4 102.6L354.6 93.4" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="350" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">D</text>
+<circle cx="400" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M400.0 104.5L400.0 91.5" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="400" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">V</text>
+<circle cx="450" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M445.4 93.4L454.6 102.6" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="450" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">A</text>
+<text x="390" y="142" font-size="10.5" fill="var(--muted)" text-anchor="middle">Eve가 건드리면 오류가 생긴다 (2절)</text>
+<rect x="300" y="158" width="12" height="12" rx="2" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/><text x="318" y="168" font-size="11" fill="var(--ink)" text-anchor="start">초록 칸 = basis가 같은 clock → 남김</text>
+<text x="390" y="214" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="600">공개 channel: Eve도 읽는다 (바꾸지는 못한다)</text>
+<path d="M12 222H768" stroke="var(--line)" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/><path d="M12 302H768" stroke="var(--line)" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/>
+<path d="M118 194V222" stroke="var(--line)" stroke-width="1.2" fill="none"/><path d="M662 194V222" stroke="var(--line)" stroke-width="1.2" fill="none"/>
+<path d="M662 252H124" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#m12s1)"/>
+<circle cx="150" cy="236" r="8.5" fill="var(--sig)"/><text x="150" y="239.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="164" y="240" font-size="11.5" fill="var(--ink)" text-anchor="start">Bob → Alice: 내 basis는 + + × × (결과 H V A A는 말하지 않는다)</text>
+<path d="M118 290H656" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#m12s1)"/>
+<circle cx="150" cy="274" r="8.5" fill="var(--sig)"/><text x="150" y="277.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="164" y="278" font-size="11.5" fill="var(--ink)" text-anchor="start">Alice → Bob: basis가 같은 clock 1, 4만 남긴다</text>
+<circle cx="20" cy="322" r="8.5" fill="var(--sig)"/><text x="20" y="325.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="34" y="326" font-size="11.5" fill="var(--ink)" text-anchor="start">bit 값 (1, 0)은 공개 channel로 가지 않는다: 둘 다 자기 표의 ③ 줄에서 읽는다</text>
+</svg>
+<!-- /fig12:s1-sift -->
+  </div>
   <div class="eq" data-tex="\begin{gathered} \Cv{\text{basis}_A(k)} = \Cv{\text{basis}_B(k)} \text{ 이면 clock } k \text{ 남김} \\ H, D \to \text{bit } 1,\ \ V, A \to 0, \qquad \text{남는 비율} \approx \tfrac12 \end{gathered}"></div>
-  <p class="say">쉽게 말하면: single detection이 있는 clock k마다 Bob은 자기 basis를 알리고 결과는 알리지 않는다. Alice는 clock k에 자기가 쓴 basis와 비교해 남길 clock을 알린다. 둘 다 남은 polarization을 bit로 바꾼다. basis가 다른 clock에서는 Bob의 결과가 Alice의 bit와 상관없이 반반으로 나오므로 (11장 3절) 버린다. 양쪽 basis가 무작위이므로 clock의 약 절반이 남는다. 공개 channel로는 basis와 clock 번호만 오가고, bit 값은 절대 오가지 않는다.</p>
   <div class="calc">
     <p class="h">예제: detection 열 개</p>
     <div class="tbl"><table>
@@ -112,7 +202,7 @@
   <div class="stage mapstage">
     <svg viewBox="0 0 780 290" role="img" aria-label="intercept-resend의 branch: Eve가 basis를 맞히면 (½) Bob은 맞고, 틀리면 (½) Bob은 반반으로 H나 V를 얻어 ¼이 틀린다" style="font-family: var(--sans);">
       <defs><marker id="mS2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <text x="12" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">Alice가 H (bit 1)를 보낸 photon 하나를 Eve가 가로챌 때</text>
+      <text x="12" y="20" font-size="12" font-weight="600" fill="var(--ink)">Alice가 H (bit 1)를 보낸 photon을 Eve가 가로챌 때 · Bob은 Alice의 + basis로 측정 (sifting으로 남는 clock)</text>
       <rect x="12" y="118" width="120" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="72" y="142" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Alice</text><text x="72" y="162" font-size="11.5" text-anchor="middle" fill="var(--ink)">H 보냄 (bit 1)</text>
       <path d="M132 140L198 76" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M132 154L198 214" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
       <text x="156" y="98" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="156" y="204" font-size="13" font-weight="700" fill="var(--sig)">½</text>
@@ -127,8 +217,9 @@
       <text x="630" y="79" font-size="12" fill="var(--ink)">확률 ½</text>
       <text x="630" y="187" font-size="12" fill="var(--ink)">½ × ½ = ¼</text>
       <text x="630" y="255" font-size="12" font-weight="700" fill="var(--fa)">½ × ½ = ¼</text>
-      <text x="200" y="134" font-size="11" fill="var(--muted)">D는 + basis에서 H와 V가</text><text x="200" y="150" font-size="11" fill="var(--muted)">반반으로 나온다 (11장 3절)</text>
+      <text x="470" y="128" font-size="10.5" fill="var(--muted)">D나 A를 +로 측정하면</text><text x="470" y="143" font-size="10.5" fill="var(--muted)">H, V가 반반 (11장 3절)</text>
       <rect x="624" y="112" width="150" height="54" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="634" y="134" font-size="12" fill="var(--ink)">합: 맞음 ½ + ¼ = ¾</text><text x="634" y="155" font-size="12.5" font-weight="700" fill="var(--fa)">틀림 ¼ = 25%</text>
+      <text x="12" y="284" font-size="10.5" fill="var(--muted)">초록 = Bob 맞음 · 빨강 = Bob 틀림 · 파랑 ½ = branch 확률</text>
     </svg>
   </div>
   <div class="eq" data-tex="\begin{gathered} p_{\text{Eve}} = \underbrace{\tfrac12}_{\text{Eve가 basis를 틀림}} \times \underbrace{\tfrac12}_{\text{그래서 Bob이 틀림}} = 25\% \\[6pt] \text{noise 2\%와 함께}: \\ p = \underbrace{0.02 \times 0.75}_{\text{noise만 뒤집음}} + \underbrace{0.98 \times 0.25}_{\text{Eve만 뒤집음}} \\ = 0.015 + 0.245 = 0.26 \end{gathered}"></div>
@@ -231,21 +322,21 @@
     <div class="eq" data-tex="\begin{gathered} 16 \text{ bit 중 } 4 \text{ 틀림} \;\Rightarrow\; \text{짝 } 3, 7 \text{ 버림} \\ \Rightarrow\; 12 \text{ bit 남음, } 2 \text{ 틀림 (짝 5)} \end{gathered}"></div>
     <div class="mean"><b>→ 뜻.</b> 짝에 오류가 하나면 XOR가 뒤집혀 (짝 3과 7) 두 bit를 버린다. 오류가 둘이면 XOR에서 서로 지워져 (짝 5, ✓! 표시) 빠져나간다. 세 경우를 모두 보이려고 오류를 넉넉히 넣었다.</div>
   </div>
-  <p class="say"><b>② 짝에서 일어나는 세 경우.</b> 짝의 두 bit는 각각 확률 p로 틀린다. 아래 정사각형의 넓이가 확률이다: 가로는 첫 bit, 세로는 둘째 bit, 각 변을 맞음 (1 − p)과 틀림 (p)으로 나눴다. 칸 넷 중 XOR가 다른 칸 둘은 버리고, 나머지 둘은 남긴다.</p>
+  <p class="say"><b>② 짝에서 일어나는 세 경우.</b> 짝의 두 bit는 각각 확률 p로 틀린다. 아래 정사각형의 넓이가 확률이다: 가로는 첫 bit, 세로는 둘째 bit, 각 변을 맞음 (1 − p)과 틀림 (p)으로 나눴다. 칸 넷 중 XOR가 다른 칸 둘은 버리고, 나머지 둘은 남긴다. 그림의 회색 글은 예제 1의 짝이 어느 칸에 드는지 보인다.</p>
   <div class="stage mapstage short">
     <svg viewBox="0 0 780 310" role="img" aria-label="짝의 네 경우를 넓이로: 둘 다 맞음 (1−p)² 남김, 하나만 틀림 p(1−p) 두 칸 버림, 둘 다 틀림 p² 남기지만 틀림" style="font-family: var(--sans);">
-      <text x="16" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">짝 하나의 네 경우 (넓이 = 확률, 보이도록 p를 25%로 크게 그림)</text>
+      <text x="16" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">짝 하나의 네 경우 (넓이 = 확률, 보이도록 p를 25%로 크게 그림) · 회색 글 = 예제 1의 짝</text>
       <text x="230" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">첫 bit 맞음 (1 − p)</text><text x="390" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">틀림 (p)</text>
       <text x="100" y="146" font-size="11.5" text-anchor="end" fill="var(--muted)">둘째 bit 맞음</text><text x="100" y="162" font-size="11.5" text-anchor="end" fill="var(--muted)">(1 − p)</text>
       <text x="100" y="262" font-size="11.5" text-anchor="end" fill="var(--muted)">둘째 bit 틀림</text><text x="100" y="278" font-size="11.5" text-anchor="end" fill="var(--muted)">(p)</text>
       <rect x="110" y="56" width="240" height="180" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.5"/>
-      <text x="230" y="130" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">(1 − p)²</text><text x="230" y="152" font-size="11.5" text-anchor="middle" fill="var(--ink)">XOR 같음 → 남김</text><text x="230" y="170" font-size="11.5" text-anchor="middle" fill="var(--ok)">bit 둘 다 맞음</text>
+      <text x="118" y="72" font-size="10.5" fill="var(--muted)">예제 1: 짝 1, 2, 4, 6, 8</text><text x="230" y="130" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">(1 − p)²</text><text x="230" y="152" font-size="11.5" text-anchor="middle" fill="var(--ink)">XOR 같음 → 남김</text><text x="230" y="170" font-size="11.5" text-anchor="middle" fill="var(--ok)">bit 둘 다 맞음</text>
       <rect x="350" y="56" width="80" height="180" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
-      <text x="390" y="134" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="390" y="154" font-size="11" text-anchor="middle" fill="var(--muted)">XOR 다름</text><text x="390" y="170" font-size="11" text-anchor="middle" fill="var(--muted)">→ 버림</text>
+      <text x="390" y="74" font-size="10.5" text-anchor="middle" fill="var(--muted)">짝 7</text><text x="390" y="134" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="390" y="154" font-size="11" text-anchor="middle" fill="var(--muted)">XOR 다름</text><text x="390" y="170" font-size="11" text-anchor="middle" fill="var(--muted)">→ 버림</text>
       <rect x="110" y="236" width="240" height="60" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
-      <text x="230" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="230" y="281" font-size="11" text-anchor="middle" fill="var(--muted)">XOR 다름 → 버림</text>
+      <text x="118" y="252" font-size="10.5" fill="var(--muted)">짝 3</text><text x="230" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="230" y="281" font-size="11" text-anchor="middle" fill="var(--muted)">XOR 다름 → 버림</text>
       <rect x="350" y="236" width="80" height="60" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/>
-      <text x="390" y="256" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fa)">p²</text><text x="390" y="272" font-size="10.5" text-anchor="middle" fill="var(--fa)">XOR 같음</text><text x="390" y="286" font-size="10.5" text-anchor="middle" fill="var(--fa)">남지만 틀림</text>
+      <text x="390" y="256" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fa)">p² · <tspan font-size="10.5" font-weight="400" fill="var(--muted)">짝 5</tspan></text><text x="390" y="272" font-size="10.5" text-anchor="middle" fill="var(--fa)">XOR 같음</text><text x="390" y="286" font-size="10.5" text-anchor="middle" fill="var(--fa)">남지만 틀림</text>
       <text x="456" y="90" font-size="12" fill="var(--ink)"><tspan font-weight="700">버리는 비율</tspan> = 점선 칸 둘</text><text x="456" y="110" font-size="12.5" fill="var(--ink)">d = 2p(1 − p)</text>
       <text x="456" y="150" font-size="12" fill="var(--ink)"><tspan font-weight="700">남는 비율</tspan> = 초록 + 빨강</text><text x="456" y="170" font-size="12.5" fill="var(--ink)">(1 − p)² + p² = 1 − d</text>
       <text x="456" y="210" font-size="12" fill="var(--fa)"><tspan font-weight="700">남은 것 중 틀린 비율</tspan> = 빨강 ÷ (초록 + 빨강)</text><text x="456" y="230" font-size="12.5" fill="var(--fa)"><tspan font-style="italic">p</tspan><tspan dy="3.75" font-size="9.0">after</tspan><tspan dy="-3.75"> = p² / [(1 − p)² + p²]</tspan></text>
@@ -276,7 +367,119 @@
   </dl></div>
   <div class="eq" data-tex="\begin{gathered}c_1 = m_1 \oplus k, \qquad c_2 = m_2 \oplus k \\ \Rightarrow\; c_1 \oplus c_2 = m_1 \oplus m_2 \oplus \underbrace{k \oplus k}_{=\,0} = m_1 \oplus m_2 \end{gathered}"></div>
   <p class="say"><b>① 무엇이 새나.</b> 같은 bit를 두 번 XOR하면 지워진다 (k ⊕ k = 0). 그래서 두 ciphertext를 가진 Eve가 둘을 XOR하면 key가 사라지고 m₁ ⊕ m₂, 즉 두 메시지 사이의 관계가 남는다.</p>
-  <p class="say"><b>② 어떻게 이런 일이 생기나.</b> 4절의 정정은 새 bit를 만들지 않는다: 고친 key는 정정 전 key에서 버린 짝을 뺀 나머지다. 그래서 3절처럼 정정 전 key로 메시지를 한 번 보내고, 고친 key로 같은 자리부터 다시 보내면, 첫 번째로 버린 짝이 나오기 전까지는 같은 자리에 같은 key bit가 두 번 쓰인다. 그 뒤에도 같은 key bit가 버린 짝마다 2자리씩 밀려 다시 쓰이고, 버린 짝의 번호는 공개되어 있으니 Eve는 자리를 맞춰 XOR할 수 있다. 12절 실험이 바로 이 순서로 진행된다.</p>
+  <div class="say"><p><b>② 어떻게 이런 일이 생기나</b> (아래 그림: 4절 예제 1의 key 16 bit, 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>메시지 1은 3절처럼 정정 전 key k₁ … k₁₆으로 보낸다 (그림의 ①, 위 줄).</li>
+    <li>4절의 정정은 새 bit를 만들지 않는다: 버린 짝 3 (k₅, k₆)과 짝 7 (k₁₃, k₁₄)을 뺀 나머지 12 bit가 고친 key다 (그림의 ②, 점선 칸).</li>
+    <li>메시지 2를 고친 key로 처음부터 보내면 같은 key bit가 다시 쓰인다: k₁–k₄는 같은 자리에서, k₇–k₁₂는 2자리 밀려서, k₁₅, k₁₆은 4자리 밀려서 (그림의 ③, 파란 선). 버린 짝마다 2자리씩 밀린다.</li>
+    <li>버린 짝 번호는 공개되어 있으니 Eve는 자리를 맞춰 XOR한다 (그림의 ④): key가 지워지고 위 식의 m₁ ⊕ m₂가 남는다. 12절 실험이 바로 이 순서로 진행된다.</li>
+  </ol></div>
+  <div class="stage mapstage short">
+<!-- fig12:s5-reuse -->
+<svg viewBox="0 0 780 300" role="img" aria-label="이 그림의 번호는 위 글의 1–4와 같다. 4절 예제 1의 key 16 bit. 위 줄: 정정 전 key k1–k16으로 메시지 1을 보낸다. 짝 3 (k5, k6)과 짝 7 (k13, k14)은 정정에서 버려진다. 아래 줄: 고친 key 12 bit로 메시지 2를 처음부터 보낸다. 파란 선은 같은 key bit가 두 번 쓰이는 곳을 잇는다: k1–k4는 같은 자리, k7–k12는 2자리 밀려서, k15와 k16은 4자리 밀려서. 버린 짝 번호가 공개되어 있으므로 Eve는 c1의 자리 7과 c2의 자리 5를 XOR해 key를 지운다" style="font-family: var(--sans);">
+<text x="12" y="16" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="600">4절 예제 1의 key 16 bit: 같은 key bit가 메시지 두 개의 어느 자리에 쓰이나 (파란 선 = 같은 bit를 두 번 씀)</text>
+<text x="12" y="56" font-size="10.5" fill="var(--muted)" text-anchor="start">자리</text>
+<text x="188.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">1</text>
+<text x="225.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">2</text>
+<text x="262.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">3</text>
+<text x="299.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">4</text>
+<text x="336.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">5</text>
+<text x="373.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">6</text>
+<text x="410.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">7</text>
+<text x="447.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">8</text>
+<text x="484.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">9</text>
+<text x="521.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">10</text>
+<text x="558.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">11</text>
+<text x="595.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">12</text>
+<text x="632.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">13</text>
+<text x="669.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">14</text>
+<text x="706.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">15</text>
+<text x="743.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">16</text>
+<path d="M188.5 94L188.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M225.5 94L225.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M262.5 94L262.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M299.5 94L299.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M410.5 94L336.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M447.5 94L373.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M484.5 94L410.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M521.5 94L447.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M558.5 94L484.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M595.5 94L521.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M706.5 94L558.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M743.5 94L595.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<circle cx="20" cy="75" r="8.5" fill="var(--sig)"/><text x="20" y="78.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="34" y="79" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">정정 전 key</text><text x="34" y="95" font-size="11" fill="var(--muted)" text-anchor="start">→ 메시지 1</text>
+<rect x="172" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="188.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁</text>
+<rect x="209" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="225.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₂</text>
+<rect x="246" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="262.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₃</text>
+<rect x="283" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="299.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₄</text>
+<rect x="320" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="336.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₅</text>
+<rect x="357" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="373.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₆</text>
+<rect x="394" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="410.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₇</text>
+<rect x="431" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="447.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₈</text>
+<rect x="468" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="484.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₉</text>
+<rect x="505" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="521.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₀</text>
+<rect x="542" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="558.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₁</text>
+<rect x="579" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="595.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₂</text>
+<rect x="616" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="632.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₁₃</text>
+<rect x="653" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="669.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₁₄</text>
+<rect x="690" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="706.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₅</text>
+<rect x="727" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="743.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₆</text>
+<circle cx="332.0" cy="33" r="8.5" fill="var(--sig)"/><text x="332.0" y="36.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="343.5" y="37" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="600">짝 3 버림</text>
+<path d="M322.5 43H387.5" stroke="var(--muted)" stroke-width="1.2" fill="none"/>
+<circle cx="628.0" cy="33" r="8.5" fill="var(--sig)"/><text x="628.0" y="36.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="639.5" y="37" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="600">짝 7 버림</text>
+<path d="M618.5 43H683.5" stroke="var(--muted)" stroke-width="1.2" fill="none"/>
+<text x="34" y="183" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">고친 key</text><text x="34" y="199" font-size="11" fill="var(--muted)" text-anchor="start">→ 메시지 2</text>
+<rect x="172" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="188.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁</text>
+<rect x="209" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="225.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₂</text>
+<rect x="246" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="262.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₃</text>
+<rect x="283" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="299.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₄</text>
+<rect x="320" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="336.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₇</text>
+<rect x="357" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="373.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₈</text>
+<rect x="394" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="410.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₉</text>
+<rect x="431" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="447.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₀</text>
+<rect x="468" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="484.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₁</text>
+<rect x="505" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="521.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₂</text>
+<rect x="542" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="558.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₅</text>
+<rect x="579" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="595.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₆</text>
+<path d="M174.0 206V212H314.0V206" stroke="var(--sig)" stroke-width="1.2" fill="none"/>
+<text x="244.0" y="226" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">같은 자리</text>
+<path d="M322.0 206V212H536.0V206" stroke="var(--sig)" stroke-width="1.2" fill="none"/>
+<text x="429.0" y="226" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">2자리 밀려서</text>
+<path d="M544.0 206V212H610.0V206" stroke="var(--sig)" stroke-width="1.2" fill="none"/>
+<text x="577.0" y="226" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">4자리</text>
+<circle cx="160" cy="222" r="8.5" fill="var(--sig)"/><text x="160" y="225.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<circle cx="20" cy="262" r="8.5" fill="var(--sig)"/><text x="20" y="265.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="34" y="266" font-size="11.5" fill="var(--ink)" text-anchor="start">버린 짝 번호 (3, 7)는 공개 → Eve는 c₁의 자리 7과 c₂의 자리 5를 XOR한다:</text>
+<text x="34" y="286" font-size="11.5" fill="var(--muted)" text-anchor="start">k₇이 지워지고 m₁과 m₂의 관계만 남는다 (위 식 c₁ ⊕ c₂ = m₁ ⊕ m₂, 자리만 맞춤)</text>
+</svg>
+<!-- /fig12:s5-reuse -->
+  </div>
   <div class="calc">
     <p class="h">예제: 두 번 쓴 key byte 하나</p>
     <div class="tbl"><table style="width:auto">
@@ -385,7 +588,7 @@
 <!-- /ladder:s6-Inum -->
   <div class="mean"><b>→ 뜻.</b> 파란 선은 1 bit에서 "어느 bit가 틀렸나"의 값 h(q)를 뺀 것이다. q = 2%에서 Bob은 bit당 0.859 bit를 알고, q = ½이면 Bob의 bit는 동전이라 0이다.</div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>그림은 세 칸이다. 왼쪽 위: BSC (선 굵기 = 확률; 초록 = 그대로, 빨강 = 뒤집힘)와 지금까지 보낸 bit를 (Alice, Bob) 짝으로 센 2×2 표. 오른쪽 위: entropy 원 (넓이 = bit), 왼쪽 원 = H(A), 오른쪽 원 = H(B) (Bob의 bit도 반반이라 1 bit), 겹친 곳 = I(A;B), 겹치지 않는 초승달 = 상대의 bit를 보고도 남은 불확실성. 아래: 곡선 1 − h(q)와 표에서 계산한 점.</li><li>▶을 누르라: 무작위 bit가 channel을 지나 2×2 표를 채우고, 표에서 계산한 I(A;B) (주황 점)가 곡선 위로 모인다.</li><li>q를 올려 보라: 원이 서로 멀어지고 초승달이 커지며, q = ½에서 더는 겹치지 않는다.</li><li>q = 0.02로 놓고 겹친 넓이를 <a class="eqref" data-eq="I002" href="#e6-19">(6.19)</a>의 0.859 bit와 비교하라.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>그림은 세 칸이다. 왼쪽 위: BSC (선 굵기 = 확률; 초록 = 그대로, 빨강 = 뒤집힘)와 지금까지 보낸 bit를 (Alice, Bob) 짝으로 센 2×2 표. 오른쪽 위: entropy 원 (넓이 = bit), 왼쪽 원 = H(A), 오른쪽 원 = H(B) (Bob의 bit도 반반이라 1 bit), 겹친 곳 = I(A;B), 겹치지 않는 초승달 = 상대의 bit를 보고도 남은 불확실성. 아래: 곡선 1 − h(q)와 표에서 계산한 점.</li><li>▶을 누르라: 무작위 bit가 channel을 지나 2×2 표를 채우고, 표에서 계산한 I(A;B) (검정 점)가 곡선 위로 모인다.</li><li>q를 올려 보라: 원이 서로 멀어지고 초승달이 커지며, q = ½에서 더는 겹치지 않는다.</li><li>q = 0.02로 놓고 겹친 넓이를 <a class="eqref" data-eq="I002" href="#e6-19">(6.19)</a>의 0.859 bit와 비교하라.</li></ol></div>
     <div class="ctl">
       <label>오류 확률 q <input type="range" id="iCq" min="0" max="0.5" step="0.0005" value="0.02"><output id="oCq"></output></label>
       <button type="button" id="bCplay" aria-pressed="false">▶ bit 보내기</button>
@@ -462,8 +665,8 @@
 <!-- /ladder:s7-IAE -->
   <div class="stage mapstage">
     <svg viewBox="0 0 780 236" role="img" aria-label="두 channel 비교. 왼쪽 BSC: 0과 1이 확률 q로 뒤집히고 받는 쪽은 어느 bit가 틀렸는지 모른다, I = 1 − h(q). 오른쪽 erasure channel: bit가 그대로 가거나 확률 1 − κ로 물음표가 된다, I = κ" style="font-family: var(--sans);">
-      <text x="16" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">BSC (오류 확률 q)</text>
-      <text x="410" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">erasure channel ("?" 확률 1 − κ)</text>
+      <text x="16" y="20" font-size="12.5" font-weight="700" fill="var(--ink)"><tspan fill="var(--sig)">Bob</tspan>: BSC (오류 확률 q)</text>
+      <text x="410" y="20" font-size="12.5" font-weight="700" fill="var(--ink)"><tspan fill="var(--fa)">Eve</tspan>: erasure channel ("?" 확률 1 − κ)</text>
       <path d="M70 66L290 66M70 156L290 156" stroke="var(--ok)" stroke-width="5" fill="none"/><path d="M70 66L290 156M70 156L290 66" stroke="var(--fa)" stroke-width="2" fill="none"/>
       <circle cx="60" cy="66" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="71" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
       <circle cx="60" cy="156" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="161" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
@@ -472,7 +675,7 @@
       <text x="60" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">보냄</text><text x="300" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">받음</text>
       <text x="180" y="58" font-size="11.5" text-anchor="middle" fill="var(--ok)">1 − q</text><text x="180" y="100" font-size="11.5" text-anchor="middle" fill="var(--fa)">q</text>
       <text x="16" y="194" font-size="11.5" fill="var(--ink)">받은 bit 중 어느 것이 틀렸는지 모른다</text>
-      <text x="16" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = 1 − h(q):  q = 25% → 0.19 bit</text>
+      <text x="16" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = 1 − h(q):  Bob, f = 1 (q = 25%) → 0.19 bit</text>
       <path d="M466 56L686 40M466 166L686 192" stroke="var(--ok)" stroke-width="4" fill="none"/><path d="M466 56L686 116M466 166L686 116" stroke="var(--muted)" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
       <circle cx="456" cy="56" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="61" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
       <circle cx="456" cy="166" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="171" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
@@ -570,7 +773,7 @@
   <div class="eq" data-tex="\left(Pe_{B,Z} - \tfrac12\right)^2 + \left(Pe_{E,X} - \tfrac12\right)^2 \le \tfrac14"></div>
   <p class="say">그러니 원의 경계에 닿는 위의 U가 가장 좋은 individual attack이다. 이런 U를 <b>copier</b>라 한다. 위 U는 X basis photon에서만 배우지만, 두 basis에 같은 일을 하는 U도 있다 (Fuchs et al., 1997). 그때는 두 basis 모두 Bob의 오류가 q, Eve의 오류가 Pe<sub>E</sub>이고, 같은 원을 따른다.</p>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>θ를 움직여 보라: 보라 점이 원 위를 움직인다. 왼쪽 위 끝 (θ = 0)은 아무것도 하지 않는 Eve, 오른쪽 아래 끝 (θ = 90°)은 완전히 복사하는 Eve다.</li><li>작은 그림은 Eve의 probe 두 상태다: θ가 클수록 두 화살표가 벌어져 구별하기 쉽다 (Pe<sub>E</sub>가 작다).</li><li>빨간 점은 Bob의 오류가 같은 intercept-resend Eve다. 늘 보라 점 위에 있다: 같은 오류를 만들면서 copier가 덜 틀린다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>가로 = Bob의 오류 Pe<sub>B</sub>, 세로 = Eve의 오류 Pe<sub>E</sub>. 보라 곡선 = 원의 경계 (copier가 닿는 곳), 연한 빨강 = quantum mechanics가 금지하는 곳 (둘 다 작은 왼쪽 아래), 빨간 점선 = intercept-resend (7절). 옆의 작은 그림 = Eve의 probe 두 상태.</li><li>θ를 움직여 보라: 보라 점이 원 위를 움직인다. 왼쪽 위 끝 (θ = 0)은 아무것도 하지 않는 Eve, 오른쪽 아래 끝 (θ = 90°)은 완전히 복사하는 Eve다.</li><li>작은 그림은 Eve의 probe 두 상태다: θ가 클수록 두 화살표가 벌어져 구별하기 쉽다 (Pe<sub>E</sub>가 작다).</li><li>빨간 점은 Bob의 오류가 같은 intercept-resend Eve다. 늘 보라 점 위에 있다: 같은 오류를 만들면서 copier가 덜 틀린다.</li></ol></div>
     <div class="ctl">
       <label><span>probe를 돌리는 각 θ</span> <input type="range" id="iTt" min="0" max="90" step="0.1" value="16.3"><output id="oTt"></output></label>
     </div>
@@ -692,9 +895,9 @@
 </ol>
 <!-- /ladder:s9-bill -->
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>위 막대는 sifting한 key의 bit 하나 (1 bit)를 나눈 것이다: 주황 = error correction이 공개하는 h(q), 빨강 = Eve가 channel에서 알 수 있는 최대 h(q), 보라 = 남는 비밀 r. 아래 그래프는 q에 따른 r = 1 − 2h(q)다.</li><li>q를 움직여 보라: 주황과 빨강이 자라고 보라가 줄어, 11%에서 0이 된다.</li><li>q = 2%와 q = 10%를 비교하라: 비밀 비율이 0.72에서 0.06으로 떨어진다.</li></ol></div>
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>위 막대는 sifting한 key의 bit 하나 (1 bit)를 나눈 것이다: 주황 = error correction이 공개하는 h(q), 빨강 = Eve가 channel에서 알 수 있는 최대 h(q), 초록 = 남는 비밀 r. 아래 그래프는 q에 따른 r = 1 − 2h(q)다.</li><li>막대 아래의 ②–⑤는 아래 글의 번호와 같다: Alice와 Bob이 손댈 수 있는 네 가지가 막대와 곡선의 어디에 작용하는지.</li><li>q를 움직여 보라: 주황과 빨강이 자라고 초록이 줄어, 11%에서 0이 된다.</li><li>q = 2%와 q = 10%를 비교하라: 비밀 비율이 0.72에서 0.06으로 떨어진다.</li></ol></div>
     <div class="ctl"><label>오류 확률 q <input type="range" id="i8q" min="0" max="0.15" step="0.0001" value="0.02"><output id="o8q"></output></label></div>
-    <canvas id="cv8" aria-label="위: 고친 key bit 하나를 error correction 공개, Eve의 channel 정보, 비밀 r로 나눈 막대. 아래: q에 따른 비밀 비율 1 − 2h(q), 11% 한계"></canvas>
+    <canvas id="cv8" aria-label="위: sifting한 key bit 하나를 error correction 공개, Eve의 channel 정보, 비밀 r로 나눈 막대. 아래: q에 따른 비밀 비율 1 − 2h(q), 11% 한계"></canvas>
     <div class="read" id="r8" aria-live="polite"></div>
   </div>
   <p class="say">Alice와 Bob이 손댈 수 있는 것은 넷이다: ② Eve의 몫을 실제로 지우기, ③ 공개 몫을 최소 h(q)에 가깝게 줄이기, ④ q 자체를 낮추기, ⑤ 대화를 양방향으로 하기.</p>
@@ -738,7 +941,53 @@
 <li id="e9-8" data-chk-l="1-2*h(0.10)" data-chk="1-2*h(0.10) ;; 1-2*0.46900 ;; 0.062"><span class="n">(9.8)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.10)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2h(0.10) \approx 1 - 2\times 0.46900 \approx 0.062"></span></span><span class="why"><span>10%면 거의 남지 않는다</span></span></li>
 </ol>
 <!-- /ladder:s9-q -->
-  <p class="say"><b>⑤ 양방향 대화: Eve만큼만 아는 Bob이 앞서기.</b> 지금까지는 Alice만 공개 정보를 보냈다 (한쪽 방향). 4절의 짝 비교는 Bob도 "XOR가 다른 짝"을 알려 주는 양방향 대화다. 이것은 오류를 고칠 뿐 아니라 Bob을 Eve보다 앞서게 한다. 간단한 model로 보자.</p>
+  <p class="say"><b>⑤ 양방향 대화: Eve만큼만 아는 Bob이 앞서기.</b> 지금까지는 Alice만 공개 정보를 보냈다 (한쪽 방향). 4절의 짝 비교는 Bob도 "XOR가 다른 짝"을 알려 주는 양방향 대화다. 이것은 오류를 고칠 뿐 아니라 Bob을 Eve보다 앞서게 한다. 간단한 model로 보자 (아래 그림: 왼쪽 = 처음, 오른쪽 = 짝 비교 뒤; 숫자는 그 아래 식 줄에서 나온다).</p>
+  <div class="stage mapstage short">
+<!-- fig12:s9-twoway -->
+<svg viewBox="0 0 780 262" role="img" aria-label="짝 비교 전후에 Bob과 Eve가 아는 양 (bit, 남긴 bit 하나당). 왼쪽: 처음에는 Bob과 Eve 모두 오류 20%인 사본을 받아 둘 다 0.278 bit를 안다, 간격 0, key 없음. 가운데: 짝 비교 (Alice가 a1 ⊕ a2를, Bob이 XOR가 다른 짝을 공개하고 같은 짝의 a1만 남긴다, 남는 짝 68%). 오른쪽: Bob의 오류가 5.9%로 줄어 Bob 0.677 bit, Eve 0.461 bit, 간격 0.217, key 가능" style="font-family: var(--sans);">
+<defs><marker id="m12s9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<text x="12" y="20" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">처음: 둘 다 오류 20%인 사본</text>
+<path d="M46 48V202H260" stroke="var(--muted)" stroke-width="1" fill="none"/>
+<text x="41" y="206" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0</text>
+<text x="41" y="131.0" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0.5</text>
+<path d="M46 127.0H260" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="41" y="56" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">1</text>
+<path d="M46 52.0H260" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="46" y="42" font-size="10" fill="var(--muted)" text-anchor="start">아는 양 (bit)</text>
+<rect x="80" y="160.3" width="52" height="41.7" fill="var(--sig)" stroke="var(--sig)" stroke-width="1" fill-opacity="0.8"/>
+<text x="106" y="154.3" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.278</text>
+<text x="106" y="218" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700">Bob: I<tspan font-size="8.3" dy="3.2">AB</tspan></text>
+<rect x="172" y="160.3" width="52" height="41.7" fill="var(--fa)" stroke="var(--fa)" stroke-width="1" fill-opacity="0.8"/>
+<text x="198" y="154.3" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.278</text>
+<text x="198" y="218" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700">Eve: I<tspan font-size="8.3" dy="3.2">AE</tspan></text>
+<text x="153" y="238" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700">간격 0 → key 없음</text>
+<text x="153" y="256" font-size="10.5" fill="var(--muted)" text-anchor="middle">Bob과 Eve가 같은 위치</text>
+<text x="512" y="20" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">짝 비교 뒤: 같은 짝의 a₁만 남김</text>
+<path d="M546 48V202H760" stroke="var(--muted)" stroke-width="1" fill="none"/>
+<text x="541" y="206" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0</text>
+<text x="541" y="131.0" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0.5</text>
+<path d="M546 127.0H760" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="541" y="56" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">1</text>
+<path d="M546 52.0H760" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="546" y="42" font-size="10" fill="var(--muted)" text-anchor="start">아는 양 (bit)</text>
+<rect x="580" y="100.4" width="52" height="101.6" fill="var(--sig)" stroke="var(--sig)" stroke-width="1" fill-opacity="0.8"/>
+<text x="606" y="94.4" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.677</text>
+<text x="606" y="218" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700">Bob: I′<tspan font-size="8.3" dy="3.2">AB</tspan></text>
+<rect x="672" y="132.9" width="52" height="69.1" fill="var(--fa)" stroke="var(--fa)" stroke-width="1" fill-opacity="0.8"/>
+<text x="698" y="126.9" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.461</text>
+<text x="698" y="218" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700">Eve: I′<tspan font-size="8.3" dy="3.2">AE</tspan></text>
+<text x="653" y="238" font-size="12" fill="var(--ok)" text-anchor="middle" font-weight="700">간격 0.217 → key 가능</text>
+<text x="653" y="256" font-size="10.5" fill="var(--muted)" text-anchor="middle">Bob 오류 20% → 5.9%; Eve는 고르기에 끼지 못한다</text>
+<path d="M636 100.4H734V132.9H726" stroke="var(--ok)" stroke-width="1.6" fill="none"/>
+<text x="738" y="120.7" font-size="11" fill="var(--ok)" text-anchor="start" font-weight="700" font-family="var(--mono)">0.217</text>
+<path d="M284 118H500" stroke="var(--muted)" stroke-width="1.8" fill="none" marker-end="url(#m12s9)"/>
+<text x="392" y="108" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700">짝 비교 (양방향)</text>
+<text x="392" y="138" font-size="10.5" fill="var(--muted)" text-anchor="middle">Alice: a₁ ⊕ a₂ 공개</text>
+<text x="392" y="155" font-size="10.5" fill="var(--muted)" text-anchor="middle">Bob: 다른 짝 번호 공개</text>
+<text x="392" y="172" font-size="10.5" fill="var(--muted)" text-anchor="middle">남는 짝 68%</text>
+</svg>
+<!-- /fig12:s9-twoway -->
+  </div>
   <!-- ladder:s9-ad -->
 <ol class="ladder" aria-label="짝 비교 (양방향 대화)가 Bob을 앞서게 한다" data-vars="q=0.2">
 <li id="e9-9" data-chk-l="0" data-chk="(1-h(0.2))-(1-h(0.2)) ;; 0"><span class="n">(9.9)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}} - \Cr{I_{AE}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \big(1 - h(0.2)\big) - \big(1 - h(0.2)\big) = 0"></span></span><span class="why"><span>처음 (BB84가 아닌 장난감 model): Alice의 bit가 퍼지고, Bob과 Eve가 각자 오류 20%인 사본을 받는다. 둘 다 1 − h(0.2) ≈ 0.278 bit를 알아 간격 0: 한쪽 방향 대화로는 key가 없다</span></span></li>
@@ -884,6 +1133,7 @@
     <li><b>Eve.</b> air gap에 polarizer를 넣고 run 하나를 더 기록한다.</li>
   </ol>
   <div class="stage">
+    <div class="guide"><p class="tag">그림 읽는 법</p><ol class="try"><li>왼쪽 = run A의 4×4 표: 줄은 Alice가 보낸 상태, 칸은 울린 detector. 굵은 상자 = 같은 basis (sifting으로 남음): 초록 = 맞음, 빨강 = 오류. 회색 = 다른 basis (버림). 오른쪽 = 남은 회전 δ에 따른 같은 basis 오류 sin²δ (보라 곡선)와 측정한 두 점 (파랑 = H/V, 주황 = D/A).</li><li><b>count / 줄마다 비율</b>: 칸의 숫자를 detection 수 또는 그 줄 안의 비율로 바꾼다.</li><li><b>model δ</b>: 곡선 위의 보라 점을 움직인다. 두 측정점의 δ (약 10.4°와 5.5°)와 비교해 보라.</li></ol></div>
     <div class="ctl">
       <div class="seg" id="gL1"><span>보기</span><button type="button" data-v="n" aria-pressed="true">count</button><button type="button" data-v="f" aria-pressed="false">줄마다 비율</button></div>
       <label>model δ <input type="range" id="iL1d" min="0" max="20" step="0.5" value="10"><output id="oL1d"></output></label>
@@ -903,6 +1153,7 @@
     <li><b>Eve (7–8절).</b> polarizer run을 같은 단계로 처리하고, 그 error rate를 11%와 17% 한계와 비교한다.</li>
   </ol>
   <div class="stage">
+    <div class="guide"><p class="tag">그림 읽는 법</p><ol class="try"><li>막대 = 단계마다 남는 bit 수 (clock → single detection → sifting → BER sample 1000 bit를 뺌 → XOR 정정 뒤), % = 전체 clock 대비. 위 목록 1, 2, 4단계와 같은 순서다.</li><li><b>run</b> button: 실제 run을 바꾼다 (아래 글 줄에 그 run의 sifting 비율, BER, XOR 짝 수). <b>polarizer</b> = air gap에 polarizer를 넣은 run (Eve 역할).</li></ol></div>
     <div class="ctl"><div class="seg" id="gL2"><span>run</span><button type="button" data-v="0" aria-pressed="true">run A</button><button type="button" data-v="1" aria-pressed="false">run B</button><button type="button" data-v="2" aria-pressed="false">run 1</button><button type="button" data-v="3" aria-pressed="false">run 2</button><button type="button" data-v="5" aria-pressed="false">run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
     <canvas id="cvL2" aria-label="고른 run의 단계별 bit 수: clock, single detection, sifting한 key, BER sample 뒤, XOR 정정 뒤"></canvas>
     <div class="read" id="rL2" aria-live="polite"></div>

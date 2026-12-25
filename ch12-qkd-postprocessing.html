@@ -31,7 +31,7 @@
       <a href="#s7"><rect x="170" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="240" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑦ What Eve knows</text><text x="240" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)"><tspan font-style="italic">I</tspan><tspan dy="3.15" font-size="7.56">AE</tspan><tspan dy="-3.15"> = f/2 = 2q · §7</tspan></text></a>
       <a href="#s8"><rect x="324" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--fa)"/><text x="394" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑧ Eve does better</text><text x="394" y="192" font-size="10.5" text-anchor="middle" fill="var(--fa)">17% → 14.6% → 11% · §8</text></a>
       <a href="#s9"><rect x="478" y="144" width="140" height="68" rx="8" fill="var(--surface)" stroke="var(--sig)"/><text x="548" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">⑨ Bob does better</text><text x="548" y="192" font-size="10.5" text-anchor="middle" fill="var(--sig)">PA · two-way 18.9% · §9</text></a>
-      <a href="#s12"><rect x="632" y="144" width="132" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="698" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Lab: BB84 QKD</text><text x="698" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">2 weeks · §12</text></a>
+      <a href="#s12"><rect x="632" y="144" width="132" height="68" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="698" y="172" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Lab: BB84 QKD</text><text x="698" y="192" font-size="10.5" text-anchor="middle" fill="var(--muted)">parts 1–2 · §12</text></a>
     </svg>
   </div>
 </header>
@@ -49,8 +49,98 @@
     <dt>raw key</dt><dd>The list of Bob's results at the single detections, and the list of states Alice sent at the same clocks (before the bases are compared).</dd>
     <dt>sifted key</dt><dd>The raw key reduced to the clocks with matching bases and turned into bits (before error correction).</dd>
   </dl></div>
+  <div class="say"><p><b>How sifting works</b> (figure below: the numbers match this list)</p><ol class="plain">
+    <li>For every clock with a single detection, Bob announces only his basis over the public channel, not his result (H, V, D, A) (① in the figure).</li>
+    <li>Alice compares with her own bases and announces the clocks where they match: clocks 1 and 4 in the figure (②, green cells). Where the bases differ, Bob's result is 50:50 whatever Alice's bit was (chapter 11 §3), so those clocks are dropped.</li>
+    <li>Both turn the polarizations of the kept clocks into bits: H, D → 1, V, A → 0 (row ③ in the figure). With random bases on both sides, about half the clocks survive.</li>
+    <li>Only bases and clock numbers cross the public channel, never the bit values (④ in the figure).</li>
+  </ol></div>
+  <div class="stage mapstage short">
+<!-- fig12:s1-sift -->
+<svg viewBox="0 0 780 336" role="img" aria-label="The numbers match items 1–4 of the text above. Clocks 1–4 of the example table below. Top: Alice sends H, D, V, A photons over the quantum channel; Bob measures in random bases + + × × and gets H, V, A, A. Bottom, the public channel: 1 Bob announces only his bases; 2 Alice announces to keep clocks 1 and 4, where the bases match. 3 Both turn the kept clocks into bits (H → 1, A → 0). 4 The bit values never go over the public channel. Green cells = kept clocks" style="font-family: var(--sans);">
+<defs><marker id="m12s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<defs><marker id="m12s1k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<text x="12" y="18" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="600">Clocks 1–4 of the example table below: who sends what on which channel</text>
+<rect x="12" y="30" width="214" height="164" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="24" y="50" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">Alice</text>
+<rect x="99" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<rect x="189" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<text x="24" y="75" font-size="11" fill="var(--muted)" text-anchor="start">clock</text>
+<text x="112" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">1</text>
+<text x="142" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">2</text>
+<text x="172" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">3</text>
+<text x="202" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">4</text>
+<text x="24" y="99" font-size="11" fill="var(--muted)" text-anchor="start">sent</text>
+<text x="112" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">H</text>
+<text x="142" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">D</text>
+<text x="172" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">V</text>
+<text x="202" y="99" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">A</text>
+<text x="24" y="123" font-size="11" fill="var(--muted)" text-anchor="start">basis</text>
+<text x="112" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="142" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<text x="172" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="202" y="124" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<path d="M20 134H218" stroke="var(--line)" stroke-width="1" fill="none"/>
+<circle cx="30" cy="152" r="8.5" fill="var(--sig)"/><text x="30" y="155.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="44" y="156" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="600">bit</text>
+<text x="112" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">1</text>
+<text x="142" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="172" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="202" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0</text>
+<text x="24" y="184" font-size="10.5" fill="var(--muted)" text-anchor="start">H, D → 1 · V, A → 0</text>
+<rect x="554" y="30" width="214" height="164" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="566" y="50" font-size="12.5" fill="var(--ink)" text-anchor="start" font-weight="700">Bob</text>
+<rect x="641" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<rect x="731" y="60" width="26" height="108" rx="3" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/>
+<text x="566" y="75" font-size="11" fill="var(--muted)" text-anchor="start">clock</text>
+<text x="654" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">1</text>
+<text x="684" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">2</text>
+<text x="714" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">3</text>
+<text x="744" y="75" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">4</text>
+<text x="566" y="99" font-size="11" fill="var(--muted)" text-anchor="start">basis</text>
+<text x="654" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="684" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">+</text>
+<text x="714" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<text x="744" y="100" font-size="13.5" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">×</text>
+<text x="566" y="123" font-size="11" fill="var(--muted)" text-anchor="start">got</text>
+<text x="654" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">H</text>
+<text x="684" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">V</text>
+<text x="714" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">A</text>
+<text x="744" y="123" font-size="12.5" fill="var(--ink)" text-anchor="middle" font-weight="700">A</text>
+<path d="M562 134H760" stroke="var(--line)" stroke-width="1" fill="none"/>
+<circle cx="572" cy="152" r="8.5" fill="var(--sig)"/><text x="572" y="155.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="586" y="156" font-size="11.5" fill="var(--ink)" text-anchor="start" font-weight="600">bit</text>
+<text x="654" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">1</text>
+<text x="684" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="714" y="157" font-size="13" fill="var(--muted)" text-anchor="middle" font-weight="700" font-family="var(--mono)">·</text>
+<text x="744" y="157" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0</text>
+<text x="566" y="184" font-size="10.5" fill="var(--muted)" text-anchor="start">H, D → 1 · V, A → 0</text>
+<path d="M228 98H550" stroke="var(--ink)" stroke-width="1.8" fill="none" marker-end="url(#m12s1k)"/>
+<text x="390" y="72" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="600">quantum channel: one photon per clock</text>
+<circle cx="300" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M293.5 98.0L306.5 98.0" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="300" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">H</text>
+<circle cx="350" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M345.4 102.6L354.6 93.4" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="350" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">D</text>
+<circle cx="400" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M400.0 104.5L400.0 91.5" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="400" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">V</text>
+<circle cx="450" cy="98" r="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M445.4 93.4L454.6 102.6" stroke="var(--ink)" stroke-width="2.2" fill="none"/>
+<text x="450" y="123" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-weight="600">A</text>
+<text x="390" y="142" font-size="10.5" fill="var(--muted)" text-anchor="middle">if Eve touches it, errors appear (§2)</text>
+<rect x="300" y="158" width="12" height="12" rx="2" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1"/><text x="318" y="168" font-size="11" fill="var(--ink)" text-anchor="start">green cells = same basis → kept</text>
+<text x="390" y="214" font-size="11" fill="var(--muted)" text-anchor="middle" font-weight="600">public channel: Eve can read it (but not change it)</text>
+<path d="M12 222H768" stroke="var(--line)" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/><path d="M12 302H768" stroke="var(--line)" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/>
+<path d="M118 194V222" stroke="var(--line)" stroke-width="1.2" fill="none"/><path d="M662 194V222" stroke="var(--line)" stroke-width="1.2" fill="none"/>
+<path d="M662 252H124" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#m12s1)"/>
+<circle cx="150" cy="236" r="8.5" fill="var(--sig)"/><text x="150" y="239.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="164" y="240" font-size="11.5" fill="var(--ink)" text-anchor="start">Bob → Alice: my bases are + + × × (the results H V A A stay secret)</text>
+<path d="M118 290H656" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#m12s1)"/>
+<circle cx="150" cy="274" r="8.5" fill="var(--sig)"/><text x="150" y="277.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="164" y="278" font-size="11.5" fill="var(--ink)" text-anchor="start">Alice → Bob: keep only clocks 1 and 4 (same basis)</text>
+<circle cx="20" cy="322" r="8.5" fill="var(--sig)"/><text x="20" y="325.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="34" y="326" font-size="11.5" fill="var(--ink)" text-anchor="start">the bit values (1, 0) never go over the public channel: each reads them from row ③ of their own table</text>
+</svg>
+<!-- /fig12:s1-sift -->
+  </div>
   <div class="eq" data-tex="\begin{gathered} \text{keep clock } k \iff \Cv{\text{basis}_A(k)} = \Cv{\text{basis}_B(k)} \\ \text{bit} = 1 \text{ for } H, D,\ \ 0 \text{ for } V, A, \qquad \text{kept fraction} \approx \tfrac12 \end{gathered}"></div>
-  <p class="say">In words: for every clock k with a single detection, Bob announces his basis but not his result. Alice compares it with the basis she used at clock k and announces which clocks to keep. Both turn the kept polarizations into bits. Where the bases differ, Bob's result is 50:50 whatever Alice's bit was (chapter 11 §3), so those clocks are dropped. With random bases on both sides, about half the clocks survive. Only bases and clock numbers cross the public channel, never the bit values.</p>
   <div class="calc">
     <p class="h">EXAMPLE: ten detections</p>
     <div class="tbl"><table>
@@ -112,7 +202,7 @@
   <div class="stage mapstage">
     <svg viewBox="0 0 780 290" role="img" aria-label="Branches of intercept-resend: if Eve guesses the basis (½) Bob is right; if not (½) Bob gets H or V half and half, so ¼ of the bits are wrong" style="font-family: var(--sans);">
       <defs><marker id="mS2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <text x="12" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">Eve intercepts one photon that Alice sent as H (bit 1)</text>
+      <text x="12" y="20" font-size="12" font-weight="600" fill="var(--ink)">Eve intercepts a photon Alice sent as H (bit 1) · Bob measures in Alice's + basis (a clock kept by sifting)</text>
       <rect x="12" y="118" width="120" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="72" y="142" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">Alice</text><text x="72" y="162" font-size="11.5" text-anchor="middle" fill="var(--ink)">sends H (bit 1)</text>
       <path d="M132 140L198 76" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/><path d="M132 154L198 214" stroke="var(--muted)" stroke-width="1.6" fill="none" marker-end="url(#mS2a)"/>
       <text x="156" y="98" font-size="13" font-weight="700" fill="var(--sig)">½</text><text x="156" y="204" font-size="13" font-weight="700" fill="var(--sig)">½</text>
@@ -127,8 +217,9 @@
       <text x="630" y="79" font-size="12" fill="var(--ink)">probability ½</text>
       <text x="630" y="187" font-size="12" fill="var(--ink)">½ × ½ = ¼</text>
       <text x="630" y="255" font-size="12" font-weight="700" fill="var(--fa)">½ × ½ = ¼</text>
-      <text x="200" y="134" font-size="11" fill="var(--muted)">D measured in + gives H or V</text><text x="200" y="150" font-size="11" fill="var(--muted)">half and half (chapter 11 §3)</text>
+      <text x="470" y="128" font-size="10.5" fill="var(--muted)">D or A measured in +</text><text x="470" y="143" font-size="10.5" fill="var(--muted)">gives H or V 50/50 (ch. 11 §3)</text>
       <rect x="624" y="112" width="150" height="54" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="634" y="134" font-size="12" fill="var(--ink)">total: right ½ + ¼ = ¾</text><text x="634" y="155" font-size="12.5" font-weight="700" fill="var(--fa)">wrong ¼ = 25%</text>
+      <text x="12" y="284" font-size="10.5" fill="var(--muted)">green = Bob right · red = Bob wrong · blue ½ = branch probability</text>
     </svg>
   </div>
   <div class="eq" data-tex="\begin{gathered} p_{\text{Eve}} = \underbrace{\tfrac12}_{\text{Eve's basis wrong}} \times \underbrace{\tfrac12}_{\text{so Bob wrong}} = 25\% \\[6pt] \text{with 2\% noise}: \\ p = \underbrace{0.02 \times 0.75}_{\text{only noise flips}} + \underbrace{0.98 \times 0.25}_{\text{only Eve flips}} \\ = 0.015 + 0.245 = 0.26 \end{gathered}"></div>
@@ -231,21 +322,21 @@
     <div class="eq" data-tex="\begin{gathered} 16 \text{ bits},\ 4 \text{ wrong} \;\Rightarrow\; \text{drop pairs } 3, 7 \\ \Rightarrow\; 12 \text{ bits kept},\ 2 \text{ wrong (pair 5)} \end{gathered}"></div>
     <div class="mean"><b>→ Meaning.</b> One error in a pair flips the XOR (pairs 3 and 7), so both bits go. Two errors cancel in the XOR (pair 5, marked ✓!) and slip through. Errors are planted generously here to show all three cases.</div>
   </div>
-  <p class="say"><b>② The three cases in a pair.</b> Each bit of a pair is wrong with probability p. In the square below, area is probability: horizontally the first bit, vertically the second, each side split into right (1 − p) and wrong (p). Of the four cells, the two where the XORs differ are dropped and the other two are kept.</p>
+  <p class="say"><b>② The three cases in a pair.</b> Each bit of a pair is wrong with probability p. In the square below, area is probability: horizontally the first bit, vertically the second, each side split into right (1 − p) and wrong (p). Of the four cells, the two where the XORs differ are dropped and the other two are kept. The grey labels in the figure show which cell each pair of example 1 falls in.</p>
   <div class="stage mapstage short">
     <svg viewBox="0 0 780 310" role="img" aria-label="The four cases of a pair as areas: both right (1−p)² kept, one wrong p(1−p) twice dropped, both wrong p² kept but wrong" style="font-family: var(--sans);">
-      <text x="16" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">The four cases of one pair (area = probability; p drawn large, 25%, to be visible)</text>
+      <text x="16" y="20" font-size="12.5" font-weight="600" fill="var(--ink)">The four cases of one pair (area = probability; p drawn large, 25%) · grey labels = the pairs of example 1</text>
       <text x="230" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">first bit right (1 − p)</text><text x="390" y="46" font-size="11.5" text-anchor="middle" fill="var(--muted)">wrong (p)</text>
       <text x="100" y="146" font-size="11.5" text-anchor="end" fill="var(--muted)">second bit</text><text x="100" y="162" font-size="11.5" text-anchor="end" fill="var(--muted)">right (1 − p)</text>
       <text x="100" y="262" font-size="11.5" text-anchor="end" fill="var(--muted)">second bit</text><text x="100" y="278" font-size="11.5" text-anchor="end" fill="var(--muted)">wrong (p)</text>
       <rect x="110" y="56" width="240" height="180" fill="var(--okwash)" stroke="var(--ok)" stroke-width="1.5"/>
-      <text x="230" y="130" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">(1 − p)²</text><text x="230" y="152" font-size="11.5" text-anchor="middle" fill="var(--ink)">XORs equal → kept</text><text x="230" y="170" font-size="11.5" text-anchor="middle" fill="var(--ok)">both bits right</text>
+      <text x="118" y="72" font-size="10.5" fill="var(--muted)">example 1: pairs 1, 2, 4, 6, 8</text><text x="230" y="130" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">(1 − p)²</text><text x="230" y="152" font-size="11.5" text-anchor="middle" fill="var(--ink)">XORs equal → kept</text><text x="230" y="170" font-size="11.5" text-anchor="middle" fill="var(--ok)">both bits right</text>
       <rect x="350" y="56" width="80" height="180" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
-      <text x="390" y="134" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="390" y="154" font-size="11" text-anchor="middle" fill="var(--muted)">XORs differ</text><text x="390" y="170" font-size="11" text-anchor="middle" fill="var(--muted)">→ dropped</text>
+      <text x="390" y="74" font-size="10.5" text-anchor="middle" fill="var(--muted)">pair 7</text><text x="390" y="134" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="390" y="154" font-size="11" text-anchor="middle" fill="var(--muted)">XORs differ</text><text x="390" y="170" font-size="11" text-anchor="middle" fill="var(--muted)">→ dropped</text>
       <rect x="110" y="236" width="240" height="60" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
-      <text x="230" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="230" y="281" font-size="11" text-anchor="middle" fill="var(--muted)">XORs differ → dropped</text>
+      <text x="118" y="252" font-size="10.5" fill="var(--muted)">pair 3</text><text x="230" y="262" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">p(1 − p)</text><text x="230" y="281" font-size="11" text-anchor="middle" fill="var(--muted)">XORs differ → dropped</text>
       <rect x="350" y="236" width="80" height="60" fill="var(--surface)" stroke="var(--fa)" stroke-width="2"/>
-      <text x="390" y="256" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fa)">p²</text><text x="390" y="272" font-size="10.5" text-anchor="middle" fill="var(--fa)">XORs equal</text><text x="390" y="286" font-size="10.5" text-anchor="middle" fill="var(--fa)">kept, wrong</text>
+      <text x="390" y="256" font-size="12" font-weight="700" text-anchor="middle" fill="var(--fa)">p² · <tspan font-size="10.5" font-weight="400" fill="var(--muted)">pair 5</tspan></text><text x="390" y="272" font-size="10.5" text-anchor="middle" fill="var(--fa)">XORs equal</text><text x="390" y="286" font-size="10.5" text-anchor="middle" fill="var(--fa)">kept, wrong</text>
       <text x="456" y="90" font-size="12" fill="var(--ink)"><tspan font-weight="700">dropped fraction</tspan> = the two dashed cells</text><text x="456" y="110" font-size="12.5" fill="var(--ink)">d = 2p(1 − p)</text>
       <text x="456" y="150" font-size="12" fill="var(--ink)"><tspan font-weight="700">kept fraction</tspan> = green + red</text><text x="456" y="170" font-size="12.5" fill="var(--ink)">(1 − p)² + p² = 1 − d</text>
       <text x="456" y="210" font-size="12" fill="var(--fa)"><tspan font-weight="700">wrong among the kept</tspan> = red ÷ (green + red)</text><text x="456" y="230" font-size="12.5" fill="var(--fa)"><tspan font-style="italic">p</tspan><tspan dy="3.75" font-size="9.0">after</tspan><tspan dy="-3.75"> = p² / [(1 − p)² + p²]</tspan></text>
@@ -276,7 +367,119 @@
   </dl></div>
   <div class="eq" data-tex="\begin{gathered}c_1 = m_1 \oplus k, \qquad c_2 = m_2 \oplus k \\ \Rightarrow\; c_1 \oplus c_2 = m_1 \oplus m_2 \oplus \underbrace{k \oplus k}_{=\,0} = m_1 \oplus m_2 \end{gathered}"></div>
   <p class="say"><b>① What leaks.</b> XORing the same bit twice cancels it (k ⊕ k = 0). So if Eve XORs the two ciphertexts, the key disappears and m₁ ⊕ m₂ is left: a relation between the two messages.</p>
-  <p class="say"><b>② How this happens.</b> The correction of §4 makes no new bits: the corrected key is the uncorrected key minus the dropped pairs. So if a message is sent once with the uncorrected key, as in §3, and again with the corrected key from the same position, the same key bits are used twice at the same positions until the first dropped pair. After that the same key bits are used again, shifted by 2 positions per dropped pair, and the dropped pair numbers are public, so Eve can line them up and XOR. The lab in §12 goes through exactly this sequence.</p>
+  <div class="say"><p><b>② How this happens</b> (figure below: the 16 key bits of §4 example 1; the numbers match this list)</p><ol class="plain">
+    <li>Message 1 is sent with the uncorrected key k₁ … k₁₆, as in §3 (① in the figure, top row).</li>
+    <li>The correction of §4 makes no new bits: the corrected key is the 12 bits left after dropping pair 3 (k₅, k₆) and pair 7 (k₁₃, k₁₄) (② in the figure, dashed cells).</li>
+    <li>Sending message 2 with the corrected key from the start uses the same key bits again: k₁–k₄ at the same positions, k₇–k₁₂ shifted by 2, k₁₅ and k₁₆ shifted by 4 (③ in the figure, blue lines). Each dropped pair shifts the rest by 2.</li>
+    <li>The dropped pair numbers are public, so Eve lines the positions up and XORs (④ in the figure): the key cancels and the m₁ ⊕ m₂ of the formula above is left. The lab in §12 goes through exactly this sequence.</li>
+  </ol></div>
+  <div class="stage mapstage short">
+<!-- fig12:s5-reuse -->
+<svg viewBox="0 0 780 300" role="img" aria-label="The numbers match items 1–4 of the text above. The 16 key bits of §4 example 1. Top row: message 1 is sent with the uncorrected key k1–k16. Pair 3 (k5, k6) and pair 7 (k13, k14) are dropped by the correction. Bottom row: message 2 is sent from the start with the 12-bit corrected key. Blue lines join the places where the same key bit is used twice: k1–k4 at the same position, k7–k12 shifted by 2, k15 and k16 shifted by 4. The dropped pair numbers are public, so Eve XORs position 7 of c1 with position 5 of c2 and the key cancels" style="font-family: var(--sans);">
+<text x="12" y="16" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="600">The 16 key bits of §4 example 1: where the same key bit lands in two messages (blue line = one bit used twice)</text>
+<text x="12" y="56" font-size="10.5" fill="var(--muted)" text-anchor="start">position</text>
+<text x="188.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">1</text>
+<text x="225.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">2</text>
+<text x="262.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">3</text>
+<text x="299.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">4</text>
+<text x="336.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">5</text>
+<text x="373.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">6</text>
+<text x="410.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">7</text>
+<text x="447.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">8</text>
+<text x="484.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">9</text>
+<text x="521.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">10</text>
+<text x="558.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">11</text>
+<text x="595.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">12</text>
+<text x="632.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">13</text>
+<text x="669.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">14</text>
+<text x="706.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">15</text>
+<text x="743.5" y="56" font-size="10.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">16</text>
+<path d="M188.5 94L188.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M225.5 94L225.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M262.5 94L262.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M299.5 94L299.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M410.5 94L336.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M447.5 94L373.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M484.5 94L410.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M521.5 94L447.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M558.5 94L484.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M595.5 94L521.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M706.5 94L558.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<path d="M743.5 94L595.5 170" stroke="var(--sig)" stroke-width="1.3" fill="none"/>
+<circle cx="20" cy="75" r="8.5" fill="var(--sig)"/><text x="20" y="78.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="34" y="79" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">uncorrected key</text><text x="34" y="95" font-size="11" fill="var(--muted)" text-anchor="start">→ message 1</text>
+<rect x="172" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="188.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁</text>
+<rect x="209" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="225.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₂</text>
+<rect x="246" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="262.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₃</text>
+<rect x="283" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="299.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₄</text>
+<rect x="320" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="336.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₅</text>
+<rect x="357" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="373.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₆</text>
+<rect x="394" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="410.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₇</text>
+<rect x="431" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="447.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₈</text>
+<rect x="468" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="484.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₉</text>
+<rect x="505" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="521.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₀</text>
+<rect x="542" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="558.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₁</text>
+<rect x="579" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="595.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₂</text>
+<rect x="616" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="632.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₁₃</text>
+<rect x="653" y="66" width="33" height="28" rx="3" fill="var(--wash)" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="669.5" y="85" font-size="11.5" fill="var(--muted)" text-anchor="middle">k₁₄</text>
+<rect x="690" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="706.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₅</text>
+<rect x="727" y="66" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="743.5" y="85" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₆</text>
+<circle cx="314.3" cy="33" r="8.5" fill="var(--sig)"/><text x="314.3" y="36.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="325.8" y="37" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="600">pair 3 dropped</text>
+<path d="M322.5 43H387.5" stroke="var(--muted)" stroke-width="1.2" fill="none"/>
+<circle cx="610.3" cy="33" r="8.5" fill="var(--sig)"/><text x="610.3" y="36.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="621.8" y="37" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="600">pair 7 dropped</text>
+<path d="M618.5 43H683.5" stroke="var(--muted)" stroke-width="1.2" fill="none"/>
+<text x="34" y="183" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">corrected key</text><text x="34" y="199" font-size="11" fill="var(--muted)" text-anchor="start">→ message 2</text>
+<rect x="172" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="188.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁</text>
+<rect x="209" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="225.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₂</text>
+<rect x="246" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="262.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₃</text>
+<rect x="283" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="299.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₄</text>
+<rect x="320" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="336.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₇</text>
+<rect x="357" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="373.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₈</text>
+<rect x="394" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="410.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₉</text>
+<rect x="431" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="447.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₀</text>
+<rect x="468" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="484.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₁</text>
+<rect x="505" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="521.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₂</text>
+<rect x="542" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="558.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₅</text>
+<rect x="579" y="170" width="33" height="28" rx="3" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.2"/>
+<text x="595.5" y="189" font-size="11.5" fill="var(--ink)" text-anchor="middle">k₁₆</text>
+<path d="M174.0 206V212H314.0V206" stroke="var(--sig)" stroke-width="1.2" fill="none"/>
+<text x="244.0" y="226" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">same position</text>
+<path d="M322.0 206V212H536.0V206" stroke="var(--sig)" stroke-width="1.2" fill="none"/>
+<text x="429.0" y="226" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">shifted by 2</text>
+<path d="M544.0 206V212H610.0V206" stroke="var(--sig)" stroke-width="1.2" fill="none"/>
+<text x="577.0" y="226" font-size="10.5" fill="var(--sig)" text-anchor="middle" font-weight="600">by 4</text>
+<circle cx="160" cy="222" r="8.5" fill="var(--sig)"/><text x="160" y="225.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<circle cx="20" cy="262" r="8.5" fill="var(--sig)"/><text x="20" y="265.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="34" y="266" font-size="11.5" fill="var(--ink)" text-anchor="start">The dropped pair numbers (3, 7) are public → Eve XORs position 7 of c₁ with position 5 of c₂:</text>
+<text x="34" y="286" font-size="11.5" fill="var(--muted)" text-anchor="start">k₇ cancels and only a relation between m₁ and m₂ is left (c₁ ⊕ c₂ = m₁ ⊕ m₂ above, once aligned)</text>
+</svg>
+<!-- /fig12:s5-reuse -->
+  </div>
   <div class="calc">
     <p class="h">EXAMPLE: one key byte used twice</p>
     <div class="tbl"><table style="width:auto">
@@ -385,7 +588,7 @@
 <!-- /ladder:s6-Inum -->
   <div class="mean"><b>→ Meaning.</b> The blue curve is 1 bit minus h(q), the price of "which bits are wrong". At q = 2% Bob knows 0.859 bit per bit; at q = ½ his bit is a coin and he knows 0.</div>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The figure has three panels. Top left: the BSC (line width = probability; green = unchanged, red = flipped) and the 2×2 table counting the (Alice, Bob) pairs sent so far. Top right: entropy circles (area = bits); left circle = H(A), right circle = H(B) (also 1 bit: Bob's bit is 50/50 too), overlap = I(A;B), each crescent = the uncertainty left after seeing the other's bit. Bottom: the curve 1 − h(q) and the point computed from the table.</li><li>Press ▶: random bits go through the channel and fill the 2×2 table; the I(A;B) computed from the table (orange dot) settles on the curve.</li><li>Raise q: the circles move apart and the crescents grow; at q = ½ they no longer overlap.</li><li>Set q = 0.02 and compare the overlap with the 0.859 bit of <a class="eqref" data-eq="I002" href="#e6-19">(6.19)</a>.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The figure has three panels. Top left: the BSC (line width = probability; green = unchanged, red = flipped) and the 2×2 table counting the (Alice, Bob) pairs sent so far. Top right: entropy circles (area = bits); left circle = H(A), right circle = H(B) (also 1 bit: Bob's bit is 50/50 too), overlap = I(A;B), each crescent = the uncertainty left after seeing the other's bit. Bottom: the curve 1 − h(q) and the point computed from the table.</li><li>Press ▶: random bits go through the channel and fill the 2×2 table; the I(A;B) computed from the table (black dot) settles on the curve.</li><li>Raise q: the circles move apart and the crescents grow; at q = ½ they no longer overlap.</li><li>Set q = 0.02 and compare the overlap with the 0.859 bit of <a class="eqref" data-eq="I002" href="#e6-19">(6.19)</a>.</li></ol></div>
     <div class="ctl">
       <label>error probability q <input type="range" id="iCq" min="0" max="0.5" step="0.0005" value="0.02"><output id="oCq"></output></label>
       <button type="button" id="bCplay" aria-pressed="false">▶ Send bits</button>
@@ -462,8 +665,8 @@
 <!-- /ladder:s7-IAE -->
   <div class="stage mapstage">
     <svg viewBox="0 0 780 236" role="img" aria-label="Two channels compared. Left, BSC: 0 and 1 flip with probability q and the receiver does not know which bits are wrong, I = 1 − h(q). Right, erasure channel: a bit arrives unchanged or becomes a question mark with probability 1 − κ, I = κ" style="font-family: var(--sans);">
-      <text x="16" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">BSC (error probability q)</text>
-      <text x="410" y="20" font-size="12.5" font-weight="700" fill="var(--ink)">erasure channel ("?" with probability 1 − κ)</text>
+      <text x="16" y="20" font-size="12.5" font-weight="700" fill="var(--ink)"><tspan fill="var(--sig)">Bob</tspan>: BSC (error probability q)</text>
+      <text x="410" y="20" font-size="12.5" font-weight="700" fill="var(--ink)"><tspan fill="var(--fa)">Eve</tspan>: erasure channel ("?" with probability 1 − κ)</text>
       <path d="M70 66L290 66M70 156L290 156" stroke="var(--ok)" stroke-width="5" fill="none"/><path d="M70 66L290 156M70 156L290 66" stroke="var(--fa)" stroke-width="2" fill="none"/>
       <circle cx="60" cy="66" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="71" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
       <circle cx="60" cy="156" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="60" y="161" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
@@ -472,7 +675,7 @@
       <text x="60" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">sent</text><text x="300" y="44" font-size="11" text-anchor="middle" fill="var(--muted)">received</text>
       <text x="180" y="58" font-size="11.5" text-anchor="middle" fill="var(--ok)">1 − q</text><text x="180" y="100" font-size="11.5" text-anchor="middle" fill="var(--fa)">q</text>
       <text x="16" y="194" font-size="11.5" fill="var(--ink)">the receiver does not know which bits are wrong</text>
-      <text x="16" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = 1 − h(q):  q = 25% → 0.19 bit</text>
+      <text x="16" y="214" font-size="11.5" font-weight="700" fill="var(--ink)">I = 1 − h(q):  Bob, f = 1 (q = 25%) → 0.19 bit</text>
       <path d="M466 56L686 40M466 166L686 192" stroke="var(--ok)" stroke-width="4" fill="none"/><path d="M466 56L686 116M466 166L686 116" stroke="var(--muted)" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
       <circle cx="456" cy="56" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="61" font-size="13" text-anchor="middle" fill="var(--ink)">0</text>
       <circle cx="456" cy="166" r="13" fill="var(--surface)" stroke="var(--ink)"/><text x="456" y="171" font-size="13" text-anchor="middle" fill="var(--ink)">1</text>
@@ -570,7 +773,7 @@
   <div class="eq" data-tex="\left(Pe_{B,Z} - \tfrac12\right)^2 + \left(Pe_{E,X} - \tfrac12\right)^2 \le \tfrac14"></div>
   <p class="say">So the U above, which reaches the edge, is the best individual attack. Such a U is called a <b>copier</b>. This U learns only from X-basis photons, but a U that does the same in both bases exists too (Fuchs et al., 1997). Then Bob's error is q and Eve's is Pe<sub>E</sub> in both bases, on the same circle.</p>
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>Move θ: the violet dot moves along the circle. The upper-left end (θ = 0) is an Eve who does nothing; the lower-right end (θ = 90°) is an Eve who copies fully.</li><li>The small drawing shows Eve's two probe states: the larger θ, the further apart the arrows and the easier to tell them apart (smaller Pe<sub>E</sub>).</li><li>The red dot is an intercept-resend Eve with the same Bob error. It is always above the violet dot: for the same error the copier guesses wrong less often.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>x = Bob's error Pe<sub>B</sub>, y = Eve's error Pe<sub>E</sub>. Violet curve = the circle's edge (where a copier sits), light red = what quantum mechanics forbids (both small, lower left), red dashed line = intercept-resend (§7). The small drawing beside it = Eve's two probe states.</li><li>Move θ: the violet dot moves along the circle. The upper-left end (θ = 0) is an Eve who does nothing; the lower-right end (θ = 90°) is an Eve who copies fully.</li><li>The small drawing shows Eve's two probe states: the larger θ, the further apart the arrows and the easier to tell them apart (smaller Pe<sub>E</sub>).</li><li>The red dot is an intercept-resend Eve with the same Bob error. It is always above the violet dot: for the same error the copier guesses wrong less often.</li></ol></div>
     <div class="ctl">
       <label><span>Angle θ by which the probe is rotated</span> <input type="range" id="iTt" min="0" max="90" step="0.1" value="16.3"><output id="oTt"></output></label>
     </div>
@@ -692,9 +895,9 @@
 </ol>
 <!-- /ladder:s9-bill -->
   <div class="stage">
-    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The bar at the top splits one bit (1 bit) of the sifted key: orange = the h(q) revealed by error correction, red = the most Eve can learn from the channel, h(q), violet = the secret r that is left. The graph below is r = 1 − 2h(q) against q.</li><li>Move q: orange and red grow and violet shrinks, reaching zero at 11%.</li><li>Compare q = 2% with q = 10%: the secret fraction drops from 0.72 to 0.06.</li></ol></div>
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try"><li>The bar at the top splits one bit (1 bit) of the sifted key: orange = the h(q) revealed by error correction, red = the most Eve can learn from the channel, h(q), green = the secret r that is left. The graph below is r = 1 − 2h(q) against q.</li><li>②–⑤ under the bar match the numbers of the text below: where each of the four things Alice and Bob control acts on the bar and the curve.</li><li>Move q: orange and red grow and green shrinks, reaching zero at 11%.</li><li>Compare q = 2% with q = 10%: the secret fraction drops from 0.72 to 0.06.</li></ol></div>
     <div class="ctl"><label>error probability q <input type="range" id="i8q" min="0" max="0.15" step="0.0001" value="0.02"><output id="o8q"></output></label></div>
-    <canvas id="cv8" aria-label="Top: one corrected key bit split into what error correction reveals, Eve's channel information and the secret r. Bottom: the secret fraction 1 − 2h(q) against q with the 11% limit"></canvas>
+    <canvas id="cv8" aria-label="Top: one sifted key bit split into what error correction reveals, Eve's channel information and the secret r. Bottom: the secret fraction 1 − 2h(q) against q with the 11% limit"></canvas>
     <div class="read" id="r8" aria-live="polite"></div>
   </div>
   <p class="say">Alice and Bob control four things: ② actually erasing Eve's share, ③ bringing the public share close to the minimum h(q), ④ lowering q itself, and ⑤ talking both ways.</p>
@@ -738,7 +941,53 @@
 <li id="e9-8" data-chk-l="1-2*h(0.10)" data-chk="1-2*h(0.10) ;; 1-2*0.46900 ;; 0.062"><span class="n">(9.8)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cg{r}(0.10)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = 1 - 2h(0.10) \approx 1 - 2\times 0.46900 \approx 0.062"></span></span><span class="why"><span>At 10% almost nothing is left</span></span></li>
 </ol>
 <!-- /ladder:s9-q -->
-  <p class="say"><b>⑤ Two-way talk: a Bob who knows only as much as Eve pulls ahead.</b> So far only Alice sent public information (one-way). The pair check of §4 is two-way: Bob also announces the pairs whose XOR differs. It does more than correct errors: it puts Bob ahead of Eve. Take a simple model.</p>
+  <p class="say"><b>⑤ Two-way talk: a Bob who knows only as much as Eve pulls ahead.</b> So far only Alice sent public information (one-way). The pair check of §4 is two-way: Bob also announces the pairs whose XOR differs. It does more than correct errors: it puts Bob ahead of Eve. Take a simple model (figure below: left = start, right = after the pair check; the numbers come from the lines under it).</p>
+  <div class="stage mapstage short">
+<!-- fig12:s9-twoway -->
+<svg viewBox="0 0 780 262" role="img" aria-label="What Bob and Eve know before and after the pair check (bits per kept bit). Left: at the start Bob and Eve each receive a copy with 20% errors and both know 0.278 bit; gap 0, no key. Middle: the pair check (Alice announces a1 ⊕ a2, Bob announces the pairs whose XOR differs, and a1 of each matching pair is kept; 68% of the pairs stay). Right: Bob's error drops to 5.9%, Bob knows 0.677 bit and Eve 0.461 bit; gap 0.217, a key is possible" style="font-family: var(--sans);">
+<defs><marker id="m12s9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<text x="12" y="20" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">start: both get copies with 20% errors</text>
+<path d="M46 48V202H260" stroke="var(--muted)" stroke-width="1" fill="none"/>
+<text x="41" y="206" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0</text>
+<text x="41" y="131.0" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0.5</text>
+<path d="M46 127.0H260" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="41" y="56" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">1</text>
+<path d="M46 52.0H260" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="46" y="42" font-size="10" fill="var(--muted)" text-anchor="start">information (bits)</text>
+<rect x="80" y="160.3" width="52" height="41.7" fill="var(--sig)" stroke="var(--sig)" stroke-width="1" fill-opacity="0.8"/>
+<text x="106" y="154.3" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.278</text>
+<text x="106" y="218" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700">Bob: I<tspan font-size="8.3" dy="3.2">AB</tspan></text>
+<rect x="172" y="160.3" width="52" height="41.7" fill="var(--fa)" stroke="var(--fa)" stroke-width="1" fill-opacity="0.8"/>
+<text x="198" y="154.3" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.278</text>
+<text x="198" y="218" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700">Eve: I<tspan font-size="8.3" dy="3.2">AE</tspan></text>
+<text x="153" y="238" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700">gap 0 → no key</text>
+<text x="153" y="256" font-size="10.5" fill="var(--muted)" text-anchor="middle">Bob and Eve in the same place</text>
+<text x="512" y="20" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="700">after the check: a₁ of matching pairs</text>
+<path d="M546 48V202H760" stroke="var(--muted)" stroke-width="1" fill="none"/>
+<text x="541" y="206" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0</text>
+<text x="541" y="131.0" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">0.5</text>
+<path d="M546 127.0H760" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="541" y="56" font-size="10" fill="var(--muted)" text-anchor="end" font-family="var(--mono)">1</text>
+<path d="M546 52.0H760" stroke="var(--line)" stroke-width="0.8" fill="none" stroke-dasharray="2 3"/>
+<text x="546" y="42" font-size="10" fill="var(--muted)" text-anchor="start">information (bits)</text>
+<rect x="580" y="100.4" width="52" height="101.6" fill="var(--sig)" stroke="var(--sig)" stroke-width="1" fill-opacity="0.8"/>
+<text x="606" y="94.4" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.677</text>
+<text x="606" y="218" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700">Bob: I′<tspan font-size="8.3" dy="3.2">AB</tspan></text>
+<rect x="672" y="132.9" width="52" height="69.1" fill="var(--fa)" stroke="var(--fa)" stroke-width="1" fill-opacity="0.8"/>
+<text x="698" y="126.9" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700" font-family="var(--mono)">0.461</text>
+<text x="698" y="218" font-size="11.5" fill="var(--fa)" text-anchor="middle" font-weight="700">Eve: I′<tspan font-size="8.3" dy="3.2">AE</tspan></text>
+<text x="653" y="238" font-size="12" fill="var(--ok)" text-anchor="middle" font-weight="700">gap 0.217 → key</text>
+<text x="653" y="256" font-size="10.5" fill="var(--muted)" text-anchor="middle">Bob's error 20% → 5.9%; Eve has no say in the choice</text>
+<path d="M636 100.4H734V132.9H726" stroke="var(--ok)" stroke-width="1.6" fill="none"/>
+<text x="738" y="120.7" font-size="11" fill="var(--ok)" text-anchor="start" font-weight="700" font-family="var(--mono)">0.217</text>
+<path d="M284 118H500" stroke="var(--muted)" stroke-width="1.8" fill="none" marker-end="url(#m12s9)"/>
+<text x="392" y="108" font-size="12" fill="var(--ink)" text-anchor="middle" font-weight="700">pair check (two-way)</text>
+<text x="392" y="138" font-size="10.5" fill="var(--muted)" text-anchor="middle">Alice: announces a₁ ⊕ a₂</text>
+<text x="392" y="155" font-size="10.5" fill="var(--muted)" text-anchor="middle">Bob: announces differing pairs</text>
+<text x="392" y="172" font-size="10.5" fill="var(--muted)" text-anchor="middle">68% of pairs stay</text>
+</svg>
+<!-- /fig12:s9-twoway -->
+  </div>
   <!-- ladder:s9-ad -->
 <ol class="ladder" aria-label="The pair check (two-way talk) puts Bob ahead" data-vars="q=0.2">
 <li id="e9-9" data-chk-l="0" data-chk="(1-h(0.2))-(1-h(0.2)) ;; 0"><span class="n">(9.9)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cb{I_{AB}} - \Cr{I_{AE}}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \big(1 - h(0.2)\big) - \big(1 - h(0.2)\big) = 0"></span></span><span class="why"><span>Start (a toy model, not BB84): Alice's bit spreads out, and Bob and Eve each receive a copy with 20% errors. Both know 1 − h(0.2) ≈ 0.278 bit, so the gap is 0: no key with one-way talk</span></span></li>
@@ -884,6 +1133,7 @@
     <li><b>Eve.</b> Put a polarizer in the air gap and record one more run.</li>
   </ol>
   <div class="stage">
+    <div class="guide"><p class="tag">HOW TO READ</p><ol class="try"><li>Left = the 4×4 table of run A: rows = the state Alice sent, columns = the detector that clicked. Bold boxes = same basis (kept by sifting): green = right, red = error; grey = other basis (dropped). Right = the same-basis error sin²δ against the residual rotation δ (violet curve) and the two measured points (blue = H/V, orange = D/A).</li><li><b>counts / row fractions</b>: shows each cell as a number of detections or as a fraction of its row.</li><li><b>model δ</b>: moves the violet dot along the curve; compare it with the δ of the two measured points (about 10.4° and 5.5°).</li></ol></div>
     <div class="ctl">
       <div class="seg" id="gL1"><span>show</span><button type="button" data-v="n" aria-pressed="true">counts</button><button type="button" data-v="f" aria-pressed="false">row fractions</button></div>
       <label>model δ <input type="range" id="iL1d" min="0" max="20" step="0.5" value="10"><output id="oL1d"></output></label>
@@ -903,6 +1153,7 @@
     <li><b>Eve (§7–8).</b> Take the polarizer run through the same steps and compare its error rate with the 11% and 17% limits.</li>
   </ol>
   <div class="stage">
+    <div class="guide"><p class="tag">HOW TO READ</p><ol class="try"><li>Bars = the bits left after each step (clocks → single detections → sifting → minus the 1000 BER bits → after XOR correction), % = of all clocks. Same order as steps 1, 2 and 4 of the list above.</li><li><b>run</b> buttons: switch between the real runs (the line below gives that run's sifted fraction, BER and XOR pairs). <b>polarizer</b> = the run with a polarizer in the air gap (playing Eve).</li></ol></div>
     <div class="ctl"><div class="seg" id="gL2"><span>run</span><button type="button" data-v="0" aria-pressed="true">run A</button><button type="button" data-v="1" aria-pressed="false">run B</button><button type="button" data-v="2" aria-pressed="false">run 1</button><button type="button" data-v="3" aria-pressed="false">run 2</button><button type="button" data-v="5" aria-pressed="false">run 5</button><button type="button" data-v="4" aria-pressed="false">polarizer</button></div></div>
     <canvas id="cvL2" aria-label="Bit counts after each step for the chosen run: clocks, single detections, sifted key, after the BER sample, after XOR correction"></canvas>
     <div class="read" id="rL2" aria-live="polite"></div>

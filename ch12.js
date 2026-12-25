@@ -258,11 +258,11 @@ const QEX = 0.02;                                             /* 이론 절의 �
     const e = P[2], bx = { l: e.x + 44, t: e.y + 30, w: e.w - 56, h: e.h - 74 };
     const g = axes(ctx, c, bx, [0, 0.5], [0, 1.02], { xt: [0, 0.1, 0.2, 0.3, 0.4, 0.5].map(v => [v, pct(v, 0)]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("오류 확률 q", "error probability q"), ylabel: "I(A;B) (bit)" });
     const pts = []; for (let i = 0; i <= 300; i++) { const x = i / 600; pts.push([g.X(x), g.Y(IAB(x))]); } line(ctx, pts, c.sig, 2.2);
-    line(ctx, [[g.X(QEX), g.Y(0)], [g.X(QEX), g.Y(IAB(QEX))]], c.ok, 1.2, [3, 3]);
-    txt(ctx, tr("예: q = 2%", "example q = 2%"), g.X(QEX) + 4, g.Y(0.06), { color: c.ok, size: 10.5 });
+    line(ctx, [[g.X(QEX), g.Y(0)], [g.X(QEX), g.Y(IAB(QEX))]], c.muted, 1.2, [3, 3]);
+    txt(ctx, tr("예: q = 2%", "example q = 2%"), g.X(QEX) + 4, g.Y(0.06), { color: c.muted, size: 10.5 });
     dot(ctx, g.X(q), g.Y(IAB(q)), 5.5, c.sig, c.bg);
-    if (n) { const qe = (S.n[0][1] + S.n[1][0]) / n, Ie = Iemp(); dot(ctx, g.X(qe), g.Y(Ie), 5, c.miss, c.ink); }
-    txt(ctx, tr("파랑 = 1 − h(q), 주황 = 센 수로 계산", "blue = 1 − h(q), orange = from the counts"), bx.l + bx.w, bx.t - 8, { color: c.muted, size: 10.5, align: "right" });
+    if (n) { const qe = (S.n[0][1] + S.n[1][0]) / n, Ie = Iemp(); dot(ctx, g.X(qe), g.Y(Ie), 5, c.ink, c.bg); }
+    txt(ctx, tr("파랑 = 1 − h(q), 검정 점 = 센 수로 계산", "blue = 1 − h(q), black dot = from the counts"), bx.l + bx.w, bx.t - 8, { color: c.muted, size: 10.5, align: "right" });
   });
   const pl = playLoop(f, $("bCplay"), () => { for (let k = 0; k < 60; k++) { const a = S.rng.u() < 0.5 ? 0 : 1, b = S.rng.u() < S.q ? 1 - a : a; S.n[a][b]++; } upd(false); return N() < 200000; }, [tr("▶ bit 보내기", "▶ Send bits"), tr("❚❚ 멈춤", "❚❚ Pause")]);
   function upd(repaint = true) { const n = N(), I = IAB(S.q);
@@ -400,8 +400,8 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
     const keep = aB === bB, err = keep && bBit !== aBit, know = keep && eve && eB === aB;
     S.sent++; if (keep) { S.sift++; if (err) S.err++; if (know) S.know++; }
     S.rows.push({ k: S.sent, aB, aBit, eve, eB, eBit, bB, bBit, keep, err, know }); if (S.rows.length > 10) S.rows.shift(); }
-  const f = fig("cvM", w => (w >= 760 ? 330 : 680), (ctx, w, h, c) => {
-    const side = w >= 760, A = side ? { x: 0, y: 0, w: w * 0.56, h } : { x: 0, y: 0, w, h: 330 }, B = side ? { x: w * 0.56 + 14, y: 0, w: w * 0.44 - 14, h } : { x: 0, y: 340, w, h: h - 340 };
+  const f = fig("cvM", w => (w >= 760 ? 336 : 690), (ctx, w, h, c) => {
+    const side = w >= 760, A = side ? { x: 0, y: 0, w: w * 0.56, h } : { x: 0, y: 0, w, h: 336 }, B = side ? { x: w * 0.56 + 14, y: 0, w: w * 0.44 - 14, h } : { x: 0, y: 350, w, h: h - 350 };
     /* 표 / table */
     const cols = ["#", "Alice", "Eve", tr("Bob basis", "Bob basis"), "Bob", tr("남김", "kept"), tr("오류", "error"), tr("Eve 앎", "Eve knows")], cw = A.w / cols.length, RH = 27;
     cols.forEach((t, j) => txt(ctx, t, A.x + (j + 0.5) * cw, A.y + 16, { color: c.muted, size: 10.5, align: "center", w: "600" }));
@@ -417,7 +417,8 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
       txt(ctx, r.err ? "✗" : "", A.x + 6.5 * cw, cy + 4, { color: c.fa, size: 12, align: "center", w: "700" });
       txt(ctx, r.know ? "✓" : "", A.x + 7.5 * cw, cy + 4, { color: c.fa, size: 12, align: "center", w: "700" }); });
     if (!S.rows.length) txt(ctx, tr("▶을 누르면 photon이 하나씩 지나간다", "Press ▶ to send photons one by one"), A.x + A.w / 2, A.y + 80, { color: c.muted, size: 12, align: "center" });
-    txt(ctx, tr("Eve 칸: 초록 = Alice와 같은 basis, 빨강 = 다른 basis", "Eve column: green = same basis as Alice, red = other basis"), A.x + 4, A.y + 24 + 10 * RH + 16, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("줄 바탕: 초록 = sifting에서 남음, 빨강 = 남았는데 Bob 오류", "row tint: green = kept by sifting, red = kept but Bob is wrong"), A.x + 4, A.y + 24 + 10 * RH + 12, { color: c.muted, size: 10.5 });
+    txt(ctx, tr("Eve 칸: 초록 = Alice와 같은 basis, 빨강 = 다른 basis", "Eve column: green = same basis as Alice, red = other basis"), A.x + 4, A.y + 24 + 10 * RH + 27, { color: c.muted, size: 10.5 });
     /* 그래프: 채운 네모 = 측정, 빈 네모 = 이론, 오른쪽 위에 두 점의 설명 / graph: filled squares = measured, hollow = theory, notes on both points at top right */
     const box2 = { l: B.x + 44, t: B.y + 38, w: B.w - 56, h: B.h - 80 };
     const { X, Y } = axes(ctx, c, box2, [0, 0.3], [0, 1], { xt: [0, 0.1, 0.2, 0.3].map(v => [v, pct(v, 0)]), yt: [0, 0.25, 0.5, 0.75, 1].map(v => [v, v.toFixed(2)]), xlabel: tr("측정한 오류 q", "measured error q"), ylabel: tr("아는 양 (bit)", "information (bits)") });
@@ -570,11 +571,18 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
 /* ───────────── 9절: bit 하나를 나눈 막대와 비밀 비율 / §9 one bit split into shares, and the secret fraction ───────────── */
 (function () {
   const S = { q: 0.02 };
-  const f = fig("cv8", w => (w >= 640 ? 360 : 400), (ctx, w, h, c) => {
+  /* 글의 번호와 같은 파란 badge / blue badge with the number used in the text */
+  const bdg = (ctx, x, y, n, c) => { dot(ctx, x, y, 8, c.sig, null); txt(ctx, String(n), x, y + 4, { color: "#fff", size: 10.5, align: "center", w: "700" }); };
+  /* 손잡이 넷 (글의 ②–⑤) / the four levers (②–⑤ of the text) */
+  const LEV = () => [[2, tr("privacy amplification: 빨강 (Eve의 몫)만큼 key를 줄여 Eve가 아는 것을 지운다", "privacy amplification: shortens the key by the red share, erasing what Eve knows")],
+    [3, tr("좋은 error correction: 주황을 최소 h(q)에 가깝게 (실제 code는 10–20% 더 공개)", "good error correction: keeps orange near the minimum h(q) (real codes reveal 10–20% more)")],
+    [4, tr("좋은 장비로 q를 낮춘다: 아래 곡선의 점이 왼쪽 위로 간다", "better equipment lowers q: the dot on the curve below moves up and left")],
+    [5, tr("양방향 짝 비교: key가 가능한 한계가 11%에서 18.9%로", "two-way pair check: the limit for a key moves from 11% to 18.9%")]];
+  const f = fig("cv8", w => (w >= 640 ? 440 : 540), (ctx, w, h, c) => {
     const hq = H2(S.q), r = Math.max(0, 1 - 2 * hq), L = 48, W = w - 64;
-    /* 위: 고친 key bit 하나 (1 bit)를 세 몫으로 / top: one corrected key bit (1 bit) in three shares */
-    txt(ctx, tr("고친 key bit 하나 (1 bit) =", "one corrected key bit (1 bit) ="), L, 16, { color: c.ink, size: 11, w: "600" });
-    const segs = [[Math.min(hq, 1), c.miss, tr("error correction 공개", "revealed by error correction")], [Math.min(hq, Math.max(0, 1 - hq)), c.fa, tr("Eve가 channel에서", "Eve, from the channel")], [r, c.vio, tr("비밀 r", "secret r")]];
+    /* 위: sifting한 key bit 하나 (1 bit)를 세 몫으로 / top: one sifted key bit (1 bit) in three shares */
+    txt(ctx, tr("sifting한 key bit 하나 (1 bit) =", "one sifted key bit (1 bit) ="), L, 16, { color: c.ink, size: 11, w: "600" });
+    const segs = [[Math.min(hq, 1), c.miss, tr("error correction 공개", "revealed by error correction")], [Math.min(hq, Math.max(0, 1 - hq)), c.fa, tr("Eve가 channel에서", "Eve, from the channel")], [r, c.ok, tr("비밀 r", "secret r")]];
     let x0 = L; const by = 26, bh = 26;
     segs.forEach(([v, col_, nm], i) => { const ww = W * v; if (ww <= 0) return;
       ctx.fillStyle = col_; ctx.globalAlpha = 0.8; ctx.fillRect(x0, by, ww, bh); ctx.globalAlpha = 1;
@@ -582,22 +590,32 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
       if (ww > 46) txt(ctx, lab, x0 + ww / 2, by + 17, { color: "#fff", size: 11, align: "center", mono: true, w: "700" });
       /* 비밀 r의 이름은 막대 오른쪽 끝에 (앞 이름과 겹치지 않게) / the secret r label sits at the bar's right end (clear of the first label) */
       if (i === 2) txt(ctx, nm, x0 + ww - 4, by + bh + 14, { color: col_, size: 10.5, w: "600", align: "right" });
-      else txt(ctx, nm, x0 + 2, by + bh + 14 + (i === 1 ? 14 : 0), { color: col_, size: 10.5, w: "600" });
+      else { /* 주황 = ③, 빨강 = ② (글의 번호) / orange = ③, red = ② (the text's numbers) */
+        const yy = by + bh + 14 + (i === 1 ? 16 : 0); bdg(ctx, x0 + 8, yy - 4, i === 0 ? 3 : 2, c);
+        txt(ctx, nm, x0 + 19, yy, { color: col_, size: 10.5, w: "600" }); }
       x0 += ww; });
     ctx.strokeStyle = c.ink; ctx.lineWidth = 1; ctx.strokeRect(L, by, W, bh);
+    /* 가운데: 손잡이 넷 / middle: the four levers */
+    let ly = 112;
+    txt(ctx, tr("Alice와 Bob이 손댈 수 있는 것 (글의 ②–⑤):", "what Alice and Bob can change (②–⑤ of the text):"), 4, ly, { color: c.ink, size: 11, w: "600" }); ly += 19;
+    LEV().forEach(([n, s]) => { bdg(ctx, 12, ly - 4, n, c); ly += 15 * wrapTxt(ctx, s, 26, ly, w - 30, 15, { color: c.ink, size: 10.5 }) + 4; });
     /* 아래: r = 1 − 2h(q) 곡선 / bottom: the curve r = 1 − 2h(q) */
-    const box = { l: L, t: 116, w: W, h: h - 116 - 38 };
+    const bt = ly + 14, box = { l: L, t: bt, w: W, h: h - bt - 38 };
     const { X, Y } = axes(ctx, c, box, [0, 0.15], [0, 1], { xt: [0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15].map(v => [v, pct(v, 1)]), yt: [0, 0.2, 0.4, 0.6, 0.8, 1].map(v => [v, v.toFixed(1)]), xlabel: tr("오류 확률 q (QBER)", "error probability q (QBER)"), ylabel: tr("비밀 비율 r = 1 − 2h(q)", "secret fraction r = 1 − 2h(q)") });
-    const pts = []; for (let i = 0; i <= 300; i++) { const x = i / 300 * 0.15; pts.push([X(x), Y(Math.max(0, 1 - 2 * H2(x)))]); } line(ctx, pts, c.vio, 2.2);
+    const pts = []; for (let i = 0; i <= 300; i++) { const x = i / 300 * 0.15; pts.push([X(x), Y(Math.max(0, 1 - 2 * H2(x)))]); } line(ctx, pts, c.ok, 2.2);
     line(ctx, [[X(QCOH), box.t], [X(QCOH), box.t + box.h]], c.fa, 1.4, [5, 4]); txt(ctx, tr("11%: r = 0", "11%: r = 0"), X(QCOH) + 5, box.t + 12, { color: c.fa, size: 10.5 });
+    /* ⑤ 양방향이면 한계가 그래프 오른쪽 밖 18.9%로 / ⑤ two-way moves the limit off the right edge, to 18.9% */
+    bdg(ctx, X(QCOH) + 13, box.t + 27, 5, c); txt(ctx, tr("18.9%까지 →", "up to 18.9% →"), X(QCOH) + 24, box.t + 31, { color: c.ink, size: 10.5 });
     const nt = r > 0.0005 ? tr(`q = ${pct(S.q, intPct(S.q) ? 0 : 1)}: key bit 하나 중 ${r.toFixed(3)} bit가 비밀`, `q = ${pct(S.q, intPct(S.q) ? 0 : 1)}: ${r.toFixed(3)} bit of each key bit stays secret`) : tr("비밀로 남는 bit가 없다", "no secret bit is left"), lim = X(0.108);
     ctx.save(); ctx.font = "700 11.5px " + FS; const nw = ctx.measureText(nt).width; ctx.restore();
-    if (r <= 0.0005) wrapLines(ctx, nt, X(0.15) - X(0.112) - 6, { size: 11.5, w: "700" }).forEach((l, i) => txt(ctx, l, X(0.112) + 4, Y(0.35) + 15 * i, { color: c.vio, size: 11.5, w: "700" }));
-    else if (X(S.q) + 14 + nw < lim) txt(ctx, nt, X(S.q) + 12, Y(r) - 9, { color: c.vio, size: 11.5, w: "700" });
+    if (r <= 0.0005) wrapLines(ctx, nt, X(0.15) - X(0.112) - 6, { size: 11.5, w: "700" }).forEach((l, i) => txt(ctx, l, X(0.112) + 4, Y(0.35) + 15 * i, { color: c.fa, size: 11.5, w: "700" }));
+    else if (X(S.q) + 14 + nw < lim) txt(ctx, nt, X(S.q) + 12, Y(r) - 9, { color: c.ok, size: 11.5, w: "700" });
     else { /* 오른쪽 자리가 모자라면 곡선 위쪽에 두고 선으로 잇는다 / no room on the right: above the curve with a leader */
       const ql = (lim - nw - box.l) / box.w * 0.15, ny = Y(Math.min(0.92, Math.max(r, 1 - 2 * H2(Math.max(ql, 0.001))) + 0.08));
-      line(ctx, [[X(S.q), Y(r)], [lim - 20, ny + 4]], c.muted, 1); txt(ctx, nt, lim, ny, { color: c.vio, size: 11.5, w: "700", align: "right" }); }
-    dot(ctx, X(S.q), Y(r), 6, c.vio, c.ink);
+      line(ctx, [[X(S.q), Y(r)], [lim - 20, ny + 4]], c.muted, 1); txt(ctx, nt, lim, ny, { color: c.ok, size: 11.5, w: "700", align: "right" }); }
+    /* ④ q를 낮추면 점이 왼쪽 위로: badge는 점 왼쪽 아래 (곡선 아래 빈 곳) / ④ lowering q moves the dot up-left: badge below-left of the dot (empty area under the curve) */
+    bdg(ctx, Math.max(box.l + 10, X(S.q) - 14), Math.min(box.t + box.h - 10, Y(r) + 16), 4, c);
+    dot(ctx, X(S.q), Y(r), 6, c.ok, c.ink);
   });
   function upd() { const hq = H2(S.q), r = Math.max(0, 1 - 2 * hq);
     $("r8").textContent = `q = ${pct(S.q, 2)}: h(q) = ${hq.toFixed(3)}\n` + tr(`1 bit ≈ ${hq.toFixed(3)} (error correction 공개) + ${hq.toFixed(3)} (Eve가 channel에서 알 수 있는 최대) + ${r.toFixed(3)} (비밀 r)`, `1 bit ≈ ${hq.toFixed(3)} (revealed by error correction) + ${hq.toFixed(3)} (most Eve can learn from the channel) + ${r.toFixed(3)} (secret r)`) +
@@ -630,7 +648,7 @@ function sq2(ctx, x, y, r, fill, stroke) { ctx.save(); if (fill) { ctx.fillStyle
     { const p = P[1], box = { l: p.x + 44, t: p.y + 24, w: p.w - 54, h: p.h - 64 };
       const { X, Y } = axes(ctx, c, box, [0, 20], [0, 0.12], { xt: [0, 5, 10, 15, 20].map(v => [v, v + "°"]), yt: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12].map(v => [v, pct(v, 0)]), xlabel: tr("남은 회전 δ", "residual rotation δ"), ylabel: tr("같은 basis 오류", "same-basis error") });
       const q = []; for (let i = 0; i <= 200; i++) { const d = i / 10; q.push([X(d), Y(Math.sin(rad(d)) ** 2)]); } line(ctx, q, c.vio, 2.2);
-      [[HV.q, "H/V", c.sig], [DA.q, "D/A", c.ok]].forEach(([e, nm, col]) => { const d = Math.asin(Math.sqrt(e)) * 180 / Math.PI;
+      [[HV.q, "H/V", c.sig], [DA.q, "D/A", c.miss]].forEach(([e, nm, col]) => { const d = Math.asin(Math.sqrt(e)) * 180 / Math.PI;
         line(ctx, [[box.l, Y(e)], [X(d), Y(e)], [X(d), Y(0)]], col, 1.3, [4, 3]); dot(ctx, X(d), Y(e), 5, col, c.ink); txt(ctx, `${nm} ${pct(e)} → δ ≈ ${d.toFixed(1)}°`, box.l + 6, Y(e) - 5, { color: col, size: 10.5, w: "600" }); });
       const em = Math.sin(rad(S.d)) ** 2; if (em <= 0.12) dot(ctx, X(S.d), Y(em), 6, c.vio, c.ink); }
   });
