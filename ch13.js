@@ -135,7 +135,7 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
       txt(ctx, "?", g.cx + 22, g.ye - g.len - 11, { color: c.sig, size: 14, w: "700" });
       const bx = g.cx + g.bw / 2 + 8; line(ctx, [[bx, g.y2 - g.len - 2], [bx + 5, g.y2 - g.len - 2], [bx + 5, g.y1 + 2], [bx, g.y1 + 2]], c.muted, 1.2);
       const tx = L.x + L.w * 0.5 + 6, tw = L.w * 0.5 - 10;
-      wrapTxt(ctx, tr("꽉 참 (↑↓): spin 합 0 → level을 가르지 않는다", "full (↑↓): spin sum 0 → does not split the levels"), tx, (g.y1 + g.y2) / 2 - 4, tw, 15, { color: c.muted, size: 11.5 });
+      wrapTxt(ctx, tr("꽉 참 (↑↓): spin 합 0 → ³A₂·¹E·¹A₁이 갈리는 데는 관여하지 않는다. 그래도 모든 상태에 들어 있고, 4단계에서 빛이 a₁(2)의 전자 하나를 e로 올린다", "full (↑↓): spin sum 0 → no part in how ³A₂, ¹E, ¹A₁ split. Still part of every state; in step 4 light lifts one a₁(2) electron into e"), tx, (g.y1 + g.y2) / 2 - 18, tw, 15, { color: c.muted, size: 11.5 });
       wrapTxt(ctx, tr("남은 전자 2개 → e 한 쌍의 자리 4개 (e_x↑, e_x↓, e_y↑, e_y↓). 이 2개가 level을 정한다", "2 electrons left → 4 seats in the e pair (e_x↑, e_x↓, e_y↑, e_y↓). These 2 decide the levels"), tx, g.ye - g.len - 12, tw, 15, { color: c.sig, size: 11.5, w: "600" });
       return;
     }
@@ -151,9 +151,13 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
       const ym = top + bh * 0.47; arrow(ctx, L.x + bw + 2, ym, L.x + L.w * 0.54 + 4, ym, GREEN, 3);
       txt(ctx, tr("초록 photon", "green photon"), L.x + bw * 1.11, ym - 8, { color: GREEN, size: 11, w: "700", align: "center" });
       const yb = top + bh + 14;
-      fitTxt(ctx, tr("출발: ³A₂ (배치 a₁² e²)", "start: ³A₂ (configuration a₁² e²)"), L.x + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
+      [[L.x, tr("출발 상태 ³A₂ = 이 사다리 전체", "start state ³A₂ = this whole ladder")], [L.x + L.w * 0.54, tr("도착 상태 ³E = 이 사다리 전체", "end state ³E = this whole ladder")]].forEach(([bx, lab]) => {
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = c.sig; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx + 2, top - 2, bw, bh + 6, 8) : ctx.rect(bx + 2, top - 2, bw, bh + 6); ctx.stroke(); ctx.restore();
+        fitTxt(ctx, lab, bx + 8, top + 12, bw - 12, { color: c.sig, size: 11.5, w: "700" });
+      });
+      fitTxt(ctx, tr("배치 a₁² e²", "configuration a₁² e²"), L.x + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
       wrapTxt(ctx, tr("2단계의 1번 ↑↑ = ³A₂의 m_s = +1. 늘 여기서 출발: ³A₂가 가장 낮고 ¹E, ¹A₁은 비어 있다", "pattern 1 of step 2 (↑↑) = ³A₂ with m_s = +1. Always the start: ³A₂ is lowest, ¹E and ¹A₁ are empty"), L.x + 4, yb + 18, L.w * 0.46, 14, { color: c.muted, size: 11 });
-      fitTxt(ctx, tr("도착: ³E (배치 a₁¹ e³)", "end: ³E (configuration a₁¹ e³)"), L.x + L.w * 0.54 + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
+      fitTxt(ctx, tr("배치 a₁¹ e³", "configuration a₁¹ e³"), L.x + L.w * 0.54 + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
       wrapTxt(ctx, tr("e의 ↑↑는 그대로, a₁(2)의 ↓가 e의 빈 ↓ 자리로. 남은 빈 자리가 e_x냐 e_y냐 → 2개 (E), spin 합 +1 그대로 → ³E", "the ↑↑ in e stay; the ↓ from a₁(2) takes the free ↓ seat in e. The remaining empty seat is in e_x or e_y → 2 (E); spin sum stays +1 → ³E"), L.x + L.w * 0.52, yb + 18, L.w * 0.48 - 4, 14, { color: c.muted, size: 11 });
       return;
     }
@@ -168,7 +172,7 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
       const sc = Math.min(1.3, gw / 3 / 56), list = [["↑", "↑"], ["↓", "↓"], ["↑", "↓"], ["↓", "↑"], ["↑↓", ""], ["", "↑↓"]];
       fitTxt(ctx, tr("왼쪽 막대 = e_x, 오른쪽 = e_y", "left bar = e_x, right bar = e_y"), gx0, top + 8, gw, { color: c.muted, size: 11 });
       list.forEach((o, i) => { const cx = gx0 + gw * (i % 3 + 0.5) / 3, cy = top + ph * (i < 3 ? 0.3 : 0.56); mini(ctx, cx, cy, sc, o, c.ink); txt(ctx, String(i + 1), cx, cy + 16, { color: c.muted, size: 10.5, align: "center" }); });
-      wrapTxt(ctx, tr("자리 4개에서 2개 고르기 = (4 × 3) / 2 = 6. 전자끼리 밀지 않는다면 6개 모두 같은 에너지 → 오른쪽 회색 선 하나", "choose 2 of the 4 seats = (4 × 3) / 2 = 6. If the electrons did not repel, all 6 would have the same energy → one grey line on the right"), gx0, top + ph * 0.76, gw, 15, { color: c.ink, size: 11.5 });
+      wrapTxt(ctx, tr("자리 4개에서 2개 고르기 = (4 × 3) / 2 = 6. 전자끼리 밀지 않는다면 6개 모두 같은 에너지 → 오른쪽 회색 선 하나. a₁ 둘 (왼쪽 아래)은 6가지 모두에서 ↑↓ 그대로", "choose 2 of the 4 seats = (4 × 3) / 2 = 6. If the electrons did not repel, all 6 would have the same energy → one grey line on the right. Both a₁ (lower left) stay ↑↓ in all 6"), gx0, top + ph * 0.76, gw, 15, { color: c.ink, size: 11.5 });
       return;
     }
     /* 3단계: 에너지 순서로 세 줄 / step 3: three rows in energy order */
@@ -177,6 +181,7 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
       { y: 0.2, name: "¹A₁", n: tr("1개", "1"), col: c.miss, gs: [[["↑↓", ""], "+", ["", "↑↓"]]], why: tr("두 전자가 같은 곳에 있을 확률이 가장 크다 → 맨 위", "the two electrons are most often at the same spot → top") },
       { y: 0.5, name: "¹E", n: tr("2개", "2"), col: c.miss, gs: [[["↑↓", ""], "−", ["", "↑↓"]], [["↑", "↓"], "−", ["↓", "↑"]]], why: tr("spin 반대 (singlet) → 같은 orbital에도 겹쳐 들어간다 → 반발 큼", "opposite spins (singlet) → may share an orbital → more repulsion") },
       { y: 0.8, name: "³A₂", n: tr("3개", "3"), col: c.sig, gs: [[["↑", "↑"]], [["↓", "↓"]], [["↑", "↓"], "+", ["↓", "↑"]]], why: tr("spin 나란함 (triplet) → Pauli: 같은 곳에 못 온다 → 반발 최소 → ground state", "parallel spins (triplet) → Pauli: never at the same spot → least repulsion → ground state") }];
+    fitTxt(ctx, tr("상태마다 a₁(1), a₁(2)는 ↑↓ 그대로 (왼쪽 아래): 상자에는 e의 두 전자만", "in every state a₁(1) and a₁(2) stay ↑↓ (lower left): the boxes show only the two e electrons"), lx, top + ph * 0.99, gw, { color: c.muted, size: 10.5 });
     ROWS.forEach(r => {
       const y = top + ph * r.y;
       txt(ctx, r.name, lx, y - 2, { color: r.col, size: 15, w: "700" }); txt(ctx, r.n, lx + 30, y - 2, { color: r.col, size: 11.5, w: "600" });
@@ -289,8 +294,8 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
     ctx.save(); if (pv === 5) ctx.globalAlpha = e; drawLadder(ctx, c, R, st, pv < st ? e : 1); ctx.restore();
   });
   const STEP = {
-    1: tr("1단계 · a₁(1), a₁(2)는 꽉 차서 (↑↓) spin 합이 0이다 → level을 가르지 않는다.\n· level을 정하는 것은 에너지가 같은 e 한 쌍 (e_x, e_y)에 들어갈 남은 전자 2개다.",
-          "Step 1 · a₁(1) and a₁(2) are full (↑↓), spin sum 0 → they do not split the levels.\n· What sets the levels is the 2 remaining electrons that go into the e pair (e_x, e_y), which have the same energy."),
+    1: tr("1단계 · 소문자 a₁, e_x, e_y = orbital (전자 하나가 들어갈 자리). 대문자 ³A₂, ¹E, ¹A₁, ³E = 상태 (전자 6개 전체가 어떻게 들어가 있나).\n· a₁(1), a₁(2)는 꽉 차서 (↑↓) spin 합이 0이다 → 상태가 갈리는 데는 관여하지 않지만, 모든 상태에 들어 있다.\n· 갈림을 정하는 것은 에너지가 같은 e 한 쌍 (e_x, e_y)에 들어갈 남은 전자 2개다.",
+          "Step 1 · Lower case a₁, e_x, e_y = orbitals (a seat for one electron). Upper case ³A₂, ¹E, ¹A₁, ³E = states (how all 6 electrons sit in those seats).\n· a₁(1) and a₁(2) are full (↑↓), spin sum 0 → no part in how the states split, but part of every state.\n· What sets the split is the 2 remaining electrons in the e pair (e_x, e_y), which have the same energy."),
     2: tr("2단계 · 자리 4개 (e_x↑, e_x↓, e_y↑, e_y↓)에 전자 2개 → 6가지.\n· 전자끼리 밀지 않는다면 6개는 모두 같은 에너지다 (오른쪽 회색 선 하나).",
           "Step 2 · 2 electrons in 4 seats (e_x↑, e_x↓, e_y↑, e_y↓) → 6 ways.\n· If the electrons did not repel, all 6 would have the same energy (one grey line on the right)."),
     3: tr("3단계 · 전자끼리 미는 힘 (Coulomb)이 6개를 셋으로 가른다: 6 = 3 + 2 + 1.\n· ³A₂ (spin 나란함, triplet): 두 전자가 같은 곳에 올 수 없어 반발이 가장 작다 → ground state.\n· ¹E, ¹A₁ (spin 반대, singlet): 같은 orbital에도 겹쳐 들어가 반발이 크다 → 위. 같은 곳에 있을 확률이 가장 큰 ¹A₁이 맨 위.\n· 상자 속 + 와 − 는 두 배치를 섞는 방법이다.",
