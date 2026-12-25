@@ -45,34 +45,44 @@
     <dt>SPD</dt><dd><b>single photon detector</b> (단일 광자 검출기). photon 하나마다 전기 pulse 하나. 3장.</dd>
     <dt>Ṅ</dt><dd>(N dot). 1초에 지나가는 photon 수 (photon/s).</dd>
   </dl></div>
+  <div class="say"><p><b>1 mW에서 photon 하나까지 (아래 그림의 번호와 같다)</b></p><ol class="plain">
+    <li>1 mW (532 nm)에는 1초에 2.68×10¹⁵개의 photon이 있다: power ÷ photon 하나의 에너지 (그림 왼쪽 사다리 맨 위 ①).</li>
+    <li>OD 8 filter는 빛을 10⁸분의 1로 줄인다 → 2.68×10⁷/s (그림 사다리의 아래로 가는 화살 ②).</li>
+    <li>photon 사이의 평균 간격은 Δt = 37.3 ns, 거리로 Δz = 11.2 m다 (그림 오른쪽 아래 막대 ③).</li>
+    <li>3 cm interferometer (빛을 두 길로 나눴다가 다시 합치는 장치, 2장) 안에는 평균 0.0027개: 거의 늘 비어 있다 (그림 오른쪽 보라 띠 ④).</li>
+    <li>세기마다 쓰는 detector가 다르다: power meter · photodiode, SPD (10³–10⁶/s), 그 사이는 SPD 금지 (그림 사다리의 색 띠 ⑤).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 1 mW laser를 OD만큼 줄였을 때의 photon 수. <b>왼쪽 = photon/s 사다리 (log 눈금, 색 띠 = 그 세기에서 쓰는 detector), 오른쪽 = 같은 빛을 한 토막 잘라 본 것 (점 하나 = photon 하나).</b> 번호는 위 글의 1–5와 같다.</p><ol class="try">
+      <li><b>OD</b> (0 → 12): 화살 ②의 끝 (지금 photon 수)이 detector 띠를 따라 내려간다. 오른쪽은 photon 열 개쯤이 늘 보이도록 자의 눈금이 바뀐다 (OD 0: 1 µm, OD 8: 100 m).</li>
+      <li><b>λ</b>: 810 nm면 같은 1 mW에 photon이 1.52배다 (photon 하나의 에너지가 작다, 3절). ①의 숫자를 본다.</li>
+      <li><b>멈춤</b>: 흐름을 세우고 photon 사이 거리를 ③과 비교한다. photon은 같은 간격으로 오지 않는다: 간격은 random이고 ③은 그 평균이다.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>OD <input type="range" id="i1od" min="0" max="12" step="0.5" value="8"><output id="o1od"></output></label>
+      <div class="seg" id="g1lam"><span>λ</span><button type="button" data-v="405" aria-pressed="false">405 nm</button><button type="button" data-v="532" aria-pressed="true">532 nm</button><button type="button" data-v="810" aria-pressed="false">810 nm</button></div>
+      <button type="button" id="b1play" aria-pressed="false">멈춤</button>
+    </div>
+    <canvas id="cv1" aria-label="번호는 위 글의 1–5. 왼쪽: photon/s 사다리와 detector 띠, 1 mW의 photon 수 (1)에서 OD 화살 (2)로 지금 photon 수까지. 오른쪽: 광선 한 토막 속 photon들, 평균 간격 막대 (3), 3 cm interferometer 보라 띠 (4)"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+    <div class="note"><p>그림의 detector 띠 (실험 규칙):</p><ul class="plain">
+      <li>silicon SPD는 약 10⁶/s까지 photon을 하나씩 제대로 센다.</li>
+      <li>3×10⁶/s를 넘으면 바로 끈다: 놓치는 count가 늘고, 훨씬 센 빛은 detector를 망가뜨릴 수 있다.</li>
+      <li>laser를 막았을 때의 count (dark count = 빛이 없어도 나오는 pulse, + 새는 방 빛)가 약 10³/s를 넘으면 setup을 가려 새는 빛을 줄인다.</li>
+    </ul></div>
+  </div>
   <div class="eq" data-tex="\dot N = \frac{\Cb{P}}{\Cg{hc/\lambda}} \qquad \Delta t = \frac{1}{\dot N} \qquad \Delta z = c\,\Delta t"></div>
   <ul class="legend"><li><b class="c-sig">P</b> 빛의 power (W)</li><li><b class="c-ok">hc/λ</b> photon 하나의 에너지 (3절)</li><li><b>Δt, Δz</b> photon 사이의 평균 시간, 거리</li></ul>
-  <p class="say">쉽게 말하면: power를 photon 하나의 에너지로 나누면 1초에 오는 photon 수. 그 역수가 평균 간격.</p>
   <div class="calc">
     <p class="h">예제: 532 nm, 1 mW를 OD 8로 줄이면</p>
     <p>먼저 1 mW에 photon이 몇 개인지 구한다. 532 nm photon 하나의 에너지는 E = hc/λ = 3.73×10⁻¹⁹ J다 (3절).</p>
     <div class="eq" data-tex="\dot N_0 = \frac{\Cb{10^{-3}\,\text{W}}}{\Cg{3.73\times10^{-19}\,\text{J}}} = 2.68\times10^{15}\ \text{/s}"></div>
     <p>OD 8은 10⁸분의 1이다. 간격은 그 역수, 거리는 빛의 속도를 곱한다.</p>
     <div class="eq" data-tex="\dot N = 2.68\times10^{15}\ \text{/s}\times10^{-8} = 2.68\times10^{7}\ \text{/s} \quad\Rightarrow\quad \Delta t = 37.3\ \text{ns}, \quad \Delta z = 11.2\ \text{m}"></div>
-    <div class="mean"><b>→ 뜻.</b> photon 사이가 평균 11 m다. 3 cm짜리 interferometer (빛을 두 길로 나눴다가 다시 합쳐 겹치게 하는 장치, 2장) 안에는 평균 0.0027개, 거의 늘 비어 있다. 이것이 3장 "photon 하나의 interference"의 출발점이다. 그런데 2.7×10⁷/s는 silicon SPD로 세기에는 아직 많다: 10⁶/s를 넘으면 dead time (pulse 하나 뒤 detector가 쉬는 시간) 때문에 count를 놓치기 시작한다 (3장 3절). 무엇이 더 줄여 주는지는 8절 질문 1.</div>
-  </div>
-  <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li>OD를 0 → 12로: 오른쪽이 연속된 beam에서 띄엄띄엄 오는 photon으로 바뀐다. 왼쪽 사다리의 막대가 어느 detector 영역인지 본다.</li>
-        <li>OD 8: 보라 상자(0.2 m interferometer)에 photon이 거의 들어 있지 않다.</li>
-        <li>810 nm로 바꾼다: 같은 power인데 photon이 1.5배 많다 (photon 하나의 에너지가 더 작다).</li>
-      </ol>
-    </div>
-    <div class="ctl">
-      <label>OD <input type="range" id="i1od" min="0" max="12" step="0.5" value="8"><output id="o1od"></output></label>
-      <div class="seg" id="g1lam"><span>λ</span><button type="button" data-v="405" aria-pressed="false">405 nm</button><button type="button" data-v="532" aria-pressed="true">532 nm</button><button type="button" data-v="810" aria-pressed="false">810 nm</button></div>
-      <button type="button" id="b1play" aria-pressed="false">멈춤</button>
-    </div>
-    <canvas id="cv1" aria-label="왼쪽: photon 수의 사다리와 detector 영역. 오른쪽: 광선 한 토막 속 photon들의 slow motion"></canvas>
-    <div class="read" id="r1" aria-live="polite"></div>
-    <p class="note">그림의 영역 경계 (실험 규칙): silicon SPD는 약 10⁶/s까지 photon을 하나씩 제대로 센다. 3×10⁶/s를 넘으면 바로 끈다: 놓치는 count가 늘고, 훨씬 센 빛은 detector를 망가뜨릴 수 있다. laser를 막았을 때의 count (detector 자신의 dark count, 즉 빛이 없어도 나오는 pulse + 새는 방 빛)가 약 10³/s를 넘으면 setup을 가려 새는 빛을 줄인다.</p>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>3 cm interferometer는 거의 늘 비어 있다 (0.03 m ÷ 11.2 m = 0.0027) → 3장 "photon 하나의 interference"의 출발점.</li>
+      <li>그래도 2.7×10⁷/s는 silicon SPD로 세기에 많다: 10⁶/s를 넘으면 dead time (pulse 하나 뒤 detector가 쉬는 시간) 때문에 count를 놓친다 (3장 3절). 무엇이 더 줄여 주는지는 8절 질문 1.</li>
+    </ul></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 같은 laser가 10¹⁵/s에서 10³/s까지 간다. 범위마다 쓰는 detector가 다르고, 센 빛을 SPD에 넣으면 망가질 수 있다.</p>
 </section>
@@ -88,37 +98,44 @@
     <dt>η<sub>s</sub></dt><dd><b>slope efficiency</b>. threshold 위에서 전류 1 mA당 늘어나는 출력.</dd>
     <dt>CW</dt><dd><b>continuous wave</b>. 끊기지 않고 계속 나오는 빛. 이 책의 laser는 거의 CW.</dd>
   </dl></div>
-  <div class="idea"><ul>
-    <li><b>세 부품</b>: 빛을 키우는 gain medium, 에너지를 넣는 pump (diode laser는 전류, DPSS laser는 808 nm 빛), 빛을 오가게 하는 거울 두 장(cavity).</li>
-    <li><b>stimulated emission</b>: excited atom (들뜬 원자)에 photon이 지나가면 같은 방향, 같은 색, 같은 phase의 photon이 하나 더 나온다. 거울 사이를 오가며 계속 복사된다. 전구 빛은 spontaneous emission이라 방향, 색, phase가 제각각이다.</li>
-    <li><b>threshold</b>: 전류를 올리면 excited atom이 늘어 gain이 커진다. 한 번 왕복할 때의 gain이 loss (OC로 나가는 빛 포함)를 처음 넘는 전류가 I<sub>th</sub>이고, 그 위에서 laser가 된다.</li>
-  </ul></div>
+  <div class="say"><p><b>laser의 세 부품과 threshold (아래 그림의 번호와 같다)</b></p><ol class="plain">
+    <li><b>gain medium</b>: 빛을 키우는 물질. 원자는 excited state이거나 ground state다 (그림 왼쪽 회색 상자 ①: ● excited atom, ○ ground state atom).</li>
+    <li><b>pump</b>: 에너지를 넣어 원자를 들뜨게 한다. diode laser는 전류, DPSS laser는 808 nm 빛 (그림의 파란 화살 ②).</li>
+    <li><b>cavity</b>: 거울 두 장. HR은 거의 다 반사하고 OC는 일부를 내보낸다. 빛이 둘 사이를 오가며 커진다 (그림 양쪽 막대 ③).</li>
+    <li><b>stimulated emission</b>: excited atom 옆을 photon이 지나가면 같은 방향, 같은 색, 같은 phase의 photon이 하나 더 나온다 → 한 방향 beam (그림의 물결 photon ④). 전구 빛은 spontaneous emission이라 방향, 색, phase가 제각각이다 (그림의 작은 점).</li>
+    <li><b>threshold</b>: 전류를 올리면 excited atom이 늘어 gain이 커진다. 한 번 왕복할 때의 gain이 loss (OC로 나가는 빛 포함)를 처음 넘는 전류가 I<sub>th</sub>이고, 그 위에서만 laser가 된다 (그림 오른쪽 L–I 곡선이 꺾이는 곳 ⑤).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 전류를 올릴 때 laser 속 (왼쪽)과 출력 power (오른쪽, L–I 곡선, 예시 model). 번호는 위 글의 1–5와 같다.</p><ol class="try">
+      <li>전류를 0 → 30 mA: excited atom (●)이 늘지만 빛은 사방으로 조금씩만 나온다 (spontaneous emission). L–I 곡선은 바닥에 붙어 있다.</li>
+      <li>30 mA (I<sub>th</sub>)를 넘긴다: 거울 사이를 오가는 물결 photon이 생기고, OC 쪽으로 한 방향 beam이 나온다.</li>
+      <li>50 mA: L–I 곡선에서 20 mW (점선, 아래 예제).</li>
+    </ol></div>
+    <div class="ctl"><label>전류 I <input type="range" id="i2I" min="0" max="60" step="1" value="20"><output id="o2I"></output></label></div>
+    <canvas id="cv2" aria-label="번호는 위 글의 1–5. 왼쪽: 거울 두 장 (3) 사이의 gain medium (1), 위에서 들어오는 pump 전류 (2), excited atom과 photon, 나오는 빛의 종류 (4). 오른쪽: 전류에 따른 출력 power (L–I 곡선), I_th = 30 mA에서 꺾인다 (5)"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
   <div class="eq" data-tex="\Co{P_{\text{out}}} = \Cv{\eta_s}\,\big(\Cb{I} - \Cr{I_{\text{th}}}\big) \qquad (\Cb{I} > \Cr{I_{\text{th}}})"></div>
   <ul class="legend"><li><b class="c-miss">P<sub>out</sub></b> 출력 power</li><li><b class="c-vio">η<sub>s</sub></b> slope efficiency</li><li><b class="c-sig">I</b> 전류</li><li><b class="c-fa">I<sub>th</sub></b> threshold 전류</li></ul>
   <p class="say">쉽게 말하면: threshold까지는 거의 어둡고, 그 위에서는 전류에 비례해 밝아진다.</p>
   <div class="calc">
     <p class="h">예제: 405 nm diode를 50 mA로 (예시 model: I<sub>th</sub> = 30 mA, η<sub>s</sub> = 1 mW/mA)</p>
     <div class="eq" data-tex="\Co{P_{\text{out}}} = \Cv{1\ \tfrac{\text{mW}}{\text{mA}}}\times(\Cb{50} - \Cr{30})\ \text{mA} = 20\ \text{mW}"></div>
-    <div class="mean"><b>→ 뜻.</b> threshold보다 20 mA 위에서 20 mW가 나온다. threshold 바로 위에서는 출력이 작다: 이 model에서 31 mA면 1 mW/mA × (31 − 30) mA = 1 mW로, optics를 정렬할 때 쓰는 낮은 power다 (그래도 beam을 들여다보면 안 된다, 6절). 실제 diode는 저마다 I<sub>th</sub>와 η<sub>s</sub>가 다르다. L–I 곡선과 threshold는 5장에서 다시 다룬다.</div>
-  </div>
-  <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li>전류를 0 → 30 mA: 들뜬 원자(파란 점)가 늘지만 빛은 사방으로 조금씩만 나온다 (spontaneous emission).</li>
-        <li>30 mA를 넘긴다: 거울 사이를 오가는 photon이 생기고, 오른쪽으로 한 방향 beam이 나온다.</li>
-        <li>50 mA: 오른쪽 L–I 곡선에서 약 20 mW.</li>
-      </ol>
-    </div>
-    <div class="ctl"><label>전류 I <input type="range" id="i2I" min="0" max="60" step="1" value="20"><output id="o2I"></output></label></div>
-    <canvas id="cv2" aria-label="왼쪽: 거울 두 장 사이의 gain medium과 photon. 오른쪽: 전류에 따른 출력 power (L–I 곡선)"></canvas>
-    <div class="read" id="r2" aria-live="polite"></div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>threshold보다 20 mA 위에서 20 mW가 나온다.</li>
+      <li>threshold 바로 위는 출력이 작다: 31 mA면 1 mW/mA × (31 − 30) mA = 1 mW. optics를 정렬할 때 쓰는 낮은 power다 (그래도 beam을 들여다보면 안 된다, 6절).</li>
+      <li>실제 diode는 저마다 I<sub>th</sub>와 η<sub>s</sub>가 다르다. L–I 곡선과 threshold는 5장에서 다시 다룬다.</li>
+    </ul></div>
   </div>
   <div class="photos two">
     <figure class="photo fit"><img src="assets/img/ch01/laser-diode.jpg" alt="laser diode 구조: p형과 n형 AlGaAs 사이의 활성층, 양 끝의 반사면"><figcaption>laser diode: 반도체 자체가 gain medium, 잘라낸 양 끝면이 거울이다. 810 nm diode는 AlGaAs다. 전자가 band gap (약 1.53 eV)을 건너 떨어지며 photon 하나를 낸다.</figcaption></figure>
     <figure class="photo fit"><img src="assets/img/ch01/dpss-pointer.png" alt="초록 DPSS laser pointer의 단면: pump diode, Nd:YVO4, KTP, IR filter"><figcaption>초록 laser pointer 속 (DPSS: diode로 pump하는 고체 laser): 808 nm diode → Nd:YVO₄가 1064 nm → KTP가 2배로 532 nm → IR filter.</figcaption></figure>
   </div>
-  <p class="say">interferometer에는 diode laser보다 DPSS laser를 흔히 쓴다. diode laser의 빛은 한 방향으로 아주 얇은 끝면에서 나와 빨리, 두 방향으로 다르게 퍼지므로 spot이 타원이 된다. DPSS에서는 diode가 crystal을 pump할 뿐이고 beam 모양은 crystal의 cavity가 정해, 둥글고 덜 퍼진다: fiber에도 잘 들어간다 (6절). 위 단면 그림처럼 frequency를 2배로 만드는 crystal (KTP)은 cavity 안, 1064 nm 빛이 가장 센 곳에 둔다: 2배 frequency 빛의 세기는 들어온 세기의 제곱에 비례하기 때문이다 (6장).</p>
+  <div class="say"><p><b>interferometer에 DPSS laser를 흔히 쓰는 까닭</b></p><ul class="plain">
+    <li>diode laser: 빛이 한 방향으로 아주 얇은 끝면에서 나와 두 방향으로 다르게 빨리 퍼진다 → spot이 타원.</li>
+    <li>DPSS: diode는 crystal을 pump만 하고, beam 모양은 crystal의 cavity가 정한다 → 둥글고 덜 퍼진다. fiber에도 잘 들어간다 (6절).</li>
+    <li>KTP는 cavity 안, 1064 nm 빛이 가장 센 곳에 둔다: 2배 frequency 빛의 세기는 들어온 세기의 제곱에 비례하기 때문이다 (6장; 아래 그림의 파란 괄호).</li>
+  </ul></div>
   <h3 id="s2b" data-short="초록 pointer 속 (DPSS)">초록 pointer 속: 안 보이는 IR이 새는가?</h3>
   <div class="abbr"><p class="tag">약자</p><dl>
     <dt>DPSS</dt><dd><b>diode-pumped solid-state</b> laser (diode로 pump하는 고체 laser).</dd>
@@ -127,13 +144,10 @@
     <dt>IR</dt><dd><b>infrared</b> (적외선). 700 nm보다 긴 wavelength, 눈에 안 보인다.</dd>
   </dl></div>
   <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li><b>532 nm filter 넣기</b> (532 nm 근처만 통과시키는 bandpass filter, 5절): IR filter가 있으면 meter 값이 3%만 준다 → 순수한 초록. 그림은 filter가 초록을 3% 줄인다고 둔다. 실제로는 filter의 532 nm transmittance를 먼저 측정하고, 그것으로 나눠 비교한다.</li>
-        <li><b>IR filter 빼기</b> 후 다시 비교: meter 값이 크게 줄어든다 → 안 보이는 IR이 섞였다. 값싼 pointer에서 실제로 생긴다.</li>
-      </ol>
-    </div>
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 초록 pointer 속에서 빛이 808 → 1064 → 532 nm로 바뀌는 길. 점 = photon (초록 점 = 532 nm, 점선 원 = 안 보이는 IR), 파란 괄호 = 1064 nm cavity. 오른쪽 power meter는 들어온 빛을 wavelength와 상관없이 모두 더해 측정한다고 단순화했다. 그 값은 meter 아래에 쓴다.</p><ol class="try">
+      <li><b>532 nm filter 넣기</b> (532 nm 근처만 통과시키는 bandpass filter, 5절): meter 값이 filter 자체의 loss (그림의 가정 3%)만큼만 줄면 → 순수한 초록. 실제로는 filter의 532 nm transmittance를 먼저 측정해서 나눈다.</li>
+      <li><b>IR filter 빼기</b> 후 532 nm filter를 넣었다 뺀다: meter 값이 크게 바뀐다 → 안 보이는 IR이 섞였다. 값싼 pointer에서 실제로 생긴다.</li>
+    </ol></div>
     <div class="ctl">
       <button type="button" id="b3ir" aria-pressed="false">IR filter 빼기</button>
       <button type="button" id="b3bp" aria-pressed="false">532 nm filter 넣기</button>
@@ -153,29 +167,34 @@
     <dt>h, c</dt><dd>Planck 상수 6.626×10⁻³⁴ J·s, 빛의 속도 2.998×10⁸ m/s.</dd>
     <dt>ν</dt><dd>(nu). 빛의 frequency = c/λ.</dd>
   </dl></div>
-  <div class="eq" data-tex="\Cg{E} = h\nu = \frac{hc}{\Cb{\lambda}} \qquad\qquad \Cg{E}\,[\text{eV}] \approx \frac{1239.84}{\Cb{\lambda}\,[\text{nm}]}"></div>
-  <ul class="legend"><li><b class="c-ok">E</b> photon 하나의 에너지</li><li><b class="c-sig">λ</b> wavelength</li></ul>
-  <p class="say">쉽게 말하면: wavelength가 짧을수록 photon 하나의 에너지가 크다. 같은 power면 긴 wavelength의 photon이 더 많다.</p>
-  <div class="calc">
-    <p class="h">예제: 532 nm와 810 nm</p>
-    <div class="eq" data-tex="\Cg{E_{532}} = \frac{1239.84}{\Cb{532}} = 2.33\ \text{eV} = 3.73\times10^{-19}\ \text{J}, \qquad \Cg{E_{810}} = \frac{1239.84}{\Cb{810}} = 1.53\ \text{eV}"></div>
-    <div class="eq" data-tex="1\ \text{mW}: \quad 2.68\times10^{15}\ \text{/s}\ (532\ \text{nm}) \quad\text{vs}\quad 4.08\times10^{15}\ \text{/s}\ (810\ \text{nm})"></div>
-    <div class="mean"><b>→ 뜻.</b> 810 nm photon의 1.53 eV는 그 빛을 내는 AlGaAs의 band gap과 거의 같다: 전자가 band gap을 건너 떨어지며 photon 하나를 내기 때문이다 (2절 사진). 같은 1 mW에서 810 nm photon이 1.52배 많다.</div>
-  </div>
+  <div class="say"><p><b>photon 에너지와 photon 수 (아래 그림의 번호와 같다)</b></p><ol class="plain">
+    <li>photon 하나의 에너지 E = hc/λ: wavelength가 짧을수록 크다 (그림의 초록 곡선 ①, 왼쪽 축 eV).</li>
+    <li>같은 power의 photon 수 Ṅ = P/E = Pλ/(hc): wavelength에 비례한다 (그림의 주황 직선 ②, 오른쪽 축).</li>
+    <li>1 mW에서 532 nm는 2.33 eV, 2.68×10¹⁵/s이고 810 nm는 1.53 eV, 4.08×10¹⁵/s (1.52배)다 (그림에서 λ를 옮기는 두 점 ③).</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li>λ를 400 → 1600 nm로: 에너지가 3.1 → 0.77 eV로 준다.</li>
-        <li>power를 1 pW로: 1초에 몇 photon인가? (532 nm에서 약 270만 개)</li>
-      </ol>
-    </div>
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 위 띠 = wavelength (보이는 빛, near infrared). 아래 = 초록 곡선 E (왼쪽 축, eV)와 주황 직선 Ṅ (오른쪽 축, 고른 power의 photon/s). 번호는 위 글의 1–3과 같다.</p><ol class="try">
+      <li><b>λ</b>를 400 → 1600 nm로: 초록 점 (E)은 3.10 → 0.77 eV로 내려가고, 주황 점 (Ṅ)은 4배로 올라간다.</li>
+      <li><b>λ = 810 nm</b>: E = 1.53 eV, Ṅ은 532 nm의 1.52배.</li>
+      <li><b>power</b>를 1 pW로: 주황 직선의 오른쪽 축 눈금만 바뀐다 (Ṅ ∝ P). 532 nm에서 1초에 약 270만 개 (2.68×10⁶/s).</li>
+    </ol></div>
     <div class="ctl">
       <label>λ <input type="range" id="i5lam" min="350" max="1600" step="1" value="532"><output id="o5lam"></output></label>
       <label>power <input type="range" id="i5p" min="-12" max="-1" step="0.5" value="-3"><output id="o5p"></output></label>
     </div>
-    <canvas id="cv5" aria-label="wavelength 띠와 흔한 laser wavelength, wavelength에 따른 photon 에너지 곡선"></canvas>
+    <canvas id="cv5" aria-label="번호는 위 글의 1–3. 위: wavelength 띠와 흔한 laser wavelength. 아래: wavelength에 따른 photon 에너지 E (초록 곡선, 1)와 같은 power의 photon 수 Ṅ (주황 직선, 2), 고른 wavelength의 두 점 (3)"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cg{E} = h\nu = \frac{hc}{\Cb{\lambda}} \qquad\qquad \Cg{E}\,[\text{eV}] \approx \frac{1239.84}{\Cb{\lambda}\,[\text{nm}]} \qquad\qquad \Co{\dot N} = \frac{P}{\Cg{E}}"></div>
+  <ul class="legend"><li><b class="c-ok">E</b> photon 하나의 에너지</li><li><b class="c-sig">λ</b> wavelength</li><li><b class="c-miss">Ṅ</b> 1초에 오는 photon 수 (1절)</li><li><b>P</b> 빛의 power</li></ul>
+  <div class="calc">
+    <p class="h">예제: 532 nm와 810 nm</p>
+    <div class="eq" data-tex="\Cg{E_{532}} = \frac{1239.84}{\Cb{532}} = 2.33\ \text{eV} = 3.73\times10^{-19}\ \text{J}, \qquad \Cg{E_{810}} = \frac{1239.84}{\Cb{810}} = 1.53\ \text{eV}"></div>
+    <div class="eq" data-tex="1\ \text{mW}: \quad 2.68\times10^{15}\ \text{/s}\ (532\ \text{nm}) \quad\text{vs}\quad 4.08\times10^{15}\ \text{/s}\ (810\ \text{nm})"></div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>같은 1 mW에서 810 nm photon이 1.52배 많다 (810 ÷ 532 = 1.52).</li>
+      <li>810 nm photon의 1.53 eV는 그 빛을 내는 AlGaAs의 band gap과 거의 같다: 전자가 band gap을 건너 떨어지며 photon 하나를 내기 때문이다 (2절 사진).</li>
+    </ul></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> E[eV] ≈ 1240/λ[nm]. photon 수 = power ÷ photon 하나의 에너지.</p>
 </section>
@@ -191,33 +210,38 @@
     <dt>η</dt><dd><b>quantum efficiency</b> (양자 효율). photon 하나가 전자 하나를 만들 확률.</dd>
     <dt>PDA36A2</dt><dd>Thorlabs의 상용 Si detector (amplifier 내장, 350–1100 nm). 이 장의 예로 쓴다.</dd>
   </dl></div>
-  <div class="eq" data-tex="\Co{I_{\text{ph}}} = \Cv{R(\lambda)}\,\Cb{P} \qquad\quad \Cv{R} = \Cg{\eta}\,\frac{q\lambda}{hc} \approx \Cg{\eta}\,\frac{\lambda\,[\text{nm}]}{1239.84}\ \tfrac{\text{A}}{\text{W}}"></div>
-  <ul class="legend"><li><b class="c-miss">I<sub>ph</sub></b> photocurrent</li><li><b class="c-vio">R(λ)</b> responsivity</li><li><b class="c-sig">P</b> 빛 power</li><li><b class="c-ok">η</b> quantum efficiency</li><li><b>q</b> 전자 전하 1.602×10⁻¹⁹ C (1239.84 = hc/q, nm·V)</li></ul>
-  <p class="say">쉽게 말하면: photon 하나 → 전자 하나(확률 η). 그래서 전류 = 1초에 오는 photon 수 × η × 전자 전하.</p>
-  <div class="eq" data-tex="\text{meter 값} = \Cb{P}\;\frac{\Cv{R(\lambda_{\text{실제}})}}{\Cv{R(\lambda_{\text{설정}})}}"></div>
-  <p class="say">power meter는 photodiode의 전류를 측정하고, 설정한 wavelength의 R로 나눠 W로 보여 준다. 설정이 틀리면 비율만큼 틀린다. (amplified photodiode는 전류를 전압으로 바꿔 oscilloscope로 본다, 7절.)</p>
-  <div class="calc">
-    <p class="h">예제: PDA36A2, 532 nm, 1 mW</p>
-    <div class="eq" data-tex="\Co{I_{\text{ph}}} = \Cv{0.20\ \tfrac{\text{A}}{\text{W}}}\times\Cb{1\ \text{mW}} = 0.20\ \text{mA}, \qquad \Cg{\eta} = \frac{0.20\times1239.84}{532} = 0.47"></div>
-    <div class="eq" data-tex="405\ \text{nm 빛, 532 nm 설정:}\quad \frac{\Cv{R(405)}}{\Cv{R(532)}} = \frac{0.067}{0.202} = 0.33"></div>
-    <div class="mean"><b>→ 뜻.</b> photon 100개 중 47개가 전류가 된다. 이 경우 (405 nm 빛, 532 nm 설정)에는 meter가 진짜 power의 33%만 보여 준다.</div>
-  </div>
+  <div class="say"><p><b>빛 → 전류 → meter 값 (아래 그림의 번호와 같다)</b></p><ol class="plain">
+    <li>photodiode: photon 하나가 전자 하나를 만든다 (확률 η). 그래서 photocurrent I<sub>ph</sub> = R(λ)·P (그림 위 띠 ①).</li>
+    <li>R(λ)는 wavelength마다 다르다. η = 1이면 R = λ[nm]/1239.84 A/W (점선). 실제 Si는 그 아래이고 1000 nm를 넘으면 떨어진다 (그림 아래 보라 곡선 ②; 초록 세로선 = η).</li>
+    <li>power meter는 그 전류를 설정한 wavelength의 R로 나눠 W로 보여 준다 (그림 위 띠 ③). amplified photodiode는 대신 전류를 전압으로 바꿔 oscilloscope로 본다 (7절).</li>
+    <li>설정이 틀리면 meter 값 = P × R(λ<sub>실제</sub>)/R(λ<sub>설정</sub>): 405 nm 빛을 532 nm 설정으로 측정하면 33%만 보인다 (그림 위 띠 ④, 아래의 두 점).</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li>λ = 405, 설정 532: meter 값 33%. 설정을 "같게"로 하면 100%.</li>
-        <li>λ를 1050 nm로: 곡선이 갑자기 떨어진다. Si가 그 photon을 거의 흡수하지 못한다(band gap 1.12 eV ≈ 1100 nm).</li>
-        <li>점선(η = 1)과 비교: 어느 wavelength에서 가장 효율적인가?</li>
-      </ol>
-    </div>
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 위 = power meter 안의 계산 (1 mW를 넣을 때 빛 → 전류 → ÷R → 표시 값). 아래 = PDA36A2 (Si)의 R(λ) 곡선 (보라), η = 1인 이상적 R (점선), 채운 점 = 실제 빛, 빈 점 = meter 설정. 번호는 위 글의 1–4와 같다.</p><ol class="try">
+      <li>λ = 405, 설정 532: 표시 값 33% (④가 빨강). 설정을 "같게"로 하면 100%.</li>
+      <li>λ를 1050 nm로: 곡선이 갑자기 떨어진다. Si가 그 photon을 거의 흡수하지 못한다 (band gap 1.12 eV ≈ 1100 nm).</li>
+      <li>초록 세로선 η (곡선 ÷ 점선)를 보며 λ를 옮긴다: 어느 wavelength에서 가장 효율적인가?</li>
+    </ol></div>
     <div class="ctl">
       <label>실제 λ <input type="range" id="i6lam" min="375" max="1100" step="1" value="405"><output id="o6lam"></output></label>
       <div class="seg" id="g6set"><span>meter 설정</span><button type="button" data-v="405" aria-pressed="false">405</button><button type="button" data-v="532" aria-pressed="true">532</button><button type="button" data-v="810" aria-pressed="false">810</button><button type="button" data-v="0" aria-pressed="false">같게</button></div>
     </div>
-    <canvas id="cv6" aria-label="PDA36A2 responsivity 곡선과 이상적인 η = 1 선, 실제 wavelength와 설정 wavelength"></canvas>
+    <canvas id="cv6" aria-label="번호는 위 글의 1–4. 위: 빛 1 mW → photodiode 전류 (1) → meter가 설정 wavelength의 R로 나눈다 (3) → 표시 값 (4). 아래: PDA36A2 responsivity 곡선 (2)과 이상적인 η = 1 선, 실제 wavelength (채운 점)와 설정 wavelength (빈 점)"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
     <p class="note">곡선: 제조사가 낸 PDA36A2 responsivity 그림을 25 nm 간격으로 읽은 값.</p>
+  </div>
+  <div class="eq" data-tex="\Co{I_{\text{ph}}} = \Cv{R(\lambda)}\,\Cb{P} \qquad\quad \Cv{R} = \Cg{\eta}\,\frac{q\lambda}{hc} \approx \Cg{\eta}\,\frac{\lambda\,[\text{nm}]}{1239.84}\ \tfrac{\text{A}}{\text{W}}"></div>
+  <ul class="legend"><li><b class="c-miss">I<sub>ph</sub></b> photocurrent</li><li><b class="c-vio">R(λ)</b> responsivity</li><li><b class="c-sig">P</b> 빛 power</li><li><b class="c-ok">η</b> quantum efficiency</li><li><b>q</b> 전자 전하 1.602×10⁻¹⁹ C (1239.84 = hc/q, nm·V)</li></ul>
+  <p class="say">쉽게 말하면: photon 하나 → 전자 하나 (확률 η). 그래서 전류 = 1초에 오는 photon 수 × η × 전자 전하.</p>
+  <div class="eq" data-tex="\text{meter 값} = \Cb{P}\;\frac{\Cv{R(\lambda_{\text{실제}})}}{\Cv{R(\lambda_{\text{설정}})}}"></div>
+  <div class="calc">
+    <p class="h">예제: PDA36A2, 532 nm, 1 mW</p>
+    <div class="eq" data-tex="\Co{I_{\text{ph}}} = \Cv{0.20\ \tfrac{\text{A}}{\text{W}}}\times\Cb{1\ \text{mW}} = 0.20\ \text{mA}, \qquad \Cg{\eta} = \frac{0.20\times1239.84}{532} = 0.47"></div>
+    <div class="eq" data-tex="405\ \text{nm 빛, 532 nm 설정:}\quad \frac{\Cv{R(405)}}{\Cv{R(532)}} = \frac{0.067}{0.202} = 0.33"></div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>532 nm에서는 photon 100개 중 47개가 전류가 된다.</li>
+      <li>405 nm 빛을 532 nm 설정으로 측정하면 meter가 진짜 power의 33%만 보여 준다.</li>
+    </ul></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> detector는 전류를 측정한다. 전류 = R(λ) × P. 그래서 power meter의 wavelength 설정은 꼭 맞춘다.</p>
 </section>
@@ -232,34 +256,43 @@
     <dt>dB</dt><dd><b>decibel</b>. power 비율이면 10 log₁₀(비율): OD 1 = 10 dB. 전압·전류 비율이면 20 log₁₀(비율).</dd>
     <dt>bandpass</dt><dd>한 색만 통과시키는 filter (예: 532 nm ± 5 nm). ND와 다르다.</dd>
   </dl></div>
+  <div class="say"><p><b>OD로 빛을 정확히 줄이기 (아래 그림의 번호와 같다)</b></p><ol class="plain">
+    <li>T = P<sub>out</sub>/P<sub>in</sub> = 10<sup>−OD</sup>: OD는 지수다. OD 8 = 10⁸분의 1 (그림 아래 초록 줄 ①).</li>
+    <li>filter를 겹치면 OD는 더하고 T는 곱한다 (그림 아래 빨간 줄 ②).</li>
+    <li>label을 믿지 말고 하나씩 측정한다: ND4라고 적힌 두 장이 3.92와 4.05였다 (그림의 filter 아래 "OD … 측정" ③; 다른 filter는 label 값).</li>
+    <li>겹친 뒤에는 10.7 pW (2.9×10⁷ photon/s)만 남아 power meter로 측정할 수 없다: 측정한 OD를 더해 예측한다 (그림의 주황 숫자 ④, 10절 실험).</li>
+  </ol></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 1 mW, 532 nm laser → 겹친 ND filter (회색, 진할수록 OD가 크다) → detector (빨강). 주황 숫자 = 그 자리의 power, detector 아래 = photon/s와 쓸 수 있는 detector. 번호는 위 글의 1–4와 같다.</p><ol class="try">
+      <li>ND4 두 장 (기본 = 아래 예제): OD 3.92 + 4.05 = 7.97 → 10.7 pW, 2.9×10⁷/s → SPD 금지.</li>
+      <li>ND2를 더한다: OD 9.97 → 2.9×10⁵/s → SPD로 셀 수 있다.</li>
+      <li>filter를 모두 뺀다: 1 mW, power meter로 측정한다.</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="g7"><span>filter</span><button type="button" data-v="n05" aria-pressed="false">ND0.5</button><button type="button" data-v="n1" aria-pressed="false">ND1</button><button type="button" data-v="n2" aria-pressed="false">ND2</button><button type="button" data-v="n3" aria-pressed="false">ND3</button><button type="button" data-v="n4a" aria-pressed="true">ND4 #1</button><button type="button" data-v="n4b" aria-pressed="true">ND4 #2</button></div></div>
+    <canvas id="cv7" aria-label="번호는 위 글의 1–4. laser, 겹친 ND filter (ND4 두 장은 측정한 OD, 3), detector, 각 filter 뒤의 power (4). 아래 두 줄: T = 10^(−OD) (1), OD 합 (2)"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
   <div class="eq" data-tex="\Cg{T} = \frac{\Co{P_{\text{out}}}}{\Cb{P_{\text{in}}}} = 10^{-\Cr{\text{OD}}} \qquad \Cr{\text{OD}_{\text{total}}} = \sum_i \Cr{\text{OD}_i} \qquad \text{dB} = 10\,\Cr{\text{OD}}"></div>
-  <ul class="legend"><li><b class="c-ok">T</b> transmittance</li><li><b class="c-miss">P<sub>out</sub></b> filter 뒤</li><li><b class="c-sig">P<sub>in</sub></b> filter 앞</li><li><b class="c-fa">OD</b> 광학 밀도</li></ul>
-  <p class="say">쉽게 말하면: OD는 지수다. filter를 겹치면 OD는 더하고 T는 곱한다.</p>
+  <ul class="legend"><li><b class="c-ok">T</b> transmittance</li><li><b class="c-miss">P<sub>out</sub></b> filter 뒤</li><li><b class="c-sig">P<sub>in</sub></b> filter 앞</li><li><b class="c-fa">OD</b> optical density</li></ul>
   <div class="calc">
     <p class="h">예제: ND4라고 적힌 filter 두 장 확인</p>
     <p>첫 filter에 1.00 mW가 들어가고 0.120 µW가 나온다.</p>
     <div class="eq" data-tex="\Cg{T} = \frac{\Co{0.120\ \mu\text{W}}}{\Cb{1.00\ \text{mW}}} = 1.20\times10^{-4} \quad\Rightarrow\quad \Cr{\text{OD}} = -\log_{10}(1.20\times10^{-4}) = 3.92"></div>
     <p>두 번째 filter는 OD 4.05로 측정된다. 겹치면 OD를 더한다:</p>
     <div class="eq" data-tex="\Cr{\text{OD}_{\text{total}}} = 3.92 + 4.05 = 7.97 \quad\Rightarrow\quad \Co{P_{\text{out}}} = 1.00\ \text{mW}\times10^{-7.97} = 10.7\ \text{pW}"></div>
-    <div class="mean"><b>→ 뜻.</b> ND4라고 적힌 filter도 정확히 OD 4는 아니다(여기서는 3.92와 4.05). OD는 wavelength에 따라서도 다르다. 그래서 filter는 하나씩 측정한다. 겹친 뒤에는 약 10 pW만 남아 power meter로는 측정할 수 없으니, 측정한 OD를 더해 예측한다. 실험에서 이것을 측정한다 (10절).</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>ND4라고 적힌 filter도 정확히 OD 4는 아니다 (3.92, 4.05). OD는 wavelength에 따라서도 다르다.</li>
+      <li>겹친 뒤 약 10 pW는 power meter로 측정할 수 없으니, 측정한 OD를 더해 예측한다 (10절).</li>
+    </ul></div>
   </div>
   <div class="calc">
     <p class="h">예제: 측정한 OD의 오차 (power마다 1%)</p>
     <div class="eq" data-tex="\delta(\Cr{\text{OD}}) = \frac{1}{\ln 10}\sqrt{\left(\frac{\delta \Cb{P_{\text{in}}}}{\Cb{P_{\text{in}}}}\right)^{2} + \left(\frac{\delta \Co{P_{\text{out}}}}{\Co{P_{\text{out}}}}\right)^{2}} = 0.434\times\sqrt{0.01^{2} + 0.01^{2}} = 0.006"></div>
-    <div class="mean"><b>→ 뜻.</b> OD = −log₁₀(P<sub>out</sub>/P<sub>in</sub>)이므로 power의 상대 오차가 ln 10으로 나뉘어 OD 오차가 되고, 두 오차가 서로 독립이면 제곱해서 더한 뒤 제곱근을 취한다 (여기서는 각각 1%로 가정). δP는 되풀이한 측정(예: 3번)의 흔들림이다. filter 두 장을 겹치면 두 OD 오차도 제곱해서 더한다: 0.006 × √2 = 0.009.</div>
-  </div>
-  <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li>ND4 두 장(기본): OD 8, 2.7×10⁷/s → SPD 금지.</li>
-        <li>ND2를 더한다: OD 10 → SPD로 셀 수 있는 영역.</li>
-        <li>filter를 모두 뺀다: 1 mW, power meter의 영역.</li>
-      </ol>
-    </div>
-    <div class="ctl"><div class="seg" id="g7"><span>filter</span><button type="button" data-v="n05" aria-pressed="false">ND0.5</button><button type="button" data-v="n1" aria-pressed="false">ND1</button><button type="button" data-v="n2" aria-pressed="false">ND2</button><button type="button" data-v="n3" aria-pressed="false">ND3</button><button type="button" data-v="n4a" aria-pressed="true">ND4 #1</button><button type="button" data-v="n4b" aria-pressed="true">ND4 #2</button></div></div>
-    <canvas id="cv7" aria-label="laser, 겹친 ND filter, detector와 각 filter 뒤의 power"></canvas>
-    <div class="read" id="r7" aria-live="polite"></div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>OD = −log₁₀(P<sub>out</sub>/P<sub>in</sub>)이므로 power의 상대 오차를 ln 10으로 나눈 것이 OD 오차다.</li>
+      <li>두 오차가 서로 독립이면 제곱해서 더한 뒤 제곱근을 취한다 (여기서는 각각 1%로 가정). δP는 되풀이한 측정 (예: 3번)의 흔들림이다.</li>
+      <li>filter 두 장을 겹치면 두 OD 오차도 제곱해서 더한다: 0.006 × √2 = 0.009.</li>
+    </ul></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> T = 10<sup>−OD</sup>. 겹치면 OD를 더한다. label을 믿지 말고 하나씩 측정한다.</p>
 </section>
@@ -275,65 +308,107 @@
     <dt>w₀</dt><dd><b>beam waist</b> (beam이 가장 좁은 곳의 반지름).</dd>
     <dt>collimator</dt><dd>fiber 끝에서 퍼지는 빛을 평행하게, 또는 평행광을 fiber로 모으는 lens.</dd>
   </dl></div>
-  <div class="eq" data-tex="\frac{1}{\Cg{s}} + \frac{1}{\Cr{s'}} = \frac{1}{\Cb{f}} \qquad M = -\frac{\Cr{s'}}{\Cg{s}} \qquad\qquad 2w_0 = \frac{4\lambda\,\Cb{f}}{\pi\,\Co{D}}"></div>
-  <ul class="legend"><li><b class="c-ok">s</b> 물체 거리</li><li><b class="c-fa">s′</b> 상 거리</li><li><b class="c-sig">f</b> 초점 거리</li><li><b class="c-miss">D</b> lens에 들어오는 beam 지름</li></ul>
-  <p class="say">쉽게 말하면: 물체가 f보다 멀면 반대편에 real image (실제로 빛이 모이는 상), 가까우면 virtual image (빛이 모이지 않고 그렇게 보이기만 하는 상). 평행 beam은 f에서 4λf/(πD) 크기의 점으로 모인다.</p>
-  <div class="calc">
-    <p class="h">예제 1: f = 50 mm lens, 물체 75 mm</p>
-    <div class="eq" data-tex="\frac{1}{\Cr{s'}} = \frac{1}{\Cb{50\ \text{mm}}} - \frac{1}{\Cg{75\ \text{mm}}} = \frac{1}{150\ \text{mm}} \Rightarrow \Cr{s'} = 150\ \text{mm}, \qquad M = -\frac{150}{75} = -2"></div>
-    <p class="h">예제 2: 지름 2 mm 초록 beam을 f = 25 mm로 모으면</p>
-    <div class="eq" data-tex="2w_0 = \frac{4\times532\ \text{nm}\times\Cb{25\ \text{mm}}}{\pi\times\Co{2\ \text{mm}}} = 8.5\ \mu\text{m}"></div>
-    <div class="mean"><b>→ 뜻.</b> 2배 크고 거꾸로 선 real image. 그리고 눈의 lens도 2 mm beam을 망막의 아주 작은 spot으로 모은다 (이 절 끝). fiber core에 빛을 넣을 때(collimator)도 이 작은 spot을 쓴다.</div>
-  </div>
+  <div class="say"><p><b>식 하나, 쓰임 셋 (아래 그림의 번호와 같다)</b></p><ol class="plain">
+    <li>물체가 f보다 멀면 (s &gt; f) lens 반대편에 real image가 생긴다: 빛이 실제로 모이는 상. f = 50 mm, s = 75 mm → s′ = 150 mm, M = −2 (2배, 거꾸로) (그림의 빨간 화살 ①).</li>
+    <li>물체가 f보다 가까우면 (s &lt; f) virtual image: 빛은 퍼지며 나가고, 뒤로 늘인 점선이 만나는 곳에 상이 있는 것처럼 보인다 (돋보기). s = f면 s′ = ∞: 나가는 빛이 평행 → collimator (그림 ②).</li>
+    <li>평행 beam (s = ∞)은 s′ = f에서 지름 2w₀ = 4λf/(πD)의 점으로 모인다: 2 mm, f = 25 mm → 8.5 µm. fiber core에 빛을 넣을 때도, 눈 속에서도 같다 (그림의 '평행광 모으기' 보기 ③).</li>
+  </ol></div>
   <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li><b>상 맺기</b>: 초록 물체를 끌어 2f(100 mm)에 둔다 → 같은 크기의 거꾸로 선 상.</li>
-        <li>물체를 f 안으로: virtual image (돋보기). 정확히 f: 나가는 빛이 평행(collimator).</li>
-        <li><b>평행광 모으기</b>: D를 키우면 spot이 작아진다.</li>
-      </ol>
-    </div>
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: lens 하나 (파란 타원)와 축 (점선). 색은 식의 색과 같다: 초록 = 물체와 s, 빨강 = 상과 s′, 파랑 = f와 초점 F, F′, 주황 = beam 지름 D. 검은 선 = 상을 찾는 광선 셋 (축에 평행 → F′를 지난다, 중심은 직진, F를 지나면 → 축에 평행). 번호는 위 글의 1–3과 같다.</p><ol class="try">
+      <li><b>상 맺기</b> (기본 = 예제 1): s′ = 150 mm, M = −2. 초록 물체를 끌어 2f (100 mm)에 둔다 → s′ = 100 mm, M = −1 (같은 크기, 거꾸로).</li>
+      <li>물체를 f 안으로 (s &lt; 50 mm): virtual image ②, 점선이 lens 앞쪽에서 만난다. 정확히 s = 50 mm: 나가는 빛이 평행.</li>
+      <li><b>평행광 모으기</b> (예제 2의 f = 25 mm에서 시작): D를 키우면 spot ③이 작아지고, f를 키우면 커진다.</li>
+    </ol></div>
     <div class="ctl">
       <div class="seg" id="g8mode"><span>보기</span><button type="button" data-v="img" aria-pressed="true">상 맺기</button><button type="button" data-v="foc" aria-pressed="false">평행광 모으기</button></div>
       <label class="m8img">물체 s <input type="range" id="i8s" min="20" max="240" step="1" value="75"><output id="o8s"></output></label>
       <label>f <input type="range" id="i8f" min="25" max="150" step="1" value="50"><output id="o8f"></output></label>
       <label class="m8foc" hidden>beam D <input type="range" id="i8d" min="1" max="8" step="0.1" value="2"><output id="o8d"></output></label>
     </div>
-    <canvas id="cv8" aria-label="thin lens ray diagram: 물체, 세 광선, 상. 또는 평행 beam이 초점에 모이는 모습"></canvas>
+    <canvas id="cv8" aria-label="번호는 위 글의 1–3. thin lens ray diagram: 초록 물체와 s, 파란 f와 F, F′, 이름 붙은 광선 셋, 빨간 상과 s′ (real image 1, virtual image 또는 평행 2). 또는 평행 beam (지름 D)이 f에서 spot 2w₀로 모이는 모습 (3)"></canvas>
     <div class="read" id="r8" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\frac{1}{\Cg{s}} + \frac{1}{\Cr{s'}} = \frac{1}{\Cb{f}} \qquad M = -\frac{\Cr{s'}}{\Cg{s}} \qquad\qquad 2w_0 = \frac{4\lambda\,\Cb{f}}{\pi\,\Co{D}}"></div>
+  <ul class="legend"><li><b class="c-ok">s</b> 물체 거리</li><li><b class="c-fa">s′</b> 상 거리</li><li><b class="c-sig">f</b> focal length</li><li><b class="c-miss">D</b> lens에 들어오는 beam 지름</li></ul>
+  <div class="calc">
+    <p class="h">예제 1: f = 50 mm lens, 물체 75 mm</p>
+    <div class="eq" data-tex="\frac{1}{\Cr{s'}} = \frac{1}{\Cb{50\ \text{mm}}} - \frac{1}{\Cg{75\ \text{mm}}} = \frac{1}{150\ \text{mm}} \Rightarrow \Cr{s'} = 150\ \text{mm}, \qquad M = -\frac{150}{75} = -2"></div>
+    <p class="h">예제 2: 지름 2 mm 초록 beam을 f = 25 mm로 모으면</p>
+    <div class="eq" data-tex="2w_0 = \frac{4\times532\ \text{nm}\times\Cb{25\ \text{mm}}}{\pi\times\Co{2\ \text{mm}}} = 8.5\ \mu\text{m}"></div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>예제 1: 2배 크고 거꾸로 선 real image.</li>
+      <li>예제 2: 눈의 lens도 2 mm beam을 망막의 아주 작은 spot으로 모은다 (아래). fiber core에 빛을 넣을 때 (collimator)도 이 작은 spot을 쓴다.</li>
+    </ul></div>
   </div>
   <h3 id="s6b" data-short="1 mW가 눈에 위험한 이유">눈도 lens다: 1 mW가 위험한 이유</h3>
   <div class="abbr"><p class="tag">약자</p><dl>
     <dt>NIR</dt><dd><b>near infrared</b> (근적외선). 눈에 안 보이지만 망막까지 들어간다. 810 nm, 800 nm가 여기.</dd>
     <dt>ANSI Z136.1</dt><dd><b>American National Standards Institute</b>의 laser 안전 표준. Class 1, 2, 3R, 3B, 4로 나눈다.</dd>
   </dl></div>
+  <div class="say"><ul class="plain">
+    <li>눈의 lens는 평행한 beam을 망막의 한 점으로 모은다: 위의 '평행광 모으기'와 같다 (아래 그림 위쪽).</li>
+    <li>1 mW, 지름 2 mm beam: 눈에 들어올 때 0.032 W/cm² (파랑) → 망막의 약 20 µm spot에서 318 W/cm² (빨강). 지름이 100배 줄면 세기는 10⁴배.</li>
+    <li>해를 직접 볼 때 망막 상은 약 15 W/cm²: laser가 약 20배 세다 (그림 오른쪽 회색 글).</li>
+    <li>보이는 빛은 눈 깜빡임 (약 0.25 s)이 보호한다. 보이지 않는 NIR (810 nm)은 깜빡임이 일어나지 않아, 같은 power의 초록 beam보다 위험하다.</li>
+  </ul></div>
+  <div class="stage mapstage short">
+    <svg data-gen="ch01-eye" viewBox="0 0 780 304" role="img" aria-label="위: 평행한 1 mW laser beam (지름 2 mm, I_cornea = 0.032 W/cm²)이 눈의 lens로 망막의 지름 약 20 µm spot에 모인다 (I_retina = 318 W/cm², 10⁴배). 해의 망막 상은 약 15 W/cm². 아래: laser safety class 띠, CW 출력으로 Class 2 (1 mW까지, 보이는 빛), 3R (5 mW까지), 3B (0.5 W까지), 4" style="font-family: var(--sans);">
+      <rect x="16" y="96" width="250" height="18" fill="#3fbf3f" opacity="0.55"/>
+      <text x="20" y="84" font-size="12.5" fill="var(--sig)" text-anchor="start" font-weight="700">I<tspan font-size="8.5" dy="3">cornea</tspan><tspan dy="-3"> = 0.032 W/cm²</tspan></text>
+      <text x="20" y="132" font-size="11" fill="var(--ink)" text-anchor="start">d<tspan font-size="8.5" dy="3">beam</tspan><tspan dy="-3"> = 2 mm (1 mW)</tspan></text>
+      <path d="M16 92V118" stroke="var(--ink)" stroke-width="1.2"/>
+      <circle cx="400" cy="105" r="70" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>
+      <path d="M266 96L344 96L468 105L344 114L266 114Z" fill="#3fbf3f" opacity="0.35"/>
+      <ellipse cx="344" cy="105" rx="9" ry="28" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/>
+      <path d="M344 96L468 105M344 114L468 105" stroke="#2e9e2e" stroke-width="1.5"/>
+      <circle cx="468" cy="105" r="5" fill="var(--fa)"/>
+      <text x="300" y="152" font-size="11" fill="var(--sig)" text-anchor="middle">눈의 lens →</text>
+      <text x="490" y="62" font-size="12.5" fill="var(--fa)" text-anchor="start" font-weight="700">I<tspan font-size="8.5" dy="3">retina</tspan><tspan dy="-3"> = 318 W/cm²</tspan></text>
+      <text x="490" y="80" font-size="11.5" fill="var(--fa)" text-anchor="start">d<tspan font-size="8.5" dy="3">spot</tspan><tspan dy="-3"> ≈ 20 µm</tspan></text>
+      <text x="490" y="104" font-size="11" fill="var(--ink)" text-anchor="start">(d<tspan font-size="8.5" dy="3">beam</tspan><tspan dy="-3">/d</tspan><tspan font-size="8.5" dy="3">spot</tspan><tspan dy="-3">)² = (2 mm / 20 µm)² = 10⁴</tspan></text>
+      <text x="490" y="126" font-size="10.5" fill="var(--muted)" text-anchor="start">비교: 해의 망막 상 (지름 ≈ 0.16 mm)</text>
+      <text x="490" y="141" font-size="10.5" fill="var(--muted)" text-anchor="start">≈ 15 W/cm² → laser가 약 20배 세다</text>
+      <text x="490" y="162" font-size="10.5" fill="var(--muted)" text-anchor="start">눈 깜빡임 ≈ 0.25 s: Class 2가 기대는 보호</text>
+      <text x="16" y="190" font-size="11" fill="var(--muted)" text-anchor="start">NIR (810 nm)도 같은 길로 망막까지 가지만, 보이지 않아 깜빡임이 일어나지 않는다.</text>
+      <path d="M16 200H764" stroke="var(--line)"/>
+      <text x="16" y="216" font-size="12" fill="var(--ink)" text-anchor="start" font-weight="600">laser safety class (ANSI Z136.1): CW 출력으로 나눈다</text>
+      <rect x="60.0" y="224" width="136.0" height="24" fill="var(--okwash)" fill-opacity="1" stroke="var(--line)"/>
+      <text x="128.0" y="241" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">Class 2</text>
+      <rect x="196.0" y="224" width="95.1" height="24" fill="var(--wash)" fill-opacity="1" stroke="var(--line)"/>
+      <text x="243.6" y="241" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">3R</text>
+      <rect x="291.1" y="224" width="272.0" height="24" fill="var(--fa)" fill-opacity="0.15" stroke="var(--line)"/>
+      <text x="427.1" y="241" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">Class 3B</text>
+      <rect x="563.1" y="224" width="176.9" height="24" fill="var(--fa)" fill-opacity="0.32" stroke="var(--line)"/>
+      <text x="651.5" y="241" font-size="11.5" fill="var(--ink)" text-anchor="middle" font-weight="700">Class 4</text>
+      <text x="128.0" y="263" font-size="10.5" fill="var(--muted)" text-anchor="middle">보이는 빛, 깜빡임이 보호</text>
+      <text x="427.1" y="263" font-size="10.5" fill="var(--muted)" text-anchor="middle">직접 빛·거울 반사 모두 위험</text>
+      <path d="M196.0 248V254" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="196.0" y="277" font-size="10" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">1 mW</text>
+      <path d="M291.1 248V254" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="291.1" y="277" font-size="10" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">5 mW</text>
+      <path d="M563.1 248V254" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="563.1" y="277" font-size="10" fill="var(--ink)" text-anchor="middle" font-family="var(--mono)">0.5 W</text>
+      <text x="60" y="277" font-size="10" fill="var(--muted)" text-anchor="start">(더 약하면 Class 1)</text>
+      <text x="190.0" y="296" font-size="10.5" fill="var(--ok)" text-anchor="start" font-weight="600">▲ 1 mW 초록 pointer</text>
+      <text x="366.9" y="296" font-size="10.5" fill="var(--fa)" text-anchor="start" font-weight="600">▲ 20 mW 405 nm diode (2절 예제)</text>
+      </svg>
+  </div>
   <div class="eq" data-tex="\frac{\Cr{I_{\text{retina}}}}{\Cb{I_{\text{cornea}}}} \approx \left(\frac{d_{\text{beam}}}{d_{\text{spot}}}\right)^{2}"></div>
   <ul class="legend"><li><b class="c-fa">I<sub>retina</sub></b> 망막에서의 세기 (W/cm²)</li><li><b class="c-sig">I<sub>cornea</sub></b> 눈에 들어올 때의 세기</li><li><b>d</b> beam 지름, 망막 spot 지름</li></ul>
-  <p class="say">쉽게 말하면: 눈의 lens가 평행한 beam을 망막의 한 점으로 모은다. 위 그림의 모으기 보기와 같다. 지름이 100배 줄면 세기는 10⁴배.</p>
   <div class="calc">
     <p class="h">예제: 1 mW, 지름 2 mm beam이 눈에 들어가면</p>
     <div class="eq" data-tex="\Cb{I_{\text{cornea}}} = \frac{10^{-3}\ \text{W}}{\pi\,(0.1\ \text{cm})^2} = 0.032\ \tfrac{\text{W}}{\text{cm}^2} \quad\Rightarrow\quad \Cr{I_{\text{retina}}} = \frac{10^{-3}\ \text{W}}{\pi\,(10\ \mu\text{m})^2} = 318\ \tfrac{\text{W}}{\text{cm}^2}"></div>
-    <div class="mean"><b>→ 뜻.</b> 망막 spot을 넉넉히 20 µm로 잡아도 10⁴배다. 해를 직접 볼 때와 비교하면: 햇빛 (약 0.1 W/cm²)이 2 mm 눈동자로 들이는 power는 약 3 mW로 더 크지만, 해의 상은 망막에서 지름 약 0.16 mm로 퍼져 약 15 W/cm²다. laser는 그 약 20배다: 훨씬 작은 점으로 모이기 때문이다. 실제 spot은 더 작을 수 있다(위의 모으기 식: 수 µm).</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>망막 spot을 넉넉히 20 µm로 잡아도 10⁴배다. 실제 spot은 더 작을 수 있다 (위의 모으기 식: 수 µm).</li>
+      <li>햇빛 (약 0.1 W/cm²)이 2 mm 눈동자로 들이는 power는 약 3 mW로 더 크지만, 해의 상은 망막에서 지름 약 0.16 mm로 퍼져 약 15 W/cm²다. laser는 그 약 20배다: 훨씬 작은 점으로 모이기 때문이다.</li>
+    </ul></div>
   </div>
-  <div class="stage mapstage short">
-    <svg viewBox="0 0 780 200" role="img" aria-label="평행한 laser beam이 눈의 lens로 망막의 한 점에 모인다" style="font-family: var(--sans);">
-      <rect x="16" y="86" width="250" height="18" fill="#3fbf3f" opacity="0.55"/>
-      <text x="20" y="74" font-size="12" fill="var(--ink)" font-weight="600">2 mm beam · 0.032 W/cm²</text>
-      <circle cx="400" cy="95" r="70" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>
-      <ellipse cx="344" cy="95" rx="9" ry="28" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/>
-      <path d="M266 86L344 86L468 95L344 104L266 104Z" fill="#3fbf3f" opacity="0.35"/>
-      <path d="M344 86L468 95M344 104L468 95" stroke="#2e9e2e" stroke-width="1.5"/>
-      <circle cx="468" cy="95" r="5" fill="var(--fa)"/>
-      <text x="300" y="140" font-size="11" text-anchor="middle" fill="var(--sig)">눈의 lens →</text>
-      <text x="490" y="60" font-size="12" font-weight="700" fill="var(--fa)">망막 spot ≈ 20 µm</text>
-      <text x="490" y="78" font-size="12" font-weight="700" fill="var(--fa)">318 W/cm² (×10⁴)</text>
-      <text x="490" y="120" font-size="11" fill="var(--muted)">비교: 햇빛 ≈ 0.1 W/cm²</text>
-      <text x="490" y="138" font-size="11" fill="var(--muted)">눈 깜빡임 ≈ 0.25 s (Class 2가 기대는 보호)</text>
-      <text x="16" y="190" font-size="11" fill="var(--muted)">NIR(810 nm)은 이 경로로 망막까지 가지만 보이지 않아서 깜빡임이 일어나지 않는다.</text>
-    </svg>
-  </div>
-  <p class="say">laser safety class (ANSI Z136.1)는 여기서 나온다. CW 출력으로 나눈다. Class 2는 1 mW까지의 보이는 빛으로, 눈 깜빡임(약 0.25 s)이 눈을 보호한다. Class 3R은 5 mW까지, Class 3B는 0.5 W까지, 그 위는 Class 4다. Class 3B는 직접 빛과 거울 반사 모두 눈을 다치게 한다. 보이지 않는 NIR은 깜빡임이 아예 일어나지 않으므로, 810 nm beam은 같은 power의 초록 beam보다 위험하다.</p>
+  <div class="say"><p><b>laser safety class (ANSI Z136.1): CW 출력으로 나눈다 (그림 아래 띠)</b></p><ul class="plain">
+    <li>Class 2: 1 mW까지의 보이는 빛. 눈 깜빡임이 보호한다 (예: 1 mW 초록 pointer).</li>
+    <li>Class 3R: 5 mW까지.</li>
+    <li>Class 3B: 0.5 W까지. 직접 빛과 거울 반사 모두 눈을 다치게 한다 (예: 2절 예제의 20 mW diode).</li>
+    <li>Class 4: 0.5 W 위.</li>
+  </ul></div>
   <p class="key"><b>기억할 한 줄.</b> 1/s + 1/s′ = 1/f. 평행광은 f에서 4λf/(πD)로 모인다. 그래서 fiber에 넣을 수 있고, 그래서 눈이 위험하다.</p>
 </section>
 
@@ -348,56 +423,68 @@
     <dt>S/N</dt><dd><b>signal-to-noise ratio</b> (신호 대 잡음비).</dd>
     <dt>BNC</dt><dd>oscilloscope에 흔히 쓰는 coaxial cable 연결부.</dd>
   </dl></div>
+  <div class="say"><p><b>빛 → 전류 → 전압, 그리고 잃는 것 (그림의 번호와 같다)</b></p><ol class="plain">
+    <li>photodiode: 빛 P → 전류 I<sub>ph</sub> = R·P (4절) (아래 회로 그림 ①).</li>
+    <li>TIA: 그 전류를 feedback 저항 R<sub>f</sub>에 흘려 전압 V = R<sub>f</sub>·I<sub>ph</sub>를 만든다. gain의 단위는 V/A = Ω (②).</li>
+    <li>R<sub>f</sub>에 붙은 작은 C<sub>f</sub>가 빠른 변화를 막는다: f<sub>3dB</sub> = 1/(2πR<sub>f</sub>C<sub>f</sub>), 상승 시간 t<sub>r</sub> ≈ 0.35/f<sub>3dB</sub> (③; 시간 그림의 t<sub>r</sub> 표시).</li>
+    <li>gain ↔ bandwidth: R<sub>f</sub>를 10배 올리면 신호 10배, bandwidth는 10분의 1. 출력은 10 V에서 잘린다 (saturation) (시간 그림 오른쪽 ④).</li>
+    <li>빛이 없어도 출력은 0 V가 아니다 (offset): amplifier의 offset 전압 + dark current × R<sub>f</sub> + 방의 빛. laser를 막고 측정한 offset을 빼면 신호, 그 흔들림 (standard deviation)이 noise다 (회로 그림의 scope ⑤; 10절의 실제 기록).</li>
+  </ol></div>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 200" role="img" aria-label="photodiode 전류가 transimpedance amplifier에서 전압이 되어 oscilloscope로 간다" style="font-family: var(--sans);">
+    <svg data-gen="ch01-tia" viewBox="0 0 780 212" role="img" aria-label="번호는 위 글의 번호와 같다. 1: 빛 P가 photodiode에서 전류 I_ph = R·P가 된다. 2: TIA가 그 전류를 feedback 저항 R_f에 흘려 전압 V = R_f·I_ph를 만든다. 3: R_f에 붙은 작은 C_f가 빠른 변화를 막는다. 5: oscilloscope에서 빛이 꺼진 때에도 출력은 0 V가 아니다 (offset)" style="font-family: var(--sans);">
       <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <rect x="250" y="8" width="210" height="166" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
-      <text x="355" y="192" font-size="11" text-anchor="middle" fill="var(--muted)">TIA (amplified detector 안에 있다)</text>
+      <circle cx="266" cy="22" r="8.5" fill="var(--sig)"/><text x="266" y="25.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <text x="355" y="192" font-size="11" fill="var(--muted)" text-anchor="middle">TIA (amplified detector 안에 있다)</text>
       <path d="M26 92L66 108M26 112L66 124" stroke="#3fbf3f" stroke-width="2.4" marker-end="url(#m8-arrow)"/>
-      <text x="22" y="80" font-size="11" fill="var(--muted)">빛 P</text>
+      <text x="22" y="80" font-size="11" fill="var(--muted)" text-anchor="start">빛 P</text>
       <path d="M96 90V150M84 126L96 110L108 126Z" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
       <line x1="84" y1="110" x2="108" y2="110" stroke="var(--ink)" stroke-width="2"/>
-      <text x="96" y="170" font-size="11" text-anchor="middle" fill="var(--ink)">photodiode</text>
+      <circle cx="52" cy="166" r="8.5" fill="var(--sig)"/><text x="52" y="169.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="96" y="170" font-size="11" fill="var(--ink)" text-anchor="middle">photodiode</text>
       <path d="M96 90H280V120H312" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-      <text x="180" y="82" font-size="11.5" text-anchor="middle" fill="var(--miss)" font-weight="700"><tspan font-style="italic">I</tspan><tspan dy="3.45" font-size="8.28">ph</tspan><tspan dy="-3.45"> = R·P</tspan></text>
+      <text x="180" y="82" font-size="11.5" fill="var(--miss)" text-anchor="middle" font-weight="700">I<tspan font-size="8.5" dy="3">ph</tspan><tspan dy="-3"> = R·P</tspan></text>
       <path d="M312 98L312 160L384 129Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
-      <text x="320" y="124" font-size="13" fill="var(--ink)">−</text><text x="320" y="154" font-size="13" fill="var(--ink)">+</text>
+      <text x="320" y="124" font-size="13" fill="var(--ink)" text-anchor="start">−</text><text x="320" y="154" font-size="13" fill="var(--ink)" text-anchor="start">+</text>
       <path d="M280 90V60H330M374 60H430V129" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
       <rect x="330" y="51" width="44" height="18" fill="var(--surface)" stroke="var(--sig)" stroke-width="1.8"/>
-      <text x="352" y="45" font-size="11.5" text-anchor="middle" fill="var(--sig)" font-weight="700"><tspan font-style="italic">R</tspan><tspan dy="3.45" font-size="8.28" font-style="italic">f</tspan><tspan dy="-3.45"></tspan></text>
+      <text x="352" y="84" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700">R<tspan font-size="8.5" dy="3">f</tspan></text>
       <path d="M280 60V26H349M355 26H430V60" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
       <line x1="349" y1="17" x2="349" y2="35" stroke="var(--vio)" stroke-width="2.2"/><line x1="355" y1="17" x2="355" y2="35" stroke="var(--vio)" stroke-width="2.2"/>
-      <text x="368" y="21" font-size="11" fill="var(--vio)" font-weight="700"><tspan font-style="italic">C</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">f</tspan><tspan dy="-3.3"></tspan></text>
+      <text x="366" y="21" font-size="11" fill="var(--vio)" text-anchor="start" font-weight="700">C<tspan font-size="8.5" dy="3">f</tspan></text><circle cx="398" cy="15" r="8.5" fill="var(--sig)"/><text x="398" y="18.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
       <path d="M384 129H520" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m8-arrow)"/>
-      <text x="476" y="120" font-size="11.5" text-anchor="middle" fill="var(--sig)" font-weight="700">V = <tspan font-style="italic">R</tspan><tspan dy="3.45" font-size="8.28" font-style="italic">f</tspan><tspan dy="-3.45">·</tspan><tspan font-style="italic">I</tspan><tspan dy="3.45" font-size="8.28">ph</tspan><tspan dy="-3.45"></tspan></text>
-      <rect x="524" y="92" width="230" height="74" rx="8" fill="var(--wash)" stroke="var(--line)"/>
-      <path d="M540 150H570V114H610V150H650V114H690V150H740" fill="none" stroke="var(--sig)" stroke-width="2"/>
-      <text x="640" y="186" font-size="11" text-anchor="middle" fill="var(--muted)">oscilloscope (BNC)</text>
-    </svg>
+      <text x="476" y="120" font-size="11.5" fill="var(--sig)" text-anchor="middle" font-weight="700">V = R<tspan font-size="8.5" dy="3">f</tspan><tspan dy="-3">·I</tspan><tspan font-size="8.5" dy="3">ph</tspan></text>
+      <rect x="524" y="88" width="236" height="86" rx="8" fill="var(--wash)" stroke="var(--line)"/>
+      <path d="M534 164H750" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="746" y="161" font-size="9.5" fill="var(--muted)" text-anchor="end">0 V</text>
+      <path d="M540 152H570V122H610V152H650V122H690V152H740" fill="none" stroke="var(--sig)" stroke-width="2"/>
+      <circle cx="540" cy="104" r="8.5" fill="var(--sig)"/><text x="540" y="107.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="553" y="108" font-size="10.5" fill="var(--ink)" text-anchor="start">빛 꺼짐 = offset (0 V 아님)</text>
+      <text x="642" y="192" font-size="11" fill="var(--muted)" text-anchor="middle">oscilloscope (BNC)</text>
+      </svg>
   </div>
   <div class="eq" data-tex="\Cb{V} = \Cb{R_f}\,I_{\text{ph}} = \Cb{R_f}\,R(\lambda)\,P \qquad f_{3\text{dB}} = \frac{1}{2\pi\,\Cb{R_f}\,\Cv{C_f}} \qquad t_r \approx \frac{0.35}{f_{3\text{dB}}}"></div>
   <ul class="legend"><li><b class="c-sig">R<sub>f</sub></b> gain (V/A)</li><li><b class="c-vio">C<sub>f</sub></b> feedback capacitance</li><li><b>t<sub>r</sub></b> 10→90% 상승 시간</li></ul>
-  <p class="say">쉽게 말하면: gain(R<sub>f</sub>)을 10배 올리면 신호도 10배, 대신 bandwidth는 10분의 1. 큰 신호와 빠른 신호는 동시에 얻기 어렵다. (V는 크기만 쓴다: photodiode 방향에 따라 부호가 바뀐다.) 빛이 없어도 출력은 0이 아니다: amplifier의 offset 전압, photodiode의 dark current × R<sub>f</sub>, 방의 빛이 더해진다. laser를 막고 측정한 이 값 (offset)을 빼면 신호만 남고, 그 값이 흔들리는 폭 (standard deviation)이 noise다.</p>
+  <p class="say">쉽게 말하면: 큰 신호와 빠른 신호는 동시에 얻기 어렵다. (V는 크기만 쓴다: photodiode 방향에 따라 부호가 바뀐다.)</p>
   <div class="calc">
     <p class="h">예제: 532 nm 1 mW, R<sub>f</sub> = 10 kΩ, C<sub>f</sub> = 10 pF (예시 값)</p>
     <div class="eq" data-tex="\Cb{V} = 10^{4}\ \Omega \times 0.20\ \tfrac{\text{A}}{\text{W}} \times 10^{-3}\ \text{W} = 2.0\ \text{V}, \qquad f_{3\text{dB}} = \frac{1}{2\pi\times10^{4}\ \Omega\times10^{-11}\ \text{F}} = 1.59\ \text{MHz}, \quad t_r = 0.22\ \mu\text{s}"></div>
-    <div class="mean"><b>→ 뜻.</b> 1 mW면 2 V로 넉넉하다. 1 MHz까지 따라간다. PDA36A2 같은 상용 amplified detector는 gain을 0–70 dB (약 1.5×10³ – 4.75×10⁶ V/A; 전압 gain의 dB는 20 log₁₀이라 10 dB마다 약 3.16배)로 바꾸고, gain을 올리면 bandwidth가 준다(최대 12 MHz). 출력은 high-Z 부하에서 최대 10 V, 50 Ω에서 5 V.</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>1 mW면 2 V로 넉넉하고, 1 MHz까지 따라간다 (아래 그림 ④의 10 kΩ 점).</li>
+      <li>PDA36A2 같은 상용 amplified detector는 gain을 0–70 dB (약 1.5×10³ – 4.75×10⁶ V/A; 전압 gain의 dB는 20 log₁₀이라 10 dB마다 약 3.16배)로 바꾼다. gain을 올리면 bandwidth가 준다 (최대 12 MHz).</li>
+      <li>출력은 high-Z 부하에서 최대 10 V, 50 Ω에서 5 V.</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide">
-      <p class="tag">해 볼 것</p>
-      <ol class="try">
-        <li>R<sub>f</sub> 1 MΩ, 빛 100 kHz: 출력이 빛을 못 따라가 세모가 된다.</li>
-        <li>R<sub>f</sub> 1 MΩ, power 1 mW: 10 V에서 잘린다 (saturation). gain을 낮춘다.</li>
-        <li>R<sub>f</sub> 1 kΩ: 빠르지만 0.1 µW에서는 신호가 수십 µV뿐이다.</li>
-      </ol>
-    </div>
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 왼쪽 = 깜빡이는 빛 (점선)과 TIA 출력 (파란 선), 신호 V와 상승 시간 t<sub>r</sub>을 표시. 오른쪽 ④ = R<sub>f</sub> 넷의 신호 V (세로)와 bandwidth f<sub>3dB</sub> (가로), log 눈금: 지금 고른 R<sub>f</sub>는 파란 점, 세로 점선 = 빛 깜빡임 frequency (점이 그 오른쪽이어야 따라간다).</p><ol class="try">
+      <li>기본 (10 kΩ, 1 mW, 100 kHz) = 예제: V = 2.02 V, t<sub>r</sub> = 0.22 µs, 모서리가 거의 수직.</li>
+      <li>R<sub>f</sub> 1 MΩ: ④의 점이 왼쪽 위로. 신호는 100배 (10 V에서 잘림, saturation), bandwidth는 15.9 kHz라 100 kHz 빛을 못 따라가 세모가 된다. power를 10 µW로 낮추면 saturation은 풀리지만 세모는 그대로다.</li>
+      <li>R<sub>f</sub> 1 kΩ, power 0.1 µW: 빠르지만 신호가 20 µV뿐이다.</li>
+    </ol></div>
     <div class="ctl">
       <div class="seg" id="g9rf"><span>R<sub>f</sub></span><button type="button" data-v="1000" aria-pressed="false">1 kΩ</button><button type="button" data-v="10000" aria-pressed="true">10 kΩ</button><button type="button" data-v="100000" aria-pressed="false">100 kΩ</button><button type="button" data-v="1000000" aria-pressed="false">1 MΩ</button></div>
       <div class="seg" id="g9fm"><span>빛 깜빡임</span><button type="button" data-v="1000" aria-pressed="false">1 kHz</button><button type="button" data-v="100000" aria-pressed="true">100 kHz</button><button type="button" data-v="1000000" aria-pressed="false">1 MHz</button><button type="button" data-v="10000000" aria-pressed="false">10 MHz</button></div>
-      <label>power <input type="range" id="i9p" min="-7" max="-3" step="0.25" value="-4"><output id="o9p"></output></label>
+      <label>power <input type="range" id="i9p" min="-7" max="-3" step="0.25" value="-3"><output id="o9p"></output></label>
     </div>
-    <canvas id="cv9" aria-label="깜빡이는 빛(점선)과 TIA 출력 전압(파란 선)"></canvas>
+    <canvas id="cv9" aria-label="왼쪽: 깜빡이는 빛 (점선)과 TIA 출력 전압 (파란 선), 신호 V와 상승 시간 t_r 표시. 오른쪽 (4): R_f 넷의 신호 V와 bandwidth f_3dB (log 눈금), 지금 R_f와 빛 깜빡임 frequency"></canvas>
     <div class="read" id="r9" aria-live="polite"></div>
   </div>
   <p class="say">실험에서 실제 detector 신호와 그 offset, noise를 기록한다 (10절).</p>
@@ -473,39 +560,55 @@
   <div class="warn"><p class="tag">laser safety</p><p>모든 laser는 power meter 앞에서 켜고, beam은 벽 안에 같은 높이로 가두고, 시계와 반지는 빼고, beam을 들여다보지 않는다(이유는 6절).</p></div>
   <p><b>어떻게</b></p>
   <ol class="plain">
-    <li>power meter를 laser의 wavelength에 맞추고 그 앞에서 laser를 켜 power를 기록한다. 532 nm bandpass filter로 새는 IR이 있는지 확인한다(2절, 4절).</li>
-    <li>ND filter마다 앞뒤 power를 3번씩 측정해서 OD와 그 오차를 구한다(5절). 두 장을 겹친 뒤의 photon 수를 예측한다(1절).</li>
-    <li>평행 beam을 lens로 모아, lens에서 가장 작은 spot까지의 거리로 focal length를 찾는다 (6절). focal length가 아주 짧은 lens (microscope objective)를 쓰면 초점 뒤에서 beam이 크게 퍼져, card에 beam 모양을 크게 비춰 볼 수 있다.</li>
-    <li>photodiode를 oscilloscope에 연결한다. laser를 막고 offset을 기록한 뒤, saturation 아래의 여러 gain과 여러 power에서 신호를 기록한다(7절).</li>
-    <li>beam을 막았다 열며 신호를 시간으로 기록하고, 방 불을 켜고 꺼서 background를 본다.</li>
+    <li>power meter를 laser의 wavelength에 맞추고 그 앞에서 laser를 켜 power를 기록한다. 532 nm bandpass filter로 새는 IR이 있는지 확인한다(2절, 4절) (그림 ①, ②).</li>
+    <li>ND filter마다 앞뒤 power를 3번씩 측정해서 OD와 그 오차를 구한다(5절). 두 장을 겹친 뒤의 photon 수를 예측한다(1절) (그림 ②).</li>
+    <li>평행 beam을 lens로 모아, lens에서 가장 작은 spot까지의 거리로 focal length를 찾는다 (6절). focal length가 아주 짧은 lens (microscope objective)를 쓰면 초점 뒤에서 beam이 크게 퍼져, card에 beam 모양을 크게 비춰 볼 수 있다 (그림 ③).</li>
+    <li>photodiode를 oscilloscope에 연결한다. laser를 막고 offset을 기록한 뒤, saturation 아래의 여러 gain과 여러 power에서 신호를 기록한다(7절) (그림 ①, ④).</li>
+    <li>beam을 막았다 열며 신호를 시간으로 기록하고, 방 불을 켜고 꺼서 background를 본다 (그림 ⑤).</li>
   </ol>
   <div class="stage mapstage">
-    <svg viewBox="0 0 780 230" role="img" aria-label="breadboard 위의 배치: laser, aperture, ND filter 자리, lens, detector, oscilloscope, PC. 둘레에 beam을 막는 벽" style="font-family: var(--sans);">
+    <svg data-gen="ch01-setup" viewBox="0 0 780 230" role="img" aria-label="breadboard를 위에서 본 배치. 번호는 위 '어떻게'의 1–5와 같다. 1: power meter 또는 photodiode (detector 자리). 2: filter 자리 (ND filter, 532 nm bandpass). 3: lens와 card. 4: BNC로 Digilent scope, USB로 PC. 5: beam을 막았다 여는 곳. 둘레에 beam을 막는 벽" style="font-family: var(--sans);">
       <defs><pattern id="mL-holes" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.6" fill="var(--line)"/></pattern><marker id="mL-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <rect x="16" y="20" width="560" height="170" rx="6" fill="var(--surface)" stroke="var(--muted)"/>
       <rect x="16" y="20" width="560" height="170" rx="6" fill="url(#mL-holes)"/>
       <rect x="22" y="26" width="548" height="158" rx="4" fill="none" stroke="var(--fa)" stroke-dasharray="6 4"/>
-      <text x="30" y="42" font-size="10.5" fill="var(--fa)">beam을 막는 벽 (둘레)</text>
-      <rect x="40" y="94" width="70" height="26" rx="3" fill="var(--ink)"/><text x="75" y="111" font-size="10.5" text-anchor="middle" fill="var(--surface)" font-weight="700">532 laser</text>
+      <text x="30" y="42" font-size="10.5" fill="var(--fa)" text-anchor="start">beam을 막는 벽 (둘레)</text>
+      <rect x="40" y="94" width="70" height="26" rx="3" fill="var(--ink)"/><text x="75" y="111" font-size="10.5" fill="var(--surface)" text-anchor="middle" font-weight="700">532 laser</text>
       <rect x="110" y="104" width="400" height="6" fill="#3fbf3f" opacity="0.8"/>
-      <circle cx="150" cy="107" r="14" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="150" y="140" font-size="10.5" text-anchor="middle" fill="var(--ink)">aperture</text>
-      <rect x="200" y="86" width="12" height="42" fill="#555" opacity="0.75"/><rect x="220" y="86" width="12" height="42" fill="#555" opacity="0.35" stroke="var(--muted)" stroke-dasharray="3 2"/><text x="216" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">ND filter 자리</text>
-      <ellipse cx="300" cy="107" rx="6" ry="26" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/><text x="300" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">lens</text>
-      <rect x="360" y="98" width="10" height="20" fill="var(--wash)" stroke="var(--muted)"/><text x="365" y="80" font-size="10.5" text-anchor="middle" fill="var(--muted)">card / camera</text>
-      <rect x="470" y="88" width="46" height="38" rx="4" fill="var(--fa)" opacity="0.85"/><text x="493" y="111" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">detector</text>
-      <text x="493" y="148" font-size="10.5" text-anchor="middle" fill="var(--ink)">power meter 또는</text><text x="493" y="162" font-size="10.5" text-anchor="middle" fill="var(--ink)">photodiode</text>
-      <path d="M516 107H600" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#mL-arrow)"/><text x="560" y="98" font-size="10" text-anchor="middle" fill="var(--muted)">BNC</text>
-      <rect x="604" y="86" width="80" height="42" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="644" y="104" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="600">Digilent</text><text x="644" y="119" font-size="10" text-anchor="middle" fill="var(--muted)">scope</text>
-      <path d="M684 107H712" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#mL-arrow)"/><text x="698" y="98" font-size="10" text-anchor="middle" fill="var(--muted)">USB</text>
-      <rect x="716" y="86" width="50" height="42" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="741" y="111" font-size="10.5" text-anchor="middle" fill="var(--ink)" font-weight="600">PC</text>
-      <text x="16" y="214" font-size="11" fill="var(--muted)">위에서 본 그림 (크기는 실제와 다름). beam은 같은 높이로, 모든 부품은 post와 clamp로 breadboard에 고정한다.</text>
-    </svg>
+      <circle cx="124" cy="78" r="8.5" fill="var(--sig)"/><text x="124" y="81.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">5</text><text x="136" y="82" font-size="10.5" fill="var(--ink)" text-anchor="start">beam 막기 / 열기</text>
+      <path d="M124 88V100" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <circle cx="150" cy="107" r="14" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="150" y="140" font-size="10.5" fill="var(--ink)" text-anchor="middle">aperture</text>
+      <rect x="200" y="86" width="12" height="42" fill="#555" opacity="0.75"/><rect x="220" y="86" width="12" height="42" fill="#555" opacity="0.35" stroke="var(--muted)" stroke-dasharray="3 2"/>
+      <circle cx="242" cy="100" r="8.5" fill="var(--sig)"/><text x="242" y="103.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <text x="216" y="148" font-size="10.5" fill="var(--ink)" text-anchor="middle">filter 자리</text><text x="216" y="162" font-size="10" fill="var(--muted)" text-anchor="middle">ND · 532 bandpass</text>
+      <ellipse cx="300" cy="107" rx="6" ry="26" fill="var(--sigwash)" stroke="var(--sig)" stroke-width="1.5"/><text x="300" y="148" font-size="10.5" fill="var(--ink)" text-anchor="middle">lens</text>
+      <circle cx="300" cy="70" r="8.5" fill="var(--sig)"/><text x="300" y="73.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+      <rect x="360" y="98" width="10" height="20" fill="var(--wash)" stroke="var(--muted)"/><text x="365" y="84" font-size="10.5" fill="var(--muted)" text-anchor="middle">card / camera</text>
+      <rect x="470" y="88" width="46" height="38" rx="4" fill="var(--fa)" opacity="0.85"/><text x="493" y="111" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">detector</text>
+      <circle cx="462" cy="80" r="8.5" fill="var(--sig)"/><text x="462" y="83.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+      <text x="493" y="148" font-size="10.5" fill="var(--ink)" text-anchor="middle">power meter 또는</text><text x="493" y="162" font-size="10.5" fill="var(--ink)" text-anchor="middle">photodiode</text>
+      <path d="M516 107H600" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#mL-arrow)"/><text x="560" y="98" font-size="10" fill="var(--muted)" text-anchor="middle">BNC</text>
+      <rect x="604" y="86" width="80" height="42" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="644" y="104" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-weight="600">Digilent</text><text x="644" y="119" font-size="10" fill="var(--muted)" text-anchor="middle">scope</text>
+      <circle cx="644" cy="72" r="8.5" fill="var(--sig)"/><text x="644" y="75.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+      <path d="M684 107H712" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#mL-arrow)"/><text x="698" y="98" font-size="10" fill="var(--muted)" text-anchor="middle">USB</text>
+      <rect x="716" y="86" width="50" height="42" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="741" y="111" font-size="10.5" fill="var(--ink)" text-anchor="middle" font-weight="600">PC</text>
+      <text x="16" y="214" font-size="11" fill="var(--muted)" text-anchor="start">위에서 본 그림 (크기는 실제와 다름). beam은 같은 높이로, 모든 부품은 post와 clamp로 breadboard에 고정한다.</text>
+      </svg>
   </div>
   <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><p>이 그림이 보여 주는 것: 이 실험에서 기록한 실제 photodiode 신호 20 ms. 초록 = 빛 들어옴, 회색 = laser 막음 (offset), 파란 화살 = 신호 (둘의 평균 차이).</p><ol class="try">
+      <li><b>둘 다</b>: 신호 = 65.61 − 2.24 = 63.37 mV.</li>
+      <li><b>laser 막음 확대</b>: 회색 기록만 0–4 mV로 크게. 붉은 띠 = ± standard deviation 0.25 mV = noise. 계단처럼 보이는 것은 scope가 읽는 한 칸 (약 0.34 mV)이다.</li>
+    </ol></div>
     <div class="ctl"><div class="seg" id="g10"><span>보기</span><button type="button" data-v="both" aria-pressed="true">둘 다</button><button type="button" data-v="zoom" aria-pressed="false">laser 막음 확대</button></div></div>
-    <canvas id="cv10" aria-label="photodiode의 실제 oscilloscope 기록: 빛이 들어올 때 약 66 mV, laser를 막았을 때 약 2 mV"></canvas>
+    <canvas id="cv10" aria-label="photodiode의 실제 oscilloscope 기록: 빛이 들어올 때 평균 65.61 mV (초록), laser를 막았을 때 offset 2.24 mV (회색), 신호 63.37 mV (파란 화살). 확대 보기: offset과 ± standard deviation 0.25 mV 띠"></canvas>
     <div class="read" id="r10" aria-live="polite"></div>
-    <p class="note">실제 결과 (이 실험에서 기록한 값). laser를 막아도 photodiode는 2.24 mV를 읽는다: 7절이 말한 대로 빼야 하는 offset이다. 빛이 들어오면 65.61 mV이므로 신호는 63.37 mV, noise (laser를 막았을 때의 standard deviation)는 0.25 mV, S/N ≈ 250. 이 noise는 scope가 읽는 한 칸 (약 0.34 mV)과 비슷하다: detector보다 scope의 분해능이 정하는 값이므로, scope의 range를 좁히면 더 정확히 측정할 수 있다.</p>
+    <div class="note"><p>실제 결과 (이 실험에서 기록한 값):</p><ul class="plain">
+      <li>laser를 막아도 photodiode는 2.24 mV를 읽는다: 7절이 말한 대로 빼야 하는 offset이다 (그림의 회색 기록).</li>
+      <li>빛이 들어오면 65.61 mV → 신호 = 63.37 mV (그림의 파란 화살).</li>
+      <li>noise = laser를 막았을 때의 standard deviation 0.25 mV (확대 보기의 붉은 띠) → S/N = 63.37 / 0.25 ≈ 250.</li>
+      <li>이 noise는 scope가 읽는 한 칸 (약 0.34 mV)과 비슷하다: detector보다 scope의 분해능이 정하는 값이므로, scope의 range를 좁히면 더 정확히 측정할 수 있다.</li>
+    </ul></div>
   </div>
 </section>
 </main>
