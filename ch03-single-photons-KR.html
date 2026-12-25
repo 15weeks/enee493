@@ -135,7 +135,7 @@
   <h2 data-short="SPD: 효율과 dead time"><span class="no">3</span>single photon detector: 효율과 dead time</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>SPD는 photon 하나를 어떻게 전기 pulse로 바꾸나? 몇 %를 놓치고, 빛이 많으면 왜 덜 세나?</p></div>
   <div class="abbr"><p class="tag">이 절에 나오는 약자</p><dl>
-    <dt>APD</dt><dd><b>avalanche photodiode</b>. 역전압을 크게 걸어 전자 하나가 avalanche(눈사태)처럼 불어나게 한 photodiode.</dd>
+    <dt>APD</dt><dd><b>avalanche photodiode</b>. reverse bias를 크게 걸어 전자 하나가 avalanche(눈사태)처럼 불어나게 한 photodiode.</dd>
     <dt>Geiger mode</dt><dd>breakdown voltage(전류가 갑자기 흐르기 시작하는 전압)보다 높게 걸어, photon 하나가 큰 pulse 하나를 만드는 방식(Geiger counter처럼).</dd>
     <dt>SPCM</dt><dd><b>single photon counting module</b>: Si APD와 전자 회로를 한 상자에 넣은 것. 이 절의 숫자는 Excelitas SPCM-AQRH series의 값이다.</dd>
     <dt>PDE</dt><dd><b>photon detection efficiency</b>. photon이 pulse가 될 확률 (= 2절의 η<sub>SPD</sub>).</dd>
@@ -148,8 +148,8 @@
   <div class="say"><p><b>photon 하나가 pulse 하나가 되는 과정 (번호 = 아래 그림의 badge)</b></p><ol class="plain">
     <li>photon이 APD 안에서 전자 하나를 만든다. 그 확률이 PDE다 (532 nm에서 약 50%) (그림 왼쪽의 photon과 e⁻).</li>
     <li>APD에는 breakdown voltage보다 높은 전압이 걸려 있어, 이 전자가 avalanche처럼 불어나 큰 전류 pulse 하나가 된다 (전자가 갈라지는 나무 모양).</li>
-    <li>회로가 전압을 낮춰 avalanche를 멈추고 다시 올린다. 그동안이 dead time τ이고, detector는 눈을 감고 있다 (주황 띠).</li>
-    <li>τ 동안 온 photon은 pulse를 만들지 못한다. 빛이 많을수록 눈 감은 시간 비율이 커진다: R<sub>counted</sub> = R/(1 + Rτ) (빨강 ✕, 아래 둘째 그림).</li>
+    <li>회로가 전압을 낮춰 avalanche를 멈추고 다시 올린다. 그동안이 dead time τ이고, detector는 photon을 세지 못한다 (주황 띠).</li>
+    <li>τ 동안 온 photon은 pulse를 만들지 못한다. 빛이 많을수록 세지 못하는 시간 비율이 커진다: R<sub>counted</sub> = R/(1 + Rτ) (빨강 ✕, 아래 둘째 그림).</li>
     <li>열만으로도 가끔 avalanche가 시작된다: photon 없는 pulse, 즉 dark count (1초에 1500개 이하) (보라 pulse).</li>
   </ol></div>
   <div class="stage">

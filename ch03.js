@@ -222,7 +222,7 @@ const fmtRate = v => (v >= 999.5 && v < 9999.5 ? String(Math.round(v)) : sci(v, 
     /* dead time 띠: pulse마다 τ 동안 / dead-time bands: τ after every pulse */
     EV.filter(e => e[1] !== "miss").forEach(([t], i) => { ctx.save(); ctx.fillStyle = c.miss; ctx.globalAlpha = i === 0 ? 0.16 : 0.08; ctx.fillRect(X(t), yP - 16, X(Math.min(1, t + TAU)) - X(t), yO + 6 - yP + 16); ctx.restore(); });
     line(ctx, [[X(0.08), yP - 20], [X(0.08 + TAU), yP - 20]], c.miss, 1.4); line(ctx, [[X(0.08), yP - 24], [X(0.08), yP - 16]], c.miss, 1.4); line(ctx, [[X(0.08 + TAU), yP - 24], [X(0.08 + TAU), yP - 16]], c.miss, 1.4);
-    badge(ctx, c, X(0.08) + 9, T.y + 12, 3); fitTxt(ctx, tr("dead time τ: 전압을 내렸다 다시 올리는 동안 눈을 감는다", "dead time τ: voltage lowered and raised again, the detector is blind"), X(0.08) + 21, T.y + 16, X(1) - X(0.08) - 22, { color: c.miss, size: 11, w: "600" });
+    badge(ctx, c, X(0.08) + 9, T.y + 12, 3); fitTxt(ctx, tr("dead time τ: 전압을 내렸다 다시 올리는 동안 photon을 세지 못한다", "dead time τ: voltage lowered and raised again, the detector is blind"), X(0.08) + 21, T.y + 16, X(1) - X(0.08) - 22, { color: c.miss, size: 11, w: "600" });
     /* photon 줄 / photon row */
     EV.forEach(([t, k]) => { if (k === "dark") { ctx.save(); ctx.strokeStyle = c.vio; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.arc(X(t), yP, 5, 0, 2 * Math.PI); ctx.stroke(); ctx.restore(); } else dot(ctx, X(t), yP, 5, G, k === "miss" ? c.fa : null); });
     /* 전압 줄: pulse마다 아래로 떨어졌다가 τ 동안 회복 / voltage row: drops at each pulse, recovers during τ */
