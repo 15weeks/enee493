@@ -47,22 +47,34 @@
   </dl></div>
   <div class="eq" data-tex="\ddot{x} + \omega_0^2 x + \Co{a}\,x^2 = -\frac{e}{m}E(t) \qquad\Rightarrow\qquad P = \varepsilon_0\big(\chi^{(1)}E + \Co{\chi^{(2)}}E^2 + \chi^{(3)}E^3 + \cdots\big)"></div>
   <ul class="legend"><li><b>x</b> 묶인 전자의 변위</li><li><b>ω₀</b> 전자의 natural frequency (빛 없이 혼자 떨 때)</li><li><b>e, m</b> 전자의 전하와 질량</li><li><b>N</b> 부피당 전자 수</li><li><b class="c-miss">a</b> potential이 한쪽으로 기운 정도</li><li><b class="c-miss">χ<sup>(2)</sup></b> 2차 susceptibility</li></ul>
-  <p class="say">쉽게 말하면: 빛은 crystal 속 전자를 흔든다. 전자의 potential이 완벽한 포물선(완벽한 spring)이면 전자는 빛의 frequency 그대로 따라 움직이고, refraction만 생긴다. potential이 한쪽으로 기울어 있으면 한쪽으로 흔들리기가 반대쪽보다 쉽다. 그러면 움직임이 순수한 sine이 아니게 되어 치우침(DC)과 2ω component가 생긴다. 2ω로 움직이는 전자는 2ω의 빛을 낸다.</p>
+  <div class="say"><p><b>potential이 한쪽으로 기울면 움직임이 찌그러지고, 찌그러진 움직임에는 2ω가 들어 있다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>빛이 전자를 흔든다. potential이 완벽한 포물선 (a = 0)이면 전자는 빛의 frequency ω 그대로 움직이고 refraction만 생긴다 (그림 ①의 회색 점선).</li>
+    <li>a &gt; 0이면 potential이 한쪽으로 기운다: 무른 쪽으로 더 멀리 간다 (그림 ①의 빨간 두 끝점).</li>
+    <li>그래서 움직임은 순수한 sine이 아니다: 모양이 찌그러지고 평균이 0에서 벗어난다 = DC (그림 ②의 빨간 선과 회색 평균선).</li>
+    <li>찌그러진 움직임을 frequency로 나누면 ω 옆에 DC, 2ω, 3ω가 생긴다. 2ω로 움직이는 전자는 2ω 빛을 낸다 (그림 ③의 보라 막대). 흔들림 x₀를 두 배로 하면 2ω는 약 네 배다 (그림 ③의 ④: 점선 막대 = x₀/2일 때).</li>
+  </ol></div>
   <div class="calc">
     <p class="h">예제: 비대칭 spring V = x²/2 + a x³/3, a = 0.3 (ω₀ = 1인 단위 없는 model, x는 임의 단위)</p>
     <div class="eq" data-tex="x_0 = 0.2:\ \Cv{2\omega\ \text{component}} = 0.0021 \qquad x_0 = 0.4:\ \Cv{2\omega\ \text{component}} = 0.0088 \;(\times 4.2)"></div>
     <div class="mean"><b>→ 뜻.</b> 흔들림을 두 배로 하면 2ω component는 약 네 배가 된다: 흔드는 세기의 제곱으로 자란다(작은 a의 이론값: a x₀²/6). 그래서 nonlinear optics에는 laser를 쓴다. laser는 빛을 작은 spot이나 짧은 pulse로 모아 electric field를 키울 수 있고, wavelength와 방향이 하나라서 crystal 곳곳에서 생긴 2ω 파동이 서로 더해질 수 있다(5절).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>a = 0: 완벽한 포물선. spectrum에 ω만 있다.</li><li>a = 0.3에서 흔들림 0.2 → 0.4: 보라색 2ω 막대가 약 4배로 커진다.</li><li>흔들림을 0.9까지: 움직임이 눈에 띄게 한쪽으로 치우치고 3ω도 나온다.</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>왼쪽 ① = potential, 가운데 ② = 시간에 따른 전자의 움직임, 오른쪽 ③ = 그 움직임의 frequency component (log 축). 빨강 = 실제 움직임, 회색 = 완벽한 spring과 평균 (DC), 보라 = 2ω.</p>
+      <ol class="try">
+        <li><b>기운 정도 a</b>: 0이면 완벽한 포물선이고 ③에 ω만 남는다.</li>
+        <li><b>흔들림 x₀</b>: 0.2 → 0.4에서 보라 2ω 막대가 약 4배다 (④의 ×). 0.9까지 올리면 움직임이 눈에 띄게 한쪽으로 치우치고 3ω도 보인다.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <label>기운 정도 a <input type="range" id="i1a" min="0" max="0.6" step="0.01" value="0.3"><output id="o1a"></output></label>
       <label>흔들림 x₀ <input type="range" id="i1x" min="0.05" max="0.9" step="0.01" value="0.4"><output id="o1x"></output></label>
     </div>
-    <canvas id="cv1" aria-label="potential, 순수 sine과 비교한 전자의 움직임, 움직임의 spectrum"></canvas>
+    <canvas id="cv1" aria-label="번호는 위 글의 1–4와 같다. ① potential: 검정 = 기운 potential, 회색 점선 = 완벽한 포물선, 빨간 두 끝점. ② 전자의 움직임: 빨강 = 실제, 회색 점선 = 순수 sine, 회색 선 = 평균 (DC). ③ 움직임의 frequency component (log): DC, ω, 2ω, 3ω 막대와 x₀/2일 때의 2ω 점선 막대 (④, ×4)"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
-  <p class="say">beam이 둘이면? 완벽한 spring이면 dipole이 들어온 frequency로만 움직이므로 두 beam은 서로를 그대로 지나간다: superposition이 성립한다. 비대칭 spring이면 dipole이 2ω와 ω₁ ± ω₂로도 움직인다: 새 색이 나오고 beam끼리 서로 영향을 준다(2절).</p>
+  <p class="note">beam이 둘이면: 완벽한 spring에서는 두 beam이 서로를 그대로 지나간다 (superposition). 비대칭 spring에서는 2ω와 ω₁ ± ω₂도 생겨 beam끼리 영향을 준다 (2절).</p>
   <p class="key"><b>기억할 한 줄.</b> 비대칭 potential은 순수한 sine을 ω + 2ω + DC로 바꾼다. 2ω component는 (흔드는 세기)²로 자란다.</p>
 </section>
 
@@ -79,20 +91,32 @@
   </dl></div>
   <div class="eq" data-tex="\begin{aligned} E &amp;= E_1\cos\omega_1 t + E_2\cos\omega_2 t \\ E^2 &amp;= \tfrac12(E_1^2+E_2^2) + \tfrac12E_1^2\cos\Cv{2\omega_1}t + \tfrac12E_2^2\cos\Cv{2\omega_2}t \\ &amp;\quad + E_1E_2\cos(\Cb{\omega_1+\omega_2})t + E_1E_2\cos(\Cg{\omega_1-\omega_2})t \end{aligned}"></div>
   <ul class="legend"><li><b class="c-vio">2ω</b> SHG</li><li><b class="c-sig">ω₁ + ω₂</b> SFG</li><li><b class="c-ok">ω₁ − ω₂</b> DFG</li><li>상수 항 = OR</li></ul>
-  <p class="say">쉽게 말하면: cos 두 개의 합을 제곱하면 둘씩 짝지은 합과 차가 모두 나온다. 항마다 자기 색의 빛을 낸다. centrosymmetric 물질에서는 E를 뒤집으면 P도 뒤집혀야 하므로 E² 항이 사라져야 한다. BBO(β-barium borate)에는 그 대칭이 없어서 χ(2)가 0이 아니다.</p>
+  <div class="say"><p><b>E²에는 두 배, 합, 차, DC가 모두 들어 있다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>입력은 cos 두 개의 합이다 (그림 ①의 빨간 선).</li>
+    <li>χ(2) 물질의 P는 E²를 따라간다. E²는 늘 0 이상이라 평균이 0이 아니다: 그것이 DC (OR)다 (그림 ②의 검은 선과 회색 점선).</li>
+    <li>E²를 frequency로 나누면 2ω₁, 2ω₂ (SHG, 보라), ω₁ + ω₂ (SFG, 파랑), ω₁ − ω₂ (DFG, 초록), DC (회색)가 나온다. 위 식의 색과 같다 (그림 ③의 막대).</li>
+    <li>centrosymmetric 물질에서는 E를 뒤집으면 P도 뒤집혀야 하므로 E² 항이 없다. BBO (β-barium borate)에는 그 대칭이 없어서 χ(2)가 0이 아니다.</li>
+  </ol></div>
   <div class="calc">
     <p class="h">예제: wavelength는 1/λ로 더한다 (photon 에너지 ∝ 1/λ)</p>
     <div class="eq" data-tex="\frac{1}{\lambda_3} = \frac{1}{\lambda_1} + \frac{1}{\lambda_2}: \quad \frac{1}{810} + \frac{1}{810} = \frac{1}{\Cv{405}}\ \text{nm}^{-1}, \qquad \frac{1}{1064} + \frac{1}{532} = \frac{1}{\Cb{354.7}}\ \text{nm}^{-1}"></div>
     <div class="mean"><b>→ 뜻.</b> SHG는 1장에서 이미 만났다. 초록 pointer는 KTP crystal에서 1064 nm를 532 nm로 두 배 한 것이다. 이 장은 BBO에서 810 → 405 nm로 같은 일을 한다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>SHG 810</b>: 입력 하나. 405 nm(2ω)와 DC만 나온다.</li><li><b>DPSS</b>: 1064 → 532 nm, 1장의 초록 pointer.</li><li>서로 다른 두 입력: 새 frequency 네 개(2ω₁, 2ω₂, 합, 차)가 나온다.</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>왼쪽 위 ① = 입력 electric field, 왼쪽 아래 ② = 그 제곱 E², 오른쪽 ③ = 나오는 frequency (빨간 점선 = 입력, 막대 색 = 과정).</p>
+      <ol class="try">
+        <li><b>미리 설정</b>: <b>SHG 810</b>은 입력 하나라 405 nm (2ω)와 DC만 나온다. <b>DPSS 1064</b>는 1064 → 532 nm, 1장의 초록 pointer다. <b>SFG 1064 + 532</b>는 서로 다른 두 입력이라 새 frequency 넷 (2ω₁, 2ω₂, 합, 차)이 나온다.</li>
+        <li><b>λ₁, λ₂</b>: 두 입력을 따로 움직인다. 둘이 가까우면 차 (초록)가 0 쪽으로 간다.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <div class="seg" id="g2"><span>미리 설정</span><button type="button" data-v="shg" aria-pressed="true">SHG 810</button><button type="button" data-v="dpss" aria-pressed="false">DPSS 1064</button><button type="button" data-v="sfg" aria-pressed="false">SFG 1064 + 532</button></div>
       <label>λ₁ <input type="range" id="i2l1" min="400" max="1600" step="1" value="810"><output id="o2l1"></output></label>
       <label>λ₂ <input type="range" id="i2l2" min="400" max="1600" step="1" value="810"><output id="o2l2"></output></label>
     </div>
-    <canvas id="cv2" aria-label="시간에 따른 입력 electric field와 그 제곱, 새 frequency가 보이는 출력 spectrum"></canvas>
+    <canvas id="cv2" aria-label="번호는 위 글의 1–3과 같다. ① 입력 electric field (빨강). ② 그 제곱 E² (검정)와 평균 (회색 점선, DC). ③ 나오는 frequency: 빨간 점선 = 입력, 보라 = SHG, 파랑 = SFG, 초록 = DFG, 회색 = DC"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> χ(2)는 입력 frequency의 합, 차, 두 배를 만든다. centrosymmetric이 아닌 crystal에만 있다.</p>
@@ -112,44 +136,95 @@
   </dl></div>
   <div class="eq" data-tex="\hbar\Cr{\omega} + \hbar\Cr{\omega} = \hbar\,\Cv{2\omega} \qquad\qquad \Cv{P_{2\omega}} \propto \Cr{P_\omega}^2 \;\Rightarrow\; \eta = \frac{\Cv{P_{2\omega}}}{\Cr{P_\omega}} \propto \Cr{P_\omega}"></div>
   <ul class="legend"><li><b class="c-fa">ω, P<sub>ω</sub></b> pump (810 nm)</li><li><b class="c-vio">2ω, P<sub>2ω</sub></b> second harmonic (405 nm)</li></ul>
-  <p class="say">쉽게 말하면: pump photon 두 개가 같은 곳에서 같은 때에 만나야 합쳐진다. 짝을 찾을 확률은 photon이 얼마나 많은지에 비례하므로 비율은 (개수)²로 간다. power가 두 배면 출력은 네 배이고, 효율 자체도 power와 함께 커진다.</p>
+  <div class="say"><p><b>photon 두 개가 만나야 하나가 생기므로, 출력은 pump power의 제곱으로 간다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>pump photon (810 nm, ħω)이 crystal로 들어간다 (그림 ①의 빨간 점).</li>
+    <li>두 개가 같은 곳에서 같은 때에 만나면 에너지가 두 배인 405 nm photon (2ħω) 하나가 된다 (그림 ②의 보라 점과 고리).</li>
+    <li>짝을 찾을 확률은 photon 수에 비례하므로 비율은 (개수)²로 간다: power가 두 배면 출력은 네 배이고, 효율 η도 power와 함께 커진다 (그림 ③의 P/2 점과 P 점, ×4).</li>
+  </ol></div>
   <div class="calc">
     <p class="h">예제: 20 mW에서의 에너지와 개수</p>
     <div class="eq" data-tex="2\times\Cr{1.5307\ \text{eV}} = \Cv{3.061\ \text{eV}} \;(405\ \text{nm}), \qquad \frac{20\ \text{mW}}{2.452\times10^{-19}\ \text{J/photon}} = \Cr{8.2\times10^{16}}\ \text{photon/s}"></div>
     <div class="mean"><b>→ 뜻.</b> 모두 맞춰 주어도 변환은 약하다: 4절에서 3 mm BBO crystal, 20 mW(w = 0.3 mm)의 η = 2.5×10⁻⁸을 얻는다. 초당 약 1.0×10⁹개의 보라 photon, 즉 pump photon 7.9×10⁷개에 하나꼴이다. 아주 적지만 single-photon detector(3장)에는 쉽게 보인다. 아래의 photon 예산이 이 photon들을 detector까지 따라간다.</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>pump 5 → 10 mW: 보라 photon 수가 약 4배.</li><li>pump 20 mW: 오른쪽 선은 3 mm crystal이 초당 약 1.0×10⁹개의 보라 photon을 만든다고 준다(4절).</li><li>보이게 하려고 합쳐지는 비율을 약 10⁷배 과장했다 (4절 추정과 비교).</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>왼쪽 = crystal (파랑)을 지나는 photon의 animation (빨강 = 810 nm, 보라 = 405 nm; 합쳐지는 비율은 보이게 약 10⁷배 과장). 오른쪽 = 3 mm crystal이 만드는 405 nm photon/s (4절의 식), 빈 점 = P/2, 찬 점 = P.</p>
+      <ol class="try">
+        <li><b>pump power</b>: 5 → 10 mW에서 보라 photon이 약 4배다. 20 mW에서 오른쪽 선은 초당 약 1.0×10⁹개다 (4절).</li>
+        <li><b>재생 / 멈춤</b>: animation을 세운다.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <label>pump power <input type="range" id="i3p" min="1" max="30" step="0.5" value="10"><output id="o3p"></output></label>
       <button type="button" id="b3run" aria-pressed="true">재생</button>
     </div>
-    <canvas id="cv3" aria-label="crystal을 지나는 빨간 pump photon이 가끔 합쳐져 보라 photon이 되는 animation, pump power에 따른 출력"></canvas>
+    <canvas id="cv3" aria-label="번호는 위 글의 1–3과 같다. ① crystal을 지나는 빨간 810 nm photon, ② 가끔 둘이 합쳐져 생기는 보라 405 nm photon, ③ pump power에 따른 405 nm 출력 (P/2와 P의 점, ×4)"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="N = N_0\,P^{\Cg{b}} \;\Leftrightarrow\; \log N = \log N_0 + \Cg{b}\,\log P, \qquad \Cg{b} = 2\ \text{(SHG)}, \qquad \Cg{b} = 1\ \text{(photon 하나의 과정)}"></div>
   <ul class="legend"><li><b>N</b> count rate</li><li><b>P</b> pump power</li><li><b class="c-ok">b</b> 지수 = log-log 축의 기울기</li><li><b>N₀</b> 비례 상수</li></ul>
-  <p class="say">쉽게 말하면: log-log 축에서 거듭제곱 법칙은 직선이고 그 기울기가 지수다. P가 두 배가 될 때마다 N은 2<sup>b</sup>배가 된다: SHG는 ×4, photon 하나만 있으면 되는 과정은 ×2. 이 직선을 휘게 하는 것이 둘 있다. 일정한 background는 모든 점에 같은 양을 더해 낮은 power 쪽을 눕히므로, pump를 막고 측정해서 먼저 뺀다. 그리고 x축은 diode의 구동 전류가 아니라 측정한 pump power여야 한다: diode power는 threshold 전류 위에서 전류에 대해 직선이지만 0에서 시작하지 않아서(5장 5절), 전류로 그리면 직선이 휜다.</p>
+  <div class="say"><p><b>log-log 축에서 거듭제곱 법칙은 직선이고 기울기가 지수다. 이 직선을 휘게 하는 것이 둘 있다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>P가 두 배가 될 때마다 N은 2<sup>b</sup>배다: SHG는 ×4라 b = 2, photon 하나만 있으면 되는 과정은 ×2라 b = 1 (그림 ①의 초록 직선).</li>
+    <li>일정한 background는 모든 점에 같은 양을 더해 낮은 power 쪽을 눕힌다. pump를 막고 측정해서 먼저 뺀다 (그림 ②의 회색 점선과 휜 보라 선).</li>
+    <li>x축은 diode의 구동 전류가 아니라 측정한 pump power여야 한다: diode power는 threshold 전류 위에서 전류에 대해 직선이지만 0에서 시작하지 않는다 (5장 5절). 전류로 그리면 직선이 휜다 (그림 ③).</li>
+  </ol></div>
   <div class="calc">
     <p class="h">예제: 5, 10, 20 mW에서 초당 1.0×10⁴, 4.0×10⁴, 1.6×10⁵ count</p>
     <div class="eq" data-tex="\frac{4.0\times10^4}{1.0\times10^4} = \frac{1.6\times10^5}{4.0\times10^4} = 4 \;\Rightarrow\; \Cg{b} = \frac{\log 4}{\log 2} = 2"></div>
     <div class="eq" data-tex="\begin{gathered} \text{background } 2000\ \text{s}^{-1} \text{를 빼지 않으면:}\quad \frac{42{,}000}{12{,}000} = 3.50, \quad \frac{162{,}000}{42{,}000} = 3.86 \\ \Cg{b} = \frac{\log(162{,}000/12{,}000)}{\log(20/5)} = \frac{\log 13.5}{\log 4} = 1.88 \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 진짜 count는 기울기 2인 직선 위에 있다. background 2000 /s를 그대로 두면 맞춘 기울기가 1.88로 떨어진다(세 점이 log P에서 같은 간격이라, 맞춘 직선의 기울기는 양 끝 점을 이은 기울기와 같다). 주로 5 mW 점 때문인데, 거기서는 background가 count의 17%다. 맞추기 전에 background를 뺀다.</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>진짜 count는 기울기 2인 직선 위에 있다.</li>
+      <li>background 2000 /s를 그대로 두면 맞춘 기울기가 1.88로 떨어진다. 주로 5 mW 점 때문이다: 거기서는 background가 count의 17%다.</li>
+      <li>세 점이 log P에서 같은 간격이라, 맞춘 직선의 기울기는 양 끝 점을 이은 기울기와 같다.</li>
+    </ul></div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>두 축 모두 log. 보라 점 = 5, 10, 20 mW의 count (위 예제의 숫자), 초록 = 그 점에 맞춘 직선, 회색 = background와 기준선.</p>
+      <ol class="try">
+        <li><b>background 뺌</b>: 기울기 b = 2인 직선이다 (①).</li>
+        <li><b>background 그대로</b>: 2000 /s가 낮은 power 쪽을 눕혀 맞춘 기울기가 1.88이 된다 (②).</li>
+        <li><b>x축 = 구동 전류</b>: 같은 세 점을 5장의 model diode (I<sub>th</sub> = 30 mA, 1.0 mW/mA) 전류 35, 40, 50 mA에 그린다. 직선이 아니고 기울기도 2가 아니다 (③).</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="gLL"><span>그리는 방법</span><button type="button" data-v="sub" aria-pressed="true">background 뺌</button><button type="button" data-v="bg" aria-pressed="false">background 그대로</button><button type="button" data-v="cur" aria-pressed="false">x축 = 구동 전류</button></div>
+    </div>
+    <canvas id="cv3c" aria-label="번호는 위 글의 1–3과 같다. log-log 축의 count rate: ① background를 뺀 세 점과 기울기 2 직선, ② background 2000 /s를 그대로 둔 세 점과 맞춘 직선 (기울기 1.88), ③ x축을 diode 구동 전류로 바꾼 같은 세 점"></canvas>
+    <div class="read" id="r3c" aria-live="polite"></div>
   </div>
   <div class="calc">
     <p class="h">예제: 20 mW에서의 photon 예산 (3 mm BBO, w = 0.3 mm)</p>
-    <div class="eq" data-tex="\underbrace{1.0\times10^{9}}_{\text{만들어짐}} \times \underbrace{0.5}_{\text{분리}} \times \underbrace{0.02}_{\text{fiber}} \times \underbrace{0.10}_{\text{SPD}} = 1.0\times10^{6}\ \text{count/s}, \qquad \frac{1.0\times10^{6}}{8.2\times10^{16}} = \frac{1}{8.2\times10^{10}}"></div>
-    <div class="mean"><b>→ 뜻.</b> crystal과 counter 사이에 loss가 셋 있다: 초당 8.2×10¹⁶개의 pump photon에서 보라 빛을 떼어 내기(prism과 405 nm bandpass filter, 여기서는 50%), fiber에 넣기(여기서는 2%로 둔 값), 그리고 detection(silicon SPD는 405 nm에서 photon 열 개 중 하나 정도만 센다, 3장). 셋을 합치면 천 개 중 하나가 남는다. 초당 1.0×10⁶ count는 이미 single-photon counting의 상한이다(이 비율에서 dead time으로 약 2%를 잃는다, 3장 3절). count는 여전히 P²로 자라고, 1/w²로도 자란다: w = 0.1 mm로 모으면 9배가 된다(6절의 walk-off 때문에 실제로는 조금 덜).</div>
+    <div class="eq" data-tex="\underbrace{1.03\times10^{9}}_{\text{만들어짐}} \times \underbrace{0.5}_{\text{분리}} \times \underbrace{0.02}_{\text{fiber}} \times \underbrace{0.10}_{\text{SPD}} = 1.03\times10^{6}\ \text{count/s}, \qquad \frac{1.03\times10^{6}}{8.16\times10^{16}} = \frac{1}{7.9\times10^{10}}"></div>
+    <div class="mean"><b>→ 뜻.</b> crystal과 counter 사이에 loss가 셋 있다 (아래 그림: 번호가 이 목록의 번호와 같다).<ol class="plain">
+      <li>crystal이 만든 405 nm photon: 초당 1.03×10⁹개, pump photon 8.16×10¹⁶개에서 (그림 ①).</li>
+      <li>분리: prism과 405 nm bandpass filter로 보라 빛을 떼어 낸다, 여기서는 50% (그림 ②).</li>
+      <li>fiber에 넣기: 여기서는 2%로 둔 값 (그림 ③).</li>
+      <li>detection: silicon SPD는 405 nm에서 photon 열 개 중 하나 정도만 센다 (3장) (그림 ④).</li>
+    </ol><ul class="plain">
+      <li>②–④를 합치면 천 개 중 하나가 남는다. 초당 1.03×10⁶ count는 이미 single-photon counting의 상한이다 (이 비율에서 dead time으로 약 2%를 잃는다, 3장 3절; 그림의 회색 점선).</li>
+      <li>count는 P²로, 그리고 1/w²로 자란다: w = 0.1 mm로 모으면 9배다 (6절의 walk-off 때문에 실제로는 조금 덜).</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>beam 반지름 0.1 → 1 mm: 만들어지는 photon이 100배 준다(∝ 1/w²).</li><li>통과 비율을 하나씩 100%로 놓아 보자: 어느 loss가 가장 큰가?</li><li>SPD 효율 10% → 50% (3장에서 silicon SPD가 532 nm 근처에서 내는 값): count가 다섯 배.</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>막대 하나 = 한 단계 뒤에 남은 photon/s (log 축). 위에서 아래로 pump (빨강) → 만들어짐 → 분리 → fiber (보라) → SPD가 셈 (초록). 괄호 = 그 단계의 통과 비율.</p>
+      <ol class="try">
+        <li><b>beam 반지름 w</b>: 0.1 → 1 mm에서 만들어지는 photon이 100배 준다 (∝ 1/w²).</li>
+        <li><b>prism + filter, fiber coupling</b>: 하나씩 100%로 놓아 어느 loss가 가장 큰지 본다.</li>
+        <li><b>SPD 효율</b>: 10% → 50% (3장에서 silicon SPD가 532 nm 근처에서 내는 값)이면 count가 다섯 배다.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <label>beam 반지름 w <input type="range" id="i3w" min="0.05" max="1.5" step="0.01" value="0.3"><output id="o3w"></output></label>
       <label>prism + filter <input type="range" id="i3t" min="0.1" max="1" step="0.01" value="0.5"><output id="o3t"></output></label>
       <label>fiber coupling <input type="range" id="i3c" min="0.001" max="0.8" step="0.001" value="0.02"><output id="o3c"></output></label>
       <label>SPD 효율 <input type="range" id="i3d" min="0.02" max="1" step="0.01" value="0.1"><output id="o3d"></output></label>
     </div>
-    <canvas id="cv3b" aria-label="log 축의 photon 예산: pump photon, 만들어진 SHG photon, prism과 filter 뒤, fiber 뒤, detector가 센 수"></canvas>
+    <canvas id="cv3b" aria-label="번호는 위 목록의 1–4와 같다. log 축의 photon 예산: pump photon, ① 만들어진 405 nm photon, ② prism과 filter 뒤, ③ fiber 뒤, ④ SPD가 센 수; 10⁶/s counting 상한의 회색 점선"></canvas>
     <div class="read" id="r3b" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> photon 두 개가 들어가 에너지가 두 배인 photon 하나가 나온다. 출력 ∝ (pump power)²: background를 뺀 뒤 log-log 축에서 기울기 2. 만들어진 photon 가운데 세어지는 것은 작은 일부뿐이다.</p>
@@ -168,7 +243,13 @@
     <dt>d<sub>eff</sub></dt><dd><b>effective nonlinear coefficient</b>(pm/V), χ<sup>(2)</sup> = 2d<sub>eff</sub>. 810 nm의 Type I BBO에서 약 2 pm/V (6절).</dd>
     <dt>κ</dt><dd>SHG의 <b>coupling coefficient</b>(단위 1/V): pump electric field (V/m)²마다 crystal 1 m가 보태는 2ω electric field.</dd>
   </dl></div>
-  <p class="say">길은 넷이다. ① Maxwell 방정식에서 source가 있는 wave equation을 얻는다(4.1–4.6). ② 새 파동을 envelope × carrier로 써서 envelope에 대한 1차 식으로 줄인다(4.7–4.13). ③ SHG의 source를 넣는다(4.14–4.15). ④ crystal 길이만큼 적분한다(4.16–4.17).</p>
+  <div class="say"><p><b>Maxwell 방정식에서 dE<sub>2ω</sub>/dz = κE<sub>ω</sub>²e<sup>iΔkz</sup>까지 다섯 단계</b> (아래 단계 그림: 번호가 단계 button의 번호와 같다)</p><ol class="plain">
+    <li>source: P<sub>NL</sub>을 따로 두면 source가 있는 wave equation이 나온다 (4.1–4.6; 그림 1단계의 보라 dipole).</li>
+    <li>envelope × carrier: 새 파동 = 천천히 변하는 E<sub>2ω</sub>(z) × 빠른 진동 (4.7–4.8; 그림 2단계의 굵은 선과 얇은 선).</li>
+    <li>SVEA: 한 wavelength 안에서 envelope는 거의 그대로라 E″를 버린다 (4.9–4.12; 그림 3단계의 막대).</li>
+    <li>앞으로만: 1차 식이라 뒤로 가는 파동은 쌓이지 않는다 (4.13; 그림 4단계의 앞쪽 합과 뒤쪽 합).</li>
+    <li>자람: SHG source를 넣고 crystal 길이만큼 더하면 L² sinc²가 된다 (4.14–4.17; 그림 5단계의 E<sub>2ω</sub>(z)).</li>
+  </ol></div>
 <ol class="ladder" aria-label="Maxwell 방정식에서 SHG의 sinc² 법칙까지 한 줄씩" data-vars="n=1.66;W=4.65e15;c=2.998e8;e0=8.854e-12;D=4.9e5;L=0.003|n=1.69;W=2.3e15;c=3e8;e0=8.9e-12;D=2000;L=0.001">
 <li id="e4-1"><span class="n">(4.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \nabla\times\vec E"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = -\dfrac{\partial\vec B}{\partial t}"></span></span><span class="why"><span>Faraday 법칙.</span></span></li>
 <li id="e4-2"><span class="n">(4.2)</span><span class="l"><span class="mi" data-tex="\displaystyle \nabla\times\vec B"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \mu_0\dfrac{\partial\vec D}{\partial t}"></span></span><span class="why"><span>Ampère–Maxwell 법칙. crystal에는 free charge도 current도 없고, non-magnetic이다(B = μ₀H).</span></span></li>
@@ -188,22 +269,43 @@
 <li id="e4-16"><span class="n">(4.16)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{E_{2\omega}(L)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \kappa\,\Cr{E_\omega^2}\int_0^L e^{i\Co{\Delta k}z}\,dz = \kappa\,\Cr{E_\omega^2}\,\dfrac{e^{i\Co{\Delta k}L} - 1}{i\Co{\Delta k}}"></span></span><span class="why"><span>z = 0에서 L까지 적분한다. 입구에는 405 nm 빛이 없고(E<sub>2ω</sub>(0) = 0), pump는 줄지 않는다고 본다(E<sub>ω</sub> 일정, 아래 참고).</span></span></li>
 <li id="e4-17" data-chk-l="((cos(D*L)-1)**2+sin(D*L)**2)/D**2" data-chk="4*sin(D*L/2)**2/D**2 ;; L**2*(sin(D*L/2)/(D*L/2))**2"><span class="n">(4.17)</span><span class="l"><span class="mi" data-tex="\displaystyle |\Cv{E_{2\omega}(L)}|^2"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = |\kappa|^2|\Cr{E_\omega}|^4\,\dfrac{4\sin^2(\Co{\Delta k}L/2)}{\Co{\Delta k}^2} = |\kappa|^2|\Cr{E_\omega}|^4\,L^2\,\mathrm{sinc}^2\Big(\dfrac{\Co{\Delta k}L}{2}\Big)"></span></span><span class="why"><span>|e<sup>ix</sup> − 1|² = 4sin²(x/2), sinc x = sin x / x. Δk = 0이면 L²로 자란다. 이 모양은 “−1” 덕분이다.</span></span></li>
 </ol>
-  <p class="say">쉽게 말하면: 조각 dz마다 작은 405 nm 파동 κE<sub>ω</sub>²e<sup>iΔkz</sup>dz가 보태진다. 이것이 5절 phasor 합의 작은 화살표이고, 그 합이 sinc² 법칙이다. 아래 예제는 세기를 I = 2nε₀c|E|²로 쓴다: 실제 electric field가 2|E|cos(kz − ωt + 상수)이고, 그 제곱의 시간 평균이 ½(2|E|)²이기 때문이다.</p>
+  <div class="say"><ul class="plain">
+    <li>조각 dz마다 작은 405 nm 파동 κE<sub>ω</sub>²e<sup>iΔkz</sup>dz가 보태진다. 이것이 5절 phasor 합의 작은 화살표이고, 그 합이 sinc² 법칙이다.</li>
+    <li>아래 예제는 세기를 I = 2nε₀c|E|²로 쓴다: 실제 electric field가 2|E|cos(kz − ωt + 상수)이고, 그 제곱의 시간 평균이 ½(2|E|)²이기 때문이다.</li>
+  </ul></div>
   <div class="calc">
     <p class="h">예제: 20 mW 810 nm pump를 받는 3 mm BBO crystal (w = 0.3 mm, d<sub>eff</sub> = 2 pm/V, n = 1.6603)</p>
     <div class="eq" data-tex="\begin{gathered} I = \frac{P_\omega}{\pi w^2} = \frac{20\ \text{mW}}{\pi\,(0.3\ \text{mm})^2} = 7.07\times10^{4}\ \text{W/m}^2 \;\Rightarrow\; |\Cr{E_\omega}| = \sqrt{\frac{I}{2n\varepsilon_0c}} = 2833\ \text{V/m} \\ |\kappa| = \frac{2\omega d_{\text{eff}}}{nc} = \frac{2\times2.33\times10^{15}\ \text{s}^{-1}\times2\times10^{-12}\ \text{m/V}}{1.6603\times3.00\times10^{8}\ \text{m/s}} = 1.87\times10^{-5}\ \text{V}^{-1} \\ \Delta k = 0:\quad |\Cv{E_{2\omega}(3\ \text{mm})}| = |\kappa|\,|\Cr{E_\omega}|^2L = 150\ \text{V/m}^2\times3\ \text{mm} = 0.450\ \text{V/m} \\ \eta = \frac{|\Cv{E_{2\omega}}|^2}{|\Cr{E_\omega}|^2} = \Big(\frac{0.450}{2833}\Big)^2 = 2.5\times10^{-8}, \qquad \frac{\eta P_\omega}{\hbar\,2\omega} = \frac{5.0\times10^{-10}\ \text{W}}{4.9\times10^{-19}\ \text{J/photon}} = 1.0\times10^{9}\ \text{photon/s} \\ \Delta n = 0.0316:\quad |\Cv{E_{2\omega}}| \le \frac{2\,|\kappa|\,|\Cr{E_\omega}|^2}{\Delta k} = \frac{2\times150\ \text{V/m}^2}{4.9\times10^{5}\ \text{m}^{-1}} = 6.1\times10^{-4}\ \text{V/m} \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> crystal을 나오는 405 nm electric field는 pump보다 약 6,300배 약하다. 두 파동이 같은 n과 같은 넓이를 가지므로 power 비 η는 electric field 비의 제곱이다(반지름 w인 Gaussian beam으로 계산해도 같은 η가 나온다). 마지막 줄: phase matching이 없으면(5절의 Δn = 0.0316) (4.16)의 |e<sup>iΔkL</sup> − 1|이 2를 넘지 못하므로 405 nm electric field가 6.1×10⁻⁴ V/m에 머문다. power로는 matching일 때의 약 2×10⁻⁶이다.</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>crystal을 나오는 405 nm electric field는 pump보다 약 6,300배 약하다.</li>
+      <li>두 파동이 같은 n과 같은 넓이를 가지므로 power 비 η는 electric field 비의 제곱이다 (반지름 w인 Gaussian beam으로 계산해도 같은 η가 나온다).</li>
+      <li>마지막 줄: phase matching이 없으면 (5절의 Δn = 0.0316) (4.16)의 |e<sup>iΔkL</sup> − 1|이 2를 넘지 못하므로 405 nm electric field가 6.1×10⁻⁴ V/m에 머문다. power로는 matching일 때의 약 2×10⁻⁶이다.</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">식이 만들어지는 순서 (한 단계씩)</p><ol class="try"><li>1 → 5단계로 식을 세운다. 그림 아래 글이 단계마다 위 예제의 숫자를 준다.</li><li>2–5단계에서 <b>phase matching</b>과 <b>matching 없음</b>(Δn = 0.0316)을 바꿔 보자: envelope가 직선으로 자라거나 계속 되돌아간다.</li><li>4단계: 앞쪽 합은 crystal과 함께 자라고 뒤쪽 합은 0 근처에 머문다.</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림을 만드는 순서 (한 단계씩 눌러 보라)</p>
+      <p>위 = crystal 안의 그림 (빨강 = 810 nm pump, 보라 = 405 nm 파동과 2ω dipole), 아래 = 그 단계의 숫자 (막대, 합, 자람). 그림 아래 글이 위 예제의 숫자를 준다.</p>
+      <ol class="try">
+        <li><b>1 source</b>: pump가 지나는 자리마다 dipole이 2ω로 떤다. 선형 polarization에 비한 크기가 아래 막대다.</li>
+        <li><b>2 envelope</b>: 405 nm 파동을 굵은 envelope와 얇은 carrier로 나눈다. 여기부터 <b>crystal</b> button이 보인다: <b>phase matching</b>이면 envelope가 직선으로 자라고, <b>matching 없음</b> (Δn = 0.0316)이면 L<sub>c</sub>마다 되돌아간다.</li>
+        <li><b>3 SVEA</b>: 남기는 항 2k|E′|와 버리는 항 |E″|의 크기를 막대로 비교한다.</li>
+        <li><b>4 앞으로만</b>: 앞쪽 합 (matching이면 초록)은 crystal과 함께 자라고 뒤쪽 합 (주황, Δk가 크다)은 작은 원에 머문다.</li>
+        <li><b>5 자람</b>: E<sub>2ω</sub>(z). matching이면 3 mm에서 0.450 V/m.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <div class="seg" id="gWs"><span>단계</span><button type="button" data-v="1" aria-pressed="true">1 source</button><button type="button" data-v="2" aria-pressed="false">2 envelope</button><button type="button" data-v="3" aria-pressed="false">3 SVEA</button><button type="button" data-v="4" aria-pressed="false">4 앞으로만</button><button type="button" data-v="5" aria-pressed="false">5 자람</button></div>
       <div class="seg" id="gWm"><span>crystal</span><button type="button" data-v="match" aria-pressed="true">phase matching</button><button type="button" data-v="no" aria-pressed="false">matching 없음</button></div>
     </div>
-    <canvas id="cvW" aria-label="위: pump와 nonlinear dipole이 있는 crystal, 또는 envelope × carrier로 그린 405 nm 파동. 아래: 단계마다 항의 크기, 앞쪽과 뒤쪽 합, 405 nm electric field의 자람"></canvas>
+    <canvas id="cvW" aria-label="단계 번호는 위 글의 1–5와 같다. 위: pump와 nonlinear dipole이 있는 crystal, 또는 envelope × carrier로 그린 405 nm 파동. 아래: 단계마다 항의 크기, 앞쪽과 뒤쪽 합, 405 nm electric field의 자람"></canvas>
     <div class="read" id="rW" aria-live="polite"></div>
   </div>
-  <p class="say">pump가 줄어드는 것까지 넣으면(pump envelope에도 같은 꼴의 식을 하나 더 쓴다) Δk = 0에서 η = tanh²ΓL, Γ = |κ||E<sub>ω</sub>(0)|가 된다. ΓL이 작으면 tanh²ΓL ≈ (ΓL)²로 위 결과와 같다(이 예제는 ΓL = 1.59×10⁻⁴). 절반을 바꾸려면 ΓL = 0.881, 이 예제 세기의 3.1×10⁷배가 필요하다. 그래서 효율 좋은 SHG는 pulse laser를 쓰고, 수십 mW의 CW beam에서는 pump가 줄지 않는다고 봐도 된다.</p>
+  <div class="say"><ul class="plain">
+    <li>pump가 줄어드는 것까지 넣으면 (pump envelope에도 같은 꼴의 식을 하나 더 쓴다) Δk = 0에서 η = tanh²ΓL, Γ = |κ||E<sub>ω</sub>(0)|가 된다.</li>
+    <li>ΓL이 작으면 tanh²ΓL ≈ (ΓL)²로 위 결과와 같다 (이 예제는 ΓL = 1.59×10⁻⁴).</li>
+    <li>절반을 바꾸려면 ΓL = 0.881, 이 예제 세기의 3.1×10⁷배가 필요하다. 그래서 효율 좋은 SHG는 pulse laser를 쓰고, 수십 mW의 CW beam에서는 pump가 줄지 않는다고 봐도 된다.</li>
+  </ul></div>
   <p class="key"><b>기억할 한 줄.</b> Maxwell + SVEA는 앞으로만 가는 1차 식을 준다: dE<sub>2ω</sub>/dz = κE<sub>ω</sub>²e<sup>iΔkz</sup>. 적분하면 |E<sub>2ω</sub>|² ∝ L² sinc²(ΔkL/2). 20 mW에서 η = 2.5×10⁻⁸.</p>
 </section>
 
@@ -219,20 +321,37 @@
   </dl></div>
   <div class="eq" data-tex="\Co{\Delta k} = 2k_\omega - k_{2\omega} = \frac{4\pi}{\lambda}\big(n_\omega - n_{2\omega}\big), \qquad E_{2\omega}(L) \propto \int_0^L e^{\,i\Co{\Delta k} z}\,dz \;\Rightarrow\; I_{2\omega} \propto L^2\,\mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k}L}{2}\Big)"></div>
   <ul class="legend"><li><b class="c-miss">Δk</b> phase mismatch</li><li><b>n<sub>ω</sub>, n<sub>2ω</sub></b> pump와 second harmonic이 느끼는 refractive index</li><li><b>L</b> crystal 길이</li></ul>
-  <p class="say">쉽게 말하면: 얇은 조각마다 작은 405 nm 파동을 만든다(4절의 coupled 식: dE<sub>2ω</sub> = κE<sub>ω</sub>²e<sup>iΔkz</sup>dz). 그 파동은 n(405)가 정하는 속도로 가고, 다음 조각을 흔드는 pump는 n(810)이 정하는 속도로 간다. 두 refractive index가 다르면 작은 파동들의 발이 점점 어긋난다. 조각마다의 작은 파동을 complex 평면의 화살표(phasor)로 그리면, 화살표가 하나씩 조금 더 돌아가서 원을 그린다. Δk = 0이면 화살표가 모두 같은 방향이라 electric field는 L에 비례해 자란다(power는 L²).</p>
+  <div class="say"><p><b>조각마다의 작은 파동이 같은 방향이면 쌓이고, 조금씩 돌면 원을 그린다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>얇은 조각마다 작은 405 nm 파동 dE<sub>2ω</sub> = κE<sub>ω</sub>²e<sup>iΔkz</sup>dz를 만든다 (4절). complex 평면의 작은 화살표 (phasor) 하나다 (그림 ①의 옅은 보라 화살표).</li>
+    <li>405 nm 파동은 n(405)가 정하는 속도로, 다음 조각을 흔드는 pump는 n(810)이 정하는 속도로 간다. 두 n이 다르면 조각마다 화살표가 Δk·dz씩 더 돈다 (그림 ②).</li>
+    <li>그래서 화살표가 원을 그린다. 합 (진한 보라)은 z = L<sub>c</sub>에서 가장 길고 2L<sub>c</sub>에서 0으로 돌아온다 (그림 ③: 원의 반대편 점과 오른쪽의 주황 점선).</li>
+    <li>Δk = 0이면 화살표가 모두 같은 방향이라 electric field ∝ L, power ∝ L²이다 (그림 ④의 초록 점선).</li>
+  </ol></div>
   <div class="calc">
     <p class="h">예제: 두 파동의 polarization이 같은 BBO (6절의 o-ray, phase matching 요령 없이)</p>
     <div class="eq" data-tex="n_o(405) - n_o(810) = 1.6919 - 1.6603 = 0.0316 \;\Rightarrow\; L_c = \frac{\lambda}{4\,\Delta n} = \frac{810\ \text{nm}}{4\times0.0316} = 6.4\ \mu\text{m}"></div>
-    <div class="mean"><b>→ 뜻.</b> 3 mm crystal은 coherence length의 469배다. 요령이 없으면 출력은 6.4 µm 뒤로 더 자라지 않고 오르내리기만 한다. crystal 대부분이 쓸모없어진다. 6절이 요령을 보여 준다: n<sub>ω</sub> = n<sub>2ω</sub>로 만든다.</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>3 mm crystal은 coherence length의 469배다.</li>
+      <li>요령이 없으면 출력은 6.4 µm 뒤로 더 자라지 않고 오르내리기만 한다: crystal 대부분이 쓸모없다.</li>
+      <li>6절의 요령: n<sub>ω</sub> = n<sub>2ω</sub>로 만든다.</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>matching 없음</b>(Δn = 0.0316): 몇 µm만에 phasor가 말려 원이 된다.</li><li><b>matching</b>(Δn = 0): 직선. 출력이 L²로 자란다.</li><li>Δn = 0.0001, L = 3 mm: L<sub>c</sub> = 2.0 mm라서 3 mm 끝의 출력은 matching의 9.8%뿐이다. Δn이 얼마나 작아야 할까?</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>왼쪽 = 조각마다의 화살표와 그 합 (complex 평면), 오른쪽 = crystal 안 거리 z에 따른 405 nm 세기. 보라 = 405 nm 파동, 주황 = mismatch가 정하는 L<sub>c</sub>, 초록 점선 = Δk = 0.</p>
+      <ol class="try">
+        <li><b>미리 설정</b>: <b>matching 없음</b> (Δn = 0.0316)이면 몇 µm만에 화살표가 말려 원이 된다. <b>matching</b> (Δn = 0)이면 직선이고 출력이 L²로 자란다.</li>
+        <li><b>Δn</b>: 작을수록 원이 커지고 L<sub>c</sub>가 길어진다. Δn = 0.0001, L = 3 mm에서 L<sub>c</sub> = 2.0 mm라서 3 mm 끝의 출력은 matching의 9.8%뿐이다.</li>
+        <li><b>길이 L</b>: 1 µm에서 3 mm까지 (log).</li>
+      </ol>
+    </div>
     <div class="ctl">
       <div class="seg" id="g4"><span>미리 설정</span><button type="button" data-v="none" aria-pressed="true">matching 없음</button><button type="button" data-v="match" aria-pressed="false">matching</button></div>
       <label>Δn <input type="range" id="i4dn" min="0" max="0.035" step="0.0001" value="0.0316"><output id="o4dn"></output></label>
       <label>길이 L <input type="range" id="i4L" min="0" max="1" step="0.001" value="0.425"><output id="o4L"></output></label>
     </div>
-    <canvas id="cv4" aria-label="phasor 합: crystal 조각마다 작은 화살표 하나, 거리에 따른 second harmonic 세기"></canvas>
+    <canvas id="cv4" aria-label="번호는 위 글의 1–4와 같다. 왼쪽: ① 조각마다의 옅은 보라 화살표, ② 조각마다 더 도는 각, ③ 원의 반대편 L_c 점과 진한 보라 합 화살표. 오른쪽: 거리에 따른 405 nm 세기, ③ L_c의 주황 점선, ④ Δk = 0의 초록 점선"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> I<sub>2ω</sub> ∝ L² sinc²(ΔkL/2). Δk ≠ 0이면 출력은 L<sub>c</sub> = λ/(4Δn) 뒤로 자라지 않는다(phase matching 없는 BBO는 6.4 µm).</p>
@@ -250,6 +369,11 @@
     <dt>Sellmeier</dt><dd>n(λ)를 맞춘 식. 이 장은 BBO에 n² = A + B/(λ² − C) − Dλ² (λ는 µm)를 쓴다.</dd>
     <dt>Type I</dt><dd>SHG에서 같은 polarization(o)의 pump photon 두 개가 수직 polarization(e)의 SH(second harmonic) photon 하나를 만든다: "oo → e". SPDC에서는 거꾸로 e → oo.</dd><dt>walk-off</dt><dd>e-ray의 에너지가 k 방향에서 작은 각 ρ만큼 기울어 흐르는 것.</dd>
   </dl></div>
+<div class="say"><p><b>405 nm 빛을 수직 polarization (e-ray)으로 만들고 방향을 고르면, birefringence가 dispersion을 지운다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>810 nm pump는 o-ray로 들어가서 어느 방향이든 n<sub>o</sub>(810) = 1.660을 느낀다 (그림 ①의 빨간 점선 원).</li>
+    <li>405 nm 빛은 수직 polarization (e-ray)으로 태어난다. 그 refractive index는 방향에 따라 optic axis 쪽 (θ = 0)의 1.692에서 θ = 90°의 1.567까지 바뀐다 (그림 ②의 보라 타원).</li>
+    <li>그 사이 θ<sub>pm</sub> = 28.8°에서 정확히 1.660이 된다: Δn = 0, 즉 Δk = 0. beam이 그 각도로 가도록 crystal을 자르고 기울인다 (그림 ③의 초록 점; 오른쪽에서는 주황 Δn 화살표가 0이 된다).</li>
+  </ol></div>
 <ol class="ladder" aria-label="phase matching 각 θ_pm을 구하는 사다리">
 <li id="e6-1"><span class="n">(6.1)</span><span class="l"><span class="mi" data-tex="\displaystyle \dfrac{1}{n_e(\theta)^2}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{\cos^2\theta}{n_o^2} + \dfrac{\sin^2\theta}{n_e(90^\circ)^2}"></span></span><span class="why"><span>e-ray의 refractive index (index ellipse). θ = 0이면 n<sub>o</sub>, θ = 90°이면 n<sub>e</sub>(90°).</span></span></li>
 <li id="e6-2"><span class="n">(6.2)</span><span class="l"><span class="mi" data-tex="\displaystyle \Cv{n_e(\theta_{pm},\,405)}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \Cr{n_o(810)}"></span></span><span class="why"><span>phase matching 조건: Δk = (4π/λ)(n<sub>ω</sub> − n<sub>2ω</sub>) = 0 (5절).</span></span></li>
@@ -257,7 +381,6 @@
 <li id="e6-4"><span class="n">(6.4)</span><span class="l"><span class="mi" data-tex="\displaystyle \sin^2\theta_{pm}"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{\Cr{n_o(810)}^{-2} - n_o(405)^{-2}}{n_e(90^\circ, 405)^{-2} - n_o(405)^{-2}}"></span></span><span class="why"><span>(6.3)을 sin²θ<sub>pm</sub>에 대해 푼다.</span></span></li>
 </ol>
   <ul class="legend"><li><b class="c-fa">n<sub>o</sub>(810)</b> pump(o-ray)의 refractive index</li><li><b class="c-vio">n<sub>e</sub>(θ, 405)</b> second harmonic(e-ray)의 refractive index</li><li><b>θ</b> optic axis와 beam 사이 각</li></ul>
-  <p class="say">쉽게 말하면: 810 nm pump는 o-ray로 들어가서 언제나 n<sub>o</sub>(810) = 1.660을 느낀다. 405 nm 빛은 수직 polarization(e-ray)으로 태어난다. 그 refractive index는 각도에 따라 optic axis 방향에서 1.692, 90°에서 1.567이다. 그 사이 어딘가에서 정확히 1.660이 된다. beam이 그 각도로 가도록 crystal을 자르고 기울인다.</p>
   <div class="calc">
     <p class="h">예제: BBO, 810 → 405 nm (refractive index는 Sellmeier 식으로)</p>
     <ol class="ladder" aria-label="θ_pm의 숫자" data-env="S=lambda l,A,B,C,D: sqrt(A+B/(l**2-C)-D*l**2); no=lambda l: S(l,2.7359,0.01878,0.01822,0.01354); ne=lambda l: S(l,2.3753,0.01224,0.01667,0.01516); a=no(0.81)**-2; b=no(0.405)**-2; c=ne(0.405)**-2">
@@ -267,12 +390,19 @@
     <div class="mean"><b>→ 뜻.</b> 이 변환에 쓰는 BBO는 이 각도 가까이로 잘라 두어서 beam은 crystal 면에 거의 수직으로 들어가고, 작은 기울기로 미세 조정한다(7절).</div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>θ = 0: 405 e-ray refractive index는 n<sub>o</sub>(405) = 1.692, 너무 크다. Δn = 0.0316 (5절).</li><li>beam 선 위에서 보라 타원이 빨간 원과 만날 때까지 θ를 올린다: 28.8°.</li><li>오른쪽: 보라 점선 곡선 n<sub>e</sub>(θ, λ)가 405 nm에서 빨간 점 높이를 지난다.</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>왼쪽 = 방향마다의 refractive index (중심에서의 거리 = n, 빨간 원과의 차이를 3.5배로 키움), 오른쪽 = 같은 조건을 wavelength 축으로. 빨강 = 810 nm pump (o-ray), 보라 = 405 nm SH (e-ray), 초록 = Δn = 0, 주황 = 남은 Δn.</p>
+      <ol class="try">
+        <li><b>각 θ</b>: θ = 0이면 405 nm e-ray의 refractive index는 n<sub>o</sub>(405) = 1.692로 너무 크다 (Δn = 0.0316, 5절). θ를 올리면 beam 선 위의 보라 점이 빨간 원으로 내려오고, 오른쪽의 주황 Δn 화살표가 짧아진다.</li>
+        <li><b>θ<sub>pm</sub>으로</b>: 28.8°로 맞춘다. 두 점이 같은 높이에 온다.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <label>각 θ <input type="range" id="i5th" min="0" max="90" step="0.05" value="15"><output id="o5th"></output></label>
       <button type="button" id="b5pm">θ<sub>pm</sub>으로</button>
     </div>
-    <canvas id="cv5" aria-label="refractive index 면: 810 nm o-ray의 원, 405 nm e-ray의 타원, beam 방향; wavelength에 따른 BBO refractive index"></canvas>
+    <canvas id="cv5" aria-label="번호는 위 글의 1–3과 같다. 왼쪽: 방향마다의 refractive index, ① 810 nm o-ray의 빨간 점선 원 (1.660), ② 405 nm e-ray의 보라 타원 (θ = 0에서 1.692, 90°에서 1.567), ③ 두 곡선이 만나는 θ_pm = 28.8°의 초록 점, 검은 beam 방향. 오른쪽: wavelength에 따른 BBO refractive index와 405 nm에서 남은 Δn의 주황 화살표"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
   <div class="tbl"><table>
@@ -284,16 +414,42 @@
       <tr><td>Type II</td><td>pump에 o와 e가 모두 (oe → e)</td><td>birefringence</td><td>BBO 약 42°</td></tr>
     </tbody>
   </table></div>
-  <p class="say">405 nm 빛은 왜 e-polarization으로 나오고, d<sub>eff</sub> ≈ 2 pm/V는 어디서 오나? χ<sup>(2)</sup>는 사실 tensor라서 P의 각 component가 electric field component의 여러 짝에 반응한다. 들어가고 나오는 polarization과 beam 방향을 정하면 그 합이 숫자 하나 d<sub>eff</sub>로 줄어든다(χ<sup>(2)</sup> = 2d<sub>eff</sub>). 아래 식의 φ는 optic axis 둘레로 본 beam 방향의 각이고, crystal은 sin3φ = ±1이 되게 자른다.</p>
+  <div class="say"><ul class="plain">
+    <li>405 nm 빛은 왜 e-polarization으로 나오고, d<sub>eff</sub> ≈ 2 pm/V는 어디서 오나? χ<sup>(2)</sup>는 사실 tensor다: P의 각 component가 electric field component의 여러 짝에 반응한다.</li>
+    <li>들어가고 나오는 polarization과 beam 방향을 정하면 그 합이 숫자 하나 d<sub>eff</sub>로 줄어든다 (χ<sup>(2)</sup> = 2d<sub>eff</sub>).</li>
+    <li>아래 식의 φ는 optic axis 둘레로 본 beam 방향의 각이고, crystal은 sin3φ = ±1이 되게 자른다.</li>
+  </ul></div>
   <div class="calc">
     <p class="h">예제: θ = 28.8°인 Type I BBO (oo → e)의 d<sub>eff</sub></p>
     <div class="eq" data-tex="\begin{gathered} d_{\text{eff}}^{\,oo\to e} = d_{31}\sin\theta - d_{22}\cos\theta\,\sin3\varphi \\ |d_{\text{eff}}| = (0.04\sin28.8^\circ + 2.3\cos28.8^\circ)\ \text{pm/V} = (0.019 + 2.015)\ \text{pm/V} = 2.03\ \text{pm/V} \\ d_{\text{eff}}^{\,oo\to o} = -d_{22}\cos3\varphi = 0 \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> |d<sub>22</sub>| = 2.3 pm/V와 |d<sub>31</sub>| = 0.04 pm/V는 부호가 반대라서 두 항이 더해진다: |d<sub>eff</sub>| = 2.03 pm/V, 4절과 9절에서 쓴 약 2 pm/V다. 이렇게 자르면 oo → o coefficient는 정확히 0이라서 second harmonic은 e-polarization으로만 나온다.</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>|d<sub>22</sub>| = 2.3 pm/V와 |d<sub>31</sub>| = 0.04 pm/V는 부호가 반대라서 두 항이 더해진다: |d<sub>eff</sub>| = 2.03 pm/V, 4절과 9절에서 쓴 약 2 pm/V다.</li>
+      <li>이렇게 자르면 oo → o coefficient는 정확히 0이라서 second harmonic은 e-polarization으로만 나온다.</li>
+    </ul></div>
   </div>
   <div class="calc">
     <p class="h">예제: walk-off: 보라 beam이 옆으로 밀린다</p>
     <div class="eq" data-tex="\begin{gathered} \tan\rho = \tfrac12\,n_e(\theta)^2\Big(\frac{1}{n_e(90^\circ)^2} - \frac{1}{n_o^2}\Big)\sin2\theta \;\Rightarrow\; \rho = 3.85^\circ = 0.0672\ \text{rad} \\ L\tan\rho = 3\ \text{mm}\times\tan3.85^\circ = 0.20\ \text{mm}, \qquad l_a = \frac{\sqrt{\pi}\,w}{\rho} = \frac{\sqrt{\pi}\times0.3\ \text{mm}}{0.0672} = 7.9\ \text{mm} \end{gathered}"></div>
-    <div class="mean"><b>→ 뜻.</b> 405 nm 빛은 e-ray라서 에너지가 k 방향에서 ρ = 3.85°만큼 기울어 흐른다. 3 mm를 가는 동안 0.20 mm 옆으로 밀려, 자기를 만드는 810 nm beam(o-ray, 기울지 않음)에서 멀어진다. l<sub>a</sub>(aperture length)는 두 beam이 아직 겹쳐 있는 길이이고, L² 성장은 대략 거기까지만 이어진다: w = 0.3 mm면 7.9 mm라서 3 mm crystal은 괜찮지만, w = 0.1 mm로 좁게 모으면 2.6 mm로 crystal보다 짧다(3절의 “9배”가 덜 나오는 이유). 보라 spot도 옆으로 옮겨지므로 빛을 fiber에 넣을 때 중요하다.</div>
+    <div class="mean"><b>→ 뜻.</b> (아래 그림: 번호가 이 목록의 번호와 같다)<ol class="plain">
+      <li>두 빛의 k (phase가 나아가는 방향)는 같다: beam 방향 z (그림 ①).</li>
+      <li>405 nm 빛은 e-ray라서 에너지가 k 방향에서 ρ = 3.85°만큼 기울어 흐른다 (그림 ②).</li>
+      <li>3 mm를 가는 동안 0.20 mm 옆으로 밀려, 자기를 만드는 810 nm beam (o-ray, 기울지 않음)에서 멀어진다 (그림 ③).</li>
+      <li>l<sub>a</sub> (aperture length)는 두 beam이 아직 겹쳐 있는 길이이고, L² 성장은 대략 거기까지만 이어진다. w = 0.3 mm면 7.9 mm라서 3 mm crystal은 괜찮지만, w = 0.1 mm로 좁게 모으면 2.6 mm로 crystal보다 짧다: 3절의 “9배”가 덜 나오는 이유다 (그림 ④).</li>
+    </ol><ul class="plain"><li>보라 spot도 옆으로 옮겨지므로 빛을 fiber에 넣을 때 중요하다.</li></ul></div>
+  </div>
+  <div class="stage">
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>3 mm crystal (파랑)을 옆에서 본 그림: 가로 = beam 방향 z (mm), 세로 = 옆 (mm). 빨강 = 810 nm pump (o-ray, 곧게), 보라 = z = 0에서 생긴 405 nm SH의 에너지 (e-ray, ρ만큼 기울어), 주황 점선 = l<sub>a</sub>.</p>
+      <ol class="try">
+        <li><b>beam 반지름 w</b>: 0.3 mm면 l<sub>a</sub> = 7.9 mm로 crystal보다 길다. 0.1 mm면 l<sub>a</sub> = 2.6 mm가 crystal 안에 들어와 주황 점선으로 보이고, 0.20 mm 밀림이 beam 지름과 같아진다.</li>
+      </ol>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="gWo"><span>beam 반지름 w</span><button type="button" data-v="0.3" aria-pressed="true">0.3 mm</button><button type="button" data-v="0.1" aria-pressed="false">0.1 mm</button></div>
+    </div>
+    <canvas id="cv5b" aria-label="번호는 위 목록의 1–4와 같다. 3 mm BBO를 옆에서 본 그림: ① 두 빛의 k 방향, 곧게 가는 빨간 810 nm pump, ② ρ = 3.85°만큼 기울어 흐르는 보라 405 nm 에너지, ③ 출구에서 0.20 mm 밀림, ④ aperture length l_a"></canvas>
+    <div class="read" id="r5b" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> birefringence가 dispersion을 이긴다: θ<sub>pm</sub> = 28.8°에서 n<sub>e</sub>(θ, 405) = n<sub>o</sub>(810)이므로 Δk = 0.</p>
 </section>
@@ -307,7 +463,11 @@
     <dt>FWHM</dt><dd><b>full width at half maximum</b>: peak가 절반 높이일 때의 전체 폭.</dd><dt>acceptance</dt><dd>출력이 절반 넘게 남는 범위(FWHM). 각도로 보면 angular acceptance, wavelength로 보면 spectral acceptance.</dd>
   </dl></div>
   <div class="eq" data-tex="I_{2\omega}(\theta) \propto \mathrm{sinc}^2\!\Big(\frac{\Co{\Delta k(\theta)}\,L}{2}\Big), \qquad \delta\theta_{\text{밖}} \approx n_o\,\delta\theta_{\text{안}}"></div>
-  <p class="say">쉽게 말하면: crystal을 기울이면 Δk가 빨리 바뀌어서 출력은 좁은 sinc² peak를 따른다. crystal이 길면 빛은 더 많이(L²) 나오지만 peak가 좁아진다(∝ 1/L). diode laser의 wavelength는 온도에 따라 움직이고, 최적 각도도 함께 움직인다.</p>
+  <div class="say"><p><b>phase matching peak는 아주 좁고, laser wavelength가 움직이면 peak도 움직인다</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>crystal을 기울이면 Δk가 빨리 바뀌어 출력은 좁은 sinc² peak를 따른다. 3 mm crystal에서 절반 높이의 폭 (FWHM)은 crystal 밖에서 0.10°다 (그림 ①). crystal이 길면 빛은 더 많이 (L²) 나오지만 이 폭이 1/L로 좁아진다.</li>
+    <li>diode laser의 wavelength는 온도에 따라 움직이고, 최적 각도도 함께 움직인다: +1 nm마다 crystal 밖에서 −0.059° (그림 ②의 보라 화살표).</li>
+    <li>기울기를 그대로 두면 남는 신호가 준다: 1 nm 뒤 원래 각도에는 약 38%가 남는다 (그림 ③의 %).</li>
+  </ol></div>
   <div class="calc">
     <p class="h">예제: L = 3 mm, 그리고 wavelength가 1 nm 움직이는 laser</p>
 <ol class="ladder" aria-label="acceptance와 1 nm 이동을 한 줄씩" data-env="S=lambda l,A,B,C,D: sqrt(A+B/(l**2-C)-D*l**2); no=lambda l: S(l,2.7359,0.01878,0.01822,0.01354); ne=lambda l: S(l,2.3753,0.01224,0.01667,0.01516); thpm=lambda l: acos(sqrt(1-(no(l)**-2-no(l/2)**-2)/(ne(l/2)**-2-no(l/2)**-2)))*180/pi; n=no(0.81); no4=no(0.405); ne4=ne(0.405); th=thpm(0.81)*pi/180; dn=-n**3*sin(th)*cos(th)*(ne4**-2-no4**-2); L=0.003; lam=810e-9; xh=1.39155737825151; FW=4*xh/(L*4*pi/lam*abs(dn)); FWd=FW*180/pi; dth=thpm(0.811)-thpm(0.81); K=(L/2)*(4*pi/lam)*abs(dn)">
@@ -322,15 +482,28 @@
 <li id="e7-9" data-chk-l="K*abs(dth)*pi/180" data-chk="K*abs(dth)*pi/180 ;; 1.392*0.0355/(0.0613/2) ;; 1.613"><span class="n">(7.9)</span><span class="l"><span class="mi" data-tex="\displaystyle x"></span></span><span class="r"><span class="mi" data-tex="\displaystyle = \dfrac{L}{2}\,\dfrac{4\pi}{\lambda}\,\Big|\dfrac{dn_e}{d\theta}\Big|\,|\Delta\theta_{pm}| \approx 1.392\times\dfrac{0.0355^\circ}{0.0613^\circ/2} \approx 1.613"></span></span><span class="why"><span>crystal을 다시 기울이지 않으면 각 어긋남이 Δθ<sub>pm</sub>이다. x는 각 어긋남에 비례하므로 FWHM의 절반(x = 1.392, 7.3)과 비교하면 된다.</span></span></li>
 <li id="e7-10" data-chk-l="(sin(1.613)/1.613)**2" data-chk="0.384"><span class="n">(7.10)</span><span class="l"><span class="mi" data-tex="\displaystyle \mathrm{sinc}^2(1.613)"></span></span><span class="r"><span class="mi" data-tex="\displaystyle \approx 0.384"></span></span><span class="why"><span>다시 기울이지 않으면 신호가 38% 남는다. 다시 맞추려면 crystal 밖에서 1.66 × 0.0355° = 0.059° 기울인다.</span></span></li>
 </ol>
-    <div class="mean"><b>→ 뜻.</b> peak 전체 폭이 crystal 밖에서 0.10°뿐이다. 살살 기울이자. 1 nm 이동만으로 최적 각도가 그 폭의 절반 넘게(0.0355°/0.0613° = 0.58) 움직이고 신호는 38%만 남는다. 약 2 nm 움직이면 원래 각도가 sinc²의 첫 0에 놓여 거의 아무것도 남지 않는다. 같은 폭을 wavelength로 보면 0.0613° ÷ 0.0355°/nm ≈ 1.7 nm(spectral acceptance)다. 거꾸로 읽으면, 측정한 기울기 변화에서 wavelength 변화를 얻는다: crystal 밖에서 1 nm에 0.059°.</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>peak 전체 폭이 crystal 밖에서 0.10°뿐이다: 살살 기울이자.</li>
+      <li>1 nm 이동만으로 최적 각도가 그 폭의 절반 넘게 (0.0355°/0.0613° = 0.58) 움직이고 신호는 38%만 남는다. 약 2 nm 움직이면 원래 각도가 sinc²의 첫 0에 놓여 거의 아무것도 남지 않는다.</li>
+      <li>같은 폭을 wavelength로 보면 0.0613° ÷ 0.0355°/nm ≈ 1.7 nm (spectral acceptance)다.</li>
+      <li>거꾸로 읽으면, 측정한 기울기 변화에서 wavelength 변화를 얻는다: crystal 밖에서 1 nm에 0.059°.</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li>Δλ 0 → 1 nm: 보라 peak가 crystal 기울기(점선)에서 멀어진다. 원래 각도에는 약 38%가 남는다.</li><li>L = 10 mm: peak가 3.3배 좁다. 찾기는 어렵고 찾으면 빛이 많다.</li><li>기울기(점선)를 끌어 새 peak에 다시 맞추고 각도를 읽는다.</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>가로 = crystal 기울기 (crystal 밖 각도, 810 nm 최적점 = 0), 세로 = SHG 세기. 회색 점선 = 810 nm일 때, 보라 = laser가 Δλ만큼 움직인 뒤, 검은 점선 = 지금 crystal 기울기 (끌 수 있다).</p>
+      <ol class="try">
+        <li><b>laser 이동 Δλ</b>: 0 → 1 nm에서 보라 peak가 −0.059° 옮겨 가고 (②), 검은 점선 위치에는 약 38%가 남는다 (③).</li>
+        <li><b>crystal L</b>: 10 mm면 peak가 3.3배 좁다 (①). 찾기는 어렵고 찾으면 빛이 많다.</li>
+        <li><b>검은 점선 끌기</b>: 새 peak에 다시 맞추고 각도를 읽는다.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <label>laser 이동 Δλ <input type="range" id="i6dl" min="-3" max="3" step="0.05" value="0"><output id="o6dl"></output></label>
       <label>crystal L <input type="range" id="i6L" min="1" max="10" step="0.5" value="3"><output id="o6L"></output></label>
     </div>
-    <canvas id="cv6" aria-label="crystal 밖 기울기에 따른 SHG 출력: 원래 wavelength와 고른 이동 뒤, crystal 기울기 위치"></canvas>
+    <canvas id="cv6" aria-label="번호는 위 글의 1–3과 같다. crystal 밖 기울기에 따른 SHG 세기: 회색 점선 = 810 nm, 보라 = 고른 이동 뒤, 검은 점선 = crystal 기울기; ① 절반 높이의 FWHM 괄호, ② peak가 옮겨 가는 보라 화살표, ③ 기울기 위치에 남은 %"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> 3 mm BBO의 peak 폭은 crystal 밖에서 0.10°다. laser가 1 nm쯤만 움직여도 다시 기울여야 한다.</p>
@@ -341,22 +514,43 @@
   <h2 data-short="거꾸로: SPDC"><span class="no">8</span>거꾸로 돌리면: SPDC 미리 보기</h2>
   <div class="ask"><p class="tag">알고 싶은 것</p><p>810 nm photon 두 개가 405 nm 하나로 합쳐질 수 있다면, 405 nm photon 하나가 810 nm 두 개로 쪼개질 수도 있을까?</p></div>
   <div class="stage mapstage short">
-    <svg viewBox="0 0 780 190" role="img" aria-label="SHG: 810 nm photon 두 개가 들어가 405 nm 하나가 나온다. SPDC: 405 nm 하나가 들어가 810 nm 두 개가 나온다. 같은 crystal, 같은 각도." style="font-family: var(--sans);">
-      <defs><marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-      <text x="190" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SHG (이 장)</text>
-      <path d="M30 70H130" stroke="#a01818" stroke-width="3"/><circle cx="60" cy="70" r="7" fill="#a01818"/><circle cx="96" cy="70" r="7" fill="#a01818"/><text x="78" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o)</text>
-      <rect x="140" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 180 70)"/><text x="180" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
-      <path d="M230 70H340" stroke="#6b4fd8" stroke-width="3" marker-end="url(#m8-arrow)"/><circle cx="280" cy="70" r="8" fill="#6b4fd8"/><text x="286" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
-      <text x="190" y="124" font-size="11" text-anchor="middle" fill="var(--muted)">ω + ω = 2ω,  k + k = k₂ω  (Δk = 0)</text>
-      <text x="590" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">SPDC (7장)</text>
-      <path d="M430 70H530" stroke="#6b4fd8" stroke-width="3"/><circle cx="480" cy="70" r="8" fill="#6b4fd8"/><text x="480" y="56" font-size="11" text-anchor="middle" fill="var(--ink)">405 (e)</text>
-      <rect x="540" y="44" width="80" height="52" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 580 70)"/><text x="580" y="74" font-size="11" text-anchor="middle" fill="var(--ink)" font-weight="700">BBO</text>
-      <path d="M630 66L750 50" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><path d="M630 74L750 90" stroke="#a01818" stroke-width="2.4" marker-end="url(#m8-arrow)"/><circle cx="690" cy="58" r="6" fill="#a01818"/><circle cx="690" cy="82" r="6" fill="#a01818"/><text x="700" y="112" font-size="11" text-anchor="middle" fill="var(--ink)">810 + 810 (o, o), 함께 태어난다</text>
-      <text x="590" y="140" font-size="11" text-anchor="middle" fill="var(--muted)">ωp = ωs + ωi,  kp = ks + ki</text>
-      <rect x="16" y="152" width="748" height="30" rx="6" fill="var(--wash)" stroke="var(--line)"/><text x="390" y="172" font-size="11.5" text-anchor="middle" fill="var(--ink)">같은 crystal, 같은 29° cut, 같은 phase matching 조건을 반대 방향으로 읽는다.</text>
-    </svg>
+    <svg viewBox="0 0 780 236" role="img" aria-label="번호는 위 글의 1–4와 같다. ① SHG: 810 nm photon 둘 (o, o)이 BBO에 들어가 405 nm photon 하나 (e)가 나온다. ② SPDC: 405 nm pump photon 하나가 들어가 810 nm signal과 idler가 같은 순간에 나온다. ③ 회색 점선: crystal이 키우는 vacuum seed. ④ 아래 띠: 같은 crystal, 같은 phase matching 각 θ_pm = 28.8°" style="font-family: var(--sans);">
+      <circle cx="24" cy="20" r="8.5" fill="var(--sig)"/><text x="24" y="23.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">1</text><text x="38" y="25" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700">SHG (이 장): photon 2개 → 1개</text>
+      <path d="M24.0 88.0L131.0 88.0" stroke="var(--fa)" stroke-width="3" fill="none"/><path d="M140.0 88.0L131.0 83.5L131.0 92.5z" fill="var(--fa)"/>
+      <circle cx="52" cy="88" r="7" fill="var(--fa)"/><circle cx="88" cy="88" r="7" fill="var(--fa)"/>
+      <text x="78" y="70" font-size="11" fill="var(--fa)" text-anchor="middle" font-weight="600">810 nm + 810 nm (o, o)</text>
+      <rect x="143" y="60" width="78" height="56" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 182 88)"/><text x="182" y="92" font-size="11" fill="var(--sig)" text-anchor="middle" font-weight="700">BBO</text>
+      <path d="M226.0 88.0L347.0 88.0" stroke="var(--vio)" stroke-width="3" fill="none"/><path d="M356.0 88.0L347.0 83.5L347.0 92.5z" fill="var(--vio)"/>
+      <circle cx="282" cy="88" r="8" fill="var(--vio)"/>
+      <text x="290" y="70" font-size="11" fill="var(--vio)" text-anchor="middle" font-weight="600">405 nm (e)</text>
+      <text x="190" y="140" font-size="11.5" fill="var(--ink)" text-anchor="middle">ω + ω = 2ω,  k<tspan font-size="9" dy="3">ω</tspan><tspan dy="-3"> + k</tspan><tspan font-size="9" dy="3">ω</tspan><tspan dy="-3"> = k</tspan><tspan font-size="9" dy="3">2ω</tspan><tspan dy="-3">  (Δk = 0)</tspan></text>
+      <path d="M392 14V180" stroke="var(--line)" stroke-width="1"/>
+      <circle cx="414" cy="20" r="8.5" fill="var(--sig)"/><text x="414" y="23.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">2</text><text x="428" y="25" font-size="13" fill="var(--ink)" text-anchor="start" font-weight="700">SPDC (7장): photon 1개 → 2개</text>
+      <path d="M410.0 88.0L515.0 88.0" stroke="var(--vio)" stroke-width="3" fill="none"/><path d="M524.0 88.0L515.0 83.5L515.0 92.5z" fill="var(--vio)"/>
+      <circle cx="456" cy="88" r="8" fill="var(--vio)"/>
+      <text x="458" y="70" font-size="11" fill="var(--vio)" text-anchor="middle" font-weight="600">pump p: 405 nm (e)</text>
+      <rect x="527" y="60" width="78" height="56" rx="4" fill="var(--sigwash)" stroke="var(--sig)" transform="rotate(-6 566 88)"/><text x="566" y="92" font-size="11" fill="var(--sig)" text-anchor="middle" font-weight="700">BBO</text>
+      <path d="M610.0 82.0L733.2 54.0" stroke="var(--fa)" stroke-width="2.6" fill="none"/><path d="M742.0 52.0L732.2 49.6L734.2 58.4z" fill="var(--fa)"/>
+      <path d="M610.0 94.0L733.2 122.0" stroke="var(--fa)" stroke-width="2.6" fill="none"/><path d="M742.0 124.0L734.2 117.6L732.2 126.4z" fill="var(--fa)"/>
+      <circle cx="672" cy="68" r="6" fill="var(--fa)"/><circle cx="672" cy="108" r="6" fill="var(--fa)"/>
+      <text x="748" y="38" font-size="11" fill="var(--fa)" text-anchor="end" font-weight="600">signal s: 810 nm (o)</text>
+      <text x="748" y="140" font-size="11" fill="var(--fa)" text-anchor="end" font-weight="600">idler i: 810 nm (o)</text>
+      <path d="M672 75V101" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="3 2"/>
+      <text x="680" y="92" font-size="10.5" fill="var(--ink)" text-anchor="start" font-weight="700">같은 순간</text>
+      <path d="M542.0 134.0L550.8 121.4" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><path d="M556.0 114.0L547.2 118.8L554.5 124.0z" fill="var(--muted)"/>
+      <circle cx="424" cy="146" r="8.5" fill="var(--sig)"/><text x="424" y="149.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">3</text><text x="436" y="150" font-size="10.5" fill="var(--muted)" text-anchor="start" font-weight="700">vacuum seed (9절)</text>
+      <text x="436" y="164" font-size="10.5" fill="var(--muted)" text-anchor="start">crystal이 키운다</text>
+      <text x="648" y="178" font-size="11.5" fill="var(--ink)" text-anchor="middle">ω<tspan font-size="9" dy="3">p</tspan><tspan dy="-3"> = ω</tspan><tspan font-size="9" dy="3">s</tspan><tspan dy="-3"> + ω</tspan><tspan font-size="9" dy="3">i</tspan><tspan dy="-3">,  k</tspan><tspan font-size="9" dy="3">p</tspan><tspan dy="-3"> = k</tspan><tspan font-size="9" dy="3">s</tspan><tspan dy="-3"> + k</tspan><tspan font-size="9" dy="3">i</tspan></text>
+      <rect x="16" y="196" width="748" height="32" rx="6" fill="var(--wash)" stroke="var(--line)"/>
+      <circle cx="34" cy="212" r="8.5" fill="var(--sig)"/><text x="34" y="215.8" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">4</text><text x="400" y="216" font-size="11.5" fill="var(--ink)" text-anchor="middle">같은 crystal, 같은 phase matching 각 θ<tspan font-size="9" dy="3">pm</tspan><tspan dy="-3"> = 28.8° (약 29°로 자른 BBO): 같은 조건을 반대 방향으로 읽는다</tspan></text>
+      </svg>
   </div>
-  <p class="say">쉽게 말하면: 시간을 거꾸로 돌린 과정이 spontaneous parametric down-conversion(SPDC)이다. classical 이론으로는 pump와 함께 약한 810 nm "seed"를 넣지 않으면 아무것도 나오지 않는다. quantum mechanics에서는 seed가 늘 있다: vacuum fluctuation이고, crystal이 그것을 키운다(9절에서 풀어 본다). 두 810 nm photon은 같은 순간에 태어난다. 7장에서 coincidence로 센다. 그림의 아래 첨자 p, s, i는 pump, signal, idler다(9절).</p>
+  <div class="say"><p><b>SHG를 거꾸로 읽으면 photon 하나가 둘로 쪼개진다</b> (위 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>SHG: 810 nm photon 두 개 (o, o)가 405 nm 하나 (e)가 된다 (그림 ①).</li>
+    <li>거꾸로 돌린 과정이 spontaneous parametric down-conversion (SPDC)이다: 405 nm pump photon (p) 하나가 810 nm 두 개, signal (s)과 idler (i)가 된다. 둘은 같은 순간에 태어나고, 7장에서 coincidence로 센다 (그림 ②).</li>
+    <li>classical 이론으로는 pump와 함께 약한 810 nm “seed”를 넣지 않으면 아무것도 나오지 않는다. quantum mechanics에서는 seed가 늘 있다: vacuum fluctuation이고, crystal이 그것을 키운다 (9절; 그림 ③의 회색 점선).</li>
+    <li>같은 crystal, 같은 각도, 같은 phase matching 조건 (Δk = 0)을 반대 방향으로 읽는다 (그림 ④).</li>
+  </ol></div>
   <p class="key"><b>기억할 한 줄.</b> SHG: 2 → 1. SPDC: 1 → 2, phase matching은 같다. 이 pair가 Part II 나머지의 light source이다.</p>
 </section>
 
@@ -373,24 +567,51 @@
   </dl></div>
   <div class="eq" data-tex="\begin{gathered} \Co{\mathcal{P}(\omega_i)} = 2\varepsilon_0\chi^{(2)}\,\Cv{E_p}\,\Cr{E_s^{*}}, \qquad \Cr{\mathcal{P}(\omega_s)} = 2\varepsilon_0\chi^{(2)}\,\Cv{E_p}\,\Co{E_i^{*}}, \qquad \omega_p = \omega_s + \omega_i,\ \ \vec k_p = \vec k_s + \vec k_i \\ \text{4절, }\Delta k = 0,\ E_p \text{ 일정:}\quad \frac{d\Cr{E_s}}{dz} = \gamma_s\,\Co{E_i^{*}}, \qquad \frac{d\Co{E_i}}{dz} = \gamma_i\,\Cr{E_s^{*}}, \qquad \gamma_j = \frac{2i\,\omega_j d_{\text{eff}}}{n_jc}\,\Cv{E_p} \end{gathered}"></div>
   <ul class="legend"><li><b class="c-vio">E<sub>p</sub></b> pump (405 nm), 세고 줄지 않는다</li><li><b class="c-fa">E<sub>s</sub></b> signal</li><li><b class="c-miss">E<sub>i</sub></b> idler</li></ul>
-  <p class="say">쉽게 말하면: 2절의 χ<sup>(2)</sup> 섞임 항 둘이 함께 일한다. signal이 pump와 beat하여 ω<sub>p</sub> − ω<sub>s</sub> = ω<sub>i</sub>의 polarization을 만든다: idler가 태어난다(DFG). idler가 pump와 beat하여 ω<sub>p</sub> − ω<sub>i</sub> = ω<sub>s</sub>의 polarization을 만든다: signal이 더 생긴다. signal이 늘면 idler가 더 늘고, 계속 이어진다: positive feedback이다. parametric amplifier는 고리처럼 이어지는 difference-frequency generation이다. 2는 E²의 교차 항 둘을 센 것이다. phase matching이 완벽하고 pump가 너무 세서 줄지 않으면, 4절의 SVEA 식이 1차 식 두 개를 묶어서 준다.</p>
+  <div class="say"><p><b>signal과 idler가 pump를 통해 서로를 키운다: 고리처럼 이어지는 DFG</b> (아래 그림: 번호가 이 글의 번호와 같다)</p><ol class="plain">
+    <li>signal이 pump와 beat하여 ω<sub>p</sub> − ω<sub>s</sub> = ω<sub>i</sub>의 polarization을 만든다: idler가 태어난다 (DFG; 그림 위 띠의 ①).</li>
+    <li>idler가 pump와 beat하여 ω<sub>p</sub> − ω<sub>i</sub> = ω<sub>s</sub>의 polarization을 만든다: signal이 더 생긴다 (그림 위 띠의 ②). signal이 늘면 idler가 더 늘고, 계속 이어진다: positive feedback이다.</li>
+  </ol><ul class="plain">
+    <li>식의 2는 E²의 교차 항 둘을 센 것이다.</li>
+    <li>phase matching이 완벽하고 pump가 너무 세서 줄지 않으면, 4절의 SVEA 식이 1차 식 두 개를 묶어서 준다.</li>
+  </ul></div>
   <div class="eq" data-tex="\begin{gathered} \frac{d^2\Cr{E_s}}{dz^2} = \gamma_s\Big(\frac{d\Co{E_i}}{dz}\Big)^{*} = \gamma_s\gamma_i^{*}\,\Cr{E_s} = \Gamma^2\,\Cr{E_s} \\ \Gamma^2 = \frac{4\,\omega_s\omega_i d_{\text{eff}}^2\,|\Cv{E_p}|^2}{n_sn_ic^2} = \frac{2\,\omega_s\omega_i d_{\text{eff}}^2\,I_p}{n_pn_sn_i\,\varepsilon_0c^3} \\ \Cr{E_s(z)} = \Cr{E_s(0)}\cosh\Gamma z + \frac{\gamma_s}{\Gamma}\,\Co{E_i^{*}(0)}\sinh\Gamma z, \qquad \Co{E_i(z)} = \Co{E_i(0)}\cosh\Gamma z + \frac{\gamma_i}{\Gamma}\,\Cr{E_s^{*}(0)}\sinh\Gamma z \\ E_i(0) = 0:\ \ G = \frac{|E_s(L)|^2}{|E_s(0)|^2} = \cosh^2\Gamma L, \quad \frac{|E_i(L)|^2}{|E_s(0)|^2} = \sinh^2\Gamma L\ \ (\text{degenerate}) \\ E_s(0) = E_i(0) = 0:\ \ E_s(z) = E_i(z) = 0 \end{gathered}"></div>
-  <p class="say">쉽게 말하면: 한 번 더 미분하고 다른 식을 쓰면, signal의 second derivative는 자기 자신의 +Γ²배다. 그래서 진동하지 않고 지수로 자란다(cosh와 sinh). seed가 있고 idler 입력이 없으면 signal power는 G = cosh²ΓL배가 되고, seed power의 sinh²ΓL배인 idler가 생긴다. cosh² − 1 = sinh²이므로 새 signal photon마다 새 idler photon이 하나씩 따라온다: pump photon 하나가 둘로 나뉜 것이다. 이제 seed를 치우자. E<sub>s</sub>(0) = E<sub>i</sub>(0) = 0이면 gain이 아무리 커도 모든 z에서 두 electric field가 0이다: classical model에서는 signal 입력이 없으면 출력도 없다.</p>
-  <p class="say">quantum mechanics는 한 가지를 바꾼다. electric field가 operator가 된다(7장 2절): Â는 그 mode의 photon 하나를 없애는 operator, Â<sup>†</sup>는 하나를 만드는 operator다. 해는 같은 꼴 Â<sub>s</sub>(L) = Â<sub>s</sub>(0)coshΓL + (γ<sub>s</sub>/Γ)Â<sub>i</sub><sup>†</sup>(0)sinhΓL을 유지한다. 입력이 vacuum이면 Â<sub>s</sub>(0)이 붙은 항은 0을 준다. 남는 항에서는 vacuum에 photon을 하나 더할 수는 있지만 뺄 수는 없으므로 ⟨0|Â<sub>i</sub>Â<sub>i</sub><sup>†</sup>|0⟩ = 1이다(degenerate에서 |γ<sub>s</sub>/Γ| = 1). 그래서 입력이 없어도 signal mode마다 평균 sinh²ΓL의 photon이 있다(아래 식). 이것이 증폭된 vacuum fluctuation, 즉 spontaneous parametric down-conversion이다. 이런 photon마다 idler 쌍둥이가 있다.</p>
+  <div class="say"><ol class="plain" start="3">
+    <li>한 번 더 미분하고 다른 식을 쓰면 signal의 second derivative는 자기 자신의 +Γ²배다. 그래서 진동하지 않고 지수로 자란다 (cosh와 sinh). seed가 있고 idler 입력이 없으면 signal power는 G = cosh²ΓL배, idler는 seed power의 sinh²ΓL배다. cosh² − 1 = sinh²이므로 새 signal photon마다 새 idler photon이 하나씩 따라온다: pump photon 하나가 둘로 나뉜 것이다 (그림의 ③ signal seed).</li>
+    <li>이제 seed를 치우자. E<sub>s</sub>(0) = E<sub>i</sub>(0) = 0이면 gain이 아무리 커도 모든 z에서 두 electric field가 0이다: classical model에서는 signal 입력이 없으면 출력도 없다 (그림의 ④ seed 없음).</li>
+  </ol></div>
+  <div class="say"><ol class="plain" start="5">
+    <li>quantum mechanics는 한 가지를 바꾼다: electric field가 operator가 되고 (7장 2절), vacuum이 seed가 된다. 입력이 없어도 signal mode마다 평균 sinh²ΓL의 photon이 있다 (아래 식; 그림의 ⑤ vacuum seed). 이것이 증폭된 vacuum fluctuation, 즉 spontaneous parametric down-conversion이고, 이런 photon마다 idler 쌍둥이가 있다.</li>
+  </ol><ul class="plain">
+    <li>Â는 그 mode의 photon 하나를 없애는 operator, Â<sup>†</sup>는 하나를 만드는 operator다. 해는 같은 꼴 Â<sub>s</sub>(L) = Â<sub>s</sub>(0)coshΓL + (γ<sub>s</sub>/Γ)Â<sub>i</sub><sup>†</sup>(0)sinhΓL을 유지한다.</li>
+    <li>입력이 vacuum이면 Â<sub>s</sub>(0)이 붙은 항은 0을 준다. 남는 항에서는 vacuum에 photon을 하나 더할 수는 있지만 뺄 수는 없으므로 ⟨0|Â<sub>i</sub>Â<sub>i</sub><sup>†</sup>|0⟩ = 1이다 (degenerate에서 |γ<sub>s</sub>/Γ| = 1).</li>
+  </ul></div>
   <div class="eq" data-tex="\langle n_s\rangle = \langle \hat A_s^\dagger(L)\,\hat A_s(L)\rangle = \sinh^2\Gamma L\,\langle 0|\hat A_i\hat A_i^\dagger|0\rangle = \sinh^2\Gamma L"></div>
   <div class="calc">
     <p class="h">예제: amplifier로서의 3 mm BBO crystal (405 nm pump 20 mW, w = 0.3 mm, d<sub>eff</sub> = 2 pm/V, L = 3 mm)</p>
     <div class="eq" data-tex="\Gamma = \sqrt{\frac{2\omega^2 d_{\text{eff}}^2\,I_p}{n^3\varepsilon_0c^3}} = 0.053\ \text{m}^{-1}, \qquad \Gamma L = 1.59\times10^{-4} \;\Rightarrow\; G - 1 = \sinh^2\Gamma L = 2.5\times10^{-8} = \eta_{\text{SHG}}\ (\text{4절})"></div>
-    <div class="mean"><b>→ 뜻.</b> Γ 식은 degenerate(ω<sub>s</sub> = ω<sub>i</sub> = ω, 810 nm)이고 phase matching이라 세 refractive index가 같다(n = 1.660)고 놓은 것이다. gain 항은 4절의 20 mW 예제 SHG 효율과 같은 숫자다: SHG와 down-conversion은 Γ 하나를 나눠 쓴다. 같은 과정을 앞으로 돌리고 거꾸로 돌린 것이다. 810 nm seed 1 mW는 겨우 25 pW 세지고, 옆에 idler 25 pW가 생긴다. 진짜 gain(ΓL ≈ 1)에는 이 pump 세기의 4.0×10⁷배가 필요하다: pulse laser. ΓL은 pump power의 제곱근으로 자란다.</div>
+    <div class="mean"><b>→ 뜻.</b><ul class="plain">
+      <li>Γ 식은 degenerate (ω<sub>s</sub> = ω<sub>i</sub> = ω, 810 nm)이고 phase matching이라 세 refractive index가 같다 (n = 1.660)고 놓은 것이다.</li>
+      <li>gain 항은 4절의 20 mW 예제 SHG 효율과 같은 숫자다: SHG와 down-conversion은 Γ 하나를 나눠 쓴다. 같은 과정을 앞으로 돌리고 거꾸로 돌린 것이다.</li>
+      <li>810 nm seed 1 mW는 겨우 25 pW 세지고, 옆에 idler 25 pW가 생긴다.</li>
+      <li>진짜 gain (ΓL ≈ 1)에는 이 pump 세기의 4.0×10⁷배가 필요하다: pulse laser. ΓL은 pump power의 제곱근으로 자란다.</li>
+    </ul></div>
   </div>
   <div class="stage">
-    <div class="guide"><p class="tag">해 볼 것</p><ol class="try"><li><b>signal seed</b>, ΓL = 1.5에서 ▶을 누르자: 한 조각씩 idler가 태어나고 둘이 함께 자란다(cosh², sinh²).</li><li><b>seed 없음 (classical)</b>: gain이 얼마든 둘 다 0에 머문다.</li><li><b>vacuum seed (quantum)</b>으로 놓고 ΓL을 1.6×10⁻⁴(3 mm, 20 mW 예제)까지 내려 보자: mode마다 photon 2.5×10⁻⁸개, 오른쪽의 초록 점.</li></ol></div>
+    <div class="guide">
+      <p class="tag">그림 읽는 법</p>
+      <p>위 띠 = signal (빨강)과 idler (주황)가 pump (보라)를 통해 서로를 키우는 고리 (①②)와 지금 들어가는 것 (③–⑤). 왼쪽 아래 = crystal 안 z를 따른 signal과 idler (log), 오른쪽 아래 = crystal 끝의 gain을 ΓL에 대해 (log-log), 빈 점 = 3 mm, 20 mW 예제.</p>
+      <ol class="try">
+        <li><b>입력</b>: <b>signal seed</b> (③)이면 signal은 cosh², idler는 sinh²로 함께 자란다. <b>seed 없음 (classical)</b> (④)이면 gain이 얼마든 둘 다 0이다. <b>vacuum seed (quantum)</b> (⑤)이면 ⟨n<sub>s</sub>⟩ = ⟨n<sub>i</sub>⟩ = sinh²ΓL, 늘 같은 수다.</li>
+        <li><b>gain ΓL</b>: 1.6×10⁻⁴ (3 mm, 20 mW 예제)까지 내리면 mode마다 photon 2.5×10⁻⁸개, 오른쪽의 빈 점과 같다.</li>
+        <li><b>▶ 한 조각씩 키우기</b>: crystal 앞에서부터 한 조각씩 자라는 모습. 앞 끝의 글이 ①과 ②를 번갈아 보인다.</li>
+      </ol>
+    </div>
     <div class="ctl">
       <div class="seg" id="gAm"><span>입력</span><button type="button" data-v="seed" aria-pressed="true">signal seed</button><button type="button" data-v="cl" aria-pressed="false">seed 없음 (classical)</button><button type="button" data-v="q" aria-pressed="false">vacuum seed (quantum)</button></div>
       <label>gain ΓL <input type="range" id="iAg" min="-5" max="0.477" step="0.001" value="0.176"><output id="oAg"></output></label>
       <button type="button" id="bAplay" aria-pressed="false">▶ 한 조각씩 키우기</button>
     </div>
-    <canvas id="cvA" aria-label="왼쪽: seed, seed 없음, vacuum일 때 crystal을 따라 signal과 idler (log). 오른쪽: ΓL에 대한 cosh²와 sinh² gain (log-log)과 3 mm, 20 mW 예제"></canvas>
+    <canvas id="cvA" aria-label="번호는 위 글의 1–5와 같다. 위 띠: pump × signal* → idler (①), pump × idler* → signal (②), 들어가는 것: signal seed (③), 없음 (④), vacuum (⑤). 왼쪽 아래: crystal을 따라 signal (빨강)과 idler (주황), log. 오른쪽 아래: ΓL에 대한 cosh²와 sinh² gain (log-log)과 3 mm, 20 mW 예제의 빈 점"></canvas>
     <div class="read" id="rA" aria-live="polite"></div>
   </div>
   <p class="key"><b>기억할 한 줄.</b> pump + signal → idler, pump + idler → signal 더: G = cosh²ΓL. seed가 없으면 classical 출력은 0이고, quantum으로는 vacuum이 seed가 되어 mode마다 ⟨n⟩ = sinh²ΓL (3 mm, 20 mW 예제에서 2.5×10⁻⁸).</p>
