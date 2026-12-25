@@ -126,7 +126,7 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
     const top = L.y + 26, ph = L.h - 34;
     const TITLE = { 1: tr("1 · 출발 배치 (1절 그림)", "1 · Starting configuration (the §1 picture)"),
       2: tr("2 · e에 전자 2개를 넣는 6가지", "2 · Six ways to put 2 electrons into e"),
-      3: tr("3 · Coulomb 반발이 6개를 3 + 2 + 1로 가른다", "3 · Coulomb repulsion splits the 6 into 3 + 2 + 1"),
+      3: tr("3 · Coulomb 반발이 6개를 3 + 2 + 1로 가른다 (모두 같은 배치 a₁² e²)", "3 · Coulomb repulsion splits the 6 into 3 + 2 + 1 (all the same configuration a₁² e²)"),
       4: tr("4 · 초록 photon: a₁(2)의 전자 하나가 e로", "4 · Green photon: one a₁(2) electron moves up to e") };
     fitTxt(ctx, TITLE[st], L.x + 6, L.y + 15, L.w - 10, { color: c.ink, size: 12.5, w: "700" });
     if (st === 1) {
@@ -151,9 +151,10 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
       const ym = top + bh * 0.47; arrow(ctx, L.x + bw + 2, ym, L.x + L.w * 0.54 + 4, ym, GREEN, 3);
       txt(ctx, tr("초록 photon", "green photon"), L.x + bw * 1.11, ym - 8, { color: GREEN, size: 11, w: "700", align: "center" });
       const yb = top + bh + 14;
-      fitTxt(ctx, tr("³A₂ (m_s = +1인 예)", "³A₂ (the m_s = +1 example)"), L.x + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
-      fitTxt(ctx, tr("a₁ e³ 배치 → ³E", "a₁ e³ configuration → ³E"), L.x + L.w * 0.54 + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
-      wrapTxt(ctx, tr("빈 자리가 e_x냐 e_y냐 → orbital 상태 2개 (E). spin은 그대로 (m_s = +1) → triplet → ³E", "the empty seat is in e_x or e_y → 2 orbital states (E). Spin unchanged (m_s = +1) → triplet → ³E"), L.x + L.w * 0.5, yb + 18, L.w * 0.5 - 4, 14, { color: c.muted, size: 11 });
+      fitTxt(ctx, tr("출발: ³A₂ (배치 a₁² e²)", "start: ³A₂ (configuration a₁² e²)"), L.x + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
+      wrapTxt(ctx, tr("2단계의 1번 ↑↑ = ³A₂의 m_s = +1. 늘 여기서 출발: ³A₂가 가장 낮고 ¹E, ¹A₁은 비어 있다", "pattern 1 of step 2 (↑↑) = ³A₂ with m_s = +1. Always the start: ³A₂ is lowest, ¹E and ¹A₁ are empty"), L.x + 4, yb + 18, L.w * 0.46, 14, { color: c.muted, size: 11 });
+      fitTxt(ctx, tr("도착: ³E (배치 a₁¹ e³)", "end: ³E (configuration a₁¹ e³)"), L.x + L.w * 0.54 + bw * 0.58, yb, bw, { color: c.sig, size: 12, w: "700", align: "center" });
+      wrapTxt(ctx, tr("e의 ↑↑는 그대로, a₁(2)의 ↓가 e의 빈 ↓ 자리로. 남은 빈 자리가 e_x냐 e_y냐 → 2개 (E), spin 합 +1 그대로 → ³E", "the ↑↑ in e stay; the ↓ from a₁(2) takes the free ↓ seat in e. The remaining empty seat is in e_x or e_y → 2 (E); spin sum stays +1 → ³E"), L.x + L.w * 0.52, yb + 18, L.w * 0.48 - 4, 14, { color: c.muted, size: 11 });
       return;
     }
     /* 2, 3단계: 작은 사다리 (넓은 화면만) + 작은 그림들 / steps 2, 3: small ladder (wide screens only) + minis */
@@ -202,12 +203,12 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
     txt(ctx, tr("¹A₁ · 1개", "¹A₁ · 1"), xs1, yA1 - 8, { color: c.miss, size: 13, w: "700", align: "right" });
     if (k3 > 0.95) {
       const bx = P.x + P.w * 0.95; line(ctx, [[bx - 4, Y(YL.A1)], [bx, Y(YL.A1)], [bx, Y(YL.A2)], [bx - 4, Y(YL.A2)]], c.muted, 1.2);
-      txt(ctx, tr("e에 2개", "2 in e"), bx - 2, Y(YL.A2) + 18, { color: c.muted, size: 10.5, align: "right" });
+      txt(ctx, tr("배치 a₁² e²", "config. a₁² e²"), bx - 2, Y(YL.A2) + 18, { color: c.muted, size: 10.5, align: "right" });
     }
     if (st >= 4) {
       ctx.save(); ctx.globalAlpha *= st === 4 ? k : 1;
       const yE3 = Y(YL.E3); line(ctx, [[xt0, yE3], [xt1, yE3]], c.sig, 4);
-      txt(ctx, tr("³E · 6개 (a₁ e³)", "³E · 6 (a₁ e³)"), xt0, yE3 - 8, { color: c.sig, size: 13, w: "700" });
+      txt(ctx, tr("³E · 6개 (배치 a₁¹ e³)", "³E · 6 (config. a₁¹ e³)"), xt0, yE3 - 8, { color: c.sig, size: 13, w: "700" });
       arrow(ctx, xt0 + 16, yA2 - 3, xt0 + 16, yE3 + 4, GREEN, 2.6); arrow(ctx, xt0 + 40, yE3 + 3, xt0 + 40, yA2 - 4, c.fa, 2.6);
       txt(ctx, tr("초록", "green"), xt0 + 12, (yA2 + yE3) / 2, { color: GREEN, size: 11, w: "700", align: "right" });
       txt(ctx, "637 nm", xt0 + 46, (yA2 + yE3) / 2, { color: c.fa, size: 11, w: "700", mono: true });
@@ -294,8 +295,8 @@ function fitTxt(ctx, s, x, y, maxW, o = {}) {
           "Step 2 · 2 electrons in 4 seats (e_x↑, e_x↓, e_y↑, e_y↓) → 6 ways.\n· If the electrons did not repel, all 6 would have the same energy (one grey line on the right)."),
     3: tr("3단계 · 전자끼리 미는 힘 (Coulomb)이 6개를 셋으로 가른다: 6 = 3 + 2 + 1.\n· ³A₂ (spin 나란함, triplet): 두 전자가 같은 곳에 올 수 없어 반발이 가장 작다 → ground state.\n· ¹E, ¹A₁ (spin 반대, singlet): 같은 orbital에도 겹쳐 들어가 반발이 크다 → 위. 같은 곳에 있을 확률이 가장 큰 ¹A₁이 맨 위.\n· 상자 속 + 와 − 는 두 배치를 섞는 방법이다.",
           "Step 3 · The repulsion between the electrons (Coulomb) splits the 6 into three: 6 = 3 + 2 + 1.\n· ³A₂ (parallel spins, triplet): the two electrons can never be at the same spot, so the repulsion is smallest → ground state.\n· ¹E, ¹A₁ (opposite spins, singlet): they may share an orbital, so the repulsion is larger → higher. ¹A₁, where they are most often at the same spot, is on top.\n· The + and − inside a box say how two configurations are mixed."),
-    4: tr("4단계 · 초록 photon이 a₁(2)의 전자 하나를 e로 올린다. 빛은 spin을 바꾸지 않는다.\n· e에는 빈 자리가 하나 남는다: e_x냐 e_y냐 → orbital 상태 2개 (E). spin은 triplet 그대로 → ³E (2 × 3 = 6개).\n· 돌아올 때 빨간 빛을 낸다: zero-phonon line 637 nm = 1.946 eV.",
-          "Step 4 · A green photon lifts one a₁(2) electron into e. Light does not change the spin.\n· e is left with one empty seat: in e_x or in e_y → 2 orbital states (E). The spin stays a triplet → ³E (2 × 3 = 6 states).\n· Coming back it gives off red light: zero-phonon line 637 nm = 1.946 eV.")
+    4: tr("4단계 · 출발은 늘 ³A₂다: 6개 중 가장 낮고, ¹E, ¹A₁은 상온 열 에너지 (0.026 eV)의 열 배 넘게 위라 비어 있다. 그림 왼쪽 = 2단계의 1번 ↑↑ (³A₂의 m_s = +1).\n· ³A₂, ¹E, ¹A₁은 같은 배치 a₁² e² (e에 2개)에서 나온 형제이고, ³E는 다른 배치 a₁¹ e³다.\n· 초록 photon이 a₁(2)의 전자 하나를 e로 올린다. 빛은 spin을 바꾸지 않는다.\n· e에는 빈 자리가 하나 남는다: e_x냐 e_y냐 → orbital 상태 2개 (E). spin은 triplet 그대로 → ³E (2 × 3 = 6개).\n· 돌아올 때 빨간 빛을 낸다: zero-phonon line 637 nm = 1.946 eV.",
+          "Step 4 · The start is always ³A₂: the lowest of the 6; ¹E and ¹A₁ lie more than ten times the room-temperature thermal energy (0.026 eV) above it and are empty. Left of the figure = pattern 1 of step 2, ↑↑ (³A₂ with m_s = +1).\n· ³A₂, ¹E and ¹A₁ are siblings from the same configuration a₁² e² (2 in e); ³E is a different configuration, a₁¹ e³.\n· A green photon lifts one a₁(2) electron into e. Light does not change the spin.\n· e is left with one empty seat: in e_x or in e_y → 2 orbital states (E). The spin stays a triplet → ³E (2 × 3 = 6 states).\n· Coming back it gives off red light: zero-phonon line 637 nm = 1.946 eV.")
   };
   const STEP5 = {
     "0": tr("5단계 · m_s = 0에서 출발: 초록으로 ³E (m_s = 0)에 올라가고, 빨간 photon을 내며 ³A₂ (m_s = 0)로 돌아온다.\n· ¹A₁로 새는 일 (ISC)이 거의 없어 주기마다 빛난다: 밝은 길.",
